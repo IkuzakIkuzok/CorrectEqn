@@ -65,13 +65,18 @@ powershell -ExecutionPolicy Bypass -File tools/New-Release.ps1 -Version <major>.
 2. Runs `%LOCALAPPDATA%\CorrectEqn\app\setup.exe` and waits for it. `setup.exe` installs missing prerequisites, then
    installs or upgrades the add-in from `%LOCALAPPDATA%\CorrectEqn\app\CorrectEqn.vsto`. The first install shows the
    ClickOnce trust prompt (publisher cannot be verified); the user accepts it.
-3. Messages (Japanese, displayed correctly in the console of a Japanese Windows):
+3. Messages (plain English; `install.cmd` contains ASCII characters only):
    - start: what is being installed and where it is copied;
    - success: install finished; restart Word if it is running;
    - failure: copy failed, or `setup.exe` returned non-zero (with its exit code).
    The window waits for a key press before closing (`pause`), so the messages can be read after double-clicking.
 4. Exit code: 0 on success, non-zero on failure. If the `app` folder is missing next to `install.cmd` (e.g. run from
    inside the zip without extracting), report it and stop without touching `%LOCALAPPDATA%\CorrectEqn`.
+
+> Amendment 2026-12-09 (approved by the human, category 4): the installer messages were Japanese. A UTF-8 batch file
+> run with `chcp 65001` misreads the lines after multi-byte text (a `cmd.exe` defect: wrong exit code, fragments of
+> lines run as commands), so `install.cmd` is ASCII-only with plain English messages. The human judged English fine
+> for an installer whose users read LaTeX.
 
 ### 3.3 Uninstall
 
@@ -98,7 +103,7 @@ powershell -ExecutionPolicy Bypass -File tools/New-Release.ps1 -Version <major>.
 - Do not modify: Core, the add-in's code, tests, the signing settings in `CorrectEqn.csproj`. Other publish settings
   in `CorrectEqn.csproj` are changed only if the publish cannot be produced otherwise (record in `decisions.md`).
 - Conventions (from `docs/DEVELOPMENT.md`): code and comments in English; Japanese only in user-facing strings
-  (here: the messages of `install.cmd` and `README.ja.md`). The certificate file (`*.pfx`) is never committed or packaged.
+  (here: `README.ja.md`; the installer messages are English, see 3.2). The certificate file (`*.pfx`) is never committed or packaged.
 
 ## 5. Non-goals
 
@@ -111,8 +116,7 @@ powershell -ExecutionPolicy Bypass -File tools/New-Release.ps1 -Version <major>.
 
 - Internal structure of `New-Release.ps1` and `install.cmd`; how MSBuild is located (fixed path of the Visual Studio
   2026 installation or `vswhere`), and how the application version is passed to the publish.
-- File encoding of `install.cmd` and how the Japanese messages are made to display (e.g. `chcp 65001`), as long as
-  3.2's display requirement holds.
+- Wording of the `install.cmd` messages.
 
 ## 7. Acceptance criteria
 
@@ -123,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File tools/New-Release.ps1 -Version <major>.
 | A3 | Working tree with an uncommitted change | Refused, nothing produced | R1 | Automated by Claude |
 | A4 | Tag `v1.0.0` exists; `-Version 1.0.0`, then `-Version 0.9.9`, then `-Version 1.0.10` (with tag `v1.0.9`) | first two refused; the third succeeds (numeric comparison) | R1 | Automated by Claude (temporary local tags, deleted afterwards) |
 | A5 | `install.cmd` run without an `app` folder next to it | Error message, non-zero exit, `%LOCALAPPDATA%\CorrectEqn` untouched | R2 | Automated by Claude |
-| M1 | On a PC without CorrectEqn: extract the 1.0.0 zip to folder X, run `install.cmd`, accept the prompt, start Word | Installs without admin rights; Japanese messages readable; the 「LaTeX → 数式」 button converts `$x^2$` | R2 | Manual (human) |
+| M1 | On a PC without CorrectEqn: extract the 1.0.0 zip to folder X, run `install.cmd`, accept the prompt, start Word | Installs without admin rights; messages readable; the 「LaTeX → 数式」 button converts `$x^2$` | R2 | Manual (human) |
 | M2 | Then extract a 1.0.1 zip to a different folder Y and run its `install.cmd` | Upgrades without uninstalling; Settings → Apps shows one CorrectEqn; Word loads 1.0.1 | R3 | Manual (human) |
 | M3 | Uninstall through Settings → Apps | Button gone after restarting Word | R2 | Manual (human) |
 | A6 | READMEs and `docs/DEVELOPMENT.md` | Contain the steps of 3.4 | R4 | Review |
