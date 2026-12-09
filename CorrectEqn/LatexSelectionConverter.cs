@@ -1,6 +1,9 @@
 using CorrectEqn.Core;
 using System;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -10,19 +13,73 @@ namespace CorrectEqn;
 
 internal static class LatexSelectionConverter
 {
+    private static string MacroPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CorrectEqn", "macros.tex");
+
+    internal static void EditMacros()
+    {
+        try
+        {
+            var path = MacroPath;
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            if (!File.Exists(path))
+            {
+                File.WriteAllText(path, """
+                    % CorrectEqn のマクロ定義ファイルです。
+                    % \newcommand・\renewcommand・\DeclareMathOperator で定義できます。
+                    % 保存すると、次の変換から使われます。
+                    % 例:
+                    % \newcommand{\R}{\mathbb{R}}
+                    % \newcommand{\abs}[1]{\left|#1\right|}
+                    % \DeclareMathOperator{\tr}{tr}
+                    """ + Environment.NewLine, new UTF8Encoding(false));
+            }
+            Process.Start("notepad.exe", "\"" + path + "\"");
+        }
+        catch (Exception exception)
+        {
+            ShowError("マクロ定義ファイルを開けませんでした。\n" + exception.Message);
+        }
+    }
+
+    private static bool TryLoadMacros(out LatexMacros macros)
+    {
+        macros = LatexMacros.Empty;
+        var path = MacroPath;
+        var definitions = "";
+        try
+        {
+            definitions = File.ReadAllText(path, Encoding.UTF8);
+            macros = LatexMacros.Parse(definitions);
+            return true;
+        }
+        catch (FileNotFoundException) { return true; }
+        catch (DirectoryNotFoundException) { return true; }
+        catch (LatexConversionException exception)
+        {
+            var line = 1 + definitions.Take(exception.Position).Count(c => c == '\n');
+            ShowError($"マクロ定義ファイルの {line} 行目に誤りがあります。\n" + path + "\n" + ErrorContext(definitions, exception.Position));
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            ShowError("マクロ定義ファイルを読み込めませんでした。\n" + exception.Message + "\n" + path);
+        }
+        return false;
+    }
+
     internal static void Convert(Word.Application application)
     {
         var context = "";
         InsertionState insertion = null;
         try
         {
+            if (!TryLoadMacros(out var macros)) return;
             var range = application.Selection.Range.Duplicate;
             if (!IsPlainText(range))
             {
                 ShowError("文字列のみを選択してください。");
                 return;
             }
-            var paragraph = ReadEquation(range, ref context);
+            var paragraph = ReadEquation(range, macros, ref context);
             var package = FlatOpcPackage.Create(paragraph);
             insertion = new InsertionState(range);
             insertion.Insert(application, range, package);
@@ -43,12 +100,12 @@ internal static class LatexSelectionConverter
         }
     }
 
-    private static XElement ReadEquation(Word.Range range, ref string context)
+    private static XElement ReadEquation(Word.Range range, LatexMacros macros, ref string context)
     {
         context = range.Text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
         var input = LatexInputReader.Read(context, CoversWholeParagraphs(range));
         context = input.Body;
-        return OmmlConverter.Convert(input);
+        return OmmlConverter.Convert(input, macros);
     }
 
     private static void UpdateEquationNumbers(Word.Document document, XElement paragraph)
@@ -199,6 +256,7 @@ internal static class LatexSelectionConverter
     {
         var message = exception.Kind switch
         {
+            LatexErrorKind.MacroExpansionLimit => "マクロの展開が終わりません（自分自身を呼び出していませんか）。",
             LatexErrorKind.Empty => "変換する LaTeX が選択されていません。",
             LatexErrorKind.UnsupportedCommand => "対応していないコマンドです: " + exception.Detail,
             LatexErrorKind.UnsupportedEnvironment => "対応していない環境です: " + exception.Detail,
@@ -210,9 +268,14 @@ internal static class LatexSelectionConverter
             LatexErrorKind.DisplayRequiresWholeParagraph => "別行立て数式は段落全体を選択してから変換してください。",
             _ => exception.Message,
         };
-        var position = Math.Max(0, Math.Min(exception.Position, source.Length));
+        return message + "\n" + ErrorContext(source, exception.Position);
+    }
+
+    private static string ErrorContext(string source, int errorPosition)
+    {
+        var position = Math.Max(0, Math.Min(errorPosition, source.Length));
         var start = Math.Max(0, position - 20);
-        return message + "\n" + source.Substring(start, position - start) + "⟨ここ⟩"
+        return source.Substring(start, position - start) + "⟨ここ⟩"
             + source.Substring(position, Math.Min(20, source.Length - position));
     }
 

@@ -5,10 +5,22 @@ namespace CorrectEqn.Core;
 
 public static class OmmlConverter
 {
-    public static XElement Convert(LatexInput input)
+    public static XElement Convert(LatexInput input) => Convert(input, LatexMacros.Empty);
+
+    public static XElement Convert(LatexInput input, LatexMacros macros)
     {
         if (input is null) throw new ArgumentNullException(nameof(input));
-        var math = new XElement(Omml.M + "oMath", new LatexParser(input).Parse());
+        if (macros is null) throw new ArgumentNullException(nameof(macros));
+        var (Text, Positions) = macros.Expand(input.Body);
+        XElement math;
+        try
+        {
+            math = new XElement(Omml.M + "oMath", new LatexParser(new LatexInput(Text, input.Mode)).Parse());
+        }
+        catch (LatexConversionException exception)
+        {
+            throw new LatexConversionException(exception.Kind, Positions[exception.Position], exception.Detail);
+        }
         return new XElement(Omml.W + "p", input.Mode == MathMode.Display
             ? new XElement(Omml.M + "oMathPara", math) : math);
     }

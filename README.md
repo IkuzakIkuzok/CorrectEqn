@@ -72,11 +72,33 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Numbering | `\tag{…} \tag*{…} \notag \nonumber` |
 | Ignored | `\displaystyle \textstyle \label{…}` |
 
+## Macros
+
+Use **Insert → LaTeX → マクロ定義** to open `%APPDATA%\CorrectEqn\macros.tex` in Notepad. The button creates
+the UTF-8 file with commented examples if it is missing. Save your definitions; they are read again on every
+conversion, without restarting Word. A missing or empty file leaves conversion unchanged. Definitions apply in
+every document, and converted equations contain the expansion, so they do not depend on the file.
+
+```latex
+\newcommand{\R}{\mathbb{R}}
+\newcommand\abs[1]{\left|#1\right|}
+\DeclareMathOperator{\tr}{tr}
+```
+
+The file accepts whitespace, `%` comments, `\newcommand`, `\renewcommand`, and `\DeclareMathOperator`.
+Command names contain ASCII letters and are case-sensitive. `\newcommand` and `\renewcommand` accept a name
+with or without braces, an optional `*`, and zero arguments or `[1]`–`[9]` arguments referenced as `#1`–`#9`.
+Use `\renewcommand` to replace an existing macro or built-in command; `\newcommand` rejects known names.
+Arguments may be braced groups or single tokens. Nested macros expand too, including inside text and tags;
+expansion is limited to 1000 calls per selection.
+
+Definitions such as `\newcommand` inside a selection are still unsupported. `\def`, `\let`, optional-argument
+defaults, `\DeclareMathOperator*`, and `\newenvironment` are not accepted in the file.
+
 ## Not supported
 
 These are rejected with an error message (「対応していないコマンドです」 or 「対応していない環境です」) unless noted.
 
-- **Macros**: `\newcommand`, `\def`, and any other user-defined command.
 - **Environments**: `array`, `multline`, `eqnarray`, `smallmatrix`, and any environment not listed above.
 - **Commands**: `\eqref`, `\ref`, `\color`, `\boxed`, `\cancel`, `\xrightarrow`, `\not`, `\mathop`, and any command not
   listed above. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced

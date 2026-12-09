@@ -10,8 +10,13 @@ namespace CorrectEqn;
 public sealed class LatexRibbon : Office.IRibbonExtensibility
 {
     private readonly Action convert;
+    private readonly Action editMacros;
 
-    internal LatexRibbon(Action convert) => this.convert = convert;
+    internal LatexRibbon(Action convert, Action editMacros)
+    {
+        this.convert = convert;
+        this.editMacros = editMacros;
+    }
 
     public string GetCustomUI(string ribbonID) => """
         <customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
@@ -19,11 +24,14 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
             <group id="LatexGroup" label="LaTeX" insertAfterMso="GroupInsertSymbols">
               <button id="ConvertLatex" label="LaTeX → 数式" size="large" imageMso="EquationInsertNew"
                 screentip="選択した LaTeX を Word の数式に変換します" onAction="ConvertSelection" />
+              <button id="EditMacros" label="マクロ定義" size="normal"
+                screentip="よく使うコマンドを定義するファイルを開きます" onAction="EditMacros" />
             </group>
           </tab></tabs></ribbon>
         </customUI>
         """;
 
     public void ConvertSelection(Office.IRibbonControl control) => this.convert();
+    public void EditMacros(Office.IRibbonControl control) => this.editMacros();
 }
 #pragma warning restore IDE0060

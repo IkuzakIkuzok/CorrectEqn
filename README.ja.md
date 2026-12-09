@@ -71,11 +71,33 @@ LaTeX の数式を Word の数式に変換する Word アドインです。
 | 式番号 | `\tag{…} \tag*{…} \notag \nonumber` |
 | 無視されるもの | `\displaystyle \textstyle \label{…}` |
 
+## マクロ
+
+**挿入 → LaTeX → マクロ定義** を押すと、`%APPDATA%\CorrectEqn\macros.tex` がメモ帳で開きます。
+ファイルがなければ、コメント付きの例を含む UTF-8 ファイルを作成します。保存した定義は次の変換から反映され、
+Word の再起動は不要です。ファイルがない場合や空の場合は従来どおり変換します。定義はすべての文書で使えます。
+変換後の数式には展開結果が入るため、文書は定義ファイルに依存しません。
+
+```latex
+\newcommand{\R}{\mathbb{R}}
+\newcommand\abs[1]{\left|#1\right|}
+\DeclareMathOperator{\tr}{tr}
+```
+
+ファイルには空白、`%` コメント、`\newcommand`、`\renewcommand`、`\DeclareMathOperator` を書けます。
+名前には半角英字を使い、大文字と小文字は区別します。`\newcommand` と `\renewcommand` は名前の括弧を省略でき、
+`*` 付きも使えます。引数なし、または `[1]`～`[9]` 個の引数を指定し、本文では `#1`～`#9` で参照します。
+既存のマクロや組み込みコマンドを置き換えるには `\renewcommand` を使います。`\newcommand` で既知の名前は定義できません。
+引数は括弧で囲んだグループまたは単一トークンです。テキストやタグの中も含めて入れ子のマクロを展開し、
+1 回の変換で 1000 回を超える展開はエラーになります。
+
+選択範囲内の `\newcommand` などの定義は引き続き未対応です。定義ファイルでも `\def`、`\let`、
+省略可能な引数の既定値、`\DeclareMathOperator*`、`\newenvironment` は使えません。
+
 ## 対応していないもの
 
 特に書いていないものは、「対応していないコマンドです」または「対応していない環境です」というエラーになります。
 
-- **マクロ**: `\newcommand`、`\def` など、ユーザー定義のコマンドすべて
 - **環境**: `array`、`multline`、`eqnarray`、`smallmatrix`、および上の表にない環境
 - **コマンド**: `\eqref`、`\ref`、`\color`、`\boxed`、`\cancel`、`\xrightarrow`、`\not`、`\mathop`、および上の表にないコマンド。
   `\limits` / `\nolimits` を大型演算子以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。

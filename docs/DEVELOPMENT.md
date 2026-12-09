@@ -85,6 +85,7 @@ built add-in's registration), and uninstall the release before building again.
 |---|---|
 | `CorrectEqn.Core/LatexInput.cs` | Public types and `LatexInputReader` (delimiters, inline/display decision) |
 | `CorrectEqn.Core/LatexParser.cs` | Recursive-descent parser that produces OMML elements |
+| `CorrectEqn.Core/LatexMacros.cs` | Immutable macro definitions, token expansion, and original-position mapping |
 | `CorrectEqn.Core/LatexSymbols.cs` | Lookup tables of supported commands, symbols and environments |
 | `CorrectEqn.Core/OmmlConverter.cs` | `OmmlConverter`, OMML helpers, `FlatOpcPackage` for `Range.InsertXML` |
 | `CorrectEqn/LatexRibbon.cs` | Ribbon XML and button callback |
