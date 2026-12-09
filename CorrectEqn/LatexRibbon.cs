@@ -14,7 +14,7 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
     public string GetCustomUI(string ribbonID) => """
         <customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
           <ribbon><tabs><tab idMso="TabInsert">
-            <group id="LatexGroup" label="LaTeX" insertAfterMso="GroupSymbols">
+            <group id="LatexGroup" label="LaTeX" insertAfterMso="GroupInsertSymbols">
               <button id="ConvertLatex" label="LaTeX → 数式" size="large" imageMso="EquationInsertNew"
                 screentip="選択した LaTeX を Word の数式に変換します" onAction="ConvertSelection" />
             </group>
