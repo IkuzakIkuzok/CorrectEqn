@@ -178,9 +178,13 @@ not listed here → `UnsupportedCommand` / `UnsupportedEnvironment`. Characters 
 | `aligned`, `gathered`, `split` (usable in any mode) | `m:eqArr`, one `m:e` per `\\` row |
 | `equation`, `equation*` (Display only) | the body as one equation |
 | `align`, `align*`, `gather`, `gather*` (Display only) | `m:eqArr`, one `m:e` per row |
-| `&` in align-type rows | alignment point: the `m:r` that follows carries `m:rPr/m:aln` |
+| `&` in rows of `align`, `align*`, `aligned`, `split`, `cases` | a run whose text is the literal `&` (`<m:r><m:t>&amp;</m:t></m:r>`), kept in place; `m:aln` is never emitted. Word itself stores eqArr alignment this way and hides the `&`; successive `&`s alternate between alignment points and column gaps as in LaTeX `align` (amended 2026-12-09, see below) |
 | `\\` | row separator inside environments above; elsewhere → `MisplacedToken`. A trailing `\\` before `\end` adds no empty row. |
 | `\tag{…} \tag*{…} \notag \nonumber` | see 3.5 |
+
+> Amendment 2026-12-09 (approved by the human, category 5): the original spec mapped `&` to `m:rPr/m:aln`.
+> Word ignores `m:aln` for eqArr alignment (verified by rendering both forms in Word: `m:aln` rows stay centered,
+> literal `&` runs align). The `&` row above and A27 were changed accordingly.
 
 ### 3.5 Equation numbering
 
@@ -195,7 +199,7 @@ not listed here → `UnsupportedCommand` / `UnsupportedEnvironment`. Characters 
   followed by the number runs, so Word right-aligns the number like an equation numbered by hand in Word.
   Display equations always use `m:eqArr` when any row is numbered (a single-row equation becomes a one-row `m:eqArr`).
 - Verified on 2026-12-09 in the installed Word (invisible COM automation): numbers render right-aligned, per-row numbers
-  work in multi-row `m:eqArr` together with `m:aln`, the fields survive save/reopen, and updating fields renumbers them
+  work in multi-row `m:eqArr` together with `&` alignment, the fields survive save/reopen, and updating fields renumbers them
   in document order.
 
 ### 3.6 Structure
@@ -272,7 +276,7 @@ not listed here → `UnsupportedCommand` / `UnsupportedEnvironment`. Characters 
 | A24 | `\begin{pmatrix}1&2\\3&4\end{pmatrix}` | `m:d` ( ) containing `m:m` with 2 `m:mr` × 2 `m:e`, texts 1,2,3,4 in order | R3 | Automated |
 | A25 | `bmatrix`, `vmatrix`, `Vmatrix`, `matrix` | delimiters `[ ]`, U+007C U+007C, U+2016 U+2016; `matrix` has no `m:d` | R3 | Automated |
 | A26 | `f(x)=\begin{cases}1 & x>0\\0 & \text{otherwise}\end{cases}` | `m:d` begChr `{` empty endChr, containing `m:eqArr` with 2 `m:e` | R3 | Automated |
-| A27 | Display `\begin{align*}a&=b+c\\&=d\end{align*}` | one `m:eqArr` with 2 `m:e`; each row has exactly one `m:r` with `m:aln` | R3 | Automated |
+| A27 | Display `\begin{align*}a&=b+c\\&=d\end{align*}` | one `m:eqArr` with 2 `m:e`; row texts are `a&=b+c` and `&=d` (each row has exactly one `m:t` equal to `&`); no `m:aln` anywhere in the output | R3 | Automated |
 | A28 | Display `\begin{gather*}a\\b\\\end{gather*}` | `m:eqArr` with 2 `m:e` (trailing `\\` ignored) | R3 | Automated |
 | A29 | Inline `\begin{aligned}a&=b\end{aligned}` | allowed: `w:p/m:oMath` containing `m:eqArr` | R3 | Automated |
 | A30 | Display `E=mc^2 \tag{1.2}` | row ends with `#` and text `(1.2)`; no `w:fldSimple`/`w:instrText` | R5 | Automated |
