@@ -209,6 +209,11 @@
     can be found.
   -->
   <ItemGroup>
+    <ProjectReference Include="..\CorrectEqn.Core\CorrectEqn.Core.csproj">
+      <Name>CorrectEqn.Core</Name>
+    </ProjectReference>
+    <Compile Include="LatexRibbon.cs" />
+    <Compile Include="LatexSelectionConverter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>

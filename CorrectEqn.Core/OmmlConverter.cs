@@ -1,0 +1,48 @@
+using System;
+using System.Xml.Linq;
+
+namespace CorrectEqn.Core;
+
+public static class OmmlConverter
+{
+    public static XElement Convert(LatexInput input)
+    {
+        if (input is null) throw new ArgumentNullException(nameof(input));
+        var math = new XElement(Omml.M + "oMath", new LatexParser(input).Parse());
+        return new XElement(Omml.W + "p", input.Mode == MathMode.Display
+            ? new XElement(Omml.M + "oMathPara", math) : math);
+    }
+}
+
+internal static class Omml
+{
+    internal static readonly XNamespace M = "http://schemas.openxmlformats.org/officeDocument/2006/math";
+    internal static readonly XNamespace W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    internal static XElement E(string name, params object?[] content) => new(M + name, content);
+    internal static XElement Val(string name, string value) => E(name, new XAttribute(M + "val", value));
+    internal static XElement Run(string text) => E("r", E("t", new XAttribute(XNamespace.Xml + "space", "preserve"), text));
+    internal static XElement Delimiter(string begin, string end, object content) => E("d",
+        E("dPr", Val("begChr", begin), Val("endChr", end)), E("e", content));
+}
+
+public static class FlatOpcPackage
+{
+    public static string Create(XElement paragraph)
+    {
+        if (paragraph is null) throw new ArgumentNullException(nameof(paragraph));
+        XNamespace pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
+        XNamespace rel = "http://schemas.openxmlformats.org/package/2006/relationships";
+        return new XElement(pkg + "package", new XAttribute(XNamespace.Xmlns + "pkg", pkg),
+            new XElement(pkg + "part", new XAttribute(pkg + "name", "/_rels/.rels"),
+                new XAttribute(pkg + "contentType", "application/vnd.openxmlformats-package.relationships+xml"),
+                new XElement(pkg + "xmlData", new XElement(rel + "Relationships",
+                    new XElement(rel + "Relationship", new XAttribute("Id", "rId1"),
+                        new XAttribute("Type", "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"),
+                        new XAttribute("Target", "word/document.xml"))))),
+            new XElement(pkg + "part", new XAttribute(pkg + "name", "/word/document.xml"),
+                new XAttribute(pkg + "contentType", "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"),
+                new XElement(pkg + "xmlData", new XElement(Omml.W + "document",
+                    new XAttribute(XNamespace.Xmlns + "w", Omml.W), new XAttribute(XNamespace.Xmlns + "m", Omml.M),
+                    new XElement(Omml.W + "body", new XElement(paragraph)))))).ToString(SaveOptions.DisableFormatting);
+    }
+}

@@ -11,6 +11,11 @@ namespace CorrectEqn
 {
     public partial class ThisAddIn
     {
+        protected override Office.IRibbonExtensibility CreateRibbonExtensibilityObject()
+        {
+            return new LatexRibbon(() => LatexSelectionConverter.Convert(this.Application));
+        }
+
         private void ThisAddIn_Startup(object sender, System.EventArgs e)
         {
         }
