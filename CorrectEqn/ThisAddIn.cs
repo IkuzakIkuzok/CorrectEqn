@@ -13,7 +13,7 @@ public partial class ThisAddIn
 {
     protected override Office.IRibbonExtensibility CreateRibbonExtensibilityObject()
     {
-        return new LatexRibbon(() => LatexSelectionConverter.Convert(this.Application), LatexSelectionConverter.EditMacros);
+        return new LatexRibbon(() => LatexSelectionConverter.Convert(this.Application), MacroFile.Edit);
     }
 
     private void ThisAddIn_Startup(object sender, System.EventArgs e)
