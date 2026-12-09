@@ -408,6 +408,36 @@ public sealed class ConversionTests
         Assert.Empty(xml.Descendants(W + "instrText"));
     }
 
+    [Theory] // A33b
+    [InlineData(@"E=mc^2 \tag{1}")]
+    [InlineData(@"a\tag*{X}")]
+    [InlineData(@"\begin{equation}a\end{equation}")]
+    [InlineData(@"\begin{align}a&=b\\&=c\notag\end{align}")]
+    [InlineData(@"\begin{gather}a\notag\\b\end{gather}")]
+    [InlineData(@"\begin{align*}a&=b\tag{1}\end{align*}")]
+    public void NumberedArraysStartWithMaximumDistanceProperty(string source)
+    {
+        var array = One(Convert(source, MathMode.Display), "eqArr");
+        var properties = Assert.Single(array.Elements(M + "eqArrPr"));
+        Assert.Same(properties, array.Elements().First());
+        var maximumDistance = Assert.Single(properties.Elements());
+        Assert.Equal(M + "maxDist", maximumDistance.Name);
+        Assert.Equal("1", (string?)maximumDistance.Attribute(M + "val"));
+    }
+
+    [Theory] // A33b
+    [InlineData(@"\begin{align*}a&=b\end{align*}", MathMode.Display)]
+    [InlineData(@"\begin{aligned}a&=b\end{aligned}", MathMode.Inline)]
+    [InlineData(@"\begin{gather*}a\\b\end{gather*}", MathMode.Display)]
+    [InlineData(@"\begin{split}a&=b\end{split}", MathMode.Inline)]
+    [InlineData(@"\begin{align}a\notag\\b\nonumber\end{align}", MathMode.Display)]
+    [InlineData(@"\begin{gather}a\nonumber\end{gather}", MathMode.Display)]
+    public void UnnumberedArraysHaveNoArrayProperties(string source, MathMode mode)
+    {
+        var array = One(Convert(source, mode), "eqArr");
+        Assert.Empty(array.Descendants(M + "eqArrPr"));
+    }
+
     [Theory] // A34-A41
     [InlineData(@"a \tag{1}", LatexErrorKind.MisplacedToken, null, 2)]
     [InlineData(@"\begin{align}a\end{align}", LatexErrorKind.MisplacedToken, null, 0)]

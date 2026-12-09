@@ -39,7 +39,7 @@ internal sealed class LatexParser(LatexInput input)
         if (this.index == this.source.Length) throw Error(LatexErrorKind.Empty);
         var row = new Row();
         row.Content.AddRange(Sequence(() => this.index == this.source.Length, row));
-        return Numbered(row) ? [E("eqArr", FinishRow(row))] : row.Content;
+        return Numbered(row) ? [EquationArray([row])] : row.Content;
     }
 
     private LatexConversionException Error(LatexErrorKind kind, int? position = null, string? detail = null)
@@ -452,7 +452,7 @@ internal sealed class LatexParser(LatexInput input)
             };
         }
         if (equation && !rows.Any(Numbered)) return rows[0].Content;
-        return [E("eqArr", rows.Select(FinishRow))];
+        return [EquationArray(rows)];
     }
 
     private static XElement Cases(List<XElement> rows)
@@ -473,6 +473,9 @@ internal sealed class LatexParser(LatexInput input)
         var token = Peek();
         return token == @"\end" || (!equation && token == @"\\") || (matrix && token == "&");
     }
+
+    private static XElement EquationArray(List<Row> rows)
+        => E("eqArr", rows.Any(Numbered) ? E("eqArrPr", Val("maxDist", "1")) : null, rows.Select(FinishRow));
 
     private static bool Numbered(Row row) => row.Tag is not null || (row.Automatic && !row.Suppress);
     private static XElement FinishRow(Row row)
