@@ -47,11 +47,11 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Category | Supported |
 |---|---|
 | Letters, digits, symbols | `+ - = < > ( ) [ ] , . ; : ! / ' ''` and the vertical bar (`-` becomes a minus sign, `'` a prime) |
-| Greek | `\alpha` … `\omega`, `\varepsilon \vartheta \varpi \varrho \varsigma \varphi`, `\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Upsilon \Phi \Psi \Omega` (upright) |
-| Binary operators | `\pm \mp \times \div \cdot \ast \circ \bullet \oplus \ominus \otimes \cap \cup \wedge \land \vee \lor \neg \lnot \setminus` |
-| Relations | `\leq \le \geq \ge \neq \ne \approx \equiv \sim \simeq \cong \propto \ll \gg \subset \subseteq \supset \supseteq \in \notin \ni \perp \parallel \mid` |
-| Arrows | `\to \rightarrow \leftarrow \gets \Rightarrow \Leftarrow \Leftrightarrow \leftrightarrow \longrightarrow \longleftarrow \Longrightarrow \Longleftrightarrow \mapsto \implies \iff \uparrow \downarrow` |
-| Other symbols | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots` |
+| Greek | `\alpha` … `\omega`, `\varepsilon \vartheta \varpi \varrho \varsigma \varphi`, `\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Upsilon \Phi \Psi \Omega` (upright); `\varGamma \varDelta \varTheta \varLambda \varXi \varPi \varSigma \varUpsilon \varPhi \varPsi \varOmega` (italic) |
+| Binary operators | `\pm \mp \times \div \cdot \ast \circ \bullet \oplus \ominus \otimes \cap \cup \wedge \land \vee \lor \neg \lnot \setminus`; `\amalg \bigtriangledown \bigtriangleup \dagger \ddagger \odot \oslash \sqcap \sqcup \star \triangleleft \triangleright \uplus \wr \diamond \bigcirc` |
+| Relations | `\leq \le \geq \ge \neq \ne \approx \equiv \sim \simeq \cong \propto \ll \gg \subset \subseteq \supset \supseteq \in \notin \ni \perp \parallel \mid`; `\asymp \bowtie \dashv \doteq \frown \smile \models \prec \preceq \succ \succeq \sqsubseteq \sqsupseteq \vdash \owns` |
+| Arrows | `\to \rightarrow \leftarrow \gets \Rightarrow \Leftarrow \Leftrightarrow \leftrightarrow \longrightarrow \longleftarrow \Longrightarrow \Longleftrightarrow \mapsto \implies \iff \uparrow \downarrow`; `\hookleftarrow \hookrightarrow \leftharpoondown \leftharpoonup \rightharpoondown \rightharpoonup \Longleftarrow \longleftrightarrow \longmapsto \nearrow \nwarrow \searrow \swarrow \Uparrow \Downarrow \updownarrow \Updownarrow \impliedby` |
+| Other symbols | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`; `\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso` |
 | AMS symbols | All `amssymb` symbols except those listed under "Not supported" |
 | Escaped characters | `\{ \} \# \% \& \_ \$`, and backslash + vertical bar (= `\Vert`) |
 | Spacing | `\, \: \; \! \quad \qquad ~`, and backslash + space |
@@ -61,12 +61,12 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Negation | `\not` only where a negated character exists, e.g. `\not=` `\not\in` `\not\subseteq`; others such as `\not\leqslant` are rejected because Word cannot overlay the slash. |
 | Roots | `\sqrt{x}`, `\sqrt[n]{x}` |
 | Scripts | `x^a`, `x_a`, `x_a^b`, and scripts without a base (`{}^{14}C`) |
-| Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits` |
+| Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits`; `\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint` |
 | Functions | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`, `\operatorname{…}` |
 | Functions with limits | `\lim \max \min \sup \inf \liminf \limsup \Pr` (a subscript goes under the name) |
 | Delimiters | `\left … \middle … \right` (growing), `\big \Big \bigg \Bigg` and their `l` / `r` / `m` variants |
-| Delimiter characters | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`, the vertical bar, and backslash + vertical bar |
-| Accents | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check` |
+| Delimiter characters | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`, the vertical bar, and backslash + vertical bar; `\lbrace \rbrace \backslash` |
+| Accents | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`; `\mathring \dddot \ddddot` |
 | Over/under | `\overline \underline \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset` |
 | Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol` |
 | Text | `\text{…} \textrm{…} \mbox{…}` (spaces kept) |
@@ -110,6 +110,7 @@ These are rejected with an error message (「対応していないコマンド�
   listed above. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
   (「この位置には書けない記号・コマンドです」).
 - **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These can be defined in the macro file (e.g. `\newcommand{\shortmid}{\mid}`). The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.
+- **Other excluded symbols**: `\arrowvert` `\Arrowvert` `\bracevert` (no character of their own); `\lgroup` `\rgroup` `\lmoustache` `\rmoustache` (do not stretch in Word); `\ldotp` (plain period); `\smallint` (size variant); `\idotsint` (not one symbol).
 - **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics`.
 - **Sizes**: no size distinction. `\dfrac` and `\tfrac` give the same fraction as `\frac`; `\big` … `\Bigg` give the
   delimiter at normal size (use `\left … \right` for growing delimiters). `\displaystyle` / `\textstyle` are ignored.

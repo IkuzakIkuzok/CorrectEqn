@@ -56,6 +56,17 @@ internal static class LatexSymbols
         ["Phi"] = "Φ",
         ["Psi"] = "Ψ",
         ["Omega"] = "Ω",
+        ["varGamma"] = "Γ",
+        ["varDelta"] = "Δ",
+        ["varTheta"] = "Θ",
+        ["varLambda"] = "Λ",
+        ["varXi"] = "Ξ",
+        ["varPi"] = "Π",
+        ["varSigma"] = "Σ",
+        ["varUpsilon"] = "Υ",
+        ["varPhi"] = "Φ",
+        ["varPsi"] = "Ψ",
+        ["varOmega"] = "Ω",
 
         // Binary operators.
         ["pm"] = "±",
@@ -78,6 +89,22 @@ internal static class LatexSymbols
         ["neg"] = "¬",
         ["lnot"] = "¬",
         ["setminus"] = "\u2216", // SET MINUS
+        ["amalg"] = "⨿",
+        ["bigtriangledown"] = "▽",
+        ["bigtriangleup"] = "△",
+        ["dagger"] = "†",
+        ["ddagger"] = "‡",
+        ["odot"] = "⊙",
+        ["oslash"] = "⊘",
+        ["sqcap"] = "⊓",
+        ["sqcup"] = "⊔",
+        ["star"] = "⋆",
+        ["triangleleft"] = "◁",
+        ["triangleright"] = "▷",
+        ["uplus"] = "⊎",
+        ["wr"] = "≀",
+        ["diamond"] = "⋄",
+        ["bigcirc"] = "◯",
 
         // AMS binary operators.
         ["barwedge"] = "⊼",
@@ -132,6 +159,21 @@ internal static class LatexSymbols
         ["perp"] = "\u27C2", // PERPENDICULAR
         ["parallel"] = "∥",
         ["mid"] = "\u2223", // DIVIDES
+        ["asymp"] = "≍",
+        ["bowtie"] = "⋈",
+        ["dashv"] = "⊣",
+        ["doteq"] = "≐",
+        ["frown"] = "⌢",
+        ["smile"] = "⌣",
+        ["models"] = "⊧",
+        ["prec"] = "≺",
+        ["preceq"] = "⪯",
+        ["succ"] = "≻",
+        ["succeq"] = "⪰",
+        ["sqsubseteq"] = "⊑",
+        ["sqsupseteq"] = "⊒",
+        ["vdash"] = "⊢",
+        ["owns"] = "∋",
 
         // AMS relations.
         ["approxeq"] = "≊",
@@ -289,6 +331,24 @@ internal static class LatexSymbols
         ["iff"] = "⟺",
         ["uparrow"] = "↑",
         ["downarrow"] = "↓",
+        ["hookleftarrow"] = "↩",
+        ["hookrightarrow"] = "↪",
+        ["leftharpoondown"] = "↽",
+        ["leftharpoonup"] = "↼",
+        ["rightharpoondown"] = "⇁",
+        ["rightharpoonup"] = "⇀",
+        ["Longleftarrow"] = "⟸",
+        ["longleftrightarrow"] = "⟷",
+        ["longmapsto"] = "⟼",
+        ["nearrow"] = "↗",
+        ["nwarrow"] = "↖",
+        ["searrow"] = "↘",
+        ["swarrow"] = "↙",
+        ["Uparrow"] = "⇑",
+        ["Downarrow"] = "⇓",
+        ["updownarrow"] = "↕",
+        ["Updownarrow"] = "⇕",
+        ["impliedby"] = "⟸",
 
         // Miscellaneous symbols.
         ["infty"] = "∞",
@@ -310,6 +370,30 @@ internal static class LatexSymbols
         ["cdots"] = "⋯",
         ["vdots"] = "⋮",
         ["ddots"] = "⋱",
+        ["clubsuit"] = "♣",
+        ["diamondsuit"] = "♢",
+        ["heartsuit"] = "♡",
+        ["spadesuit"] = "♠",
+        ["flat"] = "♭",
+        ["natural"] = "♮",
+        ["sharp"] = "♯",
+        ["wp"] = "℘",
+        ["surd"] = "√",
+        ["triangle"] = "△",
+        ["imath"] = "\u0131", // LATIN SMALL LETTER DOTLESS I
+        ["jmath"] = "\u0237", // LATIN SMALL LETTER DOTLESS J
+        ["mathdollar"] = "$",
+        ["mathparagraph"] = "¶",
+        ["mathsection"] = "§",
+        ["mathsterling"] = "£",
+        ["mathellipsis"] = "…",
+        ["cdotp"] = "\u00B7", // MIDDLE DOT
+        ["colon"] = ":",
+        ["dotsb"] = "⋯",
+        ["dotsi"] = "⋯",
+        ["dotsm"] = "⋯",
+        ["dotsc"] = "…",
+        ["dotso"] = "…",
 
         // AMS miscellaneous symbols.
         ["backprime"] = "\u2035", // REVERSED PRIME
@@ -358,6 +442,9 @@ internal static class LatexSymbols
         ["vert"] = "\u007C", // VERTICAL LINE
         ["Vert"] = "\u2016", // DOUBLE VERTICAL LINE
         ["|"] = "\u2016", // DOUBLE VERTICAL LINE (\| is \Vert)
+        ["lbrace"] = "{",
+        ["rbrace"] = "}",
+        ["backslash"] = "\\",
 
         // AMS delimiters.
         ["llcorner"] = "⌞",
@@ -388,6 +475,12 @@ internal static class LatexSymbols
         ["bigcap"] = "⋂",
         ["bigoplus"] = "⨁",
         ["bigotimes"] = "⨂",
+        ["bigodot"] = "⨀",
+        ["bigsqcup"] = "⨆",
+        ["biguplus"] = "⨄",
+        ["bigvee"] = "⋁",
+        ["bigwedge"] = "⋀",
+        ["iiiint"] = "⨌",
     };
 
     // Values are combining marks, so all of them are escapes.
@@ -405,6 +498,9 @@ internal static class LatexSymbols
         ["grave"] = "\u0300", // COMBINING GRAVE ACCENT
         ["breve"] = "\u0306", // COMBINING BREVE
         ["check"] = "\u030C", // COMBINING CARON
+        ["mathring"] = "\u030A", // COMBINING RING ABOVE
+        ["dddot"] = "\u20DB", // COMBINING THREE DOTS ABOVE
+        ["ddddot"] = "\u20DC", // COMBINING FOUR DOTS ABOVE
     };
 
     internal static readonly HashSet<string> UppercaseGreek = new(StringComparer.Ordinal)
@@ -442,6 +538,7 @@ internal static class LatexSymbols
     {
         "{", "}", "langle", "rangle", "lfloor", "rfloor", "lceil", "rceil",
         "lvert", "rvert", "lVert", "rVert", "vert", "Vert", "|",
+        "lbrace", "rbrace", "backslash",
 
         // AMS delimiters.
         "llcorner", "lrcorner", "ulcorner", "urcorner",
@@ -455,6 +552,12 @@ internal static class LatexSymbols
         "to", "rightarrow", "leftarrow", "gets", "Rightarrow", "Leftarrow", "Leftrightarrow", "leftrightarrow",
         "longrightarrow", "longleftarrow", "Longrightarrow", "Longleftrightarrow", "mapsto", "implies", "iff",
         "uparrow", "downarrow",
+        "asymp", "bowtie", "dashv", "doteq", "frown", "smile",
+        "models", "prec", "preceq", "succ", "succeq", "sqsubseteq",
+        "sqsupseteq", "vdash", "owns", "hookleftarrow", "hookrightarrow", "leftharpoondown",
+        "leftharpoonup", "rightharpoondown", "rightharpoonup", "Longleftarrow", "longleftrightarrow", "longmapsto",
+        "nearrow", "nwarrow", "searrow", "swarrow", "Uparrow", "Downarrow",
+        "updownarrow", "Updownarrow", "impliedby",
 
         // AMS relations.
         "approxeq", "backepsilon", "backsim", "backsimeq", "because", "between",
@@ -494,6 +597,10 @@ internal static class LatexSymbols
         '∥',
         '\u2223', // DIVIDES
         '→', '←', '⇒', '⇐', '⇔', '↔', '⟶', '⟵', '⟹', '⟺', '↦', '↑', '↓',
+        '≍', '⋈', '⊣', '≐', '⌢', '⌣', '⊧', '≺', '⪯', '≻',
+        '⪰', '⊑', '⊒', '⊢', '↩', '↪', '↽', '↼', '⇁', '⇀',
+        '⟸', '⟷', '⟼', '↗', '↖', '↘', '↙', '⇑', '⇓', '↕',
+        '⇕',
 
         // AMS relations.
         '≊', '϶', '∽', '⋍', '∵', '≬', '◀', '▶', '≎', '≏', '≗', '↺',
