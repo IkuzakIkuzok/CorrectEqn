@@ -411,9 +411,9 @@ internal sealed class LatexParser(LatexInput input)
         var name = RawGroup(@"\begin");
         if (!LatexSymbols.Environments.Contains(name)) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
         if (this.mode == MathMode.Inline && LatexSymbols.DisplayEnvironments.Contains(name)) throw Error(LatexErrorKind.MisplacedToken, position);
-        var matrix = name.EndsWith("matrix", StringComparison.Ordinal);
+        var matrix = name == "cases" || name.EndsWith("matrix", StringComparison.Ordinal);
         var equation = name is "equation" or "equation*";
-        var alignment = name is "align" or "align*" or "aligned" or "split" or "cases";
+        var alignment = name is "align" or "align*" or "aligned" or "split";
         var automatic = name is "equation" or "align" or "gather";
         var rows = new List<Row>();
         var matrixRows = new List<XElement>();
@@ -439,6 +439,7 @@ internal sealed class LatexParser(LatexInput input)
         if (RawGroup(@"\end") != name) throw Error(LatexErrorKind.UnbalancedGroup);
         if (matrix)
         {
+            if (name == "cases") return [Cases(matrixRows)];
             var result = E("m", matrixRows);
             return name switch
             {
@@ -451,8 +452,20 @@ internal sealed class LatexParser(LatexInput input)
             };
         }
         if (equation && !rows.Any(Numbered)) return rows[0].Content;
-        var array = E("eqArr", rows.Select(FinishRow));
-        return [name == "cases" ? Delimiter("{", "", array) : array];
+        return [E("eqArr", rows.Select(FinishRow))];
+    }
+
+    private static XElement Cases(List<XElement> rows)
+    {
+        var columns = rows.Max(row => row.Elements(M + "e").Count());
+        foreach (var row in rows)
+        {
+            var missing = columns - row.Elements(M + "e").Count();
+            for (var i = 0; i < missing; i++) row.Add(E("e"));
+        }
+        var properties = E("mPr", E("mcs", E("mc", E("mcPr", Val("count", columns.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+            Val("mcJc", "left")))));
+        return Delimiter("{", "", E("m", properties, rows));
     }
 
     private bool EnvironmentEntryEnd(bool equation, bool matrix)

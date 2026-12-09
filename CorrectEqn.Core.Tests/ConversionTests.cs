@@ -268,16 +268,46 @@ public sealed class ConversionTests
         else { Value(One(xml, "d"), "begChr", begin); Value(One(xml, "d"), "endChr", end!); }
     }
 
-    [Fact] // A26
-    public void CasesUseOpenBraceAndAlignedRows()
+    [Theory] // A26
+    [InlineData(MathMode.Inline)]
+    [InlineData(MathMode.Display)]
+    public void CasesUseOpenBraceAndLeftAlignedMatrix(MathMode mode)
     {
-        var xml = Convert(@"f(x)=\begin{cases}1 & x>0\\0 & \text{otherwise}\end{cases}");
+        var xml = Convert(@"f(x)=\begin{cases}1 & x>0\\0 & \text{otherwise}\end{cases}", mode);
         var delimiter = One(xml, "d");
         Value(delimiter, "begChr", "{");
         Value(delimiter, "endChr", "");
-        var rows = One(delimiter, "eqArr").Elements(M + "e").ToArray();
-        Assert.Equal(["1&x>0", "0&otherwise"], rows.Select(Text));
-        Assert.All(rows, row => Assert.Single(row.Descendants(M + "t"), text => text.Value == "&"));
+        var matrix = Assert.Single(Assert.Single(delimiter.Elements(M + "e")).Elements());
+        Assert.Equal(M + "m", matrix.Name);
+        var rows = matrix.Elements(M + "mr").ToArray();
+        Assert.Equal(2, rows.Length);
+        Assert.Equal(["1", "x>0"], rows[0].Elements(M + "e").Select(Text));
+        Assert.Equal(["0", "otherwise"], rows[1].Elements(M + "e").Select(Text));
+        var properties = matrix.Element(M + "mPr")!.Element(M + "mcs")!.Element(M + "mc")!.Element(M + "mcPr")!;
+        Value(properties, "count", "2");
+        Value(properties, "mcJc", "left");
+        Assert.Empty(xml.Descendants(M + "eqArr"));
+        Assert.DoesNotContain(xml.Descendants(M + "t"), text => text.Value == "&");
+        Assert.Empty(xml.Descendants(M + "aln"));
+    }
+
+    [Theory] // A26
+    [InlineData(@"a\\b&c", "a", "", "b", "c")]
+    [InlineData(@"a&b\\c", "a", "b", "c", "")]
+    [InlineData(@"a\\b&c\\", "a", "", "b", "c")]
+    public void CasesPadRowsToWidestRow(string body, string first, string second, string third, string fourth)
+    {
+        var xml = Convert(@"\begin{cases}" + body + @"\end{cases}");
+        var rows = One(xml, "m").Elements(M + "mr").ToArray();
+        Assert.Equal(2, rows.Length);
+        Assert.All(rows, row => Assert.Equal(2, row.Elements(M + "e").Count()));
+        var cells = rows.SelectMany(row => row.Elements(M + "e")).ToArray();
+        Assert.Equal([first, second, third, fourth], cells.Select(Text));
+        Assert.All(cells.Where(cell => Text(cell) == ""), cell => Assert.Empty(cell.Nodes()));
+        Value(One(xml, "mcPr"), "count", "2");
+        Value(One(xml, "mcPr"), "mcJc", "left");
+        Assert.Empty(xml.Descendants(M + "eqArr"));
+        Assert.DoesNotContain(xml.Descendants(M + "t"), text => text.Value == "&");
         Assert.Empty(xml.Descendants(M + "aln"));
     }
 
@@ -313,7 +343,6 @@ public sealed class ConversionTests
     [InlineData("align*")]
     [InlineData("aligned")]
     [InlineData("split")]
-    [InlineData("cases")]
     public void AlignmentRunsPreservePositionsAndSeparateNumbers(string environment)
     {
         var xml = Convert(@"\begin{" + environment + @"}&12&34&&56&\end{" + environment + "}", MathMode.Display);

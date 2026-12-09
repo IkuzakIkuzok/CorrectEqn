@@ -10,3 +10,4 @@
 - [Codex] Extracted parser helpers while preserving evaluation order.
 - [Codex] Cached uppercase Greek names in a shared set to avoid repeated allocations.
 - [Codex] Emit alignment runs directly in the sequence parser (preserves position and prevents numeric merging).
+- [Codex] Reused matrix cell parsing with a private cases-formatting helper (preserves other environments).
