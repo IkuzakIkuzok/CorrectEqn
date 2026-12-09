@@ -1,0 +1,116 @@
+# CorrectEqn
+
+A Word add-in that converts LaTeX math into native Word equations.
+
+Select LaTeX text in a document, press **Insert → LaTeX → 「LaTeX → 数式」**, and the selection is replaced by a
+Word equation (OMML). The result is an ordinary Word equation: the document does not depend on CorrectEqn, and anyone
+can open and edit it later with Word's own equation editor.
+
+## Usage
+
+1. Type the LaTeX in the document, e.g. `$\frac{a}{b}$` or `\begin{align} x &= 1 \end{align}`.
+2. Select it.
+3. Press 「LaTeX → 数式」 on the Insert tab.
+
+One conversion is one undo step (「LaTeX → 数式」 in Word's undo list). On an error, a message shows the reason and the
+place in the input (`⟨ここ⟩`), and the document is left unchanged.
+
+### Inline and display equations
+
+| Selection | Result |
+|---|---|
+| `$…$`, `\(…\)` | Inline equation |
+| `$$…$$`, `\[…\]` | Display equation |
+| `\begin{equation}…\end{equation}` (also `equation*`, `align`, `align*`, `gather`, `gather*`) | Display equation |
+| No delimiters, whole paragraph selected | Display equation |
+| No delimiters, part of a paragraph selected | Inline equation |
+
+A display equation occupies its own paragraph, so it must be converted by selecting the whole paragraph (or
+paragraphs). The paragraph's style and formatting are kept.
+
+### Equation numbers
+
+- Rows of `equation`, `align` and `gather` are numbered automatically; `\notag` / `\nonumber` suppress the number
+  of a row. Starred environments are not numbered.
+- `\tag{X}` gives `(X)`; `\tag*{X}` gives `X`. Both work in any display equation.
+- Numbers are placed at the right margin, as in equations numbered in Word itself.
+- Automatic numbers are Word `SEQ Equation` fields. They are renumbered in document order after every conversion.
+  After moving or deleting equations by hand, update them with Word's field update (select all, then F9).
+
+## Supported LaTeX
+
+Whitespace between tokens is ignored, and `%` starts a comment. Characters follow the mapping of the `unicode-math`
+package. Other characters (e.g. `α`, `→`, Japanese text) are passed through as they are.
+
+| Category | Supported |
+|---|---|
+| Letters, digits, symbols | `+ - = < > ( ) [ ] , . ; : ! / \| ' ''` (`-` becomes a minus sign, `'` a prime) |
+| Greek | `\alpha` … `\omega`, `\varepsilon \vartheta \varpi \varrho \varsigma \varphi`, `\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Upsilon \Phi \Psi \Omega` (upright) |
+| Binary operators | `\pm \mp \times \div \cdot \ast \circ \bullet \oplus \ominus \otimes \cap \cup \wedge \land \vee \lor \neg \lnot \setminus` |
+| Relations | `\leq \le \geq \ge \neq \ne \approx \equiv \sim \simeq \cong \propto \ll \gg \subset \subseteq \supset \supseteq \in \notin \ni \perp \parallel \mid` |
+| Arrows | `\to \rightarrow \leftarrow \gets \Rightarrow \Leftarrow \Leftrightarrow \leftrightarrow \longrightarrow \longleftarrow \Longrightarrow \Longleftrightarrow \mapsto \implies \iff \uparrow \downarrow` |
+| Other symbols | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots` |
+| Escaped characters | `\{ \} \# \% \& \_ \$` |
+| Spacing | `\, \: \; \! \quad \qquad \␣ ~` |
+| Fractions | `\frac \dfrac \tfrac \binom` |
+| Roots | `\sqrt{x}`, `\sqrt[n]{x}` |
+| Scripts | `x^a`, `x_a`, `x_a^b`, and scripts without a base (`{}^{14}C`) |
+| Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits` |
+| Functions | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`, `\operatorname{…}` |
+| Functions with limits | `\lim \max \min \sup \inf \liminf \limsup \Pr` (a subscript goes under the name) |
+| Delimiters | `\left … \middle … \right` (growing), `\big \Big \bigg \Bigg` and their `l` / `r` / `m` variants |
+| Delimiter characters | `( ) [ ] / \| . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert \|` |
+| Accents | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check` |
+| Over/under | `\overline \underline \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset` |
+| Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol` |
+| Text | `\text{…} \textrm{…} \mbox{…}` (spaces kept) |
+| Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
+| Cases | `cases` (left-aligned columns, growing brace) |
+| Multi-line | `align align* gather gather* equation equation*` (display only); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
+| Numbering | `\tag{…} \tag*{…} \notag \nonumber` |
+| Ignored | `\displaystyle \textstyle \label{…}` |
+
+## Not supported
+
+These are rejected with an error message (「対応していないコマンドです」 or 「対応していない環境です」) unless noted.
+
+- **Macros**: `\newcommand`, `\def`, and any other user-defined command.
+- **Environments**: `array`, `multline`, `eqnarray`, `smallmatrix`, and any environment not listed above.
+- **Commands**: `\eqref`, `\ref`, `\color`, `\boxed`, `\cancel`, `\xrightarrow`, `\not`, `\mathop`, `\limits` outside
+  large operators, and any command not listed above.
+- **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics`, `amssymb` symbols not listed above.
+- **Sizes**: no size distinction. `\dfrac` and `\tfrac` give the same fraction as `\frac`; `\big` … `\Bigg` give the
+  delimiter at normal size (use `\left … \right` for growing delimiters). `\displaystyle` / `\textstyle` are ignored.
+- **References**: `\label` is accepted and ignored; there are no cross-references to equation numbers.
+- **More than one equation per selection**: `$a$ and $b$` is not split into two equations; convert each one separately.
+- **Selections with non-text content**: equations, fields, tables and shapes cannot be part of the selection.
+- **Whole-document conversion**: there is no command that finds and converts every `$…$` in a document.
+- **Reverse conversion**: Word equation → LaTeX is not supported, and the original LaTeX is not kept in the document.
+  Keep the source elsewhere if you need it.
+
+## Requirements
+
+- Windows, Word 2013 or later (desktop, 32- or 64-bit)
+- .NET Framework 4.7.2 and the Visual Studio 2010 Tools for Office Runtime (VSTO runtime)
+
+## Building
+
+- Visual Studio 2026 with the *Office/SharePoint development* workload.
+- The add-in manifest must be signed. Create a certificate in the CorrectEqn project's **Properties → Signing**
+  (a test certificate is enough for local use). Certificate files (`*.pfx`) are not committed.
+- Building the solution registers the add-in for the current user, so Word loads it at the next start.
+
+```sh
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release
+dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
+```
+
+## Project layout
+
+| Project | Contents |
+|---|---|
+| `CorrectEqn.Core` | LaTeX parser and OMML generator (no Office dependency) |
+| `CorrectEqn.Core.Tests` | xUnit tests for the converter |
+| `CorrectEqn` | VSTO Word add-in: ribbon button, selection handling, insertion, undo, equation-number update |
+
+Development workflow and specs: `CLAUDE.md`, `AGENTS.md`, `.agents/tasks/`.
