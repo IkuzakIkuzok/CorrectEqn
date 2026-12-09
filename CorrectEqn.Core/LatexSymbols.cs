@@ -247,4 +247,33 @@ internal static class LatexSymbols
         "longrightarrow", "longleftarrow", "Longrightarrow", "Longleftrightarrow", "mapsto", "implies", "iff",
         "uparrow", "downarrow",
     };
+
+    // Relation and arrow characters typed directly instead of as commands; like the commands in Relations,
+    // they end the operand of an n-ary operator.
+    internal static readonly HashSet<char> RelationCharacters =
+    [
+        '≤', '≥', '≠', '≈', '≡',
+        '\u223C', // TILDE OPERATOR
+        '≃', '≅', '∝', '≪', '≫',
+        '⊂', '⊆', '⊃', '⊇', '∈', '∉', '∋',
+        '\u27C2', // PERPENDICULAR
+        '∥',
+        '\u2223', // DIVIDES
+        '→', '←', '⇒', '⇐', '⇔', '↔', '⟶', '⟵', '⟹', '⟺', '↦', '↑', '↓',
+    ];
+
+    // Delimiters written as a single ASCII character (after \left, \right, \middle or \big...).
+    internal static readonly HashSet<char> SimpleDelimiters =
+    [
+        '(', ')', '[', ']', '/',
+        '\u007C', // VERTICAL LINE
+    ];
+
+    internal static readonly HashSet<string> SizedDelimiterCommands = new(StringComparer.Ordinal)
+    {
+        "big", "bigl", "bigr", "bigm",
+        "Big", "Bigl", "Bigr", "Bigm",
+        "bigg", "biggl", "biggr", "biggm",
+        "Bigg", "Biggl", "Biggr", "Biggm",
+    };
 }

@@ -13,6 +13,12 @@ internal sealed class LatexParser(LatexInput input)
     private readonly MathMode mode = input.Mode;
     private int index;
 
+    // The token at peekedIndex, cached so that repeated Peek() calls at one position create no new strings.
+    // peekedCommand is the token without its backslash, or null when the token is not a command.
+    private int peekedIndex = -1;
+    private string peekedToken = "";
+    private string? peekedCommand;
+
     private sealed class Row
     {
         internal readonly List<XElement> Content = [];
@@ -62,16 +68,39 @@ internal sealed class LatexParser(LatexInput input)
     private string Peek()
     {
         Skip();
-        if (this.index == this.source.Length) return "";
-        if (this.source[this.index] != '\\') return this.source[this.index].ToString();
+        if (this.index != this.peekedIndex) ReadToken();
+        return this.peekedToken;
+    }
+
+    // The command name of the next token (without the backslash), or null when it is not a command.
+    private string? PeekCommand()
+    {
+        Peek();
+        return this.peekedCommand;
+    }
+
+    private void ReadToken()
+    {
+        this.peekedIndex = this.index;
+        this.peekedCommand = null;
+        if (this.index == this.source.Length)
+        {
+            this.peekedToken = "";
+            return;
+        }
+        if (this.source[this.index] != '\\')
+        {
+            this.peekedToken = this.source[this.index].ToString();
+            return;
+        }
         var end = this.index + 1;
-        if (end == this.source.Length) return @"\";
-        if (IsLetter(this.source[end]))
+        if (end < this.source.Length && IsLetter(this.source[end]))
         {
             while (end < this.source.Length && IsLetter(this.source[end])) end++;
         }
-        else end++;
-        return this.source.Substring(this.index, end - this.index);
+        else if (end < this.source.Length) end++;
+        this.peekedToken = this.source.Substring(this.index, end - this.index);
+        this.peekedCommand = end == this.index + 1 ? "" : this.source.Substring(this.index + 1, end - this.index - 1);
     }
 
     private static bool IsLetter(char c) => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z';
@@ -141,14 +170,14 @@ internal sealed class LatexParser(LatexInput input)
     private List<XElement> Primary()
     {
         var token = Peek();
+        var command = PeekCommand();
         var position = this.index;
         if (token is "^" or "_") return [];
         Take();
         if (token == "{") return Group();
         if (token is "}" or @"\end" or @"\right" or @"\middle") throw Error(LatexErrorKind.UnbalancedGroup, position);
         if (token is "&" or @"\\" or "$" or "#" or "") throw Error(LatexErrorKind.MisplacedToken, position);
-        if (!token.StartsWith(@"\", StringComparison.Ordinal)) return [Character(token)];
-        var command = token.Substring(1);
+        if (command is null) return [Character(token)];
         if (LatexSymbols.Characters.TryGetValue(command, out var character)) return [Symbol(command, character)];
         if (LatexSymbols.Nary.TryGetValue(command, out character)) return [Nary(command, character)];
         if (LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command) || command == "operatorname")
@@ -279,9 +308,7 @@ internal sealed class LatexParser(LatexInput input)
 
     private List<XElement> SizedDelimiter(string command, string token, int position)
     {
-        var size = command.Length > 0 && command[command.Length - 1] is 'l' or 'r' or 'm'
-            ? command.Substring(0, command.Length - 1) : command;
-        if (size is "big" or "Big" or "bigg" or "Bigg") return [Run(ReadDelimiter())];
+        if (LatexSymbols.SizedDelimiterCommands.Contains(command)) return [Run(ReadDelimiter())];
         throw Error(LatexErrorKind.UnsupportedCommand, position, token);
     }
 
@@ -349,8 +376,8 @@ internal sealed class LatexParser(LatexInput input)
         var token = Peek();
         return token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle" or @"\tag" or @"\notag" or @"\nonumber"
             or "+" or "-" or "−" or "=" or "<" or ">" or "]"
-            || (token.StartsWith(@"\", StringComparison.Ordinal) && LatexSymbols.Relations.Contains(token.Substring(1)))
-            || (token.Length == 1 && "≤≥≠≈≡∼≃≅∝≪≫⊂⊆⊃⊇∈∉∋⟂∥∣→←⇒⇐⇔↔⟶⟵⟹⟺↦↑↓".Contains(token));
+            || (PeekCommand() is string command && LatexSymbols.Relations.Contains(command))
+            || (token.Length == 1 && LatexSymbols.RelationCharacters.Contains(token[0]));
     }
 
     private XElement Nary(string command, string character)
@@ -380,14 +407,12 @@ internal sealed class LatexParser(LatexInput input)
     private string ReadDelimiter()
     {
         var token = Peek();
+        var command = PeekCommand();
         var position = this.index;
         Take();
         if (token == ".") return "";
-        if (token.Length == 1 && "()[]/|".Contains(token)) return token;
-        if (token.StartsWith(@"\", StringComparison.Ordinal) && LatexSymbols.Delimiters.Contains(token.Substring(1)))
-        {
-            return LatexSymbols.Characters[token.Substring(1)];
-        }
+        if (token.Length == 1 && LatexSymbols.SimpleDelimiters.Contains(token[0])) return token;
+        if (command is not null && LatexSymbols.Delimiters.Contains(command)) return LatexSymbols.Characters[command];
         throw Error(LatexErrorKind.InvalidDelimiter, position);
     }
 

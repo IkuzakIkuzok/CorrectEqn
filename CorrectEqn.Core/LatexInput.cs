@@ -33,16 +33,34 @@ public sealed class LatexConversionException : Exception
 
 public static class LatexInputReader
 {
+    // Math delimiters around the selection, tried in order ("$$" before "$").
+    private static readonly (string Start, string End, MathMode Mode)[] MathDelimiters =
+    [
+        ("$$", "$$", MathMode.Display),
+        (@"\[", @"\]", MathMode.Display),
+        (@"\(", @"\)", MathMode.Inline),
+        ("$", "$", MathMode.Inline),
+    ];
+
+    // Environments that make an undelimited selection a display equation.
+    private static readonly (string Begin, string End)[] DisplayEnvironments =
+    [
+        (@"\begin{equation}", @"\end{equation}"),
+        (@"\begin{equation*}", @"\end{equation*}"),
+        (@"\begin{align}", @"\end{align}"),
+        (@"\begin{align*}", @"\end{align*}"),
+        (@"\begin{gather}", @"\end{gather}"),
+        (@"\begin{gather*}", @"\end{gather*}"),
+    ];
+
     public static LatexInput Read(string selectedText, bool coversWholeParagraphs)
     {
         if (selectedText is null) throw new ArgumentNullException(nameof(selectedText));
         var body = selectedText.Trim();
         var offset = selectedText.Length - selectedText.TrimStart().Length;
         var mode = coversWholeParagraphs ? MathMode.Display : MathMode.Inline;
-        var pairs = new[] { ("$$", "$$", MathMode.Display), (@"\[", @"\]", MathMode.Display),
-            (@"\(", @"\)", MathMode.Inline), ("$", "$", MathMode.Inline) };
         var delimited = false;
-        foreach (var (start, end, pairMode) in pairs)
+        foreach (var (start, end, pairMode) in MathDelimiters)
         {
             if (body.Length < start.Length + end.Length || !body.StartsWith(start, StringComparison.Ordinal)
                 || !body.EndsWith(end, StringComparison.Ordinal)) continue;
@@ -54,9 +72,8 @@ public static class LatexInputReader
         }
         if (!delimited)
         {
-            foreach (var environment in new[] { "equation", "equation*", "align", "align*", "gather", "gather*" })
-                if (body.StartsWith(@"\begin{" + environment + "}", StringComparison.Ordinal)
-                    && body.EndsWith(@"\end{" + environment + "}", StringComparison.Ordinal)) mode = MathMode.Display;
+            foreach (var (begin, end) in DisplayEnvironments)
+                if (body.StartsWith(begin, StringComparison.Ordinal) && body.EndsWith(end, StringComparison.Ordinal)) mode = MathMode.Display;
         }
         if (string.IsNullOrWhiteSpace(body)) throw new LatexConversionException(LatexErrorKind.Empty, offset);
         if (mode == MathMode.Display && !coversWholeParagraphs)
