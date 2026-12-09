@@ -93,24 +93,6 @@ LaTeX の数式を Word の数式に変換する Word アドインです。
 - Windows、Word 2013 以降（デスクトップ版、32 ビット / 64 ビット）
 - .NET Framework 4.7.2 と Visual Studio 2010 Tools for Office Runtime（VSTO ランタイム）
 
-## ビルド
+## インストール
 
-- Visual Studio 2026 と「Office/SharePoint 開発」ワークロードが必要です。
-- アドインのマニフェストには署名が必要です。CorrectEqn プロジェクトの **プロパティ → 署名** で証明書を作成してください
-  （手元で使うだけならテスト証明書で十分です）。証明書ファイル（`*.pfx`）はリポジトリに入れません。
-- ソリューションをビルドすると現在のユーザーにアドインが登録され、次に Word を起動したときに読み込まれます。
-
-```sh
-MSBuild CorrectEqn.slnx -restore -p:Configuration=Release
-dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
-```
-
-## プロジェクト構成
-
-| プロジェクト | 内容 |
-|---|---|
-| `CorrectEqn.Core` | LaTeX の解析と OMML の生成（Office に依存しない） |
-| `CorrectEqn.Core.Tests` | 変換処理の xUnit テスト |
-| `CorrectEqn` | VSTO の Word アドイン（リボンのボタン、選択範囲の処理、挿入、元に戻す、式番号の更新） |
-
-開発の進め方と仕様書: `CLAUDE.md`、`AGENTS.md`、`.agents/tasks/`
+インストーラーはまだありません。[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)（英語）の手順でソースからビルドしてください。ビルドすると、現在のユーザーにアドインが登録されます。

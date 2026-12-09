@@ -96,24 +96,6 @@ These are rejected with an error message (「対応していないコマンド�
 - Windows, Word 2013 or later (desktop, 32- or 64-bit)
 - .NET Framework 4.7.2 and the Visual Studio 2010 Tools for Office Runtime (VSTO runtime)
 
-## Building
+## Installing
 
-- Visual Studio 2026 with the *Office/SharePoint development* workload.
-- The add-in manifest must be signed. Create a certificate in the CorrectEqn project's **Properties → Signing**
-  (a test certificate is enough for local use). Certificate files (`*.pfx`) are not committed.
-- Building the solution registers the add-in for the current user, so Word loads it at the next start.
-
-```sh
-MSBuild CorrectEqn.slnx -restore -p:Configuration=Release
-dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
-```
-
-## Project layout
-
-| Project | Contents |
-|---|---|
-| `CorrectEqn.Core` | LaTeX parser and OMML generator (no Office dependency) |
-| `CorrectEqn.Core.Tests` | xUnit tests for the converter |
-| `CorrectEqn` | VSTO Word add-in: ribbon button, selection handling, insertion, undo, equation-number update |
-
-Development workflow and specs: `CLAUDE.md`, `AGENTS.md`, `.agents/tasks/`.
+There is no installer yet. Build the add-in from source as described in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md); the build registers it for the current user.
