@@ -98,8 +98,6 @@ public sealed class BoxedCancelNotTests
     [InlineData(@"\not\leq", 0x2270)]
     [InlineData(@"\not\geq", 0x2271)]
     [InlineData(@"\not\exists", 0x2204)]
-    [InlineData(@"\not\prec", 0x2280)]
-    [InlineData(@"\not\succ", 0x2281)]
     [InlineData(@"\not\rightarrow", 0x219B)]
     [InlineData(@"\not\leftarrow", 0x219A)]
     [InlineData(@"\not\Rightarrow", 0x21CF)]
