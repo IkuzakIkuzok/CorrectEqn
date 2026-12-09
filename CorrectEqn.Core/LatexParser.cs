@@ -284,15 +284,16 @@ internal sealed class LatexParser(LatexInput input)
     {
         var token = Peek();
         if (token is "" or "}") throw Error(LatexErrorKind.MissingArgument, detail: @"\not");
+        // The operand as written: a typed character (both halves of a surrogate pair) or one command token.
+        var operand = char.IsHighSurrogate(token[0]) && this.index + 1 < this.source.Length
+            ? this.source.Substring(this.index, 2) : token;
         var command = PeekCommand();
-        var character = token;
-        if (command is not null) LatexSymbols.Characters.TryGetValue(command, out character);
-        if (char.IsHighSurrogate(token[0])) character = this.source.Substring(this.index, 2);
-        var detail = this.source.Substring(position, this.index + (character?.Length == 2 && command is null ? 2 : token.Length) - position);
-        // COMBINING LONG SOLIDUS OVERLAY: emit only a precomposed negated character.
+        var character = command is null ? operand : LatexSymbols.Characters.TryGetValue(command, out var symbol) ? symbol : null;
+        // U+0338 COMBINING LONG SOLIDUS OVERLAY. Word does not overlay it, so only a precomposed character is accepted.
         var negated = character is null ? "" : (character + "\u0338").Normalize(NormalizationForm.FormC);
-        if (negated.Length != 1) throw Error(LatexErrorKind.UnsupportedCommand, position, detail);
-        Take();
+        if (negated.Length != 1)
+            throw Error(LatexErrorKind.UnsupportedCommand, position, this.source.Substring(position, this.index + operand.Length - position));
+        this.index += operand.Length;
         return [Run(negated)];
     }
 

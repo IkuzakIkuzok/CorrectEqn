@@ -95,7 +95,7 @@ No change.
 | A2 | `\cancel{x}`, `\bcancel{x}`, `\xcancel{x}` | `m:borderBox` with the four `hide*` = 1 and exactly the strikes of 3.2 | R2 | Automated |
 | A3 | `\cancel{\frac{a}{b}}`, `a+\boxed{\sqrt{x}}+b` | struck/boxed content contains the `m:f` / `m:rad`; the runs before/after stay outside | R1, R2 | Automated |
 | A4 | `\boxed` alone, `{\xcancel}` | `MissingArgument`, Detail the command | 3.2 | Automated |
-| A5 | `\not=`, `\not<`, `\not>`, `\not\in`, `\not\ni`, `\not\subset`, `\not\supset`, `\not\subseteq`, `\not\supseteq`, `\not\equiv`, `\not\sim`, `\not\simeq`, `\not\approx`, `\not\cong`, `\not\mid`, `\not\parallel`, `\not\leq`, `\not\geq`, `\not\exists`, `\not\prec`, `\not\succ`, `\not\rightarrow`, `\not\leftarrow`, `\not\Rightarrow`, `\not\Leftarrow`, `\not\Leftrightarrow`, `\not\leftrightarrow`, `\not ∈`, `\not \in` | one run each: ≠ ≮ ≯ ∉ ∌ ⊄ ⊅ ⊈ ⊉ ≢ ≁ ≄ ≉ ≇ ∤ ∦ ≰ ≱ ∄ ⊀ ⊁ ↛ ↚ ⇏ ⇍ ⇎ ↮ ∉ ∉ | R3 | Automated |
+| A5 | `\not=`, `\not<`, `\not>`, `\not\in`, `\not\ni`, `\not\subset`, `\not\supset`, `\not\subseteq`, `\not\supseteq`, `\not\equiv`, `\not\sim`, `\not\simeq`, `\not\approx`, `\not\cong`, `\not\mid`, `\not\parallel`, `\not\leq`, `\not\geq`, `\not\exists`, `\not\rightarrow`, `\not\leftarrow`, `\not\Rightarrow`, `\not\Leftarrow`, `\not\Leftrightarrow`, `\not\leftrightarrow`, `\not ∈`, `\not \in` | one run each: ≠ ≮ ≯ ∉ ∌ ⊄ ⊅ ⊈ ⊉ ≢ ≁ ≄ ≉ ≇ ∤ ∦ ≰ ≱ ∄ ↛ ↚ ⇏ ⇍ ⇎ ↮ ∉ ∉ | R3 | Automated |
 | A6 | `a\not=b` | three runs `a`, `≠`, `b` (same XML as `a\neq b`) | R3 | Automated |
 | A7 | `\sum_i a_i \not= b` | operand of `m:nary` is `a_i` only; `≠` and `b` follow | R3 | Automated |
 | A8 | `x\not\leqslant y`, `\not a`, `\not{=}`, `\not\frac12` | `UnsupportedCommand` at position of `\not` (1 / 0 / 0 / 0), Detail `\not\leqslant` / `\not a` / `\not{` / `\not\frac` | R4 | Automated |
@@ -113,6 +113,12 @@ dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 ```
 
 Plus A11 by Claude, A12 by hand.
+
+## Amendment (2026-12-10, approved by the human)
+
+- A5 no longer includes `\not\prec` and `\not\succ`: `\prec` and `\succ` are not supported symbols, so by
+  3.2 `\not\prec` is `UnsupportedCommand` (the original A5 contradicted 3.2). Missing base LaTeX symbols are a
+  separate task.
 
 ## 9. Open questions
 
