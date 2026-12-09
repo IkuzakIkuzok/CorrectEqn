@@ -206,9 +206,14 @@ not listed here → `UnsupportedCommand` / `UnsupportedEnvironment`. Characters 
 - Placement: Word's own equation-number layout: inside `m:eqArr`, each numbered row's `m:e` ends with a run `#`
   followed by the number runs, so Word right-aligns the number like an equation numbered by hand in Word.
   Display equations always use `m:eqArr` when any row is numbered (a single-row equation becomes a one-row `m:eqArr`).
-- Verified on 2026-12-09 in the installed Word (invisible COM automation): numbers render right-aligned, per-row numbers
-  work in multi-row `m:eqArr` together with `&` alignment, the fields survive save/reopen, and updating fields renumbers them
-  in document order.
+- An `m:eqArr` that contains at least one numbered row starts with `<m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr>`
+  (as Word writes for its own numbered equations); without it a healthy Word places the number right after the content
+  instead of at the right margin. An `m:eqArr` without numbered rows (`align*`, `aligned`, `gather*`, `split`, ...) gets
+  no `m:eqArrPr` (third amendment 2026-12-09, approved by the human, category 5).
+- Verified on 2026-12-09 in a reinstalled (healthy) Word (invisible COM automation): with `m:maxDist` the numbers render
+  at the right margin for `\tag`, `equation`, `gather` and `align` with `&` alignment, the fields survive save/reopen,
+  and updating fields renumbers them in document order. (The first verification ran on a malfunctioning Word and wrongly
+  showed right-aligned numbers without `m:maxDist`.)
 
 ### 3.6 Structure
 
@@ -291,6 +296,7 @@ not listed here → `UnsupportedCommand` / `UnsupportedEnvironment`. Characters 
 | A31 | Display `\begin{equation}a\end{equation}` | one-row `m:eqArr`; after `#`: `(`, then the five field runs of 3.5 in order (fldChar begin, instrText containing `SEQ Equation`, separate, result, end), then `)` | R5 | Automated |
 | A32 | Display `\begin{align}a\\b\notag\\c\tag*{★}\end{align}` | row 1: SEQ field; row 2: no `#`; row 3: `#` + text `★` without parentheses or field | R5 | Automated |
 | A33 | Display `\begin{equation*}a\end{equation*}` and `\[a\]` | no `#`, no field | R5 | Automated |
+| A33b | Display `E=mc^2 \tag{1}`, `\begin{equation}a\end{equation}`, `\begin{align}a&=b\\&=c\notag\end{align}`; and `\begin{align*}a&=b\end{align*}`, inline `\begin{aligned}a&=b\end{aligned}`, `\begin{gather*}a\\b\end{gather*}` | the first three: the `m:eqArr` has `m:eqArrPr/m:maxDist` with `m:val="1"` as its first child; the last three: no `m:eqArrPr` | R5 | Automated |
 | A34 | Inline `a \tag{1}`; Inline `\begin{align}a\end{align}` | `MisplacedToken` | 3.5 / 3.3 | Automated |
 | A35 | `\foo{x}` | `UnsupportedCommand`, Detail `\foo`, Position 0 | R6 | Automated |
 | A36 | `\begin{array}{cc}a\end{array}` | `UnsupportedEnvironment`, Detail `array` | R6 | Automated |
