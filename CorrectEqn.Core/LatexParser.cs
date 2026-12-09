@@ -85,7 +85,6 @@ internal sealed class LatexParser(LatexInput input)
     private List<XElement> Sequence(Func<bool> stop, Row? row = null, bool alignment = false)
     {
         var result = new List<XElement>();
-        var alignNext = false;
         while (true)
         {
             var token = Peek();
@@ -94,7 +93,7 @@ internal sealed class LatexParser(LatexInput input)
             if (token == "&" && alignment)
             {
                 Take();
-                alignNext = true;
+                result.Add(Run("&"));
                 continue;
             }
             if (token is @"\tag" or @"\notag" or @"\nonumber")
@@ -114,15 +113,6 @@ internal sealed class LatexParser(LatexInput input)
                 continue;
             }
             var nodes = Atom();
-            if (alignNext)
-            {
-                var run = nodes.SelectMany(n => n.DescendantsAndSelf(M + "r")).FirstOrDefault();
-                if (run is not null)
-                {
-                    Properties(run).Add(E("aln"));
-                    alignNext = false;
-                }
-            }
             // Numeric atoms remain single-token command arguments, but adjacent numeric
             // runs in a sequence are combined for Word's number editing behavior.
             foreach (var node in nodes)

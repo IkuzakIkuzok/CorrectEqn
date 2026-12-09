@@ -271,21 +271,25 @@ public sealed class ConversionTests
     [Fact] // A26
     public void CasesUseOpenBraceAndAlignedRows()
     {
-        var delimiter = One(Convert(@"f(x)=\begin{cases}1 & x>0\\0 & \text{otherwise}\end{cases}"), "d");
+        var xml = Convert(@"f(x)=\begin{cases}1 & x>0\\0 & \text{otherwise}\end{cases}");
+        var delimiter = One(xml, "d");
         Value(delimiter, "begChr", "{");
         Value(delimiter, "endChr", "");
         var rows = One(delimiter, "eqArr").Elements(M + "e").ToArray();
-        Assert.Equal(["1x>0", "0otherwise"], rows.Select(Text));
-        Assert.All(rows, row => Assert.Single(row.Descendants(M + "aln")));
+        Assert.Equal(["1&x>0", "0&otherwise"], rows.Select(Text));
+        Assert.All(rows, row => Assert.Single(row.Descendants(M + "t"), text => text.Value == "&"));
+        Assert.Empty(xml.Descendants(M + "aln"));
     }
 
     [Fact] // A27
     public void AlignHasOneAlignmentRunPerRow()
     {
-        var rows = One(Convert(@"\begin{align*}a&=b+c\\&=d\end{align*}", MathMode.Display), "eqArr").Elements(M + "e").ToArray();
+        var xml = Convert(@"\begin{align*}a&=b+c\\&=d\end{align*}", MathMode.Display);
+        var rows = One(xml, "eqArr").Elements(M + "e").ToArray();
         Assert.Equal(2, rows.Length);
-        Assert.Equal(["a=b+c", "=d"], rows.Select(Text));
-        Assert.All(rows, row => Assert.Single(row.Descendants(M + "r"), r => r.Element(M + "rPr")?.Element(M + "aln") is not null));
+        Assert.Equal(["a&=b+c", "&=d"], rows.Select(Text));
+        Assert.All(rows, row => Assert.Single(row.Descendants(M + "t"), text => text.Value == "&"));
+        Assert.Empty(xml.Descendants(M + "aln"));
     }
 
     [Fact] // A28
@@ -299,8 +303,29 @@ public sealed class ConversionTests
     public void AlignedWorksInline()
     {
         var math = Convert(@"\begin{aligned}a&=b\end{aligned}").Element(M + "oMath")!;
-        Assert.Equal("a=b", Text(One(math, "eqArr")));
-        Assert.Single(math.Descendants(M + "aln"));
+        Assert.Equal("a&=b", Text(One(math, "eqArr")));
+        Assert.Single(math.Descendants(M + "t"), text => text.Value == "&");
+        Assert.Empty(math.Descendants(M + "aln"));
+    }
+
+    [Theory]
+    [InlineData("align")]
+    [InlineData("align*")]
+    [InlineData("aligned")]
+    [InlineData("split")]
+    [InlineData("cases")]
+    public void AlignmentRunsPreservePositionsAndSeparateNumbers(string environment)
+    {
+        var xml = Convert(@"\begin{" + environment + @"}&12&34&&56&\end{" + environment + "}", MathMode.Display);
+        var row = Assert.Single(One(xml, "eqArr").Elements(M + "e"));
+        var content = row.Elements().TakeWhile(run => Text(run) != "#").ToArray();
+        Assert.Equal(["&", "12", "&", "34", "&", "&", "56", "&"], content.Select(Text));
+        Assert.All(content, run =>
+        {
+            Assert.Equal(M + "r", run.Name);
+            Assert.Equal(M + "t", Assert.Single(run.Elements()).Name);
+        });
+        Assert.Empty(xml.Descendants(M + "aln"));
     }
 
     [Fact] // A30

@@ -9,3 +9,4 @@
 - [Codex] Encapsulated insertion and rollback state in a private class to simplify conversion flow.
 - [Codex] Extracted parser helpers while preserving evaluation order.
 - [Codex] Cached uppercase Greek names in a shared set to avoid repeated allocations.
+- [Codex] Emit alignment runs directly in the sequence parser (preserves position and prevents numeric merging).
