@@ -106,6 +106,12 @@ These are rejected with an error message (「対応していないコマンド�
 Administrator rights are not needed unless .NET Framework 4.7.2 or the VSTO runtime is missing; `setup.exe` then
 installs them first. The installer keeps its files in `%LOCALAPPDATA%\CorrectEqn`.
 
+**If installation fails** with "the certificate is not trusted, or the application is not in a trusted location":
+Windows marks files downloaded from the internet, and Office refuses such an add-in signed with a self-signed
+certificate. `install.cmd` removes the mark from its copy, but the `install.cmd` of release 1.0.0 does not. Right-click
+the zip → Properties → General → check **Unblock** → OK, extract it again, and run `install.cmd` again.
+If Windows asks whether to run `install.cmd` itself, choose **Run**.
+
 **Updating**: do the same with the newer zip. It upgrades the installed version; there is no need to uninstall first,
 and the zip may be extracted to a different folder.
 

@@ -55,6 +55,8 @@ gh release create v1.2.0 artifacts/CorrectEqn-1.2.0.zip
 How the installer works: ClickOnce upgrades an add-in only from the location it was first installed from.
 `install.cmd` (source: `tools/install.cmd`) therefore copies `app/` to `%LOCALAPPDATA%\CorrectEqn\app` and runs
 `setup.exe` from there, so every release is installed from the same place wherever the zip was extracted.
+It also removes the mark of the web (`Zone.Identifier`) from that copy: Office treats a marked add-in as coming
+from the internet zone and refuses a self-signed one without even asking (`robocopy` copies the mark along).
 Keep `install.cmd` ASCII-only: `cmd.exe` misreads batch files with multi-byte text when the code page is UTF-8.
 
 Signing certificate:

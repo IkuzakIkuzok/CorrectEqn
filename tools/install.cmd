@@ -18,6 +18,11 @@ set "COPY_EXIT=%ERRORLEVEL%"
 rem robocopy exit codes 0-7 mean success.
 if %COPY_EXIT% GEQ 8 goto copy_failed
 
+rem Files extracted from a downloaded zip carry the mark of the web (Zone.Identifier). Office treats such an add-in
+rem as coming from the internet zone and refuses a self-signed one without asking, so remove the mark from the copy.
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ChildItem -LiteralPath $env:TARGET -Recurse -File | Unblock-File"
+if errorlevel 1 goto unblock_failed
+
 echo Starting setup. If asked whether to install from an unknown publisher, choose Install.
 start "" /wait "%TARGET%\setup.exe"
 set "SETUP_EXIT=%ERRORLEVEL%"
@@ -34,6 +39,11 @@ goto end
 
 :copy_failed
 echo Copying the installation files failed (robocopy exit code %COPY_EXIT%).
+goto end
+
+:unblock_failed
+echo Removing the download mark from the installation files failed.
+echo Unblock the zip file (Properties, General tab, Unblock), extract it again, and run install.cmd again.
 goto end
 
 :setup_failed
