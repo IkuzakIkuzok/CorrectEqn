@@ -13,54 +13,21 @@ internal static class LatexSelectionConverter
     internal static void Convert(Word.Application application)
     {
         var context = "";
-        var recordOpen = false;
-        var insertionAttempted = false;
-        string originalXml = null;
-        Word.Range story = null;
-        Word.Document document = null;
-        var start = 0;
-        var end = 0;
+        InsertionState insertion = null;
         try
         {
             var range = application.Selection.Range.Duplicate;
-            if (!IsPlainText(range)) { ShowError("文字列のみを選択してください。"); return; }
-            document = range.Document;
-            start = range.Start;
-            end = range.End;
-            context = range.Text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
-            var input = LatexInputReader.Read(context, CoversWholeParagraphs(range));
-            context = input.Body;
-            var paragraph = OmmlConverter.Convert(input);
+            if (!IsPlainText(range))
+            {
+                ShowError("文字列のみを選択してください。");
+                return;
+            }
+            var paragraph = ReadEquation(range, ref context);
             var package = FlatOpcPackage.Create(paragraph);
-            XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-            var hasNumbers = paragraph.Descendants(w + "instrText").Any();
-            var first = range.Paragraphs[1];
-            var style = first.get_Style();
-            var format = first.Format.Duplicate;
-            var paragraphCount = document.Paragraphs.Count;
-            story = range.Duplicate;
-            story.Expand(Word.WdUnits.wdStory);
-            originalXml = story.WordOpenXML;
-            application.UndoRecord.StartCustomRecord("LaTeX → 数式");
-            recordOpen = true;
-            insertionAttempted = true;
-            range.InsertXML(package);
-            if (document.Paragraphs.Count > paragraphCount)
-            {
-                var mark = document.Range(start, start).Paragraphs[1].Range.End - 1;
-                document.Range(mark, mark + 1).Delete();
-            }
-            var restored = document.Range(start, start).Paragraphs[1];
-            restored.set_Style(style);
-            restored.Format = format;
-            if (hasNumbers)
-            {
-                foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
-                    if (field.Type == Word.WdFieldType.wdFieldSequence
-                        && Regex.IsMatch(field.Code.Text, @"^\s*SEQ\s+Equation(?=\s|$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)) field.Update();
-            }
-            application.UndoRecord.EndCustomRecord();
-            recordOpen = false;
+            insertion = new InsertionState(range);
+            insertion.Insert(application, range, package);
+            UpdateEquationNumbers(insertion.Document, paragraph);
+            insertion.EndRecord(application);
         }
         catch (LatexConversionException exception)
         {
@@ -68,33 +35,132 @@ internal static class LatexSelectionConverter
         }
         catch (Exception exception)
         {
-            try
-            {
-                if (recordOpen) { application.UndoRecord.EndCustomRecord(); recordOpen = false; }
-                // InsertXML can throw either before or after changing Word. Do not undo
-                // a previous user action if this custom record made no changes.
-                if (insertionAttempted && story.WordOpenXML != originalXml)
-                {
-                    object count = 1;
-                    document.Undo(ref count);
-                    document.Range(start, end).Select();
-                }
-            }
-            catch (Exception rollbackException)
-            {
-                ShowError("変換中に予期しないエラーが発生しました。\n" + exception.Message + "\n" + rollbackException.Message);
-                return;
-            }
-            ShowError("変換中に予期しないエラーが発生しました。\n" + exception.Message);
+            ReportInsertionFailure(application, insertion, exception);
         }
         finally
         {
-            if (recordOpen)
+            CloseRecord(application, insertion);
+        }
+    }
+
+    private static XElement ReadEquation(Word.Range range, ref string context)
+    {
+        context = range.Text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
+        var input = LatexInputReader.Read(context, CoversWholeParagraphs(range));
+        context = input.Body;
+        return OmmlConverter.Convert(input);
+    }
+
+    private static void UpdateEquationNumbers(Word.Document document, XElement paragraph)
+    {
+        XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+        if (!paragraph.Descendants(w + "instrText").Any()) return;
+        foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
+        {
+            if (field.Type == Word.WdFieldType.wdFieldSequence
+                && Regex.IsMatch(field.Code.Text, @"^\s*SEQ\s+Equation(?=\s|$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
             {
-                try { application.UndoRecord.EndCustomRecord(); }
-                catch (Exception exception) { ShowError("変換中に予期しないエラーが発生しました。\n" + exception.Message); }
+                field.Update();
             }
         }
+    }
+
+    private static void ReportInsertionFailure(Word.Application application, InsertionState insertion, Exception exception)
+    {
+        var message = "変換中に予期しないエラーが発生しました。\n" + exception.Message;
+        try
+        {
+            insertion?.Rollback(application);
+        }
+        catch (Exception rollbackException)
+        {
+            message += "\n" + rollbackException.Message;
+        }
+        ShowError(message);
+    }
+
+    private static void CloseRecord(Word.Application application, InsertionState insertion)
+    {
+        try
+        {
+            insertion?.EndRecord(application);
+        }
+        catch (Exception exception)
+        {
+            ShowError("変換中に予期しないエラーが発生しました。\n" + exception.Message);
+        }
+    }
+
+    private sealed class InsertionState
+    {
+        private readonly int start;
+        private readonly int end;
+        private readonly string selectedText;
+        private readonly Word.Range story;
+        private readonly int storyEnd;
+        private readonly object style;
+        private readonly Word.ParagraphFormat format;
+        private readonly int paragraphCount;
+        private bool recordOpen;
+        private bool insertionAttempted;
+
+        internal Word.Document Document { get; }
+
+        internal InsertionState(Word.Range range)
+        {
+            this.Document = range.Document;
+            this.start = range.Start;
+            this.end = range.End;
+            this.selectedText = range.Text;
+            this.story = this.Document.StoryRanges[Word.WdStoryType.wdMainTextStory];
+            this.storyEnd = this.story.End;
+            var first = range.Paragraphs[1];
+            this.style = first.get_Style();
+            this.format = first.Format.Duplicate;
+            this.paragraphCount = this.Document.Paragraphs.Count;
+        }
+
+        internal void Insert(Word.Application application, Word.Range range, string package)
+        {
+            application.UndoRecord.StartCustomRecord("LaTeX → 数式");
+            this.recordOpen = true;
+            this.insertionAttempted = true;
+            range.InsertXML(package);
+            RestoreParagraph();
+        }
+
+        private void RestoreParagraph()
+        {
+            if (this.Document.Paragraphs.Count > this.paragraphCount)
+            {
+                var mark = this.Document.Range(this.start, this.start).Paragraphs[1].Range.End - 1;
+                this.Document.Range(mark, mark + 1).Delete();
+            }
+            var restored = this.Document.Range(this.start, this.start).Paragraphs[1];
+            restored.set_Style(this.style);
+            restored.Format = this.format;
+        }
+
+        internal void EndRecord(Word.Application application)
+        {
+            if (!this.recordOpen) return;
+            application.UndoRecord.EndCustomRecord();
+            this.recordOpen = false;
+        }
+
+        internal void Rollback(Word.Application application)
+        {
+            EndRecord(application);
+            // InsertXML can throw either before or after changing Word. Do not undo
+            // a previous user action if this custom record made no changes.
+            if (!this.insertionAttempted || !HasChanges()) return;
+            object count = 1;
+            this.Document.Undo(ref count);
+            this.Document.Range(this.start, this.end).Select();
+        }
+
+        private bool HasChanges() => this.story.End != this.storyEnd
+            || this.Document.Range(this.start, this.end).Text != this.selectedText;
     }
 
     private static bool IsPlainText(Word.Range range)
@@ -106,14 +172,14 @@ internal static class LatexSelectionConverter
         if (xml.Descendants(w + "body").Descendants().Any(element => element.Name == w + "drawing"
             || element.Name == w + "pict" || element.Name == w + "object")) return false;
         // Word's range collections can omit a field or table when only part of it is
-        // selected. Inspect its enclosing story as well, using range intersection.
-        var story = range.Duplicate;
-        story.Expand(Word.WdUnits.wdStory);
-        foreach (Word.Field field in story.Fields)
+        // selected. Inspect its enclosing paragraphs as well, using range intersection.
+        var paragraphs = range.Duplicate;
+        paragraphs.Expand(Word.WdUnits.wdParagraph);
+        foreach (Word.Field field in paragraphs.Fields)
             if (field.Code.Start - 1 < range.End && field.Result.End + 1 > range.Start) return false;
-        foreach (Word.Table table in story.Tables)
+        foreach (Word.Table table in paragraphs.Tables)
             if (table.Range.Start < range.End && table.Range.End > range.Start) return false;
-        foreach (Word.OMath math in story.OMaths)
+        foreach (Word.OMath math in paragraphs.OMaths)
             if (math.Range.Start < range.End && math.Range.End > range.Start) return false;
         return range.Text is not null;
     }

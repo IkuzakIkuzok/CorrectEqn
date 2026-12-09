@@ -28,7 +28,11 @@ internal sealed class LatexParser(LatexInput input)
         for (var i = 0; i < this.source.Length; i++)
         {
             var c = this.source[i];
-            if (char.IsHighSurrogate(c) && i + 1 < this.source.Length && char.IsLowSurrogate(this.source[i + 1])) { i++; continue; }
+            if (char.IsHighSurrogate(c) && i + 1 < this.source.Length && char.IsLowSurrogate(this.source[i + 1]))
+            {
+                i++;
+                continue;
+            }
             if (!XmlConvert.IsXmlChar(c)) throw Error(LatexErrorKind.MisplacedToken, i);
         }
         Skip();
@@ -45,7 +49,11 @@ internal sealed class LatexParser(LatexInput input)
     {
         while (this.index < this.source.Length)
         {
-            if (char.IsWhiteSpace(this.source[this.index])) { this.index++; continue; }
+            if (char.IsWhiteSpace(this.source[this.index]))
+            {
+                this.index++;
+                continue;
+            }
             if (this.source[this.index] != '%') break;
             while (this.index < this.source.Length && this.source[this.index] != '\n') this.index++;
         }
@@ -58,13 +66,21 @@ internal sealed class LatexParser(LatexInput input)
         if (this.source[this.index] != '\\') return this.source[this.index].ToString();
         var end = this.index + 1;
         if (end == this.source.Length) return @"\";
-        if (IsLetter(this.source[end])) while (end < this.source.Length && IsLetter(this.source[end])) end++;
+        if (IsLetter(this.source[end]))
+        {
+            while (end < this.source.Length && IsLetter(this.source[end])) end++;
+        }
         else end++;
         return this.source.Substring(this.index, end - this.index);
     }
 
     private static bool IsLetter(char c) => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z';
-    private string Take() { var token = Peek(); this.index += token.Length; return token; }
+    private string Take()
+    {
+        var token = Peek();
+        this.index += token.Length;
+        return token;
+    }
 
     private List<XElement> Sequence(Func<bool> stop, Row? row = null, bool alignment = false)
     {
@@ -75,7 +91,12 @@ internal sealed class LatexParser(LatexInput input)
             var token = Peek();
             if (stop()) break;
             if (token.Length == 0) throw Error(LatexErrorKind.UnbalancedGroup);
-            if (token == "&" && alignment) { Take(); alignNext = true; continue; }
+            if (token == "&" && alignment)
+            {
+                Take();
+                alignNext = true;
+                continue;
+            }
             if (token is @"\tag" or @"\notag" or @"\nonumber")
             {
                 var position = this.index;
@@ -96,7 +117,11 @@ internal sealed class LatexParser(LatexInput input)
             if (alignNext)
             {
                 var run = nodes.SelectMany(n => n.DescendantsAndSelf(M + "r")).FirstOrDefault();
-                if (run is not null) { Properties(run).Add(E("aln")); alignNext = false; }
+                if (run is not null)
+                {
+                    Properties(run).Add(E("aln"));
+                    alignNext = false;
+                }
             }
             // Numeric atoms remain single-token command arguments, but adjacent numeric
             // runs in a sequence are combined for Word's number editing behavior.
@@ -129,85 +154,145 @@ internal sealed class LatexParser(LatexInput input)
         var position = this.index;
         if (token is "^" or "_") return [];
         Take();
-        if (token == "{")
-        {
-            var content = Sequence(() => Peek() == "}");
-            Take();
-            return content;
-        }
+        if (token == "{") return Group();
         if (token is "}" or @"\end" or @"\right" or @"\middle") throw Error(LatexErrorKind.UnbalancedGroup, position);
         if (token is "&" or @"\\" or "$" or "#" or "") throw Error(LatexErrorKind.MisplacedToken, position);
-        if (!token.StartsWith(@"\", StringComparison.Ordinal))
-        {
-            if (char.IsHighSurrogate(token[0])) { token += this.source[this.index++]; }
-            if (token == "'" && Peek() == "'") { Take(); token = "″"; }
-            return [Run(token switch { "-" => "−", "*" => "∗", "'" => "′", "~" => "\u00a0", _ => token })];
-        }
+        if (!token.StartsWith(@"\", StringComparison.Ordinal)) return [Character(token)];
         var command = token.Substring(1);
-        if (LatexSymbols.Characters.TryGetValue(command, out var character))
-        {
-            var run = Run(character);
-            if ("Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi Psi Omega".Split(' ').Contains(command)) Properties(run).Add(Val("sty", "p"));
-            return [run];
-        }
+        if (LatexSymbols.Characters.TryGetValue(command, out var character)) return [Symbol(command, character)];
         if (LatexSymbols.Nary.TryGetValue(command, out character)) return [Nary(command, character)];
         if (LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command) || command == "operatorname")
             return [Function(command)];
         if (LatexSymbols.Accents.TryGetValue(command, out character))
             return [E("acc", E("accPr", Val("chr", character)), E("e", Argument(token)))];
-        switch (command)
+        return command switch
         {
-            case ",": return [Run("\u2009")];
-            case ":": return [Run("\u205f")];
-            case ";": return [Run("\u2004")];
-            case "!": case "displaystyle": case "textstyle": return [];
-            case "quad": return [Run("\u2003")];
-            case "qquad": return [Run("\u2003\u2003")];
-            case " ": return [Run(" ")];
-            case "label": RawGroup(token); return [];
-            case "text": case "textrm": case "mbox":
-                var text = Run(RawGroup(token));
-                Properties(text).Add(E("nor"));
-                return [text];
-            case "frac": case "dfrac": case "tfrac": case "binom":
-                var fraction = E("f", command == "binom" ? E("fPr", Val("type", "noBar")) : null,
-                    E("num", Argument(token)), E("den", Argument(token)));
-                return [command == "binom" ? Delimiter("(", ")", fraction) : fraction];
-            case "sqrt":
-                List<XElement>? degree = null;
-                if (Peek() == "[") { Take(); degree = Sequence(() => Peek() == "]"); Take(); }
-                return [E("rad", E("radPr", Val("degHide", degree is null ? "1" : "0")), E("deg", degree), E("e", Argument(token)))];
-            case "left": return [LeftRight()];
-            case "begin": return Environment(position);
-            case "overline": case "underline":
-                return [E("bar", E("barPr", Val("pos", command == "overline" ? "top" : "bot")), E("e", Argument(token)))];
-            case "overbrace": case "underbrace":
-                var upper = command == "overbrace";
-                var group = E("groupChr", E("groupChrPr", Val("chr", upper ? "⏞" : "⏟"), Val("pos", upper ? "top" : "bot"), Val("vertJc", upper ? "bot" : "top")), E("e", Argument(token)));
-                if (Peek() == (upper ? "^" : "_")) { Take(); group = E(upper ? "limUpp" : "limLow", E("e", group), E("lim", Argument(token))); }
-                return [group];
-            case "overset": case "stackrel": case "underset":
-                var label = Argument(token);
-                return [E(command == "underset" ? "limLow" : "limUpp", E("e", Argument(token)), E("lim", label))];
-            case "mathrm": case "mathit": case "mathbf": case "mathsf": case "mathtt": case "mathbb": case "mathcal": case "mathfrak": case "boldsymbol":
-                var styled = Argument(token);
-                var script = command switch { "mathsf" => "sans-serif", "mathtt" => "monospace", "mathbb" => "double-struck", "mathcal" => "script", "mathfrak" => "fraktur", _ => null };
-                var style = command switch { "mathrm" => "p", "mathit" => "i", "mathbf" => "b", "boldsymbol" => "bi", _ => null };
-                foreach (var run in styled.SelectMany(n => n.DescendantsAndSelf(M + "r")))
-                {
-                    var properties = Properties(run);
-                    if (script is not null && properties.Element(M + "scr") is null) properties.AddFirst(Val("scr", script));
-                    if (style is not null && properties.Element(M + "sty") is null) properties.Add(Val("sty", style));
-                }
-                return styled;
-            case "tag": case "notag": case "nonumber": case "limits": case "nolimits":
-                throw Error(LatexErrorKind.MisplacedToken, position);
-            default:
-                var size = command.Length > 0 && command[command.Length - 1] is 'l' or 'r' or 'm'
-                    ? command.Substring(0, command.Length - 1) : command;
-                if (size is "big" or "Big" or "bigg" or "Bigg") return [Run(ReadDelimiter())];
-                throw Error(LatexErrorKind.UnsupportedCommand, position, token);
+            "," => [Run("\u2009")],
+            ":" => [Run("\u205f")],
+            ";" => [Run("\u2004")],
+            "!" or "displaystyle" or "textstyle" => [],
+            "quad" => [Run("\u2003")],
+            "qquad" => [Run("\u2003\u2003")],
+            " " => [Run(" ")],
+            "label" => IgnoreLabel(token),
+            "text" or "textrm" or "mbox" => Text(token),
+            "frac" or "dfrac" or "tfrac" or "binom" => Fraction(command, token),
+            "sqrt" => Radical(token),
+            "left" => [LeftRight()],
+            "begin" => Environment(position),
+            "overline" or "underline" => [E("bar", E("barPr", Val("pos", command == "overline" ? "top" : "bot")), E("e", Argument(token)))],
+            "overbrace" or "underbrace" => Brace(command, token),
+            "overset" or "stackrel" or "underset" => Overset(command, token),
+            "mathrm" or "mathit" or "mathbf" or "mathsf" or "mathtt" or "mathbb" or "mathcal" or "mathfrak" or "boldsymbol" => Font(command, token),
+            "tag" or "notag" or "nonumber" or "limits" or "nolimits" => throw Error(LatexErrorKind.MisplacedToken, position),
+            _ => SizedDelimiter(command, token, position),
+        };
+    }
+
+    private List<XElement> IgnoreLabel(string token)
+    {
+        RawGroup(token);
+        return [];
+    }
+
+    private List<XElement> Group()
+    {
+        var content = Sequence(() => Peek() == "}");
+        Take();
+        return content;
+    }
+
+    private XElement Character(string token)
+    {
+        if (char.IsHighSurrogate(token[0])) token += this.source[this.index++];
+        if (token == "'" && Peek() == "'")
+        {
+            Take();
+            token = "\u2033";
         }
+        return Run(token switch { "-" => "\u2212", "*" => "\u2217", "'" => "\u2032", "~" => "\u00a0", _ => token });
+    }
+
+    private static XElement Symbol(string command, string character)
+    {
+        var run = Run(character);
+        if (LatexSymbols.UppercaseGreek.Contains(command)) Properties(run).Add(Val("sty", "p"));
+        return run;
+    }
+
+    private List<XElement> Text(string token)
+    {
+        var text = Run(RawGroup(token));
+        Properties(text).Add(E("nor"));
+        return [text];
+    }
+
+    private List<XElement> Fraction(string command, string token)
+    {
+        var fraction = E("f", command == "binom" ? E("fPr", Val("type", "noBar")) : null,
+            E("num", Argument(token)), E("den", Argument(token)));
+        return [command == "binom" ? Delimiter("(", ")", fraction) : fraction];
+    }
+
+    private List<XElement> Radical(string token)
+    {
+        List<XElement>? degree = null;
+        if (Peek() == "[")
+        {
+            Take();
+            degree = Sequence(() => Peek() == "]");
+            Take();
+        }
+        return [E("rad", E("radPr", Val("degHide", degree is null ? "1" : "0")), E("deg", degree), E("e", Argument(token)))];
+    }
+
+    private List<XElement> Brace(string command, string token)
+    {
+        var upper = command == "overbrace";
+        var group = E("groupChr", E("groupChrPr", Val("chr", upper ? "⏞" : "⏟"),
+            Val("pos", upper ? "top" : "bot"), Val("vertJc", upper ? "bot" : "top")), E("e", Argument(token)));
+        if (Peek() == (upper ? "^" : "_"))
+        {
+            Take();
+            group = E(upper ? "limUpp" : "limLow", E("e", group), E("lim", Argument(token)));
+        }
+        return [group];
+    }
+
+    private List<XElement> Overset(string command, string token)
+    {
+        var label = Argument(token);
+        return [E(command == "underset" ? "limLow" : "limUpp", E("e", Argument(token)), E("lim", label))];
+    }
+
+    private List<XElement> Font(string command, string token)
+    {
+        var styled = Argument(token);
+        var script = command switch
+        {
+            "mathsf" => "sans-serif",
+            "mathtt" => "monospace",
+            "mathbb" => "double-struck",
+            "mathcal" => "script",
+            "mathfrak" => "fraktur",
+            _ => null,
+        };
+        var style = command switch { "mathrm" => "p", "mathit" => "i", "mathbf" => "b", "boldsymbol" => "bi", _ => null };
+        foreach (var run in styled.SelectMany(n => n.DescendantsAndSelf(M + "r")))
+        {
+            var properties = Properties(run);
+            if (script is not null && properties.Element(M + "scr") is null) properties.AddFirst(Val("scr", script));
+            if (style is not null && properties.Element(M + "sty") is null) properties.Add(Val("sty", style));
+        }
+        return styled;
+    }
+
+    private List<XElement> SizedDelimiter(string command, string token, int position)
+    {
+        var size = command.Length > 0 && command[command.Length - 1] is 'l' or 'r' or 'm'
+            ? command.Substring(0, command.Length - 1) : command;
+        if (size is "big" or "Big" or "bigg" or "Bigg") return [Run(ReadDelimiter())];
+        throw Error(LatexErrorKind.UnsupportedCommand, position, token);
     }
 
     private string RawGroup(string command)
@@ -219,7 +304,11 @@ internal sealed class LatexParser(LatexInput input)
         while (this.index < this.source.Length)
         {
             var c = this.source[this.index++];
-            if (c == '\\' && this.index < this.source.Length) { this.index++; continue; }
+            if (c == '\\' && this.index < this.source.Length)
+            {
+                this.index++;
+                continue;
+            }
             if (c == '{') depth++;
             if (c == '}') depth--;
             if (depth == 0) return this.source.Substring(start, this.index - start - 1);
@@ -236,12 +325,18 @@ internal sealed class LatexParser(LatexInput input)
         {
             var token = Peek();
             var position = this.index;
-            if (limits && token is @"\limits" or @"\nolimits") { Take(); location = token == @"\limits" ? "undOvr" : "subSup"; continue; }
+            if (limits && token is @"\limits" or @"\nolimits")
+            {
+                Take();
+                location = token == @"\limits" ? "undOvr" : "subSup";
+                continue;
+            }
             if (token is not ("_" or "^")) break;
             Take();
             if ((token == "_" ? sub : sup) is not null) throw Error(LatexErrorKind.DoubleScript, position);
             var value = Argument(token);
-            if (token == "_") sub = value; else sup = value;
+            if (token == "_") sub = value;
+            else sup = value;
         }
         return (sub, sup, location);
     }
@@ -299,7 +394,10 @@ internal sealed class LatexParser(LatexInput input)
         Take();
         if (token == ".") return "";
         if (token.Length == 1 && "()[]/|".Contains(token)) return token;
-        if (token.StartsWith(@"\", StringComparison.Ordinal) && LatexSymbols.Delimiters.Contains(token.Substring(1))) return LatexSymbols.Characters[token.Substring(1)];
+        if (token.StartsWith(@"\", StringComparison.Ordinal) && LatexSymbols.Delimiters.Contains(token.Substring(1)))
+        {
+            return LatexSymbols.Characters[token.Substring(1)];
+        }
         throw Error(LatexErrorKind.InvalidDelimiter, position);
     }
 
@@ -335,8 +433,9 @@ internal sealed class LatexParser(LatexInput input)
             var cells = new List<XElement>();
             while (true)
             {
-                var content = Sequence(() => Peek() == @"\end" || (!equation && Peek() == @"\\") || (matrix && Peek() == "&"), matrix ? null : row, alignment);
-                if (matrix) cells.Add(E("e", content)); else row.Content.AddRange(content);
+                var content = Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : row, alignment);
+                if (matrix) cells.Add(E("e", content));
+                else row.Content.AddRange(content);
                 if (!matrix || Peek() != "&") break;
                 Take();
             }
@@ -353,14 +452,23 @@ internal sealed class LatexParser(LatexInput input)
             var result = E("m", matrixRows);
             return name switch
             {
-                "pmatrix" => [Delimiter("(", ")", result)], "bmatrix" => [Delimiter("[", "]", result)],
-                "Bmatrix" => [Delimiter("{", "}", result)], "vmatrix" => [Delimiter("|", "|", result)],
-                "Vmatrix" => [Delimiter("‖", "‖", result)], _ => [result],
+                "pmatrix" => [Delimiter("(", ")", result)],
+                "bmatrix" => [Delimiter("[", "]", result)],
+                "Bmatrix" => [Delimiter("{", "}", result)],
+                "vmatrix" => [Delimiter("|", "|", result)],
+                "Vmatrix" => [Delimiter("‖", "‖", result)],
+                _ => [result],
             };
         }
         if (equation && !rows.Any(Numbered)) return rows[0].Content;
         var array = E("eqArr", rows.Select(FinishRow));
         return [name == "cases" ? Delimiter("{", "", array) : array];
+    }
+
+    private bool EnvironmentEntryEnd(bool equation, bool matrix)
+    {
+        var token = Peek();
+        return token == @"\end" || (!equation && token == @"\\") || (matrix && token == "&");
     }
 
     private static bool Numbered(Row row) => row.Tag is not null || (row.Automatic && !row.Suppress);
@@ -372,10 +480,15 @@ internal sealed class LatexParser(LatexInput input)
         if (row.Tag is not null) result.Add(Run(row.Tag));
         else
         {
-            result.Add(Run("("), E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "begin"))),
-                E("r", new XElement(W + "instrText", new XAttribute(XNamespace.Xml + "space", "preserve"), @" SEQ Equation \* ARABIC ")),
-                E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "separate"))), Run("1"),
-                E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "end"))), Run(")"));
+            result.Add(
+                Run("("),
+                E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "begin"))),
+                E("r", new XElement(W + "instrText",
+                    new XAttribute(XNamespace.Xml + "space", "preserve"), @" SEQ Equation \* ARABIC ")),
+                E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "separate"))),
+                Run("1"),
+                E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "end"))),
+                Run(")"));
         }
         return result;
     }
@@ -383,7 +496,11 @@ internal sealed class LatexParser(LatexInput input)
     private static XElement Properties(XElement run)
     {
         var properties = run.Element(M + "rPr");
-        if (properties is null) { properties = E("rPr"); run.AddFirst(properties); }
+        if (properties is null)
+        {
+            properties = E("rPr");
+            run.AddFirst(properties);
+        }
         return properties;
     }
 }
