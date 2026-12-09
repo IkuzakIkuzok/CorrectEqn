@@ -1,0 +1,116 @@
+# CorrectEqn
+
+[English](README.md)
+
+LaTeX の数式を Word の数式に変換する Word アドインです。
+
+文書中の LaTeX を選択して **挿入タブ → LaTeX → 「LaTeX → 数式」** を押すと、選択範囲が Word の数式（OMML）に置き換わります。
+変換結果は普通の Word の数式なので、文書は CorrectEqn に依存しません。アドインを入れていない人も、Word の数式エディターでそのまま編集できます。
+
+## 使い方
+
+1. 文書に LaTeX を書きます（例: `$\frac{a}{b}$`、`\begin{align} x &= 1 \end{align}`）。
+2. その部分を選択します。
+3. 挿入タブの「LaTeX → 数式」を押します。
+
+1 回の変換は、元に戻す操作 1 回分です（元に戻すの一覧には「LaTeX → 数式」と表示されます）。
+エラーの場合は、理由と入力中の位置（`⟨ここ⟩`）がメッセージに表示され、文書は変更されません。
+
+### インライン数式と別行立て数式
+
+| 選択した内容 | 変換結果 |
+|---|---|
+| `$…$`、`\(…\)` | インライン数式 |
+| `$$…$$`、`\[…\]` | 別行立て数式 |
+| `\begin{equation}…\end{equation}`（`equation*`、`align`、`align*`、`gather`、`gather*` も同様） | 別行立て数式 |
+| 区切り記号なしで、段落全体を選択 | 別行立て数式 |
+| 区切り記号なしで、段落の一部を選択 | インライン数式 |
+
+別行立て数式は 1 つの段落を占めるので、段落全体（複数段落でも可）を選択して変換してください。
+段落のスタイルと書式はそのまま残ります。
+
+### 式番号
+
+- `equation`、`align`、`gather` の各行には自動で番号が付きます。`\notag` / `\nonumber` を書いた行には付きません。
+  `*` 付きの環境には付きません。
+- `\tag{X}` は `(X)`、`\tag*{X}` は `X` になります。どちらも別行立て数式ならどこでも使えます。
+- 番号は、Word で番号を付けた数式と同じく右端に置かれます。
+- 自動の番号は Word の `SEQ Equation` フィールドで、変換のたびに文書の順に振り直されます。
+  数式を手で移動・削除したあとは、全体を選択して F9 でフィールドを更新してください。
+
+## 対応している LaTeX
+
+トークン間の空白は無視され、`%` から行末まではコメントです。記号は `unicode-math` パッケージと同じ文字に変換されます。
+そのほかの文字（`α`、`→`、日本語など）はそのまま使われます。
+
+| 分類 | 対応しているもの |
+|---|---|
+| 文字・数字・記号 | `+ - = < > ( ) [ ] , . ; : ! / ' ''` と縦棒（`-` はマイナス記号、`'` はプライムになります） |
+| ギリシャ文字 | `\alpha` … `\omega`、`\varepsilon \vartheta \varpi \varrho \varsigma \varphi`、`\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Upsilon \Phi \Psi \Omega`（立体） |
+| 二項演算子 | `\pm \mp \times \div \cdot \ast \circ \bullet \oplus \ominus \otimes \cap \cup \wedge \land \vee \lor \neg \lnot \setminus` |
+| 関係記号 | `\leq \le \geq \ge \neq \ne \approx \equiv \sim \simeq \cong \propto \ll \gg \subset \subseteq \supset \supseteq \in \notin \ni \perp \parallel \mid` |
+| 矢印 | `\to \rightarrow \leftarrow \gets \Rightarrow \Leftarrow \Leftrightarrow \leftrightarrow \longrightarrow \longleftarrow \Longrightarrow \Longleftrightarrow \mapsto \implies \iff \uparrow \downarrow` |
+| その他の記号 | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots` |
+| エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
+| 空白 | `\, \: \; \! \quad \qquad ~`、バックスラッシュ + スペース |
+| 分数 | `\frac \dfrac \tfrac \binom` |
+| 根号 | `\sqrt{x}`、`\sqrt[n]{x}` |
+| 上付き・下付き | `x^a`、`x_a`、`x_a^b`、土台のない添字（`{}^{14}C`） |
+| 大型演算子 | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`（上下限、`\limits` / `\nolimits` 付きも可） |
+| 関数 | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`、`\operatorname{…}` |
+| 極限型の関数 | `\lim \max \min \sup \inf \liminf \limsup \Pr`（下付きは名前の下に置かれます） |
+| 括弧 | `\left … \middle … \right`（中身に合わせて伸びる）、`\big \Big \bigg \Bigg` とその `l` / `r` / `m` 付き |
+| 括弧に使える文字 | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`、縦棒、バックスラッシュ + 縦棒 |
+| アクセント | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check` |
+| 上下に置くもの | `\overline \underline \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset` |
+| 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol` |
+| テキスト | `\text{…} \textrm{…} \mbox{…}`（空白も保持） |
+| 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
+| 場合分け | `cases`（列は左揃え、括弧は伸びる） |
+| 複数行 | `align align* gather gather* equation equation*`（別行立てのみ）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
+| 式番号 | `\tag{…} \tag*{…} \notag \nonumber` |
+| 無視されるもの | `\displaystyle \textstyle \label{…}` |
+
+## 対応していないもの
+
+特に書いていないものは、「対応していないコマンドです」または「対応していない環境です」というエラーになります。
+
+- **マクロ**: `\newcommand`、`\def` など、ユーザー定義のコマンドすべて
+- **環境**: `array`、`multline`、`eqnarray`、`smallmatrix`、および上の表にない環境
+- **コマンド**: `\eqref`、`\ref`、`\color`、`\boxed`、`\cancel`、`\xrightarrow`、`\not`、`\mathop`、および上の表にないコマンド。
+  `\limits` / `\nolimits` を大型演算子以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
+- **パッケージ**: `siunitx`、化学式のパッケージ（`mhchem` など）、`physics`、上の表にない `amssymb` の記号
+- **大きさの区別**: ありません。`\dfrac` と `\tfrac` は `\frac` と同じ分数になり、`\big` … `\Bigg` は通常の大きさの括弧になります
+  （伸びる括弧には `\left … \right` を使ってください）。`\displaystyle` / `\textstyle` は無視されます。
+- **参照**: `\label` は書けますが無視されます。式番号への相互参照はできません。
+- **1 回に複数の式**: `$a$ と $b$` のような選択は 2 つの式に分かれません。1 つずつ変換してください。
+- **文字以外を含む選択**: 数式、フィールド、表、図形を含む範囲は変換できません。
+- **文書全体の一括変換**: 文書中の `$…$` をまとめて探して変換する機能はありません。
+- **逆変換**: Word の数式から LaTeX への変換はできません。元の LaTeX は文書に残らないので、必要なら別に保存しておいてください。
+
+## 動作環境
+
+- Windows、Word 2013 以降（デスクトップ版、32 ビット / 64 ビット）
+- .NET Framework 4.7.2 と Visual Studio 2010 Tools for Office Runtime（VSTO ランタイム）
+
+## ビルド
+
+- Visual Studio 2026 と「Office/SharePoint 開発」ワークロードが必要です。
+- アドインのマニフェストには署名が必要です。CorrectEqn プロジェクトの **プロパティ → 署名** で証明書を作成してください
+  （手元で使うだけならテスト証明書で十分です）。証明書ファイル（`*.pfx`）はリポジトリに入れません。
+- ソリューションをビルドすると現在のユーザーにアドインが登録され、次に Word を起動したときに読み込まれます。
+
+```sh
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release
+dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
+```
+
+## プロジェクト構成
+
+| プロジェクト | 内容 |
+|---|---|
+| `CorrectEqn.Core` | LaTeX の解析と OMML の生成（Office に依存しない） |
+| `CorrectEqn.Core.Tests` | 変換処理の xUnit テスト |
+| `CorrectEqn` | VSTO の Word アドイン（リボンのボタン、選択範囲の処理、挿入、元に戻す、式番号の更新） |
+
+開発の進め方と仕様書: `CLAUDE.md`、`AGENTS.md`、`.agents/tasks/`

@@ -1,5 +1,7 @@
 # CorrectEqn
 
+[日本語](README.ja.md)
+
 A Word add-in that converts LaTeX math into native Word equations.
 
 Select LaTeX text in a document, press **Insert → LaTeX → 「LaTeX → 数式」**, and the selection is replaced by a
