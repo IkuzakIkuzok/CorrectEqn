@@ -11,3 +11,6 @@ TestResults/
 # Agent working logs (see CLAUDE.md §7)
 .agents/tasks/*/review.md
 .agents/tasks/*/codex-notes.md
+
+# Release output (tools/New-Release.ps1)
+artifacts/
