@@ -44,14 +44,14 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 
 | Category | Supported |
 |---|---|
-| Letters, digits, symbols | `+ - = < > ( ) [ ] , . ; : ! / \| ' ''` (`-` becomes a minus sign, `'` a prime) |
+| Letters, digits, symbols | `+ - = < > ( ) [ ] , . ; : ! / ' ''` and the vertical bar (`-` becomes a minus sign, `'` a prime) |
 | Greek | `\alpha` … `\omega`, `\varepsilon \vartheta \varpi \varrho \varsigma \varphi`, `\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Upsilon \Phi \Psi \Omega` (upright) |
 | Binary operators | `\pm \mp \times \div \cdot \ast \circ \bullet \oplus \ominus \otimes \cap \cup \wedge \land \vee \lor \neg \lnot \setminus` |
 | Relations | `\leq \le \geq \ge \neq \ne \approx \equiv \sim \simeq \cong \propto \ll \gg \subset \subseteq \supset \supseteq \in \notin \ni \perp \parallel \mid` |
 | Arrows | `\to \rightarrow \leftarrow \gets \Rightarrow \Leftarrow \Leftrightarrow \leftrightarrow \longrightarrow \longleftarrow \Longrightarrow \Longleftrightarrow \mapsto \implies \iff \uparrow \downarrow` |
 | Other symbols | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots` |
-| Escaped characters | `\{ \} \# \% \& \_ \$` |
-| Spacing | `\, \: \; \! \quad \qquad \␣ ~` |
+| Escaped characters | `\{ \} \# \% \& \_ \$`, and backslash + vertical bar (= `\Vert`) |
+| Spacing | `\, \: \; \! \quad \qquad ~`, and backslash + space |
 | Fractions | `\frac \dfrac \tfrac \binom` |
 | Roots | `\sqrt{x}`, `\sqrt[n]{x}` |
 | Scripts | `x^a`, `x_a`, `x_a^b`, and scripts without a base (`{}^{14}C`) |
@@ -59,7 +59,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Functions | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`, `\operatorname{…}` |
 | Functions with limits | `\lim \max \min \sup \inf \liminf \limsup \Pr` (a subscript goes under the name) |
 | Delimiters | `\left … \middle … \right` (growing), `\big \Big \bigg \Bigg` and their `l` / `r` / `m` variants |
-| Delimiter characters | `( ) [ ] / \| . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert \|` |
+| Delimiter characters | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`, the vertical bar, and backslash + vertical bar |
 | Accents | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check` |
 | Over/under | `\overline \underline \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset` |
 | Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol` |
@@ -76,8 +76,9 @@ These are rejected with an error message (「対応していないコマンド�
 
 - **Macros**: `\newcommand`, `\def`, and any other user-defined command.
 - **Environments**: `array`, `multline`, `eqnarray`, `smallmatrix`, and any environment not listed above.
-- **Commands**: `\eqref`, `\ref`, `\color`, `\boxed`, `\cancel`, `\xrightarrow`, `\not`, `\mathop`, `\limits` outside
-  large operators, and any command not listed above.
+- **Commands**: `\eqref`, `\ref`, `\color`, `\boxed`, `\cancel`, `\xrightarrow`, `\not`, `\mathop`, and any command not
+  listed above. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
+  (「この位置には書けない記号・コマンドです」).
 - **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics`, `amssymb` symbols not listed above.
 - **Sizes**: no size distinction. `\dfrac` and `\tfrac` give the same fraction as `\frac`; `\big` … `\Bigg` give the
   delimiter at normal size (use `\left … \right` for growing delimiters). `\displaystyle` / `\textstyle` are ignored.
