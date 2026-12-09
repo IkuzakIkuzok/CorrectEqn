@@ -52,6 +52,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Relations | `\leq \le \geq \ge \neq \ne \approx \equiv \sim \simeq \cong \propto \ll \gg \subset \subseteq \supset \supseteq \in \notin \ni \perp \parallel \mid` |
 | Arrows | `\to \rightarrow \leftarrow \gets \Rightarrow \Leftarrow \Leftrightarrow \leftrightarrow \longrightarrow \longleftarrow \Longrightarrow \Longleftrightarrow \mapsto \implies \iff \uparrow \downarrow` |
 | Other symbols | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots` |
+| AMS symbols | All `amssymb` symbols except those listed under "Not supported" |
 | Escaped characters | `\{ \} \# \% \& \_ \$`, and backslash + vertical bar (= `\Vert`) |
 | Spacing | `\, \: \; \! \quad \qquad ~`, and backslash + space |
 | Fractions | `\frac \dfrac \tfrac \binom` |
@@ -105,7 +106,8 @@ These are rejected with an error message (「対応していないコマンド�
 - **Commands**: `\eqref`, `\ref`, `\color`, `\boxed`, `\cancel`, `\xrightarrow`, `\not`, `\mathop`, and any command not
   listed above. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
   (「この位置には書けない記号・コマンドです」).
-- **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics`, `amssymb` symbols not listed above.
+- **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These can be defined in the macro file (e.g. `\newcommand{\shortmid}{\mid}`).
+- **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics`.
 - **Sizes**: no size distinction. `\dfrac` and `\tfrac` give the same fraction as `\frac`; `\big` … `\Bigg` give the
   delimiter at normal size (use `\left … \right` for growing delimiters). `\displaystyle` / `\textstyle` are ignored.
 - **References**: `\label` is accepted and ignored; there are no cross-references to equation numbers.

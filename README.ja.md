@@ -51,6 +51,7 @@ LaTeX の数式を Word の数式に変換する Word アドインです。
 | 関係記号 | `\leq \le \geq \ge \neq \ne \approx \equiv \sim \simeq \cong \propto \ll \gg \subset \subseteq \supset \supseteq \in \notin \ni \perp \parallel \mid` |
 | 矢印 | `\to \rightarrow \leftarrow \gets \Rightarrow \Leftarrow \Leftrightarrow \leftrightarrow \longrightarrow \longleftarrow \Longrightarrow \Longleftrightarrow \mapsto \implies \iff \uparrow \downarrow` |
 | その他の記号 | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots` |
+| AMS symbols | `amssymb` の全記号（「対応していないもの」に挙げたものを除く） |
 | エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
 | 空白 | `\, \: \; \! \quad \qquad ~`、バックスラッシュ + スペース |
 | 分数 | `\frac \dfrac \tfrac \binom` |
@@ -103,7 +104,8 @@ Word の再起動は不要です。ファイルがない場合や空の場合は
 - **環境**: `array`、`multline`、`eqnarray`、`smallmatrix`、および上の表にない環境
 - **コマンド**: `\eqref`、`\ref`、`\color`、`\boxed`、`\cancel`、`\xrightarrow`、`\not`、`\mathop`、および上の表にないコマンド。
   `\limits` / `\nolimits` を大型演算子以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
-- **パッケージ**: `siunitx`、化学式のパッケージ（`mhchem` など）、`physics`、上の表にない `amssymb` の記号
+- **未対応の AMS 記号とオプションの `latexsym` 名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。マクロ定義ファイルで定義できます（例: `\newcommand{\shortmid}{\mid}`）。
+- **パッケージ**: `siunitx`、化学式のパッケージ（`mhchem` など）、`physics`
 - **大きさの区別**: ありません。`\dfrac` と `\tfrac` は `\frac` と同じ分数になり、`\big` … `\Bigg` は通常の大きさの括弧になります
   （伸びる括弧には `\left … \right` を使ってください）。`\displaystyle` / `\textstyle` は無視されます。
 - **参照**: `\label` は書けますが無視されます。式番号への相互参照はできません。
