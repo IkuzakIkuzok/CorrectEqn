@@ -33,6 +33,44 @@ dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 The tests cover `CorrectEqn.Core` only. Behavior inside Word (insertion, undo, paragraph handling, equation numbers,
 rendering) is checked by hand in Word; the manual checks of each task are listed in its spec under `.agents/tasks/`.
 
+## Releasing
+
+Users install from a zip on GitHub Releases (see the README). To make one:
+
+```sh
+powershell -ExecutionPolicy Bypass -File tools/New-Release.ps1 -Version 1.2.0
+```
+
+The script refuses to run when the working tree has uncommitted changes or when a tag `v<version>` at or above the
+requested version exists (ClickOnce upgrades only to a higher version). It runs the tests, publishes the add-in with
+ClickOnce into `artifacts/publish/`, and writes `artifacts/CorrectEqn-<version>.zip` containing `install.cmd` and the
+publish output in `app/`. It does not tag, push or upload; it prints those commands:
+
+```sh
+git tag v1.2.0
+git push origin v1.2.0
+gh release create v1.2.0 artifacts/CorrectEqn-1.2.0.zip
+```
+
+How the installer works: ClickOnce upgrades an add-in only from the location it was first installed from.
+`install.cmd` (source: `tools/install.cmd`) therefore copies `app/` to `%LOCALAPPDATA%\CorrectEqn\app` and runs
+`setup.exe` from there, so every release is installed from the same place wherever the zip was extracted.
+Keep `install.cmd` ASCII-only: `cmd.exe` misreads batch files with multi-byte text when the code page is UTF-8.
+
+Signing certificate:
+
+- Every release must be signed with the same certificate (key pair) as the earlier ones. A release signed with a
+  different key is a different publisher to ClickOnce, and users have to uninstall the old version first.
+- The current certificate expires on 2027-12-09. Renew it before then while keeping the same key pair.
+  Installed copies are expected to keep working after expiry, but releases signed with an expired certificate may
+  fail to build or install (not tried yet), so do not let it lapse.
+- Keep a backup of the certificate (with its private key) outside the repository.
+
+On the development PC, a built add-in and an installed release use the same Word add-in registration
+(`HKCU\Software\Microsoft\Office\Word\Addins\CorrectEqn`), so whichever was registered last is loaded. Do not install
+releases on the development PC; to try one there, run `MSBuild CorrectEqn.slnx -t:Clean` first (which removes the
+built add-in's registration), and uninstall the release before building again.
+
 ## Project layout
 
 | Project | Contents |
@@ -50,6 +88,8 @@ rendering) is checked by hand in Word; the manual checks of each task are listed
 | `CorrectEqn/LatexRibbon.cs` | Ribbon XML and button callback |
 | `CorrectEqn/LatexSelectionConverter.cs` | Reads the selection, inserts the result, undo record, field update, error messages |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
+| `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
+| `tools/install.cmd` | Installer shipped in the release zip |
 
 ## Design rules
 

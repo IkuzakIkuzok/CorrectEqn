@@ -98,4 +98,18 @@ These are rejected with an error message (「対応していないコマンド�
 
 ## Installing
 
-There is no installer yet. Build the add-in from source as described in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md); the build registers it for the current user.
+1. Download `CorrectEqn-<version>.zip` from the [Releases](https://github.com/IkuzakIkuzok/CorrectEqn/releases) page.
+2. Extract the whole zip file (any folder will do).
+3. Run `install.cmd` in the extracted folder. When Windows says the publisher cannot be verified, choose **Install**.
+4. Restart Word if it is running. The 「LaTeX → 数式」 button appears on the Insert tab.
+
+Administrator rights are not needed unless .NET Framework 4.7.2 or the VSTO runtime is missing; `setup.exe` then
+installs them first. The installer keeps its files in `%LOCALAPPDATA%\CorrectEqn`.
+
+**Updating**: do the same with the newer zip. It upgrades the installed version; there is no need to uninstall first,
+and the zip may be extracted to a different folder.
+
+**Uninstalling**: Windows Settings → Apps → *CorrectEqn* → Uninstall, then restart Word.
+The folder `%LOCALAPPDATA%\CorrectEqn` can be deleted afterwards.
+
+Developers can also build the add-in from source; see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).

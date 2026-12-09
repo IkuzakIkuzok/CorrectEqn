@@ -95,4 +95,17 @@ LaTeX の数式を Word の数式に変換する Word アドインです。
 
 ## インストール
 
-インストーラーはまだありません。[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)（英語）の手順でソースからビルドしてください。ビルドすると、現在のユーザーにアドインが登録されます。
+1. [Releases](https://github.com/IkuzakIkuzok/CorrectEqn/releases) のページから `CorrectEqn-<バージョン>.zip` をダウンロードします。
+2. zip ファイルをすべて展開します（展開先はどこでも構いません）。
+3. 展開したフォルダーの `install.cmd` を実行します。「発行元を確認できません」と表示されたら **インストール** を選びます。
+4. Word を起動していた場合は再起動します。挿入タブに「LaTeX → 数式」ボタンが表示されます。
+
+.NET Framework 4.7.2 または VSTO ランタイムが入っていない場合だけ、`setup.exe` が先にそれらをインストールするため管理者権限が必要です。
+インストーラーのメッセージは英語です。インストール用のファイルは `%LOCALAPPDATA%\CorrectEqn` に置かれます。
+
+**更新**: 新しい版の zip で同じ手順を行います。アンインストールせずにそのまま更新され、展開先が前回と違っても構いません。
+
+**アンインストール**: Windows の「設定 → アプリ」から「CorrectEqn」をアンインストールし、Word を再起動します。
+その後、`%LOCALAPPDATA%\CorrectEqn` フォルダーは削除して構いません。
+
+開発者向けのソースからのビルド方法は [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)（英語）を参照してください。
