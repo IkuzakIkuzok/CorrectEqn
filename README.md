@@ -56,6 +56,9 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Escaped characters | `\{ \} \# \% \& \_ \$`, and backslash + vertical bar (= `\Vert`) |
 | Spacing | `\, \: \; \! \quad \qquad ~`, and backslash + space |
 | Fractions | `\frac \dfrac \tfrac \binom` |
+| Boxes | `\boxed{…}` |
+| Cancellation | `\cancel{…} \bcancel{…} \xcancel{…}` |
+| Negation | `\not` only where a negated character exists, e.g. `\not=` `\not\in` `\not\subseteq`; others such as `\not\leqslant` are rejected because Word cannot overlay the slash. |
 | Roots | `\sqrt{x}`, `\sqrt[n]{x}` |
 | Scripts | `x^a`, `x_a`, `x_a^b`, and scripts without a base (`{}^{14}C`) |
 | Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits` |
@@ -103,10 +106,10 @@ defaults, `\DeclareMathOperator*`, and `\newenvironment` are not accepted in the
 These are rejected with an error message (「対応していないコマンドです」 or 「対応していない環境です」) unless noted.
 
 - **Environments**: `array`, `multline`, `eqnarray`, `smallmatrix`, and any environment not listed above.
-- **Commands**: `\eqref`, `\ref`, `\color`, `\boxed`, `\cancel`, `\xrightarrow`, `\not`, `\mathop`, and any command not
+- **Commands**: `\eqref`, `\ref`, `\color`, `\xrightarrow`, `\mathop`, and any command not
   listed above. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
   (「この位置には書けない記号・コマンドです」).
-- **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These can be defined in the macro file (e.g. `\newcommand{\shortmid}{\mid}`).
+- **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These can be defined in the macro file (e.g. `\newcommand{\shortmid}{\mid}`). The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.
 - **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics`.
 - **Sizes**: no size distinction. `\dfrac` and `\tfrac` give the same fraction as `\frac`; `\big` … `\Bigg` give the
   delimiter at normal size (use `\left … \right` for growing delimiters). `\displaystyle` / `\textstyle` are ignored.

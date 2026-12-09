@@ -56,6 +56,9 @@ LaTeX の数式を Word の数式に変換する Word アドインです。
 | 空白 | `\, \: \; \! \quad \qquad ~`、バックスラッシュ + スペース |
 | 分数 | `\frac \dfrac \tfrac \binom` |
 | 根号 | `\sqrt{x}`、`\sqrt[n]{x}` |
+| 囲み | `\boxed{…}` |
+| 打ち消し線 | `\cancel{…} \bcancel{…} \xcancel{…}` |
+| 否定 | `\not` は否定形の文字が存在する場合のみ対応（例: `\not=` `\not\in` `\not\subseteq`）。`\not\leqslant` などは Word が斜線を重ねて表示できないためエラーになります。 |
 | 上付き・下付き | `x^a`、`x_a`、`x_a^b`、土台のない添字（`{}^{14}C`） |
 | 大型演算子 | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`（上下限、`\limits` / `\nolimits` 付きも可） |
 | 関数 | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`、`\operatorname{…}` |
@@ -102,9 +105,10 @@ Word の再起動は不要です。ファイルがない場合や空の場合は
 特に書いていないものは、「対応していないコマンドです」または「対応していない環境です」というエラーになります。
 
 - **環境**: `array`、`multline`、`eqnarray`、`smallmatrix`、および上の表にない環境
-- **コマンド**: `\eqref`、`\ref`、`\color`、`\boxed`、`\cancel`、`\xrightarrow`、`\not`、`\mathop`、および上の表にないコマンド。
+- **コマンド**: `\eqref`、`\ref`、`\color`、`\xrightarrow`、`\mathop`、および上の表にないコマンド。
   `\limits` / `\nolimits` を大型演算子以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
 - **未対応の AMS 記号とオプションの `latexsym` 名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。マクロ定義ファイルで定義できます（例: `\newcommand{\shortmid}{\mid}`）。
+  8 個の否定形 `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` には U+0338 COMBINING LONG SOLIDUS OVERLAY が必要ですが、Word はこれを重ねずに別の斜線として表示します。
 - **パッケージ**: `siunitx`、化学式のパッケージ（`mhchem` など）、`physics`
 - **大きさの区別**: ありません。`\dfrac` と `\tfrac` は `\frac` と同じ分数になり、`\big` … `\Bigg` は通常の大きさの括弧になります
   （伸びる括弧には `\left … \right` を使ってください）。`\displaystyle` / `\textstyle` は無視されます。

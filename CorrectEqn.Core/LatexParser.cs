@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 using static CorrectEqn.Core.Omml;
@@ -197,6 +198,8 @@ internal sealed class LatexParser(LatexInput input)
             "text" or "textrm" or "mbox" => Text(token),
             "frac" or "dfrac" or "tfrac" or "binom" => Fraction(command, token),
             "sqrt" => Radical(token),
+            "boxed" or "cancel" or "bcancel" or "xcancel" => BorderBox(command, token),
+            "not" => Negation(position),
             "left" => [LeftRight()],
             "begin" => Environment(position),
             "overline" or "underline" => [E("bar", E("barPr", Val("pos", command == "overline" ? "top" : "bot")), E("e", Argument(token)))],
@@ -263,6 +266,34 @@ internal sealed class LatexParser(LatexInput input)
             Take();
         }
         return [E("rad", E("radPr", Val("degHide", degree is null ? "1" : "0")), E("deg", degree), E("e", Argument(token)))];
+    }
+
+    private List<XElement> BorderBox(string command, string token)
+    {
+        var properties = E("borderBoxPr");
+        if (command != "boxed")
+        {
+            properties.Add(Val("hideTop", "1"), Val("hideBot", "1"), Val("hideLeft", "1"), Val("hideRight", "1"));
+            if (command is "cancel" or "xcancel") properties.Add(Val("strikeBLTR", "1"));
+            if (command is "bcancel" or "xcancel") properties.Add(Val("strikeTLBR", "1"));
+        }
+        return [E("borderBox", properties, E("e", Argument(token)))];
+    }
+
+    private List<XElement> Negation(int position)
+    {
+        var token = Peek();
+        if (token is "" or "}") throw Error(LatexErrorKind.MissingArgument, detail: @"\not");
+        var command = PeekCommand();
+        var character = token;
+        if (command is not null) LatexSymbols.Characters.TryGetValue(command, out character);
+        if (char.IsHighSurrogate(token[0])) character = this.source.Substring(this.index, 2);
+        var detail = this.source.Substring(position, this.index + (character?.Length == 2 && command is null ? 2 : token.Length) - position);
+        // COMBINING LONG SOLIDUS OVERLAY: emit only a precomposed negated character.
+        var negated = character is null ? "" : (character + "\u0338").Normalize(NormalizationForm.FormC);
+        if (negated.Length != 1) throw Error(LatexErrorKind.UnsupportedCommand, position, detail);
+        Take();
+        return [Run(negated)];
     }
 
     private List<XElement> Brace(string command, string token)
