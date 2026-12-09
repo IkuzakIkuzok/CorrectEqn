@@ -174,17 +174,24 @@ not listed here → `UnsupportedCommand` / `UnsupportedEnvironment`. Characters 
 | `\text{…} \textrm{…} \mbox{…}` | one `m:r` with `m:rPr/m:nor` containing the verbatim text (spaces kept; `xml:space="preserve"`) |
 | `\displaystyle \textstyle \label{…}` | accepted and ignored |
 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` | `m:m` (one `m:mr` per row, one `m:e` per cell), wrapped in `m:d` with ( ) / [ ] / { } / U+007C U+007C / U+2016 U+2016 for the p/b/B/v/V variants |
-| `cases` | `m:d` with begChr `{`, empty endChr, containing `m:eqArr` (one `m:e` per row; the `&` becomes an alignment point) |
+| `cases` | `m:d` with begChr `{`, empty endChr, containing one `m:m`: one `m:mr` per row, one `m:e` per `&`-separated cell (rows with fewer cells are padded with empty `m:e` so every row has the same count); `m:mPr` contains `m:mcs/m:mc/m:mcPr` with `m:count` = that cell count and `m:mcJc m:val="left"`. No `m:eqArr`, no literal `&` runs (amended 2026-12-09, second amendment) |
 | `aligned`, `gathered`, `split` (usable in any mode) | `m:eqArr`, one `m:e` per `\\` row |
 | `equation`, `equation*` (Display only) | the body as one equation |
 | `align`, `align*`, `gather`, `gather*` (Display only) | `m:eqArr`, one `m:e` per row |
-| `&` in rows of `align`, `align*`, `aligned`, `split`, `cases` | a run whose text is the literal `&` (`<m:r><m:t>&amp;</m:t></m:r>`), kept in place; `m:aln` is never emitted. Word itself stores eqArr alignment this way and hides the `&`; successive `&`s alternate between alignment points and column gaps as in LaTeX `align` (amended 2026-12-09, see below) |
+| `&` in rows of `align`, `align*`, `aligned`, `split` | a run whose text is the literal `&` (`<m:r><m:t>&amp;</m:t></m:r>`), kept in place; `m:aln` is never emitted. Word itself stores eqArr alignment this way and hides the `&`; successive `&`s alternate between alignment points and column gaps as in LaTeX `align` (amended 2026-12-09, see below) |
 | `\\` | row separator inside environments above; elsewhere → `MisplacedToken`. A trailing `\\` before `\end` adds no empty row. |
 | `\tag{…} \tag*{…} \notag \nonumber` | see 3.5 |
 
 > Amendment 2026-12-09 (approved by the human, category 5): the original spec mapped `&` to `m:rPr/m:aln`.
 > Word ignores `m:aln` for eqArr alignment (verified by rendering both forms in Word: `m:aln` rows stay centered,
 > literal `&` runs align). The `&` row above and A27 were changed accordingly.
+>
+> Second amendment 2026-12-09 (approved by the human, category 5): `cases` was `m:d` + `m:eqArr`. An `m:eqArr` nested
+> inside `m:d` (or preceded by other content) breaks the layout in Word, also on screen (the prefix and the brace are
+> pushed to the left margin and the rows float in the middle). `cases` now uses `m:d` + `m:m` like the matrix
+> environments; the `cases` row above and A26 were changed accordingly. Whether the brace grows to the full height and
+> whether the second column is left-justified could not be verified on the development machine, whose Word renders
+> stretchy delimiters at one-line height even for equations Word builds itself.
 
 ### 3.5 Equation numbering
 
@@ -275,7 +282,7 @@ not listed here → `UnsupportedCommand` / `UnsupportedEnvironment`. Characters 
 | A23 | `\text{速度 } v` | an `m:r` with `m:rPr/m:nor` and text `速度 ` (trailing space kept, `xml:space="preserve"`) followed by `v` | R8 | Automated |
 | A24 | `\begin{pmatrix}1&2\\3&4\end{pmatrix}` | `m:d` ( ) containing `m:m` with 2 `m:mr` × 2 `m:e`, texts 1,2,3,4 in order | R3 | Automated |
 | A25 | `bmatrix`, `vmatrix`, `Vmatrix`, `matrix` | delimiters `[ ]`, U+007C U+007C, U+2016 U+2016; `matrix` has no `m:d` | R3 | Automated |
-| A26 | `f(x)=\begin{cases}1 & x>0\\0 & \text{otherwise}\end{cases}` | `m:d` begChr `{` empty endChr, containing `m:eqArr` with 2 `m:e` | R3 | Automated |
+| A26 | `f(x)=\begin{cases}1 & x>0\\0 & \text{otherwise}\end{cases}` | `m:d` begChr `{` empty endChr, containing one `m:m` with 2 `m:mr`; cell texts `[1, x>0]` and `[0, otherwise]`; `m:mcPr` has `m:count` 2 and `m:mcJc` left; no `m:eqArr`, no `m:t` equal to `&`, no `m:aln`. Also `\begin{cases}a\\b&c\end{cases}` → both rows have 2 `m:e` (first row padded with an empty one) | R3 | Automated |
 | A27 | Display `\begin{align*}a&=b+c\\&=d\end{align*}` | one `m:eqArr` with 2 `m:e`; row texts are `a&=b+c` and `&=d` (each row has exactly one `m:t` equal to `&`); no `m:aln` anywhere in the output | R3 | Automated |
 | A28 | Display `\begin{gather*}a\\b\\\end{gather*}` | `m:eqArr` with 2 `m:e` (trailing `\\` ignored) | R3 | Automated |
 | A29 | Inline `\begin{aligned}a&=b\end{aligned}` | allowed: `w:p/m:oMath` containing `m:eqArr` | R3 | Automated |
