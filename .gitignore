@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Signing keys (each developer creates their own test certificate)
+*.pfx
+
+# Agent working logs (see CLAUDE.md §7)
+.agents/tasks/*/review.md
+.agents/tasks/*/codex-notes.md
