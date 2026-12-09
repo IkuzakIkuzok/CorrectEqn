@@ -186,12 +186,13 @@ not listed here → `UnsupportedCommand` / `UnsupportedEnvironment`. Characters 
 > Word ignores `m:aln` for eqArr alignment (verified by rendering both forms in Word: `m:aln` rows stay centered,
 > literal `&` runs align). The `&` row above and A27 were changed accordingly.
 >
-> Second amendment 2026-12-09 (approved by the human, category 5): `cases` was `m:d` + `m:eqArr`. An `m:eqArr` nested
-> inside `m:d` (or preceded by other content) breaks the layout in Word, also on screen (the prefix and the brace are
-> pushed to the left margin and the rows float in the middle). `cases` now uses `m:d` + `m:m` like the matrix
-> environments; the `cases` row above and A26 were changed accordingly. Whether the brace grows to the full height and
-> whether the second column is left-justified could not be verified on the development machine, whose Word renders
-> stretchy delimiters at one-line height even for equations Word builds itself.
+> Second amendment 2026-12-09 (approved by the human, category 5): `cases` was `m:d` + `m:eqArr`; it now uses
+> `m:d` + `m:m` like the matrix environments (the `cases` row above and A26 were changed accordingly).
+> Reason (corrected after checking on a healthy Word): Word's own cases template is `m:d` + `m:eqArr` with `&`, and it
+> renders, but the gap between the value and the condition column is cramped; the `m:m` form gives a natural column
+> gap and the brace grows to the full height. The layout breakage first reported was caused by a malfunctioning Word
+> on the development machine, which also rewrites every inserted delimiter to `m:grow m:val="0"` (non-stretching).
+> Omitting `m:grow` is correct: a healthy Word stretches the delimiter (verified for omitted, "1", "on", and empty).
 
 ### 3.5 Equation numbering
 
