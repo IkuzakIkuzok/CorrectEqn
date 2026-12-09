@@ -15,10 +15,10 @@ internal static class LatexSymbols
         ["beta"] = "β",
         ["gamma"] = "γ",
         ["delta"] = "δ",
-        ["epsilon"] = "ϵ", // GREEK LUNATE EPSILON SYMBOL
+        ["epsilon"] = "\u03F5", // GREEK LUNATE EPSILON SYMBOL
         ["zeta"] = "ζ",
         ["eta"] = "η",
-        ["theta"] = "θ", // GREEK SMALL LETTER THETA
+        ["theta"] = "\u03B8", // GREEK SMALL LETTER THETA
         ["iota"] = "ι",
         ["kappa"] = "κ",
         ["lambda"] = "λ",
@@ -31,18 +31,18 @@ internal static class LatexSymbols
         ["sigma"] = "σ",
         ["tau"] = "τ",
         ["upsilon"] = "υ",
-        ["phi"] = "ϕ", // GREEK PHI SYMBOL
+        ["phi"] = "\u03D5", // GREEK PHI SYMBOL
         ["chi"] = "χ",
         ["psi"] = "ψ",
         ["omega"] = "ω",
 
         // Greek, variants.
-        ["varepsilon"] = "ε", // GREEK SMALL LETTER EPSILON
-        ["vartheta"] = "ϑ", // GREEK THETA SYMBOL
+        ["varepsilon"] = "\u03B5", // GREEK SMALL LETTER EPSILON
+        ["vartheta"] = "\u03D1", // GREEK THETA SYMBOL
         ["varpi"] = "ϖ",
         ["varrho"] = "ϱ",
         ["varsigma"] = "ς",
-        ["varphi"] = "φ", // GREEK SMALL LETTER PHI
+        ["varphi"] = "\u03C6", // GREEK SMALL LETTER PHI
 
         // Greek, upper case.
         ["Gamma"] = "Γ",
@@ -62,8 +62,8 @@ internal static class LatexSymbols
         ["mp"] = "∓",
         ["times"] = "×",
         ["div"] = "÷",
-        ["cdot"] = "⋅", // DOT OPERATOR
-        ["ast"] = "∗", // ASTERISK OPERATOR
+        ["cdot"] = "\u22C5", // DOT OPERATOR
+        ["ast"] = "\u2217", // ASTERISK OPERATOR
         ["circ"] = "∘",
         ["bullet"] = "•",
         ["oplus"] = "⊕",
@@ -77,7 +77,7 @@ internal static class LatexSymbols
         ["lor"] = "∨",
         ["neg"] = "¬",
         ["lnot"] = "¬",
-        ["setminus"] = "∖", // SET MINUS
+        ["setminus"] = "\u2216", // SET MINUS
 
         // Relations.
         ["leq"] = "≤",
@@ -101,9 +101,9 @@ internal static class LatexSymbols
         ["in"] = "∈",
         ["notin"] = "∉",
         ["ni"] = "∋",
-        ["perp"] = "⟂", // PERPENDICULAR
+        ["perp"] = "\u27C2", // PERPENDICULAR
         ["parallel"] = "∥",
-        ["mid"] = "∣", // DIVIDES
+        ["mid"] = "\u2223", // DIVIDES
 
         // Arrows.
         ["to"] = "→",
@@ -130,8 +130,8 @@ internal static class LatexSymbols
         ["nabla"] = "∇",
         ["forall"] = "∀",
         ["exists"] = "∃",
-        ["emptyset"] = "∅", // EMPTY SET
-        ["varnothing"] = "∅", // EMPTY SET
+        ["emptyset"] = "\u2205", // EMPTY SET
+        ["varnothing"] = "\u2205", // EMPTY SET
         ["hbar"] = "ℏ",
         ["ell"] = "ℓ",
         ["Re"] = "ℜ",
@@ -152,13 +152,13 @@ internal static class LatexSymbols
         ["rfloor"] = "⌋",
         ["lceil"] = "⌈",
         ["rceil"] = "⌉",
-        ["lvert"] = "|", // VERTICAL LINE
-        ["rvert"] = "|", // VERTICAL LINE
-        ["lVert"] = "‖", // DOUBLE VERTICAL LINE
-        ["rVert"] = "‖", // DOUBLE VERTICAL LINE
-        ["vert"] = "|", // VERTICAL LINE
-        ["Vert"] = "‖", // DOUBLE VERTICAL LINE
-        ["|"] = "‖", // DOUBLE VERTICAL LINE (\| is \Vert)
+        ["lvert"] = "\u007C", // VERTICAL LINE
+        ["rvert"] = "\u007C", // VERTICAL LINE
+        ["lVert"] = "\u2016", // DOUBLE VERTICAL LINE
+        ["rVert"] = "\u2016", // DOUBLE VERTICAL LINE
+        ["vert"] = "\u007C", // VERTICAL LINE
+        ["Vert"] = "\u2016", // DOUBLE VERTICAL LINE
+        ["|"] = "\u2016", // DOUBLE VERTICAL LINE (\| is \Vert)
 
         // Escaped ASCII characters.
         ["{"] = "{",
@@ -188,18 +188,18 @@ internal static class LatexSymbols
     // Values are combining marks, so all of them are escapes.
     internal static readonly IReadOnlyDictionary<string, string> Accents = new Dictionary<string, string>(StringComparer.Ordinal)
     {
-        ["hat"] = "̂", // COMBINING CIRCUMFLEX ACCENT
-        ["widehat"] = "̂", // COMBINING CIRCUMFLEX ACCENT
-        ["bar"] = "̅", // COMBINING OVERLINE
-        ["tilde"] = "̃", // COMBINING TILDE
-        ["widetilde"] = "̃", // COMBINING TILDE
-        ["vec"] = "⃗", // COMBINING RIGHT ARROW ABOVE
-        ["dot"] = "̇", // COMBINING DOT ABOVE
-        ["ddot"] = "̈", // COMBINING DIAERESIS
-        ["acute"] = "́", // COMBINING ACUTE ACCENT
-        ["grave"] = "̀", // COMBINING GRAVE ACCENT
-        ["breve"] = "̆", // COMBINING BREVE
-        ["check"] = "̌", // COMBINING CARON
+        ["hat"] = "\u0302", // COMBINING CIRCUMFLEX ACCENT
+        ["widehat"] = "\u0302", // COMBINING CIRCUMFLEX ACCENT
+        ["bar"] = "\u0305", // COMBINING OVERLINE
+        ["tilde"] = "\u0303", // COMBINING TILDE
+        ["widetilde"] = "\u0303", // COMBINING TILDE
+        ["vec"] = "\u20D7", // COMBINING RIGHT ARROW ABOVE
+        ["dot"] = "\u0307", // COMBINING DOT ABOVE
+        ["ddot"] = "\u0308", // COMBINING DIAERESIS
+        ["acute"] = "\u0301", // COMBINING ACUTE ACCENT
+        ["grave"] = "\u0300", // COMBINING GRAVE ACCENT
+        ["breve"] = "\u0306", // COMBINING BREVE
+        ["check"] = "\u030C", // COMBINING CARON
     };
 
     internal static readonly HashSet<string> UppercaseGreek = new(StringComparer.Ordinal)
