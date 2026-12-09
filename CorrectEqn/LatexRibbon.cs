@@ -4,6 +4,8 @@ using Office = Microsoft.Office.Core;
 
 namespace CorrectEqn;
 
+// Office calls these members with fixed signatures, so their parameters cannot be removed.
+#pragma warning disable IDE0060
 [ComVisible(true)]
 public sealed class LatexRibbon : Office.IRibbonExtensibility
 {
@@ -24,3 +26,4 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
 
     public void ConvertSelection(Office.IRibbonControl control) => this.convert();
 }
+#pragma warning restore IDE0060

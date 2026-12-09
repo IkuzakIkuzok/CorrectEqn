@@ -263,7 +263,7 @@ public sealed class ConversionTests
         var rows = matrix.Elements(M + "mr").ToArray();
         Assert.Equal(2, rows.Length);
         Assert.All(rows, row => Assert.Equal(2, row.Elements(M + "e").Count()));
-        Assert.Equal(new[] { "1", "2", "3", "4" }, rows.SelectMany(r => r.Elements(M + "e")).Select(Text));
+        Assert.Equal(["1", "2", "3", "4"], rows.SelectMany(r => r.Elements(M + "e")).Select(Text));
         if (begin is null) Assert.Empty(xml.Descendants(M + "d"));
         else { Value(One(xml, "d"), "begChr", begin); Value(One(xml, "d"), "endChr", end!); }
     }
@@ -275,7 +275,7 @@ public sealed class ConversionTests
         Value(delimiter, "begChr", "{");
         Value(delimiter, "endChr", "");
         var rows = One(delimiter, "eqArr").Elements(M + "e").ToArray();
-        Assert.Equal(new[] { "1x>0", "0otherwise" }, rows.Select(Text));
+        Assert.Equal(["1x>0", "0otherwise"], rows.Select(Text));
         Assert.All(rows, row => Assert.Single(row.Descendants(M + "aln")));
     }
 
@@ -284,7 +284,7 @@ public sealed class ConversionTests
     {
         var rows = One(Convert(@"\begin{align*}a&=b+c\\&=d\end{align*}", MathMode.Display), "eqArr").Elements(M + "e").ToArray();
         Assert.Equal(2, rows.Length);
-        Assert.Equal(new[] { "a=b+c", "=d" }, rows.Select(Text));
+        Assert.Equal(["a=b+c", "=d"], rows.Select(Text));
         Assert.All(rows, row => Assert.Single(row.Descendants(M + "r"), r => r.Element(M + "rPr")?.Element(M + "aln") is not null));
     }
 
@@ -292,7 +292,7 @@ public sealed class ConversionTests
     public void TrailingRowSeparatorDoesNotCreateRow()
     {
         var array = One(Convert(@"\begin{gather*}a\\b\\\end{gather*}", MathMode.Display), "eqArr");
-        Assert.Equal(new[] { "a", "b" }, array.Elements(M + "e").Select(Text));
+        Assert.Equal(["a", "b"], array.Elements(M + "e").Select(Text));
     }
 
     [Fact] // A29
@@ -308,7 +308,7 @@ public sealed class ConversionTests
     {
         var xml = Convert(@"E=mc^2 \tag{1.2}", MathMode.Display);
         var row = Assert.Single(One(xml, "eqArr").Elements(M + "e"));
-        Assert.Equal(new[] { "#", "(1.2)" }, row.Elements().Reverse().Take(2).Reverse().Select(Text));
+        Assert.Equal(["#", "(1.2)"], row.Elements().Reverse().Take(2).Reverse().Select(Text));
         Assert.Empty(xml.Descendants(W + "fldSimple"));
         Assert.Empty(xml.Descendants(W + "instrText"));
     }
@@ -398,7 +398,7 @@ public sealed class ConversionTests
         XNamespace rel = "http://schemas.openxmlformats.org/package/2006/relationships";
         Assert.Equal(pkg + "package", package.Name);
         var parts = package.Elements(pkg + "part").ToArray();
-        Assert.Equal(new[] { "/_rels/.rels", "/word/document.xml" }, parts.Select(p => (string?)p.Attribute(pkg + "name")));
+        Assert.Equal(["/_rels/.rels", "/word/document.xml"], parts.Select(p => (string?)p.Attribute(pkg + "name")));
         Assert.Equal("word/document.xml", (string?)Assert.Single(parts[0].Descendants(rel + "Relationship")).Attribute("Target"));
         var inserted = Assert.Single(parts[1].Descendants(W + "body")).Element(W + "p")!;
         Assert.True(XNode.DeepEquals(paragraph, inserted));
