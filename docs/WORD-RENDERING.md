@@ -1,0 +1,44 @@
+# How Word renders OMML
+
+Findings from rendering OMML in Word (Microsoft 365, Windows, Cambria Math), inserted with `Range.InsertXML` and
+exported to PDF. Valid OMML is not always shown as its specification suggests, so check here before mapping a
+construct, and add what you find. Each entry gives the date it was checked and the task that relied on it.
+
+Before trusting a check, confirm that the Word installation renders a Word-built reference equation correctly (a
+stretching `\left( \frac{a}{b} \right)`, for example). A malfunctioning installation once rendered every delimiter
+without stretching and rewrote the inserted XML (2026-12-09).
+
+## Not shown as intended
+
+| Construct | What Word does | Consequence | Checked |
+|---|---|---|---|
+| U+0338 COMBINING LONG SOLIDUS OVERLAY after a symbol | Shown as a separate slash after the symbol, not over it | `\not` only where Unicode has a precomposed negated character; the eight amssymb negations without one are unsupported | 2026-12-10, 20261210-boxed-cancel-not |
+| Variation selectors U+FE00 / U+FE01 after script capitals (chancery / roundhand) | Kept in the document, but the glyph is the same as without them (Cambria Math has one script style), and extra width is added | `\mathscr` cannot be told apart from `\mathcal`; unsupported | 2026-12-10, 20261210-approximate-conversion |
+| `⟮ ⟯` (U+27EE/F) and `⎰ ⎱` (U+23B0/1) as `m:d` delimiters | Do not stretch (`(` and `⟨` in the same document do) | `\lgroup \rgroup \lmoustache \rmoustache` unsupported | 2026-12-10, 20261210-latex-symbols |
+| `m:aln` in the run properties of an `m:eqArr` row | Ignored: rows stay centered | Alignment uses a literal `&` run instead | 2026-12-09, 20261209-latex-to-omml |
+| `m:d` containing `m:eqArr` (Word's own `cases` form) | Renders, but the gap between value and condition is cramped | `cases` uses `m:d` + `m:m` | 2026-12-09, 20261209-latex-to-omml |
+
+## Normalized by Word
+
+| Construct | What Word stores | Consequence | Checked |
+|---|---|---|---|
+| Math-italic letters (U+1D6E4 …, U+1D6A4, U+1D6A5) | The plain letter (Γ, ı, ȷ) without a style | Emit the plain letter; it is shown in italic | 2026-12-10, 20261210-latex-symbols |
+| `m:sty` = `i` on a run | Dropped (italic is the default for letters) | Only `m:sty` = `p` makes a letter upright; `\Gamma` (upright) and `\varGamma` (italic) stay distinct | 2026-12-10, 20261210-latex-symbols |
+| Default property values (e.g. `m:pos` = `bot`, `m:vertJc` = `top` in `m:groupChrPr`) | Omitted | Compare rendered output, not stored XML, when checking a mapping | 2026-12-10, 20261210-x-arrows |
+
+## Works as expected
+
+| Construct | Result | Used for | Checked |
+|---|---|---|---|
+| `m:borderBox` with empty properties | A box around the content | `\boxed` | 2026-12-10, 20261210-boxed-cancel-not |
+| `m:borderBox` with all four `hide*` and `strikeBLTR` / `strikeTLBR` | Only the diagonal strokes, also across a fraction | `\cancel \bcancel \xcancel` | 2026-12-10, 20261210-boxed-cancel-not |
+| `m:groupChr` with an arrow, `pos` = `vertJc` = `bot` | Arrow under the content, stretched to it, on the baseline; content in script size | `\xrightarrow{…}` | 2026-12-10, 20261210-x-arrows |
+| Same with `pos` = `vertJc` = `top` | Arrow over the content, on the baseline | `\xrightarrow[…]{}` | 2026-12-10, 20261210-x-arrows |
+| `m:phant` (`show` 0, `zeroAsc` 1, `zeroDesc` 1) as a row of an `m:eqArr` | Invisible, takes width only; kept unchanged | Matching the arrow to the wider label | 2026-12-10, 20261210-x-arrows |
+| `m:d` without `m:grow` | Delimiters stretch (also with `grow` = `1`, `on`, or empty) | All `\left … \right` | 2026-12-09, 20261209-latex-to-omml |
+
+## Caveats
+
+- An `m:groupChr` arrow is only as wide as its content: a short label gives an arrow no longer than `→`. Pad the
+  content (CorrectEqn uses an EM SPACE on each side).
+- Structures that copy part of the input (such as the `m:phant` copy above) do not follow later edits in Word.

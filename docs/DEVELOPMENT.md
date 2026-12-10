@@ -108,7 +108,8 @@ built add-in's registration), and uninstall the release before building again.
 - Do not edit generated files: `ThisAddIn.Designer.cs`, `ThisAddIn.Designer.xml`, `Properties/*`, and the signing
   settings in `CorrectEqn.csproj`.
 - Check OMML output by rendering it in a working Word installation, compared with what Word itself produces for the
-  same construct. Valid OMML is not always laid out as expected.
+  same construct. Valid OMML is not always laid out as expected. Known results are collected in
+  [WORD-RENDERING.md](WORD-RENDERING.md); add new findings there.
 
 ## Workflow
 
