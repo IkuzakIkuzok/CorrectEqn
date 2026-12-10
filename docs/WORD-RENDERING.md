@@ -44,6 +44,8 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `m:phant` with `show` 0, `zeroAsc` 1, `zeroDesc` 1 | Width only; a surrounding `m:d` does not grow | `\hphantom` | 2026-12-10, 20261210-exact-commands |
 | `m:phant` with `show` 0, `zeroWid` 1 | Height only; a surrounding `m:d` grows to it | `\vphantom` | 2026-12-10, 20261210-exact-commands |
 | `m:groupChr` with an arrow, `pos` `top` and `vertJc` `bot` (or `bot` and `top`) | Arrow over (under) the content, stretched to it; content at normal size on the baseline | `\overrightarrow`, `\underrightarrow`, … | 2026-12-10, 20261210-exact-commands |
+| `w:color` in the `w:rPr` of math and text runs | The runs are coloured; the characters a structure draws (fraction bar, radical sign, `m:d` delimiters, n-ary symbol, accent, bar, group character, border box) stay black | `\color`, `\textcolor` | 2026-12-10, 20261210-color |
+| `m:ctrlPr` with `<w:rPr><w:color …/></w:rPr>` as the last child of a structure's properties | The structure's own characters take the colour; Word keeps the `m:ctrlPr` | `\color`, `\textcolor` | 2026-12-10, 20261210-color |
 | `w:b`, `w:i`, `w:rFonts` in the `w:rPr` of a text run | Bold, italic, the given font | `\textbf`, `\textit` | 2026-12-10, 20261210-exact-commands |
 
 ## `m:scr` × `m:sty`
