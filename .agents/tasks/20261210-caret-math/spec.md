@@ -173,7 +173,7 @@ It replaces "Select text only." for an empty selection. A non-empty selection th
 | A16 | Word: cursor right after the closing `$` of `$\frac{1}{2}$` | converted | R2 | Manual |
 | A17 | Word: `$a$ and $b$ and $c$`: convert `$b$` by cursor, then `$c$` by cursor, then `$a$` by cursor | all three converted, each in its place | R4 | Manual |
 | A18 | Word: `$$E=mc^2$$` as a whole paragraph, cursor inside; and `text $$x$$ text`, cursor inside | display equation; the existing "display requires whole paragraph" error | R2 | Manual |
-| A19 | Word: a paragraph with an equation number (`\begin{equation}…\end{equation}` converted) followed by typed ` $y$`, cursor in `$y$`; a paragraph with a hyperlink before `$z$`, cursor in `$z$` | converted | R4 | Manual |
+| A19 | Word: a paragraph with a `SEQ` field before `$y$`, cursor in `$y$`; a paragraph with a hyperlink before `$z$`, cursor in `$z$`; a converted numbered equation (`\begin{equation}…\end{equation}`) with ` $w$` typed at the end of its paragraph, cursor in `$w$` | converted; converted; if Word puts the typed text inside the equation (it does when typed at the end of a display equation's paragraph), the 3.4 message and the document unchanged, otherwise converted | R4, R3 | Manual |
 | A20 | Word: cursor in plain text outside any math; cursor inside a converted equation; cursor in `$a+b` (unclosed) | the 3.4 message; document unchanged | R3 | Manual |
 | A21 | Word: `$x\|$` inside a table cell | the 3.4 message; document unchanged (tables stay unsupported, as for selections) | R3 | Manual |
 | A22 | Word: a non-empty selection of `$x$`, and of an image | same as before ("Select text only." for the image) | R1 | Manual |
