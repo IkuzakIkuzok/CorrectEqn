@@ -138,6 +138,7 @@ It replaces "Select text only." for an empty selection. A non-empty selection th
 ## 5. Non-goals
 
 - Math spanning paragraphs; environments as delimiters; nested math inside `\text{…}`.
+- Tables: math in a table cell is not converted (the existing plain-text check rejects tables for selections too); table support is a separate task.
 - Changing anything for non-empty selections, or how other stories (footnotes, headers, text boxes) behave beyond what
   the existing flow already does.
 - Choosing math across failures (no "best guess" recovery).
@@ -174,7 +175,7 @@ It replaces "Select text only." for an empty selection. A non-empty selection th
 | A18 | Word: `$$E=mc^2$$` as a whole paragraph, cursor inside; and `text $$x$$ text`, cursor inside | display equation; the existing "display requires whole paragraph" error | R2 | Manual |
 | A19 | Word: a paragraph with an equation number (`\begin{equation}…\end{equation}` converted) followed by typed ` $y$`, cursor in `$y$`; a paragraph with a hyperlink before `$z$`, cursor in `$z$` | converted | R4 | Manual |
 | A20 | Word: cursor in plain text outside any math; cursor inside a converted equation; cursor in `$a+b` (unclosed) | the 3.4 message; document unchanged | R3 | Manual |
-| A21 | Word: `$x\|$` inside a table cell | converted | R2 | Manual |
+| A21 | Word: `$x\|$` inside a table cell | the 3.4 message; document unchanged (tables stay unsupported, as for selections) | R3 | Manual |
 | A22 | Word: a non-empty selection of `$x$`, and of an image | same as before ("Select text only." for the image) | R1 | Manual |
 | A23 | Word in English display language: A20 first case | "No equation to convert was found at the cursor." | 3.4 | Manual |
 
