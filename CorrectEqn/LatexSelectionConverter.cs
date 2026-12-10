@@ -291,7 +291,9 @@ internal static class LatexSelectionConverter
     {
         var point = range.Duplicate;
         point.SetRange(position, position);
-        return (bool)point.Information[Word.WdInformation.wdWithInTable] ? point.Cells[1].Range : null;
+        // At an end-of-row mark Word reports a table but no cell (Cells[1] throws).
+        return (bool)point.Information[Word.WdInformation.wdWithInTable] && point.Cells.Count != 0
+            ? point.Cells[1].Range : null;
     }
 
     private static void TrimEndOfCellMark(Word.Range range)
