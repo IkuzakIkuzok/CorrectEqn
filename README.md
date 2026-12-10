@@ -54,8 +54,8 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Other symbols | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`; `\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso` |
 | AMS symbols | All `amssymb` symbols except those listed under "Not supported" |
 | Escaped characters | `\{ \} \# \% \& \_ \$`, and backslash + vertical bar (= `\Vert`) |
-| Spacing | `\, \: \; \! \quad \qquad ~`, and backslash + space |
-| Fractions | `\frac \dfrac \tfrac \binom` |
+| Spacing | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`, and backslash + space |
+| Fractions | `\frac \dfrac \tfrac \cfrac \binom \dbinom \tbinom` |
 | Boxes | `\boxed{…}` |
 | Cancellation | `\cancel{…} \bcancel{…} \xcancel{…}` |
 | Negation | `\not` only where a negated character exists, e.g. `\not=` `\not\in` `\not\subseteq`; others such as `\not\leqslant` are rejected because Word cannot overlay the slash. |
@@ -67,14 +67,22 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Delimiters | `\left … \middle … \right` (growing), `\big \Big \bigg \Bigg` and their `l` / `r` / `m` variants |
 | Delimiter characters | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`, the vertical bar, and backslash + vertical bar; `\lbrace \rbrace \backslash` |
 | Accents | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`; `\mathring \dddot \ddddot` |
-| Over/under | `\overline \underline \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset` |
-| Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol` |
-| Text | `\text{…} \textrm{…} \mbox{…}` (spaces kept) |
+| Over/under | `\overline \underline \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset \overrightarrow \overleftarrow \overleftrightarrow \underrightarrow \underleftarrow \underleftrightarrow` |
+| Modulo | `\bmod \pmod{n} \mod{n} \pod{n}` |
+| Phantoms | `\phantom \hphantom \vphantom` |
+| Math groups | `\ensuremath{…}` |
+| Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
+| Text | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}` (spaces kept) |
 | Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
 | Cases | `cases` (left-aligned columns, growing brace) |
 | Multi-line | `align align* gather gather* equation equation*` (display only); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
 | Numbering | `\tag{…} \tag*{…} \notag \nonumber` |
 | Ignored | `\displaystyle \textstyle \label{…}` |
+
+Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.
+Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.
+`\!`, `\negthinspace`, `\negmedspace`, and `\negthickspace` are ignored because Word equations have no negative space.
+`\cfrac`'s alignment option is not supported. `\textsf` / `\texttt` are not supported because the font is a document choice.
 
 ## Macros
 

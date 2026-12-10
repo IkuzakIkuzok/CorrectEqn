@@ -53,8 +53,8 @@ LaTeX の数式を Word の数式に変換する Word アドインです。
 | その他の記号 | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`、`\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso` |
 | AMS symbols | `amssymb` の全記号（「対応していないもの」に挙げたものを除く） |
 | エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
-| 空白 | `\, \: \; \! \quad \qquad ~`、バックスラッシュ + スペース |
-| 分数 | `\frac \dfrac \tfrac \binom` |
+| 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`、バックスラッシュ + スペース |
+| 分数 | `\frac \dfrac \tfrac \cfrac \binom \dbinom \tbinom` |
 | 根号 | `\sqrt{x}`、`\sqrt[n]{x}` |
 | 囲み | `\boxed{…}` |
 | 打ち消し線 | `\cancel{…} \bcancel{…} \xcancel{…}` |
@@ -66,14 +66,22 @@ LaTeX の数式を Word の数式に変換する Word アドインです。
 | 括弧 | `\left … \middle … \right`（中身に合わせて伸びる）、`\big \Big \bigg \Bigg` とその `l` / `r` / `m` 付き |
 | 括弧に使える文字 | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`、縦棒、バックスラッシュ + 縦棒、`\lbrace \rbrace \backslash` |
 | アクセント | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`、`\mathring \dddot \ddddot` |
-| 上下に置くもの | `\overline \underline \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset` |
-| 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol` |
-| テキスト | `\text{…} \textrm{…} \mbox{…}`（空白も保持） |
+| 上下に置くもの | `\overline \underline \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset \overrightarrow \overleftarrow \overleftrightarrow \underrightarrow \underleftarrow \underleftrightarrow` |
+| 剰余 | `\bmod \pmod{n} \mod{n} \pod{n}` |
+| 透明な数式 | `\phantom \hphantom \vphantom` |
+| 数式のグループ | `\ensuremath{…}` |
+| 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
+| テキスト | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}`（空白も保持） |
 | 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
 | 場合分け | `cases`（列は左揃え、括弧は伸びる） |
 | 複数行 | `align align* gather gather* equation equation*`（別行立てのみ）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
 | 式番号 | `\tag{…} \tag*{…} \notag \nonumber` |
 | 無視されるもの | `\displaystyle \textstyle \label{…}` |
+
+書体コマンドの入れ子は LaTeX に従い、内側の指定が優先されます。`\boldsymbol` / `\bm` は太字を追加します。
+`\mathit` 内の数字は立体のままで、`\mathnormal` の数字はオールドスタイルにはなりません。Word に該当する数字がないためです。
+`\!`、`\negthinspace`、`\negmedspace`、`\negthickspace` は、Word の数式に負の空白がないため無視されます。
+`\cfrac` の配置オプションには対応しません。`\textsf` / `\texttt` は、使用するフォントが文書ごとの選択になるため対応しません。
 
 ## マクロ
 

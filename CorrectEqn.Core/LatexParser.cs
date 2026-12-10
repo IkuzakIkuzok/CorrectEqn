@@ -187,16 +187,23 @@ internal sealed class LatexParser(LatexInput input)
             return [E("acc", E("accPr", Val("chr", character)), E("e", Argument(token)))];
         return command switch
         {
-            "," => [Run("\u2009")],
-            ":" => [Run("\u205f")],
-            ";" => [Run("\u2004")],
-            "!" or "displaystyle" or "textstyle" => [],
+            "," or "thinspace" => [Run("\u2009")],
+            ":" or "medspace" => [Run("\u205f")],
+            ";" or "thickspace" => [Run("\u2004")],
+            "!" or "negthinspace" or "negmedspace" or "negthickspace" or "displaystyle" or "textstyle" => [],
+            "enspace" => [Run("\u2002")], // EN SPACE
+            "nobreakspace" => [Run("\u00a0")],
             "quad" => [Run("\u2003")],
             "qquad" => [Run("\u2003\u2003")],
             " " => [Run(" ")],
             "label" => IgnoreLabel(token),
-            "text" or "textrm" or "mbox" => Text(token),
-            "frac" or "dfrac" or "tfrac" or "binom" => Fraction(command, token),
+            "text" or "textrm" or "mbox" or "textbf" or "textit" => Text(token),
+            "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token),
+            "ensuremath" => Argument(token),
+            "bmod" or "pmod" or "mod" or "pod" => Modulo(command, token),
+            "phantom" or "hphantom" or "vphantom" => Phantom(command, token),
+            "overrightarrow" or "overleftarrow" or "overleftrightarrow" or
+                "underrightarrow" or "underleftarrow" or "underleftrightarrow" => GroupArrow(command, token),
             "sqrt" => Radical(token),
             "xrightarrow" or "xleftarrow" => ExtensibleArrow(command, token),
             "boxed" or "cancel" or "bcancel" or "xcancel" => BorderBox(command, token),
@@ -206,7 +213,8 @@ internal sealed class LatexParser(LatexInput input)
             "overline" or "underline" => [E("bar", E("barPr", Val("pos", command == "overline" ? "top" : "bot")), E("e", Argument(token)))],
             "overbrace" or "underbrace" => Brace(command, token),
             "overset" or "stackrel" or "underset" => Overset(command, token),
-            "mathrm" or "mathit" or "mathbf" or "mathsf" or "mathtt" or "mathbb" or "mathcal" or "mathfrak" or "boldsymbol" => Font(command, token),
+            "mathrm" or "mathit" or "mathbf" or "mathsf" or "mathtt" or "mathbb" or "mathcal" or "mathfrak" or
+                "boldsymbol" or "bm" or "mathnormal" => Font(command, token),
             "tag" or "notag" or "nonumber" or "limits" or "nolimits" => throw Error(LatexErrorKind.MisplacedToken, position),
             _ => SizedDelimiter(command, token, position),
         };
@@ -247,14 +255,55 @@ internal sealed class LatexParser(LatexInput input)
     {
         var text = Run(RawGroup(token));
         Properties(text).Add(E("nor"));
+        if (token is @"\textbf" or @"\textit")
+            text.Element(M + "rPr")!.AddAfterSelf(new XElement(W + "rPr", new XElement(W + (token == @"\textbf" ? "b" : "i"))));
         return [text];
     }
 
     private List<XElement> Fraction(string command, string token)
     {
-        var fraction = E("f", command == "binom" ? E("fPr", Val("type", "noBar")) : null,
+        if (command == "cfrac" && Peek() == "[") throw Error(LatexErrorKind.UnsupportedCommand, detail: token);
+        var binomial = command is "binom" or "dbinom" or "tbinom";
+        var fraction = E("f", binomial ? E("fPr", Val("type", "noBar")) : null,
             E("num", Argument(token)), E("den", Argument(token)));
-        return [command == "binom" ? Delimiter("(", ")", fraction) : fraction];
+        return [binomial ? Delimiter("(", ")", fraction) : fraction];
+    }
+
+    private List<XElement> Modulo(string command, string token)
+    {
+        var result = new List<XElement> { Run(command == "bmod" ? "\u205f" : "\u2003") };
+        if (command is "pmod" or "pod") result.Add(Run("("));
+        if (command != "pod")
+        {
+            foreach (var letter in "mod")
+            {
+                var run = Run(letter.ToString());
+                SetFamily(run, null, "p");
+                result.Add(run);
+            }
+            result.Add(Run(command == "bmod" ? "\u205f" : "\u2009"));
+            if (command != "bmod") result.Add(Run("\u2009"));
+        }
+        if (command != "bmod") result.AddRange(Argument(token));
+        if (command is "pmod" or "pod") result.Add(Run(")"));
+        return result;
+    }
+
+    private List<XElement> Phantom(string command, string token)
+    {
+        var properties = E("phantPr", Val("show", "0"));
+        if (command == "hphantom") properties.Add(Val("zeroAsc", "1"), Val("zeroDesc", "1"));
+        if (command == "vphantom") properties.Add(Val("zeroWid", "1"));
+        return [E("phant", properties, E("e", Argument(token)))];
+    }
+
+    private List<XElement> GroupArrow(string command, string token)
+    {
+        var upper = command.StartsWith("over", StringComparison.Ordinal);
+        var character = command.EndsWith("leftrightarrow", StringComparison.Ordinal) ? "↔"
+            : command.EndsWith("leftarrow", StringComparison.Ordinal) ? "←" : "→";
+        return [E("groupChr", E("groupChrPr", Val("chr", character), Val("pos", upper ? "top" : "bot"),
+            Val("vertJc", upper ? "bot" : "top")), E("e", Argument(token)))];
     }
 
     private List<XElement> Radical(string token)
@@ -285,7 +334,18 @@ internal sealed class LatexParser(LatexInput input)
         // EM SPACE padding makes the arrow extend beyond its labels, even for a short or empty label.
         var arrow = E("groupChr", E("groupChrPr", Val("chr", command == "xrightarrow" ? "→" : "←"),
             Val("pos", position), Val("vertJc", position)), E("e", Run("\u2003"), content, Run("\u2003")));
-        return [both ? E("limLow", E("e", arrow), E("lim", lower)) : arrow];
+        return [both ? E("limLow", E("e", arrow), E("lim", lower.Select(CloneWithFontDecision))) : arrow];
+    }
+
+    private static XElement CloneWithFontDecision(XElement element)
+    {
+        // LINQ to XML's implicit copy drops annotations when the lower label is reused.
+        var copy = new XElement(element);
+        foreach (var pair in element.DescendantsAndSelf(M + "r").Zip(copy.DescendantsAndSelf(M + "r"), (original, cloned) => (original, cloned)))
+        {
+            if (pair.original.Annotation<FontDecision>() is not null) pair.cloned.AddAnnotation(new FontDecision());
+        }
+        return copy;
     }
 
     private List<XElement> BorderBox(string command, string token)
@@ -348,14 +408,35 @@ internal sealed class LatexParser(LatexInput input)
             "mathfrak" => "fraktur",
             _ => null,
         };
-        var style = command switch { "mathrm" => "p", "mathit" => "i", "mathbf" => "b", "boldsymbol" => "bi", _ => null };
+        var style = command switch { "mathrm" or "mathsf" => "p", "mathit" or "mathnormal" => "i", "mathbf" => "b", _ => null };
         foreach (var run in styled.SelectMany(n => n.DescendantsAndSelf(M + "r")))
         {
-            var properties = Properties(run);
-            if (script is not null && properties.Element(M + "scr") is null) properties.AddFirst(Val("scr", script));
-            if (style is not null && properties.Element(M + "sty") is null) properties.Add(Val("sty", style));
+            if (run.Element(M + "rPr")?.Element(M + "nor") is not null) continue;
+            if (command is "boldsymbol" or "bm") MakeBold(run);
+            else if (run.Annotation<FontDecision>() is null) SetFamily(run, script, style);
         }
         return styled;
+    }
+
+    private sealed class FontDecision;
+
+    private static void SetFamily(XElement run, string? script, string? style)
+    {
+        var properties = Properties(run);
+        properties.Elements(M + "scr").Remove();
+        properties.Elements(M + "sty").Remove();
+        if (script is not null) properties.AddFirst(Val("scr", script));
+        if (style is not null) properties.Add(Val("sty", style));
+        run.AddAnnotation(new FontDecision());
+    }
+
+    private static void MakeBold(XElement run)
+    {
+        var properties = Properties(run);
+        var style = (string?)properties.Element(M + "sty")?.Attribute(M + "val");
+        properties.Elements(M + "sty").Remove();
+        properties.Add(Val("sty", style is "p" or "b" ? "b" : "bi"));
+        run.AddAnnotation(new FontDecision());
     }
 
     private List<XElement> SizedDelimiter(string command, string token, int position)
