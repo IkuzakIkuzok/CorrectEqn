@@ -71,7 +71,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Modulo | `\bmod \pmod{n} \mod{n} \pod{n}` |
 | Phantoms | `\phantom \hphantom \vphantom` |
 | Math groups | `\ensuremath{…}` |
-| Colour | `\color{spec}`, `\textcolor{spec}{x}`; xcolor base names: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white; models `rgb`, `RGB`, `HTML`, `gray` via `[model]{values}` |
+| Color | `\color{spec}`, `\textcolor{spec}{x}`; xcolor base names: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white; models `rgb`, `RGB`, `HTML`, `gray` via `[model]{values}` |
 | Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
 | Text | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}` (spaces kept) |
 | Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
@@ -112,7 +112,7 @@ defaults, `\DeclareMathOperator*`, and `\newenvironment` are not accepted in the
 
 ## Approximate conversion
 
-When strict conversion fails, the add-in tries the fixed substitutions below. Only a successful result is offered in a Yes/No dialog listing every substitution. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and their bodies can use these substitutions. Unsupported colour specifications are dropped; the dialog warns about this. Optional arguments and star forms of argument-taking substitutions are not supported.
+When strict conversion fails, the add-in tries the fixed substitutions below. Only a successful result is offered in a Yes/No dialog listing every substitution. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and their bodies can use these substitutions. Unsupported color specifications are dropped; the dialog warns about this. Optional arguments and star forms of argument-taking substitutions are not supported.
 
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
@@ -129,7 +129,7 @@ These are rejected with an error message (「対応していないコマンド�
   (「この位置には書けない記号・コマンドです」).
 - **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These are offered through approximate conversion, except the eight negations below. The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.
 - **Other excluded symbols**: `\arrowvert` `\Arrowvert` `\bracevert` (no character of their own); `\lgroup` `\rgroup` `\lmoustache` `\rmoustache` (do not stretch in Word); `\ldotp` (plain period); `\smallint` (size variant); `\idotsint` (not one symbol). These are offered through approximate conversion except `\lmoustache` and `\rmoustache`.
-- **Colour**: colour expressions (e.g. `red!50`), other models, and named-colour sets such as dvipsnames / svgnames are unsupported; unsupported colour specifications are dropped in approximate conversion. `\definecolor`, `\colorbox` / `\fcolorbox` are unsupported. In `\left … \right`, all delimiters (including `\middle`) use the colour at `\left`: Word has one colour for the whole delimiter structure, while LaTeX can change it at each delimiter.
+- **Color**: color expressions (e.g. `red!50`), other models, and named-color sets such as dvipsnames / svgnames are unsupported; unsupported color specifications are dropped in approximate conversion. `\definecolor`, `\colorbox` / `\fcolorbox` are unsupported. In `\left … \right`, all delimiters (including `\middle`) use the color at `\left`: Word has one color for the whole delimiter structure, while LaTeX can change it at each delimiter.
 - **Script font**: `\mathscr` is unsupported because Word shows `\mathcal` and `\mathscr` alike.
 - **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics`.
 - **Sizes**: no size distinction. `\dfrac` and `\tfrac` give the same fraction as `\frac`; `\big` … `\Bigg` give the
