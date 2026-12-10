@@ -29,6 +29,7 @@ internal abstract class UiStrings
     internal abstract string MacrosScreenTip { get; }
     internal abstract string UndoEntry { get; }
     internal abstract string SelectionNotPlainText { get; }
+    internal abstract string NoMathAtCursor { get; }
     internal abstract string Empty { get; }
     internal abstract string UnsupportedColor { get; }
     internal abstract string UnsupportedCommand { get; }
@@ -59,6 +60,7 @@ internal abstract class UiStrings
         internal override string MacrosScreenTip => "よく使うコマンドを定義するファイルを開きます";
         internal override string UndoEntry => "LaTeX → 数式";
         internal override string SelectionNotPlainText => "文字列のみを選択してください。";
+        internal override string NoMathAtCursor => "カーソル位置に変換できる数式が見つかりません。";
         internal override string Empty => "変換する LaTeX が選択されていません。";
         internal override string UnsupportedColor => "対応していない色の指定です: {0}";
         internal override string UnsupportedCommand => "対応していないコマンドです: {0}";
@@ -99,6 +101,7 @@ internal abstract class UiStrings
         internal override string MacrosScreenTip => "Open the file that defines your frequently used commands";
         internal override string UndoEntry => "LaTeX → Equation";
         internal override string SelectionNotPlainText => "Select text only.";
+        internal override string NoMathAtCursor => "No equation to convert was found at the cursor.";
         internal override string Empty => "No LaTeX is selected.";
         internal override string UnsupportedColor => "Unsupported color specification: {0}";
         internal override string UnsupportedCommand => "Unsupported command: {0}";

@@ -1,6 +1,8 @@
 using CorrectEqn.Core;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -18,7 +20,16 @@ internal static class LatexSelectionConverter
         {
             if (!MacroFile.TryLoad(out var macros)) return;
             var range = application.Selection.Range.Duplicate;
-            if (!IsPlainText(range))
+            if (range.Start == range.End)
+            {
+                range = FindMathAtCaret(range);
+                if (range is null)
+                {
+                    ShowError(UiStrings.Current.NoMathAtCursor);
+                    return;
+                }
+            }
+            else if (!IsPlainText(range))
             {
                 ShowError(UiStrings.Current.SelectionNotPlainText);
                 return;
@@ -41,6 +52,78 @@ internal static class LatexSelectionConverter
         finally
         {
             CloseRecord(application, insertion);
+        }
+    }
+
+    private static Word.Range FindMathAtCaret(Word.Range selection)
+    {
+        var paragraph = selection.Paragraphs[1].Range;
+        var contentStart = paragraph.Start;
+        var contentEnd = paragraph.End - 1;
+        var caret = selection.Start;
+        if (caret < contentStart || caret > contentEnd) return null;
+
+        var obstacles = new List<(int Start, int End)>();
+        foreach (Word.OMath math in paragraph.OMaths)
+            AddObstacle(math.Range.Start, math.Range.End);
+        foreach (Word.Field field in paragraph.Fields)
+            AddObstacle(field.Code.Start - 1, field.Result.End + 1);
+        var merged = new List<(int Start, int End)>();
+        foreach (var obstacle in obstacles.OrderBy(item => item.Start))
+        {
+            if (merged.Count == 0 || merged[merged.Count - 1].End < obstacle.Start)
+                merged.Add(obstacle);
+            else
+            {
+                var (Start, End) = merged[merged.Count - 1];
+                merged[merged.Count - 1] = (Start, Math.Max(End, obstacle.End));
+            }
+        }
+
+        var text = new StringBuilder();
+        var pieces = new List<(int DocumentStart, int TextStart, int Length)>();
+        var mappedCaret = -1;
+        var position = contentStart;
+        foreach (var (Start, End) in merged)
+        {
+            if (Start < caret && caret < End) return null;
+            if (!AppendPiece(position, Start)) return null;
+            text.Append(LatexMathLocator.Obstacle);
+            position = End;
+        }
+        if (!AppendPiece(position, contentEnd) || mappedCaret < 0) return null;
+
+        var source = text.ToString();
+        var found = LatexMathLocator.Find(source, mappedCaret);
+        if (found is not { } located) return null;
+        foreach (var (DocumentStart, TextStart, Length) in pieces)
+        {
+            if (TextStart > located.Start || located.End > TextStart + Length) continue;
+            var result = selection.Duplicate;
+            result.SetRange(DocumentStart + located.Start - TextStart,
+                DocumentStart + located.End - TextStart);
+            return result.Text == source.Substring(located.Start, located.End - located.Start) && IsPlainText(result)
+                ? result : null;
+        }
+        return null;
+
+        void AddObstacle(int start, int end)
+        {
+            start = Math.Max(start, contentStart);
+            end = Math.Min(end, contentEnd);
+            if (start < end) obstacles.Add((start, end));
+        }
+
+        bool AppendPiece(int start, int end)
+        {
+            var piece = selection.Duplicate;
+            piece.SetRange(start, end);
+            var value = piece.Text ?? "";
+            if (value.Length != end - start) return false;
+            if (start <= caret && caret <= end) mappedCaret = text.Length + caret - start;
+            pieces.Add((start, text.Length, end - start));
+            text.Append(value);
+            return true;
         }
     }
 

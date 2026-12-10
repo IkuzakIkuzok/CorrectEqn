@@ -16,6 +16,8 @@ can open and edit it later with Word's own equation editor.
 2. Select it.
 3. Press **LaTeX → Equation** on the Insert tab.
 
+With nothing selected, the math around the cursor (`$…$`, `$$…$$`, `\(…\)`, or `\[…\]`) is converted when the cursor is inside or right after it.
+
 One conversion is one undo step (“LaTeX → Equation” in Word's undo list). On an error, a message shows the reason and the
 place in the input (`⟨here⟩`), and the document is left unchanged.
 

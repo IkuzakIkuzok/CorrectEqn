@@ -84,6 +84,7 @@ built add-in's registration), and uninstall the release before building again.
 | File | Role |
 |---|---|
 | `CorrectEqn.Core/LatexInput.cs` | Public types and `LatexInputReader` (delimiters, inline/display decision) |
+| `CorrectEqn.Core/LatexMathLocator.cs` | Locates delimited math around a caret, respecting escapes and non-text obstacles |
 | `CorrectEqn.Core/LatexParser.cs` | Recursive-descent parser that produces OMML elements |
 | `CorrectEqn.Core/LatexMacros.cs` | Immutable macro definitions, token expansion, and original-position mapping |
 | `CorrectEqn.Core/LatexSymbols.cs` | Lookup tables of supported commands, symbols and environments |
