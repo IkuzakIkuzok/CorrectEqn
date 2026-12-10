@@ -101,16 +101,27 @@ If the file has an error, nothing is converted until it is fixed; the message sh
 Definitions such as `\newcommand` inside a selection are still unsupported. `\def`, `\let`, optional-argument
 defaults, `\DeclareMathOperator*`, and `\newenvironment` are not accepted in the file.
 
+## Approximate conversion
+
+When strict conversion fails, the add-in tries the fixed substitutions below. Only a successful result is offered in a Yes/No dialog listing every substitution. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and their bodies can use these substitutions. Colour is lost with `\color` / `\textcolor`; the dialog warns about this. Optional arguments and star forms of argument-taking substitutions are not supported.
+
+- `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
+- `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
+- `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`
+- `\pmb{x}` → `\boldsymbol{x}`; `\color{…}` → removed; `\textcolor{…}{x}` → `x`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\mathrlap{x}` → `x`; `\vspace{…}` → removed; `\hfill` → removed
+
 ## Not supported
 
 These are rejected with an error message (「対応していないコマンドです」 or 「対応していない環境です」) unless noted.
 
 - **Environments**: `array`, `multline`, `eqnarray`, `smallmatrix`, and any environment not listed above.
-- **Commands**: `\eqref`, `\ref`, `\color`, `\mathop`, and any command not
+- **Commands**: `\eqref`, `\ref`, `\mathop`, and any command not
   listed above. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
   (「この位置には書けない記号・コマンドです」).
-- **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These can be defined in the macro file (e.g. `\newcommand{\shortmid}{\mid}`). The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.
-- **Other excluded symbols**: `\arrowvert` `\Arrowvert` `\bracevert` (no character of their own); `\lgroup` `\rgroup` `\lmoustache` `\rmoustache` (do not stretch in Word); `\ldotp` (plain period); `\smallint` (size variant); `\idotsint` (not one symbol).
+- **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These are offered through approximate conversion, except the eight negations below. The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.
+- **Other excluded symbols**: `\arrowvert` `\Arrowvert` `\bracevert` (no character of their own); `\lgroup` `\rgroup` `\lmoustache` `\rmoustache` (do not stretch in Word); `\ldotp` (plain period); `\smallint` (size variant); `\idotsint` (not one symbol). These are offered through approximate conversion except `\lmoustache` and `\rmoustache`.
+- **Colour**: `\color` / `\textcolor` are offered through approximate conversion with colour removed.
+- **Script font**: `\mathscr` is unsupported because Word shows `\mathcal` and `\mathscr` alike.
 - **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics`.
 - **Sizes**: no size distinction. `\dfrac` and `\tfrac` give the same fraction as `\frac`; `\big` … `\Bigg` give the
   delimiter at normal size (use `\left … \right` for growing delimiters). `\displaystyle` / `\textstyle` are ignored.

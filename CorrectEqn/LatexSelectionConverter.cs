@@ -49,7 +49,28 @@ internal static class LatexSelectionConverter
         context = range.Text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
         var input = LatexInputReader.Read(context, CoversWholeParagraphs(range));
         context = input.Body;
-        return OmmlConverter.Convert(input, macros);
+        try
+        {
+            return OmmlConverter.Convert(input, macros);
+        }
+        catch (LatexConversionException)
+        {
+            var approximate = OmmlConverter.ConvertApproximately(input, macros);
+            if (approximate.Approximations.Count == 0 || !ConfirmApproximation(approximate)) throw;
+            return approximate.Paragraph;
+        }
+    }
+
+    private static bool ConfirmApproximation(ApproximateConversion conversion)
+    {
+        var lines = conversion.Approximations.Select(entry =>
+            entry.Original + " → " + (entry.Replacement.Length == 0 ? "（削除）" : entry.Replacement));
+        var message = "このままでは変換できませんが、次のように置き換えると変換できます。\n\n"
+            + string.Join("\n", lines);
+        if (conversion.Approximations.Any(entry => entry.Command is @"\color" or @"\textcolor"))
+            message += "\n\n色の指定は失われます。";
+        message += "\n置き換えて変換しますか？";
+        return MessageBox.Show(message, "CorrectEqn", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     }
 
     private static void UpdateEquationNumbers(Word.Document document, XElement paragraph)
