@@ -17,6 +17,8 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `⟮ ⟯` (U+27EE/F) and `⎰ ⎱` (U+23B0/1) as `m:d` delimiters | Do not stretch (`(` and `⟨` in the same document do) | `\lgroup \rgroup \lmoustache \rmoustache` unsupported | 2026-12-10, 20261210-latex-symbols |
 | `m:aln` in the run properties of an `m:eqArr` row | Ignored: rows stay centered | Alignment uses a literal `&` run instead | 2026-12-09, 20261209-latex-to-omml |
 | `m:d` containing `m:eqArr` (Word's own `cases` form) | Renders, but the gap between value and condition is cramped | `cases` uses `m:d` + `m:m` | 2026-12-09, 20261209-latex-to-omml |
+| `m:sty` or `m:scr` on a text run (`m:nor`) | No effect: the text stays upright and in the text font | Bold / italic text uses `w:b` / `w:i` in the run's `w:rPr` | 2026-12-10, 20261210-exact-commands |
+| `m:acc` with U+20D7 COMBINING RIGHT ARROW ABOVE over several letters | The arrow stretches over all of them (also U+20D6, U+20E1) | `\vec{AB}` shows a long arrow, unlike LaTeX's small one | 2026-12-10, 20261210-exact-commands |
 
 ## Normalized by Word
 
@@ -36,9 +38,16 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | Same with `pos` = `vertJc` = `top` | Arrow over the content, on the baseline | `\xrightarrow[…]{}` | 2026-12-10, 20261210-x-arrows |
 | `m:phant` (`show` 0, `zeroAsc` 1, `zeroDesc` 1) as a row of an `m:eqArr` | Invisible, takes width only; kept unchanged | Matching the arrow to the wider label | 2026-12-10, 20261210-x-arrows |
 | `m:d` without `m:grow` | Delimiters stretch (also with `grow` = `1`, `on`, or empty) | All `\left … \right` | 2026-12-09, 20261209-latex-to-omml |
+| `m:phant` with `show` 0 | A blank the size of the content | `\phantom` | 2026-12-10, 20261210-exact-commands |
+| `m:phant` with `show` 0, `zeroAsc` 1, `zeroDesc` 1 | Width only; a surrounding `m:d` does not grow | `\hphantom` | 2026-12-10, 20261210-exact-commands |
+| `m:phant` with `show` 0, `zeroWid` 1 | Height only; a surrounding `m:d` grows to it | `\vphantom` | 2026-12-10, 20261210-exact-commands |
+| `m:groupChr` with an arrow, `pos` `top` and `vertJc` `bot` (or `bot` and `top`) | Arrow over (under) the content, stretched to it; content at normal size on the baseline | `\overrightarrow`, `\underrightarrow`, … | 2026-12-10, 20261210-exact-commands |
+| `w:b`, `w:i`, `w:rFonts` in the `w:rPr` of a text run | Bold, italic, the given font | `\textbf`, `\textit` | 2026-12-10, 20261210-exact-commands |
 
 ## Caveats
 
+- `m:groupChr` sets its content in script size when `pos` = `vertJc` (the character on the baseline), and at normal
+  size when they differ (the content on the baseline).
 - An `m:groupChr` arrow is only as wide as its content: a short label gives an arrow no longer than `→`. Pad the
   content (CorrectEqn uses an EM SPACE on each side).
 - Structures that copy part of the input (such as the `m:phant` copy above) do not follow later edits in Word.
