@@ -20,7 +20,7 @@ internal static class LatexSelectionConverter
             var range = application.Selection.Range.Duplicate;
             if (!IsPlainText(range))
             {
-                ShowError("文字列のみを選択してください。");
+                ShowError(UiStrings.Current.SelectionNotPlainText);
                 return;
             }
             var paragraph = ReadEquation(range, macros, ref context);
@@ -64,13 +64,13 @@ internal static class LatexSelectionConverter
     private static bool ConfirmApproximation(ApproximateConversion conversion)
     {
         var lines = conversion.Approximations.Select(entry =>
-            entry.Original + " → " + (entry.Replacement.Length == 0 ? "（削除）" : entry.Replacement));
-        var message = "このままでは変換できませんが、次のように置き換えると変換できます。\n\n"
+            entry.Original + UiStrings.Current.ReplacementSeparator + (entry.Replacement.Length == 0 ? UiStrings.Current.ApproximationRemoved : entry.Replacement));
+        var message = UiStrings.Current.ApproximationIntro + "\n\n"
             + string.Join("\n", lines);
         if (conversion.Approximations.Any(entry => entry.Command is @"\color" or @"\textcolor"))
-            message += "\n\n色の指定は失われます。";
-        message += "\n置き換えて変換しますか？";
-        return MessageBox.Show(message, "CorrectEqn", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+            message += "\n\n" + UiStrings.Current.ApproximationColor;
+        message += "\n" + UiStrings.Current.ApproximationQuestion;
+        return MessageBox.Show(message, UiStrings.Current.Caption, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     }
 
     private static void UpdateEquationNumbers(Word.Document document, XElement paragraph)
@@ -89,7 +89,7 @@ internal static class LatexSelectionConverter
 
     private static void ReportInsertionFailure(Word.Application application, InsertionState insertion, Exception exception)
     {
-        var message = "変換中に予期しないエラーが発生しました。\n" + exception.Message;
+        var message = UiStrings.Current.UnexpectedError + "\n" + exception.Message;
         try
         {
             insertion?.Rollback(application);
@@ -109,7 +109,7 @@ internal static class LatexSelectionConverter
         }
         catch (Exception exception)
         {
-            ShowError("変換中に予期しないエラーが発生しました。\n" + exception.Message);
+            ShowError(UiStrings.Current.UnexpectedError + "\n" + exception.Message);
         }
     }
 
@@ -139,7 +139,7 @@ internal static class LatexSelectionConverter
 
         internal void Insert(Word.Application application, Word.Range range, string package)
         {
-            application.UndoRecord.StartCustomRecord("LaTeX → 数式");
+            application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
             this.recordOpen = true;
             this.insertionAttempted = true;
             range.InsertXML(package);
@@ -213,17 +213,17 @@ internal static class LatexSelectionConverter
     {
         var message = exception.Kind switch
         {
-            LatexErrorKind.Empty => "変換する LaTeX が選択されていません。",
-            LatexErrorKind.UnsupportedColor => "対応していない色の指定です: " + exception.Detail,
-            LatexErrorKind.UnsupportedCommand => "対応していないコマンドです: " + exception.Detail,
-            LatexErrorKind.UnsupportedEnvironment => "対応していない環境です: " + exception.Detail,
-            LatexErrorKind.UnbalancedGroup => @"括弧（{ } / \begin…\end / \left…\right）の対応が取れていません。",
-            LatexErrorKind.MissingArgument => "引数が不足しています: " + exception.Detail,
-            LatexErrorKind.InvalidDelimiter => "区切り記号として使えない文字です。",
-            LatexErrorKind.DoubleScript => "上付き・下付きが二重になっています。{} で囲んでください。",
-            LatexErrorKind.MisplacedToken => "この位置には書けない記号・コマンドです。",
-            LatexErrorKind.DisplayRequiresWholeParagraph => "別行立て数式は段落全体を選択してから変換してください。",
-            LatexErrorKind.MacroExpansionLimit => "マクロの展開が終わりません（自分自身を呼び出していませんか）。",
+            LatexErrorKind.Empty => UiStrings.Current.Empty,
+            LatexErrorKind.UnsupportedColor => string.Format(UiStrings.Current.UnsupportedColor, exception.Detail),
+            LatexErrorKind.UnsupportedCommand => string.Format(UiStrings.Current.UnsupportedCommand, exception.Detail),
+            LatexErrorKind.UnsupportedEnvironment => string.Format(UiStrings.Current.UnsupportedEnvironment, exception.Detail),
+            LatexErrorKind.UnbalancedGroup => UiStrings.Current.UnbalancedGroup,
+            LatexErrorKind.MissingArgument => string.Format(UiStrings.Current.MissingArgument, exception.Detail),
+            LatexErrorKind.InvalidDelimiter => UiStrings.Current.InvalidDelimiter,
+            LatexErrorKind.DoubleScript => UiStrings.Current.DoubleScript,
+            LatexErrorKind.MisplacedToken => UiStrings.Current.MisplacedToken,
+            LatexErrorKind.DisplayRequiresWholeParagraph => UiStrings.Current.DisplayRequiresWholeParagraph,
+            LatexErrorKind.MacroExpansionLimit => UiStrings.Current.MacroExpansionLimit,
             _ => exception.Message,
         };
         return message + "\n" + ErrorContext(source, exception.Position);
@@ -233,9 +233,9 @@ internal static class LatexSelectionConverter
     {
         var position = Math.Max(0, Math.Min(errorPosition, source.Length));
         var start = Math.Max(0, position - 20);
-        return source.Substring(start, position - start) + "⟨ここ⟩"
+        return source.Substring(start, position - start) + UiStrings.Current.ErrorPositionMarker
             + source.Substring(position, Math.Min(20, source.Length - position));
     }
 
-    internal static void ShowError(string message) => MessageBox.Show(message, "CorrectEqn", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    internal static void ShowError(string message) => MessageBox.Show(message, UiStrings.Current.Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
 }

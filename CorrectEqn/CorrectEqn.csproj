@@ -215,6 +215,7 @@
     <Compile Include="LatexRibbon.cs" />
     <Compile Include="LatexSelectionConverter.cs" />
     <Compile Include="MacroFile.cs" />
+    <Compile Include="UiStrings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>

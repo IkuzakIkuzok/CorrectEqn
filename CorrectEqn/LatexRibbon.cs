@@ -18,14 +18,14 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
         this.editMacros = editMacros;
     }
 
-    public string GetCustomUI(string ribbonID) => """
+    public string GetCustomUI(string ribbonID) => $"""
         <customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
           <ribbon><tabs><tab idMso="TabInsert">
-            <group id="LatexGroup" label="LaTeX" insertAfterMso="GroupInsertSymbols">
-              <button id="ConvertLatex" label="LaTeX → 数式" size="large" imageMso="EquationInsertNew"
-                screentip="選択した LaTeX を Word の数式に変換します" onAction="ConvertSelection" />
-              <button id="EditMacros" label="マクロ定義" size="normal"
-                screentip="よく使うコマンドを定義するファイルを開きます" onAction="EditMacros" />
+            <group id="LatexGroup" label="{UiStrings.Current.RibbonGroupLabel}" insertAfterMso="GroupInsertSymbols">
+              <button id="ConvertLatex" label="{UiStrings.Current.ConvertLabel}" size="large" imageMso="EquationInsertNew"
+                screentip="{UiStrings.Current.ConvertScreenTip}" onAction="ConvertSelection" />
+              <button id="EditMacros" label="{UiStrings.Current.MacrosLabel}" size="normal"
+                screentip="{UiStrings.Current.MacrosScreenTip}" onAction="EditMacros" />
             </group>
           </tab></tabs></ribbon>
         </customUI>

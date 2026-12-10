@@ -101,8 +101,8 @@ built add-in's registration), and uninstall the release before building again.
 - The add-in writes nothing to the document except the converted equation (and updates `SEQ Equation` field results).
 - No third-party LaTeX/MathML libraries, pandoc, Office's MML2OMML.XSL, or Word's built-in LaTeX build-up.
   Core depends only on the BCL; tests use xUnit only.
-- Code and comments are in English. Japanese is used only in user-facing strings (messages, ribbon labels), which
-  live in the add-in, not in Core.
+- Code and comments are in English. User-facing strings live in the add-in's string table, in Japanese and English,
+  not in Core.
 - In lookup tables, write characters that cannot be told apart by eye (combining marks, look-alikes of other entries
   or of ASCII) as `\uXXXX` escapes with the Unicode name in a trailing comment.
 - Do not edit generated files: `ThisAddIn.Designer.cs`, `ThisAddIn.Designer.xml`, `Properties/*`, and the signing

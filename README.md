@@ -4,7 +4,9 @@
 
 A Word add-in that converts LaTeX math into native Word equations.
 
-Select LaTeX text in a document, press **Insert → LaTeX → 「LaTeX → 数式」**, and the selection is replaced by a
+The add-in is shown in Japanese when Office's display language is Japanese, and in English otherwise.
+
+Select LaTeX text in a document, press **Insert → LaTeX → 「LaTeX → Equation」**, and the selection is replaced by a
 Word equation (OMML). The result is an ordinary Word equation: the document does not depend on CorrectEqn, and anyone
 can open and edit it later with Word's own equation editor.
 
@@ -12,10 +14,10 @@ can open and edit it later with Word's own equation editor.
 
 1. Type the LaTeX in the document, e.g. `$\frac{a}{b}$` or `\begin{align} x &= 1 \end{align}`.
 2. Select it.
-3. Press 「LaTeX → 数式」 on the Insert tab.
+3. Press 「LaTeX → Equation」 on the Insert tab.
 
-One conversion is one undo step (「LaTeX → 数式」 in Word's undo list). On an error, a message shows the reason and the
-place in the input (`⟨ここ⟩`), and the document is left unchanged.
+One conversion is one undo step (「LaTeX → Equation」 in Word's undo list). On an error, a message shows the reason and the
+place in the input (`⟨here⟩`), and the document is left unchanged.
 
 ### Inline and display equations
 
@@ -87,7 +89,7 @@ Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Wo
 
 ## Macros
 
-Use **Insert → LaTeX → マクロ定義** to open `%APPDATA%\CorrectEqn\macros.tex` in Notepad. The button creates
+Use **Insert → LaTeX → Macros** to open `%APPDATA%\CorrectEqn\macros.tex` in Notepad. The button creates
 the UTF-8 file with commented examples if it is missing. Save your definitions; they are read again on every
 conversion, without restarting Word. A missing or empty file leaves conversion unchanged. Definitions apply in
 every document, and converted equations contain the expansion, so they do not depend on the file.
@@ -121,12 +123,12 @@ When strict conversion fails, the add-in tries the fixed substitutions below. On
 
 ## Not supported
 
-These are rejected with an error message (「対応していないコマンドです」 or 「対応していない環境です」) unless noted.
+These are rejected with an error message (“Unsupported command: …” or “Unsupported environment: …”) unless noted.
 
 - **Environments**: `array`, `multline`, `eqnarray`, `smallmatrix`, and any environment not listed above.
 - **Commands**: `\eqref`, `\ref`, `\mathop`, and any command not
   listed above. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
-  (「この位置には書けない記号・コマンドです」).
+  (“This symbol or command is not allowed here.”).
 - **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These are offered through approximate conversion, except the eight negations below. The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.
 - **Other excluded symbols**: `\arrowvert` `\Arrowvert` `\bracevert` (no character of their own); `\lgroup` `\rgroup` `\lmoustache` `\rmoustache` (do not stretch in Word); `\ldotp` (plain period); `\smallint` (size variant); `\idotsint` (not one symbol). These are offered through approximate conversion except `\lmoustache` and `\rmoustache`.
 - **Color**: color expressions (e.g. `red!50`), other models, and named-color sets such as dvipsnames / svgnames are unsupported; unsupported color specifications are dropped in approximate conversion. `\definecolor`, `\colorbox` / `\fcolorbox` are unsupported. In `\left … \right`, all delimiters (including `\middle`) use the color at `\left`: Word has one color for the whole delimiter structure, while LaTeX can change it at each delimiter.
@@ -151,7 +153,7 @@ These are rejected with an error message (「対応していないコマンド�
 1. Download `CorrectEqn-<version>.zip` from the [Releases](https://github.com/IkuzakIkuzok/CorrectEqn/releases) page.
 2. Extract the whole zip file (any folder will do).
 3. Run `install.cmd` in the extracted folder. When Windows says the publisher cannot be verified, choose **Install**.
-4. Restart Word if it is running. The 「LaTeX → 数式」 button appears on the Insert tab.
+4. Restart Word if it is running. The 「LaTeX → Equation」 button appears on the Insert tab.
 
 Administrator rights are not needed unless .NET Framework 4.7.2 or the VSTO runtime is missing; `setup.exe` then
 installs them first. The installer keeps its files in `%LOCALAPPDATA%\CorrectEqn`.

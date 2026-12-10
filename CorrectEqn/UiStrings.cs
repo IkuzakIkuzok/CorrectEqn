@@ -1,0 +1,142 @@
+using System;
+using Office = Microsoft.Office.Core;
+
+namespace CorrectEqn;
+
+internal abstract class UiStrings
+{
+    private static readonly Lazy<UiStrings> current = new(Create);
+
+    internal static UiStrings Current => current.Value;
+
+    private static UiStrings Create()
+    {
+        try
+        {
+            if (Globals.ThisAddIn.Application.LanguageSettings.LanguageID[Office.MsoAppLanguageID.msoLanguageIDUI] == 1041)
+                return new Japanese();
+        }
+        catch (Exception)
+        {
+            // Use English if Office cannot provide its display language.
+        }
+        return new English();
+    }
+
+    internal abstract string ConvertLabel { get; }
+    internal abstract string ConvertScreenTip { get; }
+    internal abstract string MacrosLabel { get; }
+    internal abstract string MacrosScreenTip { get; }
+    internal abstract string UndoEntry { get; }
+    internal abstract string SelectionNotPlainText { get; }
+    internal abstract string Empty { get; }
+    internal abstract string UnsupportedColor { get; }
+    internal abstract string UnsupportedCommand { get; }
+    internal abstract string UnsupportedEnvironment { get; }
+    internal abstract string UnbalancedGroup { get; }
+    internal abstract string MissingArgument { get; }
+    internal abstract string InvalidDelimiter { get; }
+    internal abstract string DoubleScript { get; }
+    internal abstract string MisplacedToken { get; }
+    internal abstract string DisplayRequiresWholeParagraph { get; }
+    internal abstract string MacroExpansionLimit { get; }
+    internal abstract string ErrorPositionMarker { get; }
+    internal abstract string UnexpectedError { get; }
+    internal abstract string ApproximationIntro { get; }
+    internal abstract string ApproximationRemoved { get; }
+    internal abstract string ApproximationColor { get; }
+    internal abstract string ApproximationQuestion { get; }
+    internal abstract string MacroCannotOpen { get; }
+    internal abstract string MacroErrorAtLine { get; }
+    internal abstract string MacroCannotRead { get; }
+    internal abstract string Caption { get; }
+    internal abstract string RibbonGroupLabel { get; }
+    internal abstract string ReplacementSeparator { get; }
+    internal abstract string MacroTemplate { get; }
+
+    private sealed class Japanese : UiStrings
+    {
+        internal override string ConvertLabel => "LaTeX → 数式";
+        internal override string ConvertScreenTip => "選択した LaTeX を Word の数式に変換します";
+        internal override string MacrosLabel => "マクロ定義";
+        internal override string MacrosScreenTip => "よく使うコマンドを定義するファイルを開きます";
+        internal override string UndoEntry => "LaTeX → 数式";
+        internal override string SelectionNotPlainText => "文字列のみを選択してください。";
+        internal override string Empty => "変換する LaTeX が選択されていません。";
+        internal override string UnsupportedColor => "対応していない色の指定です: {0}";
+        internal override string UnsupportedCommand => "対応していないコマンドです: {0}";
+        internal override string UnsupportedEnvironment => "対応していない環境です: {0}";
+        internal override string UnbalancedGroup => "括弧（{ } / \\begin…\\end / \\left…\\right）の対応が取れていません。";
+        internal override string MissingArgument => "引数が不足しています: {0}";
+        internal override string InvalidDelimiter => "区切り記号として使えない文字です。";
+        internal override string DoubleScript => "上付き・下付きが二重になっています。{} で囲んでください。";
+        internal override string MisplacedToken => "この位置には書けない記号・コマンドです。";
+        internal override string DisplayRequiresWholeParagraph => "別行立て数式は段落全体を選択してから変換してください。";
+        internal override string MacroExpansionLimit => "マクロの展開が終わりません（自分自身を呼び出していませんか）。";
+        internal override string ErrorPositionMarker => "⟨ここ⟩";
+        internal override string UnexpectedError => "変換中に予期しないエラーが発生しました。";
+        internal override string ApproximationIntro => "このままでは変換できませんが、次のように置き換えると変換できます。";
+        internal override string ApproximationRemoved => "（削除）";
+        internal override string ApproximationColor => "色の指定は失われます。";
+        internal override string ApproximationQuestion => "置き換えて変換しますか？";
+        internal override string MacroCannotOpen => "マクロ定義ファイルを開けませんでした。";
+        internal override string MacroErrorAtLine => "マクロ定義ファイルの {0} 行目に誤りがあります。";
+        internal override string MacroCannotRead => "マクロ定義ファイルを読み込めませんでした。";
+        internal override string Caption => "CorrectEqn";
+        internal override string RibbonGroupLabel => "LaTeX";
+        internal override string ReplacementSeparator => " → ";
+        internal override string MacroTemplate => """
+            % CorrectEqn のマクロ定義ファイルです。
+            % \newcommand・\renewcommand・\DeclareMathOperator で定義できます。
+            % 保存すると、次の変換から使われます。
+            % 例:
+            % \newcommand{\R}{\mathbb{R}}
+            % \newcommand{\abs}[1]{\left|#1\right|}
+            % \DeclareMathOperator{\tr}{tr}
+
+            """;
+    }
+
+    private sealed class English : UiStrings
+    {
+        internal override string ConvertLabel => "LaTeX → Equation";
+        internal override string ConvertScreenTip => "Convert the selected LaTeX to a Word equation";
+        internal override string MacrosLabel => "Macros";
+        internal override string MacrosScreenTip => "Open the file that defines your frequently used commands";
+        internal override string UndoEntry => "LaTeX → Equation";
+        internal override string SelectionNotPlainText => "Select text only.";
+        internal override string Empty => "No LaTeX is selected.";
+        internal override string UnsupportedColor => "Unsupported color specification: {0}";
+        internal override string UnsupportedCommand => "Unsupported command: {0}";
+        internal override string UnsupportedEnvironment => "Unsupported environment: {0}";
+        internal override string UnbalancedGroup => "Unbalanced brackets ({ } / \\begin…\\end / \\left…\\right).";
+        internal override string MissingArgument => "Missing argument: {0}";
+        internal override string InvalidDelimiter => "This character cannot be used as a delimiter.";
+        internal override string DoubleScript => "Double superscript or subscript. Enclose one of them in {}.";
+        internal override string MisplacedToken => "This symbol or command is not allowed here.";
+        internal override string DisplayRequiresWholeParagraph => "Select the whole paragraph to convert a display equation.";
+        internal override string MacroExpansionLimit => "Macro expansion does not end (does a macro call itself?).";
+        internal override string ErrorPositionMarker => "⟨here⟩";
+        internal override string UnexpectedError => "An unexpected error occurred during conversion.";
+        internal override string ApproximationIntro => "This cannot be converted as written, but it can be with these replacements:";
+        internal override string ApproximationRemoved => "(removed)";
+        internal override string ApproximationColor => "Color specifications will be lost.";
+        internal override string ApproximationQuestion => "Replace and convert?";
+        internal override string MacroCannotOpen => "The macro file could not be opened.";
+        internal override string MacroErrorAtLine => "There is an error in line {0} of the macro file.";
+        internal override string MacroCannotRead => "The macro file could not be read.";
+        internal override string Caption => "CorrectEqn";
+        internal override string RibbonGroupLabel => "LaTeX";
+        internal override string ReplacementSeparator => " → ";
+        internal override string MacroTemplate => """
+            % CorrectEqn macro definitions.
+            % Define commands with \newcommand, \renewcommand or \DeclareMathOperator.
+            % Saved definitions are used from the next conversion.
+            % Examples:
+            % \newcommand{\R}{\mathbb{R}}
+            % \newcommand{\abs}[1]{\left|#1\right|}
+            % \DeclareMathOperator{\tr}{tr}
+
+            """;
+    }
+}
