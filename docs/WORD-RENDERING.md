@@ -18,7 +18,7 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `m:aln` in the run properties of an `m:eqArr` row | Ignored: rows stay centered | Alignment uses a literal `&` run instead | 2026-12-09, 20261209-latex-to-omml |
 | `m:d` containing `m:eqArr` (Word's own `cases` form) | Renders, but the gap between value and condition is cramped | `cases` uses `m:d` + `m:m` | 2026-12-09, 20261209-latex-to-omml |
 | `m:sty` or `m:scr` on a text run (`m:nor`) | No effect: the text stays upright and in the text font | Bold / italic text uses `w:b` / `w:i` in the run's `w:rPr` | 2026-12-10, 20261210-exact-commands |
-| `w:i` on a text run, then the paragraph style is set again (`Paragraph.Style`, or `Paragraph.Format` with a different style) | `w:i` is removed; `w:b` stays | `\textit` is unsupported until the add-in restores the paragraph without re-applying the style | 2026-12-10, 20261210-exact-commands |
+| `w:i` on a text run, then the paragraph style is set again (`Paragraph.Style`, or `Paragraph.Format` with a different style) | `w:i` is removed from the equation's text runs and also from directly formatted text after the equation in the same paragraph; `w:b` stays | The add-in no longer sets the style again: it inserts the target paragraph's own `WordOpenXML` package with the body replaced, which keeps style, numbering and all run formatting | 2026-12-10, 20261210-exact-commands, 20261210-paragraph-restore |
 | `m:acc` with U+20D7 COMBINING RIGHT ARROW ABOVE over several letters | The arrow stretches over all of them (also U+20D6, U+20E1) | `\vec{AB}` shows a long arrow, unlike LaTeX's small one | 2026-12-10, 20261210-exact-commands |
 
 ## Normalized by Word
