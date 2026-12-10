@@ -6,7 +6,7 @@ A Word add-in that converts LaTeX math into native Word equations.
 
 The add-in is shown in Japanese when Office's display language is Japanese, and in English otherwise.
 
-Select LaTeX text in a document, press **Insert → LaTeX → 「LaTeX → Equation」**, and the selection is replaced by a
+Select LaTeX text in a document, press **Insert → LaTeX → LaTeX → Equation**, and the selection is replaced by a
 Word equation (OMML). The result is an ordinary Word equation: the document does not depend on CorrectEqn, and anyone
 can open and edit it later with Word's own equation editor.
 
@@ -14,9 +14,9 @@ can open and edit it later with Word's own equation editor.
 
 1. Type the LaTeX in the document, e.g. `$\frac{a}{b}$` or `\begin{align} x &= 1 \end{align}`.
 2. Select it.
-3. Press 「LaTeX → Equation」 on the Insert tab.
+3. Press **LaTeX → Equation** on the Insert tab.
 
-One conversion is one undo step (「LaTeX → Equation」 in Word's undo list). On an error, a message shows the reason and the
+One conversion is one undo step (“LaTeX → Equation” in Word's undo list). On an error, a message shows the reason and the
 place in the input (`⟨here⟩`), and the document is left unchanged.
 
 ### Inline and display equations
@@ -153,7 +153,7 @@ These are rejected with an error message (“Unsupported command: …” or “U
 1. Download `CorrectEqn-<version>.zip` from the [Releases](https://github.com/IkuzakIkuzok/CorrectEqn/releases) page.
 2. Extract the whole zip file (any folder will do).
 3. Run `install.cmd` in the extracted folder. When Windows says the publisher cannot be verified, choose **Install**.
-4. Restart Word if it is running. The 「LaTeX → Equation」 button appears on the Insert tab.
+4. Restart Word if it is running. The **LaTeX → Equation** button appears on the Insert tab.
 
 Administrator rights are not needed unless .NET Framework 4.7.2 or the VSTO runtime is missing; `setup.exe` then
 installs them first. The installer keeps its files in `%LOCALAPPDATA%\CorrectEqn`.

@@ -64,13 +64,13 @@ internal static class LatexSelectionConverter
     private static bool ConfirmApproximation(ApproximateConversion conversion)
     {
         var lines = conversion.Approximations.Select(entry =>
-            entry.Original + UiStrings.Current.ReplacementSeparator + (entry.Replacement.Length == 0 ? UiStrings.Current.ApproximationRemoved : entry.Replacement));
+            entry.Original + " → " + (entry.Replacement.Length == 0 ? UiStrings.Current.ApproximationRemoved : entry.Replacement));
         var message = UiStrings.Current.ApproximationIntro + "\n\n"
             + string.Join("\n", lines);
         if (conversion.Approximations.Any(entry => entry.Command is @"\color" or @"\textcolor"))
             message += "\n\n" + UiStrings.Current.ApproximationColor;
         message += "\n" + UiStrings.Current.ApproximationQuestion;
-        return MessageBox.Show(message, UiStrings.Current.Caption, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+        return MessageBox.Show(message, "CorrectEqn", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     }
 
     private static void UpdateEquationNumbers(Word.Document document, XElement paragraph)
@@ -237,5 +237,5 @@ internal static class LatexSelectionConverter
             + source.Substring(position, Math.Min(20, source.Length - position));
     }
 
-    internal static void ShowError(string message) => MessageBox.Show(message, UiStrings.Current.Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+    internal static void ShowError(string message) => MessageBox.Show(message, "CorrectEqn", MessageBoxButtons.OK, MessageBoxIcon.Error);
 }

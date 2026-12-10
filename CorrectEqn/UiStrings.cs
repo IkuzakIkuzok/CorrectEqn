@@ -49,9 +49,6 @@ internal abstract class UiStrings
     internal abstract string MacroCannotOpen { get; }
     internal abstract string MacroErrorAtLine { get; }
     internal abstract string MacroCannotRead { get; }
-    internal abstract string Caption { get; }
-    internal abstract string RibbonGroupLabel { get; }
-    internal abstract string ReplacementSeparator { get; }
     internal abstract string MacroTemplate { get; }
 
     private sealed class Japanese : UiStrings
@@ -82,9 +79,6 @@ internal abstract class UiStrings
         internal override string MacroCannotOpen => "マクロ定義ファイルを開けませんでした。";
         internal override string MacroErrorAtLine => "マクロ定義ファイルの {0} 行目に誤りがあります。";
         internal override string MacroCannotRead => "マクロ定義ファイルを読み込めませんでした。";
-        internal override string Caption => "CorrectEqn";
-        internal override string RibbonGroupLabel => "LaTeX";
-        internal override string ReplacementSeparator => " → ";
         internal override string MacroTemplate => """
             % CorrectEqn のマクロ定義ファイルです。
             % \newcommand・\renewcommand・\DeclareMathOperator で定義できます。
@@ -125,9 +119,6 @@ internal abstract class UiStrings
         internal override string MacroCannotOpen => "The macro file could not be opened.";
         internal override string MacroErrorAtLine => "There is an error in line {0} of the macro file.";
         internal override string MacroCannotRead => "The macro file could not be read.";
-        internal override string Caption => "CorrectEqn";
-        internal override string RibbonGroupLabel => "LaTeX";
-        internal override string ReplacementSeparator => " → ";
         internal override string MacroTemplate => """
             % CorrectEqn macro definitions.
             % Define commands with \newcommand, \renewcommand or \DeclareMathOperator.
