@@ -15,6 +15,7 @@ public enum LatexErrorKind
     Empty, UnsupportedCommand, UnsupportedEnvironment, UnbalancedGroup, MissingArgument,
     InvalidDelimiter, DoubleScript, MisplacedToken, DisplayRequiresWholeParagraph,
     InvalidMacroDefinition, MacroExpansionLimit, UnsupportedColor,
+    UnclosedOptionalArgument,
 }
 
 public sealed class LatexConversionException : Exception

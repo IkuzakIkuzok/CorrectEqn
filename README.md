@@ -110,10 +110,15 @@ Use `\renewcommand` to replace an existing macro or built-in command; `\newcomma
 Arguments may be braced groups or single tokens. Nested macros expand too, including inside text and tags;
 expansion is limited to 1000 calls per selection.
 
+Use `[n][default]` to make the first of the n arguments optional, as in LaTeX:
+`\newcommand{\name}[2][D]{(#1|#2)}`. A call `\name[value]{x}` supplies the first argument;
+`\name{x}` uses the default. A `[` right after such a macro always starts the optional argument;
+write `{[}` for a literal bracket.
+
 If the file has an error, nothing is converted until it is fixed; the message shows the line and the place.
 
-Definitions such as `\newcommand` inside a selection are still unsupported. `\def`, `\let`, optional-argument
-defaults, `\DeclareMathOperator*`, and `\newenvironment` are not accepted in the file.
+Definitions such as `\newcommand` inside a selection are still unsupported. `\def`, `\let`,
+`\DeclareMathOperator*`, and `\newenvironment` are not accepted in the file.
 
 ## Approximate conversion
 

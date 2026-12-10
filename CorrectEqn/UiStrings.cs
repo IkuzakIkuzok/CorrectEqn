@@ -36,6 +36,7 @@ internal abstract class UiStrings
     internal abstract string UnsupportedEnvironment { get; }
     internal abstract string UnbalancedGroup { get; }
     internal abstract string MissingArgument { get; }
+    internal abstract string UnclosedOptionalArgument { get; }
     internal abstract string InvalidDelimiter { get; }
     internal abstract string DoubleScript { get; }
     internal abstract string MisplacedToken { get; }
@@ -67,6 +68,7 @@ internal abstract class UiStrings
         internal override string UnsupportedEnvironment => "対応していない環境です: {0}";
         internal override string UnbalancedGroup => "括弧（{ } / \\begin…\\end / \\left…\\right）の対応が取れていません。";
         internal override string MissingArgument => "引数が不足しています: {0}";
+        internal override string UnclosedOptionalArgument => "{0} の省略可能な引数が ] で閉じられていません。{0} の直後に角括弧そのものを書くには {{[}} と書いてください。";
         internal override string InvalidDelimiter => "区切り記号として使えない文字です。";
         internal override string DoubleScript => "上付き・下付きが二重になっています。{} で囲んでください。";
         internal override string MisplacedToken => "この位置には書けない記号・コマンドです。";
@@ -108,6 +110,7 @@ internal abstract class UiStrings
         internal override string UnsupportedEnvironment => "Unsupported environment: {0}";
         internal override string UnbalancedGroup => "Unbalanced brackets ({ } / \\begin…\\end / \\left…\\right).";
         internal override string MissingArgument => "Missing argument: {0}";
+        internal override string UnclosedOptionalArgument => "The optional argument of {0} is not closed with ]. To write a bracket right after {0}, use {{[}}.";
         internal override string InvalidDelimiter => "This character cannot be used as a delimiter.";
         internal override string DoubleScript => "Double superscript or subscript. Enclose one of them in {}.";
         internal override string MisplacedToken => "This symbol or command is not allowed here.";

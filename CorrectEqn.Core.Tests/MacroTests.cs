@@ -47,7 +47,6 @@ public sealed class MacroTests
     [InlineData(@"\newcommand{x}{y}")]
     [InlineData(@"\newcommand{\x}[0]{y}")]
     [InlineData(@"\newcommand{\x}[10]{y}")]
-    [InlineData(@"\newcommand{\x}[2][a]{#1#2}")]
     [InlineData(@"\newcommand{\x}{{y}")]
     [InlineData(@"\newcommand{\x}[1]{#2}")]
     [InlineData(@"\newcommand{\x}{#}")]

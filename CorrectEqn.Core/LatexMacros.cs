@@ -9,11 +9,12 @@ namespace CorrectEqn.Core;
 public sealed class LatexMacros
 {
     private readonly Dictionary<string, Definition> definitions;
-    private sealed class Definition(int arguments, List<Token> body, Approximation? approximation = null)
+    private sealed class Definition(int arguments, List<Token> body, Approximation? approximation = null, List<Token>? defaultArgument = null)
     {
         internal Approximation? Approximation { get; } = approximation;
         internal int Arguments { get; } = arguments;
         internal List<Token> Body { get; } = body;
+        internal List<Token>? DefaultArgument { get; } = defaultArgument;
     }
 
     private sealed class Token(string text, int position, bool expanded = false)
@@ -63,6 +64,7 @@ public sealed class LatexMacros
                 throw Invalid(declaration.Position);
             var next = Required();
             var count = 0;
+            List<Token>? defaultArgument = null;
             if (next.Text == "[" && !op)
             {
                 var number = Required();
@@ -71,6 +73,11 @@ public sealed class LatexMacros
                 var close = Required();
                 if (close.Text != "]") throw Invalid(close.Position);
                 next = Required();
+                if (next.Text == "[")
+                {
+                    defaultArgument = ReadOptionalArgument(remaining, definitions.Length, Invalid, true);
+                    next = Required();
+                }
             }
             if (next.Text != "{") throw Invalid(next.Position);
             var body = new List<Token>();
@@ -97,7 +104,7 @@ public sealed class LatexMacros
                 body.InsertRange(0, Tokenize(@"\operatorname{"));
                 body.Add(new Token("}", declaration.Position));
             }
-            result[name.Text] = new Definition(count, body);
+            result[name.Text] = new Definition(count, body, defaultArgument: defaultArgument);
         }
         return result.Count == 0 ? Empty : new LatexMacros(result);
     }
@@ -157,7 +164,17 @@ public sealed class LatexMacros
                     approximations.Add(definition.Approximation);
                 Skip(pending);
                 var arguments = new List<List<Token>>();
-                for (var i = 0; i < definition.Arguments; i++) arguments.Add(ReadArgument(pending, token));
+                if (definition.DefaultArgument is not null)
+                {
+                    if (pending.First?.Value.Text == "[")
+                    {
+                        var opening = Take(pending);
+                        arguments.Add(ReadOptionalArgument(pending, source.Length,
+                            _ => new LatexConversionException(LatexErrorKind.UnclosedOptionalArgument, opening.Position, token.Text)));
+                    }
+                    else arguments.Add(definition.DefaultArgument);
+                }
+                for (var i = arguments.Count; i < definition.Arguments; i++) arguments.Add(ReadArgument(pending, token));
                 var replacement = new List<Token>();
                 foreach (var part in definition.Body)
                 {
@@ -179,6 +196,33 @@ public sealed class LatexMacros
         }
         positions.Add(previous is { Expanded: true } ? previous.Position : source.Length);
         return (output.ToString(), positions.ToArray());
+    }
+
+    private static List<Token> ReadOptionalArgument(LinkedList<Token> pending, int endPosition,
+        Func<int, LatexConversionException> invalid, bool rejectParameters = false)
+    {
+        var result = new List<Token>();
+        var depth = 0;
+        var firstGroupEnd = -1;
+        while (true)
+        {
+            if (pending.First is null) throw invalid(endPosition);
+            var token = Take(pending);
+            if (token.Text == "]" && depth == 0) break;
+            if (rejectParameters && token.Text == "#") throw invalid(token.Position);
+            if (token.Text == "{") depth++;
+            if (token.Text == "}")
+            {
+                if (depth == 0) throw invalid(token.Position);
+                depth--;
+                if (depth == 0 && firstGroupEnd < 0) firstGroupEnd = result.Count;
+            }
+            result.Add(token);
+        }
+        // TeX removes braces only when the entire delimited argument is one group.
+        if (result.Count >= 2 && result[0].Text == "{" && firstGroupEnd == result.Count - 1)
+            return result.GetRange(1, result.Count - 2);
+        return result;
     }
 
     private static List<Token> ReadArgument(LinkedList<Token> pending, Token call)
