@@ -546,6 +546,7 @@ internal static class LatexSymbols
 
     internal static readonly HashSet<string> Relations = new(StringComparer.Ordinal)
     {
+        "xrightarrow", "xleftarrow",
         "not",
         "leq", "le", "geq", "ge", "neq", "ne", "approx", "equiv", "sim", "simeq", "cong", "propto", "ll", "gg",
         "subset", "subseteq", "supset", "supseteq", "in", "notin", "ni", "perp", "parallel", "mid",

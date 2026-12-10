@@ -198,6 +198,7 @@ internal sealed class LatexParser(LatexInput input)
             "text" or "textrm" or "mbox" => Text(token),
             "frac" or "dfrac" or "tfrac" or "binom" => Fraction(command, token),
             "sqrt" => Radical(token),
+            "xrightarrow" or "xleftarrow" => ExtensibleArrow(command, token),
             "boxed" or "cancel" or "bcancel" or "xcancel" => BorderBox(command, token),
             "not" => Negation(position),
             "left" => [LeftRight()],
@@ -258,14 +259,33 @@ internal sealed class LatexParser(LatexInput input)
 
     private List<XElement> Radical(string token)
     {
-        List<XElement>? degree = null;
-        if (Peek() == "[")
-        {
-            Take();
-            degree = Sequence(() => Peek() == "]");
-            Take();
-        }
+        var degree = OptionalArgument();
         return [E("rad", E("radPr", Val("degHide", degree is null ? "1" : "0")), E("deg", degree), E("e", Argument(token)))];
+    }
+
+    private List<XElement>? OptionalArgument()
+    {
+        if (Peek() != "[") return null;
+        Take();
+        var content = Sequence(() => Peek() == "]");
+        Take();
+        return content;
+    }
+
+    private List<XElement> ExtensibleArrow(string command, string token)
+    {
+        var lower = OptionalArgument() ?? [];
+        var upper = Argument(token);
+        var both = upper.Count > 0 && lower.Count > 0;
+        var position = upper.Count == 0 && lower.Count > 0 ? "top" : "bot";
+        var content = both
+            ? [E("eqArr", E("e", upper), E("e", E("phant",
+                E("phantPr", Val("show", "0"), Val("zeroAsc", "1"), Val("zeroDesc", "1")), E("e", lower))))]
+            : upper.Count > 0 ? upper : lower;
+        // EM SPACE padding makes the arrow extend beyond its labels, even for a short or empty label.
+        var arrow = E("groupChr", E("groupChrPr", Val("chr", command == "xrightarrow" ? "→" : "←"),
+            Val("pos", position), Val("vertJc", position)), E("e", Run("\u2003"), content, Run("\u2003")));
+        return [both ? E("limLow", E("e", arrow), E("lim", lower)) : arrow];
     }
 
     private List<XElement> BorderBox(string command, string token)
