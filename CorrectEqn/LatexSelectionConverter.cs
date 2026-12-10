@@ -24,7 +24,7 @@ internal static class LatexSelectionConverter
                 return;
             }
             var paragraph = ReadEquation(range, macros, ref context);
-            var package = FlatOpcPackage.Create(paragraph);
+            var package = FlatOpcPackage.Create(paragraph, range.Paragraphs[1].Range.WordOpenXML);
             insertion = new InsertionState(range);
             insertion.Insert(application, range, package);
             UpdateEquationNumbers(insertion.Document, paragraph);
@@ -120,8 +120,6 @@ internal static class LatexSelectionConverter
         private readonly string selectedText;
         private readonly Word.Range story;
         private readonly int storyEnd;
-        private readonly object style;
-        private readonly Word.ParagraphFormat format;
         private readonly int paragraphCount;
         private bool recordOpen;
         private bool insertionAttempted;
@@ -136,9 +134,6 @@ internal static class LatexSelectionConverter
             this.selectedText = range.Text;
             this.story = this.Document.StoryRanges[Word.WdStoryType.wdMainTextStory];
             this.storyEnd = this.story.End;
-            var first = range.Paragraphs[1];
-            this.style = first.get_Style();
-            this.format = first.Format.Duplicate;
             this.paragraphCount = this.Document.Paragraphs.Count;
         }
 
@@ -148,19 +143,16 @@ internal static class LatexSelectionConverter
             this.recordOpen = true;
             this.insertionAttempted = true;
             range.InsertXML(package);
-            RestoreParagraph();
+            RemoveExtraParagraphMark();
         }
 
-        private void RestoreParagraph()
+        private void RemoveExtraParagraphMark()
         {
             if (this.Document.Paragraphs.Count > this.paragraphCount)
             {
                 var mark = this.Document.Range(this.start, this.start).Paragraphs[1].Range.End - 1;
                 this.Document.Range(mark, mark + 1).Delete();
             }
-            var restored = this.Document.Range(this.start, this.start).Paragraphs[1];
-            restored.set_Style(this.style);
-            restored.Format = this.format;
         }
 
         internal void EndRecord(Word.Application application)

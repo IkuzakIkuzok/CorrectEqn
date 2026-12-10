@@ -72,7 +72,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Phantoms | `\phantom \hphantom \vphantom` |
 | Math groups | `\ensuremath{…}` |
 | Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
-| Text | `\text{…} \textrm{…} \mbox{…} \textbf{…}` (spaces kept) |
+| Text | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}` (spaces kept) |
 | Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
 | Cases | `cases` (left-aligned columns, growing brace) |
 | Multi-line | `align align* gather gather* equation equation*` (display only); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
@@ -82,8 +82,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.
 Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.
 `\!`, `\negthinspace`, `\negmedspace`, and `\negthickspace` are ignored because Word equations have no negative space.
-`\cfrac`'s alignment option is not supported. `\textsf` / `\texttt` are not supported because the font is a document choice. `\textit` is not supported yet:
-the add-in restores the paragraph style after inserting, and Word then drops the italic.
+`\cfrac`'s alignment option is not supported. `\textsf` / `\texttt` are not supported because the font is a document choice.
 
 ## Macros
 

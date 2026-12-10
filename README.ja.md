@@ -71,7 +71,7 @@ LaTeX の数式を Word の数式に変換する Word アドインです。
 | 透明な数式 | `\phantom \hphantom \vphantom` |
 | 数式のグループ | `\ensuremath{…}` |
 | 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
-| テキスト | `\text{…} \textrm{…} \mbox{…} \textbf{…}`（空白も保持） |
+| テキスト | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}`（空白も保持） |
 | 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
 | 場合分け | `cases`（列は左揃え、括弧は伸びる） |
 | 複数行 | `align align* gather gather* equation equation*`（別行立てのみ）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
@@ -81,8 +81,7 @@ LaTeX の数式を Word の数式に変換する Word アドインです。
 書体コマンドの入れ子は LaTeX に従い、内側の指定が優先されます。`\boldsymbol` / `\bm` は太字を追加します。
 `\mathit` 内の数字は立体のままで、`\mathnormal` の数字はオールドスタイルにはなりません。Word に該当する数字がないためです。
 `\!`、`\negthinspace`、`\negmedspace`、`\negthickspace` は、Word の数式に負の空白がないため無視されます。
-`\cfrac` の配置オプションには対応しません。`\textsf` / `\texttt` は、使用するフォントが文書ごとの選択になるため対応しません。`\textit` にはまだ対応していません。
-アドインは挿入後に段落スタイルを元に戻しますが、その際に Word が斜体の指定を消してしまうためです。
+`\cfrac` の配置オプションには対応しません。`\textsf` / `\texttt` は、使用するフォントが文書ごとの選択になるため対応しません。
 
 ## マクロ
 

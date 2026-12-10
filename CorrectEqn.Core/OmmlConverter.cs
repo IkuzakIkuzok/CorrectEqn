@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace CorrectEqn.Core;
@@ -54,6 +56,37 @@ internal static class Omml
 
 public static class FlatOpcPackage
 {
+    public static string Create(XElement paragraph, string paragraphPackage)
+    {
+        if (paragraph is null) throw new ArgumentNullException(nameof(paragraph));
+        if (paragraphPackage is null) throw new ArgumentNullException(nameof(paragraphPackage));
+        XDocument package;
+        try
+        {
+            package = XDocument.Parse(paragraphPackage, LoadOptions.PreserveWhitespace);
+        }
+        catch (XmlException exception)
+        {
+            throw new ArgumentException("The paragraph package is not valid XML.", nameof(paragraphPackage), exception);
+        }
+        XNamespace pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
+        var body = package.Root?.Elements(pkg + "part")
+            .FirstOrDefault(part => (string?)part.Attribute(pkg + "name") == "/word/document.xml")
+            ?.Element(pkg + "xmlData")?.Element(Omml.W + "document")?.Element(Omml.W + "body")
+            ?? throw new ArgumentException("The paragraph package has no main document body.", nameof(paragraphPackage));
+        var properties = body.Elements(Omml.W + "p").FirstOrDefault()?.Element(Omml.W + "pPr");
+        var replacement = new XElement(Omml.W + "p");
+        if (properties is not null)
+        {
+            var copy = new XElement(properties);
+            copy.Elements(Omml.W + "sectPr").Remove();
+            replacement.Add(copy);
+        }
+        replacement.Add(paragraph.Elements().Where(child => child.Name != Omml.W + "pPr").Select(child => new XElement(child)));
+        body.ReplaceNodes(replacement);
+        return package.ToString(SaveOptions.DisableFormatting);
+    }
+
     public static string Create(XElement paragraph)
     {
         if (paragraph is null) throw new ArgumentNullException(nameof(paragraph));

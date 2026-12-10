@@ -49,7 +49,6 @@ public sealed class ExactCommandTests
     [InlineData(@"\cfrac[", @"\cfrac")]
     [InlineData(@"\textsf{x}", @"\textsf")]
     [InlineData(@"\texttt{x}", @"\texttt")]
-    [InlineData(@"\textit{x}", @"\textit")]
     public void UnsupportedCommandsReportDetail(string source, string detail)
     {
         var error = Assert.Throws<LatexConversionException>(() => Convert(source));
@@ -101,6 +100,7 @@ public sealed class ExactCommandTests
 
     [Theory]
     [InlineData("textbf", "bold text", "b")]
+    [InlineData("textit", "x y", "i")]
     public void StyledTextHasOrderedRunProperties(string command, string text, string style)
     {
         var run = Assert.Single(Math("\\" + command + "{" + text + "}").Elements());
@@ -119,6 +119,7 @@ public sealed class ExactCommandTests
     [InlineData("dbinom")]
     [InlineData("tbinom")]
     [InlineData("cfrac")]
+    [InlineData("textit")]
     public void MissingArgumentsReportCommand(string command)
     {
         var error = Assert.Throws<LatexConversionException>(() => Convert("\\" + command));
@@ -140,6 +141,7 @@ public sealed class ExactCommandTests
     [InlineData("negthickspace")]
     [InlineData("nobreakspace")]
     [InlineData("enspace")]
+    [InlineData("textit")]
     public void NewNamesAreReserved(string command)
     {
         var error = Assert.Throws<LatexConversionException>(() => LatexMacros.Parse(@"\newcommand{\" + command + "}{x}"));
