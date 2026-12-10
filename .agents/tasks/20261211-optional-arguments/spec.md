@@ -119,7 +119,9 @@ a group opened before the `[` (e.g. `{\foo[a}]`):
 - Compatibility: net472, LangVersion 14; no new references or packages. Public API change only as in 3.1 (enum member
   appended at the end).
 - Do not modify: generated files (`ThisAddIn.Designer.cs`, `ThisAddIn.Designer.xml`, `Properties/*`), the signing
-  settings in `CorrectEqn.csproj`, `LatexApproximations.cs`, `LatexParser.cs`; existing tests (add new ones only).
+  settings in `CorrectEqn.csproj`, `LatexApproximations.cs`, `LatexParser.cs`; existing tests (add new ones only), with one exception (amended 2026-12-11, approved by the
+  human): delete the line `[InlineData(@"\newcommand{\x}[2][a]{#1#2}")]` from `RejectsInvalidDefinitions` in
+  `MacroTests.cs`, which this task makes valid; A2 and A3 cover accepting it.
 - Conventions: `.editorconfig`; English comments; `dotnet format --verify-no-changes --severity info` passes.
 - Design rules (docs/DEVELOPMENT.md):
   - All LaTeX knowledge lives in Core; Core references no Office assemblies.
@@ -163,7 +165,7 @@ the bodies in `\text{…}`, which keeps its content verbatim: `\foo` = `\newcomm
 | A7 | `\q[x` via `ConvertApproximately` | `UnclosedOptionalArgument`, Detail `\q`, Position 2 | R3 | Automated |
 | A8 | `\newcommand{\r}[1][\r]{#1}` then `\r` | `MacroExpansionLimit` | R2 | Automated |
 | A9 | Macro without optional argument: `\newcommand{\f}[1]{\text{<#1>}}`, `\f[x]` | ≡ `\text{<[>}x]` (unchanged, as LaTeX) | R4 | Automated |
-| A10 | Existing tests; build | pass unchanged; compile with `-warnaserror` | R4 | Automated |
+| A10 | Existing tests (except the one line deleted per section 4); build | pass unchanged; compile with `-warnaserror` | R4 | Automated |
 | A11 | Word: macro file with `\newcommand{\vb}[2][\mathbf]{#1{#2}}`; convert `$\vb{x}$` and `$\vb[\mathit]{x}$` | bold x; italic x | R1, R2 | Manual |
 | A12 | Word: with `\newcommand{\sn}[1][n]{S_{#1}}`, convert `$\sn [0,1)$`; then `$\sn{[}0,1)$` | the 3.4 message (Japanese, and English in an English Office) with the context marker at the `[`; the second converts to S with subscript n followed by [0,1) | R3 | Manual |
 
