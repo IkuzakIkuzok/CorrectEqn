@@ -75,8 +75,8 @@ internal static class LatexSelectionConverter
                 merged.Add(obstacle);
             else
             {
-                var (Start, End) = merged[merged.Count - 1];
-                merged[merged.Count - 1] = (Start, Math.Max(End, obstacle.End));
+                var (start, end) = merged[merged.Count - 1];
+                merged[merged.Count - 1] = (start, Math.Max(end, obstacle.End));
             }
         }
 
@@ -84,24 +84,24 @@ internal static class LatexSelectionConverter
         var pieces = new List<(int DocumentStart, int TextStart, int Length)>();
         var mappedCaret = -1;
         var position = contentStart;
-        foreach (var (Start, End) in merged)
+        foreach (var (start, end) in merged)
         {
-            if (Start < caret && caret < End) return null;
-            if (!AppendPiece(position, Start)) return null;
+            if (start < caret && caret < end) return null;
+            if (!AppendPiece(position, start)) return null;
             text.Append(LatexMathLocator.Obstacle);
-            position = End;
+            position = end;
         }
         if (!AppendPiece(position, contentEnd) || mappedCaret < 0) return null;
 
         var source = text.ToString();
         var found = LatexMathLocator.Find(source, mappedCaret);
         if (found is not { } located) return null;
-        foreach (var (DocumentStart, TextStart, Length) in pieces)
+        foreach (var (documentStart, textStart, length) in pieces)
         {
-            if (TextStart > located.Start || located.End > TextStart + Length) continue;
+            if (textStart > located.Start || located.End > textStart + length) continue;
             var result = selection.Duplicate;
-            result.SetRange(DocumentStart + located.Start - TextStart,
-                DocumentStart + located.End - TextStart);
+            result.SetRange(documentStart + located.Start - textStart,
+                documentStart + located.End - textStart);
             return result.Text == source.Substring(located.Start, located.End - located.Start) && IsPlainText(result)
                 ? result : null;
         }
