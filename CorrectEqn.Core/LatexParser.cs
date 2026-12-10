@@ -197,7 +197,7 @@ internal sealed class LatexParser(LatexInput input)
             "qquad" => [Run("\u2003\u2003")],
             " " => [Run(" ")],
             "label" => IgnoreLabel(token),
-            "text" or "textrm" or "mbox" or "textbf" or "textit" => Text(token),
+            "text" or "textrm" or "mbox" or "textbf" => Text(token),
             "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token),
             "ensuremath" => Argument(token),
             "bmod" or "pmod" or "mod" or "pod" => Modulo(command, token),
@@ -255,8 +255,7 @@ internal sealed class LatexParser(LatexInput input)
     {
         var text = Run(RawGroup(token));
         Properties(text).Add(E("nor"));
-        if (token is @"\textbf" or @"\textit")
-            text.Element(M + "rPr")!.AddAfterSelf(new XElement(W + "rPr", new XElement(W + (token == @"\textbf" ? "b" : "i"))));
+        if (token == @"\textbf") text.Element(M + "rPr")!.AddAfterSelf(new XElement(W + "rPr", new XElement(W + "b")));
         return [text];
     }
 

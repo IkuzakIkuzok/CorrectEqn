@@ -201,6 +201,13 @@ dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 
 Plus A12 and A17 by hand.
 
+## Amendment (2026-12-10, approved by the human, category 4)
+
+- `\textit` is removed from this task and stays `UnsupportedCommand`; A7 keeps only `\textbf`, and A12 is checked
+  without `\textit{it}`. Reason: in the manual check the italic text was shown upright. The converted XML is
+  correct, but the add-in re-applies the paragraph style after `InsertXML` (`RestoreParagraph`), and Word then drops
+  `w:i` from text runs in equations (`w:b` survives). Fixing the paragraph restore is a separate add-in task.
+
 ## 9. Open questions
 
 - (none)

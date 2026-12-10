@@ -49,6 +49,7 @@ public sealed class ExactCommandTests
     [InlineData(@"\cfrac[", @"\cfrac")]
     [InlineData(@"\textsf{x}", @"\textsf")]
     [InlineData(@"\texttt{x}", @"\texttt")]
+    [InlineData(@"\textit{x}", @"\textit")]
     public void UnsupportedCommandsReportDetail(string source, string detail)
     {
         var error = Assert.Throws<LatexConversionException>(() => Convert(source));
@@ -100,7 +101,6 @@ public sealed class ExactCommandTests
 
     [Theory]
     [InlineData("textbf", "bold text", "b")]
-    [InlineData("textit", "x y", "i")]
     public void StyledTextHasOrderedRunProperties(string command, string text, string style)
     {
         var run = Assert.Single(Math("\\" + command + "{" + text + "}").Elements());
@@ -112,7 +112,7 @@ public sealed class ExactCommandTests
     }
 
     public static TheoryData<string> ArgumentCommands => [.. ("bm mathnormal ensuremath pmod mod pod phantom hphantom vphantom overrightarrow overleftarrow overleftrightarrow " +
-        "underrightarrow underleftarrow underleftrightarrow textbf textit").Split(' ')];
+        "underrightarrow underleftarrow underleftrightarrow textbf").Split(' ')];
 
     [Theory]
     [MemberData(nameof(ArgumentCommands))]
@@ -150,7 +150,7 @@ public sealed class ExactCommandTests
     [MemberData(nameof(ArgumentCommands))]
     public void SingleTokenArgumentsMatchGroups(string command)
     {
-        if (command is "textbf" or "textit") return; // Text uses raw groups, as does \text.
+        if (command == "textbf") return; // Text uses raw groups, as does \text.
         Assert.True(XNode.DeepEquals(Convert("\\" + command + " x"), Convert("\\" + command + "{x}")));
     }
 
