@@ -32,7 +32,7 @@ public static class OmmlConverter
         XElement math;
         try
         {
-            math = new XElement(Omml.M + "oMath", new LatexParser(new LatexInput(Text, input.Mode)).Parse());
+            math = new XElement(Omml.M + "oMath", new LatexParser(new LatexInput(Text, input.Mode), approximations).Parse());
         }
         catch (LatexConversionException exception)
         {

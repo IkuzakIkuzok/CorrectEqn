@@ -56,8 +56,8 @@ public sealed class ApproximateConversionTests
 
     [Theory]
     [InlineData(@"\pmb{x}", @"\boldsymbol{x}", @"\pmb", @"\pmb{x}", @"\boldsymbol{x}")]
-    [InlineData(@"\textcolor{red}{x}^2", "{x}^2", @"\textcolor", @"\textcolor{…}{x}", "x")]
-    [InlineData(@"\color{red}x", "x", @"\color", @"\color{…}", "")]
+    [InlineData(@"\textcolor{red!50}{x}^2", "{x}^2", @"\textcolor", @"\textcolor{…}{x}", "x")]
+    [InlineData(@"\color{red!50}x", "x", @"\color", @"\color{…}", "")]
     [InlineData(@"\mathpunct{;}", @"{;}\,", @"\mathpunct", @"\mathpunct{x}", @"x\,")]
     [InlineData(@"\mathord{x}", "{x}", @"\mathord", @"\mathord{x}", "x")]
     [InlineData(@"\mathopen{(}", "{(}", @"\mathopen", @"\mathopen{x}", "x")]
@@ -78,12 +78,9 @@ public sealed class ApproximateConversionTests
     }
 
     [Theory]
-    [InlineData(@"\color[rgb]{1,0,0}x", @"\color", 0)]
-    [InlineData(@"\textcolor[rgb]{1,0,0}{x}", @"\textcolor", 0)]
     [InlineData(@"\vspace*{1em}", @"\vspace", 0)]
     [InlineData(@"a\pmb*", @"\pmb", 1)]
     [InlineData(@"a\pmb  *", @"\pmb", 1)]
-    [InlineData(@"\color  [rgb]{1,0,0}x", @"\color", 0)]
     [InlineData(@"a\shortmid \mathscr{A}", @"\mathscr", 11)]
     public void UnsupportedFormsKeepOriginalPosition(string body, string command, int position)
     {

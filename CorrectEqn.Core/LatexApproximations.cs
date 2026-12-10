@@ -38,8 +38,6 @@ internal static class LatexApproximations
         (new Approximation(@"\varlimsup", @"\varlimsup", @"\limsup"), @"{\limsup}"),
         (new Approximation(@"\varliminf", @"\varliminf", @"\liminf"), @"{\liminf}"),
         (new Approximation(@"\pmb", @"\pmb{x}", @"\boldsymbol{x}"), @"[1]{\boldsymbol{#1}}"),
-        (new Approximation(@"\color", "\\color{\u2026}", @""), @"[1]{}"),
-        (new Approximation(@"\textcolor", "\\textcolor{\u2026}{x}", @"x"), @"[2]{{#2}}"),
         (new Approximation(@"\mathpunct", @"\mathpunct{x}", @"x\,"), @"[1]{{#1}\,}"),
         (new Approximation(@"\mathord", @"\mathord{x}", @"x"), @"[1]{{#1}}"),
         (new Approximation(@"\mathopen", @"\mathopen{x}", @"x"), @"[1]{{#1}}"),

@@ -70,6 +70,7 @@ LaTeX の数式を Word の数式に変換する Word アドインです。
 | 剰余 | `\bmod \pmod{n} \mod{n} \pod{n}` |
 | 透明な数式 | `\phantom \hphantom \vphantom` |
 | 数式のグループ | `\ensuremath{…}` |
+| 色 | `\color{spec}`、`\textcolor{spec}{x}`。xcolor の基本色名: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white。`[model]{values}` による `rgb`、`RGB`、`HTML`、`gray` モデル |
 | 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
 | テキスト | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}`（空白も保持） |
 | 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
@@ -110,12 +111,12 @@ Word の再起動は不要です。ファイルがない場合や空の場合は
 
 ## 近似変換
 
-通常の変換に失敗すると、次の固定の置き換えで再試行します。成功した場合だけ、置き換えの一覧を示す「はい／いいえ」の確認画面が出ます。「はい」で挿入され、通常どおり 1 回で元に戻せます。「いいえ」では元のエラーを表示し、再試行も失敗した場合は再試行のエラーを表示します。ユーザーのマクロ定義が優先され、その本文からも置き換えを利用できます。`\color` / `\textcolor` の色の指定は失われ、確認画面にも表示されます。引数を取る置き換えでは省略可能な引数や星付きの形式には対応しません。
+通常の変換に失敗すると、次の固定の置き換えで再試行します。成功した場合だけ、置き換えの一覧を示す「はい／いいえ」の確認画面が出ます。「はい」で挿入され、通常どおり 1 回で元に戻せます。「いいえ」では元のエラーを表示し、再試行も失敗した場合は再試行のエラーを表示します。ユーザーのマクロ定義が優先され、その本文からも置き換えを利用できます。未対応の色指定は削除され、確認画面にも表示されます。引数を取る置き換えでは省略可能な引数や星付きの形式には対応しません。
 
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
 - `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`
-- `\pmb{x}` → `\boldsymbol{x}`; `\color{…}` → 削除; `\textcolor{…}{x}` → `x`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\mathrlap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除
+- `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\mathrlap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除
 
 ## 対応していないもの
 
@@ -127,7 +128,7 @@ Word の再起動は不要です。ファイルがない場合や空の場合は
 - **未対応の AMS 記号とオプションの `latexsym` 名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。次の 8 個の否定形を除き、近似変換で置き換えを提案します。
   8 個の否定形 `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` には U+0338 COMBINING LONG SOLIDUS OVERLAY が必要ですが、Word はこれを重ねずに別の斜線として表示します。
 - **その他の未対応記号**: `\arrowvert` `\Arrowvert` `\bracevert`（固有の文字なし）、`\lgroup` `\rgroup` `\lmoustache` `\rmoustache`（Word で伸びない）、`\ldotp`（通常のピリオド）、`\smallint`（大きさの違い）、`\idotsint`（単一の記号ではない）。`\lmoustache` と `\rmoustache` を除き、近似変換で置き換えを提案します。
-- **色**: `\color` / `\textcolor` は、色の指定を削除した近似変換を提案します。
+- **色**: 色の式（例: `red!50`）、上記以外のモデル、dvipsnames / svgnames などの色名セットには未対応です。未対応の色指定は近似変換で削除されます。`\definecolor`、`\colorbox` / `\fcolorbox` には未対応です。`\left … \right` の括弧（`\middle` を含む）は、すべて `\left` の位置の色になります。LaTeX では各括弧の位置で色を変えられますが、Word では括弧構造全体に一つの色しか指定できません。
 - **スクリプト書体**: `\mathscr` は未対応です。Word が `\mathcal` と `\mathscr` を同じ字形で表示するためです。
 - **パッケージ**: `siunitx`、化学式のパッケージ（`mhchem` など）、`physics`
 - **大きさの区別**: ありません。`\dfrac` と `\tfrac` は `\frac` と同じ分数になり、`\big` … `\Bigg` は通常の大きさの括弧になります

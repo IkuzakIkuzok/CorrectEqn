@@ -214,6 +214,7 @@ internal static class LatexSelectionConverter
         var message = exception.Kind switch
         {
             LatexErrorKind.Empty => "変換する LaTeX が選択されていません。",
+            LatexErrorKind.UnsupportedColor => "対応していない色の指定です: " + exception.Detail,
             LatexErrorKind.UnsupportedCommand => "対応していないコマンドです: " + exception.Detail,
             LatexErrorKind.UnsupportedEnvironment => "対応していない環境です: " + exception.Detail,
             LatexErrorKind.UnbalancedGroup => @"括弧（{ } / \begin…\end / \left…\right）の対応が取れていません。",

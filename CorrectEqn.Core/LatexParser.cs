@@ -8,11 +8,14 @@ using static CorrectEqn.Core.Omml;
 
 namespace CorrectEqn.Core;
 
-internal sealed class LatexParser(LatexInput input)
+internal sealed class LatexParser(LatexInput input, List<Approximation>? approximations = null)
 {
     private readonly string source = input.Body;
     private readonly MathMode mode = input.Mode;
     private int index;
+    private string? activeColor;
+    private readonly List<(int Position, string Command)> colorApproximations = [];
+    private sealed class EquationNumber;
 
     // The token at peekedIndex, cached so that repeated Peek() calls at one position create no new strings.
     // peekedCommand is the token without its backslash, or null when the token is not a command.
@@ -46,6 +49,15 @@ internal sealed class LatexParser(LatexInput input)
         if (this.index == this.source.Length) throw Error(LatexErrorKind.Empty);
         var row = new Row();
         row.Content.AddRange(Sequence(() => this.index == this.source.Length, row));
+        if (approximations is not null)
+        {
+            foreach (var (Position, Command) in this.colorApproximations.OrderBy(entry => entry.Position))
+            {
+                if (approximations.Any(existing => existing.Command == Command)) continue;
+                approximations.Add(new Approximation(Command, Command + "{\u2026}" + (Command == @"\textcolor" ? "{x}" : ""),
+                    Command == @"\textcolor" ? "x" : ""));
+            }
+        }
         return Numbered(row) ? [EquationArray([row])] : row.Content;
     }
 
@@ -114,15 +126,29 @@ internal sealed class LatexParser(LatexInput input)
 
     private List<XElement> Sequence(Func<bool> stop, Row? row = null, bool alignment = false)
     {
+        var savedColor = this.activeColor;
+        var result = SequenceContent(stop, row, alignment, savedColor);
+        this.activeColor = savedColor;
+        return result;
+    }
+
+    private List<XElement> SequenceContent(Func<bool> stop, Row? row = null, bool alignment = false, string? entryColor = null)
+    {
         var result = new List<XElement>();
         while (true)
         {
             var token = Peek();
             if (stop()) break;
             if (token.Length == 0) throw Error(LatexErrorKind.UnbalancedGroup);
+            if (token == @"\color")
+            {
+                ColorDeclaration();
+                continue;
+            }
             if (token == "&" && alignment)
             {
                 Take();
+                this.activeColor = entryColor;
                 result.Add(Run("&"));
                 continue;
             }
@@ -148,7 +174,7 @@ internal sealed class LatexParser(LatexInput input)
             foreach (var node in nodes)
             {
                 var previous = result.LastOrDefault();
-                if (IsNumberRun(previous) && IsNumberRun(node)) previous!.Element(M + "t")!.Value += node.Element(M + "t")!.Value;
+                if (IsNumberRun(previous) && IsNumberRun(node) && XNode.DeepEquals(previous!.Element(W + "rPr"), node.Element(W + "rPr"))) previous!.Element(M + "t")!.Value += node.Element(M + "t")!.Value;
                 else result.Add(node);
             }
         }
@@ -166,9 +192,23 @@ internal sealed class LatexParser(LatexInput input)
         return Primary();
     }
 
-    private List<XElement> Atom() => Scripts(Primary());
+    private List<XElement> Atom()
+    {
+        var color = this.activeColor;
+        var content = Scripts(Primary());
+        ApplyColor(content, color);
+        return content;
+    }
 
     private List<XElement> Primary()
+    {
+        var color = this.activeColor;
+        var content = PrimaryContent();
+        ApplyColor(content, color);
+        return content;
+    }
+
+    private List<XElement> PrimaryContent()
     {
         var token = Peek();
         var command = PeekCommand();
@@ -196,6 +236,8 @@ internal sealed class LatexParser(LatexInput input)
             "quad" => [Run("\u2003")],
             "qquad" => [Run("\u2003\u2003")],
             " " => [Run(" ")],
+            "color" => throw Error(LatexErrorKind.MisplacedToken, position, token),
+            "textcolor" => TextColor(token, position),
             "label" => IgnoreLabel(token),
             "text" or "textrm" or "mbox" or "textbf" or "textit" => Text(token),
             "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token),
@@ -218,6 +260,95 @@ internal sealed class LatexParser(LatexInput input)
             "tag" or "notag" or "nonumber" or "limits" or "nolimits" => throw Error(LatexErrorKind.MisplacedToken, position),
             _ => SizedDelimiter(command, token, position),
         };
+    }
+
+    private void ColorDeclaration()
+    {
+        var position = this.index;
+        var token = Take();
+        var (model, values, detail) = ColorSpecification(token);
+        this.activeColor = ResolveColor(model, values, detail, token, position) ?? this.activeColor;
+    }
+
+    private (string? Model, string Values, string Detail) ColorSpecification(string token)
+    {
+        Skip();
+        var start = this.index;
+        string? model = null;
+        if (Peek() == "[")
+        {
+            Take();
+            var modelStart = this.index;
+            while (this.index < this.source.Length && this.source[this.index] != ']') this.index++;
+            if (this.index == this.source.Length) throw Error(LatexErrorKind.UnbalancedGroup);
+            model = this.source.Substring(modelStart, this.index - modelStart);
+            this.index++;
+        }
+        var values = RawGroup(token);
+        return (model, values, this.source.Substring(start, this.index - start));
+    }
+
+    private string? ResolveColor(string? model, string values, string detail, string token, int position)
+    {
+        var color = LatexColor.Parse(model, values);
+        if (color is not null) return color;
+        if (approximations is null) throw Error(LatexErrorKind.UnsupportedColor, position, detail);
+        this.colorApproximations.Add((position, token));
+        return null;
+    }
+
+    private List<XElement> TextColor(string token, int position)
+    {
+        var (model, values, detail) = ColorSpecification(token);
+        var savedColor = this.activeColor;
+        this.activeColor = null;
+        var content = Argument(token);
+        this.activeColor = savedColor;
+        ApplyColor(content, ResolveColor(model, values, detail, token, position));
+        return content;
+    }
+
+    private static void ApplyColor(IEnumerable<XElement> content, string? color)
+    {
+        if (color is null) return;
+        foreach (var element in content.SelectMany(node => node.DescendantsAndSelf()))
+        {
+            if (element.Annotation<EquationNumber>() is not null) continue;
+            if (element.Name == M + "r") SetRunColor(element, color);
+            else if (element.Name.Namespace == M && element.Name.LocalName is
+                "acc" or "bar" or "borderBox" or "box" or "d" or "eqArr" or "f" or "func" or "groupChr" or
+                "limLow" or "limUpp" or "m" or "nary" or "phant" or "rad" or "sPre" or "sSub" or "sSubSup" or "sSup")
+            {
+                var name = M + (element.Name.LocalName + "Pr");
+                var properties = element.Element(name);
+                if (properties is null)
+                {
+                    properties = new XElement(name);
+                    element.AddFirst(properties);
+                }
+                var control = properties.Element(M + "ctrlPr");
+                if (control is null)
+                {
+                    control = E("ctrlPr");
+                    properties.Add(control);
+                }
+                SetRunColor(control, color);
+            }
+        }
+    }
+
+    private static void SetRunColor(XElement element, string color)
+    {
+        var properties = element.Element(W + "rPr");
+        if (properties is null)
+        {
+            properties = new XElement(W + "rPr");
+            var mathProperties = element.Element(M + "rPr");
+            if (mathProperties is null) element.AddFirst(properties);
+            else mathProperties.AddAfterSelf(properties);
+        }
+        if (properties.Element(W + "color") is null)
+            properties.Add(new XElement(W + "color", new XAttribute(W + "val", color)));
     }
 
     private List<XElement> IgnoreLabel(string token)
@@ -519,7 +650,7 @@ internal sealed class LatexParser(LatexInput input)
         location ??= command.Contains("int") ? "subSup" : "undOvr";
         return E("nary", E("naryPr", Val("chr", character), Val("limLoc", location),
             Val("subHide", sub is null ? "1" : "0"), Val("supHide", sup is null ? "1" : "0")),
-            E("sub", sub), E("sup", sup), E("e", Sequence(OperandEnd)));
+            E("sub", sub), E("sup", sup), E("e", SequenceContent(OperandEnd)));
     }
 
     private XElement Function(string command)
@@ -534,6 +665,7 @@ internal sealed class LatexParser(LatexInput input)
             sub = null;
         }
         names = ApplyScripts(names, sub, sup);
+        while (Peek() == @"\color") ColorDeclaration();
         return E("func", E("fName", names), E("e", OperandEnd() ? [] : Atom()));
     }
 
@@ -551,16 +683,18 @@ internal sealed class LatexParser(LatexInput input)
 
     private XElement LeftRight()
     {
+        var savedColor = this.activeColor;
         var begin = ReadDelimiter();
         var entries = new List<XElement>();
         string? separator = null;
         while (true)
         {
-            entries.Add(E("e", Sequence(() => Peek() is @"\right" or @"\middle")));
+            entries.Add(E("e", SequenceContent(() => Peek() is @"\right" or @"\middle")));
             if (Take() == @"\right") break;
             separator = ReadDelimiter();
         }
         var end = ReadDelimiter();
+        this.activeColor = savedColor;
         return E("d", E("dPr", Val("begChr", begin), separator is null ? null : Val("sepChr", separator), Val("endChr", end)), entries);
     }
 
@@ -640,6 +774,7 @@ internal sealed class LatexParser(LatexInput input)
     {
         var result = E("e", row.Content);
         if (!Numbered(row)) return result;
+        var numberStart = result.Elements().Count();
         result.Add(Run("#"));
         if (row.Tag is not null) result.Add(Run(row.Tag));
         else
@@ -654,6 +789,7 @@ internal sealed class LatexParser(LatexInput input)
                 E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "end"))),
                 Run(")"));
         }
+        foreach (var number in result.Elements().Skip(numberStart)) number.AddAnnotation(new EquationNumber());
         return result;
     }
 
