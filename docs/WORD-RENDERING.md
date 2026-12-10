@@ -26,6 +26,7 @@ without stretching and rewrote the inserted XML (2026-12-09).
 |---|---|---|---|
 | Math-italic letters (U+1D6E4 …, U+1D6A4, U+1D6A5) | The plain letter (Γ, ı, ȷ) without a style | Emit the plain letter; it is shown in italic | 2026-12-10, 20261210-latex-symbols |
 | `m:sty` = `i` on a run | Dropped (italic is the default for letters) | Only `m:sty` = `p` makes a letter upright; `\Gamma` (upright) and `\varGamma` (italic) stay distinct | 2026-12-10, 20261210-latex-symbols |
+| `m:sty` = `i` on digits | Dropped; digits stay upright (Unicode has no italic digits) | `\mathit{1}` cannot be italic | 2026-12-10, 20261210-exact-commands |
 | Default property values (e.g. `m:pos` = `bot`, `m:vertJc` = `top` in `m:groupChrPr`) | Omitted | Compare rendered output, not stored XML, when checking a mapping | 2026-12-10, 20261210-x-arrows |
 
 ## Works as expected
@@ -43,6 +44,20 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `m:phant` with `show` 0, `zeroWid` 1 | Height only; a surrounding `m:d` grows to it | `\vphantom` | 2026-12-10, 20261210-exact-commands |
 | `m:groupChr` with an arrow, `pos` `top` and `vertJc` `bot` (or `bot` and `top`) | Arrow over (under) the content, stretched to it; content at normal size on the baseline | `\overrightarrow`, `\underrightarrow`, … | 2026-12-10, 20261210-exact-commands |
 | `w:b`, `w:i`, `w:rFonts` in the `w:rPr` of a text run | Bold, italic, the given font | `\textbf`, `\textit` | 2026-12-10, 20261210-exact-commands |
+
+## `m:scr` × `m:sty`
+
+Letters, Greek capitals and digits with each combination (2026-12-10, 20261210-exact-commands). "None" means no
+`m:sty`.
+
+| `m:scr` | none | `p` | `i` | `b` | `bi` |
+|---|---|---|---|---|---|
+| (none) | italic (digits upright) | upright | italic | bold upright | bold italic (digits bold upright) |
+| `sans-serif` | sans italic | sans upright | sans italic | sans bold | sans bold italic |
+| `script`, `fraktur` | the alphabet | the alphabet | the alphabet | bold alphabet | bold alphabet |
+| `monospace`, `double-struck` | no effect of `m:sty` | | | | |
+
+A missing `m:sty` therefore means italic, also for `sans-serif`: `\mathsf` needs `p` to be upright.
 
 ## Caveats
 
