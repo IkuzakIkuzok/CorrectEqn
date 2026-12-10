@@ -104,8 +104,11 @@ is a colour `RRGGBB` (six upper-case hex digits).
   the left one.
 - Equation numbers (`\tag`, automatic numbers) are never coloured.
 - Fonts, approximations and all other conversions are unaffected by colour: removing every `w:color` and every
-  colour-only `m:ctrlPr` from a result gives exactly the result for the same input with the colour commands removed
-  (`\textcolor{spec}{x}` → `{x}`, `\color{spec}` → nothing). Colour commands take no part in font decisions
+  colour-only `m:ctrlPr` from a result, then joining adjacent `m:r` whose `m:rPr` and `w:rPr` are equal (their
+  `m:t` text concatenated), gives the result for the same input with the colour commands removed
+  (`\textcolor{spec}{x}` → `{x}`, `\color{spec}` → nothing), joined the same way. Runs are split only where the
+  colour changes (`1\color{red}2` → an uncoloured run `1` and a red run `2`); within one colour runs are formed
+  as now (`\color{red}12` → one red run `12`). Colour commands take no part in font decisions
   (`\mathbf{\textcolor{red}{\mathrm{x}}}` is an upright, non-bold red x, as `\mathbf{{\mathrm{x}}}`).
 
 ### 3.4 Approximate conversion
@@ -176,7 +179,8 @@ is a colour `RRGGBB` (six upper-case hex digits).
 | A14 | `LatexMacros.Parse(@"\newcommand{\color}{x}")`, same for `\textcolor` | `InvalidMacroDefinition` | 3.4 | Automated |
 | A15 | Both `Convert` and `ConvertApproximately`: `\color`, `\textcolor{red}`, `\textcolor{red!50}`, `\color[rgb]`, `\color[rgb]{1,0,0`, `\color[rgb{1,0,0}x`, `x^\color{red!50}2` | same exception from both: `MissingArgument` (Detail `\color`, `\textcolor`, `\textcolor`, `\color`), `UnbalancedGroup` ×2, `MisplacedToken`; never `UnsupportedColor`, never a result | R3 | Automated |
 | A16 | `ConvertApproximately`: `\textcolor{red!50}{\frac{a}}`, `\color{red!50}\left(x` | `MissingArgument` (Detail `\frac`) / the error `Convert` gives for `\left(x`; no result | R3 | Automated |
-| A17 | Fonts × colour: `\mathbf{\color{red}x}`, `{\color{red}\mathbf{x}}y`, `\mathbf{a\color{red}b}c`, `\textcolor{red}{\mathbb{R}}`, `\mathbb{\textcolor{red}{R}}`, `\mathbf{\textcolor{red}{\mathrm{x}}}`, `\boldsymbol{\textcolor{red}{\alpha}}`, `\textcolor{red}{\boldsymbol{\alpha}}`, `\mathcal{\color{red}A}`, `\textcolor{red}{\mathsf{x}}`, `\textcolor{red}{\textbf{T}\textit{i}}`, `\textcolor{red}{\operatorname{sin}x}` | each: (1) with colour removed (3.3), equal to `Convert` of the input without colour commands; (2) exactly the runs named red: x / x only (not y) / b only / R / R / x / α / α / A / x / T and i / sin and x — `m:rPr` (`m:scr`, `m:sty`) unchanged by colour | 3.3 | Automated |
+| A17 | Fonts × colour: `\mathbf{\color{red}x}`, `{\color{red}\mathbf{x}}y`, `\mathbf{a\color{red}b}c`, `\textcolor{red}{\mathbb{R}}`, `\mathbb{\textcolor{red}{R}}`, `\mathbf{\textcolor{red}{\mathrm{x}}}`, `\boldsymbol{\textcolor{red}{\alpha}}`, `\textcolor{red}{\boldsymbol{\alpha}}`, `\mathcal{\color{red}A}`, `\textcolor{red}{\mathsf{x}}`, `\textcolor{red}{\textbf{T}\textit{i}}`, `\textcolor{red}{\operatorname{sin}x}` | each: (1) with colour removed and runs joined (3.3), equal to `Convert` of the input without colour commands, joined the same way; (2) exactly the runs named red: x / x only (not y) / b only / R / R / x / α / α / A / x / T and i / sin and x — `m:rPr` (`m:scr`, `m:sty`) unchanged by colour | 3.3 | Automated |
+| A17b | `1\color{red}2`, `\color{red}12`, `1{\color{red}2}3` | runs `1` (uncoloured), `2` (red) / one red run `12` / `1`, `2` red, `3`; for each, check (1) of A17 holds | 3.3 | Automated |
 | A18 | All other existing tests | pass unchanged | R4 | Automated |
 | A19 | The insertion path (Claude): the converted package of `before $\textcolor{red}{\frac{a}{b}}\ \color{blue}\sqrt{x}$ after` inserted with `FlatOpcPackage.Create(paragraph, paragraphPackage)` into a document by the add-in's steps, then exported to PDF | the stored XML keeps every `w:color` and coloured `m:ctrlPr`; fraction (bar included) red, radical (sign included) blue | R2 | Claude |
 | A20 | In Word: `$\textcolor{red}{\frac{a}{b}}+\color{blue}\sqrt{x}+\left(y\right)$` and `$\color[HTML]{00B050}x\ \color[rgb]{1,0.5,0}y\ \color[RGB]{128,0,128}z\ \color[gray]{0.5}w$` | red fraction incl. bar; everything from √ on blue incl. radical sign and parentheses; green, orange, purple, gray letters | R1, R2 | Manual |
