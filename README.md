@@ -141,7 +141,8 @@ These are rejected with an error message (“Unsupported command: …” or “U
   delimiter at normal size (use `\left … \right` for growing delimiters). `\displaystyle` / `\textstyle` are ignored.
 - **References**: `\label` is accepted and ignored; there are no cross-references to equation numbers.
 - **More than one equation per selection**: `$a$ and $b$` is not split into two equations; convert each one separately.
-- **Selections with non-text content**: equations, fields, tables and shapes cannot be part of the selection.
+- **Selections with non-text content**: equations, fields and shapes cannot be part of the selection.
+  Math inside one table cell can be converted, but a selection cannot cross cell boundaries or contain a table.
 - **Whole-document conversion**: there is no command that finds and converts every `$…$` in a document.
 - **Reverse conversion**: Word equation → LaTeX is not supported, and the original LaTeX is not kept in the document.
   Keep the source elsewhere if you need it.

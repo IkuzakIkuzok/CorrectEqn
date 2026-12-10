@@ -18,8 +18,9 @@ internal static class LatexSelectionConverter
         InsertionState insertion = null;
         try
         {
-            if (!MacroFile.TryLoad(out var macros)) return;
             var range = application.Selection.Range.Duplicate;
+            TrimEndOfCellMark(range);
+            if (!MacroFile.TryLoad(out var macros)) return;
             if (range.Start == range.End)
             {
                 range = FindMathAtCaret(range);
@@ -263,7 +264,12 @@ internal static class LatexSelectionConverter
     private static bool IsPlainText(Word.Range range)
     {
         if (range.Start == range.End || range.OMaths.Count != 0 || range.Fields.Count != 0
-            || range.Tables.Count != 0 || range.InlineShapes.Count != 0) return false;
+            || range.InlineShapes.Count != 0) return false;
+        var insideCell = IsInsideOneCell(range);
+        if (!insideCell && (range.Tables.Count != 0
+            || range.Text?.IndexOf('\a') >= 0
+            || CellAt(range, range.Start) is not null
+            || CellAt(range, range.End - 1) is not null)) return false;
         XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
         var xml = XElement.Parse(range.WordOpenXML);
         if (xml.Descendants(w + "body").Descendants().Any(element => element.Name == w + "drawing"
@@ -275,10 +281,36 @@ internal static class LatexSelectionConverter
         foreach (Word.Field field in paragraphs.Fields)
             if (field.Code.Start - 1 < range.End && field.Result.End + 1 > range.Start) return false;
         foreach (Word.Table table in paragraphs.Tables)
-            if (table.Range.Start < range.End && table.Range.End > range.Start) return false;
+            if (!insideCell && table.Range.Start < range.End && table.Range.End > range.Start) return false;
         foreach (Word.OMath math in paragraphs.OMaths)
             if (math.Range.Start < range.End && math.Range.End > range.Start) return false;
         return range.Text is not null;
+    }
+
+    private static Word.Range CellAt(Word.Range range, int position)
+    {
+        var point = range.Duplicate;
+        point.SetRange(position, position);
+        return (bool)point.Information[Word.WdInformation.wdWithInTable] ? point.Cells[1].Range : null;
+    }
+
+    private static void TrimEndOfCellMark(Word.Range range)
+    {
+        if (range.Start == range.End) return;
+        var cell = CellAt(range, range.End - 1);
+        if (cell is not null && range.End == cell.End && range.Start >= cell.Start)
+            range.End = cell.End - 1;
+    }
+
+    private static bool IsInsideOneCell(Word.Range range)
+    {
+        var first = CellAt(range, range.Start);
+        if (first is null || range.Start < first.Start || range.End > first.End - 1
+            || range.Text?.IndexOf('\a') >= 0) return false;
+        // Probe the last included position, not the next cell at an exclusive end.
+        // Matching endpoints plus no cell marks also excludes nested table structure.
+        var last = CellAt(range, range.End - 1);
+        return last is not null && first.Start == last.Start && first.End == last.End;
     }
 
     private static bool CoversWholeParagraphs(Word.Range range)

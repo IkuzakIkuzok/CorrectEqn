@@ -74,7 +74,7 @@ public static class FlatOpcPackage
             .FirstOrDefault(part => (string?)part.Attribute(pkg + "name") == "/word/document.xml")
             ?.Element(pkg + "xmlData")?.Element(Omml.W + "document")?.Element(Omml.W + "body")
             ?? throw new ArgumentException("The paragraph package has no main document body.", nameof(paragraphPackage));
-        var properties = body.Elements(Omml.W + "p").FirstOrDefault()?.Element(Omml.W + "pPr");
+        var properties = body.Descendants(Omml.W + "p").FirstOrDefault()?.Element(Omml.W + "pPr");
         var replacement = new XElement(Omml.W + "p");
         if (properties is not null)
         {
