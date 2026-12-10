@@ -82,7 +82,7 @@ is a colour `RRGGBB` (six upper-case hex digits).
 
 - `\textcolor{spec}{x}`: the converted x (an argument as for other commands: braced group or single token).
 - `\color{spec}`: everything after it up to the end of the innermost enclosing group, where a group ends at: the `}`
-  of a braced group or of a command argument, `\right` / `\middle` of the enclosing `\left`, `&` and `\\` (a cell
+  of a braced group or of a command argument, `\right` of the enclosing `\left` (not `\middle`, as in LaTeX), `&` and `\\` (a cell
   or row ends the group), `\end` of the enclosing environment, `]` of an optional argument, and the end of the
   formula.
 - `\color` in a single-token argument position (e.g. `x^\color{red}2`, `\frac\color{red}{a}{b}`) → `MisplacedToken`,
