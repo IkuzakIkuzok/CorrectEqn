@@ -2,6 +2,7 @@ using System.Collections.Generic;
 
 namespace CorrectEqn.Core;
 
+// In the display strings, \u2026 is HORIZONTAL ELLIPSIS (it stands for an argument that is dropped).
 internal static class LatexApproximations
 {
     internal static IReadOnlyList<(Approximation Display, string Definition)> Entries { get; } =
@@ -37,8 +38,8 @@ internal static class LatexApproximations
         (new Approximation(@"\varlimsup", @"\varlimsup", @"\limsup"), @"{\limsup}"),
         (new Approximation(@"\varliminf", @"\varliminf", @"\liminf"), @"{\liminf}"),
         (new Approximation(@"\pmb", @"\pmb{x}", @"\boldsymbol{x}"), @"[1]{\boldsymbol{#1}}"),
-        (new Approximation(@"\color", @"\color{…}", @""), @"[1]{}"),
-        (new Approximation(@"\textcolor", @"\textcolor{…}{x}", @"x"), @"[2]{{#2}}"),
+        (new Approximation(@"\color", "\\color{\u2026}", @""), @"[1]{}"),
+        (new Approximation(@"\textcolor", "\\textcolor{\u2026}{x}", @"x"), @"[2]{{#2}}"),
         (new Approximation(@"\mathpunct", @"\mathpunct{x}", @"x\,"), @"[1]{{#1}\,}"),
         (new Approximation(@"\mathord", @"\mathord{x}", @"x"), @"[1]{{#1}}"),
         (new Approximation(@"\mathopen", @"\mathopen{x}", @"x"), @"[1]{{#1}}"),
@@ -46,7 +47,7 @@ internal static class LatexApproximations
         (new Approximation(@"\mathclap", @"\mathclap{x}", @"x"), @"[1]{{#1}}"),
         (new Approximation(@"\mathllap", @"\mathllap{x}", @"x"), @"[1]{{#1}}"),
         (new Approximation(@"\mathrlap", @"\mathrlap{x}", @"x"), @"[1]{{#1}}"),
-        (new Approximation(@"\vspace", @"\vspace{…}", @""), @"[1]{}"),
+        (new Approximation(@"\vspace", "\\vspace{\u2026}", @""), @"[1]{}"),
         (new Approximation(@"\hfill", @"\hfill", @""), @"{}"),
     ];
 }
