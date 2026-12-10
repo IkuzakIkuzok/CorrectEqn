@@ -9,8 +9,9 @@ namespace CorrectEqn.Core;
 public sealed class LatexMacros
 {
     private readonly Dictionary<string, Definition> definitions;
-    private sealed class Definition(int arguments, List<Token> body)
+    private sealed class Definition(int arguments, List<Token> body, Approximation? approximation = null)
     {
+        internal Approximation? Approximation { get; } = approximation;
         internal int Arguments { get; } = arguments;
         internal List<Token> Body { get; } = body;
     }
@@ -115,7 +116,28 @@ public sealed class LatexMacros
         }
     }
 
-    internal (string Text, int[] Positions) Expand(string source)
+    internal LatexMacros WithApproximations()
+    {
+        var merged = new Dictionary<string, Definition>(this.definitions, StringComparer.Ordinal);
+        foreach (var entry in LatexApproximations.Entries)
+        {
+            if (merged.ContainsKey(entry.Display.Command)) continue;
+            var definition = Parse(@"\newcommand{" + entry.Display.Command + "}" + entry.Definition)
+                .definitions[entry.Display.Command];
+            merged.Add(entry.Display.Command, new Definition(definition.Arguments, definition.Body, entry.Display));
+        }
+        return new LatexMacros(merged);
+    }
+
+    private static bool HasUnsupportedForm(LinkedList<Token> pending, Definition definition)
+    {
+        if (definition.Approximation is null || definition.Arguments == 0) return false;
+        var next = pending.First;
+        while (next is not null && next.Value.Trivia) next = next.Next;
+        return next?.Value.Text is "[" or "*";
+    }
+
+    internal (string Text, int[] Positions) Expand(string source, List<Approximation>? approximations = null)
     {
         if (this.definitions.Count == 0) return (source, Enumerable.Range(0, source.Length + 1).ToArray());
         var pending = new LinkedList<Token>(Tokenize(source));
@@ -126,9 +148,13 @@ public sealed class LatexMacros
         while (pending.First is not null)
         {
             var token = Take(pending);
-            if (token.ControlWord && this.definitions.TryGetValue(token.Text, out var definition))
+            if (token.ControlWord && this.definitions.TryGetValue(token.Text, out var definition)
+                && !HasUnsupportedForm(pending, definition))
             {
                 if (++expansions > 1000) throw new LatexConversionException(LatexErrorKind.MacroExpansionLimit, token.Position);
+                if (definition.Approximation is not null && approximations is not null
+                    && !approximations.Contains(definition.Approximation))
+                    approximations.Add(definition.Approximation);
                 Skip(pending);
                 var arguments = new List<List<Token>>();
                 for (var i = 0; i < definition.Arguments; i++) arguments.Add(ReadArgument(pending, token));

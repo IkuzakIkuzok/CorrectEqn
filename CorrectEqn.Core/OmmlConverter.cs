@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Xml.Linq;
 
 namespace CorrectEqn.Core;
@@ -11,7 +12,21 @@ public static class OmmlConverter
     {
         if (input is null) throw new ArgumentNullException(nameof(input));
         if (macros is null) throw new ArgumentNullException(nameof(macros));
-        var (Text, Positions) = macros.Expand(input.Body);
+        return ConvertExpanded(input, macros);
+    }
+
+    public static ApproximateConversion ConvertApproximately(LatexInput input, LatexMacros macros)
+    {
+        if (input is null) throw new ArgumentNullException(nameof(input));
+        if (macros is null) throw new ArgumentNullException(nameof(macros));
+        var approximations = new List<Approximation>();
+        var paragraph = ConvertExpanded(input, macros.WithApproximations(), approximations);
+        return new ApproximateConversion(paragraph, approximations.AsReadOnly());
+    }
+
+    private static XElement ConvertExpanded(LatexInput input, LatexMacros macros, List<Approximation>? approximations = null)
+    {
+        var (Text, Positions) = macros.Expand(input.Body, approximations);
         XElement math;
         try
         {

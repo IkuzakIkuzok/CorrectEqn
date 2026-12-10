@@ -100,16 +100,27 @@ Word の再起動は不要です。ファイルがない場合や空の場合は
 選択範囲内の `\newcommand` などの定義は引き続き未対応です。定義ファイルでも `\def`、`\let`、
 省略可能な引数の既定値、`\DeclareMathOperator*`、`\newenvironment` は使えません。
 
+## 近似変換
+
+通常の変換に失敗すると、次の固定の置き換えで再試行します。成功した場合だけ、置き換えの一覧を示す「はい／いいえ」の確認画面が出ます。「はい」で挿入され、通常どおり 1 回で元に戻せます。「いいえ」では元のエラーを表示し、再試行も失敗した場合は再試行のエラーを表示します。ユーザーのマクロ定義が優先され、その本文からも置き換えを利用できます。`\color` / `\textcolor` の色の指定は失われ、確認画面にも表示されます。引数を取る置き換えでは省略可能な引数や星付きの形式には対応しません。
+
+- `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
+- `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
+- `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`
+- `\pmb{x}` → `\boldsymbol{x}`; `\color{…}` → 削除; `\textcolor{…}{x}` → `x`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\mathrlap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除
+
 ## 対応していないもの
 
 特に書いていないものは、「対応していないコマンドです」または「対応していない環境です」というエラーになります。
 
 - **環境**: `array`、`multline`、`eqnarray`、`smallmatrix`、および上の表にない環境
-- **コマンド**: `\eqref`、`\ref`、`\color`、`\mathop`、および上の表にないコマンド。
+- **コマンド**: `\eqref`、`\ref`、`\mathop`、および上の表にないコマンド。
   `\limits` / `\nolimits` を大型演算子以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
-- **未対応の AMS 記号とオプションの `latexsym` 名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。マクロ定義ファイルで定義できます（例: `\newcommand{\shortmid}{\mid}`）。
+- **未対応の AMS 記号とオプションの `latexsym` 名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。次の 8 個の否定形を除き、近似変換で置き換えを提案します。
   8 個の否定形 `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` には U+0338 COMBINING LONG SOLIDUS OVERLAY が必要ですが、Word はこれを重ねずに別の斜線として表示します。
-- **その他の未対応記号**: `\arrowvert` `\Arrowvert` `\bracevert`（固有の文字なし）、`\lgroup` `\rgroup` `\lmoustache` `\rmoustache`（Word で伸びない）、`\ldotp`（通常のピリオド）、`\smallint`（大きさの違い）、`\idotsint`（単一の記号ではない）。
+- **その他の未対応記号**: `\arrowvert` `\Arrowvert` `\bracevert`（固有の文字なし）、`\lgroup` `\rgroup` `\lmoustache` `\rmoustache`（Word で伸びない）、`\ldotp`（通常のピリオド）、`\smallint`（大きさの違い）、`\idotsint`（単一の記号ではない）。`\lmoustache` と `\rmoustache` を除き、近似変換で置き換えを提案します。
+- **色**: `\color` / `\textcolor` は、色の指定を削除した近似変換を提案します。
+- **スクリプト書体**: `\mathscr` は未対応です。Word が `\mathcal` と `\mathscr` を同じ字形で表示するためです。
 - **パッケージ**: `siunitx`、化学式のパッケージ（`mhchem` など）、`physics`
 - **大きさの区別**: ありません。`\dfrac` と `\tfrac` は `\frac` と同じ分数になり、`\big` … `\Bigg` は通常の大きさの括弧になります
   （伸びる括弧には `\left … \right` を使ってください）。`\displaystyle` / `\textstyle` は無視されます。
