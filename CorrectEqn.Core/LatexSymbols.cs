@@ -624,6 +624,24 @@ internal static class LatexSymbols
         '\u007C', // VERTICAL LINE
     ];
 
+    internal static readonly Dictionary<string, string> AutoBracePairs = new(StringComparer.Ordinal)
+    {
+        ["("] = ")", ["["] = "]", [@"\{"] = @"\}", [@"\lbrace"] = @"\rbrace",
+        ["<"] = ">", [@"\langle"] = @"\rangle", [@"\|"] = @"\|", [@"\Vert"] = @"\Vert",
+        ["|"] = "|", [@"\vert"] = @"\vert",
+    };
+
+    internal static readonly Dictionary<string, string> NamedAutoBraces = new(StringComparer.Ordinal)
+    {
+        ["pab"] = "(", ["bab"] = "[", ["Bab"] = @"\lbrace",
+        ["vab"] = @"\vert", ["aab"] = @"\langle", ["Vab"] = @"\Vert",
+    };
+
+    internal static readonly HashSet<string> AutoBraceSizes = new(StringComparer.Ordinal)
+    {
+        "big", "Big", "bigg", "Bigg", "biggg", "Biggg",
+    };
+
     internal static readonly HashSet<string> SizedDelimiterCommands = new(StringComparer.Ordinal)
     {
         "big", "bigl", "bigr", "bigm",

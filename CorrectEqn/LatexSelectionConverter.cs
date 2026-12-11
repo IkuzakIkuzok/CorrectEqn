@@ -337,6 +337,7 @@ internal static class LatexSelectionConverter
             LatexErrorKind.UnbalancedGroup => UiStrings.Current.UnbalancedGroup,
             LatexErrorKind.MissingArgument => string.Format(UiStrings.Current.MissingArgument, exception.Detail),
             LatexErrorKind.UnclosedOptionalArgument => string.Format(UiStrings.Current.UnclosedOptionalArgument, exception.Detail),
+            LatexErrorKind.UnclosedDelimiter => string.Format(UiStrings.Current.UnclosedDelimiter, exception.Detail),
             LatexErrorKind.InvalidDelimiter => UiStrings.Current.InvalidDelimiter,
             LatexErrorKind.DoubleScript => UiStrings.Current.DoubleScript,
             LatexErrorKind.MisplacedToken => UiStrings.Current.MisplacedToken,

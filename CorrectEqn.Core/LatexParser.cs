@@ -10,12 +10,14 @@ namespace CorrectEqn.Core;
 
 internal sealed class LatexParser(LatexInput input, List<Approximation>? approximations = null)
 {
-    private readonly string source = input.Body;
+    private string source = input.Body;
+    private List<int>? sourcePositions;
     private readonly MathMode mode = input.Mode;
     private int index;
     private string? activeColor;
     private readonly List<(int Position, string Command)> colorApproximations = [];
     private sealed class EquationNumber;
+    private sealed class PlainAutoBraceContent(IEnumerable<XElement> content) : List<XElement>(content);
 
     // The token at peekedIndex, cached so that repeated Peek() calls at one position create no new strings.
     // peekedCommand is the token without its backslash, or null when the token is not a command.
@@ -62,7 +64,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     }
 
     private LatexConversionException Error(LatexErrorKind kind, int? position = null, string? detail = null)
-        => new(kind, position ?? this.index, detail);
+        => new(kind, this.sourcePositions is null ? position ?? this.index : this.sourcePositions[position ?? this.index], detail);
 
     private void Skip()
     {
@@ -251,6 +253,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             "boxed" or "cancel" or "bcancel" or "xcancel" => BorderBox(command, token),
             "not" => Negation(position),
             "left" => [LeftRight()],
+            "ab" => AutoBrace(),
+            "pab" or "bab" or "Bab" or "vab" or "aab" or "Vab" => NamedAutoBrace(command, token, position),
             "begin" => Environment(position),
             "overline" or "underline" => [E("bar", E("barPr", Val("pos", command == "overline" ? "top" : "bot")), E("e", Argument(token)))],
             "overbrace" or "underbrace" => Brace(command, token),
@@ -570,6 +574,127 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         run.AddAnnotation(new FontDecision());
     }
 
+    private List<XElement> AutoBrace()
+    {
+        var plain = Peek() == "*" || (PeekCommand() is string size && LatexSymbols.AutoBraceSizes.Contains(size));
+        if (plain) Take();
+        var opening = Peek();
+        var position = this.index;
+        if (opening is "" or "}") throw Error(LatexErrorKind.MissingArgument, detail: @"\ab");
+        if (!LatexSymbols.AutoBracePairs.TryGetValue(opening, out var closing))
+            throw Error(LatexErrorKind.InvalidDelimiter, position);
+        Take();
+        var start = this.index;
+        var end = FindAutoBraceEnd(opening, closing, position);
+        return ParseAutoBrace(opening, closing, start, end, plain);
+    }
+
+    private int FindAutoBraceEnd(string opening, string closing, int position)
+    {
+        var depth = 0;
+        while (true)
+        {
+            var token = Peek();
+            var end = this.index;
+            if (token == "" || (token == "}" && closing != "}")) throw Error(LatexErrorKind.UnclosedDelimiter, position, closing);
+            Take();
+            if (token == "{") { SkipAutoBraceGroup(position, closing); continue; }
+            if (token == closing && depth-- == 0) return end;
+            if (token == opening && opening != closing) depth++;
+        }
+    }
+
+    private void SkipAutoBraceGroup(int position, string closing)
+    {
+        var depth = 1;
+        while (depth > 0)
+        {
+            var token = Take();
+            if (token == "") throw Error(LatexErrorKind.UnclosedDelimiter, position, closing);
+            if (token == "{") depth++;
+            if (token == "}") depth--;
+        }
+    }
+
+    private List<XElement> NamedAutoBrace(string command, string token, int position)
+    {
+        var star = Peek() == "*";
+        if (star) Take();
+        var size = AutoBraceSize(token);
+        if (!star && size is not null && !LatexSymbols.AutoBraceSizes.Contains(size))
+            throw Error(LatexErrorKind.UnsupportedCommand, position, token + "[" + size + "]");
+        var argument = Peek();
+        if (argument is "" or "}" or @"\end" or @"\right" or "&" or @"\\" or "^" or "_")
+            throw Error(LatexErrorKind.MissingArgument, detail: token);
+        var start = this.index;
+        Take();
+        var end = this.index;
+        if (argument == "{") { start = this.index; end = FindAutoBraceEnd("{", "}", start - 1); }
+        var opening = LatexSymbols.NamedAutoBraces[command];
+        var closing = LatexSymbols.AutoBracePairs[opening];
+        if (star || size is not null) return ExpandNamedAutoBrace(opening, closing, position, start, end);
+        return ParseAutoBrace(opening, closing, start, end, false);
+    }
+
+    private List<XElement> ExpandNamedAutoBrace(string opening, string closing, int position, int start, int end)
+    {
+        // Ungrouped named forms expand into the surrounding stream, including operator operands.
+        var prefix = opening + " ";
+        var suffix = "\n" + closing + " ";
+        this.sourcePositions ??= [.. Enumerable.Range(0, this.source.Length + 1)];
+        var positions = Enumerable.Repeat(this.sourcePositions[position], prefix.Length)
+            .Concat(this.sourcePositions.Skip(start).Take(end - start))
+            .Concat(Enumerable.Repeat(this.sourcePositions[end], suffix.Length)).ToArray();
+        var replacement = prefix + this.source.Substring(start, end - start) + suffix;
+        this.sourcePositions.RemoveRange(position, this.index - position);
+        this.sourcePositions.InsertRange(position, positions);
+        this.source = this.source.Substring(0, position) + replacement + this.source.Substring(this.index);
+        this.index = position;
+        this.peekedIndex = -1;
+        return Primary();
+    }
+
+    private string? AutoBraceSize(string command)
+    {
+        if (Peek() != "[") return null;
+        var position = this.index;
+        Take();
+        var start = this.index;
+        while (Peek() != "]")
+        {
+            if (Peek() is "" or "}") throw Error(LatexErrorKind.UnclosedOptionalArgument, position, command);
+            Take();
+        }
+        var text = this.source.Substring(start, this.index - start);
+        Take();
+        return text;
+    }
+
+    private List<XElement> ParseAutoBrace(string opening, string closing, int start, int end, bool plain)
+    {
+        if (opening == "<") { opening = @"\langle"; closing = @"\rangle"; }
+        var prefix = (plain ? "" : @"\left") + opening + " ";
+        var body = prefix + this.source.Substring(start, end - start) + "\n" + (plain ? "" : @"\right") + closing;
+        var parser = new LatexParser(new LatexInput(body, this.mode), approximations) { activeColor = this.activeColor };
+        var content = ParseAutoBraceContent(parser, start, end, prefix.Length);
+        return plain ? new PlainAutoBraceContent(content) : content;
+    }
+
+    private List<XElement> ParseAutoBraceContent(LatexParser parser, int start, int end, int prefixLength)
+    {
+        try
+        {
+            var content = parser.SequenceContent(() => parser.index == parser.source.Length);
+            this.colorApproximations.AddRange(parser.colorApproximations.Select(entry =>
+                (Math.Max(start, Math.Min(end, start + (parser.sourcePositions is null ? entry.Position : parser.sourcePositions[entry.Position]) - prefixLength)), entry.Command)));
+            return content;
+        }
+        catch (LatexConversionException exception)
+        {
+            throw Error(exception.Kind, Math.Max(start, Math.Min(end, start + exception.Position - prefixLength)), exception.Detail);
+        }
+    }
+
     private List<XElement> SizedDelimiter(string command, string token, int position)
     {
         if (LatexSymbols.SizedDelimiterCommands.Contains(command)) return [Run(ReadDelimiter())];
@@ -624,8 +749,13 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private List<XElement> Scripts(List<XElement> content)
     {
+        var plain = content is PlainAutoBraceContent;
         var (sub, sup, _) = ReadScripts();
-        return ApplyScripts(content, sub, sup);
+        if (!plain || (sub is null && sup is null)) return ApplyScripts(content, sub, sup);
+        var last = content[content.Count - 1];
+        content.RemoveAt(content.Count - 1);
+        content.AddRange(ApplyScripts([last], sub, sup));
+        return content;
     }
 
     private static List<XElement> ApplyScripts(List<XElement> content, List<XElement>? sub, List<XElement>? sup)

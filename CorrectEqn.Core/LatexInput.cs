@@ -16,6 +16,7 @@ public enum LatexErrorKind
     InvalidDelimiter, DoubleScript, MisplacedToken, DisplayRequiresWholeParagraph,
     InvalidMacroDefinition, MacroExpansionLimit, UnsupportedColor,
     UnclosedOptionalArgument,
+    UnclosedDelimiter,
 }
 
 public sealed class LatexConversionException : Exception
