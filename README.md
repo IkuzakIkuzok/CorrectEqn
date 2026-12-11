@@ -73,8 +73,9 @@ unit becomes `_x` plus four hexadecimal digits. The encoded part must fit **36 c
 Word's **Bookmark** and **Cross-reference** dialogs. Do not use `CEq_` names for your own bookmarks.
 
 After inserting automatic equation numbers, CorrectEqn updates its equation number fields in
-the main text and then its reference fields in every story. Equation number fields exist only in the main text.
-It updates only its exact field forms; caption fields outside math and other fields are not updated.
+the main text and then its reference fields everywhere in the document (main text, footnotes, endnotes, comments,
+text boxes, headers and footers). Equation number fields exist only in the main text. It updates only its exact
+field forms; caption fields outside math and other fields are not updated.
 References survive saving and reopening the document.
 
 ## Supported LaTeX

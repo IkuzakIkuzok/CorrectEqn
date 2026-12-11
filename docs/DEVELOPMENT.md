@@ -168,9 +168,9 @@ built add-in's registration), and uninstall the release before building again.
   handles the selection, insertion, undo, field update, and messages.
 - The add-in writes nothing to the document except the converted equation, reference fields, and updated results
   of CorrectEqn's own fields. It updates only main-text `wdFieldSequence` fields with code exactly
-  ` SEQ Equation \* ARABIC ` inside math zones, then `wdFieldRef` fields in every story and its `NextStoryRange` chain with code exactly
-  ` REF <name> \h \* CHARFORMAT ` whose name `EquationLabels.LabelOf` recognizes. Caption fields outside math and all
-  other fields are left unchanged.
+  ` SEQ Equation \* ARABIC ` inside math zones, then `wdFieldRef` fields in every story (each `StoryRanges` entry
+  and its `NextStoryRange` chain) with code exactly ` REF <name> \h \* CHARFORMAT ` whose name
+  `EquationLabels.LabelOf` recognizes. Caption fields outside math and all other fields are left unchanged.
 - Conversion positions, inserted ranges, rollback selections, story lengths and paragraph counts must come from
   the converted range's own story (`Duplicate` + `SetRange`, `Expand(wdStory)`), never from document-level ranges
   or the first story of that type. The next paragraph for the caret must stay in the same table cell and, for
