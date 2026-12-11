@@ -66,6 +66,7 @@ foreach ($tag in $tags) {
 
 # 2. Tests.
 Invoke-Native 'dotnet test' { dotnet test (Join-Path $repository 'CorrectEqn.Core.Tests\CorrectEqn.Core.Tests.csproj') -c Release --nologo }
+Invoke-Native 'dotnet test updates' { dotnet test (Join-Path $repository 'CorrectEqn.Update.Tests\CorrectEqn.Update.Tests.csproj') -c Release --nologo }
 
 # 3. ClickOnce publish into a fresh folder, so that no files of an earlier publish are packed.
 $publish = Join-Path $artifacts 'publish'

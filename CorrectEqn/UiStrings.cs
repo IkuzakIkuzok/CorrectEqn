@@ -66,8 +66,37 @@ internal abstract class UiStrings
     internal abstract string MacroCannotRead { get; }
     internal abstract string MacroTemplate { get; }
 
+    internal abstract string UpdateLabel { get; }
+    internal abstract string UpdateScreenTip { get; }
+    internal abstract string UpdateNotInstalled { get; }
+    internal abstract string UpdateCheckFailed { get; }
+    internal abstract string UpdateUpToDate { get; }
+    internal abstract string UpdateAlreadyStaged { get; }
+    internal abstract string UpdateAvailable { get; }
+    internal abstract string UpdateFailed { get; }
+    internal abstract string UpdateAvailableLabel { get; }
+    internal abstract string UpdateAvailableScreenTip { get; }
+    internal abstract string UpdateAtStartupLabel { get; }
+    internal abstract string UpdateAtStartupScreenTip { get; }
+    internal abstract string UpdateSettingFailed { get; }
+    internal abstract string UpdateStaged { get; }
+
     private sealed class Japanese : UiStrings
     {
+        internal override string UpdateLabel => "更新の確認";
+        internal override string UpdateScreenTip => "GitHub で新しいバージョンを確認します";
+        internal override string UpdateNotInstalled => "この CorrectEqn は install.cmd でインストールされていないため、自動更新できません。";
+        internal override string UpdateCheckFailed => "更新を確認できませんでした。";
+        internal override string UpdateUpToDate => "最新のバージョン ({0}) を使用しています。";
+        internal override string UpdateAlreadyStaged => "バージョン {0} はダウンロード済みです。Word を再起動すると使えます。";
+        internal override string UpdateAvailable => "新しいバージョン {0} があります (現在 {1})。\n更新しますか? Word の次回起動時から使えます。";
+        internal override string UpdateFailed => "更新できませんでした。インストール済みのファイルは変更していません。";
+        internal override string UpdateAvailableLabel => "更新があります";
+        internal override string UpdateAvailableScreenTip => "バージョン {0} があります。クリックして更新します";
+        internal override string UpdateAtStartupLabel => "起動時に確認";
+        internal override string UpdateAtStartupScreenTip => "Word の起動時に新しいバージョンを確認します (24 時間に 1 回まで)";
+        internal override string UpdateSettingFailed => "設定を保存できませんでした。";
+        internal override string UpdateStaged => "バージョン {0} をダウンロードしました。Word を再起動すると使えます。";
         internal override string ConvertLabel => "LaTeX → 数式";
         internal override string ConvertScreenTip => "選択した LaTeX を Word の数式に変換します";
         internal override string MacrosLabel => "マクロ定義";
@@ -123,6 +152,20 @@ internal abstract class UiStrings
 
     private sealed class English : UiStrings
     {
+        internal override string UpdateLabel => "Check for Updates";
+        internal override string UpdateScreenTip => "Checks GitHub for a newer version";
+        internal override string UpdateNotInstalled => "This copy of CorrectEqn was not installed with install.cmd, so it cannot update itself.";
+        internal override string UpdateCheckFailed => "Could not check for updates.";
+        internal override string UpdateUpToDate => "You are using the latest version ({0}).";
+        internal override string UpdateAlreadyStaged => "Version {0} has already been downloaded. Restart Word to use it.";
+        internal override string UpdateAvailable => "A new version {0} is available (current: {1}).\nUpdate now? It takes effect the next time Word starts.";
+        internal override string UpdateFailed => "The update failed. The installed files were not changed.";
+        internal override string UpdateAvailableLabel => "Update Available";
+        internal override string UpdateAvailableScreenTip => "Version {0} is available. Click to update";
+        internal override string UpdateAtStartupLabel => "Check at Startup";
+        internal override string UpdateAtStartupScreenTip => "Checks for a newer version when Word starts (at most once every 24 hours)";
+        internal override string UpdateSettingFailed => "Could not save the setting.";
+        internal override string UpdateStaged => "Version {0} has been downloaded. Restart Word to use it.";
         internal override string ConvertLabel => "LaTeX → Equation";
         internal override string ConvertScreenTip => "Convert the selected LaTeX to a Word equation";
         internal override string MacrosLabel => "Macros";

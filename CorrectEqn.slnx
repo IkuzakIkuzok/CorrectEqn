@@ -6,4 +6,6 @@
   <Project Path="CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj" />
   <Project Path="CorrectEqn.Core/CorrectEqn.Core.csproj" />
   <Project Path="CorrectEqn/CorrectEqn.csproj" Id="ebef1c95-bf7f-4683-8071-970533e1328b" />
+  <Project Path="CorrectEqn.Update/CorrectEqn.Update.csproj" />
+  <Project Path="CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj" />
 </Solution>

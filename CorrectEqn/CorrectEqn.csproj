@@ -212,6 +212,10 @@
     <ProjectReference Include="..\CorrectEqn.Core\CorrectEqn.Core.csproj">
       <Name>CorrectEqn.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\CorrectEqn.Update\CorrectEqn.Update.csproj">
+      <Name>CorrectEqn.Update</Name>
+    </ProjectReference>
+    <Compile Include="UpdateCommand.cs" />
     <Compile Include="LatexRibbon.cs" />
     <Compile Include="EquationLabelView.cs" />
     <Compile Include="LatexSelectionConverter.cs" />
@@ -277,4 +281,16 @@
       </FlavorProperties>
     </VisualStudio>
   </ProjectExtensions>
+  <Target Name="GenerateApplicationVersionAttribute" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <ApplicationVersionAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>ApplicationVersion</_Parameter1>
+        <_Parameter2>$(ApplicationVersion)</_Parameter2>
+      </ApplicationVersionAttribute>
+    </ItemGroup>
+    <WriteCodeFragment Language="C#" OutputFile="$(IntermediateOutputPath)ApplicationVersion.g.cs" AssemblyAttributes="@(ApplicationVersionAttribute)">
+      <Output TaskParameter="OutputFile" ItemName="Compile" />
+      <Output TaskParameter="OutputFile" ItemName="FileWrites" />
+    </WriteCodeFragment>
+  </Target>
 </Project>

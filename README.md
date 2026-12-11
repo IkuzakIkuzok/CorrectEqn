@@ -197,8 +197,12 @@ certificate. `install.cmd` removes the mark from its copy, but the `install.cmd`
 the zip → Properties → General → check **Unblock** → OK, extract it again, and run `install.cmd` again.
 If Windows asks whether to run `install.cmd` itself, choose **Run**.
 
-**Updating**: do the same with the newer zip. It upgrades the installed version; there is no need to uninstall first,
-and the zip may be extracted to a different folder.
+**Updating**: click **Check for Updates** in the LaTeX ribbon group and accept the update, then restart Word to use it.
+At Word start, CorrectEqn also checks silently in the background, at most once a day. A newer version changes the
+button to **Update Available**; nothing is downloaded until you accept. Turn off **Check at Startup** to disable the
+automatic check. Settings and the last check result are saved in `%LOCALAPPDATA%\CorrectEqn\update.json`.
+You can still install a newer zip using the same steps above; there is no need to uninstall first, and the zip may
+be extracted to a different folder.
 
 **Uninstalling**: Windows Settings → Apps → *CorrectEqn* → Uninstall, then restart Word.
 The folder `%LOCALAPPDATA%\CorrectEqn` can be deleted afterwards.
