@@ -80,6 +80,8 @@ internal static class DebugLog
 | Every `catch` in the add-in (`EquationLabelView`, `HelpCommand`, `LatexSelectionConverter`, `MacroFile`, `UiStrings`, `UpdateCommand`) | `DebugLog.Exception(<where>, exception)` |
 
 The LaTeX text of the range being converted is written to the log; nothing else of the document's content (R9).
+It is written on one line: paragraph marks (\r, \n) as `¶`, line breaks (\v) as `↵`, tabs as `→`, other control
+characters as `U+XXXX` (amended with the human's approval on 2026-12-11, after a multi-paragraph `align` split the log).
 The log stays on the user's PC (R8).
 
 ### 3.4 Structure

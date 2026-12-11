@@ -42,7 +42,7 @@ internal static class LatexSelectionConverter
                 ShowError(UiStrings.Current.SelectionNotPlainText);
                 return;
             }
-            DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {range.Text}");
+            DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(range.Text)}");
             var reference = EquationReference.TryRead(range.Text);
             if (reference is not null)
             {

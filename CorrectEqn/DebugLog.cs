@@ -36,6 +36,25 @@ internal static class DebugLog
         Write(() => $"Exception in {where}:\r\n{exception}");
     }
 
+    // Document text on one log line: paragraph marks as ¶, line breaks as ↵, tabs as →, other control characters as U+XXXX.
+    // Only called inside the message functions, so Release builds never call it.
+    internal static string OneLine(string text)
+    {
+        var builder = new StringBuilder(text.Length);
+        foreach (var character in text)
+        {
+            builder.Append(character switch
+            {
+                '\r' or '\n' => "¶",
+                '\v' => "↵",
+                '\t' => "→",
+                < ' ' => $"U+{(int)character:X4}",
+                _ => character.ToString(),
+            });
+        }
+        return builder.ToString();
+    }
+
     // No lock across Word processes: each entry is one short shared append, and a write that loses a race is dropped.
     private static void Append(string message)
     {
