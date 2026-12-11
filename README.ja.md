@@ -99,7 +99,7 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 | 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
 | 場合分け | `cases`（列は左揃え、括弧は伸びる） |
 | 複数行 | `align align* gather gather* equation equation*`（別行立てのみ）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
-| 式番号 | `\tag{…} \tag*{…} \notag \nonumber` |
+| 式番号 | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
 | 無視されるもの | `\displaystyle \textstyle` |
 
 書体コマンドの入れ子は LaTeX に従い、内側の指定が優先されます。`\boldsymbol` / `\bm` は太字を追加します。

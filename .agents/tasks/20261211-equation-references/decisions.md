@@ -1,0 +1,3 @@
+- [Codex] Track numbering rows separately from nested layout rows to preserve label ownership.
+- [Codex] Assign bookmark IDs after parsing to ensure document order.
+- [Codex] Insert references through Word APIs within the existing undo record, preserving first-character formatting.

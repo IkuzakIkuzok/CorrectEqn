@@ -102,7 +102,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
 | Cases | `cases` (left-aligned columns, growing brace) |
 | Multi-line | `align align* gather gather* equation equation*` (display only); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
-| Numbering | `\tag{…} \tag*{…} \notag \nonumber` |
+| Numbering | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
 | Ignored | `\displaystyle \textstyle` |
 
 Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.

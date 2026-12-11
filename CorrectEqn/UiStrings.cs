@@ -60,10 +60,6 @@ internal abstract class UiStrings
 
     private sealed class Japanese : UiStrings
     {
-        internal override string ReferenceUndefined => "ラベルが見つかりません: {0}";
-        internal override string LabelAlreadyUsed => "ラベルは既に使われています: {0}";
-        internal override string DuplicateLabel => "ラベルが重複しています: {0}";
-        internal override string LabelTooLong => "ラベルが長すぎます（符号化後36文字まで）: {0}";
         internal override string ConvertLabel => "LaTeX → 数式";
         internal override string ConvertScreenTip => "選択した LaTeX を Word の数式に変換します";
         internal override string MacrosLabel => "マクロ定義";
@@ -71,6 +67,10 @@ internal abstract class UiStrings
         internal override string UndoEntry => "LaTeX → 数式";
         internal override string SelectionNotPlainText => "文字列のみを選択してください。";
         internal override string NoMathAtCursor => "カーソル位置に変換できる数式が見つかりません。";
+        internal override string ReferenceUndefined => "ラベルが見つかりません: {0}";
+        internal override string LabelAlreadyUsed => "ラベルは既に使われています: {0}";
+        internal override string DuplicateLabel => "ラベルが重複しています: {0}";
+        internal override string LabelTooLong => "ラベルが長すぎます（符号化後36文字まで）: {0}";
         internal override string Empty => "変換する LaTeX が選択されていません。";
         internal override string UnsupportedColor => "対応していない色の指定です: {0}";
         internal override string UnsupportedCommand => "対応していないコマンドです: {0}";
