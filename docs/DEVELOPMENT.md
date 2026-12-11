@@ -116,7 +116,7 @@ built add-in's registration), and uninstall the release before building again.
   settings in `CorrectEqn.csproj`.
 - Check OMML output by rendering it in a working Word installation, compared with what Word itself produces for the
   same construct. Valid OMML is not always laid out as expected. Known results are collected in
-  [WORD-RENDERING.md](WORD-RENDERING.md); add new findings there.
+  [WORD-BEHAVIOR.md](WORD-BEHAVIOR.md); add new findings there, also about stored data and the object model.
 
 ## Workflow
 

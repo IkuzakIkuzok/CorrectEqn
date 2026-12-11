@@ -1,14 +1,19 @@
-# How Word renders OMML
+# How Word behaves with CorrectEqn's output
 
-Findings from rendering OMML in Word (Microsoft 365, Windows, Cambria Math), inserted with `Range.InsertXML` and
-exported to PDF. Valid OMML is not always shown as its specification suggests, so check here before mapping a
-construct, and add what you find. Each entry gives the date it was checked and the task that relied on it.
+Findings from Word (Microsoft 365, Windows, Cambria Math) about what the add-in writes and does: how inserted OMML is
+rendered, what Word changes in stored data, and how its object model behaves. Word does not always follow the file
+format specification or its own documentation, so check here before relying on a construct or an operation, and add
+what you find. Each entry gives the date it was checked and the task that relied on it.
+
+## Rendering
+
+Checked by inserting OMML with `Range.InsertXML` and exporting to PDF.
 
 Before trusting a check, confirm that the Word installation renders a Word-built reference equation correctly (a
 stretching `\left( \frac{a}{b} \right)`, for example). A malfunctioning installation once rendered every delimiter
 without stretching and rewrote the inserted XML (2026-12-09).
 
-## Not shown as intended
+### Not shown as intended
 
 | Construct | What Word does | Consequence | Checked |
 |---|---|---|---|
@@ -21,7 +26,7 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `w:i` on a text run, then the paragraph style is set again (`Paragraph.Style`, or `Paragraph.Format` with a different style) | `w:i` is removed from the equation's text runs and also from directly formatted text after the equation in the same paragraph; `w:b` stays | The add-in no longer sets the style again: it inserts the target paragraph's own `WordOpenXML` package with the body replaced, which keeps style, numbering and all run formatting | 2026-12-10, 20261210-exact-commands, 20261210-paragraph-restore |
 | `m:acc` with U+20D7 COMBINING RIGHT ARROW ABOVE over several letters | The arrow stretches over all of them (also U+20D6, U+20E1) | `\vec{AB}` shows a long arrow, unlike LaTeX's small one | 2026-12-10, 20261210-exact-commands |
 
-## Normalized by Word
+### Normalized by Word
 
 | Construct | What Word stores | Consequence | Checked |
 |---|---|---|---|
@@ -30,7 +35,7 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `m:sty` = `i` on digits | Dropped; digits stay upright (Unicode has no italic digits) | `\mathit{1}` cannot be italic | 2026-12-10, 20261210-exact-commands |
 | Default property values (e.g. `m:pos` = `bot`, `m:vertJc` = `top` in `m:groupChrPr`) | Omitted | Compare rendered output, not stored XML, when checking a mapping | 2026-12-10, 20261210-x-arrows |
 
-## Works as expected
+### Works as expected
 
 | Construct | Result | Used for | Checked |
 |---|---|---|---|
@@ -48,7 +53,7 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `m:ctrlPr` with `<w:rPr><w:color …/></w:rPr>` as the last child of a structure's properties | The structure's own characters take the colour; Word keeps the `m:ctrlPr` | `\color`, `\textcolor` | 2026-12-10, 20261210-color |
 | `w:b`, `w:i`, `w:rFonts` in the `w:rPr` of a text run | Bold, italic, the given font | `\textbf`, `\textit` | 2026-12-10, 20261210-exact-commands |
 
-## `m:scr` × `m:sty`
+### `m:scr` × `m:sty`
 
 Letters, Greek capitals and digits with each combination (2026-12-10, 20261210-exact-commands). "None" means no
 `m:sty`.
@@ -62,7 +67,7 @@ Letters, Greek capitals and digits with each combination (2026-12-10, 20261210-e
 
 A missing `m:sty` therefore means italic, also for `sans-serif`: `\mathsf` needs `p` to be upright.
 
-## Caveats
+### Caveats
 
 - `m:groupChr` sets its content in script size when `pos` = `vertJc` (the character on the baseline), and at normal
   size when they differ (the content on the baseline).
