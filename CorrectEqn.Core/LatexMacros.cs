@@ -207,20 +207,21 @@ public sealed class LatexMacros
         while (pending.First is not null)
         {
             var token = Take(pending);
-            if (token.ControlWord && this.definitions.TryGetValue(token.Text, out var definition)
-                && !HasUnsupportedForm(pending, definition))
+            if (!token.ControlWord || !this.definitions.TryGetValue(token.Text, out var definition)
+                || HasUnsupportedForm(pending, definition))
             {
-                ExpandCall(pending, token, definition, source.Length, approximations, ref expansions);
+                output.Append(token);
+                continue;
             }
-            else output.Append(token);
+            if (++expansions > 1000) throw new LatexConversionException(LatexErrorKind.MacroExpansionLimit, token.Position);
+            ExpandCall(pending, token, definition, source.Length, approximations);
         }
         return output.Complete(source.Length);
     }
 
     private static void ExpandCall(LinkedList<Token> pending, Token call, Definition definition, int sourceLength,
-        List<Approximation>? approximations, ref int expansions)
+        List<Approximation>? approximations)
     {
-        if (++expansions > 1000) throw new LatexConversionException(LatexErrorKind.MacroExpansionLimit, call.Position);
         if (definition.Approximation is not null && approximations is not null
             && !approximations.Contains(definition.Approximation))
             approximations.Add(definition.Approximation);
