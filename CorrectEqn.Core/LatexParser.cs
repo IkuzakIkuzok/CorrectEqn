@@ -652,14 +652,15 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private List<XElement> ParseAutoBrace(string opening, string closing, int start, int end, bool plain, bool scoped)
     {
-        var resume = this.index;
+        // The pre-scan left the index after the closing token; the content is parsed again from start to end.
+        var afterClosing = this.index;
         var savedColor = this.activeColor;
-        var begin = AutoBraceCharacter(opening);
-        var finish = AutoBraceCharacter(closing);
-        var content = BoundedAutoBrace(begin, finish, start, end, plain);
-        if (this.index < resume) Take();
+        var openingCharacter = AutoBraceCharacter(opening);
+        var closingCharacter = AutoBraceCharacter(closing);
+        var content = BoundedAutoBrace(openingCharacter, closingCharacter, start, end, plain);
+        if (this.index < afterClosing) Take(); // the closing token (absent for a single-token argument)
         if (!plain) return content;
-        var last = Run(finish);
+        var last = Run(closingCharacter);
         ApplyColor([last], this.activeColor);
         if (scoped) this.activeColor = savedColor;
         var (sub, sup, _) = ReadScripts();
@@ -669,15 +670,15 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return content;
     }
 
-    private List<XElement> BoundedAutoBrace(string begin, string end, int start, int finish, bool plain)
+    private List<XElement> BoundedAutoBrace(string openingCharacter, string closingCharacter, int start, int end, bool plain)
     {
         var savedLimit = this.limit;
         this.index = start;
-        SetLimit(finish);
+        SetLimit(end);
         try
         {
-            var content = plain ? PlainAutoBrace(begin) : [LeftRight(begin, end)];
-            if (this.index != finish) throw Error(LatexErrorKind.UnbalancedGroup);
+            var content = plain ? PlainAutoBrace(openingCharacter) : [LeftRight(openingCharacter, closingCharacter)];
+            if (this.index != end) throw Error(LatexErrorKind.UnbalancedGroup);
             return content;
         }
         finally { SetLimit(savedLimit); }
