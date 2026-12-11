@@ -74,3 +74,19 @@ A missing `m:sty` therefore means italic, also for `sans-serif`: `\mathsf` needs
 - An `m:groupChr` arrow is only as wide as its content: a short label gives an arrow no longer than `→`. Pad the
   content (CorrectEqn uses an EM SPACE on each side).
 - Structures that copy part of the input (such as the `m:phant` copy above) do not follow later edits in Word.
+
+## Bookmarks and fields
+
+Checked through the object model (`Bookmarks`, `Fields`, `Range.InsertXML`) in a separate Word instance.
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| Bookmark name longer than 40 characters, through `Bookmarks.Add` or in `w:bookmarkStart` inserted with `InsertXML` | Cut to the first 40 characters without an error | Check a generated name's length before inserting it: a cut name no longer matches its source and can collide with another | 2026-12-11, 20261211-equation-references |
+| Bookmark names differing only in case (also non-ASCII, e.g. Greek) | The same bookmark: `Exists` ignores case; adding `CEq_ABC` moves the existing `CEq_abc` (one bookmark remains) | A name cannot carry case information; encode it | 2026-12-11, 20261211-equation-references |
+| Characters in a name through `Bookmarks.Add` | Letters (also Japanese, Greek, `Ä`), digits and `_` are accepted, also some letter-like symbols (U+02D0, U+02D7, U+00B7); `:` `-` `.` and space are refused (error "bookmark name is invalid"); a leading digit is refused; a leading `_` makes a hidden bookmark | `InsertXML` accepts a name with `:` that `Bookmarks.Add` refuses; do not rely on that | 2026-12-11, 20261211-equation-references |
+| `w:bookmarkStart` / `w:bookmarkEnd` as children of an `m:e` in an `m:eqArr` row, around a `SEQ` complex field | Kept; the bookmark's text is the field result; `REF <name> \h` in body text shows it (`1`) and survives save and reopen | Equation numbers can be referenced | 2026-12-11, 20261211-equation-references |
+| `InsertXML` of a bookmark whose name already exists in the document | The new bookmark is dropped silently; the existing one stays | Check `Bookmarks.Exists` before inserting | 2026-12-11, 20261211-equation-references |
+| The same `w:id` (e.g. `0`) in bookmarks of separate `InsertXML` calls | Word renumbers ids; all bookmarks are kept | Ids need only be unique within one inserted paragraph | 2026-12-11, 20261211-equation-references |
+| `Field.Update()` one by one in document order, REF fields before the SEQ fields they show | The REF fields keep the old numbers | Update SEQ fields first, then REF fields | 2026-12-11, 20261211-equation-references |
+| `Document.Fields.Update()` (all at once) in the same document | REF fields show the new numbers | (Word's own full update orders this itself) | 2026-12-11, 20261211-equation-references |
+| `Field.Code.OMaths.Count` for a `SEQ` field inside an equation | `1` | Tells a field inside math from one in text | 2026-12-11, 20261211-equation-references |
