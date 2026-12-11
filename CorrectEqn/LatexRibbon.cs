@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.InteropServices;
 using Office = Microsoft.Office.Core;
 
@@ -13,26 +13,14 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
     private readonly Action editMacros;
     private readonly Action showLabels;
 
-    private readonly Action checkUpdates;
-    private readonly Func<string> updateLabel;
-    private readonly Func<string> updateScreenTip;
-    private readonly Func<bool> getCheckAtStartup;
-    private readonly Action<bool> setCheckAtStartup;
-    private readonly Action<Office.IRibbonUI> onRibbonLoad;
+    private readonly UpdateCommand updates;
 
-    internal LatexRibbon(Action convert, Action editMacros, Action showLabels,
-        Action checkUpdates, Func<string> updateLabel, Func<string> updateScreenTip,
-        Func<bool> getCheckAtStartup, Action<bool> setCheckAtStartup, Action<Office.IRibbonUI> onRibbonLoad)
+    internal LatexRibbon(Action convert, Action editMacros, Action showLabels, UpdateCommand updates)
     {
         this.convert = convert;
         this.editMacros = editMacros;
         this.showLabels = showLabels;
-        this.checkUpdates = checkUpdates;
-        this.updateLabel = updateLabel;
-        this.updateScreenTip = updateScreenTip;
-        this.getCheckAtStartup = getCheckAtStartup;
-        this.setCheckAtStartup = setCheckAtStartup;
-        this.onRibbonLoad = onRibbonLoad;
+        this.updates = updates;
     }
 
     public string GetCustomUI(string ribbonID) => $"""
@@ -54,12 +42,12 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
         </customUI>
         """;
 
-    public void OnRibbonLoad(Office.IRibbonUI ribbon) => this.onRibbonLoad(ribbon);
-    public void CheckUpdates(Office.IRibbonControl control) => this.checkUpdates();
-    public string GetUpdateLabel(Office.IRibbonControl control) => this.updateLabel();
-    public string GetUpdateScreenTip(Office.IRibbonControl control) => this.updateScreenTip();
-    public bool GetCheckAtStartup(Office.IRibbonControl control) => this.getCheckAtStartup();
-    public void SetCheckAtStartup(Office.IRibbonControl control, bool pressed) => this.setCheckAtStartup(pressed);
+    public void OnRibbonLoad(Office.IRibbonUI ribbon) => this.updates.OnRibbonLoad(ribbon);
+    public void CheckUpdates(Office.IRibbonControl control) => this.updates.Check();
+    public string GetUpdateLabel(Office.IRibbonControl control) => this.updates.GetLabel();
+    public string GetUpdateScreenTip(Office.IRibbonControl control) => this.updates.GetScreenTip();
+    public bool GetCheckAtStartup(Office.IRibbonControl control) => this.updates.GetCheckAtStartup();
+    public void SetCheckAtStartup(Office.IRibbonControl control, bool pressed) => this.updates.SetCheckAtStartup(pressed);
 
     public void ConvertSelection(Office.IRibbonControl control) => this.convert();
     public void EditMacros(Office.IRibbonControl control) => this.editMacros();

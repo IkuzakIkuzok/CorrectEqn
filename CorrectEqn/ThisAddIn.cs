@@ -12,11 +12,11 @@ namespace CorrectEqn;
 public partial class ThisAddIn
 {
     private readonly UpdateCommand updates = new();
+
     protected override Office.IRibbonExtensibility CreateRibbonExtensibilityObject()
     {
         return new LatexRibbon(() => LatexSelectionConverter.Convert(this.Application), MacroFile.Edit,
-            () => EquationLabelView.Show(this.Application), this.updates.Check, this.updates.GetLabel,
-            this.updates.GetScreenTip, this.updates.GetCheckAtStartup, this.updates.SetCheckAtStartup, this.updates.OnRibbonLoad);
+            () => EquationLabelView.Show(this.Application), this.updates);
     }
 
     private void ThisAddIn_Startup(object sender, System.EventArgs e)

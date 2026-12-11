@@ -31,8 +31,9 @@ dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
 ```
 
-The tests cover `CorrectEqn.Core` and `CorrectEqn.Update`. Behavior inside Word (insertion, undo, paragraph handling, equation numbers,
-rendering) is checked by hand in Word; the manual checks of each task are listed in its spec under `.agents/tasks/`.
+The tests cover `CorrectEqn.Core` and `CorrectEqn.Update`. Behavior inside Word (insertion, undo, paragraph handling,
+equation numbers, rendering, the update flow) is checked by hand in Word; the manual checks of each task are listed in
+its spec under `.agents/tasks/`.
 
 Test Explorer in Visual Studio can show fewer tests than `dotnet test` runs. A theory whose data cannot survive
 discovery intact, such as strings with unpaired surrogates, uses `[MemberData(..., DisableDiscoveryEnumeration = true)]`
@@ -73,11 +74,11 @@ zip paths, layout and manifest version, replaces `%LOCALAPPDATA%\CorrectEqn\app`
 The running session keeps its version; the next Word start uses the update. Settings and the last check result live
 in `%LOCALAPPDATA%\CorrectEqn\update.json`.
 
-Experiment E1 (2026-12-11, Word 64-bit, 1.6.0 to 1.7.0) showed that replacing the folder alone left the ClickOnce
-cache and Windows Settings at 1.6 even after two Word restarts. The silent installer returned 0 and installed 1.7,
-even while Word still ran 1.6; Word loaded the update after restarting. The registered Manifest stayed at the same
-file URI. After uninstalling removed trust, silent installation returned -300 and installed nothing. This update
-path therefore requires an installed, trusted copy signed with the same certificate.
+Experiment E1 (2026-12-11, task 20261211-update-check, Word 64-bit, 1.6.0 to 1.7.0) showed that replacing the folder
+alone left the ClickOnce cache and Windows Settings at 1.6 even after two Word restarts. The silent installer returned 0
+and installed 1.7, even while Word still ran 1.6; Word loaded the update after restarting. The registered Manifest
+stayed at the same file URI. After uninstalling removed trust, silent installation returned -300 and installed nothing.
+This update path therefore requires an installed, trusted copy signed with the same certificate.
 
 The updater relies on the tag `v<version>`, asset `CorrectEqn-<version>.zip`, and the existing zip layout with
 `app/CorrectEqn.vsto`. Releases must not be drafts or pre-releases, and must use the same signing certificate.
@@ -101,9 +102,9 @@ built add-in's registration), and uninstall the release before building again.
 | Project | Contents |
 |---|---|
 | `CorrectEqn.Core` | LaTeX parser and OMML generator. SDK-style, `net472`, nullable enabled. |
-| `CorrectEqn.Update` | BCL-only release feed, package validation and installation, settings and scheduling. SDK-style, `net472`. |
-| `CorrectEqn.Update.Tests` | xUnit tests for update behavior using temporary files and fake installers. |
 | `CorrectEqn.Core.Tests` | xUnit tests for the converter. SDK-style, `net472`, nullable enabled. |
+| `CorrectEqn.Update` | Release lookup, package verification and installation, update settings and schedule. BCL only, no Office. SDK-style, `net472`, nullable enabled. |
+| `CorrectEqn.Update.Tests` | xUnit tests for `CorrectEqn.Update` (temporary folders, fake installer). SDK-style, `net472`, nullable enabled. |
 | `CorrectEqn` | VSTO Word add-in (.NET Framework 4.7.2): ribbon button, selection handling, insertion, undo, equation-number update. |
 
 | File | Role |
@@ -118,7 +119,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn.Update/ReleaseFeed.cs`, `ReleaseInfo.cs`, `ReleaseClient.cs` | Release metadata and bounded HTTPS requests |
 | `CorrectEqn.Update/Deployment.cs`, `VstoInstaller.cs`, `UpdateException.cs` | Package verification, folder rollback, silent VSTO installation and errors |
 | `CorrectEqn.Update/UpdateSettings.cs`, `UpdateSchedule.cs` | Persistent settings and 24-hour scheduling |
-| `CorrectEqn/LatexRibbon.cs` | Ribbon XML and button callback |
+| `CorrectEqn/LatexRibbon.cs` | Ribbon XML and control callbacks |
 | `CorrectEqn/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
 | `CorrectEqn/LatexSelectionConverter.cs` | Reads the selection, inserts the result, undo record, field update, error messages |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
