@@ -15,6 +15,7 @@ public static class ReleaseClient
     {
         try
         {
+            EnableTls12();
             // Follow redirects explicitly so no redirected request can use HTTP.
             for (var redirects = 0; redirects <= 10; redirects++)
             {
@@ -49,6 +50,21 @@ public static class ReleaseClient
             }
             throw new WebException("Too many release download redirects.");
         }
-        catch (Exception ex) { throw new UpdateException("The release request failed.", ex); }
+        catch (Exception ex) { throw new UpdateException("The release request failed: " + Innermost(ex).Message, ex); }
+    }
+
+    // Inside Word, the add-in's AppDomain can default to SSL 3.0 / TLS 1.0, which GitHub refuses. Add TLS 1.2 unless
+    // the protocols are left to the OS. ServicePointManager is per AppDomain, so Word and other add-ins are unaffected.
+    private static void EnableTls12()
+    {
+        var protocols = ServicePointManager.SecurityProtocol;
+        if (protocols != SecurityProtocolType.SystemDefault && (protocols & SecurityProtocolType.Tls12) == 0)
+            ServicePointManager.SecurityProtocol = protocols | SecurityProtocolType.Tls12;
+    }
+
+    private static Exception Innermost(Exception exception)
+    {
+        while (exception.InnerException != null) exception = exception.InnerException;
+        return exception;
     }
 }
