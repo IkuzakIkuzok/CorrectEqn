@@ -126,7 +126,7 @@ The log stays on the user's PC (R8).
 | M3 | Debug build: make the log file read-only, convert | Conversion works as usual, no extra message | R5 | Manual |
 | M4 | Debug build: two Word processes (`winword /x`), convert in both | Both conversions are in the log | R6 | Manual |
 | M5 | Release build: convert, check `%LOCALAPPDATA%\CorrectEqn` | No `debug.log` (folder absent or unchanged) | R2 | Manual |
-| M7 | Debug build: after M1 and M2, read `debug.log` | Apart from the converted LaTeX (`$x^2$`, the unsupported command, the `ef{…}`), no document text appears (`see`, `here` absent) | R9 | Manual |
+| M7 | Debug build: after M1 and M2, read `debug.log` | Apart from the converted LaTeX (`$x^2$`, the unsupported command, the `\ref{…}`), no document text appears (`see`, `here` absent) | R9 | Manual |
 | A3 | Review: every `DebugLog.Write` argument is a lambda; COM reads in it are only for 3.3 values; no network API in `DebugLog` | Holds | R7, R8 | Review (Claude) |
 | M6 | Rotation: Claude fills `debug.log` past 1 MiB, then one conversion in the Debug build | `debug.log.old` holds the old content; `debug.log` is small and holds the new entries | 3.2 | Manual |
 
