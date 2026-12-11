@@ -9,7 +9,14 @@ namespace CorrectEqn;
 internal static class DebugLog
 {
     [Conditional("DEBUG")]
-    internal static void Write(Func<string> message)
+    internal static void Write(Func<string> message) => Write(message, rotate: false);
+
+    // The first entry of a conversion. Only here may the log be rotated, so that one conversion's entries stay in one
+    // file; the other entries may take the file somewhat past the limit.
+    [Conditional("DEBUG")]
+    internal static void WriteConversionStart(Func<string> message) => Write(message, rotate: true);
+
+    private static void Write(Func<string> message, bool rotate)
     {
         try
         {
@@ -22,7 +29,7 @@ internal static class DebugLog
             {
                 text = $"(message failed: {exception.GetType().FullName})";
             }
-            Append(text);
+            Append(text, rotate);
         }
         catch (Exception)
         {
@@ -56,14 +63,14 @@ internal static class DebugLog
     }
 
     // No lock across Word processes: each entry is one short shared append, and a write that loses a race is dropped.
-    private static void Append(string message)
+    private static void Append(string message, bool rotate)
     {
         var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CorrectEqn");
         Directory.CreateDirectory(folder);
         var path = Path.Combine(folder, "debug.log");
         try
         {
-            if (File.Exists(path) && new FileInfo(path).Length > 1024 * 1024)
+            if (rotate && File.Exists(path) && new FileInfo(path).Length > 1024 * 1024)
             {
                 File.Delete(path + ".old");
                 File.Move(path, path + ".old");

@@ -43,6 +43,8 @@ internal static class DebugLog
     // The message is built inside DebugLog's guard: an exception from building it (for example from a COM
     // property read only for the log) is caught there and only noted as "(message failed: <type>)".
     [Conditional("DEBUG")] internal static void Write(Func<string> message);
+    // The first entry of a conversion; the only entry that may rotate the file (3.2).
+    [Conditional("DEBUG")] internal static void WriteConversionStart(Func<string> message);
     // where: a short fixed name of the catch site, e.g. "Convert", "Rollback", "TryMoveCaret".
     [Conditional("DEBUG")] internal static void Exception(string where, Exception exception);
 }
@@ -60,8 +62,10 @@ internal static class DebugLog
   `2026-12-11T14:03:12.345+09:00 [pid 1234] <message>`; an exception entry is
   `... [pid 1234] Exception in <where>:` followed by `exception.ToString()` on the next lines.
 - Each call opens the file for append with `FileShare.ReadWrite | FileShare.Delete`, writes, and closes it.
-- Size limit: when the file is larger than 1 MiB before a write, it is moved to `debug.log.old` (replacing it), then
-  the entry goes to a new `debug.log`. A failed move is ignored (the entry is still appended).
+- Size limit: only the first entry of a conversion (`DebugLog.WriteConversionStart`) checks the size. When the file is
+  larger than 1 MiB then, it is moved to `debug.log.old` (replacing it), and the entry goes to a new `debug.log`.
+  Other entries never rotate, so one conversion's entries stay in one file and the file may grow somewhat past
+  1 MiB. A failed move is ignored (the entry is still appended). (Amended with the human's approval on 2026-12-11.)
 - Any exception inside `DebugLog` is caught and ignored (R5).
 
 ### 3.3 What is logged

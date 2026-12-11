@@ -18,7 +18,7 @@ internal static class LatexSelectionConverter
         try
         {
             var range = application.Selection.Range.Duplicate;
-            DebugLog.Write(() => $"Convert: selection {range.Start}-{range.End}, story {range.StoryType}");
+            DebugLog.WriteConversionStart(() => $"Convert: selection {range.Start}-{range.End}, story {range.StoryType}");
             TrimEndOfCellMark(range);
             if (!MacroFile.TryLoad(out var macros))
             {
