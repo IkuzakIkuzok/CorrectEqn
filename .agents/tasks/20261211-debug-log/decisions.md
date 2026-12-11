@@ -1,3 +1,6 @@
 # Decisions: 20261211-debug-log
 
 - [Codex] Used method names for catch sites and labeled trace values to identify conversion steps clearly.
+- [Claude] Removed the named mutex Codex added around each append: the spec asks for shared appends only, and an unbounded WaitOne could stall Word's UI thread if another process held it (R5, R7). Without it, concurrent rotation can lose a write, which is ignored.
+- [Claude] The first ReadEquation entry gives only the mode; it claimed 'approximation offered false' before the approximation was tried.
+- [Claude] The A1/A2 IL check script Codex added as tools/Test-DebugLog.ps1 is kept out of the repository (the spec makes it Claude's validation script); it is run from Claude's scratch directory.

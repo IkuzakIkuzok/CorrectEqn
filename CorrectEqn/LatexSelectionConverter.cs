@@ -163,7 +163,7 @@ internal static class LatexSelectionConverter
         context = range.Text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
         var input = LatexInputReader.Read(context, CoversWholeParagraphs(range));
         context = input.Body;
-        DebugLog.Write(() => $"ReadEquation: mode {input.Mode}, approximation offered false, accepted false");
+        DebugLog.Write(() => $"ReadEquation: mode {input.Mode}");
         try
         {
             return OmmlConverter.Convert(input, macros);
@@ -173,7 +173,6 @@ internal static class LatexSelectionConverter
             DebugLog.Exception("ReadEquation", exception);
             var approximate = OmmlConverter.ConvertApproximately(input, macros);
             if (approximate.Approximations.Count == 0) throw;
-            DebugLog.Write(() => $"ReadEquation: mode {input.Mode}, approximation offered true");
             var accepted = ConfirmApproximation(approximate);
             DebugLog.Write(() => $"ReadEquation: mode {input.Mode}, approximation offered true, accepted {accepted}");
             if (!accepted) throw;
