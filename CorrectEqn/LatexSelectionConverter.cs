@@ -64,6 +64,7 @@ internal static class LatexSelectionConverter
             insertion = new InsertionState(range);
             insertion.Insert(application, range, package);
             UpdateEquationNumbers(insertion.Document, paragraph);
+            insertion.PlaceCaretAfterEquation(application);
             insertion.EndRecord(application);
         }
         catch (LatexConversionException exception)
@@ -249,6 +250,8 @@ internal static class LatexSelectionConverter
         private readonly int paragraphCount;
         private bool recordOpen;
         private bool insertionAttempted;
+        // The inserted content. Word moves this range with edits before it, such as renumbered fields.
+        private Word.Range inserted;
 
         internal Word.Document Document { get; }
 
@@ -270,6 +273,7 @@ internal static class LatexSelectionConverter
             this.insertionAttempted = true;
             range.InsertXML(package);
             RemoveExtraParagraphMark();
+            this.inserted = this.Document.Range(this.start, this.end + this.story.End - this.storyEnd);
         }
 
         internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
@@ -286,6 +290,39 @@ internal static class LatexSelectionConverter
             // Word adds the spaces around the code, giving exactly ReferenceCode(name).
             var field = this.Document.Fields.Add(placeholder, Word.WdFieldType.wdFieldEmpty, ReferenceCode(name).Trim(), false);
             field.Update();
+            // Right after the field end mark (and the closing parenthesis), typed text is outside the field.
+            var caret = field.Result.End + 1 + (parenthesized ? 1 : 0);
+            this.Document.Range(caret, caret).Select();
+        }
+
+        // Leaves the caret where writing continues (spec 20261211-caret-after-conversion).
+        internal void PlaceCaretAfterEquation(Word.Application application)
+        {
+            var maths = this.inserted.OMaths;
+            if (maths.Count == 0) return;
+            var math = maths[maths.Count];
+            if (math.Type == Word.WdOMathType.wdOMathInline)
+            {
+                // A caret set at the equation's end is still inside it; one move right leaves the equation
+                // without changing the position.
+                var end = math.Range.End;
+                this.Document.Range(end, end).Select();
+                application.Selection.MoveRight(Word.WdUnits.wdCharacter, 1);
+                return;
+            }
+            // Typing in a display equation's paragraph would make it inline, so continue in the next paragraph.
+            var paragraph = math.Range.Paragraphs[1];
+            if (!HasNextParagraphInSameContainer(paragraph)) paragraph.Range.InsertParagraphAfter();
+            var next = math.Range.Paragraphs[1].Next().Range.Start;
+            this.Document.Range(next, next).Select();
+        }
+
+        private static bool HasNextParagraphInSameContainer(Word.Paragraph paragraph)
+        {
+            var cell = CellAt(paragraph.Range, paragraph.Range.Start);
+            if (cell is not null) return paragraph.Range.End < cell.End;
+            var next = paragraph.Next();
+            return next is not null && CellAt(next.Range, next.Range.Start) is null;
         }
 
         private void RemoveExtraParagraphMark()
