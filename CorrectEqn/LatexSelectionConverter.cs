@@ -18,9 +18,11 @@ internal static class LatexSelectionConverter
         try
         {
             var range = application.Selection.Range.Duplicate;
+            DebugLog.Write(() => $"Convert: selection {range.Start}-{range.End}, story {range.StoryType}");
             TrimEndOfCellMark(range);
             if (!MacroFile.TryLoad(out var macros)) return;
-            if (range.Start == range.End)
+            var fromCaret = range.Start == range.End;
+            if (fromCaret)
             {
                 range = FindMathAtCaret(range);
                 if (range is null)
@@ -34,6 +36,7 @@ internal static class LatexSelectionConverter
                 ShowError(UiStrings.Current.SelectionNotPlainText);
                 return;
             }
+            DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {range.Text}");
             var reference = EquationReference.TryRead(range.Text);
             if (reference is not null)
             {
@@ -69,10 +72,12 @@ internal static class LatexSelectionConverter
         }
         catch (LatexConversionException exception)
         {
+            DebugLog.Exception("Convert", exception);
             ShowError(Describe(exception, context));
         }
         catch (Exception exception)
         {
+            DebugLog.Exception("Convert", exception);
             ReportInsertionFailure(application, insertion, exception);
         }
         finally
@@ -158,14 +163,20 @@ internal static class LatexSelectionConverter
         context = range.Text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
         var input = LatexInputReader.Read(context, CoversWholeParagraphs(range));
         context = input.Body;
+        DebugLog.Write(() => $"ReadEquation: mode {input.Mode}, approximation offered false, accepted false");
         try
         {
             return OmmlConverter.Convert(input, macros);
         }
-        catch (LatexConversionException)
+        catch (LatexConversionException exception)
         {
+            DebugLog.Exception("ReadEquation", exception);
             var approximate = OmmlConverter.ConvertApproximately(input, macros);
-            if (approximate.Approximations.Count == 0 || !ConfirmApproximation(approximate)) throw;
+            if (approximate.Approximations.Count == 0) throw;
+            DebugLog.Write(() => $"ReadEquation: mode {input.Mode}, approximation offered true");
+            var accepted = ConfirmApproximation(approximate);
+            DebugLog.Write(() => $"ReadEquation: mode {input.Mode}, approximation offered true, accepted {accepted}");
+            if (!accepted) throw;
             return approximate.Paragraph;
         }
     }
@@ -229,6 +240,7 @@ internal static class LatexSelectionConverter
         }
         catch (Exception rollbackException)
         {
+            DebugLog.Exception("ReportInsertionFailure", rollbackException);
             message += "\n" + rollbackException.Message;
         }
         ShowError(message);
@@ -242,6 +254,7 @@ internal static class LatexSelectionConverter
         }
         catch (Exception exception)
         {
+            DebugLog.Exception("CloseRecord", exception);
             ShowError(UiStrings.Current.UnexpectedError + "\n" + exception.Message);
         }
     }
@@ -274,6 +287,7 @@ internal static class LatexSelectionConverter
             this.storyType = range.StoryType;
             this.storyLength = StoryLength();
             this.paragraphCount = this.Document.Paragraphs.Count;
+            DebugLog.Write(() => $"InsertionState: range {this.start}-{this.end}, story {this.storyType}, story length {this.storyLength}, paragraphs {this.paragraphCount}");
         }
 
         internal void Insert(Word.Application application, Word.Range range, string package)
@@ -286,12 +300,14 @@ internal static class LatexSelectionConverter
             // Read the story length afresh: a Range kept from before shrinks when its end is replaced.
             this.inserted = range.Duplicate;
             this.inserted.SetRange(this.start, this.end + StoryLength() - this.storyLength);
+            DebugLog.Write(() => $"Inserted: story length {StoryLength()}, paragraphs {this.Document.Paragraphs.Count}, range {this.inserted.Start}-{this.inserted.End}");
         }
 
         private int StoryLength() => this.Document.StoryRanges[this.storyType].End;
 
         internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
         {
+            DebugLog.Write(() => $"InsertReference: bookmark {name}, style {style}");
             application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
             this.recordOpen = true;
             this.insertionAttempted = true;
@@ -304,8 +320,10 @@ internal static class LatexSelectionConverter
             // Word adds the spaces around the code, giving exactly ReferenceCode(name).
             var field = this.Document.Fields.Add(placeholder, Word.WdFieldType.wdFieldEmpty, ReferenceCode(name).Trim(), false);
             field.Update();
+            DebugLog.Write(() => $"InsertReference: code {field.Code.Start}-{field.Code.End}, result {field.Result.Start}-{field.Result.End}");
             // Right after the field end mark (and the closing parenthesis), typed text is outside the field.
             TryMoveCaret(() => Select(range, field.Result.End + 1 + (parenthesized ? 1 : 0)));
+            DebugLog.Write(() => $"InsertReference: caret {application.Selection.Start}-{application.Selection.End}");
         }
 
         // Leaves the caret where writing continues (spec 20261211-caret-after-conversion).
@@ -319,10 +337,13 @@ internal static class LatexSelectionConverter
             TryMoveCaret(() =>
             {
                 var maths = this.inserted.OMaths;
+                DebugLog.Write(() => $"PlaceCaretAfterEquation: OMath count {maths.Count}");
                 if (maths.Count == 0) return;
                 math = maths[maths.Count];
+                DebugLog.Write(() => $"PlaceCaretAfterEquation: chosen OMath {math.Range.Start}-{math.Range.End}, type {math.Type}");
                 if (!display)
                 {
+                    DebugLog.Write(() => "PlaceCaretAfterEquation: inline");
                     // A caret set at the equation's end is still inside it; one move right leaves the equation
                     // without changing the position.
                     Select(this.inserted, math.Range.End);
@@ -331,11 +352,15 @@ internal static class LatexSelectionConverter
                 }
                 // Typing in a display equation's paragraph would make it inline, so continue in the next paragraph.
                 addParagraph = !HasNextParagraphInSameContainer(math.Range.Paragraphs[1]);
+                DebugLog.Write(() => $"PlaceCaretAfterEquation: {(addParagraph ? "added paragraph" : "next paragraph")}");
                 if (!addParagraph) Select(this.inserted, math.Range.Paragraphs[1].Next().Range.Start);
             });
-            if (!addParagraph) return;
-            math.Range.Paragraphs[1].Range.InsertParagraphAfter();
-            TryMoveCaret(() => Select(this.inserted, math.Range.Paragraphs[1].Next().Range.Start));
+            if (addParagraph)
+            {
+                math.Range.Paragraphs[1].Range.InsertParagraphAfter();
+                TryMoveCaret(() => Select(this.inserted, math.Range.Paragraphs[1].Next().Range.Start));
+            }
+            DebugLog.Write(() => $"PlaceCaretAfterEquation: final selection {application.Selection.Start}-{application.Selection.End}");
         }
 
         // Moving the caret only adds convenience: on failure the caret stays where Word left it, without a message.
@@ -345,8 +370,9 @@ internal static class LatexSelectionConverter
             {
                 move();
             }
-            catch (Exception)
+            catch (Exception exception)
             {
+                DebugLog.Exception("TryMoveCaret", exception);
                 // The conversion itself succeeded; keep it.
             }
         }
@@ -388,9 +414,14 @@ internal static class LatexSelectionConverter
             EndRecord(application);
             // InsertXML can throw either before or after changing Word. Do not undo
             // a previous user action if this custom record made no changes.
-            if (!this.insertionAttempted || !HasChanges()) return;
+            if (!this.insertionAttempted || !HasChanges())
+            {
+                DebugLog.Write(() => "Rollback: undo false");
+                return;
+            }
             object count = 1;
-            this.Document.Undo(ref count);
+            var undone = this.Document.Undo(ref count);
+            DebugLog.Write(() => $"Rollback: undo {undone}");
             this.Document.Range(this.start, this.end).Select();
         }
 

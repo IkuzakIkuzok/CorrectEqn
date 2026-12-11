@@ -18,6 +18,7 @@ internal static class HelpCommand
         }
         catch (Exception exception)
         {
+            DebugLog.Exception("Open", exception);
             LatexSelectionConverter.ShowError(UiStrings.Current.HelpCannotOpen + "\n" + exception.Message);
         }
     }

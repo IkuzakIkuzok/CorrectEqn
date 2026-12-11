@@ -47,6 +47,7 @@ internal static class EquationLabelView
         }
         catch (Exception exception)
         {
+            DebugLog.Exception("Show", exception);
             LatexSelectionConverter.ShowError(UiStrings.Current.UnexpectedError + "\n" + exception.Message);
         }
     }
@@ -123,6 +124,7 @@ internal static class EquationLabelView
             }
             catch (Exception exception)
             {
+                DebugLog.Exception("Copy", exception);
                 MessageBox.Show(this, UiStrings.Current.UnexpectedError + "\n" + exception.Message,
                     UiStrings.Current.LabelsWindowTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }

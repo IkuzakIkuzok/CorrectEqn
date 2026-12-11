@@ -37,10 +37,15 @@ internal sealed class UpdateCommand
         try { UpdateSettings.Default.CheckAtStartup = value; }
         catch (UpdateException ex)
         {
+            DebugLog.Exception("SetCheckAtStartup", ex);
             Show(UiStrings.Current.UpdateSettingFailed + Environment.NewLine + ex.Message, MessageBoxIcon.Error);
             this.ribbon?.InvalidateControl("CheckUpdatesAtStartup");
         }
-        catch (Exception) { Show(UiStrings.Current.UnexpectedError, MessageBoxIcon.Error); }
+        catch (Exception exception)
+        {
+            DebugLog.Exception("SetCheckAtStartup", exception);
+            Show(UiStrings.Current.UnexpectedError, MessageBoxIcon.Error);
+        }
     }
 
     internal static string? Manifest()
@@ -78,6 +83,7 @@ internal sealed class UpdateCommand
             }
             catch (UpdateException ex)
             {
+                DebugLog.Exception("Check", ex);
                 Show(strings.UpdateCheckFailed + Environment.NewLine + ex.Message, MessageBoxIcon.Error);
                 return;
             }
@@ -102,13 +108,18 @@ internal sealed class UpdateCommand
             }
             catch (Exception ex) when (ex is UpdateException or IOException or UnauthorizedAccessException)
             {
+                DebugLog.Exception("Check", ex);
                 Show(strings.UpdateFailed + Environment.NewLine + ex.Message, MessageBoxIcon.Error);
                 return;
             }
             SetAvailable(null);
             Show(string.Format(strings.UpdateStaged, release.Version));
         }
-        catch (Exception) { Show(UiStrings.Current.UnexpectedError, MessageBoxIcon.Error); }
+        catch (Exception exception)
+        {
+            DebugLog.Exception("Check", exception);
+            Show(UiStrings.Current.UnexpectedError, MessageBoxIcon.Error);
+        }
         finally { Cursor.Current = cursor; }
     }
 
@@ -121,7 +132,10 @@ internal sealed class UpdateCommand
             this.dispatcher = control;
             ThreadPool.QueueUserWorkItem(_ => AutomaticCheck(control));
         }
-        catch (Exception) { }
+        catch (Exception exception)
+        {
+            DebugLog.Exception("StartAutomaticCheck", exception);
+        }
     }
 
     internal void Shutdown() => this.dispatcher?.Dispose();
@@ -141,7 +155,10 @@ internal sealed class UpdateCommand
             settings.LatestVersion = latest;
             ShowIfAvailable(latest, running, control);
         }
-        catch (Exception) { }
+        catch (Exception exception)
+        {
+            DebugLog.Exception("AutomaticCheck", exception);
+        }
     }
 
     private void ShowIfAvailable(Version? version, Version running, Control control)
@@ -152,7 +169,10 @@ internal sealed class UpdateCommand
         control.BeginInvoke(new Action(() =>
         {
             try { SetAvailable(version); }
-            catch (Exception) { }
+            catch (Exception exception)
+            {
+                DebugLog.Exception("ShowIfAvailable", exception);
+            }
         }));
     }
 

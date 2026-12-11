@@ -20,6 +20,17 @@ Use the MSBuild installed with Visual Studio
 (`C:/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/MSBuild.exe`), which has the VSTO build
 targets.
 
+## Diagnostic log
+
+Build with `-p:Configuration=Debug` to append diagnostics to
+`%LOCALAPPDATA%\CorrectEqn\debug.log` (rotated to `debug.log.old` after 1 MiB).
+A Debug build registers `bin\Debug\CorrectEqn.vsto`; build Release again to switch back.
+Release builds never log.
+
+The log contains the LaTeX of converted ranges, so formulas of unpublished work can end up in it.
+The add-in never sends it anywhere. Check it before sharing (for example in an issue), and delete it
+when no longer needed.
+
 ## Validation
 
 Run these before committing; all must pass.
@@ -115,6 +126,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn.Core/LatexMacros.cs` | Immutable macro definitions, token expansion, and original-position mapping |
 | `CorrectEqn.Core/LatexSymbols.cs` | Lookup tables of supported commands, symbols and environments |
 | `CorrectEqn.Core/OmmlConverter.cs` | `OmmlConverter`, OMML helpers, `FlatOpcPackage` for `Range.InsertXML` |
+| `CorrectEqn/DebugLog.cs` | Local Debug-only diagnostic log with guarded messages and rotation |
 | `CorrectEqn/UpdateCommand.cs` | Manual update flow, silent startup check, and ribbon update state |
 | `CorrectEqn.Update/ReleaseFeed.cs`, `ReleaseInfo.cs`, `ReleaseClient.cs` | Release metadata and bounded HTTPS requests |
 | `CorrectEqn.Update/Deployment.cs`, `VstoInstaller.cs`, `UpdateException.cs` | Package verification, folder rollback, silent VSTO installation and errors |

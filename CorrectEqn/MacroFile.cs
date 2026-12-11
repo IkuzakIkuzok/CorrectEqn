@@ -25,6 +25,7 @@ internal static class MacroFile
         }
         catch (Exception exception)
         {
+            DebugLog.Exception("Edit", exception);
             LatexSelectionConverter.ShowError(UiStrings.Current.MacroCannotOpen + "\n" + exception.Message);
         }
     }
@@ -43,16 +44,19 @@ internal static class MacroFile
         }
         catch (Exception exception) when (exception is FileNotFoundException or DirectoryNotFoundException)
         {
+            DebugLog.Exception("TryLoad", exception);
             return true;
         }
         catch (LatexConversionException exception)
         {
+            DebugLog.Exception("TryLoad", exception);
             var line = 1 + definitions.Take(exception.Position).Count(c => c == '\n');
             LatexSelectionConverter.ShowError(string.Format(UiStrings.Current.MacroErrorAtLine, line) + "\n" + path + "\n"
                 + LatexSelectionConverter.ErrorContext(definitions, exception.Position));
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Security.SecurityException)
         {
+            DebugLog.Exception("TryLoad", exception);
             LatexSelectionConverter.ShowError(UiStrings.Current.MacroCannotRead + "\n" + exception.Message + "\n" + path);
         }
         return false;

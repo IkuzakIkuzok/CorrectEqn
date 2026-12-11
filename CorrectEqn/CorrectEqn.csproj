@@ -215,6 +215,7 @@
     <ProjectReference Include="..\CorrectEqn.Update\CorrectEqn.Update.csproj">
       <Name>CorrectEqn.Update</Name>
     </ProjectReference>
+    <Compile Include="DebugLog.cs" />
     <Compile Include="UpdateCommand.cs" />
     <Compile Include="LatexRibbon.cs" />
     <Compile Include="EquationLabelView.cs" />

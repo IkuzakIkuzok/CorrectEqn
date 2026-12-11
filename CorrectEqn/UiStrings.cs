@@ -16,8 +16,9 @@ internal abstract class UiStrings
             if (Globals.ThisAddIn.Application.LanguageSettings.LanguageID[Office.MsoAppLanguageID.msoLanguageIDUI] == 1041)
                 return new Japanese();
         }
-        catch (Exception)
+        catch (Exception exception)
         {
+            DebugLog.Exception("Create", exception);
             // Use English if Office cannot provide its display language.
         }
         return new English();
