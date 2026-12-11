@@ -44,6 +44,26 @@ paragraphs). The paragraph's style and formatting are kept.
 - Automatic numbers are Word `SEQ Equation` fields. They are renumbered in document order after every conversion.
   After moving or deleting equations by hand, update them with Word's field update (select all, then F9).
 
+### References
+
+Put `\label{eq:energy}` in a numbered equation row, then select `\ref{eq:energy}` or
+`\eqref{eq:energy}` in body text (or place the caret inside it) and press **Convert**.
+These become a Word REF field showing `1` or `(1)`. Convert the labeled equation first:
+undefined references and labels already used in the document are refused without changes.
+Labels in inline or unnumbered rows are ignored; empty labels are errors. References inside math are not supported.
+
+Label text is preserved exactly, including case and spaces. Names use the reserved `CEq_` prefix
+and a reversible ASCII encoding: lowercase letters and digits stay unchanged; `: - . _` become
+`_c _h _d _u`; uppercase letters become `_k` plus the lowercase letter; every other UTF-16 code
+unit becomes `_x` plus four hexadecimal digits. The encoded part must fit **36 characters**
+(for example, `eq:energy` becomes `CEq_eq_cenergy`). These visible bookmark names appear in
+Word's **Bookmark** and **Cross-reference** dialogs. Do not use `CEq_` names for your own bookmarks.
+
+After inserting automatic equation numbers, CorrectEqn updates its equation number fields in
+the main text and then its reference fields. It updates only its exact field forms; caption
+fields outside math, other fields, and fields in headers, footnotes or text boxes are not updated.
+References survive saving and reopening the document.
+
 ## Supported LaTeX
 
 Whitespace between tokens is ignored, and `%` starts a comment. Characters follow the mapping of the `unicode-math`
@@ -83,7 +103,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Cases | `cases` (left-aligned columns, growing brace) |
 | Multi-line | `align align* gather gather* equation equation*` (display only); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
 | Numbering | `\tag{…} \tag*{…} \notag \nonumber` |
-| Ignored | `\displaystyle \textstyle \label{…}` |
+| Ignored | `\displaystyle \textstyle` |
 
 Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.
 Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.
@@ -144,7 +164,6 @@ These are rejected with an error message (“Unsupported command: …” or “U
 - **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics` and physics2 modules other than `ab` (only physics2's `ab` commands are supported).
 - **Sizes**: no size distinction. `\dfrac` and `\tfrac` give the same fraction as `\frac`; `\big` … `\Bigg` give the
   delimiter at normal size (use `\left … \right` for growing delimiters). `\displaystyle` / `\textstyle` are ignored.
-- **References**: `\label` is accepted and ignored; there are no cross-references to equation numbers.
 - **More than one equation per selection**: `$a$ and $b$` is not split into two equations; convert each one separately.
 - **Selections with non-text content**: equations, fields and shapes cannot be part of the selection.
   Math inside one table cell can be converted, but a selection cannot cross cell boundaries or contain a table.

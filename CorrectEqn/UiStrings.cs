@@ -30,6 +30,10 @@ internal abstract class UiStrings
     internal abstract string UndoEntry { get; }
     internal abstract string SelectionNotPlainText { get; }
     internal abstract string NoMathAtCursor { get; }
+    internal abstract string ReferenceUndefined { get; }
+    internal abstract string LabelAlreadyUsed { get; }
+    internal abstract string DuplicateLabel { get; }
+    internal abstract string LabelTooLong { get; }
     internal abstract string Empty { get; }
     internal abstract string UnsupportedColor { get; }
     internal abstract string UnsupportedCommand { get; }
@@ -56,6 +60,10 @@ internal abstract class UiStrings
 
     private sealed class Japanese : UiStrings
     {
+        internal override string ReferenceUndefined => "ラベルが見つかりません: {0}";
+        internal override string LabelAlreadyUsed => "ラベルは既に使われています: {0}";
+        internal override string DuplicateLabel => "ラベルが重複しています: {0}";
+        internal override string LabelTooLong => "ラベルが長すぎます（符号化後36文字まで）: {0}";
         internal override string ConvertLabel => "LaTeX → 数式";
         internal override string ConvertScreenTip => "選択した LaTeX を Word の数式に変換します";
         internal override string MacrosLabel => "マクロ定義";
@@ -106,6 +114,10 @@ internal abstract class UiStrings
         internal override string UndoEntry => "LaTeX → Equation";
         internal override string SelectionNotPlainText => "Select text only.";
         internal override string NoMathAtCursor => "No equation to convert was found at the cursor.";
+        internal override string ReferenceUndefined => "Label not found: {0}";
+        internal override string LabelAlreadyUsed => "Label already used: {0}";
+        internal override string DuplicateLabel => "Duplicate label: {0}";
+        internal override string LabelTooLong => "Label is too long (maximum 36 encoded characters): {0}";
         internal override string Empty => "No LaTeX is selected.";
         internal override string UnsupportedColor => "Unsupported color specification: {0}";
         internal override string UnsupportedCommand => "Unsupported command: {0}";

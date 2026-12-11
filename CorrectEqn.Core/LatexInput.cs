@@ -17,6 +17,7 @@ public enum LatexErrorKind
     InvalidMacroDefinition, MacroExpansionLimit, UnsupportedColor,
     UnclosedOptionalArgument,
     UnclosedDelimiter,
+    DuplicateLabel, LabelTooLong,
 }
 
 public sealed class LatexConversionException : Exception

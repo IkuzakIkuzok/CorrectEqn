@@ -105,7 +105,7 @@ built add-in's registration), and uninstall the release before building again.
 
 - `CorrectEqn.Core` must not reference Office or VSTO assemblies. All LaTeX knowledge lives in Core; the add-in only
   handles the selection, insertion, undo, field update, and messages.
-- The add-in writes nothing to the document except the converted equation (and updates `SEQ Equation` field results).
+- The add-in writes nothing to the document except the converted equation, reference fields, and updated results of CorrectEqn forms. It updates only main-text `wdFieldSequence` fields with code exactly ` SEQ Equation \* ARABIC ` inside math zones, followed by `wdFieldRef` fields with code exactly ` REF <name> \h ` whose name is recognized by `EquationLabels.LabelOf`. Caption fields outside math and other fields are left unchanged.
 - No third-party LaTeX/MathML libraries, pandoc, Office's MML2OMML.XSL, or Word's built-in LaTeX build-up.
   Core depends only on the BCL; tests use xUnit only.
 - Code and comments are in English. User-facing strings live in the add-in's string table, in Japanese and English,

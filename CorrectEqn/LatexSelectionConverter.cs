@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using System.Xml.Linq;
 using Word = Microsoft.Office.Interop.Word;
@@ -35,7 +34,32 @@ internal static class LatexSelectionConverter
                 ShowError(UiStrings.Current.SelectionNotPlainText);
                 return;
             }
+            var reference = EquationReference.TryRead(range.Text);
+            if (reference is not null)
+            {
+                if (!EquationLabels.TryGetBookmarkName(reference.Label, out var name))
+                {
+                    ShowError(string.Format(UiStrings.Current.LabelTooLong, reference.Label));
+                    return;
+                }
+                if (!range.Document.Bookmarks.Exists(name))
+                {
+                    ShowError(string.Format(UiStrings.Current.ReferenceUndefined, reference.Label));
+                    return;
+                }
+                insertion = new InsertionState(range);
+                insertion.InsertReference(application, range, name, reference.Style);
+                insertion.EndRecord(application);
+                return;
+            }
             var paragraph = ReadEquation(range, macros, ref context);
+            foreach (var label in EquationLabels.Of(paragraph))
+            {
+                EquationLabels.TryGetBookmarkName(label, out var name);
+                if (!range.Document.Bookmarks.Exists(name)) continue;
+                ShowError(string.Format(UiStrings.Current.LabelAlreadyUsed, label));
+                return;
+            }
             var package = FlatOpcPackage.Create(paragraph, range.Paragraphs[1].Range.WordOpenXML);
             insertion = new InsertionState(range);
             insertion.Insert(application, range, package);
@@ -95,7 +119,7 @@ internal static class LatexSelectionConverter
         if (!AppendPiece(position, contentEnd) || mappedCaret < 0) return null;
 
         var source = text.ToString();
-        var found = LatexMathLocator.Find(source, mappedCaret);
+        var found = LatexMathLocator.Find(source, mappedCaret) ?? EquationReference.Find(source, mappedCaret);
         if (found is not { } located) return null;
         foreach (var (documentStart, textStart, length) in pieces)
         {
@@ -164,10 +188,20 @@ internal static class LatexSelectionConverter
         foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
         {
             if (field.Type == Word.WdFieldType.wdFieldSequence
-                && Regex.IsMatch(field.Code.Text, @"^\s*SEQ\s+Equation(?=\s|$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+                && field.Code.Text == @" SEQ Equation \* ARABIC " && field.Code.OMaths.Count > 0)
             {
                 field.Update();
             }
+        }
+        foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
+        {
+            var code = field.Code.Text;
+            const string prefix = " REF ";
+            const string suffix = @" \h ";
+            if (field.Type == Word.WdFieldType.wdFieldRef && code.StartsWith(prefix, StringComparison.Ordinal)
+                && code.EndsWith(suffix, StringComparison.Ordinal) && code.Length > prefix.Length + suffix.Length
+                && EquationLabels.LabelOf(code.Substring(prefix.Length, code.Length - prefix.Length - suffix.Length)) is not null)
+                field.Update();
         }
     }
 
@@ -228,6 +262,25 @@ internal static class LatexSelectionConverter
             this.insertionAttempted = true;
             range.InsertXML(package);
             RemoveExtraParagraphMark();
+        }
+
+        internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
+        {
+            var first = range.Duplicate;
+            first.End = first.Start + 1;
+            var font = first.Font.Duplicate;
+            application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
+            this.recordOpen = true;
+            this.insertionAttempted = true;
+            var parenthesized = style == EquationReferenceStyle.Parenthesized;
+            range.Text = parenthesized ? "()" : "";
+            range.Font = font;
+            range.SetRange(this.start + (parenthesized ? 1 : 0), this.start + (parenthesized ? 1 : 0));
+            var field = range.Fields.Add(range, Word.WdFieldType.wdFieldEmpty, @" REF " + name + @" \h ", false);
+            field.Code.Text = @" REF " + name + @" \h ";
+            field.Code.Font = font;
+            field.Update();
+            field.Result.Font = font;
         }
 
         private void RemoveExtraParagraphMark()
@@ -330,6 +383,8 @@ internal static class LatexSelectionConverter
     {
         var message = exception.Kind switch
         {
+            LatexErrorKind.DuplicateLabel => string.Format(UiStrings.Current.DuplicateLabel, exception.Detail),
+            LatexErrorKind.LabelTooLong => string.Format(UiStrings.Current.LabelTooLong, exception.Detail),
             LatexErrorKind.Empty => UiStrings.Current.Empty,
             LatexErrorKind.UnsupportedColor => string.Format(UiStrings.Current.UnsupportedColor, exception.Detail),
             LatexErrorKind.UnsupportedCommand => string.Format(UiStrings.Current.UnsupportedCommand, exception.Detail),

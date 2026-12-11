@@ -17,6 +17,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     private string? activeColor;
     private readonly List<(int Position, string Command)> colorApproximations = [];
     private sealed class EquationNumber;
+    private Row? numberingRow;
+    private readonly List<Row> labelRows = [];
 
     // The token at peekedIndex, cached so that repeated Peek() calls at one position create no new strings.
     // peekedCommand is the token without its backslash, or null when the token is not a command.
@@ -28,6 +30,9 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     {
         internal readonly List<XElement> Content = [];
         internal string? Tag;
+        internal bool TagStar;
+        internal string? Label;
+        internal int LabelPosition;
         internal bool Suppress;
         internal bool Automatic;
     }
@@ -49,6 +54,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         Skip();
         if (this.index == this.source.Length) throw Error(LatexErrorKind.Empty);
         var row = new Row();
+        this.numberingRow = this.mode == MathMode.Display ? row : null;
         row.Content.AddRange(Sequence(() => this.index == this.source.Length, row));
         if (approximations is not null)
         {
@@ -59,7 +65,21 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                     Command == @"\textcolor" ? "x" : ""));
             }
         }
-        return Numbered(row) ? [EquationArray([row])] : row.Content;
+        var result = Numbered(row) ? [EquationArray([row])] : row.Content;
+        var labels = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var labeled in this.labelRows.OrderBy(item => item.LabelPosition))
+        {
+            if (!Numbered(labeled)) continue;
+            if (!labels.Add(labeled.Label!)) throw Error(LatexErrorKind.DuplicateLabel, labeled.LabelPosition, labeled.Label);
+        }
+        var bookmarkId = 0;
+        foreach (var start in result.SelectMany(element => element.DescendantsAndSelf(W + "bookmarkStart")))
+        {
+            var end = start.ElementsAfterSelf(W + "bookmarkEnd").First();
+            start.SetAttributeValue(W + "id", bookmarkId);
+            end.SetAttributeValue(W + "id", bookmarkId++);
+        }
+        return result;
     }
 
     private LatexConversionException Error(LatexErrorKind kind, int? position = null, string? detail = null)
@@ -164,6 +184,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                     var star = Peek() == "*";
                     if (star) Take();
                     var tag = RawGroup(token);
+                    row.TagStar = star;
                     row.Tag = star ? tag : "(" + tag + ")";
                 }
                 else row.Suppress = true;
@@ -239,7 +260,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             " " => [Run(" ")],
             "color" => throw Error(LatexErrorKind.MisplacedToken, position, token),
             "textcolor" => TextColor(token, position),
-            "label" => IgnoreLabel(token),
+            "label" => ReadLabel(token, position),
             "text" or "textrm" or "mbox" or "textbf" or "textit" => Text(token),
             "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token),
             "ensuremath" => Argument(token),
@@ -354,9 +375,17 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             properties.Add(new XElement(W + "color", new XAttribute(W + "val", color)));
     }
 
-    private List<XElement> IgnoreLabel(string token)
+    private List<XElement> ReadLabel(string token, int position)
     {
-        RawGroup(token);
+        var label = RawGroup(token);
+        if (label.Length == 0) throw Error(LatexErrorKind.MissingArgument, position, token);
+        if (this.numberingRow is { } row)
+        {
+            if (row.Label is not null) throw Error(LatexErrorKind.MisplacedToken, position);
+            row.Label = label;
+            row.LabelPosition = position;
+            this.labelRows.Add(row);
+        }
         return [];
     }
 
@@ -387,7 +416,27 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private List<XElement> Text(string token)
     {
-        var text = Run(RawGroup(token));
+        var raw = RawGroup(token);
+        var after = this.index;
+        var start = after - raw.Length - 1;
+        var content = new StringBuilder();
+        for (var i = 0; i < raw.Length; i++)
+        {
+            if (raw[i] == '\\' && raw.Substring(i).StartsWith(@"\label", StringComparison.Ordinal)
+                && (i + 6 == raw.Length || !IsLetter(raw[i + 6])))
+            {
+                this.index = start + i + 6;
+                ReadLabel(@"\label", start + i);
+                i = this.index - start - 1;
+            }
+            else
+            {
+                content.Append(raw[i]);
+                if (raw[i] == '\\' && i + 1 < raw.Length) content.Append(raw[++i]);
+            }
+        }
+        this.index = after;
+        var text = Run(content.ToString());
         Properties(text).Add(E("nor"));
         if (token is @"\textbf" or @"\textit")
             text.Element(M + "rPr")!.AddAfterSelf(new XElement(W + "rPr", new XElement(W + (token == @"\textbf" ? "b" : "i"))));
@@ -844,11 +893,14 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var equation = name is "equation" or "equation*";
         var alignment = name is "align" or "align*" or "aligned" or "split";
         var automatic = name is "equation" or "align" or "gather";
+        var savedRow = this.numberingRow;
+        var ownsRow = equation || name is "align" or "align*" or "gather" or "gather*";
         var rows = new List<Row>();
         var matrixRows = new List<XElement>();
         while (true)
         {
             var row = new Row { Automatic = automatic };
+            if (ownsRow) this.numberingRow = row;
             var cells = new List<XElement>();
             while (true)
             {
@@ -864,6 +916,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             Take();
             if (Peek() == @"\end") break;
         }
+        this.numberingRow = savedRow;
         Take();
         if (RawGroup(@"\end") != name) throw Error(LatexErrorKind.UnbalancedGroup);
         if (matrix)
@@ -903,17 +956,30 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return token == @"\end" || (!equation && token == @"\\") || (matrix && token == "&");
     }
 
-    private static XElement EquationArray(List<Row> rows)
+    private XElement EquationArray(List<Row> rows)
         => E("eqArr", rows.Any(Numbered) ? E("eqArrPr", Val("maxDist", "1")) : null, rows.Select(FinishRow));
 
     private static bool Numbered(Row row) => row.Tag is not null || (row.Automatic && !row.Suppress);
-    private static XElement FinishRow(Row row)
+    private XElement FinishRow(Row row)
     {
         var result = E("e", row.Content);
         if (!Numbered(row)) return result;
+        string? bookmarkName = null;
+        if (row.Label is not null && !EquationLabels.TryGetBookmarkName(row.Label, out bookmarkName))
+            throw Error(LatexErrorKind.LabelTooLong, row.LabelPosition, row.Label);
         var numberStart = result.Elements().Count();
         result.Add(Run("#"));
-        if (row.Tag is not null) result.Add(Run(row.Tag));
+        if (row.Tag is not null)
+        {
+            if (bookmarkName is null) result.Add(Run(row.Tag));
+            else
+            {
+                if (!row.TagStar) result.Add(Run("("));
+                result.Add(new XElement(W + "bookmarkStart", new XAttribute(W + "name", bookmarkName)),
+                    Run(row.TagStar ? row.Tag : row.Tag.Substring(1, row.Tag.Length - 2)), new XElement(W + "bookmarkEnd"));
+                if (!row.TagStar) result.Add(Run(")"));
+            }
+        }
         else
         {
             result.Add(
@@ -925,6 +991,13 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 Run("1"),
                 E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "end"))),
                 Run(")"));
+        }
+        if (bookmarkName is not null && row.Tag is null)
+        {
+            result.Elements().First(element => (string?)element.Element(W + "fldChar")?.Attribute(W + "fldCharType") == "begin")
+                .AddBeforeSelf(new XElement(W + "bookmarkStart", new XAttribute(W + "name", bookmarkName)));
+            result.Elements().First(element => (string?)element.Element(W + "fldChar")?.Attribute(W + "fldCharType") == "end")
+                .AddAfterSelf(new XElement(W + "bookmarkEnd"));
         }
         foreach (var number in result.Elements().Skip(numberStart)) number.AddAnnotation(new EquationNumber());
         return result;
