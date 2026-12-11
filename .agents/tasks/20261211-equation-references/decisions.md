@@ -1,3 +1,4 @@
 - [Codex] Track numbering rows separately from nested layout rows to preserve label ownership.
 - [Codex] Assign bookmark IDs after parsing to ensure document order.
 - [Codex] Insert references through Word APIs within the existing undo record, preserving first-character formatting.
+- [Claude] Reference insertion replaces the text with a one-character placeholder and puts the field over it, so formatting comes from the replaced text without copying fonts (copying failed on the collapsed range of \ref).

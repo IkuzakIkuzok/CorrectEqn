@@ -107,8 +107,9 @@ built add-in's registration), and uninstall the release before building again.
   handles the selection, insertion, undo, field update, and messages.
 - The add-in writes nothing to the document except the converted equation, reference fields, and updated results
   of CorrectEqn's own fields. It updates only main-text `wdFieldSequence` fields with code exactly
-  ` SEQ Equation \* ARABIC ` inside math zones, then `wdFieldRef` fields with code exactly ` REF <name> \h ` whose
-  name `EquationLabels.LabelOf` recognizes. Caption fields outside math and all other fields are left unchanged.
+  ` SEQ Equation \* ARABIC ` inside math zones, then `wdFieldRef` fields with code exactly
+  ` REF <name> \h \* CHARFORMAT ` whose name `EquationLabels.LabelOf` recognizes. Caption fields outside math and all
+  other fields are left unchanged.
 - No third-party LaTeX/MathML libraries, pandoc, Office's MML2OMML.XSL, or Word's built-in LaTeX build-up.
   Core depends only on the BCL; tests use xUnit only.
 - Code and comments are in English. User-facing strings live in the add-in's string table, in Japanese and English,

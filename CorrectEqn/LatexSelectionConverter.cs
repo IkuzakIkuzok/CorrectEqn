@@ -195,14 +195,22 @@ internal static class LatexSelectionConverter
         }
         foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
         {
-            var code = field.Code.Text;
-            const string prefix = " REF ";
-            const string suffix = @" \h ";
-            if (field.Type == Word.WdFieldType.wdFieldRef && code.StartsWith(prefix, StringComparison.Ordinal)
-                && code.EndsWith(suffix, StringComparison.Ordinal) && code.Length > prefix.Length + suffix.Length
-                && EquationLabels.LabelOf(code.Substring(prefix.Length, code.Length - prefix.Length - suffix.Length)) is not null)
-                field.Update();
+            if (field.Type == Word.WdFieldType.wdFieldRef && IsReferenceCode(field.Code.Text)) field.Update();
         }
+    }
+
+    private const string ReferenceCodeStart = " REF ";
+    private const string ReferenceCodeEnd = @" \h \* CHARFORMAT ";
+
+    private static string ReferenceCode(string bookmarkName) => ReferenceCodeStart + bookmarkName + ReferenceCodeEnd;
+
+    private static bool IsReferenceCode(string code)
+    {
+        if (code.Length <= ReferenceCodeStart.Length + ReferenceCodeEnd.Length
+            || !code.StartsWith(ReferenceCodeStart, StringComparison.Ordinal)
+            || !code.EndsWith(ReferenceCodeEnd, StringComparison.Ordinal)) return false;
+        var name = code.Substring(ReferenceCodeStart.Length, code.Length - ReferenceCodeStart.Length - ReferenceCodeEnd.Length);
+        return EquationLabels.LabelOf(name) is not null;
     }
 
     private static void ReportInsertionFailure(Word.Application application, InsertionState insertion, Exception exception)
@@ -266,21 +274,18 @@ internal static class LatexSelectionConverter
 
         internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
         {
-            var first = range.Duplicate;
-            first.End = first.Start + 1;
-            var font = first.Font.Duplicate;
             application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
             this.recordOpen = true;
             this.insertionAttempted = true;
+            // Replacing the text keeps the formatting of its first character; the field then replaces a one-character
+            // placeholder and takes that formatting over. \* CHARFORMAT keeps the result plain text in it.
             var parenthesized = style == EquationReferenceStyle.Parenthesized;
-            range.Text = parenthesized ? "()" : "";
-            range.Font = font;
-            range.SetRange(this.start + (parenthesized ? 1 : 0), this.start + (parenthesized ? 1 : 0));
-            var field = range.Fields.Add(range, Word.WdFieldType.wdFieldEmpty, @" REF " + name + @" \h ", false);
-            field.Code.Text = @" REF " + name + @" \h ";
-            field.Code.Font = font;
+            range.Text = parenthesized ? "(X)" : "X";
+            var placeholderStart = this.start + (parenthesized ? 1 : 0);
+            var placeholder = this.Document.Range(placeholderStart, placeholderStart + 1);
+            // Word adds the spaces around the code, giving exactly ReferenceCode(name).
+            var field = this.Document.Fields.Add(placeholder, Word.WdFieldType.wdFieldEmpty, ReferenceCode(name).Trim(), false);
             field.Update();
-            field.Result.Font = font;
         }
 
         private void RemoveExtraParagraphMark()
