@@ -305,29 +305,50 @@ internal static class LatexSelectionConverter
             var field = this.Document.Fields.Add(placeholder, Word.WdFieldType.wdFieldEmpty, ReferenceCode(name).Trim(), false);
             field.Update();
             // Right after the field end mark (and the closing parenthesis), typed text is outside the field.
-            var caret = field.Result.End + 1 + (parenthesized ? 1 : 0);
-            Select(range, caret);
+            TryMoveCaret(() => Select(range, field.Result.End + 1 + (parenthesized ? 1 : 0)));
         }
 
         // Leaves the caret where writing continues (spec 20261211-caret-after-conversion).
         // The LaTeX decides inline or display: Word shows an inline equation alone in its paragraph as display.
+        // Only adding a paragraph changes the document, so only its failure reaches the caller and rolls the
+        // conversion back; a failure to move the caret leaves the conversion and the caret as they are.
         internal void PlaceCaretAfterEquation(Word.Application application, bool display)
         {
-            var maths = this.inserted.OMaths;
-            if (maths.Count == 0) return;
-            var math = maths[maths.Count];
-            if (!display)
+            Word.OMath math = null;
+            var addParagraph = false;
+            TryMoveCaret(() =>
             {
-                // A caret set at the equation's end is still inside it; one move right leaves the equation
-                // without changing the position.
-                Select(this.inserted, math.Range.End);
-                application.Selection.MoveRight(Word.WdUnits.wdCharacter, 1);
-                return;
+                var maths = this.inserted.OMaths;
+                if (maths.Count == 0) return;
+                math = maths[maths.Count];
+                if (!display)
+                {
+                    // A caret set at the equation's end is still inside it; one move right leaves the equation
+                    // without changing the position.
+                    Select(this.inserted, math.Range.End);
+                    application.Selection.MoveRight(Word.WdUnits.wdCharacter, 1);
+                    return;
+                }
+                // Typing in a display equation's paragraph would make it inline, so continue in the next paragraph.
+                addParagraph = !HasNextParagraphInSameContainer(math.Range.Paragraphs[1]);
+                if (!addParagraph) Select(this.inserted, math.Range.Paragraphs[1].Next().Range.Start);
+            });
+            if (!addParagraph) return;
+            math.Range.Paragraphs[1].Range.InsertParagraphAfter();
+            TryMoveCaret(() => Select(this.inserted, math.Range.Paragraphs[1].Next().Range.Start));
+        }
+
+        // Moving the caret only adds convenience: on failure the caret stays where Word left it, without a message.
+        private static void TryMoveCaret(Action move)
+        {
+            try
+            {
+                move();
             }
-            // Typing in a display equation's paragraph would make it inline, so continue in the next paragraph.
-            var paragraph = math.Range.Paragraphs[1];
-            if (!HasNextParagraphInSameContainer(paragraph)) paragraph.Range.InsertParagraphAfter();
-            Select(this.inserted, math.Range.Paragraphs[1].Next().Range.Start);
+            catch (Exception)
+            {
+                // The conversion itself succeeded; keep it.
+            }
         }
 
         // Selects a caret in the story of the given range.

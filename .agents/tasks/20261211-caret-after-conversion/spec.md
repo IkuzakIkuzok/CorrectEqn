@@ -39,6 +39,10 @@ Experiments in Word (2026-12-11, `OMaths.Add` + `BuildUp` in new documents, then
 - R6: R1–R4 hold for both ways of starting a conversion: a selection, and a caret inside or right after the math
   (no selection). They hold when the conversion renumbers equations and updates references elsewhere in the document.
 - R7: When a conversion fails or is cancelled (error, approximation declined), the selection behaves as today.
+- R8: Placing the caret never undoes a successful conversion. If finding the position or moving the caret fails,
+  the conversion stays, no message is shown, and the caret is left where Word put it (the behavior before this
+  change). Only a failure to add the paragraph of R3, which changes the document, rolls the whole conversion back
+  and shows the usual unexpected-error message. (Amended with the human's approval on 2026-12-11, after review.)
 
 ## 3. Design
 
@@ -55,6 +59,8 @@ Experiments in Word (2026-12-11, `OMaths.Add` + `BuildUp` in new documents, then
 | `\eqref{…}` | Right after the `)` that follows the REF field |
 
 - The selection is collapsed (no text selected).
+- Failures (R8): every step that only reads the document or moves the selection is guarded, and its failure is
+  ignored silently. `InsertParagraphAfter` is not guarded: its failure goes to the existing insertion-failure path.
 - The new paragraph of R3 is made with `InsertParagraphAfter` on the equation paragraph, so it takes the equation
   paragraph's formatting as Word does when the user presses Enter there. It is inserted inside the conversion's
   custom undo record.
@@ -120,6 +126,7 @@ The add-in has no automated test project and Core does not change. All cases are
 | M8 | `see \eqref{eq:new} here` (caret inside, no selection); convert; type `Z` | `see (1)Z here`; `Z` is not in the field (after F9 on the paragraph, `(1)Z` stays) | R4, R6 | Manual |
 | M9 | `see \ref{eq:new} here` selected; convert; type `Z` | `see 1Z here`; `Z` is not in the field | R4 | Manual |
 | M10 | An unsupported command (error), and a conversion whose approximation is declined | Error / question as today; the document and selection are as before the conversion | R7 | Manual |
+| M11 | Caret placement failure (cannot be forced from Word's UI) | Code review: only `InsertParagraphAfter` can throw out of the caret placement; selection steps are guarded | R8 | Review (Claude) |
 
 ## 8. Validation
 
