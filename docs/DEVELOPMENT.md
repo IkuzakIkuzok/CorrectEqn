@@ -96,6 +96,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn.Core/LatexSymbols.cs` | Lookup tables of supported commands, symbols and environments |
 | `CorrectEqn.Core/OmmlConverter.cs` | `OmmlConverter`, OMML helpers, `FlatOpcPackage` for `Range.InsertXML` |
 | `CorrectEqn/LatexRibbon.cs` | Ribbon XML and button callback |
+| `CorrectEqn/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
 | `CorrectEqn/LatexSelectionConverter.cs` | Reads the selection, inserts the result, undo record, field update, error messages |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |

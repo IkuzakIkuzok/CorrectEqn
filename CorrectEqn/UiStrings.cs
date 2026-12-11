@@ -27,6 +27,14 @@ internal abstract class UiStrings
     internal abstract string ConvertScreenTip { get; }
     internal abstract string MacrosLabel { get; }
     internal abstract string MacrosScreenTip { get; }
+    internal abstract string LabelsLabel { get; }
+    internal abstract string LabelsScreenTip { get; }
+    internal abstract string LabelsWindowTitle { get; }
+    internal abstract string NoEquationAtCursor { get; }
+    internal abstract string NoLabelsInEquation { get; }
+    internal abstract string CopyEqref { get; }
+    internal abstract string CopyRef { get; }
+    internal abstract string Close { get; }
     internal abstract string UndoEntry { get; }
     internal abstract string SelectionNotPlainText { get; }
     internal abstract string NoMathAtCursor { get; }
@@ -64,6 +72,14 @@ internal abstract class UiStrings
         internal override string ConvertScreenTip => "選択した LaTeX を Word の数式に変換します";
         internal override string MacrosLabel => "マクロ定義";
         internal override string MacrosScreenTip => "よく使うコマンドを定義するファイルを開きます";
+        internal override string LabelsLabel => "ラベル";
+        internal override string LabelsScreenTip => "カーソル位置の数式に付いたラベルを表示します";
+        internal override string LabelsWindowTitle => "CorrectEqn";
+        internal override string NoEquationAtCursor => "カーソル位置または選択範囲に数式がありません。";
+        internal override string NoLabelsInEquation => "数式にラベルがありません。";
+        internal override string CopyEqref => @"\eqref をコピー";
+        internal override string CopyRef => @"\ref をコピー";
+        internal override string Close => "閉じる";
         internal override string UndoEntry => "LaTeX → 数式";
         internal override string SelectionNotPlainText => "文字列のみを選択してください。";
         internal override string NoMathAtCursor => "カーソル位置に変換できる数式が見つかりません。";
@@ -111,6 +127,14 @@ internal abstract class UiStrings
         internal override string ConvertScreenTip => "Convert the selected LaTeX to a Word equation";
         internal override string MacrosLabel => "Macros";
         internal override string MacrosScreenTip => "Open the file that defines your frequently used commands";
+        internal override string LabelsLabel => "Labels";
+        internal override string LabelsScreenTip => "Shows the labels of the equation at the cursor";
+        internal override string LabelsWindowTitle => "CorrectEqn";
+        internal override string NoEquationAtCursor => "No equation was found at the cursor or in the selection.";
+        internal override string NoLabelsInEquation => "The equations have no labels.";
+        internal override string CopyEqref => @"Copy \eqref";
+        internal override string CopyRef => @"Copy \ref";
+        internal override string Close => "Close";
         internal override string UndoEntry => "LaTeX → Equation";
         internal override string SelectionNotPlainText => "Select text only.";
         internal override string NoMathAtCursor => "No equation to convert was found at the cursor.";

@@ -7,6 +7,37 @@ namespace CorrectEqn.Core.Tests;
 
 public sealed class EquationReferenceTests
 {
+    [Theory]
+    [InlineData("eq:a", EquationReferenceStyle.Number, @"\ref{eq:a}")]
+    [InlineData("式1", EquationReferenceStyle.Parenthesized, @"\eqref{式1}")]
+    [InlineData("", EquationReferenceStyle.Number, @"\ref{}")]
+    [InlineData(" a{b}\\c ", EquationReferenceStyle.Parenthesized, @"\eqref{ a{b}\c }")]
+    public void FormatsReferenceWithoutChangingLabel(string label, EquationReferenceStyle style, string expected)
+        => Assert.Equal(expected, EquationReference.Format(label, style));
+
+    [Fact]
+    public void FormatRejectsNullLabel()
+        => Assert.Throws<ArgumentNullException>(() => EquationReference.Format(null!, EquationReferenceStyle.Number));
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(-1)]
+    public void FormatRejectsUndefinedStyle(int style)
+        => Assert.Throws<ArgumentOutOfRangeException>(() => EquationReference.Format("a", (EquationReferenceStyle)style));
+
+    [Theory]
+    [InlineData("eq:a", EquationReferenceStyle.Number)]
+    [InlineData("eq:a", EquationReferenceStyle.Parenthesized)]
+    [InlineData("式1", EquationReferenceStyle.Number)]
+    [InlineData("式1", EquationReferenceStyle.Parenthesized)]
+    public void FormattedReferenceRoundTrips(string label, EquationReferenceStyle style)
+    {
+        var reference = EquationReference.TryRead(EquationReference.Format(label, style));
+        Assert.NotNull(reference);
+        Assert.Equal(label, reference.Label);
+        Assert.Equal(style, reference.Style);
+    }
+
     private static readonly XNamespace W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
     private static readonly XNamespace M = "http://schemas.openxmlformats.org/officeDocument/2006/math";
     private static XElement Convert(string source, MathMode mode = MathMode.Display) => OmmlConverter.Convert(new LatexInput(source, mode));

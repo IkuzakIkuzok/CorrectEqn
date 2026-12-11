@@ -15,6 +15,17 @@ public sealed class EquationReference
     public string Label { get; }
     public EquationReferenceStyle Style { get; }
 
+    public static string Format(string label, EquationReferenceStyle style)
+    {
+        if (label is null) throw new ArgumentNullException(nameof(label));
+        return style switch
+        {
+            EquationReferenceStyle.Number => @"\ref{" + label + "}",
+            EquationReferenceStyle.Parenthesized => @"\eqref{" + label + "}",
+            _ => throw new ArgumentOutOfRangeException(nameof(style)),
+        };
+    }
+
     public static EquationReference? TryRead(string selectedText)
     {
         if (selectedText is null) throw new ArgumentNullException(nameof(selectedText));
