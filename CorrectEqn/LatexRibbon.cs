@@ -33,6 +33,8 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
                 screentip="{UiStrings.Current.MacrosScreenTip}" onAction="EditMacros" />
               <button id="ShowLabels" label="{UiStrings.Current.LabelsLabel}" size="normal" imageMso="CrossReferenceInsert"
                 screentip="{UiStrings.Current.LabelsScreenTip}" onAction="ShowLabels" />
+              <button id="OpenHelp" label="{UiStrings.Current.HelpLabel}" size="normal" imageMso="Help"
+                screentip="{UiStrings.Current.HelpScreenTip}" onAction="OpenHelp" />
               <button id="CheckUpdates" getLabel="GetUpdateLabel" size="normal" getScreentip="GetUpdateScreenTip"
                 onAction="CheckUpdates" />
               <checkBox id="CheckUpdatesAtStartup" label="{UiStrings.Current.UpdateAtStartupLabel}" screentip="{UiStrings.Current.UpdateAtStartupScreenTip}"
@@ -52,5 +54,6 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
     public void ConvertSelection(Office.IRibbonControl control) => this.convert();
     public void EditMacros(Office.IRibbonControl control) => this.editMacros();
     public void ShowLabels(Office.IRibbonControl control) => this.showLabels();
+    public void OpenHelp(Office.IRibbonControl control) => HelpCommand.Open();
 }
 #pragma warning restore IDE0060

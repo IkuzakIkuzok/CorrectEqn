@@ -16,7 +16,7 @@ internal sealed class UpdateCommand
     private Office.IRibbonUI? ribbon;
     private Version? available;
     private Control? dispatcher;
-    private static Version RunningVersion
+    internal static Version RunningVersion
     {
         get
         {
@@ -43,7 +43,7 @@ internal sealed class UpdateCommand
         catch (Exception) { Show(UiStrings.Current.UnexpectedError, MessageBoxIcon.Error); }
     }
 
-    private static string? Manifest()
+    internal static string? Manifest()
     {
         using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Office\Word\Addins\CorrectEqn");
         return key?.GetValue("Manifest") as string;

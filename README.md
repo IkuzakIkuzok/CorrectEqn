@@ -22,6 +22,8 @@ is inside or right after it.
 One conversion is one undo step (“LaTeX → Equation” in Word's undo list). On an error, a message shows the reason and the
 place in the input (`⟨here⟩`), and the document is left unchanged.
 
+**Insert → LaTeX → Help** opens this page in your browser, as it stands for the installed version.
+
 ### Inline and display equations
 
 | Selection | Result |

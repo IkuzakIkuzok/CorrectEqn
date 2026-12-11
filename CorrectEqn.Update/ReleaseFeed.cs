@@ -12,6 +12,16 @@ public static class ReleaseFeed
 {
     public static readonly Uri LatestReleaseUri = new("https://api.github.com/repos/IkuzakIkuzok/CorrectEqn/releases/latest");
 
+    // The README on GitHub: at the tag of a release, or on main when there is no release version.
+    public static Uri ReadmeUri(string fileName, Version? release)
+    {
+        if (fileName == null) throw new ArgumentNullException(nameof(fileName));
+        if (fileName.Length == 0) throw new ArgumentException("The file name is empty.", nameof(fileName));
+        if (release != null && release.Build < 0) throw new ArgumentException("The release version needs three components.", nameof(release));
+        var reference = release == null ? "main" : "v" + release.ToString(3);
+        return new Uri($"https://github.com/IkuzakIkuzok/CorrectEqn/blob/{reference}/{fileName}");
+    }
+
     public static Version? ParseVersion(string text)
     {
         if (text == null || !Regex.IsMatch(text, @"\A[0-9]+\.[0-9]+\.[0-9]+\z")) return null;

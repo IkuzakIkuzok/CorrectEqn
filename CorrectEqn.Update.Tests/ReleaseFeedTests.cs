@@ -25,6 +25,27 @@ public sealed class ReleaseFeedTests
     }
 
     [Theory]
+    [InlineData("README.ja.md", "1.8.0", "https://github.com/IkuzakIkuzok/CorrectEqn/blob/v1.8.0/README.ja.md")]
+    [InlineData("README.md", "1.8.0", "https://github.com/IkuzakIkuzok/CorrectEqn/blob/v1.8.0/README.md")]
+    [InlineData("README.ja.md", null, "https://github.com/IkuzakIkuzok/CorrectEqn/blob/main/README.ja.md")]
+    [InlineData("README.md", null, "https://github.com/IkuzakIkuzok/CorrectEqn/blob/main/README.md")]
+    [InlineData("README.md", "1.10.12", "https://github.com/IkuzakIkuzok/CorrectEqn/blob/v1.10.12/README.md")]
+    [InlineData("README.md", "1.8.0.0", "https://github.com/IkuzakIkuzok/CorrectEqn/blob/v1.8.0/README.md")]
+    public void ReadmeUriPointsToTheReleaseTagOrMain(string fileName, string? release, string expected) =>
+        Assert.Equal(expected, ReleaseFeed.ReadmeUri(fileName, release == null ? null : new Version(release)).AbsoluteUri);
+
+    [Fact]
+    public void ReadmeUriRejectsTwoComponentVersions() =>
+        Assert.Throws<ArgumentException>(() => ReleaseFeed.ReadmeUri("README.md", new Version(1, 8)));
+
+    [Fact]
+    public void ReadmeUriRejectsMissingFileNames()
+    {
+        Assert.Throws<ArgumentNullException>(() => ReleaseFeed.ReadmeUri(null!, null));
+        Assert.Throws<ArgumentException>(() => ReleaseFeed.ReadmeUri("", null));
+    }
+
+    [Theory]
     [InlineData("")]
     [InlineData(",\"digest\":\"md5:ABCD\"")]
     public void MissingOrOtherDigestIsOptional(string digest) => Assert.Null(ReleaseFeed.Parse(Feed(digest)).Sha256);

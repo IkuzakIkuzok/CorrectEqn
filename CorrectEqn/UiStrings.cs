@@ -81,6 +81,11 @@ internal abstract class UiStrings
     internal abstract string UpdateSettingFailed { get; }
     internal abstract string UpdateStaged { get; }
 
+    internal abstract string HelpLabel { get; }
+    internal abstract string HelpScreenTip { get; }
+    internal abstract string HelpReadmeFile { get; }
+    internal abstract string HelpCannotOpen { get; }
+
     private sealed class Japanese : UiStrings
     {
         internal override string UpdateLabel => "更新の確認";
@@ -97,6 +102,10 @@ internal abstract class UiStrings
         internal override string UpdateAtStartupScreenTip => "Word の起動時に新しいバージョンを確認します (24 時間に 1 回まで)";
         internal override string UpdateSettingFailed => "設定を保存できませんでした。";
         internal override string UpdateStaged => "バージョン {0} をダウンロードしました。Word を再起動すると使えます。";
+        internal override string HelpLabel => "ヘルプ";
+        internal override string HelpScreenTip => "使い方の説明 (README) をブラウザーで開きます";
+        internal override string HelpReadmeFile => "README.ja.md";
+        internal override string HelpCannotOpen => "ブラウザーで README を開けませんでした。";
         internal override string ConvertLabel => "LaTeX → 数式";
         internal override string ConvertScreenTip => "選択した LaTeX を Word の数式に変換します";
         internal override string MacrosLabel => "マクロ定義";
@@ -166,6 +175,10 @@ internal abstract class UiStrings
         internal override string UpdateAtStartupScreenTip => "Checks for a newer version when Word starts (at most once every 24 hours)";
         internal override string UpdateSettingFailed => "Could not save the setting.";
         internal override string UpdateStaged => "Version {0} has been downloaded. Restart Word to use it.";
+        internal override string HelpLabel => "Help";
+        internal override string HelpScreenTip => "Opens the user guide (README) in your browser";
+        internal override string HelpReadmeFile => "README.md";
+        internal override string HelpCannotOpen => "Could not open the README in your browser.";
         internal override string ConvertLabel => "LaTeX → Equation";
         internal override string ConvertScreenTip => "Convert the selected LaTeX to a Word equation";
         internal override string MacrosLabel => "Macros";

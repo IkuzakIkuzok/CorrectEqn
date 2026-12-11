@@ -121,6 +121,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn.Update/UpdateSettings.cs`, `UpdateSchedule.cs` | Persistent settings and 24-hour scheduling |
 | `CorrectEqn/LatexRibbon.cs` | Ribbon XML and control callbacks |
 | `CorrectEqn/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
+| `CorrectEqn/HelpCommand.cs` | Opens the README on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
 | `CorrectEqn/LatexSelectionConverter.cs` | Reads the selection, inserts the result, undo record, field update, error messages |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
