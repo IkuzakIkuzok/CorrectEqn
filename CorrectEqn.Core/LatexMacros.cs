@@ -33,80 +33,134 @@ public sealed class LatexMacros
     public static LatexMacros Parse(string definitions)
     {
         if (definitions is null) throw new ArgumentNullException(nameof(definitions));
-        var remaining = new LinkedList<Token>(Tokenize(definitions));
+        var reader = new DefinitionReader(definitions);
         var result = new Dictionary<string, Definition>(StringComparer.Ordinal);
-        LatexConversionException Invalid(int position) => new(LatexErrorKind.InvalidMacroDefinition, position);
-        Token Required()
+        while (reader.HasDefinition())
         {
-            Skip(remaining);
-            if (remaining.First is null) throw Invalid(definitions.Length);
-            return Take(remaining);
+            var (name, definition) = reader.ReadDefinition(result);
+            result[name] = definition;
         }
-        while (true)
+        return result.Count == 0 ? Empty : new LatexMacros(result);
+    }
+
+    private sealed class DefinitionReader(string source)
+    {
+        private readonly LinkedList<Token> remaining = new(Tokenize(source));
+        private readonly int length = source.Length;
+
+        private static LatexConversionException Invalid(int position) => new(LatexErrorKind.InvalidMacroDefinition, position);
+
+        internal bool HasDefinition()
         {
-            Skip(remaining);
-            if (remaining.First is null) break;
-            var declaration = Take(remaining);
+            Skip(this.remaining);
+            return this.remaining.First is not null;
+        }
+
+        private Token Required()
+        {
+            Skip(this.remaining);
+            if (this.remaining.First is null) throw Invalid(this.length);
+            return Take(this.remaining);
+        }
+
+        internal (string Name, Definition Definition) ReadDefinition(Dictionary<string, Definition> definitions)
+        {
+            var declaration = ReadDeclaration();
             var op = declaration.Text == @"\DeclareMathOperator";
-            if (!op && declaration.Text is not (@"\newcommand" or @"\renewcommand")) throw Invalid(declaration.Position);
+            var name = ReadName(op);
+            CheckName(declaration, name, definitions);
+            var (count, defaultArgument, opening) = ReadParameters(op);
+            var body = ReadBody(opening, count);
+            if (op) WrapOperator(body, declaration.Position);
+            return (name.Text, new Definition(count, body, defaultArgument: defaultArgument));
+        }
+
+        private Token ReadDeclaration()
+        {
+            var declaration = Required();
+            if (declaration.Text is not (@"\DeclareMathOperator" or @"\newcommand" or @"\renewcommand"))
+                throw Invalid(declaration.Position);
+            return declaration;
+        }
+
+        private Token ReadName(bool op)
+        {
             var name = Required();
             if (name.Text == "*" && !op) name = Required();
             var braced = name.Text == "{";
             if (op && !braced) throw Invalid(name.Position);
             if (braced) name = Required();
             if (!name.ControlWord) throw Invalid(name.Position);
-            if (braced)
-            {
-                var close = Required();
-                if (close.Text != "}") throw Invalid(close.Position);
-            }
-            if (declaration.Text != @"\renewcommand" && (result.ContainsKey(name.Text) || IsBuiltIn(name.Text)))
+            if (braced) Expect("}");
+            return name;
+        }
+
+        private void Expect(string text)
+        {
+            var token = Required();
+            if (token.Text != text) throw Invalid(token.Position);
+        }
+
+        private static void CheckName(Token declaration, Token name, Dictionary<string, Definition> definitions)
+        {
+            if (declaration.Text != @"\renewcommand" && (definitions.ContainsKey(name.Text) || IsBuiltIn(name.Text)))
                 throw Invalid(declaration.Position);
+        }
+
+        private (int Count, List<Token>? DefaultArgument, Token Opening) ReadParameters(bool op)
+        {
             var next = Required();
-            var count = 0;
+            if (next.Text != "[" || op) return (0, null, next);
+            var count = ReadParameterCount();
+            next = Required();
             List<Token>? defaultArgument = null;
-            if (next.Text == "[" && !op)
+            if (next.Text == "[")
             {
-                var number = Required();
-                if (number.Text.Length != 1 || number.Text[0] is < '1' or > '9') throw Invalid(number.Position);
-                count = number.Text[0] - '0';
-                var close = Required();
-                if (close.Text != "]") throw Invalid(close.Position);
+                defaultArgument = ReadOptionalArgument(this.remaining, this.length, Invalid, true);
                 next = Required();
-                if (next.Text == "[")
-                {
-                    defaultArgument = ReadOptionalArgument(remaining, definitions.Length, Invalid, true);
-                    next = Required();
-                }
             }
-            if (next.Text != "{") throw Invalid(next.Position);
+            return (count, defaultArgument, next);
+        }
+
+        private int ReadParameterCount()
+        {
+            var number = Required();
+            if (number.Text.Length != 1 || number.Text[0] is < '1' or > '9') throw Invalid(number.Position);
+            Expect("]");
+            return number.Text[0] - '0';
+        }
+
+        private List<Token> ReadBody(Token opening, int count)
+        {
+            if (opening.Text != "{") throw Invalid(opening.Position);
             var body = new List<Token>();
             var depth = 1;
             while (depth > 0)
             {
-                if (remaining.First is null) throw Invalid(definitions.Length);
-                var token = Take(remaining);
+                if (this.remaining.First is null) throw Invalid(this.length);
+                var token = Take(this.remaining);
                 if (token.Text == "{") depth++;
                 if (token.Text == "}") depth--;
                 if (depth == 0) break;
-                if (token.Text == "#")
-                {
-                    if (remaining.First is null) throw Invalid(token.Position);
-                    var number = Take(remaining);
-                    if (number.Text.Length != 1 || number.Text[0] < '1' || number.Text[0] > '0' + count)
-                        throw Invalid(token.Position);
-                    token = new Token("#" + number.Text, token.Position);
-                }
-                body.Add(token);
+                body.Add(token.Text == "#" ? ReadParameter(token, count) : token);
             }
-            if (op)
-            {
-                body.InsertRange(0, Tokenize(@"\operatorname{"));
-                body.Add(new Token("}", declaration.Position));
-            }
-            result[name.Text] = new Definition(count, body, defaultArgument: defaultArgument);
+            return body;
         }
-        return result.Count == 0 ? Empty : new LatexMacros(result);
+
+        private Token ReadParameter(Token marker, int count)
+        {
+            if (this.remaining.First is null) throw Invalid(marker.Position);
+            var number = Take(this.remaining);
+            if (number.Text.Length != 1 || number.Text[0] < '1' || number.Text[0] > '0' + count)
+                throw Invalid(marker.Position);
+            return new Token("#" + number.Text, marker.Position);
+        }
+
+        private static void WrapOperator(List<Token> body, int position)
+        {
+            body.InsertRange(0, Tokenize(@"\operatorname{"));
+            body.Add(new Token("}", position));
+        }
     }
 
     // Ask the parser itself, so newly supported commands automatically become known names.
@@ -148,9 +202,7 @@ public sealed class LatexMacros
     {
         if (this.definitions.Count == 0) return (source, Enumerable.Range(0, source.Length + 1).ToArray());
         var pending = new LinkedList<Token>(Tokenize(source));
-        var output = new StringBuilder();
-        var positions = new List<int>();
-        Token? previous = null;
+        var output = new ExpansionOutput();
         var expansions = 0;
         while (pending.First is not null)
         {
@@ -158,44 +210,78 @@ public sealed class LatexMacros
             if (token.ControlWord && this.definitions.TryGetValue(token.Text, out var definition)
                 && !HasUnsupportedForm(pending, definition))
             {
-                if (++expansions > 1000) throw new LatexConversionException(LatexErrorKind.MacroExpansionLimit, token.Position);
-                if (definition.Approximation is not null && approximations is not null
-                    && !approximations.Contains(definition.Approximation))
-                    approximations.Add(definition.Approximation);
-                Skip(pending);
-                var arguments = new List<List<Token>>();
-                if (definition.DefaultArgument is not null)
-                {
-                    if (pending.First?.Value.Text == "[")
-                    {
-                        var opening = Take(pending);
-                        arguments.Add(ReadOptionalArgument(pending, source.Length,
-                            _ => new LatexConversionException(LatexErrorKind.UnclosedOptionalArgument, opening.Position, token.Text)));
-                    }
-                    else arguments.Add(definition.DefaultArgument);
-                }
-                for (var i = arguments.Count; i < definition.Arguments; i++) arguments.Add(ReadArgument(pending, token));
-                var replacement = new List<Token>();
-                foreach (var part in definition.Body)
-                {
-                    if (part.Text.Length == 2 && part.Text[0] == '#') replacement.AddRange(arguments[part.Text[1] - '1']);
-                    else replacement.Add(part);
-                }
-                for (var i = replacement.Count - 1; i >= 0; i--)
-                    pending.AddFirst(new Token(replacement[i].Text, token.Position, true));
-                continue;
+                ExpandCall(pending, token, definition, source.Length, approximations, ref expansions);
             }
-            if (previous is not null && previous.ControlWord && IsLetter(token.Text[0]))
-            {
-                output.Append(' ');
-                positions.Add(previous.Position);
-            }
-            output.Append(token.Text);
-            for (var i = 0; i < token.Text.Length; i++) positions.Add(token.Position + (token.Expanded ? 0 : i));
-            previous = token;
+            else output.Append(token);
         }
-        positions.Add(previous is { Expanded: true } ? previous.Position : source.Length);
-        return (output.ToString(), positions.ToArray());
+        return output.Complete(source.Length);
+    }
+
+    private static void ExpandCall(LinkedList<Token> pending, Token call, Definition definition, int sourceLength,
+        List<Approximation>? approximations, ref int expansions)
+    {
+        if (++expansions > 1000) throw new LatexConversionException(LatexErrorKind.MacroExpansionLimit, call.Position);
+        if (definition.Approximation is not null && approximations is not null
+            && !approximations.Contains(definition.Approximation))
+            approximations.Add(definition.Approximation);
+        var arguments = ReadCallArguments(pending, call, definition, sourceLength);
+        var replacement = SubstituteParameters(definition.Body, arguments);
+        for (var i = replacement.Count - 1; i >= 0; i--)
+            pending.AddFirst(new Token(replacement[i].Text, call.Position, true));
+    }
+
+    private static List<List<Token>> ReadCallArguments(LinkedList<Token> pending, Token call, Definition definition, int sourceLength)
+    {
+        Skip(pending);
+        var arguments = new List<List<Token>>();
+        if (definition.DefaultArgument is not null)
+            arguments.Add(ReadCallOptionalArgument(pending, call, definition.DefaultArgument, sourceLength));
+        for (var i = arguments.Count; i < definition.Arguments; i++) arguments.Add(ReadArgument(pending, call));
+        return arguments;
+    }
+
+    private static List<Token> ReadCallOptionalArgument(LinkedList<Token> pending, Token call, List<Token> defaultArgument, int sourceLength)
+    {
+        if (pending.First?.Value.Text != "[") return defaultArgument;
+        var opening = Take(pending);
+        return ReadOptionalArgument(pending, sourceLength,
+            _ => new LatexConversionException(LatexErrorKind.UnclosedOptionalArgument, opening.Position, call.Text));
+    }
+
+    private static List<Token> SubstituteParameters(List<Token> body, List<List<Token>> arguments)
+    {
+        var replacement = new List<Token>();
+        foreach (var part in body)
+        {
+            if (part.Text.Length == 2 && part.Text[0] == '#') replacement.AddRange(arguments[part.Text[1] - '1']);
+            else replacement.Add(part);
+        }
+        return replacement;
+    }
+
+    private sealed class ExpansionOutput
+    {
+        private readonly StringBuilder text = new();
+        private readonly List<int> positions = [];
+        private Token? previous;
+
+        internal void Append(Token token)
+        {
+            if (this.previous is not null && this.previous.ControlWord && IsLetter(token.Text[0]))
+            {
+                this.text.Append(' ');
+                this.positions.Add(this.previous.Position);
+            }
+            this.text.Append(token.Text);
+            for (var i = 0; i < token.Text.Length; i++) this.positions.Add(token.Position + (token.Expanded ? 0 : i));
+            this.previous = token;
+        }
+
+        internal (string Text, int[] Positions) Complete(int sourceLength)
+        {
+            this.positions.Add(this.previous is { Expanded: true } ? this.previous.Position : sourceLength);
+            return (this.text.ToString(), this.positions.ToArray());
+        }
     }
 
     private static List<Token> ReadOptionalArgument(LinkedList<Token> pending, int endPosition,
