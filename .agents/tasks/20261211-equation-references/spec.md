@@ -123,7 +123,10 @@ CorrectEqn forms (R8). The add-in recognizes only these; matching is ordinal on 
 
 - Equation number field: type `wdFieldSequence`, code exactly ` SEQ Equation \* ARABIC `, and inside a math zone
   (`Field.Code.OMaths.Count > 0`). Numbers written by earlier CorrectEqn versions match this too.
-- Reference field: type `wdFieldRef`, code exactly ` REF ` + name + ` \h ` where `LabelOf(name)` is not null.
+- Reference field: type `wdFieldRef`, code exactly ` REF ` + name + ` \h \* CHARFORMAT ` where `LabelOf(name)` is not
+  null. (Amended 2026-12-11 with the human's approval: without `\* CHARFORMAT` Word copies the bookmark's math
+  formatting, so the result becomes a math zone inside the text, shown as `()` after renumbering; with it the result
+  is plain text formatted like the field code — checked, see docs/WORD-BEHAVIOR.md.)
 - Bookmark: a bookmark whose name has a non-null `LabelOf`.
 - Consequence (behavior change): `SEQ Equation` fields outside math (Word's Insert Caption) are no longer updated by
   the add-in; they still count in the numbering as before, since that is how SEQ works.
@@ -136,9 +139,11 @@ References (add-in, Convert button):
   (same obstacle handling). If neither finds anything, the existing "no math at cursor" message is shown.
 - Label too long for a name: message `LabelTooLong` with L. No bookmark `name` in the document
   (`Document.Bookmarks.Exists`): message `ReferenceUndefined` with L. In both cases nothing changes.
-- Insertion: the reference text is replaced by a field with code ` REF <name> \h ` (result: the bookmark text, e.g.
-  `1`), for `\eqref` surrounded by plain text `(` and `)`. The inserted text takes the formatting of the replaced
-  text's first character. One undo entry with the existing undo name. No other field is updated.
+- Insertion: the reference text is replaced by a field with code ` REF <name> \h \* CHARFORMAT ` (result: the
+  bookmark text as plain text, e.g. `1`), for `\eqref` surrounded by plain text `(` and `)`. The field code, its
+  result and the parentheses take the formatting of the replaced text's first character; the add-in does not set
+  fonts itself, so the reference text may be any length (`\ref` replaces it with no remaining text). One undo
+  entry with the existing undo name. The new field is updated; no other field is.
 
 Equation conversion (add-in):
 
@@ -223,9 +228,10 @@ Thread safety / ownership: unchanged (static, stateless Core API; the add-in run
 | A21 | `TryRead`: `\ref{}`, `\ref{a}b`, `$\ref{a}$`, `\ref a`, `\refx{a}`, `\ref{a{b}}`, `\eqref{a`; `TryRead(null)` | null ×7; ArgumentNullException | R4 | Automated |
 | A22 | `Find("式\eqref{a}より", caret)` for every caret 0..12 | span (1,10) for carets 2..10; null for 0, 1, 11, 12 | R4 | Automated |
 | A23 | `Find(@"\\ref{a}", 5)`; `Find("\\ref{a\uFFFCb}", 3)`; null text; caret -1 / length+1 | null; null; ArgumentNullException; ArgumentOutOfRangeException | R4 | Automated |
-| A24 | Word: equations `\begin{equation}a\label{eq:p}\end{equation}`, `\begin{equation}b\label{eq:q}\end{equation}`; text `式\eqref{eq:q}と\ref{eq:p}` (caret in each, convert) | text `式(2)と1`; field codes ` REF CEq_eq_cq \h ` / ` REF CEq_eq_cp \h `; Ctrl+click jumps to the equation; Ctrl+Z once restores each reference text | R4 | Manual: build, open Word, type, convert each with the button |
+| A24 | Word: equations `\begin{equation}a\label{eq:p}\end{equation}`, `\begin{equation}b\label{eq:q}\end{equation}`; text `式\eqref{eq:q}と\ref{eq:p}` (caret in each, convert) | text `式(2)と1`; field codes ` REF CEq_eq_cq \h \* CHARFORMAT ` / ` REF CEq_eq_cp \h \* CHARFORMAT `; both conversions succeed; Ctrl+click jumps to the equation; Ctrl+Z once restores each reference text | R4 | Manual: build, open Word, type, convert each with the button |
 | A25 | A24 doc; Insert → Bookmark, then Insert → Cross-reference (type Bookmark) | both list `CEq_eq_cp`, `CEq_eq_cq`; Go To selects the equation's number | R3 | Manual |
-| A26 | A24 doc; insert a new numbered equation above the first and convert it | references show `(3)` and `2` without pressing F9 | R7 | Manual |
+| A26 | A24 doc; insert a new numbered equation above the first and convert it | references show `(3)` and `2` without pressing F9, as ordinary text (not an equation) in the surrounding text's font; then convert another `\eqref{eq:q}` typed after them: it succeeds | R7 | Manual |
+| A26b | Text `\ref{eq:p}` made bold, red, Arial before converting | the number keeps bold, red, Arial after conversion and after A26's renumbering | R4 | Manual |
 | A27 | A24 doc plus: a caption via References → Insert Caption (label Equation) at the end, a user bookmark `Mine` on a word with a `REF Mine` field elsewhere; change the bookmarked word; then do A26 | the caption field result and the `REF Mine` result are not changed by the conversion (their field codes and results stay as before); CorrectEqn's numbers and references are updated | R8 | Manual |
 | A28 | Selection `\ref{eq:nothere}`; then convert another `\begin{equation}c\label{eq:p}\end{equation}`; then `\ref{` + 37 letters + `}` | message "label not found" with `eq:nothere`; "label already used" with `eq:p`; "label too long"; document unchanged each time | R5, R6 | Manual |
 | A29 | `\begin{equation}a\label{t}\tag{A}\end{equation}`, then `\eqref{t}` | shows `(𝐴)` | R1, R4 | Manual |
