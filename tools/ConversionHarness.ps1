@@ -1,0 +1,137 @@
+<#
+.SYNOPSIS
+Runs the add-in's real conversion code against documents in a separate, hidden Word, without the ribbon.
+
+.DESCRIPTION
+Dot-source this file, then call Start-ConversionHarness, Invoke-Conversion and Stop-ConversionHarness.
+The built add-in (bin\<Configuration>\CorrectEqn.dll) is loaded into this PowerShell process and its
+LatexSelectionConverter.Convert is called with the harness's Word. Message boxes the add-in shows are read and
+answered by a watcher thread (OK, or No for a question), and returned by Invoke-Conversion.
+Word must not be running: the harness starts its own instance and quits it.
+
+.EXAMPLE
+. tools/ConversionHarness.ps1
+Start-ConversionHarness -Configuration Debug
+$doc = $script:HarnessWord.Documents.Add(); $doc.Content.Text = 'see $x^2$ here'
+Invoke-Conversion $doc.Range(4, 9)
+Stop-ConversionHarness
+#>
+
+$ErrorActionPreference = 'Stop'
+
+if (-not ('CorrectEqnHarness.DialogWatcher' -as [type])) {
+    Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+
+namespace CorrectEqnHarness
+{
+    // Reads and answers the message boxes of this process: OK, or No when the box asks a question.
+    public static class DialogWatcher
+    {
+        private delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr lParam);
+        [DllImport("user32.dll")] private static extern bool EnumWindows(EnumWindowsProc proc, IntPtr lParam);
+        [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, StringBuilder text, int max);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr hwnd, StringBuilder text, int max);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern uint GetDlgItemText(IntPtr hwnd, int id, StringBuilder text, int max);
+        [DllImport("user32.dll")] private static extern IntPtr GetDlgItem(IntPtr hwnd, int id);
+        [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hwnd);
+        [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+        private static readonly List<string> messages = new List<string>();
+        private static readonly HashSet<IntPtr> seen = new HashSet<IntPtr>();
+        private static Thread thread;
+        private static volatile bool running;
+
+        public static void Start()
+        {
+            if (running) return;
+            running = true;
+            thread = new Thread(Loop) { IsBackground = true };
+            thread.Start();
+        }
+
+        public static void Stop() { running = false; }
+
+        public static string[] Take()
+        {
+            lock (messages) { var result = messages.ToArray(); messages.Clear(); return result; }
+        }
+
+        private static void Loop()
+        {
+            var self = (uint)System.Diagnostics.Process.GetCurrentProcess().Id;
+            while (running)
+            {
+                EnumWindows((hwnd, _) =>
+                {
+                    uint pid;
+                    GetWindowThreadProcessId(hwnd, out pid);
+                    if (pid != self || !IsWindowVisible(hwnd)) return true;
+                    var name = new StringBuilder(64);
+                    GetClassName(hwnd, name, 64);
+                    if (name.ToString() != "#32770") return true;
+                    var title = new StringBuilder(256);
+                    GetWindowText(hwnd, title, 256);
+                    var text = new StringBuilder(4096);
+                    GetDlgItemText(hwnd, 0xFFFF, text, 4096);
+                    if (text.Length == 0) return true; // not filled in yet
+                    var no = GetDlgItem(hwnd, 7); // IDNO: the box asks a question
+                    if (seen.Add(hwnd))
+                        lock (messages) messages.Add(title + ": " + text.ToString().Replace("\r", "").Replace("\n", " / ") + (no != IntPtr.Zero ? " [answered No]" : ""));
+                    // An OK-only box closes on WM_CLOSE; a Yes/No box has no close, so click No (BM_CLICK).
+                    if (no != IntPtr.Zero) PostMessage(no, 0x00F5, IntPtr.Zero, IntPtr.Zero);
+                    else PostMessage(hwnd, 0x0010, IntPtr.Zero, IntPtr.Zero);
+                    return true;
+                }, IntPtr.Zero);
+                Thread.Sleep(100);
+            }
+        }
+    }
+}
+'@
+}
+
+function Start-ConversionHarness {
+    param([ValidateSet('Debug', 'Release')][string]$Configuration = 'Release')
+    if (Get-Process WINWORD -ErrorAction SilentlyContinue) { throw 'Close Word first: the harness starts its own Word.' }
+    $bin = Join-Path (Split-Path -Parent $PSScriptRoot) "CorrectEqn\bin\$Configuration"
+    Add-Type -AssemblyName 'Microsoft.Office.Interop.Word'
+    [void][Reflection.Assembly]::LoadFrom((Join-Path $bin 'CorrectEqn.Core.dll'))
+    $addin = [Reflection.Assembly]::LoadFrom((Join-Path $bin 'CorrectEqn.dll'))
+    $script:HarnessConvert = $addin.GetType('CorrectEqn.LatexSelectionConverter').GetMethod('Convert', [Reflection.BindingFlags]'NonPublic,Static')
+    $script:HarnessWord = New-Object -ComObject Word.Application
+    [CorrectEqnHarness.DialogWatcher]::Start()
+}
+
+# Selects the range in its own story and runs the add-in's conversion; returns the messages it showed.
+function Invoke-Conversion {
+    param([Parameter(Mandatory = $true)]$Range)
+    $Range.Select()
+    [void][CorrectEqnHarness.DialogWatcher]::Take()
+    try { $script:HarnessConvert.Invoke($null, [object[]]@($script:HarnessWord.psobject.BaseObject)) }
+    catch { return @("THROWN: " + $_.Exception.InnerException.Message) }
+    Start-Sleep -Milliseconds 300
+    return [CorrectEqnHarness.DialogWatcher]::Take()
+}
+
+function Stop-ConversionHarness {
+    [CorrectEqnHarness.DialogWatcher]::Stop()
+    if ($script:HarnessWord) {
+        foreach ($document in @($script:HarnessWord.Documents)) { $document.Close([ref]0) }
+        $script:HarnessWord.Quit([ref]0)
+        [void][Runtime.InteropServices.Marshal]::ReleaseComObject($script:HarnessWord)
+        $script:HarnessWord = $null
+    }
+}
+
+# Story text on one line, as in the debug log: paragraph mark, line break, end-of-cell mark and tab as symbols.
+# The symbols are written as code points: Windows PowerShell 5.1 reads a script without a BOM as ANSI.
+function Format-StoryText([string]$text) {
+    if ($null -eq $text) { return '<null>' }
+    return ($text -replace "`r", [string][char]0x00B6 -replace "`v", [string][char]0x21B5 -replace "`a", [string][char]0x00A4 -replace "`t", [string][char]0x2192)
+}
