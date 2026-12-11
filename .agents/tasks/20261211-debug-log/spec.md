@@ -76,6 +76,7 @@ internal static class DebugLog
 | `PlaceCaretAfterEquation` | Number of OMaths in the inserted range, the chosen OMath's range and `Type`, the branch taken (inline / next paragraph / added paragraph), and the final selection start/end |
 | `InsertReference` | Bookmark name, style, field code/result ranges, caret position |
 | `Rollback` | Whether an undo was done |
+| Every early return of `Convert` that refuses without an exception (macro file not usable, no math at the caret, selection not plain text, label too long, undefined reference, label already used) | `Refused: <reason>` with the label where there is one (amended with the human's approval on 2026-12-11, found in M2) |
 | Every `catch` in the add-in (`EquationLabelView`, `HelpCommand`, `LatexSelectionConverter`, `MacroFile`, `UiStrings`, `UpdateCommand`) | `DebugLog.Exception(<where>, exception)` |
 
 The LaTeX text of the range being converted is written to the log; nothing else of the document's content (R9).

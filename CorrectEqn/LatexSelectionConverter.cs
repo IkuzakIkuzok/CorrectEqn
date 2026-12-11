@@ -20,19 +20,25 @@ internal static class LatexSelectionConverter
             var range = application.Selection.Range.Duplicate;
             DebugLog.Write(() => $"Convert: selection {range.Start}-{range.End}, story {range.StoryType}");
             TrimEndOfCellMark(range);
-            if (!MacroFile.TryLoad(out var macros)) return;
+            if (!MacroFile.TryLoad(out var macros))
+            {
+                DebugLog.Write(() => "Refused: macro file not usable");
+                return;
+            }
             var fromCaret = range.Start == range.End;
             if (fromCaret)
             {
                 range = FindMathAtCaret(range);
                 if (range is null)
                 {
+                    DebugLog.Write(() => "Refused: no math at the caret");
                     ShowError(UiStrings.Current.NoMathAtCursor);
                     return;
                 }
             }
             else if (!IsPlainText(range))
             {
+                DebugLog.Write(() => "Refused: selection is not plain text");
                 ShowError(UiStrings.Current.SelectionNotPlainText);
                 return;
             }
@@ -42,11 +48,13 @@ internal static class LatexSelectionConverter
             {
                 if (!EquationLabels.TryGetBookmarkName(reference.Label, out var name))
                 {
+                    DebugLog.Write(() => $"Refused: label too long: {reference.Label}");
                     ShowError(string.Format(UiStrings.Current.LabelTooLong, reference.Label));
                     return;
                 }
                 if (!range.Document.Bookmarks.Exists(name))
                 {
+                    DebugLog.Write(() => $"Refused: undefined reference: {reference.Label}");
                     ShowError(string.Format(UiStrings.Current.ReferenceUndefined, reference.Label));
                     return;
                 }
@@ -60,6 +68,7 @@ internal static class LatexSelectionConverter
             {
                 EquationLabels.TryGetBookmarkName(label, out var name);
                 if (!range.Document.Bookmarks.Exists(name)) continue;
+                DebugLog.Write(() => $"Refused: label already used: {label}");
                 ShowError(string.Format(UiStrings.Current.LabelAlreadyUsed, label));
                 return;
             }
