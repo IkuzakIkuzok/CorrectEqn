@@ -33,6 +33,12 @@ dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 The tests cover `CorrectEqn.Core` only. Behavior inside Word (insertion, undo, paragraph handling, equation numbers,
 rendering) is checked by hand in Word; the manual checks of each task are listed in its spec under `.agents/tasks/`.
 
+Test Explorer in Visual Studio can show fewer tests than `dotnet test` runs. A theory whose data cannot survive
+discovery intact, such as strings with unpaired surrogates, uses `[MemberData(..., DisableDiscoveryEnumeration = true)]`
+(`CoverageTests.ConversionErrorsHaveExactKindAndPosition`). Test Explorer lists such a theory as one test, but the run
+executes every row. The difference is expected, not a missing or duplicated test. `dotnet test --list-tests` shows
+the discovered count.
+
 ## Releasing
 
 Users install from a zip on GitHub Releases (see the README). To make one:
