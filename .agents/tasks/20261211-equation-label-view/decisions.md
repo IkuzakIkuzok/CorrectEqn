@@ -1,0 +1,2 @@
+- [Codex] Used EquationLabelView with a compact 440x220 window and space for at least five rows.
+- [Codex] Used an IWin32Window wrapper around Word's window handle for modal ownership.
