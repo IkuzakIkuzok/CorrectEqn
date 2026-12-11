@@ -82,6 +82,13 @@ character), `Detail` = the expected closing delimiter as written in LaTeX: `)` `
   the closing delimiter only, as after `(x)` (`\ab*(x)^2` = `(x)^2`).
 - Size modifier: the same as `*` with `\bigl<o> … \bigr<c>` (the converter gives sized delimiters normal size, so
   this equals the `*` output; all six sizes are accepted).
+- **Content boundary of the plain forms** (amended 2026-12-11, human decision B): in every plain form (`\ab*`,
+  `\ab<size>`, `\pab*`, `\pab[size]` …) the content is parsed as a bounded unit that ends at the closing delimiter.
+  Structures inside it whose operand the converter extends to following atoms (large operators such as `\sum`,
+  functions such as `\sin`) end there too, as in `\left … \right`. So `\ab*(\sum x)y` ≡ `({\sum x})y`, not
+  `(\sum x)y` (where the sum's operand would be `x)y`). LaTeX has no operand boundary, so this does not change the
+  correspondence with LaTeX; colour scoping and "scripts attach to the closing delimiter" stay as described here.
+  "The OMML of `( C )`" in this section is meant with this boundary.
 
 **`\pab \bab \Bab \vab \aab \Vab`** (physics2's `som` signature: star, optional size, mandatory argument):
 
@@ -163,6 +170,7 @@ New test file `CorrectEqn.Core.Tests/AutoBraceTests.cs`. "≡" means `XNode.Deep
 | A10 | For each of the six commands with its pair: `\pab{x}`, `\pab x` | ≡ `\left( x \right)` (with that command's pair) | R3 |
 | A11 | For each of the six: `\pab*{x}`; `\pab[big]{x}`; `\pab [Big] {x}`; `\pab*[big]{x}` | ≡ `(x)`; `\bigl(x\bigr)`; `\bigl(x\bigr)`; `(x)` (with that command's pair) | R3 |
 | A12 | `\pab*{\color{red}x}y`; `\pab[big]{\color{red}x}y`; `\pab{\color{red}x}y` | ≡ `(\color{red}x)y`; `\bigl(\color{red}x\bigr)y`; `\left(\color{red}x\right)y` | R3 |
+| A12b | `\ab*(\sum x)y`; `\ab\big(\sin x)y`; `\pab*{\sum x}y`; `\pab[big]{\sum x}y` | ≡ `({\sum x})y`; `\bigl({\sin x}\bigr)y`; `({\sum x})y`; `\bigl({\sum x}\bigr)y` (operand ends at the closing delimiter) | R2, R3 |
 | A13 | Macros `\newcommand\p[1]{\ab(#1)}`, source `\p{x}`; `ConvertApproximately` on `\ab(x)` | ≡ `\left(x\right)`; paragraph ≡ strict conversion, no approximations | R1 |
 | A14 | `\ab(x` | `UnclosedDelimiter`, position 3, detail `)` | R5 |
 | A15 | `a+\ab<x`; `\ab\{x`; `\ab\langle x`; `\ab|x` | `UnclosedDelimiter`; positions 5, 3, 3, 3; details `>`, `\}`, `\rangle`, `|` | R5 |
