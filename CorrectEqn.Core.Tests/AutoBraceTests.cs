@@ -60,11 +60,18 @@ public sealed class AutoBraceTests
     [InlineData(@"\ab*(x)^2", "(x)^2")]
     [InlineData(@"\ab\Big[x]^2", @"\bigl[x\bigr]^2")]
     [InlineData(@"{\ab*(x)}^2", @"{(x)}^2")]
-    [InlineData(@"\pab*{\sum x}y", @"(\sum x)y")]
-    [InlineData(@"\pab[big]{\sum x}y", @"\bigl(\sum x\bigr)y")]
+    [InlineData(@"\pab*{\sum x}y", @"({\sum x})y")]
+    [InlineData(@"\pab[big]{\sum x}y", @"\bigl({\sum x}\bigr)y")]
     [InlineData(@"\pab*{x}^2", @"(x)^2")]
     [InlineData(@"\pab{a{b}c}", @"\left(a{b}c\right)")]
     [InlineData("\\ab(x % comment\n)", @"\left(x\right)")]
+    [InlineData(@"\ab*(\sum x)y", @"({\sum x})y")]
+    [InlineData(@"\ab\big(\sin x)y", @"\bigl({\sin x}\bigr)y")]
+    [InlineData(@"\pab{a\middle|b}", @"\left(a\middle|b\right)")]
+    [InlineData(@"\ab(\pab*{\sum x}y)z", @"\left(({\sum x})y\right)z")]
+    [InlineData(@"\ab*(\color{red}x)^2y", @"(\textcolor{red}{x}\textcolor{red}{)}^2y")]
+    [InlineData(@"\pab*{\color{red}x}^2y", @"(\color{red}x)^2y")]
+    [InlineData(@"\ab(\left[x\right])y", @"\left(\left[x\right]\right)y")]
     public void EquivalentSpellings(string source, string expected) => Equal(source, expected);
 
     [Fact] // A6
@@ -158,6 +165,10 @@ public sealed class AutoBraceTests
     [InlineData(@"\pab[ big ]{x}", LatexErrorKind.UnsupportedCommand, 0, @"\pab[ big ]")]
     [InlineData(@"\pab*{x}\ab(z", LatexErrorKind.UnclosedDelimiter, 11, ")")]
     [InlineData(@"\pab*{\ab[z}", LatexErrorKind.UnclosedDelimiter, 9, "]")]
+    [InlineData(@"\ab(\frac{a})", LatexErrorKind.MissingArgument, 12, @"\frac")]
+    [InlineData(@"\ab*(\frac{a})", LatexErrorKind.MissingArgument, 13, @"\frac")]
+    [InlineData(@"\pab*{\frac{a}}", LatexErrorKind.MissingArgument, 14, @"\frac")]
+    [InlineData(@"\pab*{x}\frac{a}", LatexErrorKind.MissingArgument, 16, @"\frac")]
     public void ArgumentErrors(string source, LatexErrorKind kind, int position, string detail) => Error(source, kind, position, detail);
 
     private static void Error(string source, LatexErrorKind kind, int position, string? detail)

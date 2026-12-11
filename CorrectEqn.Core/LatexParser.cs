@@ -10,14 +10,13 @@ namespace CorrectEqn.Core;
 
 internal sealed class LatexParser(LatexInput input, List<Approximation>? approximations = null)
 {
-    private string source = input.Body;
-    private List<int>? sourcePositions;
+    private readonly string source = input.Body;
+    private int limit = input.Body.Length;
     private readonly MathMode mode = input.Mode;
     private int index;
     private string? activeColor;
     private readonly List<(int Position, string Command)> colorApproximations = [];
     private sealed class EquationNumber;
-    private sealed class PlainAutoBraceContent(IEnumerable<XElement> content) : List<XElement>(content);
 
     // The token at peekedIndex, cached so that repeated Peek() calls at one position create no new strings.
     // peekedCommand is the token without its backslash, or null when the token is not a command.
@@ -64,11 +63,11 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     }
 
     private LatexConversionException Error(LatexErrorKind kind, int? position = null, string? detail = null)
-        => new(kind, this.sourcePositions is null ? position ?? this.index : this.sourcePositions[position ?? this.index], detail);
+        => new(kind, position ?? this.index, detail);
 
     private void Skip()
     {
-        while (this.index < this.source.Length)
+        while (this.index < this.limit)
         {
             if (char.IsWhiteSpace(this.source[this.index]))
             {
@@ -76,7 +75,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 continue;
             }
             if (this.source[this.index] != '%') break;
-            while (this.index < this.source.Length && this.source[this.index] != '\n') this.index++;
+            while (this.index < this.limit && this.source[this.index] != '\n') this.index++;
         }
     }
 
@@ -98,7 +97,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     {
         this.peekedIndex = this.index;
         this.peekedCommand = null;
-        if (this.index == this.source.Length)
+        if (this.index == this.limit)
         {
             this.peekedToken = "";
             return;
@@ -109,11 +108,11 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             return;
         }
         var end = this.index + 1;
-        if (end < this.source.Length && IsLetter(this.source[end]))
+        if (end < this.limit && IsLetter(this.source[end]))
         {
-            while (end < this.source.Length && IsLetter(this.source[end])) end++;
+            while (end < this.limit && IsLetter(this.source[end])) end++;
         }
-        else if (end < this.source.Length) end++;
+        else if (end < this.limit) end++;
         this.peekedToken = this.source.Substring(this.index, end - this.index);
         this.peekedCommand = end == this.index + 1 ? "" : this.source.Substring(this.index + 1, end - this.index - 1);
     }
@@ -283,8 +282,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         {
             Take();
             var modelStart = this.index;
-            while (this.index < this.source.Length && this.source[this.index] != ']') this.index++;
-            if (this.index == this.source.Length) throw Error(LatexErrorKind.UnbalancedGroup);
+            while (this.index < this.limit && this.source[this.index] != ']') this.index++;
+            if (this.index == this.limit) throw Error(LatexErrorKind.UnbalancedGroup);
             model = this.source.Substring(modelStart, this.index - modelStart);
             this.index++;
         }
@@ -370,7 +369,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private XElement Character(string token)
     {
-        if (char.IsHighSurrogate(token[0])) token += this.source[this.index++];
+        if (char.IsHighSurrogate(token[0]) && this.index < this.limit) token += this.source[this.index++];
         if (token == "'" && Peek() == "'")
         {
             Take();
@@ -500,7 +499,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var token = Peek();
         if (token is "" or "}") throw Error(LatexErrorKind.MissingArgument, detail: @"\not");
         // The operand as written: a typed character (both halves of a surrogate pair) or one command token.
-        var operand = char.IsHighSurrogate(token[0]) && this.index + 1 < this.source.Length
+        var operand = char.IsHighSurrogate(token[0]) && this.index + 1 < this.limit
             ? this.source.Substring(this.index, 2) : token;
         var command = PeekCommand();
         var character = command is null ? operand : LatexSymbols.Characters.TryGetValue(command, out var symbol) ? symbol : null;
@@ -586,7 +585,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         Take();
         var start = this.index;
         var end = FindAutoBraceEnd(opening, closing, position);
-        return ParseAutoBrace(opening, closing, start, end, plain);
+        return ParseAutoBrace(opening, closing, start, end, plain, true);
     }
 
     private int FindAutoBraceEnd(string opening, string closing, int position)
@@ -632,26 +631,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         if (argument == "{") { start = this.index; end = FindAutoBraceEnd("{", "}", start - 1); }
         var opening = LatexSymbols.NamedAutoBraces[command];
         var closing = LatexSymbols.AutoBracePairs[opening];
-        if (star || size is not null) return ExpandNamedAutoBrace(opening, closing, position, start, end);
-        return ParseAutoBrace(opening, closing, start, end, false);
-    }
-
-    private List<XElement> ExpandNamedAutoBrace(string opening, string closing, int position, int start, int end)
-    {
-        // Ungrouped named forms expand into the surrounding stream, including operator operands.
-        var prefix = opening + " ";
-        var suffix = "\n" + closing + " ";
-        this.sourcePositions ??= [.. Enumerable.Range(0, this.source.Length + 1)];
-        var positions = Enumerable.Repeat(this.sourcePositions[position], prefix.Length)
-            .Concat(this.sourcePositions.Skip(start).Take(end - start))
-            .Concat(Enumerable.Repeat(this.sourcePositions[end], suffix.Length)).ToArray();
-        var replacement = prefix + this.source.Substring(start, end - start) + suffix;
-        this.sourcePositions.RemoveRange(position, this.index - position);
-        this.sourcePositions.InsertRange(position, positions);
-        this.source = this.source.Substring(0, position) + replacement + this.source.Substring(this.index);
-        this.index = position;
-        this.peekedIndex = -1;
-        return Primary();
+        return ParseAutoBrace(opening, closing, start, end, star || size is not null, false);
     }
 
     private string? AutoBraceSize(string command)
@@ -670,30 +650,59 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return text;
     }
 
-    private List<XElement> ParseAutoBrace(string opening, string closing, int start, int end, bool plain)
+    private List<XElement> ParseAutoBrace(string opening, string closing, int start, int end, bool plain, bool scoped)
     {
-        if (opening == "<") { opening = @"\langle"; closing = @"\rangle"; }
-        var prefix = (plain ? "" : @"\left") + opening + " ";
-        var body = prefix + this.source.Substring(start, end - start) + "\n" + (plain ? "" : @"\right") + closing;
-        var parser = new LatexParser(new LatexInput(body, this.mode), approximations) { activeColor = this.activeColor };
-        var content = ParseAutoBraceContent(parser, start, end, prefix.Length);
-        return plain ? new PlainAutoBraceContent(content) : content;
+        var resume = this.index;
+        var savedColor = this.activeColor;
+        var begin = AutoBraceCharacter(opening);
+        var finish = AutoBraceCharacter(closing);
+        var content = BoundedAutoBrace(begin, finish, start, end, plain);
+        if (this.index < resume) Take();
+        if (!plain) return content;
+        var last = Run(finish);
+        ApplyColor([last], this.activeColor);
+        if (scoped) this.activeColor = savedColor;
+        var (sub, sup, _) = ReadScripts();
+        var scripted = ApplyScripts([last], sub, sup);
+        ApplyColor(scripted, this.activeColor);
+        content.AddRange(scripted);
+        return content;
     }
 
-    private List<XElement> ParseAutoBraceContent(LatexParser parser, int start, int end, int prefixLength)
+    private List<XElement> BoundedAutoBrace(string begin, string end, int start, int finish, bool plain)
     {
+        var savedLimit = this.limit;
+        this.index = start;
+        SetLimit(finish);
         try
         {
-            var content = parser.SequenceContent(() => parser.index == parser.source.Length);
-            this.colorApproximations.AddRange(parser.colorApproximations.Select(entry =>
-                (Math.Max(start, Math.Min(end, start + (parser.sourcePositions is null ? entry.Position : parser.sourcePositions[entry.Position]) - prefixLength)), entry.Command)));
+            var content = plain ? PlainAutoBrace(begin) : [LeftRight(begin, end)];
+            if (this.index != finish) throw Error(LatexErrorKind.UnbalancedGroup);
             return content;
         }
-        catch (LatexConversionException exception)
-        {
-            throw Error(exception.Kind, Math.Max(start, Math.Min(end, start + exception.Position - prefixLength)), exception.Detail);
-        }
+        finally { SetLimit(savedLimit); }
     }
+
+    private void SetLimit(int value)
+    {
+        this.limit = value;
+        this.peekedIndex = -1;
+    }
+
+    private List<XElement> PlainAutoBrace(string begin)
+    {
+        List<XElement> content = [Run(begin)];
+        ApplyColor(content, this.activeColor);
+        content.AddRange(SequenceContent(() => this.index == this.limit));
+        return content;
+    }
+
+    private static string AutoBraceCharacter(string token) => token switch
+    {
+        "<" => LatexSymbols.Characters["langle"],
+        ">" => LatexSymbols.Characters["rangle"],
+        _ => token.StartsWith("\\", StringComparison.Ordinal) ? LatexSymbols.Characters[token.Substring(1)] : token,
+    };
 
     private List<XElement> SizedDelimiter(string command, string token, int position)
     {
@@ -707,10 +716,10 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         Take();
         var start = this.index;
         var depth = 1;
-        while (this.index < this.source.Length)
+        while (this.index < this.limit)
         {
             var c = this.source[this.index++];
-            if (c == '\\' && this.index < this.source.Length)
+            if (c == '\\' && this.index < this.limit)
             {
                 this.index++;
                 continue;
@@ -749,13 +758,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private List<XElement> Scripts(List<XElement> content)
     {
-        var plain = content is PlainAutoBraceContent;
         var (sub, sup, _) = ReadScripts();
-        if (!plain || (sub is null && sup is null)) return ApplyScripts(content, sub, sup);
-        var last = content[content.Count - 1];
-        content.RemoveAt(content.Count - 1);
-        content.AddRange(ApplyScripts([last], sub, sup));
-        return content;
+        return ApplyScripts(content, sub, sup);
     }
 
     private static List<XElement> ApplyScripts(List<XElement> content, List<XElement>? sub, List<XElement>? sup)
@@ -811,19 +815,21 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         throw Error(LatexErrorKind.InvalidDelimiter, position);
     }
 
-    private XElement LeftRight()
+    private XElement LeftRight() => LeftRight(ReadDelimiter());
+
+    private XElement LeftRight(string begin, string? end = null)
     {
         var savedColor = this.activeColor;
-        var begin = ReadDelimiter();
         var entries = new List<XElement>();
         string? separator = null;
         while (true)
         {
-            entries.Add(E("e", SequenceContent(() => Peek() is @"\right" or @"\middle")));
+            entries.Add(E("e", SequenceContent(() => Peek() == @"\middle" || (end is null ? Peek() == @"\right" : this.index == this.limit))));
+            if (end is not null && this.index == this.limit) break;
             if (Take() == @"\right") break;
             separator = ReadDelimiter();
         }
-        var end = ReadDelimiter();
+        end ??= ReadDelimiter();
         this.activeColor = savedColor;
         return E("d", E("dPr", Val("begChr", begin), separator is null ? null : Val("sepChr", separator), Val("endChr", end)), entries);
     }
