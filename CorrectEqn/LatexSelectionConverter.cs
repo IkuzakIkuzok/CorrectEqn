@@ -64,7 +64,7 @@ internal static class LatexSelectionConverter
             insertion = new InsertionState(range);
             insertion.Insert(application, range, package);
             UpdateEquationNumbers(insertion.Document, paragraph);
-            insertion.PlaceCaretAfterEquation(application);
+            insertion.PlaceCaretAfterEquation(application, IsDisplay(paragraph));
             insertion.EndRecord(application);
         }
         catch (LatexConversionException exception)
@@ -182,6 +182,12 @@ internal static class LatexSelectionConverter
         return MessageBox.Show(message, "CorrectEqn", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     }
 
+    private static bool IsDisplay(XElement paragraph)
+    {
+        XNamespace m = "http://schemas.openxmlformats.org/officeDocument/2006/math";
+        return paragraph.Element(m + "oMathPara") is not null;
+    }
+
     private static void UpdateEquationNumbers(Word.Document document, XElement paragraph)
     {
         XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
@@ -247,6 +253,8 @@ internal static class LatexSelectionConverter
         private readonly string selectedText;
         private readonly Word.Range story;
         private readonly int storyEnd;
+        private readonly Word.WdStoryType storyType;
+        private readonly int storyLength;
         private readonly int paragraphCount;
         private bool recordOpen;
         private bool insertionAttempted;
@@ -263,6 +271,8 @@ internal static class LatexSelectionConverter
             this.selectedText = range.Text;
             this.story = this.Document.StoryRanges[Word.WdStoryType.wdMainTextStory];
             this.storyEnd = this.story.End;
+            this.storyType = range.StoryType;
+            this.storyLength = StoryLength();
             this.paragraphCount = this.Document.Paragraphs.Count;
         }
 
@@ -273,8 +283,12 @@ internal static class LatexSelectionConverter
             this.insertionAttempted = true;
             range.InsertXML(package);
             RemoveExtraParagraphMark();
-            this.inserted = this.Document.Range(this.start, this.end + this.story.End - this.storyEnd);
+            // Read the story length afresh: a Range kept from before shrinks when its end is replaced.
+            this.inserted = range.Duplicate;
+            this.inserted.SetRange(this.start, this.end + StoryLength() - this.storyLength);
         }
+
+        private int StoryLength() => this.Document.StoryRanges[this.storyType].End;
 
         internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
         {
@@ -292,29 +306,36 @@ internal static class LatexSelectionConverter
             field.Update();
             // Right after the field end mark (and the closing parenthesis), typed text is outside the field.
             var caret = field.Result.End + 1 + (parenthesized ? 1 : 0);
-            this.Document.Range(caret, caret).Select();
+            Select(range, caret);
         }
 
         // Leaves the caret where writing continues (spec 20261211-caret-after-conversion).
-        internal void PlaceCaretAfterEquation(Word.Application application)
+        // The LaTeX decides inline or display: Word shows an inline equation alone in its paragraph as display.
+        internal void PlaceCaretAfterEquation(Word.Application application, bool display)
         {
             var maths = this.inserted.OMaths;
             if (maths.Count == 0) return;
             var math = maths[maths.Count];
-            if (math.Type == Word.WdOMathType.wdOMathInline)
+            if (!display)
             {
                 // A caret set at the equation's end is still inside it; one move right leaves the equation
                 // without changing the position.
-                var end = math.Range.End;
-                this.Document.Range(end, end).Select();
+                Select(this.inserted, math.Range.End);
                 application.Selection.MoveRight(Word.WdUnits.wdCharacter, 1);
                 return;
             }
             // Typing in a display equation's paragraph would make it inline, so continue in the next paragraph.
             var paragraph = math.Range.Paragraphs[1];
             if (!HasNextParagraphInSameContainer(paragraph)) paragraph.Range.InsertParagraphAfter();
-            var next = math.Range.Paragraphs[1].Next().Range.Start;
-            this.Document.Range(next, next).Select();
+            Select(this.inserted, math.Range.Paragraphs[1].Next().Range.Start);
+        }
+
+        // Selects a caret in the story of the given range.
+        private static void Select(Word.Range story, int position)
+        {
+            var caret = story.Duplicate;
+            caret.SetRange(position, position);
+            caret.Select();
         }
 
         private static bool HasNextParagraphInSameContainer(Word.Paragraph paragraph)
