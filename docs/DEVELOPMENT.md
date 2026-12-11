@@ -23,9 +23,18 @@ targets.
 ## Diagnostic log
 
 Build with `-p:Configuration=Debug` to append diagnostics to
-`%LOCALAPPDATA%\CorrectEqn\debug.log` (rotated to `debug.log.old` after 1 MiB).
+`%LOCALAPPDATA%\CorrectEqn\debug.log`. The log is rotated to `debug.log.old` only at the start of a conversion once it is past
+1 MiB, so one conversion's entries stay in one file.
 A Debug build registers `bin\Debug\CorrectEqn.vsto`; build Release again to switch back.
-Release builds never log.
+Release builds never log. After changing logging calls, check both builds:
+
+```sh
+powershell -ExecutionPolicy Bypass -File tools/Test-DebugLog.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/Test-DebugLog.ps1 -Configuration Debug
+```
+
+The script reads the IL of `bin\<Configuration>\CorrectEqn.dll`: Release must contain no call to `DebugLog`, and Debug
+must contain the calls.
 
 The log contains the LaTeX of converted ranges, so formulas of unpublished work can end up in it.
 The add-in never sends it anywhere. Check it before sharing (for example in an issue), and delete it
@@ -137,6 +146,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/LatexSelectionConverter.cs` | Reads the selection, inserts the result, undo record, field update, error messages |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
+| `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/install.cmd` | Installer shipped in the release zip |
 
 ## Design rules

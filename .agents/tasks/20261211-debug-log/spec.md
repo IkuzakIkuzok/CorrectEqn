@@ -126,8 +126,8 @@ The log stays on the user's PC (R8).
 
 | ID | Condition / input | Expected result | Requirement | Verification |
 |----|-------------------|-----------------|-------------|--------------|
-| A1 | Release build: search `CorrectEqn/bin/Release/CorrectEqn.dll` call sites with reflection/IL (Claude's script): no method body calls `DebugLog.Write` / `DebugLog.Exception` | No calls | R2 | Automated (Claude, script) |
-| A2 | Debug build: same script | Calls present | R1 | Automated (Claude, script) |
+| A1 | Release build: search `CorrectEqn/bin/Release/CorrectEqn.dll` call sites with reflection/IL (`tools/Test-DebugLog.ps1`, kept in the repository at the human's request): no method outside `DebugLog` calls `DebugLog.Write` / `WriteConversionStart` / `Exception` | No calls | R2 | Automated (script) |
+| A2 | Debug build: same script | Calls present | R1 | Automated (script) |
 | M1 | Debug build in Word: convert `see $x^2$ here` | `debug.log` has the start, range, mode, insertion and caret entries for this conversion, each with timestamp and pid | R1, R4 | Manual |
 | M2 | Debug build: convert an unsupported command (error message as usual) and a `\ref` to an undefined label | Usual messages; log has the conversion entries (no exception entry for an expected conversion error is required) | R4 | Manual |
 | M3 | Debug build: make the log file read-only, convert | Conversion works as usual, no extra message | R5 | Manual |
