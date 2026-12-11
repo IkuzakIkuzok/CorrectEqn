@@ -1,14 +1,16 @@
 <#
 .SYNOPSIS
-Converts LaTeX in every kind of Word story with the built add-in and reports what happened.
+Converts LaTeX in every kind of Word story with the built add-in, reports what happened, and checks it against the
+expected results of spec 20261212-story-support (section 7).
 
 .DESCRIPTION
 For each story (main text, footnote, endnote, text box, header, footer, comment, and variants with a sibling story
 of the same type) and each case (inline, display, numbered, reference, error), builds a new document in a hidden
 Word, converts with the add-in's real code (tools/ConversionHarness.ps1), and prints one block per case: messages
 shown, the story text before and after, every other story that changed, the equations, the selection, and whether
-one undo restores every story.
-Word must not be running.
+one undo restores every story. Each deviation from the expected result is printed as a FAIL line; the last line
+counts them, and the exit code is 1 when there is any.
+Word must not be running. Message boxes the add-in shows are answered automatically and may flash on screen.
 
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File tools/Test-StoryConversions.ps1 -Configuration Debug
@@ -17,7 +19,7 @@ powershell -ExecutionPolicy Bypass -File tools/Test-StoryConversions.ps1 -Story 
 param(
     [ValidateSet('Debug', 'Release')][string]$Configuration = 'Release',
     [string[]]$Story = @(),
-    [string[]]$Case = @('InlineSelected', 'InlineCaret', 'InlineAtEnd', 'DisplayWithNext', 'DisplayLast', 'Numbered', 'NumberedSecond', 'NumberedAfterMain', 'Reference', 'ReferenceAfterText', 'Error', 'InlineBeforeEquation')
+    [string[]]$Case = @()
 )
 
 . (Join-Path $PSScriptRoot 'ConversionHarness.ps1')
@@ -26,26 +28,39 @@ $body = 'Body text.'
 $longBody = 'Body text that is long enough to cover the positions of the other stories.'
 $mainEquation = '\begin{equation}\label{eq:m} z \end{equation}'
 
-# Each case: the story's paragraphs, the LaTeX to convert, and whether to start from a caret instead of a selection.
+# Each case: the story's paragraphs, the LaTeX to convert, whether to start from a caret instead of a selection, and
+# the expected outcome (Expect; ExpectInNotes for footnotes, endnotes and comments, ExpectOutside for every other
+# non-main story, when they differ). Outcomes:
+#   Inline, Display (caret at the start of the existing next paragraph), DisplayAdded (a new empty paragraph after the
+#   equation takes the caret), Reference (`see (1) here`, caret after `)`), Refused:<message part>.
+$numbersOnlyInMain = 'Refused:Automatic equation numbers can only be used in the main text'
+$wholeParagraph = 'Refused:Select the whole paragraph'
+$numbered = '\begin{equation}\label{eq:s} y \end{equation}'
 $cases = [ordered]@{
-    InlineSelected  = @{ Lines = @('see $x^2$ here'); Target = '$x^2$' }
-    InlineCaret     = @{ Lines = @('see $x^2$ here'); Target = '$x^2$'; Caret = 2 }
-    InlineAtEnd     = @{ Lines = @('see $x^2$'); Target = '$x^2$' }
-    DisplayWithNext = @{ Lines = @('\[a+b\]', 'next'); Target = '\[a+b\]' }
-    DisplayLast     = @{ Lines = @('intro', '\[a+b\]'); Target = '\[a+b\]' }
-    Numbered        = @{ Lines = @('\begin{equation}\label{eq:s} y \end{equation}', 'next'); Target = '\begin{equation}\label{eq:s} y \end{equation}' }
-    # Not in the first paragraph: a note's or comment's first paragraph starts with its reference mark.
-    NumberedSecond  = @{ Lines = @('intro', '\begin{equation}\label{eq:s} y \end{equation}', 'next'); Target = '\begin{equation}\label{eq:s} y \end{equation}' }
-    # With (1) already in the main text: shows whether the story's numbers continue the main text's.
-    NumberedAfterMain = @{ Lines = @('intro', '\begin{equation}\label{eq:s} y \end{equation}', 'next'); Target = '\begin{equation}\label{eq:s} y \end{equation}'; MainEquation = 'First' }
-    Reference       = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'First' }
-    # Plain main text at the positions the reference has in its own story: shows whether the main text is written to.
-    ReferenceAfterText = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'Last' }
-    Error           = @{ Lines = @('see $\foo$ here'); Target = '$\foo$' }
+    InlineSelected  = @{ Lines = @('see $x^2$ here'); Target = '$x^2$'; Expect = 'Inline' }
+    InlineCaret     = @{ Lines = @('see $x^2$ here'); Target = '$x^2$'; Caret = 2; Expect = 'Inline' }
+    InlineAtEnd     = @{ Lines = @('see $x^2$'); Target = '$x^2$'; Expect = 'Inline' }
     # An equation already right after the target: the caret must land after the converted one, not after this one.
     # The source is much longer than its equation, so a wrongly measured story length shows up here.
-    InlineBeforeEquation = @{ Lines = @('see $\alpha+\beta+\gamma+\delta$ and $y$ end'); Target = '$\alpha+\beta+\gamma+\delta$'; PreConvert = '$y$' }
+    InlineBeforeEquation = @{ Lines = @('see $\alpha+\beta+\gamma+\delta$ and $y$ end'); Target = '$\alpha+\beta+\gamma+\delta$'; PreConvert = '$y$'; Expect = 'Inline' }
+    # A note's or comment's first paragraph starts with its reference mark, so a display equation there is refused.
+    DisplayWithNext = @{ Lines = @('\[a+b\]', 'next'); Target = '\[a+b\]'; Expect = 'Display'; ExpectInNotes = $wholeParagraph }
+    DisplayLast     = @{ Lines = @('intro', '\[a+b\]'); Target = '\[a+b\]'; Expect = 'DisplayAdded' }
+    DisplayMiddle   = @{ Lines = @('intro', '\[a+b\]', 'next'); Target = '\[a+b\]'; Expect = 'Display' }
+    Numbered        = @{ Lines = @($numbered, 'next'); Target = $numbered; Expect = 'Display'; ExpectInNotes = $wholeParagraph; ExpectOutside = $numbersOnlyInMain }
+    NumberedSecond  = @{ Lines = @('intro', $numbered, 'next'); Target = $numbered; Expect = 'Display'; ExpectInNotes = $numbersOnlyInMain; ExpectOutside = $numbersOnlyInMain }
+    # With (1) already in the main text.
+    NumberedAfterMain = @{ Lines = @('intro', $numbered, 'next'); Target = $numbered; MainEquation = 'First'; Expect = 'Display'; ExpectInNotes = $numbersOnlyInMain; ExpectOutside = $numbersOnlyInMain }
+    # A tagged, labeled equation, then a reference to it from the main text.
+    Tagged          = @{ Lines = @('intro', '\[ y \tag{A}\label{eq:t} \]', 'next'); Target = '\[ y \tag{A}\label{eq:t} \]'; Expect = 'Display'; MainReference = '\eqref{eq:t}'; MainReferenceShows = '(' + [char]::ConvertFromUtf32(0x1D434) + ')' } # (A) in math italic, as the tag shows
+    Reference       = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'First'; Expect = 'Reference' }
+    # Plain main text at the positions the reference has in its own story: shows whether the main text is written to.
+    ReferenceAfterText = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'Last'; Expect = 'Reference' }
+    # Then a new numbered equation before eq:m in the main text: the story's reference must follow to (2).
+    ReferenceRenumbered = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'First'; Expect = 'Reference'; Renumber = $true }
+    Error           = @{ Lines = @('see $\foo$ here'); Target = '$\foo$'; Expect = 'Refused:Unsupported command' }
 }
+if (-not $Case) { $Case = @($cases.Keys) }
 
 # The story kinds. A kind ending in 2 (and HeaderLinked, HeaderFirstPage) has a sibling of the same story type with
 # its own text, so a conversion that addresses the wrong instance of the story shows up as a change to the sibling.
@@ -53,7 +68,7 @@ $allKinds = @('Main', 'Footnote', 'Footnote2', 'Endnote', 'Endnote2', 'TextBox',
     'HeaderLinked', 'HeaderFirstPage', 'Footer', 'Footer2', 'Comment', 'Comment2')
 $sibling = 'Sibling text.'
 
-function New-StoryDocument([string]$kind, [string[]]$lines, [string]$mainEquation) {
+function New-StoryDocument([string]$kind, [string[]]$lines, [string]$mainEquation, [string]$mainReference) {
     $word = $script:HarnessWord
     $doc = $word.Documents.Add()
     $doc.ActiveWindow.View.Type = 3 # print layout, so headers, footers and comments can take a selection
@@ -63,6 +78,7 @@ function New-StoryDocument([string]$kind, [string[]]$lines, [string]$mainEquatio
         default { @($script:body) }
     }
     if ($kind -eq 'Main') { $main = @($main) + $lines }
+    if ($mainReference) { $main = @($main) + "see $mainReference here" }
     $doc.Content.Text = $main -join "`r"
     if ($mainEquation) {
         $first = $doc.Paragraphs.Item($(if ($mainEquation -eq 'Last') { 2 } else { 1 })).Range
@@ -129,8 +145,8 @@ function New-StoryDocument([string]$kind, [string[]]$lines, [string]$mainEquatio
 function Get-StoryRange($doc, [string]$kind) {
     switch ($kind) {
         'Main' { return , $doc.StoryRanges.Item(1) }
-        { $_ -in 'Footnote', 'Footnote2' } { return , $doc.Footnotes.Item(1).Range }
-        { $_ -in 'Endnote', 'Endnote2' } { return , $doc.Endnotes.Item(1).Range }
+        { $_ -in 'Footnote', 'Footnote2' } { return , (Get-NoteRange $doc.Footnotes) }
+        { $_ -in 'Endnote', 'Endnote2' } { return , (Get-NoteRange $doc.Endnotes) }
         'TextBox' { return , $doc.Shapes.Item(1).TextFrame.TextRange }
         'TextBox2' { return , $doc.Shapes.Item(2).TextFrame.TextRange }
         'Header' { return , $doc.Sections.Item(1).Headers.Item(1).Range }
@@ -139,8 +155,22 @@ function Get-StoryRange($doc, [string]$kind) {
         'HeaderFirstPage' { return , $doc.Sections.Item(1).Headers.Item(2).Range }
         'Footer' { return , $doc.Sections.Item(1).Footers.Item(1).Range }
         'Footer2' { return , $doc.Sections.Item(2).Footers.Item(1).Range }
-        { $_ -in 'Comment', 'Comment2' } { return , $doc.Comments.Item(1).Range }
+        { $_ -in 'Comment', 'Comment2' } { return , (Get-NoteRange $doc.Comments) }
     }
+}
+
+# The first note or comment: from its start to the paragraph holding the sibling's text, or to the end of the story.
+# After an edit, Word's Footnote/Comment ranges can be wrong (one note's equation reported in the next note's range),
+# and a collapsed range kept at the sibling's start is moved by the edit, so the end is found by the sibling's text.
+function Get-NoteRange($notes) {
+    $range = $notes.Item(1).Range.Duplicate
+    $null = $range.Expand(6) # wdStory
+    $start = $range.Start
+    $end = $range.End
+    $sibling = $range.Duplicate
+    if ($sibling.Find.Execute($script:sibling)) { $end = $sibling.Paragraphs.Item(1).Range.Start }
+    $range.SetRange($start, $end)
+    return , $range
 }
 
 # Text of every story in the document, every instance included (NextStoryRange), keyed by type and instance.
@@ -178,13 +208,19 @@ function Get-Equations($story) {
 }
 
 if (-not $Story) { $Story = $allKinds }
+$caseCount = 0
+$failedCases = @()
 Start-ConversionHarness -Configuration $Configuration
 try {
     foreach ($kind in $Story) {
         foreach ($name in $Case) {
             $spec = $cases[$name]
             Write-Output "== $kind / $name"
-            $doc = New-StoryDocument $kind $spec.Lines ([string]$spec.MainEquation)
+            $expect = $spec.Expect
+            if ($kind -ne 'Main' -and $spec.ExpectOutside) { $expect = $spec.ExpectOutside }
+            if ($kind -match '^(Footnote|Endnote|Comment)' -and $spec.ExpectInNotes) { $expect = $spec.ExpectInNotes }
+            $failures = @()
+            $doc = New-StoryDocument $kind $spec.Lines ([string]$spec.MainEquation) ([string]$spec.MainReference)
             try {
                 if ($spec.PreConvert) {
                     $pre = (Get-StoryRange $doc $kind).Duplicate
@@ -228,6 +264,57 @@ try {
                 # The note, comment, text box, header or footer itself, not only its story (notes and comments share one).
                 $container = (Get-StoryRange $doc $kind).Duplicate
                 Write-Output "  selection:    story $($selection.StoryType), $($selection.Start)-$($selection.End), in this story $($selection.Range.InRange($whole)), in this $($kind -replace '\d$', '') $($selection.Range.InRange($container))"
+
+                # Checks shared by every outcome.
+                if ($others) { $failures += 'another story changed' }
+                if ($expect -like 'Refused:*') {
+                    $wanted = $expect.Substring('Refused:'.Length)
+                    if (-not ($messages | Where-Object { $_ -like "*$wanted*" })) { $failures += "expected the message '$wanted'" }
+                    if (Compare-Stories $storiesBefore $storiesAfter) { $failures += 'the document changed' }
+                }
+                else {
+                    if ($messages) { $failures += 'unexpected message' }
+                    if ($selection.Start -ne $selection.End) { $failures += 'selection not collapsed' }
+                    if (-not $selection.Range.InRange($container)) { $failures += 'caret outside the converted note/comment/box/header' }
+                    $paragraphsExpected = $paragraphsBefore + $(if ($expect -eq 'DisplayAdded') { 1 } else { 0 })
+                    if ($whole.Paragraphs.Count -ne $paragraphsExpected) { $failures += "paragraphs $($whole.Paragraphs.Count), expected $paragraphsExpected" }
+                    $caret = $selection.Start
+                    # The converted equation: the last one that starts before the caret (an equation set up before it,
+                    # such as eq:m in the main text or $y$ after it, is not).
+                    $math = $null
+                    for ($i = 1; $i -le $container.OMaths.Count; $i++) {
+                        if ($container.OMaths.Item($i).Range.Start -lt $caret) { $math = $container.OMaths.Item($i) }
+                    }
+                    if ($expect -ne 'Reference' -and $null -eq $math) { $failures += 'no equation before the caret'; $expect = 'none' }
+                    switch ($expect) {
+                        'Inline' {
+                            if ($math.Type -ne 1) { $failures += 'not an inline equation' }
+                            if ($caret -ne $math.Range.End) { $failures += "caret $caret, expected $($math.Range.End) (right after the equation)" }
+                        }
+                        { $_ -in 'Display', 'DisplayAdded' } {
+                            if ($math.Type -ne 0) { $failures += 'not a display equation' }
+                            $paragraphEnd = $math.Range.Paragraphs.Item(1).Range.End
+                            if ($caret -ne $paragraphEnd) { $failures += "caret $caret, expected $paragraphEnd (start of the next paragraph)" }
+                            $next = $selection.Paragraphs.Item(1).Range.Text
+                            $nextExpected = $(if ($expect -eq 'Display') { "next`r" } else { "`r" })
+                            if ($next -ne $nextExpected) { $failures += "caret paragraph [$(Format-StoryText $next)], expected [$(Format-StoryText $nextExpected)]" }
+                            if ($kind -eq 'Main' -and $name -like 'Numbered*') {
+                                $number = $(if ($spec.MainEquation -eq 'First') { '(2)' } else { '(1)' })
+                                if (-not $math.Range.Text.Contains($number)) { $failures += "number is not $number" }
+                            }
+                            if ($name -eq 'Tagged' -and -not $math.Range.Text.Contains('(')) { $failures += 'tag missing' }
+                        }
+                        'Reference' {
+                            $here = $container.Duplicate
+                            if (-not $here.Find.Execute(' here')) { $failures += 'text after the reference missing' }
+                            elseif ($caret -ne $here.Start) { $failures += "caret $caret, expected $($here.Start) (right after the reference)" }
+                            if (-not $container.Text.Contains('see (1) here')) { $failures += 'reference does not show (1)' }
+                            $references = @($container.Fields | Where-Object { $_.Type -eq 3 }).Count # wdFieldRef
+                            if ($references -ne 1) { $failures += "REF fields: $references, expected 1" }
+                        }
+                    }
+                }
+
                 if (-not (Compare-Stories $storiesBefore $storiesAfter)) {
                     # Undoing here would undo the setup instead.
                     Write-Output "  one undo restores: (document unchanged)"
@@ -236,11 +323,38 @@ try {
                     $null = $doc.Undo(1)
                     $left = Compare-Stories $storiesBefore (Get-AllStories $doc)
                     Write-Output "  one undo restores: $(if ($left) { 'False -> ' + ($left -join ' | ') } else { 'True' })"
+                    if ($left) { $failures += 'one undo does not restore every story' }
+                    $null = $doc.Redo(1)
+                    if (Compare-Stories $storiesAfter (Get-AllStories $doc)) { $failures += 'redo does not give the conversion back (follow-up skipped)' }
+                    elseif ($spec.MainReference) {
+                        $reference = $doc.StoryRanges.Item(1).Duplicate
+                        if (-not $reference.Find.Execute($spec.MainReference)) { throw "Not found: $($spec.MainReference)" }
+                        $followUp = Invoke-Conversion $reference
+                        $mainText = $doc.StoryRanges.Item(1).Text
+                        Write-Output "  main reference: $(if ($followUp) { $followUp -join ' | ' } else { '(none)' }) -> $(Format-StoryText $mainText)"
+                        if ($followUp -or -not $mainText.Contains("see $($spec.MainReferenceShows) here")) { $failures += "main-text reference does not show $($spec.MainReferenceShows)" }
+                    }
+                    elseif ($spec.Renumber) {
+                        # A new first paragraph: inserting at position 0 would go into eq:m.
+                        $doc.Paragraphs.Item(1).Range.InsertParagraphBefore()
+                        $doc.Range(0, 0).InsertBefore('\begin{equation}\label{eq:n} w \end{equation}')
+                        $first = $doc.StoryRanges.Item(1).Paragraphs.Item(1).Range
+                        $followUp = Invoke-Conversion $doc.Range($first.Start, $first.End - 1)
+                        $container = (Get-StoryRange $doc $kind).Duplicate
+                        Write-Output "  after renumbering: $(if ($followUp) { $followUp -join ' | ' } else { '(none)' }) -> $(Format-StoryText $container.Text)"
+                        if ($followUp -or -not $container.Text.Contains('see (2) here')) { $failures += 'reference not updated to (2)' }
+                    }
                 }
             }
-            catch { Write-Output "  HARNESS ERROR: $($_.Exception.Message)" }
+            catch { $failures += "HARNESS ERROR: $($_.Exception.Message)" }
             finally { $doc.Close([ref]0) }
+            Write-Output "  expected:     $expect"
+            foreach ($failure in $failures) { Write-Output "  FAIL: $failure" }
+            $script:caseCount++
+            if ($failures) { $script:failedCases += "$kind / $name" }
         }
     }
 }
 finally { Stop-ConversionHarness }
+Write-Output "== $($script:caseCount) cases, $($script:failedCases.Count) failed$(if ($script:failedCases) { ': ' + ($script:failedCases -join ', ') })"
+if ($script:failedCases) { exit 1 }
