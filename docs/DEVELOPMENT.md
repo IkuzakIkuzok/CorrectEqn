@@ -61,6 +61,17 @@ discovery intact, such as strings with unpaired surrogates, uses `[MemberData(..
 executes every row. The difference is expected, not a missing or duplicated test. `dotnet test --list-tests` shows
 the discovered count.
 
+## Story conversion checks
+
+Close Word before running the story checks against a built add-in:
+
+```sh
+powershell -ExecutionPolicy Bypass -File tools/Test-StoryConversions.ps1 -Configuration Release
+```
+
+The script starts its own hidden Word using `tools/ConversionHarness.ps1`. Message boxes are answered
+automatically and may flash on screen.
+
 ## Releasing
 
 Users install from a zip on GitHub Releases (see the README). To make one:
@@ -147,6 +158,8 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
 | `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
+| `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
+| `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
 | `tools/install.cmd` | Installer shipped in the release zip |
 
 ## Design rules
@@ -155,9 +168,13 @@ built add-in's registration), and uninstall the release before building again.
   handles the selection, insertion, undo, field update, and messages.
 - The add-in writes nothing to the document except the converted equation, reference fields, and updated results
   of CorrectEqn's own fields. It updates only main-text `wdFieldSequence` fields with code exactly
-  ` SEQ Equation \* ARABIC ` inside math zones, then `wdFieldRef` fields with code exactly
+  ` SEQ Equation \* ARABIC ` inside math zones, then `wdFieldRef` fields in every story and its `NextStoryRange` chain with code exactly
   ` REF <name> \h \* CHARFORMAT ` whose name `EquationLabels.LabelOf` recognizes. Caption fields outside math and all
   other fields are left unchanged.
+- Conversion positions, inserted ranges, rollback selections, story lengths and paragraph counts must come from
+  the converted range's own story (`Duplicate` + `SetRange`, `Expand(wdStory)`), never from document-level ranges
+  or the first story of that type. The next paragraph for the caret must stay in the same table cell and, for
+  footnotes, endnotes and comments, the same note or comment; otherwise add a paragraph there.
 - No third-party LaTeX/MathML libraries, pandoc, Office's MML2OMML.XSL, or Word's built-in LaTeX build-up.
   Core depends only on the BCL; tests use xUnit only.
 - Code and comments are in English. User-facing strings live in the add-in's string table, in Japanese and English,

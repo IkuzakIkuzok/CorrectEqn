@@ -64,6 +64,12 @@ internal static class LatexSelectionConverter
                 return;
             }
             var paragraph = ReadEquation(range, macros, ref context);
+            if (range.StoryType != Word.WdStoryType.wdMainTextStory && HasAutomaticNumber(paragraph))
+            {
+                DebugLog.Write(() => "Refused: automatic number outside the main text");
+                ShowError(UiStrings.Current.AutomaticNumberOutsideMainText);
+                return;
+            }
             foreach (var label in EquationLabels.Of(paragraph))
             {
                 EquationLabels.TryGetBookmarkName(label, out var name);
@@ -207,10 +213,15 @@ internal static class LatexSelectionConverter
         return paragraph.Element(m + "oMathPara") is not null;
     }
 
-    private static void UpdateEquationNumbers(Word.Document document, XElement paragraph)
+    private static bool HasAutomaticNumber(XElement paragraph)
     {
         XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-        if (!paragraph.Descendants(w + "instrText").Any()) return;
+        return paragraph.Descendants(w + "instrText").Any();
+    }
+
+    private static void UpdateEquationNumbers(Word.Document document, XElement paragraph)
+    {
+        if (!HasAutomaticNumber(paragraph)) return;
         foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
         {
             if (field.Type == Word.WdFieldType.wdFieldSequence
@@ -219,9 +230,13 @@ internal static class LatexSelectionConverter
                 field.Update();
             }
         }
-        foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
+        foreach (Word.Range first in document.StoryRanges)
         {
-            if (field.Type == Word.WdFieldType.wdFieldRef && IsReferenceCode(field.Code.Text)) field.Update();
+            for (var story = first; story is not null; story = story.NextStoryRange)
+            {
+                foreach (Word.Field field in story.Fields)
+                    if (field.Type == Word.WdFieldType.wdFieldRef && IsReferenceCode(field.Code.Text)) field.Update();
+            }
         }
     }
 
@@ -273,7 +288,6 @@ internal static class LatexSelectionConverter
         private readonly int end;
         private readonly string selectedText;
         private readonly Word.Range story;
-        private readonly int storyEnd;
         private readonly Word.WdStoryType storyType;
         private readonly int storyLength;
         private readonly int paragraphCount;
@@ -290,11 +304,10 @@ internal static class LatexSelectionConverter
             this.start = range.Start;
             this.end = range.End;
             this.selectedText = range.Text;
-            this.story = this.Document.StoryRanges[Word.WdStoryType.wdMainTextStory];
-            this.storyEnd = this.story.End;
+            this.story = range.Duplicate;
             this.storyType = range.StoryType;
             this.storyLength = StoryLength();
-            this.paragraphCount = this.Document.Paragraphs.Count;
+            this.paragraphCount = WholeStory().Paragraphs.Count;
             DebugLog.Write(() => $"InsertionState: range {this.start}-{this.end}, story {this.storyType}, story length {this.storyLength}, paragraphs {this.paragraphCount}");
         }
 
@@ -308,10 +321,24 @@ internal static class LatexSelectionConverter
             // Read the story length afresh: a Range kept from before shrinks when its end is replaced.
             this.inserted = range.Duplicate;
             this.inserted.SetRange(this.start, this.end + StoryLength() - this.storyLength);
-            DebugLog.Write(() => $"Inserted: story length {StoryLength()}, paragraphs {this.Document.Paragraphs.Count}, range {this.inserted.Start}-{this.inserted.End}");
+            DebugLog.Write(() => $"Inserted: story length {StoryLength()}, paragraphs {WholeStory().Paragraphs.Count}, range {this.inserted.Start}-{this.inserted.End}");
         }
 
-        private int StoryLength() => this.Document.StoryRanges[this.storyType].End;
+        private Word.Range WholeStory()
+        {
+            var whole = this.story.Duplicate;
+            whole.Expand(Word.WdUnits.wdStory);
+            return whole;
+        }
+
+        private int StoryLength() => WholeStory().End;
+
+        private Word.Range StoryRange(int start, int end)
+        {
+            var range = this.story.Duplicate;
+            range.SetRange(start, end);
+            return range;
+        }
 
         internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
         {
@@ -324,9 +351,9 @@ internal static class LatexSelectionConverter
             var parenthesized = style == EquationReferenceStyle.Parenthesized;
             range.Text = parenthesized ? "(X)" : "X";
             var placeholderStart = this.start + (parenthesized ? 1 : 0);
-            var placeholder = this.Document.Range(placeholderStart, placeholderStart + 1);
+            var placeholder = StoryRange(placeholderStart, placeholderStart + 1);
             // Word adds the spaces around the code, giving exactly ReferenceCode(name).
-            var field = this.Document.Fields.Add(placeholder, Word.WdFieldType.wdFieldEmpty, ReferenceCode(name).Trim(), false);
+            var field = placeholder.Fields.Add(placeholder, Word.WdFieldType.wdFieldEmpty, ReferenceCode(name).Trim(), false);
             field.Update();
             DebugLog.Write(() => $"InsertReference: code {field.Code.Start}-{field.Code.End}, result {field.Result.Start}-{field.Result.End}");
             // Right after the field end mark (and the closing parenthesis), typed text is outside the field.
@@ -398,15 +425,37 @@ internal static class LatexSelectionConverter
             var cell = CellAt(paragraph.Range, paragraph.Range.Start);
             if (cell is not null) return paragraph.Range.End < cell.End;
             var next = paragraph.Next();
-            return next is not null && CellAt(next.Range, next.Range.Start) is null;
+            if (next is null || CellAt(next.Range, next.Range.Start) is not null) return false;
+            var range = paragraph.Range;
+            // Notes and comments share a story, but the caret must stay in the individual container.
+            switch (range.StoryType)
+            {
+                case Word.WdStoryType.wdFootnotesStory:
+                    foreach (Word.Footnote note in range.Document.Footnotes)
+                        if (ContainsStart(note.Range, range)) return ContainsStart(note.Range, next.Range);
+                    return false;
+                case Word.WdStoryType.wdEndnotesStory:
+                    foreach (Word.Endnote note in range.Document.Endnotes)
+                        if (ContainsStart(note.Range, range)) return ContainsStart(note.Range, next.Range);
+                    return false;
+                case Word.WdStoryType.wdCommentsStory:
+                    foreach (Word.Comment comment in range.Document.Comments)
+                        if (ContainsStart(comment.Range, range)) return ContainsStart(comment.Range, next.Range);
+                    return false;
+                default:
+                    return true;
+            }
         }
+
+        private static bool ContainsStart(Word.Range container, Word.Range range) =>
+            range.InStory(container) && container.Start <= range.Start && range.Start < container.End;
 
         private void RemoveExtraParagraphMark()
         {
-            if (this.Document.Paragraphs.Count > this.paragraphCount)
+            if (WholeStory().Paragraphs.Count > this.paragraphCount)
             {
-                var mark = this.Document.Range(this.start, this.start).Paragraphs[1].Range.End - 1;
-                this.Document.Range(mark, mark + 1).Delete();
+                var mark = StoryRange(this.start, this.start).Paragraphs[1].Range.End - 1;
+                StoryRange(mark, mark + 1).Delete();
             }
         }
 
@@ -430,11 +479,11 @@ internal static class LatexSelectionConverter
             object count = 1;
             var undone = this.Document.Undo(ref count);
             DebugLog.Write(() => $"Rollback: undo {undone}");
-            this.Document.Range(this.start, this.end).Select();
+            StoryRange(this.start, this.end).Select();
         }
 
-        private bool HasChanges() => this.story.End != this.storyEnd
-            || this.Document.Range(this.start, this.end).Text != this.selectedText;
+        private bool HasChanges() => StoryLength() != this.storyLength
+            || StoryRange(this.start, this.end).Text != this.selectedText;
     }
 
     private static bool IsPlainText(Word.Range range)

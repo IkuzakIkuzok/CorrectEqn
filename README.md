@@ -12,6 +12,9 @@ can open and edit it later with Word's own equation editor.
 
 ## Usage
 
+Conversion works in the main text, footnotes, endnotes, text boxes, headers, footers and comments.
+Automatic equation numbers are available only in the main text; use `\tag{…}` elsewhere.
+
 1. Type the LaTeX in the document, e.g. `$\frac{a}{b}$` or `\begin{align} x &= 1 \end{align}`.
 2. Select it.
 3. Press **LaTeX → Equation** on the Insert tab.
@@ -70,8 +73,8 @@ unit becomes `_x` plus four hexadecimal digits. The encoded part must fit **36 c
 Word's **Bookmark** and **Cross-reference** dialogs. Do not use `CEq_` names for your own bookmarks.
 
 After inserting automatic equation numbers, CorrectEqn updates its equation number fields in
-the main text and then its reference fields. It updates only its exact field forms; caption
-fields outside math, other fields, and fields in headers, footnotes or text boxes are not updated.
+the main text and then its reference fields in every story. Equation number fields exist only in the main text.
+It updates only its exact field forms; caption fields outside math and other fields are not updated.
 References survive saving and reopening the document.
 
 ## Supported LaTeX
