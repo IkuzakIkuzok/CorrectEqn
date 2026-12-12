@@ -3,3 +3,4 @@
 - [Codex] Log unexpected add-dialog exceptions through conditional `DebugLog.Exception` (preserves Release logging rules).
 - [Claude] Fixed the build: interop property `OMathEqArray.E` (not `e`), rows iterated by index (`OMathArgs` has no enumerator), `#nullable enable` as in UpdateCommand.cs.
 - [Claude] Plain string literals for the new strings without backslashes, as the existing strings.
+- [Claude] The add dialog's prompt is a borderless read-only TextBox, not a Label: WinForms Label (GDI and GDI+) draws math italic letters such as U+1D434 as empty boxes in Yu Gothic UI, the native list box and edit control fall back to a font that has them (checked 2026-12-12 by rendering both).

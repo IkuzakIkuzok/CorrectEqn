@@ -268,7 +268,15 @@ internal static class EquationLabelView
             var buttons = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, WrapContents = false };
             buttons.Controls.AddRange([ok, cancel]);
             var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(10), ColumnCount = 1, RowCount = 3 };
-            layout.Controls.Add(new Label { Text = string.Format(UiStrings.Current.AddLabelPrompt, row.Number), AutoSize = true }, 0, 0);
+            // A read-only text box, not a Label: Label draws math italic tag letters (U+1D400 and up) as empty boxes,
+            // while the native edit control falls back to a font that has them, as the window's list box does.
+            var prompt = new TextBox
+            {
+                Text = string.Format(UiStrings.Current.AddLabelPrompt, row.Number).Replace("\n", Environment.NewLine),
+                Multiline = true, ReadOnly = true, BorderStyle = BorderStyle.None, TabStop = false,
+                BackColor = this.BackColor, Dock = DockStyle.Fill, Height = (this.Font.Height * 2) + 4,
+            };
+            layout.Controls.Add(prompt, 0, 0);
             layout.Controls.Add(this.entry, 0, 1);
             layout.Controls.Add(buttons, 0, 2);
             this.Controls.Add(layout);
