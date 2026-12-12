@@ -64,6 +64,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var kind = smallMatrix && scope.From == MathStyle.SS || size == 0 ? ApproximationKind.StyleNotApplied
             : size == 2 ? ApproximationKind.StyleSizePartly : ApproximationKind.StyleSizeOnly;
         if (replacement is not null && size == 0) kind = ApproximationKind.Replacement;
+        if (scope.Command == @"\sideset" && kind is ApproximationKind.StyleNotApplied or ApproximationKind.StyleSizeOnly)
+            kind = ApproximationKind.OperatorSizeNotApplied;
         this.styleApproximations.Add((scope.Position,
             new Approximation(scope.Command, scope.Command, kind == ApproximationKind.Replacement ? replacement! : "", kind),
             smallMatrix ? LatexErrorKind.UnsupportedEnvironment : LatexErrorKind.UnsupportedCommand,
@@ -396,6 +398,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             "sfrac" or "nicefrac" => SkewedFraction(command, token, position),
             "smash" or "mathrlap" => ShownPhantom(command, token, position),
             "prescript" => Prescript(token),
+            "sideset" => Sideset(token, position),
             "phantom" or "hphantom" or "vphantom" => Phantom(command, token),
             "overrightarrow" or "overleftarrow" or "overleftrightarrow" or
                 "underrightarrow" or "underleftarrow" or "underleftrightarrow" => GroupArrow(command, token),
@@ -1070,6 +1073,66 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             or "+" or "-" or "−" or "=" or "<" or ">" or "]"
             || (PeekCommand() is string command && LatexSymbols.Relations.Contains(command))
             || (token.Length == 1 && LatexSymbols.RelationCharacters.Contains(token[0]));
+    }
+
+    private (List<XElement>? Sub, List<XElement>? Sup) CornerScripts(string command)
+    {
+        if (Peek() != "{") throw Error(LatexErrorKind.MissingArgument, detail: command);
+        Take();
+        List<XElement>? sub = null, sup = null;
+        var explicitSup = false;
+        while (Peek() != "}")
+        {
+            var token = Peek();
+            var position = this.index;
+            if (token is not ("_" or "^" or "'")) throw Error(LatexErrorKind.MisplacedToken, position);
+            Take();
+            if (token == "'")
+            {
+                if (explicitSup) throw Error(LatexErrorKind.DoubleScript, position);
+                (sup ??= []).Add(Character(token));
+            }
+            else
+            {
+                if (token == "_" ? sub is not null : explicitSup) throw Error(LatexErrorKind.DoubleScript, position);
+                var value = StyleArgument(token, this.ScriptStyle);
+                if (token == "_") sub = value;
+                else
+                {
+                    explicitSup = true;
+                    (sup ??= []).AddRange(value);
+                }
+            }
+        }
+        Take();
+        return (sub, sup);
+    }
+
+    private List<XElement> Sideset(string token, int position)
+    {
+        var scope = StartStyle(MathStyle.D, token, position);
+        var (leftSub, leftSup) = CornerScripts(token);
+        var (rightSub, rightSup) = CornerScripts(token);
+        if (Peek() == "") throw Error(LatexErrorKind.MissingArgument, detail: token);
+        if (PeekCommand() is not string command || !LatexSymbols.Nary.TryGetValue(command, out var character))
+            throw Error(LatexErrorKind.MisplacedToken);
+        Take();
+        this.largeOperators++;
+        var block = E("nary", E("naryPr", Val("chr", character), Val("limLoc", "subSup"),
+            Val("subHide", rightSub is null ? "1" : "0"), Val("supHide", rightSup is null ? "1" : "0")),
+            E("sub", rightSub), E("sup", rightSup),
+            E("e", E("phant", E("phantPr", Val("show", "0"), Val("zeroWid", "1"), Val("zeroAsc", "1"), Val("zeroDesc", "1")), E("e"))));
+        if (leftSub is not null || leftSup is not null)
+            block = E("sPre", E("sub", leftSub), E("sup", leftSup), E("e", block));
+        FinishStyle(scope);
+        var content = StyleBox([block], scope);
+        this.style = scope.From;
+        var (sub, sup, location) = ReadScripts(true);
+        if ((location ?? (this.style == MathStyle.D ? "undOvr" : "subSup")) == "subSup")
+            return ApplyScripts(content, sub, sup);
+        if (sub is not null) content = [E("limLow", E("e", content), E("lim", sub))];
+        if (sup is not null) content = [E("limUpp", E("e", content), E("lim", sup))];
+        return content;
     }
 
     private XElement Nary(string command, string character)

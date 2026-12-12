@@ -209,6 +209,7 @@ internal static class LatexSelectionConverter
                 ApproximationKind.StyleSizeOnly => UiStrings.Current.ApproximationStyleSizeOnly,
                 ApproximationKind.StyleSizePartly => UiStrings.Current.ApproximationStyleSizePartly,
                 ApproximationKind.StyleNotApplied => UiStrings.Current.ApproximationStyleNotApplied,
+                ApproximationKind.OperatorSizeNotApplied => UiStrings.Current.ApproximationOperatorSizeNotApplied,
                 _ => entry.Replacement.Length == 0 ? UiStrings.Current.ApproximationRemoved : entry.Replacement,
             }));
         var message = UiStrings.Current.ApproximationIntro + "\n\n"

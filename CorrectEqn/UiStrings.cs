@@ -75,6 +75,7 @@ internal abstract class UiStrings
     internal abstract string ApproximationStyleSizeOnly { get; }
     internal abstract string ApproximationStyleSizePartly { get; }
     internal abstract string ApproximationStyleNotApplied { get; }
+    internal abstract string ApproximationOperatorSizeNotApplied { get; }
     internal abstract string ApproximationColor { get; }
     internal abstract string ApproximationQuestion { get; }
     internal abstract string MacroCannotOpen { get; }
@@ -173,6 +174,7 @@ internal abstract class UiStrings
         internal override string ApproximationStyleSizeOnly => "（文字の大きさだけ反映）";
         internal override string ApproximationStyleSizePartly => "（文字の大きさの変化を一部だけ反映）";
         internal override string ApproximationStyleNotApplied => "（反映されません）";
+        internal override string ApproximationOperatorSizeNotApplied => "（演算子の大きさの指定は反映されません）";
         internal override string ApproximationColor => "色の指定は失われます。";
         internal override string ApproximationQuestion => "置き換えて変換しますか？";
         internal override string MacroCannotOpen => "マクロ定義ファイルを開けませんでした。";
@@ -261,6 +263,7 @@ internal abstract class UiStrings
         internal override string ApproximationStyleSizeOnly => "(text size only)";
         internal override string ApproximationStyleSizePartly => "(text size change partly applied)";
         internal override string ApproximationStyleNotApplied => "(not applied)";
+        internal override string ApproximationOperatorSizeNotApplied => "(operator size not applied)";
         internal override string ApproximationColor => "Color specifications will be lost.";
         internal override string ApproximationQuestion => "Replace and convert?";
         internal override string MacroCannotOpen => "The macro file could not be opened.";

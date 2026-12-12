@@ -100,7 +100,7 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 | 打ち消し線 | `\cancel{…} \bcancel{…} \xcancel{…}` |
 | 否定 | `\not` は否定形の文字が存在する場合のみ対応（例: `\not=` `\not\in` `\not\subseteq`）。`\not\leqslant` などは Word が斜線を重ねて表示できないためエラーになります。 |
 | 上付き・下付き | `x^a`、`x_a`、`x_a^b`、土台のない添字（`{}^{14}C`）、`\prescript{上付き}{下付き}{本体}` |
-| 大型演算子 | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`（上下限、`\limits` / `\nolimits` 付きも可）、`\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint` |
+| 大型演算子 | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`（上下限、`\limits` / `\nolimits` 付きも可）、`\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint`、四隅の添字  `\sideset{_a^b}{_c^d}\sum` |
 | 関数 | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`、`\operatorname{…}` |
 | 極限型の関数 | `\lim \max \min \sup \inf \liminf \limsup \Pr`（下付きは名前の下に置かれます） |
 | 括弧 | `\left … \middle … \right`（中身に合わせて伸びる）、`\big \Big \bigg \Bigg` とその `l` / `r` / `m` 付き；`\ab(…)`（physics2；`[ ] \{ \} < > \lbrace \langle \vert \Vert`、縦棒、バックスラッシュ + 縦棒にも対応；`\ab*`、`\ab\big` … `\ab\Biggg`）、`\pab \bab \Bab \vab \aab \Vab` |
@@ -122,7 +122,7 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 書体コマンドの入れ子は LaTeX に従い、内側の指定が優先されます。`\boldsymbol` / `\bm` は太字を追加します。
 `\mathit` 内の数字は立体のままで、`\mathnormal` の数字はオールドスタイルにはなりません。Word に該当する数字がないためです。
 `\!`、`\negthinspace`、`\negmedspace`、`\negthickspace` は、Word の数式に負の空白がないため無視されます。
-`\sfrac` と `\nicefrac` は斜めの分数になります。`\smash{x}`（または `[tb]`）は上下の高さを、`[t]` は上側だけ、`[b]` は下側だけをゼロにします。`\mathrlap{x}` は内容を表示したまま幅をゼロにします。角括弧・丸括弧のグループコマンドは、波括弧と同様に上側には `^`、下側には `_` でラベルを付けられます。`\prescript{上付き}{下付き}{本体}` は本体の前に添字を置きます。空の添字や、コマンドの後に通常の添字を付ける形にも対応します。
+`\sfrac` と `\nicefrac` は斜めの分数になります。`\smash{x}`（または `[tb]`）は上下の高さを、`[t]` は上側だけ、`[b]` は下側だけをゼロにします。`\mathrlap{x}` は内容を表示したまま幅をゼロにします。角括弧・丸括弧のグループコマンドは、波括弧と同様に上側には `^`、下側には `_` でラベルを付けられます。`\prescript{上付き}{下付き}{本体}` は本体の前に添字を置きます。空の添字や、コマンドの後に通常の添字を付ける形にも対応します。  `\sideset{_a^b}{_c^d}\sum` は大型演算子の四隅に添字を置きます（`{'}` のようなプライムも使えます）。演算子の後に書いた上下限は、ディスプレイスタイルでは上下に、それ以外では横に置かれます。`\limits` / `\nolimits` を付けるとそれに従います。ディスプレイスタイル以外では近似変換が必要です（「近似変換」を参照）。 
 
 `aligned` と `gathered` では `\begin{…}` の後に `[t]`、`[b]`、`[c]` を指定できます。
 それぞれ先頭行、最終行、中央を周囲の数式に揃えます。省略時は `[c]` と同じです。
@@ -181,6 +181,8 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 閉じる `]` がないオプションは、どちらの変換でもエラーになります。
 
 `array` の縦罫線、`\hline`、`\cline`、列間の `@{}` は通常の変換ではエラーになります。近似変換ではこれらを削除し、種類ごとに一度ずつ、最初に現れた順に一覧に表示します。
+
+ `\sideset` は amsmath と同じく演算子をディスプレイの大きさで描きます。Word で再現できない位置（インライン数式、テキストスタイルの分数、添字の中）では通常の変換はエラーになります。近似変換では Word の演算子の大きさのまま変換し、`\sideset` を「（演算子の大きさの指定は反映されません）」として一覧に表示します。 
 
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`

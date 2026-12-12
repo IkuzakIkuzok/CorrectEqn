@@ -78,6 +78,13 @@ case('SSS', 'sSubSup x_abc^d default', subsup('x', 'abc', 'd'))
 case('SSSA', 'sSubSupPr alnScr=1', subsup('x', 'abc', 'd', f'<m:sSubSupPr>{val("alnScr", "1")}</m:sSubSupPr>'), ['m:alnScr'])
 case('PRE0', 'CorrectEqn {}_6^14 C: sSubSup with empty base', '<m:sSubSup><m:e/>' + e(r('6'), tag='sub') + e(r('14'), tag='sup') + '</m:sSubSup>' + r('C'))
 case('PRE', 'sPre _6^14 C', '<m:sPre>' + e(r('6'), tag='sub') + e(r('14'), tag='sup') + e(r('C')) + '</m:sPre>')
+# Sideset: compare the empty operand with a hidden, zero-size phantom.
+for cid, operand in [('SIDE0', ''), ('SIDE', '<m:phant><m:phantPr>' + val('show', '0') + val('zeroWid', '1') + val('zeroAsc', '1') + val('zeroDesc', '1') + '</m:phantPr><m:e/></m:phant>')]:
+    core = '<m:nary><m:naryPr>' + val('chr', '\u2211') + val('limLoc', 'subSup') + val('subHide', '0') + val('supHide', '0') + '</m:naryPr>' + e(r('3'), tag='sub') + e(r('4'), tag='sup') + e(operand) + '</m:nary>'
+    block = '<m:sPre>' + e(r('1'), tag='sub') + e(r('2'), tag='sup') + e(core) + '</m:sPre>'
+    block = '<m:limLow>' + e(block) + e(r('i=1'), tag='lim') + '</m:limLow>'
+    block = '<m:limUpp>' + e(block) + e(r('n'), tag='lim') + '</m:limUpp>'
+    case(cid, 'sideset: ' + ('hidden zero phantom' if operand else 'empty operand (gap)'), block + r('x'), ['m:zeroWid'] if operand else [])
 # Box.
 case('BOX0', 'int f(x) d x (plain)', r('\u222bf(x)dx'))
 case('BOXD', 'int f(x) box(diff=1, dx)', r('\u222bf(x)') + f'<m:box><m:boxPr>{val("diff", "1")}</m:boxPr>{e(r("dx"))}</m:box>', ['m:diff'])

@@ -106,7 +106,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Negation | `\not` only where a negated character exists, e.g. `\not=` `\not\in` `\not\subseteq`; others such as `\not\leqslant` are rejected because Word cannot overlay the slash. |
 | Roots | `\sqrt{x}`, `\sqrt[n]{x}` |
 | Scripts | `x^a`, `x_a`, `x_a^b`, scripts without a base (`{}^{14}C`), and `\prescript{sup}{sub}{base}` |
-| Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits`; `\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint` |
+| Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits`; `\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint`; corner scripts with `\sideset{_a^b}{_c^d}\sum` |
 | Functions | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`, `\operatorname{…}` |
 | Functions with limits | `\lim \max \min \sup \inf \liminf \limsup \Pr` (a subscript goes under the name) |
 | Delimiters | `\left … \middle … \right` (growing), `\big \Big \bigg \Bigg` and their `l` / `r` / `m` variants; `\ab(…)` (physics2; also `[ ] \{ \} < > \lbrace \langle \vert \Vert`, vertical bar and backslash + vertical bar; `\ab*`, `\ab\big` … `\ab\Biggg`), `\pab \bab \Bab \vab \aab \Vab` |
@@ -128,7 +128,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.
 Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.
 `\!`, `\negthinspace`, `\negmedspace`, and `\negthickspace` are ignored because Word equations have no negative space.
-`\sfrac` and `\nicefrac` produce skewed fractions. `\smash{x}` (or `[tb]`) removes ascent and descent; `[t]` removes only ascent and `[b]` only descent. `\mathrlap{x}` keeps visible content with zero width. The bracket and parenthesis group commands take labels with `^` for over forms and `_` for under forms, like braces. `\prescript{sup}{sub}{base}` places scripts before the base; empty scripts and ordinary scripts after the command are supported.
+`\sfrac` and `\nicefrac` produce skewed fractions. `\smash{x}` (or `[tb]`) removes ascent and descent; `[t]` removes only ascent and `[b]` only descent. `\mathrlap{x}` keeps visible content with zero width. The bracket and parenthesis group commands take labels with `^` for over forms and `_` for under forms, like braces. `\prescript{sup}{sub}{base}` places scripts before the base; empty scripts and ordinary scripts after the command are supported.  `\sideset{_a^b}{_c^d}\sum` places scripts at the corners of a large operator (primes such as `{'}` are allowed). Limits written after the operator go above and below it in display style and beside it otherwise, unless `\limits` or `\nolimits` follows. Outside display style it needs approximate conversion (see Approximate conversion). 
 
 The environments `aligned` and `gathered` accept `[t]`, `[b]`, or `[c]` after `\begin{…}`:
 the first row, last row, or center aligns with the surrounding math. Omitting the option is the same as `[c]`.
@@ -187,6 +187,8 @@ and lists `\\[…]` → `\\` once, even for multiple rows. Word sets spacing for
 An option missing its closing `]` remains an error in both modes.
 
 In `array`, vertical rules, `\hline`, `\cline`, and `@{}` between columns are rejected in strict conversion. Approximate conversion drops them and lists each kind once, in order of first occurrence.
+
+ `\sideset` draws its operator at display size, as amsmath does. Where Word cannot (inline math, fractions in text style, scripts), strict conversion rejects it; approximate conversion keeps Word's operator size and lists `\sideset` with "(operator size not applied)". 
 
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`

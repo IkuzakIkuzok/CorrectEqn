@@ -1,0 +1,8 @@
+# Render check M1 of .agents/tasks/20261212-sideset: id, Inline or Display, LaTeX (tab-separated)
+A1	Display	\sideset{_1^2}{_3^4}\sum_{i=1}^{n} x
+A2	Display	\sideset{}{'}\sum_{n<k} a_n
+A3	Display	\sideset{^b}{}\prod x
+A6	Inline	\sideset{_a}{_b}\sum_{i=1}^{n} x
+A9	Display	\sideset{}{}\int_a^b f
+FD	Display	\sideset{_1^2}{_3^4}\sum_{i=1}^{n}\frac{a+b}{c}
+FI	Inline	\sideset{_1^2}{_3^4}\sum_{i=1}^{n}\frac{a+b}{c}

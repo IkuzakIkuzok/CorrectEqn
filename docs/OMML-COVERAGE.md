@@ -42,7 +42,7 @@ for it.
 | `nary` | A | `\sum \int …`, `\limits` / `\nolimits` |
 | `phant` | A (partly) | `\phantom \hphantom \vphantom`; see `phantPr` |
 | `rad` | A | `\sqrt`, `\sqrt[n]` |
-| `sPre` | **B** | `\prescript` (mathtools), `\sideset` (amsmath). CorrectEqn turns `{}^{14}_{6}C` into an `sSubSup` with an empty base. Rendering differs (PRE0 vs PRE): `sPre` right-aligns the scripts against the base, while the empty base leaves them left-aligned with a gap. `sPre` survives a save and reopen. |
+| `sPre` | A (`\prescript`, `\sideset`) | `\prescript` (mathtools), `\sideset` (amsmath) now generates `sPre`. CorrectEqn turns `{}^{14}_{6}C` into an `sSubSup` with an empty base. Rendering differs (PRE0 vs PRE): `sPre` right-aligns the scripts against the base, while the empty base leaves them left-aligned with a gap. `sPre` survives a save and reopen. |
 | `sSub`, `sSup`, `sSubSup` | A | |
 | `r` | A | |
 | `oMath`, `oMathPara` | A | Display equations are wrapped in `oMathPara` without `oMathParaPr` |
@@ -191,7 +191,7 @@ its spec is written.
 | 2 | Environment options and row spacing | `aligned[t]`/`[b]`, `gathered[t]`/`[b]` (`eqArrPr baseJc`); `\\[length]` (`rSpRule`/`rSp`, which Word sets per array, not per row) | Medium | 20261212-environment-options |
 | 3 | Style switches | `\scriptstyle`, `\scriptscriptstyle`, `smallmatrix` (`argSz` in a `box`); revisits `\displaystyle` and `\textstyle`, which are ignored today, and the math-style option of `\mathrlap` / `\mathllap` / `\mathclap`, which task 1 approximates | Medium | 20261212-style-switches |
 | 4 | `array` environment | Column specification (`l c r`, `@{}`), `[t]`/`[b]` (`mcJc`, `cGp`, `baseJc`) | Medium to high | 20261212-array-environment |
-| 5 | `\sideset` | Corner scripts on large operators; the OMML layout needs a Word probe first | High | |
+| 5 | `\sideset` | Corner scripts on large operators; the OMML layout needs a Word probe first | High | 20261212-sideset |
 | 6 | Manual line breaks, `multline` | `m:brk`; first confirm by eye in a visible Word that the break shows | High, unconfirmed | |
 
 Rules for all tasks:

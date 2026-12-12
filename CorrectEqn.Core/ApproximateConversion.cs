@@ -21,6 +21,7 @@ public enum ApproximationKind
     StyleSizeOnly,
     StyleSizePartly,
     StyleNotApplied,
+    OperatorSizeNotApplied,
 }
 
 public sealed class Approximation
