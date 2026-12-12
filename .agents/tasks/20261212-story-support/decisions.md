@@ -4,3 +4,6 @@
 - [Codex] Cached a nullable “has next paragraph in note/comment” result before insertion, preserving existing rules for table cells and other stories.
 - Claude: the pre-edit note check runs inside TryMoveCaret; on failure the other stories' rule applies instead of failing the conversion.
 - Claude: README names the places (main text, footnotes, ...) instead of "story".
+- [Codex] Reused the pre-edit note-boundary check for temporary-paragraph protection.
+- [Codex] Adjusted paragraph-count and inserted-range calculations to exclude the retained temporary paragraph.
+- [Codex] The note-boundary check is no longer guarded: it now decides the temporary paragraph, so its failure stops the conversion before any change (accepted by Claude; replaces the earlier guard).

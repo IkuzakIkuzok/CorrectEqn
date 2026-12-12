@@ -30,7 +30,7 @@ page, holding other text):
 | E9 | `\[ y \tag{A}\label{eq:t} \]` in a footnote, text box, header or comment | Converted; the bookmark is found by `Document.Bookmarks`, `\eqref{eq:t}` in the main text shows `(A)`, and the same label in the main text is refused as already used |
 | E10 | Everything else (error messages, undo, linked headers, first-page headers) | Same as the main text |
 | E11 | (found in manual check M5, 2026-12-12) Any conversion whose range reaches the end of the **last paragraph of a footnote or endnote** (`see $x^2$` as the whole note, `\[a+b\]` as its last paragraph), converted with the add-in | `InsertXML` places the result outside the note: right after it, `Footnotes(1).Range` no longer contains it. Saved and reopened, it is **lost** (one note) or **moved into the next note** (two notes); in the interactive Word the equation vanished and could not be undone. Word's own `OMaths.Add` + `InsertParagraphAfter` at the same place, and the add-in in the middle of a note, in text boxes, headers, comments and the main text, keep the result |
-| E12 | Same, after first adding an empty paragraph after the note's last paragraph (`InsertParagraphAfter`), then converting; for an inline equation, then deleting the converted paragraph's mark again | Saved and reopened, the result stays in its note (one note and two notes) |
+| E12 | Same, after first adding an empty paragraph after the note's last paragraph, then converting; for an inline equation, then deleting the converted paragraph's mark again | With `InsertBefore("\r")` right before the last paragraph's mark: saved and reopened, the result stays in its note, and a following note is unchanged (footnotes and endnotes, one and two notes, inline and display). With `InsertParagraphAfter` (on the story's or the note's paragraph): the same with one note, but with a following note the new paragraph goes to the start of the next note and the result still moves there (corrected 2026-12-12 with the human's approval; the first version of this row claimed two notes were checked) |
 | E13 | (manual check M6) Conversion in a comment of Word's current ("modern") comments | While the comment is being edited, the selection the add-in sees is in the main text ("no equation at the cursor"). In a posted comment the conversion runs, but the comment card can no longer show the comment ("content not supported yet"); the equation is only visible in the Revisions pane |
 
 Causes (code): `Document.Range(start, end)`, `Document.Paragraphs`, `Document.Fields` and
@@ -103,9 +103,11 @@ Causes (code): `Document.Range(start, end)`, `Document.Paragraphs`, `Document.Fi
   note (decided before the document is changed, as in 3.1). Applies to equation conversion (`InsertXML`) only: a
   reference converted at a note's end keeps its field after saving and reopening (story check case ReferenceAtEnd,
   2026-12-12), so reference conversion is unchanged.
-- Inside the conversion's custom undo record and before `InsertXML`: add an empty paragraph after that paragraph with
-  `InsertParagraphAfter` (the temporary paragraph). If the story's paragraph count did not go up, throw: the existing
-  failure path rolls the conversion back and shows the unexpected-error message.
+- Inside the conversion's custom undo record and before `InsertXML`: add an empty paragraph after that paragraph by
+  inserting a paragraph mark right before the paragraph's own mark (`InsertBefore("\r")` on the collapsed range at
+  the paragraph's `End - 1`; not `InsertParagraphAfter`, see E12): the temporary paragraph. If the story's paragraph
+  count did not go up, throw: the existing failure path rolls the conversion back and shows the unexpected-error
+  message.
 - Display equation: the temporary paragraph is the paragraph after the equation; the caret goes to its start (R4).
   No further paragraph is added.
 - Inline equation: after the insertion and the existing extra-paragraph-mark removal, delete the paragraph mark that
