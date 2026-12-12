@@ -331,7 +331,9 @@ internal static class LatexSelectionConverter
             this.insertionAttempted = true;
             if (needsTemporaryParagraph)
             {
-                lastParagraph.Range.InsertParagraphAfter();
+                // Not InsertParagraphAfter: when another note follows, its paragraph goes to the start of that note.
+                var endOfContent = lastParagraph.Range.End - 1;
+                StoryRange(endOfContent, endOfContent).InsertBefore("\r");
                 if (WholeStory().Paragraphs.Count <= this.paragraphCount)
                     throw new InvalidOperationException("Could not add the temporary paragraph inside the note.");
                 // Keep the original replacement bounds even if Word expanded the range when adding the paragraph.

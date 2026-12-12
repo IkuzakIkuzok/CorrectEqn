@@ -7,3 +7,5 @@
 - [Codex] Reused the pre-edit note-boundary check for temporary-paragraph protection.
 - [Codex] Adjusted paragraph-count and inserted-range calculations to exclude the retained temporary paragraph.
 - [Codex] The note-boundary check is no longer guarded: it now decides the temporary paragraph, so its failure stops the conversion before any change (accepted by Claude; replaces the earlier guard).
+- [Claude] The temporary note paragraph is added with InsertBefore("
+") before the last paragraph's mark (spec 3.5 as amended, option A approved by the human on 2026-12-12).
