@@ -15,12 +15,17 @@ Reply to the human in the language they use. Write everything committed to the r
    - Put every externally observable decision in "3. Design".
    - Write test cases in "7. Acceptance criteria" before implementation.
    - Put anything you cannot decide in "9. Open questions".
-   - Before presenting the spec, check every acceptance case against the current behavior it relies on:
+   - Before presenting the spec, check every acceptance case and every example or statement about existing
+     behavior in "3. Design" against the current behavior it relies on:
      run the inputs through the current build or read the existing tests for them. In particular:
      - when a construct is defined as producing the same output as another spelling, check the converter's own
        heuristics that can make the two differ (operand extent, number-run merging, color scope);
      - when an error becomes accepted input, or an existing check is relaxed, grep the existing tests and checks
-       for that input and name the test lines that may change.
+       for that input and name the test lines that may change;
+     - when the spec reuses existing machinery (style scopes, approximation lists, input checks), read its rules
+       in the code and README and copy them instead of restating them;
+     - after any change to the spec, recheck the inputs of the manual checks (render samples, Word probes)
+       against the new rules, e.g. which conversion mode still accepts them.
 3. **Wait for the go-ahead**: Present the spec to the human and stop. Once the human approves, set Status to `Approved`.
    **Never invoke Codex before the spec is Approved.**
 4. **Delegate implementation**: Create the branch `agents/<slug>` following the Git rules in §6, then hand the spec to Codex (§4).
