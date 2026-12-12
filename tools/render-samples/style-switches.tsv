@@ -1,0 +1,9 @@
+# Render check M1 of .agents/tasks/20261212-style-switches: id, Inline or Display, LaTeX (tab-separated).
+A1I	Inline	a+\scriptstyle b+c = a+b+c
+A1D	Display	a+\scriptstyle b+c = a+b+c
+A2	Inline	x_{\scriptscriptstyle y} x_{\textstyle y} x_y \scriptscriptstyle x
+A8	Inline	x \scriptstyle a{\scriptscriptstyle b}c\textstyle d
+A12	Inline	x_{\textstyle\sum_i a} x_{\sum_i a} \scriptstyle\sum_i a
+A20I	Inline	\begin{smallmatrix}a&b\\c&d\end{smallmatrix} \begin{matrix}a&b\\c&d\end{matrix}
+A20D	Display	(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}) x_{\begin{smallmatrix}a&b\end{smallmatrix}}
+A23	Inline	\mathrlap[\scriptstyle]{xyz}abc

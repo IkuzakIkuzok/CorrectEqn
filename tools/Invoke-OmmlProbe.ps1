@@ -20,15 +20,21 @@ powershell -ExecutionPolicy Bypass -File tools/Invoke-OmmlProbe.ps1 -OutDir R:\o
 param(
     [string]$OutDir = (Join-Path $env:TEMP 'CorrectEqn-omml-probe'),
     # Case ids whose OMML after reopening is printed in report.txt.
-    [string[]]$ShowXml = @()
+    [string[]]$ShowXml = @(),
+    # Render the case<n>.xml and cases.json already in OutDir instead of generating the probe cases
+    # (used by tools/Invoke-ConversionRender.ps1).
+    [switch]$UseExistingCases
 )
 
 $ErrorActionPreference = 'Stop'
 if (Get-Process WINWORD -ErrorAction SilentlyContinue) { throw 'Close Word first: the probe starts its own hidden Word.' }
 New-Item -ItemType Directory -Force $OutDir | Out-Null
-Remove-Item (Join-Path $OutDir '*') -Include 'case*.xml', 'sheet*.png', 'probe.docx', 'report.txt' -ErrorAction SilentlyContinue
-& python (Join-Path $PSScriptRoot 'omml-probe-cases.py') $OutDir
-if ($LASTEXITCODE -ne 0) { throw 'omml-probe-cases.py failed.' }
+Remove-Item (Join-Path $OutDir '*') -Include 'sheet*.png', 'probe.docx', 'report.txt' -ErrorAction SilentlyContinue
+if (-not $UseExistingCases) {
+    Remove-Item (Join-Path $OutDir '*') -Include 'case*.xml' -ErrorAction SilentlyContinue
+    & python (Join-Path $PSScriptRoot 'omml-probe-cases.py') $OutDir
+    if ($LASTEXITCODE -ne 0) { throw 'omml-probe-cases.py failed.' }
+}
 
 Add-Type -AssemblyName System.Drawing
 $cases = Get-Content (Join-Path $OutDir 'cases.json') -Raw -Encoding UTF8 | ConvertFrom-Json

@@ -73,6 +73,19 @@ powershell -ExecutionPolicy Bypass -File tools/Test-LabelAddition.ps1 -Configura
 The scripts start their own hidden Word using `tools/ConversionHarness.ps1`. Message boxes are answered
 automatically and may flash on screen.
 
+## Render checks
+
+To look at how converted equations render (the "render check" criteria of task specs), list samples in a
+tab-separated file (id, `Inline` or `Display`, LaTeX) and run, with Word closed:
+
+```sh
+powershell -ExecutionPolicy Bypass -File tools/Invoke-ConversionRender.ps1 -Samples tools/render-samples/style-switches.tsv
+```
+
+It converts each sample with the built `CorrectEqn.Core.dll` and writes contact sheets (`sheet<n>.png`) to
+`%TEMP%\CorrectEqn-conversion-render`. Inline samples are set between text so that Word renders them as inline math.
+Sample files used by earlier tasks are kept in `tools/render-samples/`.
+
 ## Releasing
 
 Users install from a zip on GitHub Releases (see the README). To make one:
@@ -168,6 +181,7 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
 | `tools/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |
 | `tools/Invoke-OmmlProbe.ps1`, `tools/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |
+| `tools/Invoke-ConversionRender.ps1`, `tools/render-samples/` | Converts LaTeX samples and renders them in a hidden Word (see Render checks) |
 | `tools/install.cmd` | Installer shipped in the release zip |
 
 ## Design rules
