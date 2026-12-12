@@ -64,7 +64,7 @@ public sealed class ConversionTests
     [InlineData(@"\tfrac12", "1", "2")]
     public void FractionsHaveNumeratorAndDenominator(string source, string numerator, string denominator)
     {
-        var fraction = One(Convert(source), "f");
+        var fraction = One(Convert(source, source.StartsWith(@"\dfrac") ? MathMode.Display : MathMode.Inline), "f");
         Assert.Equal(numerator, Text(fraction.Element(M + "num")!));
         Assert.Equal(denominator, Text(fraction.Element(M + "den")!));
     }

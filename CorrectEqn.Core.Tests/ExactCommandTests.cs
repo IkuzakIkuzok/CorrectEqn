@@ -34,7 +34,10 @@ public sealed class ExactCommandTests
     [InlineData(@"\tbinom ab", @"\binom{a}{b}")]
     [InlineData(@"\cfrac1x", @"\frac{1}{x}")]
     public void EquivalentCommandsHaveIdenticalXml(string source, string expected)
-        => Assert.True(XNode.DeepEquals(Convert(expected), Convert(source)));
+    {
+        var mode = source.StartsWith(@"\dbinom") ? MathMode.Display : MathMode.Inline;
+        Assert.True(XNode.DeepEquals(OmmlConverter.Convert(new LatexInput(expected, mode)), OmmlConverter.Convert(new LatexInput(source, mode))));
+    }
 
     [Fact]
     public void EnSpaceIsOneSeparateRun()

@@ -113,11 +113,11 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 | 色 | `\color{spec}`、`\textcolor{spec}{x}`。xcolor の基本色名: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white。`[model]{values}` による `rgb`、`RGB`、`HTML`、`gray` モデル |
 | 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
 | テキスト | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}`（空白も保持） |
-| 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
+| 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix` |
 | 場合分け | `cases`（列は左揃え、括弧は伸びる） |
 | 複数行 | `align align* gather gather* equation equation*`（別行立てのみ）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
 | 式番号 | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
-| 無視されるもの | `\displaystyle \textstyle` |
+| 数式スタイル | `\displaystyle \textstyle \scriptstyle \scriptscriptstyle` |
 
 書体コマンドの入れ子は LaTeX に従い、内側の指定が優先されます。`\boldsymbol` / `\bm` は太字を追加します。
 `\mathit` 内の数字は立体のままで、`\mathnormal` の数字はオールドスタイルにはなりません。Word に該当する数字がないためです。
@@ -129,6 +129,12 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 オプションの前には空白やコメントを置けます。それ以外の値は通常・近似どちらの変換でもエラーになります。
 `\\` で改行できる場所では `\\*` も近似なしで使用できます。Word は数式配列をページ間で分割しません。
 改行の行間オプションは空白やコメントの後でも認識されます。次の行を文字としての角括弧で始めるには `\\ {[}…` と書いてください。
+
+`\displaystyle`、`\textstyle`、`\scriptstyle`、`\scriptscriptstyle` は、グループ・引数・行列のセル・位置合わせのセルの末尾まで適用されます。入れ子の指定を含め、文字の大きさの変化を反映します。現在と同じスタイルの指定はそのまま変換できます。スタイルが変わり、Word で再現できない場合（分数、大型演算子の表示スタイル変更、固定スタイル構造の拡大縮小、2 段階の拡大）は通常の変換ではエラーになります。近似変換では可能な大きさの変化を適用し、「文字の大きさだけ反映」「文字の大きさの変化を一部だけ反映」「反映されません」のいずれかを、コマンドと種類ごとに一度ずつ表示します。
+
+`\dfrac` / `\dbinom` は分数を表示スタイル、`\tfrac` / `\tbinom` はテキストスタイルにします。現在と同じスタイルならそのまま変換でき、それ以外は同じ近似方針に従います。`smallmatrix` はセルをスクリプトスタイルにし、行と列の間隔には Word の行列の既定値を使います。スクリプトスクリプトスタイル内では近似変換が必要で、小さいままになります。セル内の分数や表示スタイルの大型演算子も近似変換が必要になる場合があります。
+
+`\mathrlap[style]{x}` のオプションには上記 4 個のスタイルコマンドのいずれか（前後の空白可）、または空の指定を使えます。それ以外のオプションは通常の変換ではエラー、近似変換では削除されます。`\mathllap` と `\mathclap` は引き続き重ね合わせを近似しますが、オプションのスタイル指定は反映します。
 
 `\cfrac` の配置オプションには対応しません。`\textsf` / `\texttt` は、使用するフォントが文書ごとの選択になるため対応しません。
 
@@ -164,9 +170,9 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 
 ## 近似変換
 
-通常の変換に失敗すると、次の固定の置き換えで再試行します。成功した場合だけ、置き換えの一覧を示す「はい／いいえ」の確認画面が出ます。「はい」で挿入され、通常どおり 1 回で元に戻せます。「いいえ」では元のエラーを表示し、再試行も失敗した場合は再試行のエラーを表示します。ユーザーのマクロ定義が優先され、その本文からも置き換えを利用できます。未対応の色指定は削除され、確認画面にも表示されます。引数を取る置き換えでは省略可能な引数や星付きの形式には対応しません。ただし `\mathllap` と `\mathclap` の数式スタイルオプションは例外で、重ね合わせの指定とともに削除されます。
+通常の変換に失敗すると、次の固定の置き換えで再試行します。成功した場合だけ、置き換えの一覧を示す「はい／いいえ」の確認画面が出ます。「はい」で挿入され、通常どおり 1 回で元に戻せます。「いいえ」では元のエラーを表示し、再試行も失敗した場合は再試行のエラーを表示します。ユーザーのマクロ定義が優先され、その本文からも置き換えを利用できます。未対応の色指定は削除され、確認画面にも表示されます。引数を取る置き換えでは省略可能な引数や星付きの形式には対応しません。ただし `\mathllap` と `\mathclap` は例外で、オプションの内容を引数の前に置くため、スタイル指定は反映されます。重ね合わせの指定は削除されます。
 
-`\sfrac[instance]{a}[separator]{b}`、`\nicefrac[font]{a}{b}`、`\overbracket[thickness][height]{x}`、`\underbracket[thickness][height]{x}`、`\mathrlap[math style]{x}` のオプションは通常の変換ではエラーになります。近似変換ではオプションを削除し、該当するコマンドをそれぞれ一度ずつ一覧に表示します。無効な `\smash` オプションはどちらの変換でもエラーになります。
+`\sfrac[instance]{a}[separator]{b}`、`\nicefrac[font]{a}{b}`、`\overbracket[thickness][height]{x}`、`\underbracket[thickness][height]{x}` のオプションは通常の変換ではエラーになります。近似変換ではオプションを削除し、該当するコマンドをそれぞれ一度ずつ一覧に表示します。無効な `\smash` オプションはどちらの変換でもエラーになります。
 
 行間指定 `\\[length]` と `\\*[length]` は通常の変換ではエラーになります。近似変換では行間指定を削除し、
 複数行に指定があっても `\\[…]` → `\\` を一度だけ一覧に表示します。Word の行間指定は個々の行ではなく配列全体に適用されるためです。
@@ -181,7 +187,7 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 
 特に書いていないものは、「対応していないコマンドです」または「対応していない環境です」というエラーになります。
 
-- **環境**: `array`、`multline`、`eqnarray`、`smallmatrix`、および上の表にない環境
+- **環境**: `array`、`multline`、`eqnarray`、および上の表にない環境
 - **コマンド**: `\eqref`、`\ref`、`\mathop`、および上の表にないコマンド。
   `\limits` / `\nolimits` を大型演算子以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
 - **未対応の AMS 記号とオプションの `latexsym` 名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。次の 8 個の否定形を除き、近似変換で置き換えを提案します。
@@ -190,8 +196,7 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 - **色**: 色の式（例: `red!50`）、上記以外のモデル、dvipsnames / svgnames などの色名セットには未対応です。未対応の色指定は近似変換で削除されます。`\definecolor`、`\colorbox` / `\fcolorbox` には未対応です。`\left … \right` の括弧（`\middle` を含む）は、すべて `\left` の位置の色になります。LaTeX では各括弧の位置で色を変えられますが、Word では括弧構造全体に一つの色しか指定できません。
 - **スクリプト書体**: `\mathscr` は未対応です。Word が `\mathcal` と `\mathscr` を同じ字形で表示するためです。
 - **パッケージ**: `siunitx`、化学式のパッケージ（`mhchem` など）、`physics`、physics2 の `ab` 以外のモジュール（physics2 の `ab` コマンドのみ対応）
-- **大きさの区別**: ありません。`\dfrac` と `\tfrac` は `\frac` と同じ分数になり、`\big` … `\Bigg` は通常の大きさの括弧になります
-  （伸びる括弧には `\left … \right` を使ってください）。`\displaystyle` / `\textstyle` は無視されます。
+- **括弧の大きさ**: `\big` … `\Bigg` は通常の大きさの括弧になります（伸びる括弧には `\left … \right` を使ってください）。
 - **1 回に複数の式**: `$a$ と $b$` のような選択は 2 つの式に分かれません。1 つずつ変換してください。
 - **文字以外を含む選択**: 数式、フィールド、図形を含む範囲は変換できません。
   表のセル内の数式は変換できますが、セルをまたぐ範囲や表を含む範囲は変換できません。

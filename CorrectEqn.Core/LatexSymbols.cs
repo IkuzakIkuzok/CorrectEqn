@@ -529,7 +529,7 @@ internal static class LatexSymbols
 
     internal static readonly HashSet<string> Environments = new(StringComparer.Ordinal)
     {
-        "matrix", "pmatrix", "bmatrix", "Bmatrix", "vmatrix", "Vmatrix",
+        "smallmatrix", "matrix", "pmatrix", "bmatrix", "Bmatrix", "vmatrix", "Vmatrix",
         "cases", "aligned", "gathered", "split",
         "equation", "equation*", "align", "align*", "gather", "gather*",
     };

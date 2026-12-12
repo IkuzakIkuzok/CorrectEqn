@@ -204,7 +204,13 @@ internal static class LatexSelectionConverter
     private static bool ConfirmApproximation(ApproximateConversion conversion)
     {
         var lines = conversion.Approximations.Select(entry =>
-            entry.Original + " → " + (entry.Replacement.Length == 0 ? UiStrings.Current.ApproximationRemoved : entry.Replacement));
+            entry.Original + " → " + (entry.Kind switch
+            {
+                ApproximationKind.StyleSizeOnly => UiStrings.Current.ApproximationStyleSizeOnly,
+                ApproximationKind.StyleSizePartly => UiStrings.Current.ApproximationStyleSizePartly,
+                ApproximationKind.StyleNotApplied => UiStrings.Current.ApproximationStyleNotApplied,
+                _ => entry.Replacement.Length == 0 ? UiStrings.Current.ApproximationRemoved : entry.Replacement,
+            }));
         var message = UiStrings.Current.ApproximationIntro + "\n\n"
             + string.Join("\n", lines);
         if (conversion.Approximations.Any(entry => entry.Command is @"\color" or @"\textcolor"))

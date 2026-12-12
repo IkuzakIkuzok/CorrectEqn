@@ -1,0 +1,3 @@
+- [Codex] Used scoped style state and construct counters (captures nested reproducibility conditions).
+- [Codex] Deferred style diagnostics and sorted by position (reports the earliest unsupported switch).
+- [Codex] Added `StyleSwitchTests` with structural XML assertions (verifies public conversion behavior).

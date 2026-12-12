@@ -119,11 +119,11 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Color | `\color{spec}`, `\textcolor{spec}{x}`; xcolor base names: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white; models `rgb`, `RGB`, `HTML`, `gray` via `[model]{values}` |
 | Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
 | Text | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}` (spaces kept) |
-| Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix` |
+| Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix` |
 | Cases | `cases` (left-aligned columns, growing brace) |
 | Multi-line | `align align* gather gather* equation equation*` (display only); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
 | Numbering | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
-| Ignored | `\displaystyle \textstyle` |
+| Math styles | `\displaystyle \textstyle \scriptstyle \scriptscriptstyle` |
 
 Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.
 Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.
@@ -135,6 +135,12 @@ the first row, last row, or center aligns with the surrounding math. Omitting th
 Whitespace and comments may precede the option. Other values are errors in both conversion modes.
 Where `\\` ends a row, `\\*` is also supported without approximation: Word keeps the equation array on one page.
 An optional row-spacing argument is recognized even after whitespace or comments; write `\\ {[}…` when the next row starts with a literal bracket.
+
+`\displaystyle`, `\textstyle`, `\scriptstyle`, and `\scriptscriptstyle` apply through the rest of the enclosing group, argument, matrix cell, or alignment cell. Size changes are preserved, including nested switches. A switch already matching the current style is exact. When Word cannot reproduce a changed style (fractions, display-style changes around large operators, resizing fixed-style structures, or enlargement by two levels), strict conversion rejects it. Approximate conversion applies the available size change and lists whether text size alone, part of the size change, or nothing was applied. Entries are listed once per command and kind.
+
+`\dfrac` / `\dbinom` select display style and `\tfrac` / `\tbinom` select text style for the fraction. They are exact in the matching style; otherwise they follow the same approximation policy. `smallmatrix` sets its cells in script style, using Word's default matrix spacing. In scriptscript style it requires approximation and keeps the smaller size; fractions or display-style large operators in its cells may also require approximation.
+
+`\mathrlap[style]{x}` accepts any one of the four style commands (surrounding whitespace is allowed), or an empty option. Other options are rejected by strict conversion and dropped by approximate conversion. `\mathllap` and `\mathclap` remain overlap approximations, but preserve a style switch in their option.
 
 `\cfrac`'s alignment option is not supported. `\textsf` / `\texttt` are not supported because the font is a document choice.
 
@@ -170,9 +176,9 @@ Definitions such as `\newcommand` inside a selection are still unsupported. `\de
 
 ## Approximate conversion
 
-When strict conversion fails, the add-in tries the fixed substitutions below. Only a successful result is offered in a Yes/No dialog listing every substitution. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and their bodies can use these substitutions. Unsupported color specifications are dropped; the dialog warns about this. Optional arguments and star forms of argument-taking substitutions are not supported, except that the math-style option of `\mathllap` and `\mathclap` is dropped along with the overlap behavior.
+When strict conversion fails, the add-in tries the fixed substitutions below. Only a successful result is offered in a Yes/No dialog listing every substitution. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and their bodies can use these substitutions. Unsupported color specifications are dropped; the dialog warns about this. Optional arguments and star forms of argument-taking substitutions are not supported, except that `\mathllap` and `\mathclap` typeset their option before the argument, preserving style switches while dropping the overlap behavior.
 
-Options of `\sfrac[instance]{a}[separator]{b}`, `\nicefrac[font]{a}{b}`, `\overbracket[thickness][height]{x}`, `\underbracket[thickness][height]{x}`, and `\mathrlap[math style]{x}` are rejected in strict conversion. Approximate conversion drops the options and lists each affected command once. Invalid `\smash` options remain errors in both modes.
+Options of `\sfrac[instance]{a}[separator]{b}`, `\nicefrac[font]{a}{b}`, `\overbracket[thickness][height]{x}`, `\underbracket[thickness][height]{x}` are rejected in strict conversion. Approximate conversion drops the options and lists each affected command once. Invalid `\smash` options remain errors in both modes.
 
 Row spacing `\\[length]` and `\\*[length]` is rejected in strict conversion. Approximate conversion drops the spacing
 and lists `\\[…]` → `\\` once, even for multiple rows. Word sets spacing for the whole array rather than individual rows.
@@ -187,7 +193,7 @@ An option missing its closing `]` remains an error in both modes.
 
 These are rejected with an error message (“Unsupported command: …” or “Unsupported environment: …”) unless noted.
 
-- **Environments**: `array`, `multline`, `eqnarray`, `smallmatrix`, and any environment not listed above.
+- **Environments**: `array`, `multline`, `eqnarray`, and any environment not listed above.
 - **Commands**: `\eqref`, `\ref`, `\mathop`, and any command not
   listed above. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
   (“This symbol or command is not allowed here.”).
@@ -196,8 +202,7 @@ These are rejected with an error message (“Unsupported command: …” or “U
 - **Color**: color expressions (e.g. `red!50`), other models, and named-color sets such as dvipsnames / svgnames are unsupported; unsupported color specifications are dropped in approximate conversion. `\definecolor`, `\colorbox` / `\fcolorbox` are unsupported. In `\left … \right`, all delimiters (including `\middle`) use the color at `\left`: Word has one color for the whole delimiter structure, while LaTeX can change it at each delimiter.
 - **Script font**: `\mathscr` is unsupported because Word shows `\mathcal` and `\mathscr` alike.
 - **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics` and physics2 modules other than `ab` (only physics2's `ab` commands are supported).
-- **Sizes**: no size distinction. `\dfrac` and `\tfrac` give the same fraction as `\frac`; `\big` … `\Bigg` give the
-  delimiter at normal size (use `\left … \right` for growing delimiters). `\displaystyle` / `\textstyle` are ignored.
+- **Delimiter sizes**: `\big` … `\Bigg` give the delimiter at normal size (use `\left … \right` for growing delimiters).
 - **More than one equation per selection**: `$a$ and $b$` is not split into two equations; convert each one separately.
 - **Selections with non-text content**: equations, fields and shapes cannot be part of the selection.
   Math inside one table cell can be converted, but a selection cannot cross cell boundaries or contain a table.

@@ -72,6 +72,10 @@ internal abstract class UiStrings
     internal abstract string UnexpectedError { get; }
     internal abstract string ApproximationIntro { get; }
     internal abstract string ApproximationRemoved { get; }
+    internal abstract string ApproximationStyleSizeOnly { get; }
+    internal abstract string ApproximationStyleSizePartly { get; }
+    internal abstract string ApproximationStyleNotApplied { get; }
+
     internal abstract string ApproximationColor { get; }
     internal abstract string ApproximationQuestion { get; }
     internal abstract string MacroCannotOpen { get; }
@@ -167,6 +171,9 @@ internal abstract class UiStrings
         internal override string UnexpectedError => "変換中に予期しないエラーが発生しました。";
         internal override string ApproximationIntro => "このままでは変換できませんが、次のように置き換えると変換できます。";
         internal override string ApproximationRemoved => "（削除）";
+        internal override string ApproximationStyleSizeOnly => "（文字の大きさだけ反映）";
+        internal override string ApproximationStyleSizePartly => "（文字の大きさの変化を一部だけ反映）";
+        internal override string ApproximationStyleNotApplied => "（反映されません）";
         internal override string ApproximationColor => "色の指定は失われます。";
         internal override string ApproximationQuestion => "置き換えて変換しますか？";
         internal override string MacroCannotOpen => "マクロ定義ファイルを開けませんでした。";
@@ -252,6 +259,9 @@ internal abstract class UiStrings
         internal override string UnexpectedError => "An unexpected error occurred during conversion.";
         internal override string ApproximationIntro => "This cannot be converted as written, but it can be with these replacements:";
         internal override string ApproximationRemoved => "(removed)";
+        internal override string ApproximationStyleSizeOnly => "(text size only)";
+        internal override string ApproximationStyleSizePartly => "(text size change partly applied)";
+        internal override string ApproximationStyleNotApplied => "(not applied)";
         internal override string ApproximationColor => "Color specifications will be lost.";
         internal override string ApproximationQuestion => "Replace and convert?";
         internal override string MacroCannotOpen => "The macro file could not be opened.";

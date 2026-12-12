@@ -15,6 +15,67 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     private readonly MathMode mode = input.Mode;
     private int index;
     private string? activeColor;
+    private enum MathStyle { D, T, S, SS }
+    private MathStyle style = input.Mode == MathMode.Display ? MathStyle.D : MathStyle.T;
+    // Monotonic counters include descendants without inspecting or annotating the output XML.
+    // A scope's snapshots let its reproducibility check include every nested construct.
+    private int fractions, largeOperators, fixedStyles;
+    private readonly List<(int Position, Approximation Entry, LatexErrorKind Error, string Detail)> styleApproximations = [];
+    private sealed class StyleScope(MathStyle from, MathStyle to, string command, int position, int fractions, int operators, int fixedStyles)
+    {
+        internal bool HasContent;
+        internal readonly MathStyle From = from, To = to;
+        internal readonly string Command = command;
+        internal readonly int Position = position, Fractions = fractions, Operators = operators, FixedStyles = fixedStyles;
+    }
+    private static int Level(MathStyle value) => value is MathStyle.D or MathStyle.T ? 0 : value == MathStyle.S ? 1 : 2;
+    private MathStyle ScriptStyle => Level(this.style) == 0 ? MathStyle.S : MathStyle.SS;
+    private MathStyle FractionStyle => this.style == MathStyle.D ? MathStyle.T : this.ScriptStyle;
+    private static MathStyle? StyleCommand(string token) => token switch
+    {
+        @"\displaystyle" => MathStyle.D,
+        @"\textstyle" => MathStyle.T,
+        @"\scriptstyle" => MathStyle.S,
+        @"\scriptscriptstyle" => MathStyle.SS,
+        _ => null,
+    };
+    private T InStyle<T>(MathStyle target, Func<T> parse)
+    {
+        var saved = this.style;
+        this.style = target;
+        var result = parse();
+        this.style = saved;
+        return result;
+    }
+    private List<XElement> StyleArgument(string token, MathStyle target) => InStyle(target, () => Argument(token));
+    private StyleScope StartStyle(MathStyle target, string token, int position)
+    {
+        var scope = new StyleScope(this.style, target, token, position, this.fractions, this.largeOperators, this.fixedStyles);
+        this.style = target;
+        return scope;
+    }
+    private void FinishStyle(StyleScope scope, bool smallMatrix = false, string? replacement = null)
+    {
+        if (scope.From == scope.To) return;
+        var size = Level(scope.From) - Level(scope.To);
+        if (!(smallMatrix && scope.From == MathStyle.SS) && this.fractions == scope.Fractions
+            && ((scope.From == MathStyle.D) == (scope.To == MathStyle.D) || this.largeOperators == scope.Operators)
+            && (size == 0 || this.fixedStyles == scope.FixedStyles) && size != 2) return;
+        var kind = smallMatrix && scope.From == MathStyle.SS || size == 0 ? ApproximationKind.StyleNotApplied
+            : size == 2 ? ApproximationKind.StyleSizePartly : ApproximationKind.StyleSizeOnly;
+        if (replacement is not null && size == 0) kind = ApproximationKind.Replacement;
+        this.styleApproximations.Add((scope.Position,
+            new Approximation(scope.Command, scope.Command, kind == ApproximationKind.Replacement ? replacement! : "", kind),
+            smallMatrix ? LatexErrorKind.UnsupportedEnvironment : LatexErrorKind.UnsupportedCommand,
+            smallMatrix ? "smallmatrix" : scope.Command));
+    }
+    private static List<XElement> StyleBox(List<XElement> content, StyleScope scope)
+    {
+        scope.HasContent |= content.Count > 0;
+        var size = Level(scope.From) - Level(scope.To);
+        return size == 0 || content.Count == 0 ? content
+            : [E("box", E("e", E("argPr", Val("argSz", size.ToString(System.Globalization.CultureInfo.InvariantCulture))), content))];
+    }
     private readonly List<(int Position, string Command)> parserApproximations = [];
     private sealed class EquationNumber;
     private Row? numberingRow;
@@ -56,8 +117,15 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var row = new Row();
         this.numberingRow = this.mode == MathMode.Display ? row : null;
         row.Content.AddRange(Sequence(() => this.index == this.source.Length, row));
+        // An outer switch is checked after its nested switches, but must be reported first.
+        if (approximations is null && this.styleApproximations.Count > 0)
+        {
+            var first = this.styleApproximations.OrderBy(entry => entry.Position).First();
+            throw Error(first.Error, first.Position, first.Detail);
+        }
         if (approximations is not null)
         {
+            var positioned = new List<(int Position, Approximation Entry)>();
             foreach (var (Position, Command) in this.parserApproximations.OrderBy(entry => entry.Position))
             {
                 if (approximations.Any(existing => existing.Command == Command)) continue;
@@ -78,7 +146,13 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                     @"\textcolor" => "x",
                     _ => "",
                 };
-                approximations.Add(new Approximation(Command, Command + suffix, replacement));
+                positioned.Add((Position, new Approximation(Command, Command + suffix, replacement)));
+            }
+            positioned.AddRange(this.styleApproximations.Select(entry => (entry.Position, entry.Entry)));
+            foreach (var (Position, Entry) in positioned.OrderBy(entry => entry.Position))
+            {
+                if (!approximations.Any(existing => existing.Command == Entry.Command && existing.Kind == Entry.Kind))
+                    approximations.Add(Entry);
             }
         }
         var result = Numbered(row) ? [EquationArray([row])] : row.Content;
@@ -163,19 +237,36 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private List<XElement> Sequence(Func<bool> stop, Row? row = null, bool alignment = false)
     {
+        var savedStyle = this.style;
         var savedColor = this.activeColor;
         var result = SequenceContent(stop, row, alignment, savedColor);
         this.activeColor = savedColor;
+        this.style = savedStyle;
         return result;
     }
 
-    private List<XElement> SequenceContent(Func<bool> stop, Row? row = null, bool alignment = false, string? entryColor = null)
+    private List<XElement> SequenceContent(Func<bool> stop, Row? row = null, bool alignment = false, string? entryColor = null, List<StyleScope>? continued = null)
     {
+        // Each prefix is the content before one nested switch. Delimiter segments share
+        // scopes, but build separate boxes because a box cannot span two m:e arguments.
+        var scopes = continued ?? [];
+        var prefixes = new List<List<XElement>>();
         var result = new List<XElement>();
+        foreach (var scope in scopes) { prefixes.Add(result); result = []; }
         while (true)
         {
             var token = Peek();
             if (stop()) break;
+            if (StyleCommand(token) is MathStyle target)
+            {
+                var position = this.index;
+                Take();
+                if (target == this.style) continue;
+                scopes.Add(StartStyle(target, token, position));
+                prefixes.Add(result);
+                result = [];
+                continue;
+            }
             if (token.Length == 0) throw Error(LatexErrorKind.UnbalancedGroup);
             if (token == @"\color")
             {
@@ -184,6 +275,15 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             }
             if (token == "&" && alignment)
             {
+                for (var i = scopes.Count - 1; i >= 0; i--)
+                {
+                    if (result.Count > 0) FinishStyle(scopes[i]);
+                    AppendSequence(prefixes[i], StyleBox(result, scopes[i]));
+                    result = prefixes[i];
+                    this.style = scopes[i].From;
+                }
+                scopes.Clear();
+                prefixes.Clear();
                 Take();
                 this.activeColor = entryColor;
                 result.Add(Run("&"));
@@ -206,17 +306,27 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 else row.Suppress = true;
                 continue;
             }
-            var nodes = Atom();
-            // Numeric atoms remain single-token command arguments, but adjacent numeric
-            // runs in a sequence are combined for Word's number editing behavior.
-            foreach (var node in nodes)
-            {
-                var previous = result.LastOrDefault();
-                if (IsNumberRun(previous) && IsNumberRun(node) && XNode.DeepEquals(previous!.Element(W + "rPr"), node.Element(W + "rPr"))) previous!.Element(M + "t")!.Value += node.Element(M + "t")!.Value;
-                else result.Add(node);
-            }
+            AppendSequence(result, Atom());
+        }
+        for (var i = scopes.Count - 1; i >= 0; i--)
+        {
+            if (continued is null && result.Count > 0) FinishStyle(scopes[i]);
+            AppendSequence(prefixes[i], StyleBox(result, scopes[i]));
+            result = prefixes[i];
         }
         return result;
+    }
+
+    private static void AppendSequence(List<XElement> result, IEnumerable<XElement> nodes)
+    {
+        // A size box separates number runs; switches that emit no box do not.
+        // Numeric atoms themselves remain single-token command arguments.
+        foreach (var node in nodes)
+        {
+            var previous = result.LastOrDefault();
+            if (IsNumberRun(previous) && IsNumberRun(node) && XNode.DeepEquals(previous!.Element(W + "rPr"), node.Element(W + "rPr"))) previous!.Element(M + "t")!.Value += node.Element(M + "t")!.Value;
+            else result.Add(node);
+        }
     }
 
     private static bool IsNumberRun(XElement? node) => node?.Name == M + "r" && node.Element(M + "rPr") is null
@@ -268,7 +378,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             "," or "thinspace" => [Run("\u2009")],
             ":" or "medspace" => [Run("\u205f")],
             ";" or "thickspace" => [Run("\u2004")],
-            "!" or "negthinspace" or "negmedspace" or "negthickspace" or "displaystyle" or "textstyle" => [],
+            "!" or "negthinspace" or "negmedspace" or "negthickspace" => [],
             "enspace" => [Run("\u2002")], // EN SPACE
             "nobreakspace" => [Run("\u00a0")],
             "quad" => [Run("\u2003")],
@@ -278,7 +388,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             "textcolor" => TextColor(token, position),
             "label" => ReadLabel(token, position),
             "text" or "textrm" or "mbox" or "textbf" or "textit" => Text(token),
-            "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token),
+            "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token, position),
             "ensuremath" => Argument(token),
             "bmod" or "pmod" or "mod" or "pod" => Modulo(command, token),
             "sfrac" or "nicefrac" => SkewedFraction(command, token, position),
@@ -462,13 +572,25 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return [text];
     }
 
-    private List<XElement> Fraction(string command, string token)
+    private List<XElement> Fraction(string command, string token, int position)
     {
         if (command == "cfrac" && Peek() == "[") throw Error(LatexErrorKind.UnsupportedCommand, detail: token);
+        var savedStyle = this.style;
+        var scope = command is "dfrac" or "dbinom" or "tfrac" or "tbinom"
+            ? StartStyle(command[0] == 'd' ? MathStyle.D : MathStyle.T, token, position) : null;
+        this.fractions++;
+        var partStyle = command == "cfrac" ? MathStyle.D : this.FractionStyle;
         var binomial = command is "binom" or "dbinom" or "tbinom";
         var fraction = E("f", binomial ? E("fPr", Val("type", "noBar")) : null,
-            E("num", Argument(token)), E("den", Argument(token)));
-        return [binomial ? Delimiter("(", ")", fraction) : fraction];
+            E("num", StyleArgument(token, partStyle)), E("den", StyleArgument(token, partStyle)));
+        List<XElement> result = [binomial ? Delimiter("(", ")", fraction) : fraction];
+        if (scope is not null)
+        {
+            FinishStyle(scope, replacement: binomial ? @"\binom" : @"\frac");
+            result = StyleBox(result, scope);
+        }
+        this.style = savedStyle;
+        return result;
     }
 
     private string? RawOptionalArgument(string token)
@@ -506,18 +628,32 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private List<XElement> SkewedFraction(string command, string token, int position)
     {
+        this.fractions++;
         DropOption(token, position);
-        var numerator = Argument(token);
+        var numerator = StyleArgument(token, this.FractionStyle);
         if (command == "sfrac") DropOption(token, position);
-        return [E("f", E("fPr", Val("type", "skw")), E("num", numerator), E("den", Argument(token)))];
+        return [E("f", E("fPr", Val("type", "skw")), E("num", numerator), E("den", StyleArgument(token, this.FractionStyle)))];
     }
 
     private List<XElement> ShownPhantom(string command, string token, int position)
     {
         var properties = E("phantPr");
+        StyleScope? scope = null;
+        var savedStyle = this.style;
         if (command == "mathrlap")
         {
-            DropOption(token, position);
+            Skip();
+            var optionPosition = this.index + 1;
+            var rawOption = RawOptionalArgument(token);
+            var option = rawOption?.Trim();
+            if (rawOption is not null) optionPosition += rawOption.Length - rawOption.TrimStart().Length;
+            if (option is not null && StyleCommand(option) is MathStyle target)
+                scope = StartStyle(target, option, optionPosition);
+            else if (!string.IsNullOrEmpty(option))
+            {
+                if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
+                this.parserApproximations.Add((position, token));
+            }
             properties.Add(Val("zeroWid", "1"));
         }
         else
@@ -528,13 +664,16 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             if (option is "t" or "tb") properties.Add(Val("zeroAsc", "1"));
             if (option is "b" or "tb") properties.Add(Val("zeroDesc", "1"));
         }
-        return [E("phant", properties, E("e", Argument(token)))];
+        var content = Argument(token);
+        if (scope is not null && content.Count > 0) { FinishStyle(scope); content = StyleBox(content, scope); }
+        this.style = savedStyle;
+        return [E("phant", properties, E("e", content))];
     }
 
     private List<XElement> Prescript(string token)
     {
-        var superscript = Argument(token);
-        var subscript = Argument(token);
+        var superscript = StyleArgument(token, this.ScriptStyle);
+        var subscript = StyleArgument(token, this.ScriptStyle);
         return [E("sPre", E("sub", subscript), E("sup", superscript), E("e", Argument(token)))];
     }
 
@@ -577,7 +716,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private List<XElement> Radical(string token)
     {
-        var degree = OptionalArgument();
+        var degree = InStyle(MathStyle.SS, OptionalArgument);
         return [E("rad", E("radPr", Val("degHide", degree is null ? "1" : "0")), E("deg", degree), E("e", Argument(token)))];
     }
 
@@ -592,8 +731,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private List<XElement> ExtensibleArrow(string command, string token)
     {
-        var lower = OptionalArgument() ?? [];
-        var upper = Argument(token);
+        var lower = InStyle(this.ScriptStyle, OptionalArgument) ?? [];
+        var upper = StyleArgument(token, this.ScriptStyle);
         var both = upper.Count > 0 && lower.Count > 0;
         var position = upper.Count == 0 && lower.Count > 0 ? "top" : "bot";
         var content = both
@@ -619,6 +758,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private List<XElement> BorderBox(string command, string token)
     {
+        if (command == "boxed") this.fixedStyles++;
         var properties = E("borderBoxPr");
         if (command != "boxed")
         {
@@ -626,7 +766,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             if (command is "cancel" or "xcancel") properties.Add(Val("strikeBLTR", "1"));
             if (command is "bcancel" or "xcancel") properties.Add(Val("strikeTLBR", "1"));
         }
-        return [E("borderBox", properties, E("e", Argument(token)))];
+        return [E("borderBox", properties, E("e", StyleArgument(token, command == "boxed" ? MathStyle.D : this.style)))];
     }
 
     private List<XElement> Negation(int position)
@@ -666,14 +806,14 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         if (Peek() == (upper ? "^" : "_"))
         {
             Take();
-            group = E(upper ? "limUpp" : "limLow", E("e", group), E("lim", Argument(token)));
+            group = E(upper ? "limUpp" : "limLow", E("e", group), E("lim", StyleArgument(token, this.ScriptStyle)));
         }
         return [group];
     }
 
     private List<XElement> Overset(string command, string token)
     {
-        var label = Argument(token);
+        var label = StyleArgument(token, this.ScriptStyle);
         return [E(command == "underset" ? "limLow" : "limUpp", E("e", Argument(token)), E("lim", label))];
     }
 
@@ -802,9 +942,11 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         // The pre-scan left the index after the closing token; the content is parsed again from start to end.
         var afterClosing = this.index;
         var savedColor = this.activeColor;
+        var savedStyle = this.style;
         var openingCharacter = AutoBraceCharacter(opening);
         var closingCharacter = AutoBraceCharacter(closing);
         var content = BoundedAutoBrace(openingCharacter, closingCharacter, start, end, plain);
+        this.style = savedStyle;
         if (this.index < afterClosing) Take(); // the closing token (absent for a single-token argument)
         if (!plain) return content;
         var last = Run(closingCharacter);
@@ -897,7 +1039,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             if (token is not ("_" or "^")) break;
             Take();
             if ((token == "_" ? sub : sup) is not null) throw Error(LatexErrorKind.DoubleScript, position);
-            var value = Argument(token);
+            var value = StyleArgument(token, this.ScriptStyle);
             if (token == "_") sub = value;
             else sup = value;
         }
@@ -920,7 +1062,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     private bool OperandEnd()
     {
         var token = Peek();
-        return token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle" or @"\tag" or @"\notag" or @"\nonumber"
+        return StyleCommand(token) is not null || token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle" or @"\tag" or @"\notag" or @"\nonumber"
             or "+" or "-" or "−" or "=" or "<" or ">" or "]"
             || (PeekCommand() is string command && LatexSymbols.Relations.Contains(command))
             || (token.Length == 1 && LatexSymbols.RelationCharacters.Contains(token[0]));
@@ -928,6 +1070,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private XElement Nary(string command, string character)
     {
+        this.largeOperators++;
         var (sub, sup, location) = ReadScripts(true);
         location ??= command.Contains("int") ? "subSup" : "undOvr";
         return E("nary", E("naryPr", Val("chr", character), Val("limLoc", location),
@@ -968,16 +1111,21 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     private XElement LeftRight(string begin, string? end = null)
     {
         var savedColor = this.activeColor;
+        var savedStyle = this.style;
+        var scopes = new List<StyleScope>();
         var entries = new List<XElement>();
         string? separator = null;
         while (true)
         {
-            entries.Add(E("e", SequenceContent(() => Peek() == @"\middle" || (end is null ? Peek() == @"\right" : this.index == this.limit))));
+            entries.Add(E("e", SequenceContent(() => Peek() == @"\middle" || (end is null ? Peek() == @"\right" : this.index == this.limit), continued: scopes)));
             if (end is not null && this.index == this.limit) break;
             if (Take() == @"\right") break;
             separator = ReadDelimiter();
         }
         end ??= ReadDelimiter();
+        foreach (var scope in scopes)
+            if (scope.HasContent) FinishStyle(scope);
+        this.style = savedStyle;
         this.activeColor = savedColor;
         return E("d", E("dPr", Val("begChr", begin), separator is null ? null : Val("sepChr", separator), Val("endChr", end)), entries);
     }
@@ -999,6 +1147,9 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 _ => throw Error(LatexErrorKind.UnsupportedEnvironment, position, name + "[" + option + "]"),
             };
         }
+        var savedStyle = this.style;
+        var smallScope = name == "smallmatrix" ? StartStyle(MathStyle.S, @"\begin{smallmatrix}", position) : null;
+        if (smallScope is null) this.fixedStyles++;
         var matrix = name == "cases" || name.EndsWith("matrix", StringComparison.Ordinal);
         var equation = name is "equation" or "equation*";
         var alignment = name is "align" or "align*" or "aligned" or "split";
@@ -1014,7 +1165,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             var cells = new List<XElement>();
             while (true)
             {
-                var content = Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : row, alignment);
+                var content = InStyle(matrix ? (name == "smallmatrix" ? MathStyle.S : MathStyle.T) : MathStyle.D,
+                    () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : row, alignment));
                 if (matrix) cells.Add(E("e", content));
                 else row.Content.AddRange(content);
                 if (!matrix || Peek() != "&") break;
@@ -1027,12 +1179,18 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             if (Peek() == @"\end") break;
         }
         this.numberingRow = savedRow;
+        this.style = savedStyle;
         Take();
         if (RawGroup(@"\end") != name) throw Error(LatexErrorKind.UnbalancedGroup);
         if (matrix)
         {
             if (name == "cases") return [Cases(matrixRows)];
             var result = E("m", matrixRows);
+            if (smallScope is not null)
+            {
+                FinishStyle(smallScope, smallMatrix: true);
+                return smallScope.From == MathStyle.SS ? [result] : StyleBox([result], smallScope);
+            }
             return name switch
             {
                 "pmatrix" => [Delimiter("(", ")", result)],

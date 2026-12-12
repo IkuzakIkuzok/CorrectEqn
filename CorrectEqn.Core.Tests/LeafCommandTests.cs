@@ -141,10 +141,6 @@ public sealed class LeafCommandTests
     [InlineData(@"\underbracket[1pt][2pt]{a}", @"\underbracket{a}", @"\underbracket", @"\underbracket[…][…]{x}", @"\underbracket{x}")]
     [InlineData(@"\overbracket[{]}]{a}", @"\overbracket{a}", @"\overbracket", @"\overbracket[…][…]{x}", @"\overbracket{x}")]
     [InlineData("\\sfrac % comment\n[x]{1} % comment\n[/]{2}", @"\sfrac{1}{2}", @"\sfrac", @"\sfrac[…]{a}[…]{b}", @"\sfrac{a}{b}")]
-    [InlineData(@"\mathrlap[\scriptstyle]{x}", @"\mathrlap{x}", @"\mathrlap", @"\mathrlap[…]{x}", @"\mathrlap{x}")]
-    [InlineData(@"\mathrlap[\textstyle]{x}", @"\mathrlap{x}", @"\mathrlap", @"\mathrlap[…]{x}", @"\mathrlap{x}")]
-    [InlineData(@"\mathrlap[\displaystyle]{x}", @"\mathrlap{x}", @"\mathrlap", @"\mathrlap[…]{x}", @"\mathrlap{x}")]
-    [InlineData(@"\mathllap[\scriptstyle]{x}", "{x}", @"\mathllap", @"\mathllap{x}", "x")]
     [InlineData(@"\mathclap[\displaystyle]{x}", "{x}", @"\mathclap", @"\mathclap{x}", "x")]
     public void OptionApproximations(string body, string expected, string command, string original, string replacement)
     {
