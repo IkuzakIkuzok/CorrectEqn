@@ -142,7 +142,7 @@ An optional row-spacing argument is recognized even after whitespace or comments
 
 `\mathrlap[style]{x}` accepts any one of the four style commands (surrounding whitespace is allowed), or an empty option. Other options are rejected by strict conversion and dropped by approximate conversion. `\mathllap` and `\mathclap` remain overlap approximations, but preserve a style switch in their option.
 
-`\cfrac`'s alignment option is not supported. `\textsf` / `\texttt` are not supported because the font is a document choice.
+`\cfrac`'s alignment option is not supported.
 
 ## Macros
 
@@ -200,6 +200,7 @@ These are rejected with an error message (“Unsupported command: …” or “U
 - **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These are offered through approximate conversion, except the eight negations below. The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.
 - **Other excluded symbols**: `\arrowvert` `\Arrowvert` `\bracevert` (no character of their own); `\lgroup` `\rgroup` `\lmoustache` `\rmoustache` (do not stretch in Word); `\ldotp` (plain period); `\smallint` (size variant); `\idotsint` (not one symbol). These are offered through approximate conversion except `\lmoustache` and `\rmoustache`.
 - **Color**: color expressions (e.g. `red!50`), other models, and named-color sets such as dvipsnames / svgnames are unsupported; unsupported color specifications are dropped in approximate conversion. `\definecolor`, `\colorbox` / `\fcolorbox` are unsupported. In `\left … \right`, all delimiters (including `\middle`) use the color at `\left`: Word has one color for the whole delimiter structure, while LaTeX can change it at each delimiter.
+- **Fonts**: `\textsf` / `\texttt` are not supported because the font is a document choice.
 - **Script font**: `\mathscr` is unsupported because Word shows `\mathcal` and `\mathscr` alike.
 - **Packages**: `siunitx`, chemistry packages (`mhchem` etc.), `physics` and physics2 modules other than `ab` (only physics2's `ab` commands are supported).
 - **Delimiter sizes**: `\big` … `\Bigg` give the delimiter at normal size (use `\left … \right` for growing delimiters).

@@ -136,7 +136,7 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 
 `\mathrlap[style]{x}` のオプションには上記 4 個のスタイルコマンドのいずれか（前後の空白可）、または空の指定を使えます。それ以外のオプションは通常の変換ではエラー、近似変換では削除されます。`\mathllap` と `\mathclap` は引き続き重ね合わせを近似しますが、オプションのスタイル指定は反映します。
 
-`\cfrac` の配置オプションには対応しません。`\textsf` / `\texttt` は、使用するフォントが文書ごとの選択になるため対応しません。
+`\cfrac` の配置オプションには対応しません。
 
 ## マクロ
 
@@ -194,6 +194,7 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
   8 個の否定形 `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` には U+0338 COMBINING LONG SOLIDUS OVERLAY が必要ですが、Word はこれを重ねずに別の斜線として表示します。
 - **その他の未対応記号**: `\arrowvert` `\Arrowvert` `\bracevert`（固有の文字なし）、`\lgroup` `\rgroup` `\lmoustache` `\rmoustache`（Word で伸びない）、`\ldotp`（通常のピリオド）、`\smallint`（大きさの違い）、`\idotsint`（単一の記号ではない）。`\lmoustache` と `\rmoustache` を除き、近似変換で置き換えを提案します。
 - **色**: 色の式（例: `red!50`）、上記以外のモデル、dvipsnames / svgnames などの色名セットには未対応です。未対応の色指定は近似変換で削除されます。`\definecolor`、`\colorbox` / `\fcolorbox` には未対応です。`\left … \right` の括弧（`\middle` を含む）は、すべて `\left` の位置の色になります。LaTeX では各括弧の位置で色を変えられますが、Word では括弧構造全体に一つの色しか指定できません。
+- **フォント**: `\textsf` / `\texttt` は、使用するフォントが文書ごとの選択になるため対応しません。
 - **スクリプト書体**: `\mathscr` は未対応です。Word が `\mathcal` と `\mathscr` を同じ字形で表示するためです。
 - **パッケージ**: `siunitx`、化学式のパッケージ（`mhchem` など）、`physics`、physics2 の `ab` 以外のモジュール（physics2 の `ab` コマンドのみ対応）
 - **括弧の大きさ**: `\big` … `\Bigg` は通常の大きさの括弧になります（伸びる括弧には `\left … \right` を使ってください）。

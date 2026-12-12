@@ -55,6 +55,19 @@ The tests cover `CorrectEqn.Core` and `CorrectEqn.Update`. Behavior inside Word 
 equation numbers, rendering, the update flow) is checked by hand in Word; the manual checks of each task are listed in
 its spec under `.agents/tasks/`.
 
+`ReadmeConsistencyTests` checks command names in backticks in the READMEs' Supported / Approximate / Not supported
+sections. Adding or moving a command must keep these checks consistent; prose outside backticks is free.
+
+- C1: Supported names work in strict math conversion or are also named in Approximate or Not supported.
+- C2: Not supported names are rejected in strict math conversion or are also named in Supported.
+- C3: Every name in the independent amssymb list works or is named in Not supported.
+- C4: Names in the implementation tables are documented in Supported, allowing the amssymb and lowercase Greek ranges.
+- C5: Approximate substitution pairs match the implementation, and standalone originals are rejected in strict mode.
+- C6: English and Japanese sections name the same commands and list the same substitutions.
+
+Name a command in Supported if it works somewhere in math; it may also be named in Not supported to describe places
+where it does not work. If it works only outside math, name it in Not supported, as with `\ref` / `\eqref`.
+
 Test Explorer in Visual Studio can show fewer tests than `dotnet test` runs. A theory whose data cannot survive
 discovery intact, such as strings with unpaired surrogates, uses `[MemberData(..., DisableDiscoveryEnumeration = true)]`
 (`CoverageTests.ConversionErrorsHaveExactKindAndPosition`). Test Explorer lists such a theory as one test, but the run

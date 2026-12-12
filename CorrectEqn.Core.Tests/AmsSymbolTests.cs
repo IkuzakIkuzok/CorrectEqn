@@ -14,6 +14,13 @@ public sealed class AmsSymbolTests
     // Copied from spec 20261210-amssymb-symbols/symbols.md; independent of the production tables.
     public static TheoryData<string, int, string> Symbols => new()
     {
+        { @"\Box", 0x25A1, "ord" },
+        { @"\Diamond", 0x25CA, "ord" },
+        { @"\leadsto", 0x21DD, "rel" },
+        { @"\dashrightarrow", 0x290F, "rel" },
+        { @"\dashleftarrow", 0x290E, "rel" },
+        { @"\dasharrow", 0x290F, "rel" },
+        { @"\Join", 0x22C8, "rel" },
         { @"\approxeq", 0x224A, "rel" },
         { @"\backepsilon", 0x03F6, "rel" },
         { @"\backsim", 0x223D, "rel" },
@@ -324,6 +331,13 @@ public sealed class AmsSymbolTests
     public void NewCommandRejectsSquare()
     {
         var error = Assert.Throws<LatexConversionException>(() => LatexMacros.Parse(@"\newcommand{\square}{x}"));
+        Assert.Equal(LatexErrorKind.InvalidMacroDefinition, error.Kind);
+    }
+
+    [Fact]
+    public void NewCommandRejectsJoin()
+    {
+        var error = Assert.Throws<LatexConversionException>(() => LatexMacros.Parse(@"\newcommand{\Join}{x}"));
         Assert.Equal(LatexErrorKind.InvalidMacroDefinition, error.Kind);
     }
 

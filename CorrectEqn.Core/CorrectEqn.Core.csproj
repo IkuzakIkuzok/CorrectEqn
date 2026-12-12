@@ -4,4 +4,7 @@
     <LangVersion>14</LangVersion>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CorrectEqn.Core.Tests" />
+  </ItemGroup>
 </Project>

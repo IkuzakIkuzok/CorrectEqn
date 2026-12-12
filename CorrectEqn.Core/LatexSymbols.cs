@@ -161,6 +161,7 @@ internal static class LatexSymbols
         ["mid"] = "\u2223", // DIVIDES
         ["asymp"] = "≍",
         ["bowtie"] = "⋈",
+        ["Join"] = "\u22C8", // BOWTIE
         ["dashv"] = "⊣",
         ["doteq"] = "≐",
         ["frown"] = "⌢",
@@ -193,6 +194,9 @@ internal static class LatexSymbols
         ["curlyeqsucc"] = "⋟",
         ["curvearrowleft"] = "↶",
         ["curvearrowright"] = "↷",
+        ["dashrightarrow"] = "\u290F", // RIGHTWARDS TRIPLE DASH ARROW
+        ["dashleftarrow"] = "\u290E", // LEFTWARDS TRIPLE DASH ARROW
+        ["dasharrow"] = "\u290F", // RIGHTWARDS TRIPLE DASH ARROW
         ["Doteq"] = "≑",
         ["doteqdot"] = "≑",
         ["downdownarrows"] = "⇊",
@@ -278,6 +282,7 @@ internal static class LatexSymbols
         ["rightleftharpoons"] = "⇌",
         ["rightrightarrows"] = "⇉",
         ["rightsquigarrow"] = "⇝",
+        ["leadsto"] = "⇝",
         ["risingdotseq"] = "≓",
         ["Rrightarrow"] = "⇛",
         ["Rsh"] = "↱",
@@ -418,12 +423,14 @@ internal static class LatexSymbols
         ["gimel"] = "ℷ",
         ["hslash"] = "ℏ",
         ["lozenge"] = "◊",
+        ["Diamond"] = "◊",
         ["maltese"] = "✠",
         ["measuredangle"] = "∡",
         ["mho"] = "℧",
         ["nexists"] = "∄",
         ["sphericalangle"] = "∢",
         ["square"] = "□",
+        ["Box"] = "□",
         ["triangledown"] = "▿",
         ["varkappa"] = "ϰ",
         ["yen"] = "¥",
@@ -547,6 +554,7 @@ internal static class LatexSymbols
     internal static readonly HashSet<string> Relations = new(StringComparer.Ordinal)
     {
         "xrightarrow", "xleftarrow",
+        "leadsto", "dashrightarrow", "dashleftarrow", "dasharrow", "Join",
         "not",
         "leq", "le", "geq", "ge", "neq", "ne", "approx", "equiv", "sim", "simeq", "cong", "propto", "ll", "gg",
         "subset", "subseteq", "supset", "supseteq", "in", "notin", "ni", "perp", "parallel", "mid",
@@ -590,6 +598,8 @@ internal static class LatexSymbols
     // they end the operand of an n-ary operator.
     internal static readonly HashSet<char> RelationCharacters =
     [
+        '\u290E', // LEFTWARDS TRIPLE DASH ARROW
+        '\u290F', // RIGHTWARDS TRIPLE DASH ARROW
         '≤', '≥', '≠', '≈', '≡',
         '\u223C', // TILDE OPERATOR
         '≃', '≅', '∝', '≪', '≫',
