@@ -194,8 +194,8 @@ An option missing its closing `]` remains an error in both modes.
 These are rejected with an error message (“Unsupported command: …” or “Unsupported environment: …”) unless noted.
 
 - **Environments**: `array`, `multline`, `eqnarray`, and any environment not listed above.
-- **Commands**: `\eqref`, `\ref`, `\mathop`, and any command not
-  listed above. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
+- **Commands**: `\mathop`, and any command not listed above. `\ref` and `\eqref` are supported only in body text
+  (see References), not inside math. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
   (“This symbol or command is not allowed here.”).
 - **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These are offered through approximate conversion, except the eight negations below. The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.
 - **Other excluded symbols**: `\arrowvert` `\Arrowvert` `\bracevert` (no character of their own); `\lgroup` `\rgroup` `\lmoustache` `\rmoustache` (do not stretch in Word); `\ldotp` (plain period); `\smallint` (size variant); `\idotsint` (not one symbol). These are offered through approximate conversion except `\lmoustache` and `\rmoustache`.

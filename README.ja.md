@@ -188,7 +188,7 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 特に書いていないものは、「対応していないコマンドです」または「対応していない環境です」というエラーになります。
 
 - **環境**: `array`、`multline`、`eqnarray`、および上の表にない環境
-- **コマンド**: `\eqref`、`\ref`、`\mathop`、および上の表にないコマンド。
+- **コマンド**: `\mathop`、および上の表にないコマンド。`\ref` と `\eqref` は本文中でのみ使え（「参照」を参照）、数式の中では使えません。
   `\limits` / `\nolimits` を大型演算子以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
 - **未対応の AMS 記号とオプションの `latexsym` 名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。次の 8 個の否定形を除き、近似変換で置き換えを提案します。
   8 個の否定形 `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` には U+0338 COMBINING LONG SOLIDUS OVERLAY が必要ですが、Word はこれを重ねずに別の斜線として表示します。
