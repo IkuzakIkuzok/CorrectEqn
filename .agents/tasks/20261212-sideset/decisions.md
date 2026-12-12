@@ -1,0 +1,2 @@
+- [Codex] Private methods CornerScripts and Sideset isolate the command's parsing.
+- [Codex] SidesetTests compares whole elements; expected script contents come from ordinary script conversions.

@@ -110,13 +110,14 @@ belong to the outer `\mathop` and stay in the current style. The converter model
   before `\sideset`, and the placement rule of Output 3 uses that style.
 - The scope is finished with the existing `FinishStyle` and the block (the `m:sPre` or the bare core, before limits)
   is wrapped with the existing `StyleBox`, so reproducibility and the size box follow the existing rules exactly:
-  - D (display math at top level, `\dfrac` parts, …): no-op, exact, no box.
-  - T (inline math, a display fraction's numerator, …): not reproducible (D-ness change with a large operator), no box.
+  - D (display math at top level, inside `\sqrt` or `\left…\right` there, …): no-op, exact, no box.
+  - T (inline math, a display fraction's numerator, the parts of `\dfrac` (text style, as in LaTeX), …): not reproducible (D-ness change with a large operator), no box.
   - S: not reproducible, box `argSz=1` around the block.
   - SS: not reproducible, box as the existing rules give for SS → D.
 - When the scope is not reproducible: strict conversion throws `UnsupportedCommand` with detail `\sideset` at the
-  position of `\sideset` (what `FinishStyle` already does for a scope's command); approximate conversion lists one
-  entry per `\sideset` occurrence with `Command` = `Original` = `\sideset`, `Replacement` = empty, and `Kind` =
+  position of `\sideset` (what `FinishStyle` already does for a scope's command); approximate conversion lists an
+  entry, once per command and kind like the existing style entries (README: "Entries are listed once per command
+  and kind"), with `Command` = `Original` = `\sideset`, `Replacement` = empty, and `Kind` =
   `OperatorSizeNotApplied` where the existing rules would give `StyleNotApplied` or `StyleSizeOnly`, and
   `StyleSizePartly` unchanged (SS, where Word's box also leaves the content one level too small).
   `OperatorSizeNotApplied` is used only for `\sideset`; other commands' kinds are unchanged.
@@ -224,7 +225,7 @@ phantom. Structure checks compare the whole element (deep-equal against XML buil
 | A12 | `\textcolor{red}{\sideset{_a}{_b}\sum_i} x` | every run inside the block has the red colour; the runs of `x` have none | 3.2 | Automated |
 | A13 | `$\displaystyle\sideset{}{'}\sum_i a$` (strict, inline) | same `LatexConversionException` kind, position and detail as for `$\displaystyle\sum_i a$` | 3.2 | Automated |
 | A20 | Strict, not reproducible: inline `x+\sideset{}{'}\sum_i a`; display `\frac{\sideset{}{'}\sum_i a}{2}`; display `x^{\sideset{}{'}\sum_i a}` | `UnsupportedCommand`, detail `\sideset`, position of `\sideset` (2, 6, 3) | R5 | Automated |
-| A21 | Approximate entries: inline `\sideset{}{'}\sum_i a` → one entry (`\sideset`, `\sideset`, "", `OperatorSizeNotApplied`); display `x^{\sideset{}{'}\sum_i a}` → same kind; display `x_{y_{\sideset{}{'}\sum_i a}}` → `StyleSizePartly`; inline `\sideset{}{}\sum + \sideset{}{}\prod` → two entries | as stated; no other entries | R5 | Automated |
+| A21 | Approximate entries: inline `\sideset{}{'}\sum_i a` → one entry (`\sideset`, `\sideset`, "", `OperatorSizeNotApplied`); display `x^{\sideset{}{'}\sum_i a}` → same kind; display `x_{y_{\sideset{}{'}\sum_i a}}` → `StyleSizePartly`; inline `\sideset{}{}\sum + \sideset{}{}\prod` → one entry (once per command and kind); inline `\dfrac{\sideset{}{'}\sum_i a}{2}` (strict) → `UnsupportedCommand` (the parts of `\dfrac` are T) | as stated; no other entries | R5 | Automated |
 | A22 | Exact in D: display `\sideset{}{'}\sum_i a`, display `\sqrt{\sideset{}{'}\sum_i a}`, display `\left(\sideset{}{'}\sum_i a\right)` | strict succeeds, no box around the block, no entries in approximate conversion | R5, R6 | Automated |
 | A23 | Existing kinds unchanged: the existing `StyleSwitchTests` rows (e.g. inline `\displaystyle\frac ab` → `StyleNotApplied`) | pass unchanged | R6 | Automated |
 | A14 | Missing / non-group arguments: `\sideset`, `\sideset{}`, `\sideset{}{}`, `\sideset_a{}\sum`, `\sideset{} x\sum` | `MissingArgument`, detail `\sideset`, position as 3.2 (each case asserts kind, position, detail) | R4 | Automated |
@@ -249,5 +250,8 @@ dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
 No UI tests are affected. M1 and M2 run in a hidden Word (Word must be closed).
 
 ## 9. Open questions
+
+<!-- Corrected after approval (human chose option A twice, 2026-12-12): `\dfrac` parts moved from the D to the T
+     examples; approximate entries are listed once per command and kind. -->
 
 -
