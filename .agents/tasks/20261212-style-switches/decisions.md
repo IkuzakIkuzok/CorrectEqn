@@ -1,3 +1,5 @@
 - [Codex] Used scoped style state and construct counters (captures nested reproducibility conditions).
 - [Codex] Deferred style diagnostics and sorted by position (reports the earliest unsupported switch).
 - [Codex] Added `StyleSwitchTests` with structural XML assertions (verifies public conversion behavior).
+- [Claude] A style switch ends a large-operator or function operand only when it changes the style, so no-op switches deep-equal the input without them (fixed after Codex: \sum_i\displaystyle a in display had split the operand).
+- [Claude] Added tools/Invoke-ConversionRender.ps1 (with tools/render-samples/style-switches.tsv) for the M1 render check, reusing Invoke-OmmlProbe.ps1's rendering.
