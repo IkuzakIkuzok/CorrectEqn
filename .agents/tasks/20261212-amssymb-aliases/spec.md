@@ -98,11 +98,12 @@ section is "named in" that section.
   An environment name counts as named when it appears as a whitespace-separated word in a Supported span (the README
   writes `matrix pmatrix …` without backslashes).
 - C5 (Approximate ↔ implementation): in README.md's Approximate section, only lines starting with `- ` are read; each
-  pair matching `` `O` → `R` `` or `` `O` → removed `` is a listed substitution (`removed` means empty `R`). The set of
+  pair matching `` `O` → `R` `` or `` `O` → removed `` (README.ja.md: `` `O` → 削除 ``) is a listed substitution
+  (`removed` / `削除` means empty `R`). The set of
   listed pairs equals the set of (`Display.Original`, `Display.Replacement`) of `LatexApproximations.Entries`, in both
   directions. Every listed `O` whose command is not inside braces (e.g. `\shortmid`, not `\pmb{x}`) is *rejected*.
 - C6 (README.md ↔ README.ja.md): for each of the three sections, the set of named commands is equal in both files,
-  and the Approximate pairs (C5 rule) are equal.
+  and the Approximate pairs (C5 rule, with `削除` read as `removed` in README.ja.md) are equal.
 
 ### 3.4 Structure
 
@@ -161,7 +162,7 @@ section is "named in" that section.
 | A6 | C3 before the table change (current main) | Fails, listing exactly the seven commands | R3 | Manual (Claude): run the C3 test with the seven table entries reverted |
 | A7 | Mutations of README.md, one at a time: (a) add `\foo` to the Relations row; (b) delete `\owns` from the Relations row; (c) delete `\lhd` from Not supported; (d) change `` `\lgroup` → `(` `` to `` `\lgroup` → `[` ``; (e) delete one bullet pair from README.ja.md's Approximate list; (f) add `\frac` to Not supported's Commands bullet text in backticks without naming it elsewhere — expected to pass because `\frac` is named in Supported | (a) C1 fails naming `\foo`; (b) C4 fails naming `owns`; (c) C3 fails naming `lhd`; (d) C5 fails; (e) C6 fails; (f) C2 passes; (g) see A10 | R3 | Manual (Claude): apply each mutation, run `ReadmeConsistencyTests`, revert |
 | A8 | Existing test suite | Unchanged results | R4 | Automated |
-| A10 | Commands usable only in some places stay describable. README.md mutated by adding, in the Supported section prose, "`\ref{…}` and `\eqref{…}` work in body text only, and `\tag{…}` only in display environments." and, in Not supported's Commands bullet, "`\tag` inside `aligned`, `\middle` outside `\left … \right`, `\limits` after a function" | C1–C6 pass (`\ref` / `\eqref` are rejected in math and named in Not supported; the others are named in Supported). Checked with a prototype before approval. | R3 | Manual (Claude): apply, run `ReadmeConsistencyTests`, revert |
+| A10 | Commands usable only in some places stay describable. Both READMEs mutated with the same content: in the Supported section prose, README.md "`\ref{…}` and `\eqref{…}` work in body text only, and `\tag{…}` only in display environments." / README.ja.md 「`\ref{…}` と `\eqref{…}` は本文中でのみ、`\tag{…}` は別行立ての環境の中でのみ使えます。」; in Not supported's Commands bullet, README.md "`\tag` inside `aligned`, `\middle` outside `\left … \right`, `\limits` after a function" / README.ja.md 「`aligned` の中の `\tag`、`\left … \right` の外の `\middle`、関数の後の `\limits`」 | C1–C6 all pass (`\ref` / `\eqref` are rejected in math and named in Not supported; the others are named in Supported). | R3 | Manual (Claude): apply to both files, run `ReadmeConsistencyTests`, revert |
 | A9 | Render `\Box \Diamond \leadsto \dashrightarrow \dashleftarrow \dasharrow \Join` inline and in a subscript with `tools/Invoke-ConversionRender.ps1` | Shapes as in 3.2; relations spaced | R1 | Manual (Claude, hidden Word; then the human by eye) |
 
 ## 8. Validation
