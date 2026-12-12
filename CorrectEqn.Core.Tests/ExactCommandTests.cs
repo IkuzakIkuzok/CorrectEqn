@@ -35,7 +35,7 @@ public sealed class ExactCommandTests
     [InlineData(@"\cfrac1x", @"\frac{1}{x}")]
     public void EquivalentCommandsHaveIdenticalXml(string source, string expected)
     {
-        var mode = source.StartsWith(@"\dbinom") ? MathMode.Display : MathMode.Inline;
+        var mode = source.StartsWith(@"\dbinom") || source.StartsWith(@"\cfrac") ? MathMode.Display : MathMode.Inline;
         Assert.True(XNode.DeepEquals(OmmlConverter.Convert(new LatexInput(expected, mode)), OmmlConverter.Convert(new LatexInput(source, mode))));
     }
 

@@ -62,6 +62,7 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `m:eqArrPr` `m:baseJc` `top` / `bottom` | First / last row on the surrounding baseline, in display and inline math and inside a numbered row; no `baseJc` centers the array | `aligned[t]`, `aligned[b]`, `gathered[t]`, `gathered[b]` | 2026-12-12, 20261212-environment-options |
 | `m:sPre`, also with an empty `m:sub` or `m:sup`, and as the base of `m:sSup` | Scripts right-aligned before the base; an empty script prints nothing; scripts after the base work | `\prescript` | 2026-12-12, 20261212-omml-leaf-commands |
 | `m:nary` with an empty `m:e` and the operand after it; with a hidden zero phantom in `m:e`; inside `m:sPre` and `m:limLow` / `m:limUpp` | Empty `m:e` leaves a gap of about one em before the operand; the phantom removes it. Corner scripts sit at the operator; limits are centred on it | `\sideset` | 2026-12-12, 20261212-sideset |
+| `m:f` (bar or `noBar`) inside a fraction part, at any depth, or in a matrix cell, in display math | Drawn at the same size as a top-level fraction; in inline math each level is smaller | `\dfrac`, `\dbinom`, `\cfrac`, `\displaystyle` inside display fractions | 2026-12-13, 20261213-cfrac-style |
 
 ### `m:scr` × `m:sty`
 

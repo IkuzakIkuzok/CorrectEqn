@@ -1,0 +1,2 @@
+- [Codex] Tracked enclosing reduced-size contexts with a saved flag and scope snapshots (preserves exclusions across nested style changes).
+- [Codex] Grouped new acceptance tests in `CfracStyleTests.cs` using public conversion results and XML assertions.

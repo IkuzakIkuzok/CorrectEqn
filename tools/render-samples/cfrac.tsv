@@ -1,0 +1,10 @@
+# Render check M1 of .agents/tasks/20261213-cfrac-style: id, Inline or Display, LaTeX (tab-separated).
+A2a	Display	\cfrac{1}{1+\cfrac{1}{x}}
+A2b	Display	\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{x}}}
+A3a	Display	\frac{1}{1+\dfrac{1}{x}}
+A3b	Display	\frac{1}{\dbinom{a}{b}}
+A3c	Display	\begin{pmatrix}\dfrac{1}{x}\end{pmatrix}
+A3d	Display	\begin{cases}\cfrac{1}{x}\end{cases}
+A4	Display	\frac{\displaystyle\frac{1}{x}}{2}
+A5	Display	\frac{\cfrac{\sum_i a}{2}}{3}
+REF	Display	\frac{1}{x}+\cfrac{1}{1+\cfrac{1}{x}}
