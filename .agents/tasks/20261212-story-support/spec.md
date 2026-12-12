@@ -235,7 +235,8 @@ Debug build in Word. "Save, close, reopen" means: save as .docx, close the docum
    the main-text reference still shows `(A)`, Labels window on the equation shows `(A)  eq:t`.
 3. Add a second footnote after the first with any text. In footnote 1, after the equation, add a paragraph
    `see $w$` and convert it (end of footnote 1). Save, close, reopen: `w` is in footnote 1, footnote 2 unchanged.
-4. Repeat step 1 in an endnote.
+4. Repeat step 1 in an endnote. (If step 2 is repeated there too, `eq:t` is refused as already used: labels are
+   shared by the whole document. Use another label. Checked by the human on 2026-12-12.)
 5. At the end of a footnote, convert `see $\foo$` (error) and `see $a\shortmid b$` answering No: the footnote is
    unchanged and has no extra paragraph.
 

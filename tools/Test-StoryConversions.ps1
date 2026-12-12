@@ -57,6 +57,8 @@ $cases = [ordered]@{
     # Plain main text at the positions the reference has in its own story: shows whether the main text is written to.
     ReferenceAfterText = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'Last'; Expect = 'Reference' }
     # Then a new numbered equation before eq:m in the main text: the story's reference must follow to (2).
+    # Labels are bookmarks, which Word keeps for the whole document: a label of the main text is taken everywhere.
+    LabelTaken      = @{ Lines = @('intro', '\[ y \tag{B}\label{eq:m} \]', 'next'); Target = '\[ y \tag{B}\label{eq:m} \]'; MainEquation = 'First'; Expect = 'Refused:Label already used: eq:m' }
     ReferenceRenumbered = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'First'; Expect = 'Reference'; Renumber = $true }
     Error           = @{ Lines = @('see $\foo$ here'); Target = '$\foo$'; Expect = 'Refused:Unsupported command' }
     # At the end of the story's last paragraph: in a footnote or endnote, InsertXML there put the result outside the
