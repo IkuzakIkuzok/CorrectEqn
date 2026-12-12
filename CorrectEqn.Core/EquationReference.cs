@@ -75,6 +75,12 @@ public static class EquationLabels
 {
     public const string Prefix = "CEq_";
 
+    public static bool IsReferable(string label)
+    {
+        if (label is null) throw new ArgumentNullException(nameof(label));
+        return EquationReference.TryRead(EquationReference.Format(label, EquationReferenceStyle.Number))?.Label == label;
+    }
+
     public static bool TryGetBookmarkName(string label, out string? name)
     {
         if (label is null) throw new ArgumentNullException(nameof(label));

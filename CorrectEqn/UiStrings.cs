@@ -32,7 +32,16 @@ internal abstract class UiStrings
     internal abstract string LabelsScreenTip { get; }
     internal abstract string LabelsWindowTitle { get; }
     internal abstract string NoEquationAtCursor { get; }
-    internal abstract string NoLabelsInEquation { get; }
+    internal abstract string NoNumberedEquation { get; }
+    internal abstract string NoLabel { get; }
+    internal abstract string AddLabelButton { get; }
+    internal abstract string AddLabelPrompt { get; }
+    internal abstract string Ok { get; }
+    internal abstract string Cancel { get; }
+    internal abstract string LabelUndoEntry { get; }
+    internal abstract string EmptyLabel { get; }
+    internal abstract string LabelNotReferable { get; }
+    internal abstract string LabelInComment { get; }
     internal abstract string CopyEqref { get; }
     internal abstract string CopyRef { get; }
     internal abstract string Close { get; }
@@ -91,6 +100,15 @@ internal abstract class UiStrings
 
     private sealed class Japanese : UiStrings
     {
+        internal override string NoLabel => @"(ラベルなし)";
+        internal override string AddLabelButton => @"ラベルを付ける...";
+        internal override string AddLabelPrompt => @"ラベル:";
+        internal override string Ok => @"OK";
+        internal override string Cancel => @"キャンセル";
+        internal override string LabelUndoEntry => @"ラベルを付ける";
+        internal override string EmptyLabel => @"ラベルを入力してください。";
+        internal override string LabelNotReferable => @"このラベルは \ref{{…}} で参照できません: {0}";
+        internal override string LabelInComment => @"コメント内の数式にはラベルを付けられません。";
         internal override string UpdateLabel => "更新の確認";
         internal override string UpdateScreenTip => "GitHub で新しいバージョンを確認します";
         internal override string UpdateNotInstalled => "この CorrectEqn は install.cmd でインストールされていないため、自動更新できません。";
@@ -114,10 +132,10 @@ internal abstract class UiStrings
         internal override string MacrosLabel => "マクロ定義";
         internal override string MacrosScreenTip => "よく使うコマンドを定義するファイルを開きます";
         internal override string LabelsLabel => "ラベル";
-        internal override string LabelsScreenTip => "カーソル位置の数式に付いたラベルを表示します";
+        internal override string LabelsScreenTip => "カーソル位置の数式のラベルを表示し、ラベルのない番号にラベルを付けます";
         internal override string LabelsWindowTitle => "CorrectEqn";
         internal override string NoEquationAtCursor => "カーソル位置または選択範囲に数式がありません。";
-        internal override string NoLabelsInEquation => "数式にラベルがありません。";
+        internal override string NoNumberedEquation => "番号の付いた数式がありません。ラベルは式番号に付けます。";
         internal override string CopyEqref => @"\eqref をコピー";
         internal override string CopyRef => @"\ref をコピー";
         internal override string Close => "閉じる";
@@ -166,6 +184,15 @@ internal abstract class UiStrings
 
     private sealed class English : UiStrings
     {
+        internal override string NoLabel => @"(no label)";
+        internal override string AddLabelButton => @"Add Label...";
+        internal override string AddLabelPrompt => @"Label:";
+        internal override string Ok => @"OK";
+        internal override string Cancel => @"Cancel";
+        internal override string LabelUndoEntry => @"Add Label";
+        internal override string EmptyLabel => @"Enter a label.";
+        internal override string LabelNotReferable => @"This label cannot be referenced with \ref{{…}}: {0}";
+        internal override string LabelInComment => @"Labels cannot be added to equations in comments.";
         internal override string UpdateLabel => "Check for Updates";
         internal override string UpdateScreenTip => "Checks GitHub for a newer version";
         internal override string UpdateNotInstalled => "This copy of CorrectEqn was not installed with install.cmd, so it cannot update itself.";
@@ -189,10 +216,10 @@ internal abstract class UiStrings
         internal override string MacrosLabel => "Macros";
         internal override string MacrosScreenTip => "Open the file that defines your frequently used commands";
         internal override string LabelsLabel => "Labels";
-        internal override string LabelsScreenTip => "Shows the labels of the equation at the cursor";
+        internal override string LabelsScreenTip => "Shows the labels of the equation at the cursor and adds labels to unlabeled numbers";
         internal override string LabelsWindowTitle => "CorrectEqn";
         internal override string NoEquationAtCursor => "No equation was found at the cursor or in the selection.";
-        internal override string NoLabelsInEquation => "The equations have no labels.";
+        internal override string NoNumberedEquation => "The equations have no numbers. Labels are attached to equation numbers.";
         internal override string CopyEqref => @"Copy \eqref";
         internal override string CopyRef => @"Copy \ref";
         internal override string Close => "Close";

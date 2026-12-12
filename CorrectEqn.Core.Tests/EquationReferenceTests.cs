@@ -8,6 +8,21 @@ namespace CorrectEqn.Core.Tests;
 public sealed class EquationReferenceTests
 {
     [Theory]
+    [InlineData("eq:a", true)]
+    [InlineData("式1", true)]
+    [InlineData(" a b ", true)]
+    [InlineData("a{b", false)]
+    [InlineData("a}b", false)]
+    [InlineData("", false)]
+    [InlineData("a\uFFFCb", false)]
+    public void ChecksWhetherLabelCanBeReferenced(string label, bool expected)
+        => Assert.Equal(expected, EquationLabels.IsReferable(label));
+
+    [Fact]
+    public void ReferableRejectsNull()
+        => Assert.Throws<ArgumentNullException>(() => EquationLabels.IsReferable(null!));
+
+    [Theory]
     [InlineData("eq:a", EquationReferenceStyle.Number, @"\ref{eq:a}")]
     [InlineData("式1", EquationReferenceStyle.Parenthesized, @"\eqref{式1}")]
     [InlineData("", EquationReferenceStyle.Number, @"\ref{}")]

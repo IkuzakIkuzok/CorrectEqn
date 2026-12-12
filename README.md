@@ -62,9 +62,13 @@ undefined references and labels already used in the document are refused without
 Labels in inline or unnumbered rows are ignored; empty labels are errors. References inside math are not supported.
 
 Place the cursor in a converted equation, or select several equations, and press **Insert → LaTeX → Labels**
-to see each labeled number and its decoded label, such as `(2)  eq:energy`, in document order.
-Select a row and press **Copy \eqref** (also Enter or double-click) or **Copy \ref** to copy the reference
-and close the window. **Close** or Esc copies nothing. Viewing labels does not change the document or selection.
+to see each numbered row and its decoded label, such as `(2)  eq:energy`, in document order.
+Rows without a label appear as `(2)  (no label)`. Select one and press **Add Label...** (also Enter or
+double-click) to add a label, using the same rules as `\label`; one undo removes it.
+Select a labeled row and press **Copy \eqref** (also Enter or double-click) or **Copy \ref** to copy the reference
+and close the window. **Close** or Esc copies nothing. Only **Add Label...** changes the document; the selection never changes.
+A number in parentheses is labeled inside the parentheses, as for `\tag{…}`. For an equation converted
+with `\tag*{(A)}`, `\ref` to the added label therefore shows `A`.
 
 Label text is preserved exactly, including case and spaces. Names use the reserved `CEq_` prefix
 and a reversible ASCII encoding: lowercase letters and digits stay unchanged; `: - . _` become

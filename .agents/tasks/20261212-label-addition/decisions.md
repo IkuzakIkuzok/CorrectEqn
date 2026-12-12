@@ -1,0 +1,3 @@
+- [Codex] Walk document positions to locate the last `#` (avoids field-code/text-index mismatch).
+- [Codex] Use a compact modal dialog and widen the Labels window (accommodates the additional button).
+- [Codex] Log unexpected add-dialog exceptions through conditional `DebugLog.Exception` (preserves Release logging rules).
