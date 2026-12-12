@@ -40,6 +40,8 @@
 
 - Project / namespace:
 - Relationship to existing code (who calls it, what it calls):
+- README changes: for each addition, name the section and anchor (after which paragraph, or as which bullet), and give
+  the Japanese text or the language-specific tokens the README checks read.
 
 ## 4. Constraints
 
