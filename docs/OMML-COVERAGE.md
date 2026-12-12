@@ -180,14 +180,29 @@ D, not probed. The settings include:
 `intLim` and `naryLim` match the amsmath options `intlimits` and `nosumlimits`. CorrectEqn writes `limLoc` on every
 large operator, so the defaults do not matter, and it does not change document settings.
 
-## Candidates, by expected value
+## Implementation plan
 
-1. `sPre` for `\prescript` and `\sideset`: renders closer to LaTeX than the empty base used today.
-2. `argSz` −1 / −2 in a `box`: `\scriptstyle`, `smallmatrix`, an approximation of `\tfrac`.
-3. `eqArr` and `m` properties:
-   - alignment (`baseJc`), row spacing, column gaps, per-column alignment;
-   - counterparts: `aligned[t]`, `\\[len]`, `array`.
-4. `phant` with `show=1`: `\smash`, `\mathrlap` (approximate conversion drops them today).
-5. `fPr type=skw`: `\sfrac`, `\nicefrac`.
-6. `groupChr` with U+23B4, U+23B5, U+23DC and U+23DD: `\overbracket` and similar.
-7. `brk`: `multline`, after confirming that the break shows in a visible Word.
+Agreed on 2026-12-12. Each task goes through its own spec (CLAUDE.md), in this order. A task's ID is filled in when
+its spec is written.
+
+| # | Task | Scope | Expected effort | Task ID |
+|---|---|---|---|---|
+| 1 | Leaf commands and pre-scripts | `\sfrac`, `\nicefrac` (`fPr type=skw`); `\smash`, `\smash[t]`, `\smash[b]`, `\mathrlap` (`phant` shown); `\overbracket`, `\underbracket`, `\overparen`, `\underparen` (`groupChr`); `\prescript` (`sPre`) | Low | 20261212-omml-leaf-commands |
+| 2 | Environment options and row spacing | `aligned[t]`/`[b]`, `gathered[t]`/`[b]` (`eqArrPr baseJc`); `\\[length]` (`rSpRule`/`rSp`, which Word sets per array, not per row) | Medium | |
+| 3 | Style switches | `\scriptstyle`, `\scriptscriptstyle`, `smallmatrix` (`argSz` in a `box`); revisits `\displaystyle` and `\textstyle`, which are ignored today | Medium | |
+| 4 | `array` environment | Column specification (`l c r`, `@{}`), `[t]`/`[b]` (`mcJc`, `cGp`, `baseJc`) | Medium to high | |
+| 5 | `\sideset` | Corner scripts on large operators; the OMML layout needs a Word probe first | High | |
+| 6 | Manual line breaks, `multline` | `m:brk`; first confirm by eye in a visible Word that the break shows | High, unconfirmed | |
+
+Rules for all tasks:
+- Where Word cannot reproduce what the LaTeX asks for (an option, a size, a per-row value), follow the approximate
+  conversion policy:
+  - strict conversion rejects the input;
+  - approximate conversion drops or replaces that part and lists the substitution in its dialog.
+  - Nothing is silently ignored.
+- Probe new OMML shapes in Word (`tools/Invoke-OmmlProbe.ps1`) before presenting the spec.
+
+Left out:
+- `\big` as a non-growing `d`: no visible benefit.
+- `oMathParaPr jc`: no per-equation LaTeX syntax.
+- `\mathop` as `box opEmu`: Word does not put limits below it. Revisit with `limLow` if needed.
