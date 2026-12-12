@@ -19,6 +19,12 @@ internal static class LatexSelectionConverter
         {
             var range = application.Selection.Range.Duplicate;
             DebugLog.WriteConversionStart(() => $"Convert: selection {range.Start}-{range.End}, story {range.StoryType}");
+            if (range.StoryType == Word.WdStoryType.wdCommentsStory)
+            {
+                DebugLog.Write(() => "Refused: comment");
+                ShowError(UiStrings.Current.ConversionInComment);
+                return;
+            }
             TrimEndOfCellMark(range);
             if (!MacroFile.TryLoad(out var macros))
             {
@@ -80,7 +86,7 @@ internal static class LatexSelectionConverter
             }
             var package = FlatOpcPackage.Create(paragraph, range.Paragraphs[1].Range.WordOpenXML);
             insertion = new InsertionState(range);
-            insertion.Insert(application, range, package);
+            insertion.Insert(application, range, package, IsDisplay(paragraph));
             UpdateEquationNumbers(insertion.Document, paragraph);
             insertion.PlaceCaretAfterEquation(application, IsDisplay(paragraph));
             insertion.EndRecord(application);
@@ -312,19 +318,40 @@ internal static class LatexSelectionConverter
             DebugLog.Write(() => $"InsertionState: range {this.start}-{this.end}, story {this.storyType}, story length {this.storyLength}, paragraphs {this.paragraphCount}");
         }
 
-        internal void Insert(Word.Application application, Word.Range range, string package)
+        internal void Insert(Word.Application application, Word.Range range, string package, bool display)
         {
-            // Note and comment ranges can become unreliable as soon as InsertXML changes the document.
-            // Only for the caret: on failure keep the rules of the other stories rather than fail the conversion.
-            TryMoveCaret(() => this.hasNextParagraphInNote = HasNextParagraphInNote(range.Paragraphs[range.Paragraphs.Count]));
+            // Note ranges are reliable only before the edit. This check protects the content as well as the caret,
+            // so a failure must stop the conversion rather than silently skip the temporary paragraph.
+            var lastParagraph = range.Paragraphs[range.Paragraphs.Count];
+            this.hasNextParagraphInNote = HasNextParagraphInNote(lastParagraph);
+            var needsTemporaryParagraph = (this.storyType == Word.WdStoryType.wdFootnotesStory
+                || this.storyType == Word.WdStoryType.wdEndnotesStory) && this.hasNextParagraphInNote == false;
             application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
             this.recordOpen = true;
             this.insertionAttempted = true;
+            if (needsTemporaryParagraph)
+            {
+                lastParagraph.Range.InsertParagraphAfter();
+                if (WholeStory().Paragraphs.Count <= this.paragraphCount)
+                    throw new InvalidOperationException("Could not add the temporary paragraph inside the note.");
+                // Keep the original replacement bounds even if Word expanded the range when adding the paragraph.
+                range.SetRange(this.start, this.end);
+            }
             range.InsertXML(package);
-            RemoveExtraParagraphMark();
+            RemoveExtraParagraphMark(this.paragraphCount + (needsTemporaryParagraph ? 1 : 0));
+            if (needsTemporaryParagraph && !display)
+            {
+                var mark = StoryRange(this.start, this.start).Paragraphs[1].Range.End - 1;
+                StoryRange(mark, mark + 1).Delete();
+                if (WholeStory().Paragraphs.Count != this.paragraphCount)
+                    throw new InvalidOperationException("Could not remove the temporary paragraph inside the note.");
+            }
+            var retainedParagraph = needsTemporaryParagraph && display;
+            if (retainedParagraph) this.hasNextParagraphInNote = true;
             // Read the story length afresh: a Range kept from before shrinks when its end is replaced.
+            // The retained empty paragraph is outside the converted content.
             this.inserted = range.Duplicate;
-            this.inserted.SetRange(this.start, this.end + StoryLength() - this.storyLength);
+            this.inserted.SetRange(this.start, this.end + StoryLength() - this.storyLength - (retainedParagraph ? 1 : 0));
             DebugLog.Write(() => $"Inserted: story length {StoryLength()}, paragraphs {WholeStory().Paragraphs.Count}, range {this.inserted.Start}-{this.inserted.End}");
         }
 
@@ -472,9 +499,9 @@ internal static class LatexSelectionConverter
         private static bool ContainsStart(Word.Range container, Word.Range range) =>
             range.InStory(container) && container.Start <= range.Start && range.Start < container.End;
 
-        private void RemoveExtraParagraphMark()
+        private void RemoveExtraParagraphMark(int expectedParagraphCount)
         {
-            if (WholeStory().Paragraphs.Count > this.paragraphCount)
+            if (WholeStory().Paragraphs.Count > expectedParagraphCount)
             {
                 var mark = StoryRange(this.start, this.start).Paragraphs[1].Range.End - 1;
                 StoryRange(mark, mark + 1).Delete();

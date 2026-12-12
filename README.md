@@ -12,7 +12,7 @@ can open and edit it later with Word's own equation editor.
 
 ## Usage
 
-Conversion works in the main text, footnotes, endnotes, text boxes, headers, footers and comments.
+Conversion works in the main text, footnotes, endnotes, text boxes, headers and footers. Conversion is not available in comments.
 Automatic equation numbers are available only in the main text; use `\tag{…}` elsewhere.
 
 1. Type the LaTeX in the document, e.g. `$\frac{a}{b}$` or `\begin{align} x &= 1 \end{align}`.
