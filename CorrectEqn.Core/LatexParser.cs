@@ -63,6 +63,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 if (approximations.Any(existing => existing.Command == Command)) continue;
                 var suffix = Command switch
                 {
+                    @"\\" => "[\u2026]",
                     @"\sfrac" => "[\u2026]{a}[\u2026]{b}",
                     @"\nicefrac" => "[\u2026]{a}{b}",
                     @"\overbracket" or @"\underbracket" => "[\u2026][\u2026]{x}",
@@ -71,6 +72,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 };
                 var replacement = Command switch
                 {
+                    @"\\" => Command,
                     @"\sfrac" or @"\nicefrac" => Command + "{a}{b}",
                     @"\overbracket" or @"\underbracket" or @"\mathrlap" => Command + "{x}",
                     @"\textcolor" => "x",
@@ -985,6 +987,18 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var name = RawGroup(@"\begin");
         if (!LatexSymbols.Environments.Contains(name)) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
         if (this.mode == MathMode.Inline && LatexSymbols.DisplayEnvironments.Contains(name)) throw Error(LatexErrorKind.MisplacedToken, position);
+        string? baseJc = null;
+        if (name is "aligned" or "gathered")
+        {
+            var option = RawOptionalArgument(@"\begin")?.Trim();
+            baseJc = option switch
+            {
+                null or "c" => null,
+                "t" => "top",
+                "b" => "bottom",
+                _ => throw Error(LatexErrorKind.UnsupportedEnvironment, position, name + "[" + option + "]"),
+            };
+        }
         var matrix = name == "cases" || name.EndsWith("matrix", StringComparison.Ordinal);
         var equation = name is "equation" or "equation*";
         var alignment = name is "align" or "align*" or "aligned" or "split";
@@ -1009,7 +1023,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             rows.Add(row);
             if (matrix) matrixRows.Add(E("mr", cells));
             if (Peek() == @"\end") break;
-            Take();
+            RowBreak();
             if (Peek() == @"\end") break;
         }
         this.numberingRow = savedRow;
@@ -1030,7 +1044,18 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             };
         }
         if (equation && !rows.Any(Numbered)) return rows[0].Content;
-        return [EquationArray(rows)];
+        return [EquationArray(rows, baseJc)];
+    }
+
+    private void RowBreak()
+    {
+        var position = this.index;
+        Take();
+        if (Peek() == "*") Take();
+        var option = RawOptionalArgument(@"\\");
+        if (option is null) return;
+        if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, @"\\[" + option + "]");
+        this.parserApproximations.Add((position, @"\\"));
     }
 
     private static XElement Cases(List<XElement> rows)
@@ -1052,8 +1077,10 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return token == @"\end" || (!equation && token == @"\\") || (matrix && token == "&");
     }
 
-    private XElement EquationArray(List<Row> rows)
-        => E("eqArr", rows.Any(Numbered) ? E("eqArrPr", Val("maxDist", "1")) : null, rows.Select(FinishRow));
+    private XElement EquationArray(List<Row> rows, string? baseJc = null)
+        => E("eqArr", baseJc is not null || rows.Any(Numbered)
+            ? E("eqArrPr", baseJc is null ? null : Val("baseJc", baseJc), rows.Any(Numbered) ? Val("maxDist", "1") : null)
+            : null, rows.Select(FinishRow));
 
     private static bool Numbered(Row row) => row.Tag is not null || (row.Automatic && !row.Suppress);
     private XElement FinishRow(Row row)

@@ -162,7 +162,17 @@ If the file has an error, nothing is converted until it is fixed; the message sh
 Definitions such as `\newcommand` inside a selection are still unsupported. `\def`, `\let`,
 `\DeclareMathOperator*`, and `\newenvironment` are not accepted in the file.
 
+The environments `aligned` and `gathered` accept `[t]`, `[b]`, or `[c]` after `\begin{…}`:
+the first row, last row, or center aligns with the surrounding math. Omitting the option is the same as `[c]`.
+Whitespace and comments may precede the option. Other values are errors in both conversion modes.
+Where `\\` ends a row, `\\*` is also supported without approximation: Word keeps the equation array on one page.
+An optional row-spacing argument is recognized even after whitespace or comments; write `\\ {[}…` when the next row starts with a literal bracket.
+
 ## Approximate conversion
+
+Row spacing `\\[length]` and `\\*[length]` is rejected in strict conversion. Approximate conversion drops the spacing
+and lists `\\[…]` → `\\` once, even for multiple rows. Word sets spacing for the whole array rather than individual rows.
+An option missing its closing `]` remains an error in both modes.
 
 When strict conversion fails, the add-in tries the fixed substitutions below. Only a successful result is offered in a Yes/No dialog listing every substitution. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and their bodies can use these substitutions. Unsupported color specifications are dropped; the dialog warns about this. Optional arguments and star forms of argument-taking substitutions are not supported, except that the math-style option of `\mathllap` and `\mathclap` is dropped along with the overlap behavior.
 
