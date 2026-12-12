@@ -287,7 +287,7 @@ public sealed class StyleSwitchTests
     [Theory]
     [InlineData(@"\frac{\scriptstyle x}y", "-1", MathMode.Display)]
     [InlineData(@"\frac{\textstyle x}y", "1", MathMode.Inline)]
-    [InlineData(@"\cfrac{\scriptstyle x}y", "-1", MathMode.Inline)]
+    [InlineData(@"\cfrac{\scriptstyle x}y", "-1", MathMode.Display)]
     [InlineData(@"\sqrt[\scriptstyle n]{x}", "1", MathMode.Inline)]
     [InlineData(@"\prescript{\textstyle a}{b}{x}", "1", MathMode.Inline)]
     [InlineData(@"\overset{\textstyle a}{x}", "1", MathMode.Inline)]

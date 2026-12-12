@@ -36,6 +36,14 @@ case('ARGI2', 'inline: frac wrapped in e with argSz=2', r('x=') + f'<m:d><m:dPr>
 # Fraction types.
 for t in ['bar', 'skw', 'lin', 'noBar']:
     case(f'F{t}', f'fPr type={t}', frac('a+b', 'c', f'<m:fPr>{val("type", t)}</m:fPr>'), [f'm:type m:val="{t}"'] if t != 'bar' else [])
+# Compare fraction nesting in display and inline math, and in a matrix cell.
+fnest1 = frac('1', 'x')
+fnest2 = '<m:f>' + e(r('1'), tag='num') + e(r('1+') + fnest1, tag='den') + '</m:f>'
+fnest3 = '<m:f>' + e(r('1'), tag='num') + e(r('1+') + fnest2, tag='den') + '</m:f>'
+fnest = fnest1 + r(',') + fnest2 + r(',') + fnest3
+case('FNEST', 'display: fractions at depths 1, 2, 3', fnest)
+case('FNESTI', 'inline: fractions at depths 1, 2, 3', fnest, display=False)
+case('FNESTM', 'display: fraction and matrix containing a fraction', fnest1 + r(',') + d(e('<m:m><m:mr>' + e(fnest1) + e(r('b')) + '</m:mr></m:m>')))
 # Delimiters.
 case('DGROW0', 'dPr grow=0 around a fraction', d(e(tallfrac()), f'<m:dPr>{val("grow", "0")}</m:dPr>'), ['m:grow m:val="0"'])
 case('DSHPC', 'dPr shp=centered, content x^(2^2)/ low', d(e(f'<m:sSup>{e(r("x"))}{e(frac("2","3"), tag="sup")}</m:sSup>'), f'<m:dPr>{val("shp", "centered")}</m:dPr>'), [])
