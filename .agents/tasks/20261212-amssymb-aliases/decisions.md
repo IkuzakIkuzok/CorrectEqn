@@ -1,0 +1,5 @@
+- [Codex] Six facts (C1–C6) share parsing and probe helpers; each failure lists every offender at once.
+- [Codex] A7 / A10 mutations are automated in memory (`ReadmeMutationsExposeInconsistencies`, `ContextSpecificCommandsRemainDescribableInBothLanguages`) instead of manual edits; README files are not modified.
+- [Codex] Aliases are placed beside their targets in the tables.
+- [Claude] The mutation test picks its targets from the README itself (a documented table name, an excluded amssymb name, all approximation bullets) instead of fixed text such as `\owns` or `\lgroup` → `(`, so README edits do not break it.
+- [Claude] Render samples for A9 are kept in `tools/render-samples/amssymb-aliases.tsv`.

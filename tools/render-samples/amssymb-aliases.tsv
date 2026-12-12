@@ -1,0 +1,8 @@
+# Render check A9 of .agents/tasks/20261212-amssymb-aliases: id, Inline or Display, LaTeX (tab-separated)
+S1	Inline	a \Box b + x_{a \Box b}
+S2	Inline	a \Diamond b + x_{a \Diamond b}
+S3	Inline	a \leadsto b + x_{a \leadsto b}
+S4	Inline	a \dashrightarrow b + x_{a \dashrightarrow b}
+S5	Inline	a \dashleftarrow b + x_{a \dashleftarrow b}
+S6	Inline	a \dasharrow b + x_{a \dasharrow b}
+S7	Inline	a \Join b + x_{a \Join b}
