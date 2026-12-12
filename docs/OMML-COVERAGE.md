@@ -189,7 +189,7 @@ its spec is written.
 |---|---|---|---|---|
 | 1 | Leaf commands and pre-scripts | `\sfrac`, `\nicefrac` (`fPr type=skw`); `\smash`, `\smash[t]`, `\smash[b]`, `\mathrlap` (`phant` shown); `\overbracket`, `\underbracket`, `\overparen`, `\underparen` (`groupChr`); `\prescript` (`sPre`) | Low | 20261212-omml-leaf-commands |
 | 2 | Environment options and row spacing | `aligned[t]`/`[b]`, `gathered[t]`/`[b]` (`eqArrPr baseJc`); `\\[length]` (`rSpRule`/`rSp`, which Word sets per array, not per row) | Medium | |
-| 3 | Style switches | `\scriptstyle`, `\scriptscriptstyle`, `smallmatrix` (`argSz` in a `box`); revisits `\displaystyle` and `\textstyle`, which are ignored today | Medium | |
+| 3 | Style switches | `\scriptstyle`, `\scriptscriptstyle`, `smallmatrix` (`argSz` in a `box`); revisits `\displaystyle` and `\textstyle`, which are ignored today, and the math-style option of `\mathrlap` / `\mathllap` / `\mathclap`, which task 1 approximates | Medium | |
 | 4 | `array` environment | Column specification (`l c r`, `@{}`), `[t]`/`[b]` (`mcJc`, `cGp`, `baseJc`) | Medium to high | |
 | 5 | `\sideset` | Corner scripts on large operators; the OMML layout needs a Word probe first | High | |
 | 6 | Manual line breaks, `multline` | `m:brk`; first confirm by eye in a visible Word that the break shows | High, unconfirmed | |
