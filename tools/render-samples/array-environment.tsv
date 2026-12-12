@@ -1,0 +1,8 @@
+# Render check A21 of .agents/tasks/20261212-array-environment: id, Inline or Display, LaTeX (tab-separated)
+A1	Display	\begin{array}{lcr}a&b&c\\dd&e&f\end{array}
+A3T	Display	x=\begin{array}[t]{c}a\\b\\c\end{array}=\begin{array}[b]{c}a\\b\\c\end{array}=\begin{array}{c}a\\b\\c\end{array}=y
+A3I	Inline	x=\begin{array}[t]{c}a\\b\\c\end{array}=\begin{array}[b]{c}a\\b\\c\end{array}=y
+A6	Display	\begin{pmatrix}a&b\\c&d\end{pmatrix}\quad\left(\begin{array}{cc}a&b\\c&d\end{array}\right)\quad\left(\begin{array}{@{}cc@{}}a&b\\c&d\end{array}\right)
+A9	Display	\begin{array}{cc}a&b\\c&d\end{array}
+A14	Display	\begin{array}{ccc}a\\b&c\end{array}\quad\begin{pmatrix}a&b&c\\d\end{pmatrix}
+A22	Display	\begin{array}{c}a\\b\end{array}^{2}_{i}

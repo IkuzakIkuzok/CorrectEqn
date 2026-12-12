@@ -1,0 +1,5 @@
+- [Codex] The column specification is read by a recursive reader; repetition counts are capped at 256 while parsing, and the column total is checked before a repeated part is appended, so expansion never exceeds the 255-column limit.
+- [Codex] Adjacent identical non-column markers (`||`, `@{}@{}`) collapse while reading; they are all dropped or all edge markers anyway.
+- [Codex] Column-specification and row-rule readers are private helpers separate from `Environment`.
+- [Claude] The README notes on `array` approximations and unsupported features were moved inside their sections (after the row-spacing paragraph; as a "Array features" bullet under Not supported), and the Japanese Matrices row uses Japanese punctuation.
+- [Claude] Render samples for A21 are kept in `tools/render-samples/array-environment.tsv`; the A9 row renders the approximate result's equivalent (`{cc}` without rules) because the render tool converts strictly.
