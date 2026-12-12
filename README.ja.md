@@ -99,7 +99,7 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 | 囲み | `\boxed{…}` |
 | 打ち消し線 | `\cancel{…} \bcancel{…} \xcancel{…}` |
 | 否定 | `\not` は否定形の文字が存在する場合のみ対応（例: `\not=` `\not\in` `\not\subseteq`）。`\not\leqslant` などは Word が斜線を重ねて表示できないためエラーになります。 |
-| 上付き・下付き | `x^a`、`x_a`、`x_a^b`、土台のない添字（`{}^{14}C`） |
+| 上付き・下付き | `x^a`、`x_a`、`x_a^b`、土台のない添字（`{}^{14}C`）、`\prescript{上付き}{下付き}{本体}` |
 | 大型演算子 | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`（上下限、`\limits` / `\nolimits` 付きも可）、`\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint` |
 | 関数 | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`、`\operatorname{…}` |
 | 極限型の関数 | `\lim \max \min \sup \inf \liminf \limsup \Pr`（下付きは名前の下に置かれます） |

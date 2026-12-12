@@ -105,7 +105,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Cancellation | `\cancel{…} \bcancel{…} \xcancel{…}` |
 | Negation | `\not` only where a negated character exists, e.g. `\not=` `\not\in` `\not\subseteq`; others such as `\not\leqslant` are rejected because Word cannot overlay the slash. |
 | Roots | `\sqrt{x}`, `\sqrt[n]{x}` |
-| Scripts | `x^a`, `x_a`, `x_a^b`, and scripts without a base (`{}^{14}C`) |
+| Scripts | `x^a`, `x_a`, `x_a^b`, scripts without a base (`{}^{14}C`), and `\prescript{sup}{sub}{base}` |
 | Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits`; `\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint` |
 | Functions | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`, `\operatorname{…}` |
 | Functions with limits | `\lim \max \min \sup \inf \liminf \limsup \Pr` (a subscript goes under the name) |
