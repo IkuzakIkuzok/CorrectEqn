@@ -76,6 +76,43 @@ Letters, Greek capitals and digits with each combination (2026-12-10, 20261210-e
 
 A missing `m:sty` therefore means italic, also for `sans-serif`: `\mathsf` needs `p` to be upright.
 
+### `m:argSz` in an `m:box`
+
+Content wrapped as `<m:box><m:e><m:argPr><m:argSz m:val="n"/></m:argPr>…</m:e></m:box>`, rendered at a larger zoom
+and compared by eye, in display and inline math (2026-12-12, 20261212-style-switches).
+
+Word has three size levels: normal (the equation's own size), script (Word's size for a subscript) and script-script
+(a subscript of a subscript). `argSz` moves the content from the level where the box is, not to a fixed level, and
+nested boxes add up (−1 inside −1 gives script-script; +1 inside −1 is back to normal).
+
+| Level where the box is | −2 | −1 | 0 | +1 | +2 |
+|---|---|---|---|---|---|
+| Normal (top of the equation) | script-script | script | unchanged | unchanged (nothing grows past normal) | unchanged |
+| Script (in `x_{…}`; also an inline fraction's numerator) | script-script (clamped) | script-script | unchanged | normal | normal |
+| Script-script (in `x_{y_{…}}`) | unchanged (clamped) | unchanged (clamped) | unchanged | **script** | **script, not normal** |
+| Script-script, content an `m:m` | | | | **normal, not script** | |
+
+Enlarging from script-script is irregular:
+- Ordinary content goes up at most one level: `+2`, and `+1` inside `+1`, both give script size, the same as one `+1`.
+- A matrix (`m:m`) given `+1` jumps two levels to normal size, so a matrix cannot be set at script size there. A
+  matrix without a box in a subscript has its cells at script size, like the rest of the subscript.
+
+What follows the box and what does not:
+- Follows the size:
+  - glyphs, including text runs (`m:nor`);
+  - spacing around binary operators and relations: Word drops it at reduced size and restores it with `+1`, as LaTeX
+    does in script styles;
+  - scripts, radicals, accents, `m:d` delimiters, `m:limLow` (as for `\lim`);
+  - the content of `m:eqArr`, `m:m` and `m:borderBox`, which are resized with everything else.
+- Does not follow:
+  - Fractions: a fraction under `−1` is drawn raised (its bar near the top of the neighbouring letters) and with
+    smaller parts than a native fraction in a subscript. `+1` does not enlarge a fraction in inline math, but `+1`
+    inside a numerator enlarges that numerator.
+  - Large operators (`m:nary`): limit placement follows the equation mode, not the box. Under `−1` in display math
+    the limits stay above and below, while a native `m:nary` in a subscript has them at the side.
+- Word does not distinguish display and inline math for superscript position or radical spacing either: `x^2` and
+  `\sqrt{x}` look the same in both.
+
 ### Caveats
 
 - `m:groupChr` sets its content in script size when `pos` = `vertJc` (the character on the baseline), and at normal
