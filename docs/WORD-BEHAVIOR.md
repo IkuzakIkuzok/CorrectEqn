@@ -4,6 +4,7 @@ Findings from Word (Microsoft 365, Windows, Cambria Math) about what the add-in 
 rendered, what Word changes in stored data, and how its object model behaves. Word does not always follow the file
 format specification or its own documentation, so check here before relying on a construct or an operation, and add
 what you find. Each entry gives the date it was checked and the task that relied on it.
+Results for OMML elements and properties that CorrectEqn does not generate are in [OMML-COVERAGE.md](OMML-COVERAGE.md).
 
 ## Rendering
 

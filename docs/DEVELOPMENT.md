@@ -167,6 +167,7 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
 | `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
 | `tools/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |
+| `tools/Invoke-OmmlProbe.ps1`, `tools/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |
 | `tools/install.cmd` | Installer shipped in the release zip |
 
 ## Design rules
