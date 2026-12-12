@@ -315,7 +315,8 @@ internal static class LatexSelectionConverter
         internal void Insert(Word.Application application, Word.Range range, string package)
         {
             // Note and comment ranges can become unreliable as soon as InsertXML changes the document.
-            this.hasNextParagraphInNote = HasNextParagraphInNote(range.Paragraphs[range.Paragraphs.Count]);
+            // Only for the caret: on failure keep the rules of the other stories rather than fail the conversion.
+            TryMoveCaret(() => this.hasNextParagraphInNote = HasNextParagraphInNote(range.Paragraphs[range.Paragraphs.Count]));
             application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
             this.recordOpen = true;
             this.insertionAttempted = true;
