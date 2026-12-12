@@ -67,6 +67,13 @@ Causes (code): `Document.Range(start, end)`, `Document.Paragraphs`, `Document.Fi
 - The next paragraph used for the caret after a display equation must be in the same container: same table cell
   (existing rule), and for footnotes, endnotes and comments the same note or comment. Otherwise the equation is the
   last paragraph and R4 applies (add the paragraph with `InsertParagraphAfter`, as today).
+- If `InsertParagraphAfter` did not add a paragraph (the story's paragraph count did not go up; seen for the last
+  paragraph of a comment followed by another comment), insert a paragraph mark at the end of the equation paragraph's
+  content instead (collapsed range at the paragraph's `End - 1`, `InsertBefore("\r")`), inside the same undo record.
+  (Amended with the human's approval on 2026-12-12, option A, after review.)
+- Whether the converted paragraph is the last of its note or comment is decided before the document is changed:
+  right after an edit, Word's `Footnote.Range` / `Endnote.Range` / `Comment.Range` can be wrong (a note's equation
+  reported in the next note's range).
 
 ### 3.2 Automatic numbers outside the main text (R3)
 
@@ -153,6 +160,7 @@ restores every story.
 | A3 | `see $\alpha+\beta+\gamma+\delta$ and $y$ end`, `$y$` converted first; convert the first | Caret right after the converted equation, before ` and` | R1, R2 | Automated (script) |
 | A4 | `\[a+b\]` / `next` (first paragraph) | Main, text boxes, headers, footers: display equation, caret at the start of `next`. Notes: refused with "Select the whole paragraph…", nothing changes | R2, R5 | Automated (script) |
 | A5 | `intro` / `\[a+b\]` (last paragraph) | Display equation; one new empty paragraph after it in the same note/comment/box/header; caret there; the sibling is unchanged | R2, R4 | Automated (script) |
+| A5b | `intro` / `\[a+b\]` / `next` | Display equation; caret at the start of `next`; no paragraph added | R2, R4 | Automated (script) |
 | A6 | `\begin{equation}\label{eq:s} y \end{equation}` / `next` | Main: `(1)`. Notes: refused with "Select the whole paragraph…". Others: refused with the R3 message. Refusals change nothing | R3, R5 | Automated (script) |
 | A7 | `intro` / the same equation / `next`; also with a numbered equation `(1)` already in the main text | Main: `(1)` (and `(2)` after the existing one). All other kinds: refused with the R3 message, nothing changes | R3 | Automated (script) |
 | A8 | `intro` / `\[ y \tag{A}\label{eq:t} \]` / `next`; then `\eqref{eq:t}` in the main text | Display equation with `(A)` in every kind; the main-text reference shows `(A)` | R2 | Automated (script) |

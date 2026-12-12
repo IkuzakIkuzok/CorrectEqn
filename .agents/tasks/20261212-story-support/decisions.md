@@ -1,0 +1,3 @@
+- [Codex] Retained a duplicate of the converted range and re-expanded it for story measurements (preserves the story instance).
+- [Codex] Checked note/comment ranges using story identity and start-position containment (prevents crossing into siblings).
+- [Codex] Shared automatic-number detection between refusal and field updates (keeps their conditions identical).
