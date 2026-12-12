@@ -291,6 +291,7 @@ internal static class LatexSelectionConverter
         private readonly Word.WdStoryType storyType;
         private readonly int storyLength;
         private readonly int paragraphCount;
+        private bool? hasNextParagraphInNote;
         private bool recordOpen;
         private bool insertionAttempted;
         // The inserted content. Word moves this range with edits before it, such as renumbered fields.
@@ -313,6 +314,8 @@ internal static class LatexSelectionConverter
 
         internal void Insert(Word.Application application, Word.Range range, string package)
         {
+            // Note and comment ranges can become unreliable as soon as InsertXML changes the document.
+            this.hasNextParagraphInNote = HasNextParagraphInNote(range.Paragraphs[range.Paragraphs.Count]);
             application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
             this.recordOpen = true;
             this.insertionAttempted = true;
@@ -392,7 +395,14 @@ internal static class LatexSelectionConverter
             });
             if (addParagraph)
             {
+                var paragraphsBefore = WholeStory().Paragraphs.Count;
                 math.Range.Paragraphs[1].Range.InsertParagraphAfter();
+                if (WholeStory().Paragraphs.Count <= paragraphsBefore)
+                {
+                    // Word can silently ignore InsertParagraphAfter at the end of a non-final comment.
+                    var endOfContent = math.Range.Paragraphs[1].Range.End - 1;
+                    StoryRange(endOfContent, endOfContent).InsertBefore("\r");
+                }
                 TryMoveCaret(() => Select(this.inserted, math.Range.Paragraphs[1].Next().Range.Start));
             }
             DebugLog.Write(() => $"PlaceCaretAfterEquation: final selection {application.Selection.Start}-{application.Selection.End}");
@@ -420,13 +430,24 @@ internal static class LatexSelectionConverter
             caret.Select();
         }
 
-        private static bool HasNextParagraphInSameContainer(Word.Paragraph paragraph)
+        private bool HasNextParagraphInSameContainer(Word.Paragraph paragraph)
         {
             var cell = CellAt(paragraph.Range, paragraph.Range.Start);
             if (cell is not null) return paragraph.Range.End < cell.End;
             var next = paragraph.Next();
             if (next is null || CellAt(next.Range, next.Range.Start) is not null) return false;
+            return this.hasNextParagraphInNote ?? true;
+        }
+
+        // Null means the story is not a note or comment; other stories keep their existing caret rules.
+        private static bool? HasNextParagraphInNote(Word.Paragraph paragraph)
+        {
             var range = paragraph.Range;
+            if (range.StoryType != Word.WdStoryType.wdFootnotesStory
+                && range.StoryType != Word.WdStoryType.wdEndnotesStory
+                && range.StoryType != Word.WdStoryType.wdCommentsStory) return null;
+            var next = paragraph.Next();
+            if (next is null) return false;
             // Notes and comments share a story, but the caret must stay in the individual container.
             switch (range.StoryType)
             {
@@ -443,7 +464,7 @@ internal static class LatexSelectionConverter
                         if (ContainsStart(comment.Range, range)) return ContainsStart(comment.Range, next.Range);
                     return false;
                 default:
-                    return true;
+                    return null;
             }
         }
 
