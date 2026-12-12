@@ -1,2 +1,8 @@
 - [Codex] Private methods CornerScripts and Sideset isolate the command's parsing.
 - [Codex] SidesetTests compares whole elements; expected script contents come from ordinary script conversions.
+- [Codex] SidesetTests keeps whole-element XML comparisons with shared helpers (run 2).
+- [Codex] tools/Test-SidesetDialog.ps1 replaces UiStrings' Lazy factory by reflection to force the Japanese strings, because the add-in loaded outside its VSTO host cannot read Office's UI language.
+- [Claude] Inline `\dfrac{\sideset{}{'}\sum_i a}{2}`: strict conversion reports the earliest style error (`\dfrac` at 0), the existing precedence; the `\sideset` entry still appears in approximate conversion. My review.md item 1 had wrongly asked for `\sideset` at 7.
+- [Claude] tools/render-samples/sideset.tsv keeps display samples only: Invoke-ConversionRender.ps1 runs strict conversion, and inline `\sideset` needs approximate conversion. The inline samples were rendered once from a scratch copy using ConvertApproximately.
+- [Claude] Test-SidesetDialog.ps1 drops the null that Invoke-Conversion passes on from the converter's return value before indexing the messages.
+- [Claude] SidesetTests' error cases use TheoryData (xUnit1042 made dotnet format --verify-no-changes fail with IEnumerable<object[]>).

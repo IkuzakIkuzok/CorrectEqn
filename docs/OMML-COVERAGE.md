@@ -42,7 +42,7 @@ for it.
 | `nary` | A | `\sum \int …`, `\limits` / `\nolimits` |
 | `phant` | A (partly) | `\phantom \hphantom \vphantom`; see `phantPr` |
 | `rad` | A | `\sqrt`, `\sqrt[n]` |
-| `sPre` | A (`\prescript`, `\sideset`) | `\prescript` (mathtools), `\sideset` (amsmath) now generates `sPre`. CorrectEqn turns `{}^{14}_{6}C` into an `sSubSup` with an empty base. Rendering differs (PRE0 vs PRE): `sPre` right-aligns the scripts against the base, while the empty base leaves them left-aligned with a gap. `sPre` survives a save and reopen. |
+| `sPre` | A (`\prescript`, `\sideset`) | `\prescript` (mathtools), `\sideset` (amsmath) generate `sPre`. CorrectEqn turns `{}^{14}_{6}C` into an `sSubSup` with an empty base. Rendering differs (PRE0 vs PRE): `sPre` right-aligns the scripts against the base, while the empty base leaves them left-aligned with a gap. `sPre` survives a save and reopen. |
 | `sSub`, `sSup`, `sSubSup` | A | |
 | `r` | A | |
 | `oMath`, `oMathPara` | A | Display equations are wrapped in `oMathPara` without `oMathParaPr` |

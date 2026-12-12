@@ -30,7 +30,8 @@ try {
     $source = '$\sideset{}{''}\sum_i a$'
     $doc = $script:HarnessWord.Documents.Add()
     $doc.Content.Text = $source
-    $messages = @(Invoke-Conversion $doc.Range(0, $source.Length))
+    # Invoke-Conversion also passes on the converter's null return value; keep only the dialog texts.
+    $messages = @(Invoke-Conversion $doc.Range(0, $source.Length) | Where-Object { $_ })
     foreach ($message in $messages) { Write-Output $message }
     $expected = '\sideset ' + [char]0x2192 + ' ' + $strings.GetProperty('ApproximationOperatorSizeNotApplied', $flags).GetValue($japanese)
     $strictError = $strings.GetProperty('UnsupportedCommand', $flags).GetValue($japanese) -f '\sideset'
