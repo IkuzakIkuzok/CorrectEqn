@@ -1,0 +1,7 @@
+# Render check M1 of .agents/tasks/20261213-nested-frac: id, Inline or Display, LaTeX (tab-separated).
+A1	Display	\frac{1}{1+\frac{1}{x}}
+A2	Display	\frac{1}{1+\frac{1}{1+\frac{1}{x}}}
+A3matrix	Display	\begin{pmatrix}\frac{1}{x}&b\end{pmatrix}
+A3binom	Display	\frac{1}{\binom{a}{b}}
+A5	Display	\tfrac{1}{2}
+REF	Display	\frac{1}{x}+x_{1}+\frac{1}{1+\frac{1}{x}}

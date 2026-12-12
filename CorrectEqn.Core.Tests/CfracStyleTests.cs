@@ -41,6 +41,9 @@ public sealed class CfracStyleTests
     public void FullSizeFractionsAreExact(string source)
     {
         var expected = Convert(source.Replace(@"\cfrac", @"\frac").Replace(@"\dfrac", @"\frac").Replace(@"\dbinom", @"\binom").Replace(@"\displaystyle", ""));
+        foreach (var box in expected.Descendants(M + "box").Where(box => (string?)box.Element(M + "e")?.Element(M + "argPr")?.Element(M + "argSz")?.Attribute(M + "val") == "-1").Reverse().ToArray())
+            box.ReplaceWith([.. box.Element(M + "e")!.Elements().Where(e => e.Name != M + "argPr")]);
+        Assert.Empty(Convert(source).Descendants(M + "argSz"));
         Equal(expected, Convert(source));
         var result = Approximate(source);
         Equal(expected, result.Paragraph);
@@ -50,7 +53,6 @@ public sealed class CfracStyleTests
     [Theory] // A6-A8
     [InlineData(@"\frac{\displaystyle\sum_i a}{2}", @"\displaystyle", 6)]
     [InlineData(@"\frac{\dfrac{\displaystyle\sum_i a}{2}}{3}", @"\displaystyle", 13)]
-    [InlineData(@"\textstyle\dfrac{1}{2}", @"\textstyle", 0)]
     public void OnlyIrreproducibleScopeIsReported(string source, string command, int position)
     {
         Error(source, command, position, MathMode.Display);

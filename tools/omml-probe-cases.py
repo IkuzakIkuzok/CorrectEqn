@@ -44,6 +44,17 @@ fnest = fnest1 + r(',') + fnest2 + r(',') + fnest3
 case('FNEST', 'display: fractions at depths 1, 2, 3', fnest)
 case('FNESTI', 'inline: fractions at depths 1, 2, 3', fnest, display=False)
 case('FNESTM', 'display: fraction and matrix containing a fraction', fnest1 + r(',') + d(e('<m:m><m:mr>' + e(fnest1) + e(r('b')) + '</m:mr></m:m>')))
+# Script-size fraction parts in display math, with native script references.
+def bx(x): return '<m:box>' + e(x, arg='<m:argPr>' + val('argSz', '-1') + '</m:argPr>') + '</m:box>'
+def partfrac(a, b, pr=''): return '<m:f>' + pr + e(a, tag='num') + e(b, tag='den') + '</m:f>'
+def sub(x, y): return '<m:sSub>' + e(x) + e(y, tag='sub') + '</m:sSub>'
+fpbox = partfrac(bx(r('1x')), bx(r('1x')))
+fpref = r(',') + sub(r('y'), r('1x'))
+case('FPBOX', 'display: nested fraction with script-size parts', partfrac(r('1'), r('1+') + fpbox) + fpref, ['m:argSz'])
+case('FPBOXM', 'display: matrix fraction with script-size parts', d(e('<m:m><m:mr>' + e(fpbox) + '</m:mr></m:m>')) + fpref, ['m:argSz'])
+case('FPBOX3', 'display: three levels with middle fraction parts boxed', partfrac(r('1'), r('1+') + partfrac(bx(r('1')), bx(r('1+') + frac('1x', '1x')))) + r(',') + sub(r('y'), sub(r('z'), r('1x'))), ['m:argSz'])
+fpbinpr = '<m:fPr>' + val('type', 'noBar') + '</m:fPr>'
+case('FPBIN', 'display: nested binomial with and without script-size parts', partfrac(r('1'), d(e(partfrac(bx(r('a')), bx(r('b')), fpbinpr)))) + r(',') + partfrac(r('1'), d(e(frac('a', 'b', fpbinpr)))), ['m:argSz'])
 # Delimiters.
 case('DGROW0', 'dPr grow=0 around a fraction', d(e(tallfrac()), f'<m:dPr>{val("grow", "0")}</m:dPr>'), ['m:grow m:val="0"'])
 case('DSHPC', 'dPr shp=centered, content x^(2^2)/ low', d(e(f'<m:sSup>{e(r("x"))}{e(frac("2","3"), tag="sup")}</m:sSup>'), f'<m:dPr>{val("shp", "centered")}</m:dPr>'), [])

@@ -108,7 +108,6 @@ public sealed class StyleSwitchTests
     [Theory] // A9-A15, A19
     [InlineData(@"\scriptstyle\frac ab", @"\scriptstyle", "-1", ApproximationKind.StyleSizeOnly, MathMode.Inline)]
     [InlineData(@"\displaystyle\frac ab", @"\displaystyle", "", ApproximationKind.StyleNotApplied, MathMode.Inline)]
-    [InlineData(@"\textstyle\binom ab", @"\textstyle", "", ApproximationKind.StyleNotApplied, MathMode.Display)]
     [InlineData(@"x_{\textstyle\sfrac12}", @"\textstyle", "1", ApproximationKind.StyleSizeOnly, MathMode.Inline)]
     [InlineData(@"\scriptstyle\binom ab", @"\scriptstyle", "-1", ApproximationKind.StyleSizeOnly, MathMode.Inline)]
     [InlineData(@"\displaystyle\binom ab", @"\displaystyle", "", ApproximationKind.StyleNotApplied, MathMode.Inline)]
@@ -144,9 +143,7 @@ public sealed class StyleSwitchTests
 
     [Theory] // A18
     [InlineData(@"\dfrac", @"\frac", MathMode.Inline)]
-    [InlineData(@"\tfrac", @"\frac", MathMode.Display)]
     [InlineData(@"\dbinom", @"\binom", MathMode.Inline)]
-    [InlineData(@"\tbinom", @"\binom", MathMode.Display)]
     public void FractionVariants(string command, string replacement, MathMode mode)
     {
         var error = Assert.Throws<LatexConversionException>(() => Convert(command + " ab", mode));

@@ -1,0 +1,2 @@
+- [Codex] Shared FullSizeContext and SizeBox helpers to keep context checks and box construction consistent.
+- [Codex] Acceptance coverage organized in NestedFractionTests.cs.

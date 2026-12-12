@@ -53,10 +53,11 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return result;
     }
     private List<XElement> StyleArgument(string token, MathStyle target) => InStyle(target, () => Argument(token));
+    private bool FullSizeContext => this.mode == MathMode.Display && Level(this.style) == 0 && !this.reducedContext;
     private StyleScope StartStyle(MathStyle target, string token, int position)
     {
         var scope = new StyleScope(this.style, target, token, position, this.fractions, this.largeOperators, this.fixedStyles, this.reducedContext,
-            this.mode == MathMode.Display && this.style == MathStyle.T && !this.reducedContext);
+            this.FullSizeContext);
         this.style = target;
         this.reducedContext |= Level(target) > 0;
         return scope;
@@ -65,8 +66,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     {
         if (scope.From == scope.To) return;
         var size = Level(scope.From) - Level(scope.To);
-        var fullSizeDisplay = scope.FullSizeContext && scope.To == MathStyle.D;
-        var fractionScope = scope.Command is @"\dfrac" or @"\dbinom" or @"\cfrac";
+        var fullSizeDisplay = scope.FullSizeContext && Level(scope.To) == 0;
+        var fractionScope = scope.Command is @"\dfrac" or @"\dbinom" or @"\cfrac" or @"\tfrac" or @"\tbinom";
         if (!(smallMatrix && scope.From == MathStyle.SS) && (this.fractions == scope.Fractions || fullSizeDisplay)
             && ((scope.From == MathStyle.D) == (scope.To == MathStyle.D) || this.largeOperators == scope.Operators
                 || fullSizeDisplay && fractionScope)
@@ -85,6 +86,10 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     {
         scope.HasContent |= content.Count > 0;
         var size = Level(scope.From) - Level(scope.To);
+        return SizeBox(content, size);
+    }
+    private static List<XElement> SizeBox(List<XElement> content, int size)
+    {
         return size == 0 || content.Count == 0 ? content
             : [E("box", E("e", E("argPr", Val("argSz", size.ToString(System.Globalization.CultureInfo.InvariantCulture))), content))];
     }
@@ -599,9 +604,10 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             ? StartStyle(command[0] is 'd' or 'c' ? MathStyle.D : MathStyle.T, token, position) : null;
         this.fractions++;
         var partStyle = this.FractionStyle;
+        var partSize = this.style == MathStyle.T && this.FullSizeContext ? -1 : 0;
         var binomial = command is "binom" or "dbinom" or "tbinom";
         var fraction = E("f", binomial ? E("fPr", Val("type", "noBar")) : null,
-            E("num", StyleArgument(token, partStyle)), E("den", StyleArgument(token, partStyle)));
+            E("num", SizeBox(StyleArgument(token, partStyle), partSize)), E("den", SizeBox(StyleArgument(token, partStyle), partSize)));
         List<XElement> result = [binomial ? Delimiter("(", ")", fraction) : fraction];
         if (scope is not null)
         {
