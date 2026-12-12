@@ -1,3 +1,6 @@
 - [Codex] Retained a duplicate of the converted range and re-expanded it for story measurements (preserves the story instance).
 - [Codex] Checked note/comment ranges using story identity and start-position containment (prevents crossing into siblings).
 - [Codex] Shared automatic-number detection between refusal and field updates (keeps their conditions identical).
+- [Codex] Cached a nullable “has next paragraph in note/comment” result before insertion, preserving existing rules for table cells and other stories.
+- Claude: the pre-edit note check runs inside TryMoveCaret; on failure the other stories' rule applies instead of failing the conversion.
+- Claude: README names the places (main text, footnotes, ...) instead of "story".
