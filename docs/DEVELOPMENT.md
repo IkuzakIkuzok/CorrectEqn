@@ -111,6 +111,11 @@ and installed 1.7, even while Word still ran 1.6; Word loaded the update after r
 stayed at the same file URI. After uninstalling removed trust, silent installation returned -300 and installed nothing.
 This update path therefore requires an installed, trusted copy signed with the same certificate.
 
+Field check (2026-12-12, release 1.9.0): on a user's PC that had never been used for development (no repository,
+no build, add-in installed only with `install.cmd` from the 1.8.0 zip on GitHub Releases), **Check for Updates**
+offered 1.9.0, installed it from GitHub, and Word used 1.9.0 from its next start. This is the first check of the
+update path with real releases rather than test versions.
+
 The updater relies on the tag `v<version>`, asset `CorrectEqn-<version>.zip`, and the existing zip layout with
 `app/CorrectEqn.vsto`. Releases must not be drafts or pre-releases, and must use the same signing certificate.
 
