@@ -71,35 +71,45 @@ public sealed class ReadmeConsistencyTests
     [Fact]
     public void ReadmeMutationsExposeInconsistencies()
     {
+        // Mutations pick their targets from the README itself, so README edits do not break this test.
         var original = ReadSections("README.md", EnglishHeadings);
         var sections = (string[])original.Clone();
         sections[0] += "\n`\\foo` `\\AnotherUnknown`";
         Assert.Equal(["AnotherUnknown", "foo"], SupportedErrors(sections).OrderBy(name => name, StringComparer.Ordinal));
 
+        var documented = Names(original[0]).OrderBy(name => name, StringComparer.Ordinal).First(name =>
+            LatexSymbols.Characters.ContainsKey(name) && !AmsNames.Contains(name) && !LowercaseGreek.Contains(name));
         sections = (string[])original.Clone();
-        Assert.Contains(@"\owns", sections[0]);
-        sections[0] = sections[0].Replace(@"\owns", "");
-        Assert.Equal(["owns"], CoverageErrors(sections));
+        sections[0] = WithoutCommand(sections[0], documented);
+        Assert.Equal([documented], CoverageErrors(sections));
+
+        var excluded = Names(original[2]).OrderBy(name => name, StringComparer.Ordinal)
+            .First(name => AmsNames.Contains(name) && IsRejected(name, "\\" + name));
+        sections = (string[])original.Clone();
+        sections[2] = WithoutCommand(sections[2], excluded);
+        Assert.Equal([excluded], AmsErrors(sections));
 
         sections = (string[])original.Clone();
-        Assert.Contains(@"\lhd", sections[2]);
-        sections[2] = sections[2].Replace(@"\lhd", "");
-        Assert.Equal(["lhd"], AmsErrors(sections));
+        sections[1] = string.Join("\n", sections[1].Split('\n').Where(line => !line.StartsWith("- ", StringComparison.Ordinal)))
+            + "\n- `\\foo` → `\\bar`";
+        var approximationErrors = ApproximationErrors(sections).ToArray();
+        Assert.Contains(@"\foo → \bar", approximationErrors);
+        Assert.Equal(LatexApproximations.Entries.Count + 1, approximationErrors.Length);
 
+        var english = (string[])original.Clone();
+        english[1] += "\n- `\\shortmid` → `\\bar`";
+        Assert.Contains(TranslationErrors(english, ReadSections("README.ja.md", JapaneseHeadings)),
+            error => error.Contains(@"\shortmid → \bar"));
+
+        var supported = Names(original[0]).OrderBy(name => name, StringComparer.Ordinal)
+            .First(name => !IsRejected(name, "\\" + name));
         sections = (string[])original.Clone();
-        Assert.Contains("`\\lgroup` → `(`", sections[1]);
-        sections[1] = sections[1].Replace("`\\lgroup` → `(`", "`\\lgroup` → `[` ");
-        Assert.Equal([@"\lgroup → (", @"\lgroup → ["], ApproximationErrors(sections).OrderBy(error => error, StringComparer.Ordinal));
-
-        var japanese = ReadSections("README.ja.md", JapaneseHeadings);
-        Assert.Contains("`\\shortmid` → `\\mid`; ", japanese[1]);
-        japanese[1] = japanese[1].Replace("`\\shortmid` → `\\mid`; ", "");
-        Assert.Contains(TranslationErrors(original, japanese), error => error.Contains(@"\shortmid → \mid"));
-
-        sections = (string[])original.Clone();
-        sections[2] += "\n`\\frac`";
+        sections[2] += "\n`\\" + supported + "`";
         AssertClean(UnsupportedErrors(sections));
     }
+
+    private static string WithoutCommand(string section, string name) =>
+        Regex.Replace(section, @"\\" + name + "(?![A-Za-z])", "");
 
     [Fact]
     public void ContextSpecificCommandsRemainDescribableInBothLanguages()
