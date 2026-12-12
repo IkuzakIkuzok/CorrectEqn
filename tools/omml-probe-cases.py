@@ -64,6 +64,15 @@ case('MPLC0', 'matrix with empty cells, no plcHide', f'<m:m><m:mr>{e(r("a"))}<m:
 integrand = tallfrac()
 case('NARY', 'nary int default, tall integrand', f'<m:nary><m:naryPr>{val("chr", "\u222b")}{val("subHide", "1")}{val("supHide", "1")}</m:naryPr><m:sub/><m:sup/>{e(d(e(integrand)))}</m:nary>')
 case('NARYG', 'naryPr grow=1, same', f'<m:nary><m:naryPr>{val("chr", "\u222b")}{val("grow", "1")}{val("subHide", "1")}{val("supHide", "1")}</m:naryPr><m:sub/><m:sup/>{e(d(e(integrand)))}</m:nary>', ['m:grow'])
+# n-ary form (display or inline) by position, all with limLoc=undOvr.
+sumab = '<m:nary><m:naryPr>' + val('chr', '∑') + val('limLoc', 'undOvr') + '</m:naryPr>' + e(r('i=1'), tag='sub') + e(r('n'), tag='sup') + e(r('a')) + '</m:nary>'
+def over2(num, pr=''): return f'<m:f>{pr}{e(num, tag="num")}{e(r("2"), tag="den")}</m:f>'
+case('NFTOP', 'n-ary undOvr at the top level', sumab)
+case('NFNUM', 'n-ary undOvr in a fraction numerator', over2(sumab))
+case('NFBOX', 'n-ary undOvr in box(argSz=1) in a fraction numerator', over2('<m:box>' + e(sumab, arg=f'<m:argPr>{val("argSz", "1")}</m:argPr>') + '</m:box>'), ['m:argSz m:val="1"'])
+case('NFLIN', 'n-ary undOvr in a linear fraction numerator', over2(sumab, f'<m:fPr>{val("type", "lin")}</m:fPr>'), ['m:type m:val="lin"'])
+case('NFD', 'n-ary undOvr in d( )', d(e(sumab)))
+case('NFSUB', 'n-ary undOvr in a subscript', f'<m:sSub>{e(r("x"))}{e(sumab, tag="sub")}</m:sSub>')
 # Phantoms: smash, lap, transp.
 case('SQRT', 'sqrt( frac ) reference', f'<m:rad><m:radPr>{val("degHide", "1")}</m:radPr><m:deg/>{e(r("y") + tallfrac())}</m:rad>')
 case('SMASH', 'sqrt( y + phant(show=1 zeroAsc zeroDesc, frac) ) = smash', f'<m:rad><m:radPr>{val("degHide", "1")}</m:radPr><m:deg/>{e(r("y") + "<m:phant><m:phantPr>" + val("zeroAsc", "1") + val("zeroDesc", "1") + "</m:phantPr>" + e(tallfrac()) + "</m:phant>")}</m:rad>', ['m:zeroAsc'])
