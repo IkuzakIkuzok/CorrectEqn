@@ -25,6 +25,7 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `m:d` containing `m:eqArr` (Word's own `cases` form) | Renders, but the gap between value and condition is cramped | `cases` uses `m:d` + `m:m` | 2026-12-09, 20261209-latex-to-omml |
 | `m:sty` or `m:scr` on a text run (`m:nor`) | No effect: the text stays upright and in the text font | Bold / italic text uses `w:b` / `w:i` in the run's `w:rPr` | 2026-12-10, 20261210-exact-commands |
 | `w:i` on a text run, then the paragraph style is set again (`Paragraph.Style`, or `Paragraph.Format` with a different style) | `w:i` is removed from the equation's text runs and also from directly formatted text after the equation in the same paragraph; `w:b` stays | The add-in no longer sets the style again: it inserts the target paragraph's own `WordOpenXML` package with the body replaced, which keeps style, numbering and all run formatting | 2026-12-10, 20261210-exact-commands, 20261210-paragraph-restore |
+| An `m:eqArr` taller than a page (80 rows) | Not split: the equation moves whole to the next page, and the rows that do not fit (61–80) are not shown, also in PDF export | `\\*` needs no conversion of its own; very long arrays are cut off in Word | 2026-12-12, 20261212-environment-options |
 | `m:acc` with U+20D7 COMBINING RIGHT ARROW ABOVE over several letters | The arrow stretches over all of them (also U+20D6, U+20E1) | `\vec{AB}` shows a long arrow, unlike LaTeX's small one | 2026-12-10, 20261210-exact-commands |
 
 ### Normalized by Word
@@ -34,6 +35,7 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | Math-italic letters (U+1D6E4 …, U+1D6A4, U+1D6A5) | The plain letter (Γ, ı, ȷ) without a style | Emit the plain letter; it is shown in italic | 2026-12-10, 20261210-latex-symbols |
 | `m:sty` = `i` on a run | Dropped (italic is the default for letters) | Only `m:sty` = `p` makes a letter upright; `\Gamma` (upright) and `\varGamma` (italic) stay distinct | 2026-12-10, 20261210-latex-symbols |
 | `m:sty` = `i` on digits | Dropped; digits stay upright (Unicode has no italic digits) | `\mathit{1}` cannot be italic | 2026-12-10, 20261210-exact-commands |
+| `m:baseJc` = `bot` or `center` in `m:eqArrPr` | `bot` is rendered as bottom but dropped when saved; `center` (the default) is dropped | Write `bottom` | 2026-12-12, 20261212-environment-options |
 | Default property values (e.g. `m:pos` = `bot`, `m:vertJc` = `top` in `m:groupChrPr`) | Omitted | Compare rendered output, not stored XML, when checking a mapping | 2026-12-10, 20261210-x-arrows |
 
 ### Works as expected
@@ -57,6 +59,7 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `m:phant` without `show`, with `zeroAsc` and/or `zeroDesc` | Content shown; the zeroed side no longer enlarges a surrounding radical | `\smash`, `\smash[t]`, `\smash[b]` | 2026-12-12, 20261212-omml-leaf-commands |
 | `m:phant` without `show`, with `zeroWid` 1 | Content shown from its position; what follows overlaps it | `\mathrlap` | 2026-12-12, 20261212-omml-leaf-commands |
 | `m:groupChr` with U+23B4 / U+23B5 / U+23DC / U+23DD, wrapped in `m:limUpp` / `m:limLow` | Bracket or parenthesis stretched over (under) the content, label above (below) it | `\overbracket`, `\underbracket`, `\overparen`, `\underparen` | 2026-12-12, 20261212-omml-leaf-commands |
+| `m:eqArrPr` `m:baseJc` `top` / `bottom` | First / last row on the surrounding baseline, in display and inline math and inside a numbered row; no `baseJc` centers the array | `aligned[t]`, `aligned[b]`, `gathered[t]`, `gathered[b]` | 2026-12-12, 20261212-environment-options |
 | `m:sPre`, also with an empty `m:sub` or `m:sup`, and as the base of `m:sSup` | Scripts right-aligned before the base; an empty script prints nothing; scripts after the base work | `\prescript` | 2026-12-12, 20261212-omml-leaf-commands |
 
 ### `m:scr` × `m:sty`
