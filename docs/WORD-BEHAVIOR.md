@@ -109,8 +109,13 @@ What follows the box and what does not:
   - Fractions: a fraction under `−1` is drawn raised (its bar near the top of the neighbouring letters) and with
     smaller parts than a native fraction in a subscript. `+1` does not enlarge a fraction in inline math, but `+1`
     inside a numerator enlarges that numerator.
-  - Large operators (`m:nary`): limit placement follows the equation mode, not the box. Under `−1` in display math
-    the limits stay above and below, while a native `m:nary` in a subscript has them at the side.
+  - Large operators (`m:nary`): their form follows where they sit, not the box. In display math Word draws the
+    display form (large symbol; limits above and below unless `limLoc` is `subSup`) at the top level and inside
+    `m:d`, `m:rad`, `m:eqArr`, `m:m`, `m:box`, `m:limLow` and a linear (`lin`) fraction. In the numerator or
+    denominator of a stacked fraction and in scripts it draws the inline form (text-size symbol, limits at the side)
+    whatever the `limLoc`, as LaTeX does in text style. Under `−1` in display math the limits stay above and below;
+    `+1` around an `m:nary` in a display fraction's numerator still gives the inline form (2026-12-13, probe cases
+    `NF*` of `tools/Invoke-OmmlProbe.ps1`).
 - Word does not distinguish display and inline math for superscript position or radical spacing either: `x^2` and
   `\sqrt{x}` look the same in both.
 
