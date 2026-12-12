@@ -53,6 +53,11 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `w:color` in the `w:rPr` of math and text runs | The runs are coloured; the characters a structure draws (fraction bar, radical sign, `m:d` delimiters, n-ary symbol, accent, bar, group character, border box) stay black | `\color`, `\textcolor` | 2026-12-10, 20261210-color |
 | `m:ctrlPr` with `<w:rPr><w:color …/></w:rPr>` as the last child of a structure's properties | The structure's own characters take the colour; Word keeps the `m:ctrlPr` | `\color`, `\textcolor` | 2026-12-10, 20261210-color |
 | `w:b`, `w:i`, `w:rFonts` in the `w:rPr` of a text run | Bold, italic, the given font | `\textbf`, `\textit` | 2026-12-10, 20261210-exact-commands |
+| `m:f` with `m:type` `skw` | Skewed fraction (raised numerator, slash, lowered denominator), inline and display; kept | `\sfrac`, `\nicefrac` | 2026-12-12, 20261212-omml-leaf-commands |
+| `m:phant` without `show`, with `zeroAsc` and/or `zeroDesc` | Content shown; the zeroed side no longer enlarges a surrounding radical | `\smash`, `\smash[t]`, `\smash[b]` | 2026-12-12, 20261212-omml-leaf-commands |
+| `m:phant` without `show`, with `zeroWid` 1 | Content shown from its position; what follows overlaps it | `\mathrlap` | 2026-12-12, 20261212-omml-leaf-commands |
+| `m:groupChr` with U+23B4 / U+23B5 / U+23DC / U+23DD, wrapped in `m:limUpp` / `m:limLow` | Bracket or parenthesis stretched over (under) the content, label above (below) it | `\overbracket`, `\underbracket`, `\overparen`, `\underparen` | 2026-12-12, 20261212-omml-leaf-commands |
+| `m:sPre`, also with an empty `m:sub` or `m:sup`, and as the base of `m:sSup` | Scripts right-aligned before the base; an empty script prints nothing; scripts after the base work | `\prescript` | 2026-12-12, 20261212-omml-leaf-commands |
 
 ### `m:scr` × `m:sty`
 
