@@ -123,7 +123,8 @@ the window shows `UnexpectedError` + the exception message (as the window does t
 - Buttons, in this order: Copy \eqref, Copy \ref, `AddLabelButton`, Close. The copy buttons are enabled only for a
   row with a label, `AddLabelButton` only for a row without one. Enter / double-click: copy `\eqref` (as today) for a
   row with a label; open the add dialog for a row without one.
-- Add dialog (modal, owned by the window): title `LabelsWindowTitle`, a prompt `AddLabelPrompt`, a text box, OK and
+- Add dialog (modal, owned by the window): title `AddLabelTitle`, the prompt `AddLabelPrompt` with the row's
+  `Number` (two lines: what is labeled, then the field name), a text box, OK and
   Cancel (Enter / Esc). OK calls `AddLabel`. On a message: show it (`MessageBox`, error icon), keep the dialog open
   with the text selected. On success: close the dialog; the list shows the row with its label, still selected; the
   window stays open, so the new label can be copied at once.
@@ -136,7 +137,8 @@ the window shows `UnexpectedError` + the exception message (as the window does t
 | `NoNumberedEquation` (new, replaces `NoLabelsInEquation`) | 番号の付いた数式がありません。ラベルは式番号に付けます。 | The equations have no numbers. Labels are attached to equation numbers. |
 | `NoLabel` | (ラベルなし) | (no label) |
 | `AddLabelButton` | ラベルを付ける... | Add Label... |
-| `AddLabelPrompt` | ラベル: | Label: |
+| `AddLabelTitle` | CorrectEqn - ラベルの追加 | CorrectEqn - Add Label |
+| `AddLabelPrompt` ({0}: the row's `Number`) | 式({0})にラベルを付けます。⏎ラベル: | Adds a label to equation ({0}).⏎Label: |
 | `Ok` | OK | OK |
 | `Cancel` | キャンセル | Cancel |
 | `LabelUndoEntry` | ラベルを付ける | Add Label |
@@ -227,3 +229,6 @@ Codex cannot run MSBuild or Word here; Claude runs those. M1–M5 are checked by
 ## 9. Open questions
 
 (none)
+
+(Amended 2026-12-12 at the human's request after the manual checks: the add dialog's title and prompt say what is
+labeled, 3.4 and 3.5; ⏎ in 3.5 is a line break.)

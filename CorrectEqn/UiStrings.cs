@@ -35,6 +35,7 @@ internal abstract class UiStrings
     internal abstract string NoNumberedEquation { get; }
     internal abstract string NoLabel { get; }
     internal abstract string AddLabelButton { get; }
+    internal abstract string AddLabelTitle { get; }
     internal abstract string AddLabelPrompt { get; }
     internal abstract string Ok { get; }
     internal abstract string Cancel { get; }
@@ -102,7 +103,8 @@ internal abstract class UiStrings
     {
         internal override string NoLabel => "(ラベルなし)";
         internal override string AddLabelButton => "ラベルを付ける...";
-        internal override string AddLabelPrompt => "ラベル:";
+        internal override string AddLabelTitle => "CorrectEqn - ラベルの追加";
+        internal override string AddLabelPrompt => "式({0})にラベルを付けます。\nラベル:";
         internal override string Ok => "OK";
         internal override string Cancel => "キャンセル";
         internal override string LabelUndoEntry => "ラベルを付ける";
@@ -186,7 +188,8 @@ internal abstract class UiStrings
     {
         internal override string NoLabel => "(no label)";
         internal override string AddLabelButton => "Add Label...";
-        internal override string AddLabelPrompt => "Label:";
+        internal override string AddLabelTitle => "CorrectEqn - Add Label";
+        internal override string AddLabelPrompt => "Adds a label to equation ({0}).\nLabel:";
         internal override string Ok => "OK";
         internal override string Cancel => "Cancel";
         internal override string LabelUndoEntry => "Add Label";

@@ -230,7 +230,7 @@ internal static class EquationLabelView
 
         internal AddLabelDialog(Word.Application application, NumberedRow row)
         {
-            this.Text = UiStrings.Current.LabelsWindowTitle;
+            this.Text = UiStrings.Current.AddLabelTitle;
             this.Font = SystemFonts.MessageBoxFont;
             this.AutoScaleMode = AutoScaleMode.Font;
             this.StartPosition = FormStartPosition.CenterParent;
@@ -238,7 +238,7 @@ internal static class EquationLabelView
             this.MinimizeBox = false;
             this.MaximizeBox = false;
             this.ShowInTaskbar = false;
-            this.ClientSize = new Size(360, 115);
+            this.ClientSize = new Size(360, 135); // two prompt lines
             var ok = new Button { Text = UiStrings.Current.Ok, AutoSize = true };
             var cancel = new Button { Text = UiStrings.Current.Cancel, AutoSize = true, DialogResult = DialogResult.Cancel };
             ok.Click += (_, _) =>
@@ -268,7 +268,7 @@ internal static class EquationLabelView
             var buttons = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, WrapContents = false };
             buttons.Controls.AddRange([ok, cancel]);
             var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(10), ColumnCount = 1, RowCount = 3 };
-            layout.Controls.Add(new Label { Text = UiStrings.Current.AddLabelPrompt, AutoSize = true }, 0, 0);
+            layout.Controls.Add(new Label { Text = string.Format(UiStrings.Current.AddLabelPrompt, row.Number), AutoSize = true }, 0, 0);
             layout.Controls.Add(this.entry, 0, 1);
             layout.Controls.Add(buttons, 0, 2);
             this.Controls.Add(layout);
