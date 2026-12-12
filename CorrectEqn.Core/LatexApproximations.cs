@@ -42,9 +42,8 @@ internal static class LatexApproximations
         (new Approximation(@"\mathord", @"\mathord{x}", @"x"), @"[1]{{#1}}"),
         (new Approximation(@"\mathopen", @"\mathopen{x}", @"x"), @"[1]{{#1}}"),
         (new Approximation(@"\mathclose", @"\mathclose{x}", @"x"), @"[1]{{#1}}"),
-        (new Approximation(@"\mathclap", @"\mathclap{x}", @"x"), @"[1]{{#1}}"),
-        (new Approximation(@"\mathllap", @"\mathllap{x}", @"x"), @"[1]{{#1}}"),
-        (new Approximation(@"\mathrlap", @"\mathrlap{x}", @"x"), @"[1]{{#1}}"),
+        (new Approximation(@"\mathclap", @"\mathclap{x}", @"x"), @"[2][]{{#2}}"),
+        (new Approximation(@"\mathllap", @"\mathllap{x}", @"x"), @"[2][]{{#2}}"),
         (new Approximation(@"\vspace", "\\vspace{\u2026}", @""), @"[1]{}"),
         (new Approximation(@"\hfill", @"\hfill", @""), @"{}"),
     ];

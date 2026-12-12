@@ -15,7 +15,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     private readonly MathMode mode = input.Mode;
     private int index;
     private string? activeColor;
-    private readonly List<(int Position, string Command)> colorApproximations = [];
+    private readonly List<(int Position, string Command)> parserApproximations = [];
     private sealed class EquationNumber;
     private Row? numberingRow;
     private readonly List<Row> labelRows = [];
@@ -58,11 +58,25 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         row.Content.AddRange(Sequence(() => this.index == this.source.Length, row));
         if (approximations is not null)
         {
-            foreach (var (Position, Command) in this.colorApproximations.OrderBy(entry => entry.Position))
+            foreach (var (Position, Command) in this.parserApproximations.OrderBy(entry => entry.Position))
             {
                 if (approximations.Any(existing => existing.Command == Command)) continue;
-                approximations.Add(new Approximation(Command, Command + "{\u2026}" + (Command == @"\textcolor" ? "{x}" : ""),
-                    Command == @"\textcolor" ? "x" : ""));
+                var suffix = Command switch
+                {
+                    @"\sfrac" => "[\u2026]{a}[\u2026]{b}",
+                    @"\nicefrac" => "[\u2026]{a}{b}",
+                    @"\overbracket" or @"\underbracket" => "[\u2026][\u2026]{x}",
+                    @"\mathrlap" => "[\u2026]{x}",
+                    _ => "{\u2026}" + (Command == @"\textcolor" ? "{x}" : ""),
+                };
+                var replacement = Command switch
+                {
+                    @"\sfrac" or @"\nicefrac" => Command + "{a}{b}",
+                    @"\overbracket" or @"\underbracket" or @"\mathrlap" => Command + "{x}",
+                    @"\textcolor" => "x",
+                    _ => "",
+                };
+                approximations.Add(new Approximation(Command, Command + suffix, replacement));
             }
         }
         var result = Numbered(row) ? [EquationArray([row])] : row.Content;
@@ -265,6 +279,9 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token),
             "ensuremath" => Argument(token),
             "bmod" or "pmod" or "mod" or "pod" => Modulo(command, token),
+            "sfrac" or "nicefrac" => SkewedFraction(command, token, position),
+            "smash" or "mathrlap" => ShownPhantom(command, token, position),
+            "prescript" => Prescript(token),
             "phantom" or "hphantom" or "vphantom" => Phantom(command, token),
             "overrightarrow" or "overleftarrow" or "overleftrightarrow" or
                 "underrightarrow" or "underleftarrow" or "underleftrightarrow" => GroupArrow(command, token),
@@ -277,7 +294,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             "pab" or "bab" or "Bab" or "vab" or "aab" or "Vab" => NamedAutoBrace(command, token, position),
             "begin" => Environment(position),
             "overline" or "underline" => [E("bar", E("barPr", Val("pos", command == "overline" ? "top" : "bot")), E("e", Argument(token)))],
-            "overbrace" or "underbrace" => Brace(command, token),
+            "overbrace" or "underbrace" or "overbracket" or "underbracket" or "overparen" or "underparen" => Brace(command, token, position),
             "overset" or "stackrel" or "underset" => Overset(command, token),
             "mathrm" or "mathit" or "mathbf" or "mathsf" or "mathtt" or "mathbb" or "mathcal" or "mathfrak" or
                 "boldsymbol" or "bm" or "mathnormal" => Font(command, token),
@@ -317,7 +334,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var color = LatexColor.Parse(model, values);
         if (color is not null) return color;
         if (approximations is null) throw Error(LatexErrorKind.UnsupportedColor, position, detail);
-        this.colorApproximations.Add((position, token));
+        this.parserApproximations.Add((position, token));
         return null;
     }
 
@@ -452,6 +469,73 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return [binomial ? Delimiter("(", ")", fraction) : fraction];
     }
 
+    private string? RawOptionalArgument(string token)
+    {
+        if (Peek() != "[") return null;
+        var position = this.index;
+        Take();
+        var start = this.index;
+        var depth = 0;
+        while (true)
+        {
+            var next = Peek();
+            if (next == "" || (next == "}" && depth == 0))
+                throw Error(LatexErrorKind.UnclosedOptionalArgument, position, token);
+            if (next == "]" && depth == 0)
+            {
+                var value = this.source.Substring(start, this.index - start);
+                Take();
+                return value;
+            }
+            if (next == "{") depth++;
+            if (next == "}") depth--;
+            Take();
+        }
+    }
+
+    private void DropOption(string token, int position, int count = 1)
+    {
+        if (RawOptionalArgument(token) is null) return;
+        for (var i = 1; i < count; i++)
+            if (RawOptionalArgument(token) is null) break;
+        if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
+        this.parserApproximations.Add((position, token));
+    }
+
+    private List<XElement> SkewedFraction(string command, string token, int position)
+    {
+        DropOption(token, position);
+        var numerator = Argument(token);
+        if (command == "sfrac") DropOption(token, position);
+        return [E("f", E("fPr", Val("type", "skw")), E("num", numerator), E("den", Argument(token)))];
+    }
+
+    private List<XElement> ShownPhantom(string command, string token, int position)
+    {
+        var properties = E("phantPr");
+        if (command == "mathrlap")
+        {
+            DropOption(token, position);
+            properties.Add(Val("zeroWid", "1"));
+        }
+        else
+        {
+            var option = RawOptionalArgument(token)?.Trim() ?? "tb";
+            if (option is not ("t" or "b" or "tb"))
+                throw Error(LatexErrorKind.UnsupportedCommand, position, token + "[" + option + "]");
+            if (option is "t" or "tb") properties.Add(Val("zeroAsc", "1"));
+            if (option is "b" or "tb") properties.Add(Val("zeroDesc", "1"));
+        }
+        return [E("phant", properties, E("e", Argument(token)))];
+    }
+
+    private List<XElement> Prescript(string token)
+    {
+        var superscript = Argument(token);
+        var subscript = Argument(token);
+        return [E("sPre", E("sub", subscript), E("sup", superscript), E("e", Argument(token)))];
+    }
+
     private List<XElement> Modulo(string command, string token)
     {
         var result = new List<XElement> { Run(command == "bmod" ? "\u205f" : "\u2003") };
@@ -560,10 +644,22 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return [Run(negated)];
     }
 
-    private List<XElement> Brace(string command, string token)
+    private List<XElement> Brace(string command, string token, int position)
     {
-        var upper = command == "overbrace";
-        var group = E("groupChr", E("groupChrPr", Val("chr", upper ? "⏞" : "⏟"),
+        if (command is "overbracket" or "underbracket")
+        {
+            DropOption(token, position, 2);
+        }
+        var upper = command.StartsWith("over", StringComparison.Ordinal);
+        var character = command switch
+        {
+            "overbracket" => "\u23B4", // TOP SQUARE BRACKET
+            "underbracket" => "\u23B5", // BOTTOM SQUARE BRACKET
+            "overparen" => "\u23DC", // TOP PARENTHESIS
+            "underparen" => "\u23DD", // BOTTOM PARENTHESIS
+            _ => upper ? "⏞" : "⏟",
+        };
+        var group = E("groupChr", E("groupChrPr", Val("chr", character),
             Val("pos", upper ? "top" : "bot"), Val("vertJc", upper ? "bot" : "top")), E("e", Argument(token)));
         if (Peek() == (upper ? "^" : "_"))
         {

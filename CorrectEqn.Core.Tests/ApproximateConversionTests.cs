@@ -64,7 +64,6 @@ public sealed class ApproximateConversionTests
     [InlineData(@"\mathclose{)}", "{)}", @"\mathclose", @"\mathclose{x}", "x")]
     [InlineData(@"\mathclap{x}", "{x}", @"\mathclap", @"\mathclap{x}", "x")]
     [InlineData(@"\mathllap{x}", "{x}", @"\mathllap", @"\mathllap{x}", "x")]
-    [InlineData(@"\mathrlap{x}", "{x}", @"\mathrlap", @"\mathrlap{x}", "x")]
     [InlineData(@"\vspace{1em}a", "a", @"\vspace", @"\vspace{…}", "")]
     [InlineData(@"\hfill a", "a", @"\hfill", @"\hfill", "")]
     public void FormattingRowsMatchStrictReplacement(string body, string expected, string command, string original, string replacement)
@@ -78,6 +77,7 @@ public sealed class ApproximateConversionTests
     }
 
     [Theory]
+    [InlineData(@"\pmb[x]{y}", @"\pmb", 0)]
     [InlineData(@"\vspace*{1em}", @"\vspace", 0)]
     [InlineData(@"a\pmb*", @"\pmb", 1)]
     [InlineData(@"a\pmb  *", @"\pmb", 1)]

@@ -185,7 +185,7 @@ public sealed class LatexMacros
             if (merged.ContainsKey(entry.Display.Command)) continue;
             var definition = Parse(@"\newcommand{" + entry.Display.Command + "}" + entry.Definition)
                 .definitions[entry.Display.Command];
-            merged.Add(entry.Display.Command, new Definition(definition.Arguments, definition.Body, entry.Display));
+            merged.Add(entry.Display.Command, new Definition(definition.Arguments, definition.Body, entry.Display, definition.DefaultArgument));
         }
         return new LatexMacros(merged);
     }
@@ -195,7 +195,7 @@ public sealed class LatexMacros
         if (definition.Approximation is null || definition.Arguments == 0) return false;
         var next = pending.First;
         while (next is not null && next.Value.Trivia) next = next.Next;
-        return next?.Value.Text is "[" or "*";
+        return next?.Value.Text == "*" || (next?.Value.Text == "[" && definition.DefaultArgument is null);
     }
 
     internal (string Text, int[] Positions) Expand(string source, List<Approximation>? approximations = null)

@@ -94,7 +94,7 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 | AMS symbols | `amssymb` の全記号（「対応していないもの」に挙げたものを除く） |
 | エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
 | 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`、バックスラッシュ + スペース |
-| 分数 | `\frac \dfrac \tfrac \cfrac \binom \dbinom \tbinom` |
+| 分数 | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom` |
 | 根号 | `\sqrt{x}`、`\sqrt[n]{x}` |
 | 囲み | `\boxed{…}` |
 | 打ち消し線 | `\cancel{…} \bcancel{…} \xcancel{…}` |
@@ -106,9 +106,9 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 | 括弧 | `\left … \middle … \right`（中身に合わせて伸びる）、`\big \Big \bigg \Bigg` とその `l` / `r` / `m` 付き；`\ab(…)`（physics2；`[ ] \{ \} < > \lbrace \langle \vert \Vert`、縦棒、バックスラッシュ + 縦棒にも対応；`\ab*`、`\ab\big` … `\ab\Biggg`）、`\pab \bab \Bab \vab \aab \Vab` |
 | 括弧に使える文字 | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`、縦棒、バックスラッシュ + 縦棒、`\lbrace \rbrace \backslash` |
 | アクセント | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`、`\mathring \dddot \ddddot` |
-| 上下に置くもの | `\overline \underline \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset \overrightarrow \overleftarrow \overleftrightarrow \underrightarrow \underleftarrow \underleftrightarrow` |
+| 上下に置くもの | `\overline \underline \overbracket \underbracket \overparen \underparen \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset \overrightarrow \overleftarrow \overleftrightarrow \underrightarrow \underleftarrow \underleftrightarrow` |
 | 剰余 | `\bmod \pmod{n} \mod{n} \pod{n}` |
-| 透明な数式 | `\phantom \hphantom \vphantom` |
+| 透明な数式 | `\phantom \hphantom \vphantom \smash \mathrlap` |
 | 数式のグループ | `\ensuremath{…}` |
 | 色 | `\color{spec}`、`\textcolor{spec}{x}`。xcolor の基本色名: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white。`[model]{values}` による `rgb`、`RGB`、`HTML`、`gray` モデル |
 | 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
@@ -122,6 +122,8 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 書体コマンドの入れ子は LaTeX に従い、内側の指定が優先されます。`\boldsymbol` / `\bm` は太字を追加します。
 `\mathit` 内の数字は立体のままで、`\mathnormal` の数字はオールドスタイルにはなりません。Word に該当する数字がないためです。
 `\!`、`\negthinspace`、`\negmedspace`、`\negthickspace` は、Word の数式に負の空白がないため無視されます。
+`\sfrac` と `\nicefrac` は斜めの分数になります。`\smash{x}`（または `[tb]`）は上下の高さを、`[t]` は上側だけ、`[b]` は下側だけをゼロにします。`\mathrlap{x}` は内容を表示したまま幅をゼロにします。角括弧・丸括弧のグループコマンドは、波括弧と同様に上側には `^`、下側には `_` でラベルを付けられます。`\prescript{上付き}{下付き}{本体}` は本体の前に添字を置きます。空の添字や、コマンドの後に通常の添字を付ける形にも対応します。
+
 `\cfrac` の配置オプションには対応しません。`\textsf` / `\texttt` は、使用するフォントが文書ごとの選択になるため対応しません。
 
 ## マクロ
@@ -156,12 +158,14 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 
 ## 近似変換
 
-通常の変換に失敗すると、次の固定の置き換えで再試行します。成功した場合だけ、置き換えの一覧を示す「はい／いいえ」の確認画面が出ます。「はい」で挿入され、通常どおり 1 回で元に戻せます。「いいえ」では元のエラーを表示し、再試行も失敗した場合は再試行のエラーを表示します。ユーザーのマクロ定義が優先され、その本文からも置き換えを利用できます。未対応の色指定は削除され、確認画面にも表示されます。引数を取る置き換えでは省略可能な引数や星付きの形式には対応しません。
+通常の変換に失敗すると、次の固定の置き換えで再試行します。成功した場合だけ、置き換えの一覧を示す「はい／いいえ」の確認画面が出ます。「はい」で挿入され、通常どおり 1 回で元に戻せます。「いいえ」では元のエラーを表示し、再試行も失敗した場合は再試行のエラーを表示します。ユーザーのマクロ定義が優先され、その本文からも置き換えを利用できます。未対応の色指定は削除され、確認画面にも表示されます。引数を取る置き換えでは省略可能な引数や星付きの形式には対応しません。ただし `\mathllap` と `\mathclap` の数式スタイルオプションは例外で、重ね合わせの指定とともに削除されます。
+
+`\sfrac[instance]{a}[separator]{b}`、`\nicefrac[font]{a}{b}`、`\overbracket[thickness][height]{x}`、`\underbracket[thickness][height]{x}`、`\mathrlap[math style]{x}` のオプションは通常の変換ではエラーになります。近似変換ではオプションを削除し、該当するコマンドをそれぞれ一度ずつ一覧に表示します。無効な `\smash` オプションはどちらの変換でもエラーになります。
 
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
 - `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`
-- `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\mathrlap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除
+- `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除
 
 ## 対応していないもの
 
