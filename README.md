@@ -130,6 +130,12 @@ Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Wo
 `\!`, `\negthinspace`, `\negmedspace`, and `\negthickspace` are ignored because Word equations have no negative space.
 `\sfrac` and `\nicefrac` produce skewed fractions. `\smash{x}` (or `[tb]`) removes ascent and descent; `[t]` removes only ascent and `[b]` only descent. `\mathrlap{x}` keeps visible content with zero width. The bracket and parenthesis group commands take labels with `^` for over forms and `_` for under forms, like braces. `\prescript{sup}{sub}{base}` places scripts before the base; empty scripts and ordinary scripts after the command are supported.
 
+The environments `aligned` and `gathered` accept `[t]`, `[b]`, or `[c]` after `\begin{…}`:
+the first row, last row, or center aligns with the surrounding math. Omitting the option is the same as `[c]`.
+Whitespace and comments may precede the option. Other values are errors in both conversion modes.
+Where `\\` ends a row, `\\*` is also supported without approximation: Word keeps the equation array on one page.
+An optional row-spacing argument is recognized even after whitespace or comments; write `\\ {[}…` when the next row starts with a literal bracket.
+
 `\cfrac`'s alignment option is not supported. `\textsf` / `\texttt` are not supported because the font is a document choice.
 
 ## Macros
@@ -162,21 +168,15 @@ If the file has an error, nothing is converted until it is fixed; the message sh
 Definitions such as `\newcommand` inside a selection are still unsupported. `\def`, `\let`,
 `\DeclareMathOperator*`, and `\newenvironment` are not accepted in the file.
 
-The environments `aligned` and `gathered` accept `[t]`, `[b]`, or `[c]` after `\begin{…}`:
-the first row, last row, or center aligns with the surrounding math. Omitting the option is the same as `[c]`.
-Whitespace and comments may precede the option. Other values are errors in both conversion modes.
-Where `\\` ends a row, `\\*` is also supported without approximation: Word keeps the equation array on one page.
-An optional row-spacing argument is recognized even after whitespace or comments; write `\\ {[}…` when the next row starts with a literal bracket.
-
 ## Approximate conversion
-
-Row spacing `\\[length]` and `\\*[length]` is rejected in strict conversion. Approximate conversion drops the spacing
-and lists `\\[…]` → `\\` once, even for multiple rows. Word sets spacing for the whole array rather than individual rows.
-An option missing its closing `]` remains an error in both modes.
 
 When strict conversion fails, the add-in tries the fixed substitutions below. Only a successful result is offered in a Yes/No dialog listing every substitution. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and their bodies can use these substitutions. Unsupported color specifications are dropped; the dialog warns about this. Optional arguments and star forms of argument-taking substitutions are not supported, except that the math-style option of `\mathllap` and `\mathclap` is dropped along with the overlap behavior.
 
 Options of `\sfrac[instance]{a}[separator]{b}`, `\nicefrac[font]{a}{b}`, `\overbracket[thickness][height]{x}`, `\underbracket[thickness][height]{x}`, and `\mathrlap[math style]{x}` are rejected in strict conversion. Approximate conversion drops the options and lists each affected command once. Invalid `\smash` options remain errors in both modes.
+
+Row spacing `\\[length]` and `\\*[length]` is rejected in strict conversion. Approximate conversion drops the spacing
+and lists `\\[…]` → `\\` once, even for multiple rows. Word sets spacing for the whole array rather than individual rows.
+An option missing its closing `]` remains an error in both modes.
 
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
