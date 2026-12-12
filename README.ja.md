@@ -113,7 +113,7 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 | 色 | `\color{spec}`、`\textcolor{spec}{x}`。xcolor の基本色名: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white。`[model]{values}` による `rgb`、`RGB`、`HTML`、`gray` モデル |
 | 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
 | テキスト | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}`（空白も保持） |
-| 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array` (`l c r`, `*{n}{…}`, `[t]`/`[b]`/`[c]`, 両端の `@{}`) |
+| 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array`（`array` は `l c r`、`*{n}{…}`、`[t]`/`[b]`/`[c]`、両端の `@{}`） |
 | 場合分け | `cases`（列は左揃え、括弧は伸びる） |
 | 複数行 | `align align* gather gather* equation equation*`（別行立てのみ）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
 | 式番号 | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
@@ -172,8 +172,6 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 
 ## 近似変換
 
-`array` の縦罫線、`\hline`、`\cline`、列間の `@{}` は近似変換で削除され、種類ごとに最初の出現順で一度ずつ一覧に表示されます。
-
 通常の変換に失敗すると、次の固定の置き換えで再試行します。成功した場合だけ、置き換えの一覧を示す「はい／いいえ」の確認画面が出ます。「はい」で挿入され、通常どおり 1 回で元に戻せます。「いいえ」では元のエラーを表示し、再試行も失敗した場合は再試行のエラーを表示します。ユーザーのマクロ定義が優先され、その本文からも置き換えを利用できます。未対応の色指定は削除され、確認画面にも表示されます。引数を取る置き換えでは省略可能な引数や星付きの形式には対応しません。ただし `\mathllap` と `\mathclap` は例外で、オプションの内容を引数の前に置くため、スタイル指定は反映されます。重ね合わせの指定は削除されます。
 
 `\sfrac[instance]{a}[separator]{b}`、`\nicefrac[font]{a}{b}`、`\overbracket[thickness][height]{x}`、`\underbracket[thickness][height]{x}` のオプションは通常の変換ではエラーになります。近似変換ではオプションを削除し、該当するコマンドをそれぞれ一度ずつ一覧に表示します。無効な `\smash` オプションはどちらの変換でもエラーになります。
@@ -182,6 +180,8 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 複数行に指定があっても `\\[…]` → `\\` を一度だけ一覧に表示します。Word の行間指定は個々の行ではなく配列全体に適用されるためです。
 閉じる `]` がないオプションは、どちらの変換でもエラーになります。
 
+`array` の縦罫線、`\hline`、`\cline`、列間の `@{}` は通常の変換ではエラーになります。近似変換ではこれらを削除し、種類ごとに一度ずつ、最初に現れた順に一覧に表示します。
+
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
 - `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`
@@ -189,11 +189,10 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 
 ## 対応していないもの
 
-列指定の `\multicolumn`、`@{text}`、`!{…}`、`>{…}`、`<{…}`、`p{…}`、`m{…}`、`b{…}`、`w{…}{…}` には対応していません。
-
 特に書いていないものは、「対応していないコマンドです」または「対応していない環境です」というエラーになります。
 
 - **環境**: `multline`、`eqnarray`、および上の表にない環境
+- **`array` の機能**: `\multicolumn`、列指定の `@{text}`、`!{…}`、`>{…}`、`<{…}`、列型 `p{…}`、`m{…}`、`b{…}`、`w{…}{…}`。どちらの変換でもエラーになります。
 - **コマンド**: `\mathop`、および上の表にないコマンド。`\ref` と `\eqref` は本文中でのみ使え（「参照」を参照）、数式の中では使えません。
   `\limits` / `\nolimits` を大型演算子以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
 - **未対応の AMS 記号とオプションの `latexsym` 名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。次の 8 個の否定形を除き、近似変換で置き換えを提案します。

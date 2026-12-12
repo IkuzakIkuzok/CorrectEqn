@@ -178,8 +178,6 @@ Definitions such as `\newcommand` inside a selection are still unsupported. `\de
 
 ## Approximate conversion
 
-Approximate conversion drops vertical rules, `\hline`, `\cline`, and `@{}` between columns in `array`, listing each kind once in order of first occurrence.
-
 When strict conversion fails, the add-in tries the fixed substitutions below. Only a successful result is offered in a Yes/No dialog listing every substitution. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and their bodies can use these substitutions. Unsupported color specifications are dropped; the dialog warns about this. Optional arguments and star forms of argument-taking substitutions are not supported, except that `\mathllap` and `\mathclap` typeset their option before the argument, preserving style switches while dropping the overlap behavior.
 
 Options of `\sfrac[instance]{a}[separator]{b}`, `\nicefrac[font]{a}{b}`, `\overbracket[thickness][height]{x}`, `\underbracket[thickness][height]{x}` are rejected in strict conversion. Approximate conversion drops the options and lists each affected command once. Invalid `\smash` options remain errors in both modes.
@@ -188,6 +186,8 @@ Row spacing `\\[length]` and `\\*[length]` is rejected in strict conversion. App
 and lists `\\[…]` → `\\` once, even for multiple rows. Word sets spacing for the whole array rather than individual rows.
 An option missing its closing `]` remains an error in both modes.
 
+In `array`, vertical rules, `\hline`, `\cline`, and `@{}` between columns are rejected in strict conversion. Approximate conversion drops them and lists each kind once, in order of first occurrence.
+
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
 - `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`
@@ -195,11 +195,11 @@ An option missing its closing `]` remains an error in both modes.
 
 ## Not supported
 
-Unsupported array features include `\multicolumn`, `@{text}`, `!{…}`, `>{…}`, `<{…}`, and column types `p{…}`, `m{…}`, `b{…}`, `w{…}{…}`.
-
 These are rejected with an error message (“Unsupported command: …” or “Unsupported environment: …”) unless noted.
 
 - **Environments**: `multline`, `eqnarray`, and any environment not listed above.
+- **Array features**: `\multicolumn`; in the column specification, `@{text}`, `!{…}`, `>{…}`, `<{…}`, and the column
+  types `p{…}`, `m{…}`, `b{…}`, `w{…}{…}`. These are errors in both conversion modes.
 - **Commands**: `\mathop`, and any command not listed above. `\ref` and `\eqref` are supported only in body text
   (see References), not inside math. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
   (“This symbol or command is not allowed here.”).
