@@ -442,7 +442,7 @@ public sealed class ConversionTests
     [InlineData(@"a \tag{1}", LatexErrorKind.MisplacedToken, null, 2)]
     [InlineData(@"\begin{align}a\end{align}", LatexErrorKind.MisplacedToken, null, 0)]
     [InlineData(@"\foo{x}", LatexErrorKind.UnsupportedCommand, @"\foo", 0)]
-    [InlineData(@"\begin{array}{cc}a\end{array}", LatexErrorKind.UnsupportedEnvironment, "array", 0)]
+    [InlineData(@"\begin{multline}a\end{multline}", LatexErrorKind.UnsupportedEnvironment, "multline", 0)]
     [InlineData(@"\frac{a", LatexErrorKind.UnbalancedGroup, null, -1)]
     [InlineData("a}", LatexErrorKind.UnbalancedGroup, null, 1)]
     [InlineData(@"\begin{pmatrix}a\end{bmatrix}", LatexErrorKind.UnbalancedGroup, null, -1)]

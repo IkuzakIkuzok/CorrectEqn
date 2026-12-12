@@ -119,7 +119,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Color | `\color{spec}`, `\textcolor{spec}{x}`; xcolor base names: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white; models `rgb`, `RGB`, `HTML`, `gray` via `[model]{values}` |
 | Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
 | Text | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}` (spaces kept) |
-| Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix` |
+| Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array` (`l c r`, `*{n}{…}`, `[t]`/`[b]`/`[c]`, `@{}` at the edges) |
 | Cases | `cases` (left-aligned columns, growing brace) |
 | Multi-line | `align align* gather gather* equation equation*` (display only); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
 | Numbering | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
@@ -139,6 +139,8 @@ An optional row-spacing argument is recognized even after whitespace or comments
 `\displaystyle`, `\textstyle`, `\scriptstyle`, and `\scriptscriptstyle` apply through the rest of the enclosing group, argument, matrix cell, or alignment cell. Size changes are preserved, including nested switches. A switch already matching the current style is exact. When Word cannot reproduce a changed style (fractions, display-style changes around large operators, resizing fixed-style structures, or enlargement by two levels), strict conversion rejects it. Approximate conversion applies the available size change and lists whether text size alone, part of the size change, or nothing was applied. Entries are listed once per command and kind.
 
 `\dfrac` / `\dbinom` select display style and `\tfrac` / `\tbinom` select text style for the fraction. They are exact in the matching style; otherwise they follow the same approximation policy. `smallmatrix` sets its cells in script style, using Word's default matrix spacing. In scriptscript style it requires approximation and keeps the smaller size; fractions or display-style large operators in its cells may also require approximation.
+
+`array` supports `l c r` columns, nested `*{n}{…}` repetition (up to 255 columns), and vertical position `[t]`/`[b]`/`[c]`. Columns have a 1em gap and outer edges have 0.5em padding, removed by edge `@{}`. Vertical rules, row-start `\hline` and `\cline`, and `@{}` between columns are rejected in strict conversion and dropped in approximate conversion. Other column types and `@{text}` are unsupported.
 
 `\mathrlap[style]{x}` accepts any one of the four style commands (surrounding whitespace is allowed), or an empty option. Other options are rejected by strict conversion and dropped by approximate conversion. `\mathllap` and `\mathclap` remain overlap approximations, but preserve a style switch in their option.
 
@@ -176,6 +178,8 @@ Definitions such as `\newcommand` inside a selection are still unsupported. `\de
 
 ## Approximate conversion
 
+Approximate conversion drops vertical rules, `\hline`, `\cline`, and `@{}` between columns in `array`, listing each kind once in order of first occurrence.
+
 When strict conversion fails, the add-in tries the fixed substitutions below. Only a successful result is offered in a Yes/No dialog listing every substitution. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and their bodies can use these substitutions. Unsupported color specifications are dropped; the dialog warns about this. Optional arguments and star forms of argument-taking substitutions are not supported, except that `\mathllap` and `\mathclap` typeset their option before the argument, preserving style switches while dropping the overlap behavior.
 
 Options of `\sfrac[instance]{a}[separator]{b}`, `\nicefrac[font]{a}{b}`, `\overbracket[thickness][height]{x}`, `\underbracket[thickness][height]{x}` are rejected in strict conversion. Approximate conversion drops the options and lists each affected command once. Invalid `\smash` options remain errors in both modes.
@@ -191,9 +195,11 @@ An option missing its closing `]` remains an error in both modes.
 
 ## Not supported
 
+Unsupported array features include `\multicolumn`, `@{text}`, `!{…}`, `>{…}`, `<{…}`, and column types `p{…}`, `m{…}`, `b{…}`, `w{…}{…}`.
+
 These are rejected with an error message (“Unsupported command: …” or “Unsupported environment: …”) unless noted.
 
-- **Environments**: `array`, `multline`, `eqnarray`, and any environment not listed above.
+- **Environments**: `multline`, `eqnarray`, and any environment not listed above.
 - **Commands**: `\mathop`, and any command not listed above. `\ref` and `\eqref` are supported only in body text
   (see References), not inside math. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
   (“This symbol or command is not allowed here.”).

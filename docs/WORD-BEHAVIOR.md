@@ -157,3 +157,15 @@ Checked through the object model with `tools/Test-StoryConversions.ps1` and one-
 | `SEQ` fields in footnotes, endnotes, comments, text boxes | Counted per story, independently of the main text (`(1)` again) | Automatic numbers are refused outside the main text | 2026-12-12, 20261212-story-support |
 | `SEQ` fields in headers and footers | Result "エラー! メイン文書しかありません。" (main document only) | Same | 2026-12-12, 20261212-story-support |
 | Bookmarks in footnotes, text boxes, headers, comments | Listed by `Document.Bookmarks` (`Exists`); `REF` in the main text shows them | `\tag{…}\label{…}` works in every story, and duplicate labels are found across stories | 2026-12-12, 20261212-story-support |
+
+## Array and matrix layout
+
+Findings from the 2026-12-12 Word probe, recorded for task `20261212-array-environment`:
+
+- `m:m` without `cGp` has a 1em column gap, matching LaTeX's two `\arraycolsep` spaces (10pt in a 10pt document).
+- `mcs` / `mc` / `mcPr` with `count` and `mcJc` (`left`, `center`, `right`) aligns groups of columns. Uncovered columns are centered.
+- `mPr baseJc=top` puts the first row on the surrounding baseline; `bottom` puts the last row there, in display and inline math. `bot` renders like `bottom` but is dropped on save; `center` is also dropped because it is the default.
+- A row with fewer `m:e` elements is aligned to the last columns: Word supplies missing cells at the start. Explicit trailing empty cells preserve LaTeX column placement.
+- U+2002 EN SPACE runs immediately before and after the matrix inside a delimiter supply LaTeX's outer array padding, including inside `\left( … \right)`.
+- Measured `cGpRule` gaps: absent or `0`, 1em; `1`, 1.5em; `2`, 2em; `3`, absolute `cGp` in twips; `4`, `cGp` in units of 0.5em.
+- Word inserts a 255-column matrix (`mcPr count=255`) but refuses a 256-column matrix.

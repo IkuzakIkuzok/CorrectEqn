@@ -131,6 +131,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 if (approximations.Any(existing => existing.Command == Command)) continue;
                 var suffix = Command switch
                 {
+                    @"\hline" or @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" => "",
                     @"\\" => "[\u2026]",
                     @"\sfrac" => "[\u2026]{a}[\u2026]{b}",
                     @"\nicefrac" => "[\u2026]{a}{b}",
@@ -140,6 +141,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 };
                 var replacement = Command switch
                 {
+                    @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" => @"\begin{array}{cc}",
                     @"\\" => Command,
                     @"\sfrac" or @"\nicefrac" => Command + "{a}{b}",
                     @"\overbracket" or @"\underbracket" or @"\mathrlap" => Command + "{x}",
@@ -1142,7 +1144,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         if (!LatexSymbols.Environments.Contains(name)) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
         if (this.mode == MathMode.Inline && LatexSymbols.DisplayEnvironments.Contains(name)) throw Error(LatexErrorKind.MisplacedToken, position);
         string? baseJc = null;
-        if (name is "aligned" or "gathered")
+        if (name is "aligned" or "gathered" or "array")
         {
             var option = RawOptionalArgument(@"\begin")?.Trim();
             baseJc = option switch
@@ -1153,10 +1155,11 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 _ => throw Error(LatexErrorKind.UnsupportedEnvironment, position, name + "[" + option + "]"),
             };
         }
+        var columns = name == "array" ? ArrayColumns(position) : null;
         var savedStyle = this.style;
         var smallScope = name == "smallmatrix" ? StartStyle(MathStyle.S, @"\begin{smallmatrix}", position) : null;
         if (smallScope is null) this.fixedStyles++;
-        var matrix = name == "cases" || name.EndsWith("matrix", StringComparison.Ordinal);
+        var matrix = name is "cases" or "array" || name.EndsWith("matrix", StringComparison.Ordinal);
         var equation = name is "equation" or "equation*";
         var alignment = name is "align" or "align*" or "aligned" or "split";
         var automatic = name is "equation" or "align" or "gather";
@@ -1166,6 +1169,11 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var matrixRows = new List<XElement>();
         while (true)
         {
+            if (name == "array")
+            {
+                ArrayRules();
+                if (Peek() == @"\end" && matrixRows.Count > 0) break;
+            }
             var row = new Row { Automatic = automatic };
             if (ownsRow) this.numberingRow = row;
             var cells = new List<XElement>();
@@ -1176,6 +1184,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 if (matrix) cells.Add(E("e", content));
                 else row.Content.AddRange(content);
                 if (!matrix || Peek() != "&") break;
+                if (columns is not null && cells.Count >= columns.Alignments.Count)
+                    throw Error(LatexErrorKind.MisplacedToken);
                 Take();
             }
             rows.Add(row);
@@ -1191,7 +1201,27 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         if (matrix)
         {
             if (name == "cases") return [Cases(matrixRows)];
+            var width = columns?.Alignments.Count ?? matrixRows.Max(row => row.Elements(M + "e").Count());
+            foreach (var row in matrixRows)
+                while (row.Elements(M + "e").Count() < width) row.Add(E("e"));
             var result = E("m", matrixRows);
+            if (columns is not null)
+            {
+                var groups = E("mcs");
+                for (var i = 0; i < width;)
+                {
+                    var start = i++;
+                    while (i < width && columns.Alignments[i] == columns.Alignments[start]) i++;
+                    groups.Add(E("mc", E("mcPr", Val("count", (i - start).ToString(System.Globalization.CultureInfo.InvariantCulture)),
+                        Val("mcJc", columns.Alignments[start]))));
+                }
+                result.AddFirst(E("mPr", baseJc is null ? null : Val("baseJc", baseJc), groups));
+                var content = new List<XElement>();
+                if (!columns.Left) content.Add(Run("\u2002")); // EN SPACE
+                content.Add(result);
+                if (!columns.Right) content.Add(Run("\u2002")); // EN SPACE
+                return content;
+            }
             if (smallScope is not null)
             {
                 FinishStyle(smallScope, smallMatrix: true);
@@ -1209,6 +1239,111 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         }
         if (equation && !rows.Any(Numbered)) return rows[0].Content;
         return [EquationArray(rows, baseJc)];
+    }
+
+    private sealed class ArraySpecification
+    {
+        internal readonly List<string> Alignments = [];
+        internal bool Left, Right;
+    }
+
+    private ArraySpecification ArrayColumns(int position)
+    {
+        var raw = RawGroup(@"\begin");
+        var offset = 0;
+        LatexConversionException Invalid() => Error(LatexErrorKind.UnsupportedEnvironment, position, "array{" + raw + "}");
+        void Space() { while (offset < raw.Length && char.IsWhiteSpace(raw[offset])) offset++; }
+        string Group()
+        {
+            Space();
+            if (offset == raw.Length || raw[offset++] != '{') throw Invalid();
+            var start = offset;
+            var depth = 1;
+            while (offset < raw.Length)
+            {
+                var c = raw[offset++];
+                if (c == '{') depth++;
+                if (c == '}' && --depth == 0) return raw.Substring(start, offset - start - 1);
+            }
+            throw Invalid();
+        }
+        // Each sequence is bounded by 255 columns; repeated non-column markers are collapsed.
+        List<char> Read(bool nested)
+        {
+            var items = new List<char>();
+            var count = 0;
+            void Append(char item)
+            {
+                if (item is 'l' or 'c' or 'r')
+                {
+                    if (++count > 255) throw Invalid();
+                }
+                else if (items.Count > 0 && items[items.Count - 1] == item) return;
+                items.Add(item);
+            }
+            while (true)
+            {
+                Space();
+                if (offset == raw.Length) { if (nested) throw Invalid(); return items; }
+                var item = raw[offset++];
+                if (item == '}' && nested) return items;
+                if (item is 'l' or 'c' or 'r' or '|') Append(item);
+                else if (item == '@')
+                {
+                    if (!string.IsNullOrWhiteSpace(Group())) throw Invalid();
+                    Append('@');
+                }
+                else if (item == '*')
+                {
+                    var number = Group();
+                    var repeat = 0;
+                    if (number.Length == 0) throw Invalid();
+                    foreach (var digit in number)
+                    {
+                        if (digit is < '0' or > '9') throw Invalid();
+                        repeat = Math.Min(256, (repeat * 10) + digit - '0');
+                    }
+                    if (repeat == 0) throw Invalid();
+                    Space();
+                    if (offset == raw.Length || raw[offset++] != '{') throw Invalid();
+                    var part = Read(true);
+                    var partColumns = part.Count(c => c is 'l' or 'c' or 'r');
+                    if (count + (partColumns * repeat) > 255) throw Invalid();
+                    for (var i = 0; i < (partColumns == 0 ? 1 : repeat); i++)
+                        foreach (var c in part) Append(c);
+                }
+                else throw Invalid();
+            }
+        }
+        var tokens = Read(false);
+        var result = new ArraySpecification();
+        var lastColumn = tokens.FindLastIndex(c => c is 'l' or 'c' or 'r');
+        if (lastColumn < 0) throw Invalid();
+        for (var i = 0; i < tokens.Count; i++)
+        {
+            var token = tokens[i];
+            if (token is 'l' or 'c' or 'r') result.Alignments.Add(token == 'l' ? "left" : token == 'r' ? "right" : "center");
+            else if (token == '@' && result.Alignments.Count == 0) result.Left = true;
+            else if (token == '@' && i > lastColumn) result.Right = true;
+            else
+            {
+                if (approximations is null) throw Invalid();
+                this.parserApproximations.Add((position, token == '|' ? @"\begin{array}{c|c}" : @"\begin{array}{c@{}c}"));
+            }
+        }
+        return result;
+    }
+
+    private void ArrayRules()
+    {
+        while (Peek() is @"\hline" or @"\cline")
+        {
+            var position = this.index;
+            var token = Take();
+            if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
+            if (token == @"\cline") RawGroup(token);
+            this.parserApproximations.Add((position, token));
+        }
     }
 
     private void RowBreak()
