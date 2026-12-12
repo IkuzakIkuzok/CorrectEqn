@@ -138,7 +138,7 @@ the window shows `UnexpectedError` + the exception message (as the window does t
 | `NoLabel` | (ラベルなし) | (no label) |
 | `AddLabelButton` | ラベルを付ける... | Add Label... |
 | `AddLabelTitle` | CorrectEqn - ラベルの追加 | CorrectEqn - Add Label |
-| `AddLabelPrompt` ({0}: the row's `Number`) | 式({0})にラベルを付けます。⏎ラベル: | Adds a label to equation ({0}).⏎Label: |
+| `AddLabelPrompt` ({0}: the row's `Number`) | 式({0})にラベルを付けます。⏎ラベル: | Add a label to equation ({0}).⏎Label: |
 | `Ok` | OK | OK |
 | `Cancel` | キャンセル | Cancel |
 | `LabelUndoEntry` | ラベルを付ける | Add Label |

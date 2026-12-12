@@ -189,7 +189,7 @@ internal abstract class UiStrings
         internal override string NoLabel => "(no label)";
         internal override string AddLabelButton => "Add Label...";
         internal override string AddLabelTitle => "CorrectEqn - Add Label";
-        internal override string AddLabelPrompt => "Adds a label to equation ({0}).\nLabel:";
+        internal override string AddLabelPrompt => "Add a label to equation ({0}).\nLabel:";
         internal override string Ok => "OK";
         internal override string Cancel => "Cancel";
         internal override string LabelUndoEntry => "Add Label";
