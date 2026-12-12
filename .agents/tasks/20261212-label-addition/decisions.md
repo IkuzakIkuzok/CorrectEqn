@@ -1,3 +1,5 @@
 - [Codex] Walk document positions to locate the last `#` (avoids field-code/text-index mismatch).
 - [Codex] Use a compact modal dialog and widen the Labels window (accommodates the additional button).
 - [Codex] Log unexpected add-dialog exceptions through conditional `DebugLog.Exception` (preserves Release logging rules).
+- [Claude] Fixed the build: interop property `OMathEqArray.E` (not `e`), rows iterated by index (`OMathArgs` has no enumerator), `#nullable enable` as in UpdateCommand.cs.
+- [Claude] Plain string literals for the new strings without backslashes, as the existing strings.

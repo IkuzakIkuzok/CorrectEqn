@@ -216,9 +216,10 @@ $cases = [ordered]@{
         Convert-Paragraph $doc.Paragraphs.Item(2).Range
         $end = $doc.Content.End - 1
         $null = $doc.Footnotes.Add($doc.Range($end, $end))
-        $doc.Footnotes.Item(1).Range.Text = '\[ f \tag{F}\label{eq:f} \]'
+        # Not the note's first paragraph: a display equation there is refused (it holds the note's reference mark).
+        $doc.Footnotes.Item(1).Range.Text = "intro`r\[ f \tag{F}\label{eq:f} \]"
         $note = $doc.Footnotes.Item(1).Range
-        Convert-Paragraph $note.Paragraphs.Item(1).Range
+        Convert-Paragraph $note.Paragraphs.Item(2).Range
         $before = Get-Snapshot $doc
         $rows = Get-Rows $doc.Paragraphs.Item(2).Range
         $long = 'a' * 37
@@ -234,7 +235,8 @@ $cases = [ordered]@{
     Stories = {
         foreach ($kind in 'Footnote', 'Endnote', 'TextBox', 'Header', 'Footer') {
             $doc = New-Document @('Body text.', 'see \eqref{eq:t} here', 'end')
-            $text = '\[ y \tag{A} \]'
+            # The equation in the second paragraph: in a note's first paragraph a display equation is refused.
+            $text = "intro`r\[ y \tag{A} \]"
             $end = $doc.Paragraphs.Item(1).Range.End - 1
             $storyType = 0
             switch ($kind) {
@@ -245,7 +247,7 @@ $cases = [ordered]@{
                 'Footer' { $doc.Sections.Item(1).Footers.Item(1).Range.Text = $text; $story = $doc.Sections.Item(1).Footers.Item(1).Range; $storyType = 9 }
             }
             try {
-                Convert-Paragraph $story.Paragraphs.Item(1).Range
+                Convert-Paragraph $story.Paragraphs.Item(2).Range
                 $whole = $story.Duplicate; $null = $whole.Expand(6) # wdStory
                 $rows = Get-Rows $whole
                 Test-Equal $rows.Count 1 "${kind}: rows"

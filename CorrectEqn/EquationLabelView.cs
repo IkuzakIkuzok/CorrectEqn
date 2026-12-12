@@ -1,3 +1,4 @@
+#nullable enable
 using CorrectEqn.Core;
 using System;
 using System.Collections.Generic;
@@ -26,8 +27,11 @@ internal static class EquationLabelView
             if (equation.Functions.Count != 1) continue;
             var function = equation.Functions[1];
             if (function.Type != Word.WdOMathFunctionType.wdOMathFunctionEqArray) continue;
-            foreach (Word.OMath row in function.EqArray.e)
+            // OMathArgs has no enumerator in the interop assembly.
+            var arguments = function.EqArray.E;
+            for (var index = 1; index <= arguments.Count; index++)
             {
+                var row = arguments.Item(index);
                 var rowRange = row.Range;
                 var number = rowRange.Duplicate;
                 var start = -1;

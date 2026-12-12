@@ -100,15 +100,15 @@ internal abstract class UiStrings
 
     private sealed class Japanese : UiStrings
     {
-        internal override string NoLabel => @"(ラベルなし)";
-        internal override string AddLabelButton => @"ラベルを付ける...";
-        internal override string AddLabelPrompt => @"ラベル:";
-        internal override string Ok => @"OK";
-        internal override string Cancel => @"キャンセル";
-        internal override string LabelUndoEntry => @"ラベルを付ける";
-        internal override string EmptyLabel => @"ラベルを入力してください。";
+        internal override string NoLabel => "(ラベルなし)";
+        internal override string AddLabelButton => "ラベルを付ける...";
+        internal override string AddLabelPrompt => "ラベル:";
+        internal override string Ok => "OK";
+        internal override string Cancel => "キャンセル";
+        internal override string LabelUndoEntry => "ラベルを付ける";
+        internal override string EmptyLabel => "ラベルを入力してください。";
         internal override string LabelNotReferable => @"このラベルは \ref{{…}} で参照できません: {0}";
-        internal override string LabelInComment => @"コメント内の数式にはラベルを付けられません。";
+        internal override string LabelInComment => "コメント内の数式にはラベルを付けられません。";
         internal override string UpdateLabel => "更新の確認";
         internal override string UpdateScreenTip => "GitHub で新しいバージョンを確認します";
         internal override string UpdateNotInstalled => "この CorrectEqn は install.cmd でインストールされていないため、自動更新できません。";
@@ -184,15 +184,15 @@ internal abstract class UiStrings
 
     private sealed class English : UiStrings
     {
-        internal override string NoLabel => @"(no label)";
-        internal override string AddLabelButton => @"Add Label...";
-        internal override string AddLabelPrompt => @"Label:";
-        internal override string Ok => @"OK";
-        internal override string Cancel => @"Cancel";
-        internal override string LabelUndoEntry => @"Add Label";
-        internal override string EmptyLabel => @"Enter a label.";
+        internal override string NoLabel => "(no label)";
+        internal override string AddLabelButton => "Add Label...";
+        internal override string AddLabelPrompt => "Label:";
+        internal override string Ok => "OK";
+        internal override string Cancel => "Cancel";
+        internal override string LabelUndoEntry => "Add Label";
+        internal override string EmptyLabel => "Enter a label.";
         internal override string LabelNotReferable => @"This label cannot be referenced with \ref{{…}}: {0}";
-        internal override string LabelInComment => @"Labels cannot be added to equations in comments.";
+        internal override string LabelInComment => "Labels cannot be added to equations in comments.";
         internal override string UpdateLabel => "Check for Updates";
         internal override string UpdateScreenTip => "Checks GitHub for a newer version";
         internal override string UpdateNotInstalled => "This copy of CorrectEqn was not installed with install.cmd, so it cannot update itself.";

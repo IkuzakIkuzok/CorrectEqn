@@ -66,7 +66,8 @@ to see each numbered row and its decoded label, such as `(2)  eq:energy`, in doc
 Rows without a label appear as `(2)  (no label)`. Select one and press **Add Label...** (also Enter or
 double-click) to add a label, using the same rules as `\label`; one undo removes it.
 Select a labeled row and press **Copy \eqref** (also Enter or double-click) or **Copy \ref** to copy the reference
-and close the window. **Close** or Esc copies nothing. Only **Add Label...** changes the document; the selection never changes.
+and close the window. **Close** or Esc copies nothing.
+Only **Add Label...** changes the document; the selection never changes.
 A number in parentheses is labeled inside the parentheses, as for `\tag{…}`. For an equation converted
 with `\tag*{(A)}`, `\ref` to the added label therefore shows `A`.
 

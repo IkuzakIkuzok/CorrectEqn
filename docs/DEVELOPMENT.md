@@ -174,8 +174,8 @@ built add-in's registration), and uninstall the release before building again.
 - `CorrectEqn.Core` must not reference Office or VSTO assemblies. All LaTeX knowledge lives in Core; the add-in only
   handles the selection, insertion, undo, field update, and messages.
 - The add-in writes nothing to the document except the converted equation, reference fields, label bookmarks
-  added from the Labels window, and updated results of CorrectEqn's own fields. It updates only main-text `wdFieldSequence` fields with code exactly
-  ` SEQ Equation \* ARABIC ` inside math zones, then `wdFieldRef` fields in every story (each `StoryRanges` entry
+  added from the Labels window, and updated results of CorrectEqn's own fields. It updates only main-text
+  `wdFieldSequence` fields with code exactly ` SEQ Equation \* ARABIC ` inside math zones, then `wdFieldRef` fields in every story (each `StoryRanges` entry
   and its `NextStoryRange` chain) with code exactly ` REF <name> \h \* CHARFORMAT ` whose name
   `EquationLabels.LabelOf` recognizes. Caption fields outside math and all other fields are left unchanged.
 - Conversion positions, inserted ranges, rollback selections, story lengths and paragraph counts must come from
