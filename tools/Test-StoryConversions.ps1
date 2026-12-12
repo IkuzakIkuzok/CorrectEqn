@@ -7,8 +7,8 @@ expected results of spec 20261212-story-support (section 7).
 For each story (main text, footnote, endnote, text box, header, footer, comment, and variants with a sibling story
 of the same type) and each case (inline, display, numbered, reference, error), builds a new document in a hidden
 Word, converts with the add-in's real code (tools/ConversionHarness.ps1), and prints one block per case: messages
-shown, the story text before and after, every other story that changed, the equations, the selection, and whether
-one undo restores every story. Each deviation from the expected result is printed as a FAIL line; the last line
+shown, the story text before and after, every other story that changed, the equations, the selection, whether
+one undo restores every story, and whether the result survives saving as .docx and reopening. Each deviation from the expected result is printed as a FAIL line; the last line
 counts them, and the exit code is 1 when there is any.
 Word must not be running. Message boxes the add-in shows are answered automatically and may flash on screen.
 
@@ -59,6 +59,13 @@ $cases = [ordered]@{
     # Then a new numbered equation before eq:m in the main text: the story's reference must follow to (2).
     ReferenceRenumbered = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'First'; Expect = 'Reference'; Renumber = $true }
     Error           = @{ Lines = @('see $\foo$ here'); Target = '$\foo$'; Expect = 'Refused:Unsupported command' }
+    # At the end of the story's last paragraph: in a footnote or endnote, InsertXML there put the result outside the
+    # note, and it was lost on saving (spec E11).
+    TaggedLast      = @{ Lines = @('intro', '\[ y \tag{A}\label{eq:t} \]'); Target = '\[ y \tag{A}\label{eq:t} \]'; Expect = 'DisplayAdded'; MainReference = '\eqref{eq:t}'; MainReferenceShows = '(' + [char]::ConvertFromUtf32(0x1D434) + ')' }
+    ReferenceAtEnd  = @{ Lines = @('see \eqref{eq:m}'); Target = '\eqref{eq:m}'; MainEquation = 'First'; Expect = 'Reference'; AtEnd = $true }
+    ErrorAtEnd      = @{ Lines = @('see $\foo$'); Target = '$\foo$'; Expect = 'Refused:Unsupported command' }
+    # The harness answers No to the approximation question.
+    ApproxDeclinedAtEnd = @{ Lines = @('see $a\shortmid b$'); Target = '$a\shortmid b$'; Expect = 'Refused:answered No' }
 }
 if (-not $Case) { $Case = @($cases.Keys) }
 
@@ -77,8 +84,9 @@ function New-StoryDocument([string]$kind, [string[]]$lines, [string]$mainEquatio
         'Last' { @($script:longBody, $script:mainEquation) }
         default { @($script:body) }
     }
-    if ($kind -eq 'Main') { $main = @($main) + $lines }
+    # The reference goes before the case's lines, so that the case's last line stays the last paragraph.
     if ($mainReference) { $main = @($main) + "see $mainReference here" }
+    if ($kind -eq 'Main') { $main = @($main) + $lines }
     $doc.Content.Text = $main -join "`r"
     if ($mainEquation) {
         $first = $doc.Paragraphs.Item($(if ($mainEquation -eq 'Last') { 2 } else { 1 })).Range
@@ -196,6 +204,73 @@ function Compare-Stories($before, $after) {
     return $changed
 }
 
+# Compares the content of two story snapshots of different documents: per story type, the texts of its non-empty
+# instances in sorted order. Saving and reopening adds or drops empty stories (separators, empty headers) and can
+# reorder text boxes; neither is a change of content.
+function Compare-Contents($before, $after) {
+    $changed = @()
+    $types = @($before.Keys) + @($after.Keys) | ForEach-Object { $_.Split('.')[0] } | Sort-Object -Unique
+    foreach ($type in $types) {
+        $old = Get-TypeContent $before $type
+        $new = Get-TypeContent $after $type
+        if ($old -ne $new) { $changed += "story type $type [$(Format-StoryText $old)] -> [$(Format-StoryText $new)]" }
+    }
+    return $changed
+}
+
+# The texts of a story type's instances that hold more than control characters and spaces (separator stories hold
+# only control characters), sorted and joined.
+function Get-TypeContent($snapshot, [string]$type) {
+    $texts = @($snapshot.Keys | Where-Object { $_.Split('.')[0] -eq $type } | ForEach-Object { [string]$snapshot[$_] } |
+            Where-Object { ($_ -replace '[\x00-\x20]', '') -ne '' } | Sort-Object)
+    return ($texts -join ' || ')
+}
+
+# CorrectEqn's reference fields in every story: code and result.
+function Get-References($doc) {
+    $result = @()
+    foreach ($story in $doc.StoryRanges) {
+        $current = $story
+        while ($null -ne $current) {
+            foreach ($field in $current.Fields) { if ($field.Type -eq 3) { $result += "$($field.Code.Text)=$($field.Result.Text)" } }
+            $current = $current.NextStoryRange
+        }
+    }
+    return ($result -join ' | ')
+}
+
+# Saves the document as .docx, opens a copy, and returns what differs (spec A13): story texts, the equations of the
+# converted note and its sibling, bookmarks, reference fields.
+function Test-Persisted($doc, [string]$kind) {
+    $stories = Get-AllStories $doc
+    $bookmarks = @($doc.Bookmarks | ForEach-Object { $_.Name }) -join ','
+    $references = Get-References $doc
+    $equations = (Get-StoryRange $doc $kind).OMaths.Count
+    $saved = Join-Path $script:persistFolder 'case.docx'
+    $copy = Join-Path $script:persistFolder 'copy.docx'
+    $doc.SaveAs2([string]$saved, 16) # wdFormatXMLDocument
+    Copy-Item $saved $copy -Force
+    $reopened = $script:HarnessWord.Documents.Open([string]$copy)
+    $lost = @()
+    try {
+        foreach ($change in (Compare-Contents $stories (Get-AllStories $reopened))) { $lost += "after reopening: $change" }
+        if ((@($reopened.Bookmarks | ForEach-Object { $_.Name }) -join ',') -ne $bookmarks) { $lost += 'after reopening: bookmarks differ' }
+        if ((Get-References $reopened) -ne $references) { $lost += "after reopening: reference fields differ [$(Get-References $reopened)] vs [$references]" }
+        # Not $notes = $(if ...): the subexpression would enumerate the collection.
+        $notes = $null
+        if ($kind -like 'Footnote*') { $notes = $reopened.Footnotes }
+        elseif ($kind -like 'Endnote*') { $notes = $reopened.Endnotes }
+        if ($null -ne $notes) {
+            # Each note's own range is reliable in a freshly opened document.
+            $inNote = $notes.Item(1).Range.OMaths.Count
+            if ($inNote -ne $equations) { $lost += "after reopening: $inNote equations in the converted note, expected $equations" }
+            if ($notes.Count -ge 2 -and $notes.Item(2).Range.OMaths.Count -ne 0) { $lost += 'after reopening: an equation is in the sibling note' }
+        }
+    }
+    finally { $reopened.Close([ref]0) }
+    return $lost
+}
+
 function Get-Equations($story) {
     $items = @()
     $count = $story.OMaths.Count
@@ -209,6 +284,8 @@ function Get-Equations($story) {
 
 if (-not $Story) { $Story = $allKinds }
 $caseCount = 0
+$persistFolder = Join-Path ([IO.Path]::GetTempPath()) 'CorrectEqnStoryCheck'
+$null = New-Item -ItemType Directory -Force $persistFolder
 $failedCases = @()
 Start-ConversionHarness -Configuration $Configuration
 try {
@@ -218,7 +295,8 @@ try {
             Write-Output "== $kind / $name"
             $expect = $spec.Expect
             if ($kind -ne 'Main' -and $spec.ExpectOutside) { $expect = $spec.ExpectOutside }
-            if ($kind -match '^(Footnote|Endnote|Comment)' -and $spec.ExpectInNotes) { $expect = $spec.ExpectInNotes }
+            if ($kind -match '^(Footnote|Endnote)' -and $spec.ExpectInNotes) { $expect = $spec.ExpectInNotes }
+            if ($kind -like 'Comment*') { $expect = 'Refused:Conversion is not available in comments' }
             $failures = @()
             $doc = New-StoryDocument $kind $spec.Lines ([string]$spec.MainEquation) ([string]$spec.MainReference)
             try {
@@ -305,10 +383,17 @@ try {
                             if ($name -eq 'Tagged' -and -not $math.Range.Text.Contains('(')) { $failures += 'tag missing' }
                         }
                         'Reference' {
-                            $here = $container.Duplicate
-                            if (-not $here.Find.Execute(' here')) { $failures += 'text after the reference missing' }
-                            elseif ($caret -ne $here.Start) { $failures += "caret $caret, expected $($here.Start) (right after the reference)" }
-                            if (-not $container.Text.Contains('see (1) here')) { $failures += 'reference does not show (1)' }
+                            if ($spec.AtEnd) {
+                                $paragraphEnd = $selection.Paragraphs.Item(1).Range.End - 1
+                                if ($caret -ne $paragraphEnd) { $failures += "caret $caret, expected $paragraphEnd (end of the paragraph, after the reference)" }
+                                if (-not $container.Text.Contains('see (1)')) { $failures += 'reference does not show (1)' }
+                            }
+                            else {
+                                $here = $container.Duplicate
+                                if (-not $here.Find.Execute(' here')) { $failures += 'text after the reference missing' }
+                                elseif ($caret -ne $here.Start) { $failures += "caret $caret, expected $($here.Start) (right after the reference)" }
+                                if (-not $container.Text.Contains('see (1) here')) { $failures += 'reference does not show (1)' }
+                            }
                             $references = @($container.Fields | Where-Object { $_.Type -eq 3 }).Count # wdFieldRef
                             if ($references -ne 1) { $failures += "REF fields: $references, expected 1" }
                         }
@@ -345,9 +430,17 @@ try {
                         if ($followUp -or -not $container.Text.Contains('see (2) here')) { $failures += 'reference not updated to (2)' }
                     }
                 }
+                if ($expect -notlike 'Refused:*') {
+                    $lost = @(Test-Persisted $doc $kind)
+                    Write-Output "  reopened:     $(if ($lost) { 'differs' } else { 'same' })"
+                    $failures += $lost
+                }
             }
             catch { $failures += "HARNESS ERROR: $($_.Exception.Message)" }
-            finally { $doc.Close([ref]0) }
+            finally {
+                $doc.Close([ref]0)
+                Remove-Item (Join-Path $persistFolder '*.docx') -ErrorAction SilentlyContinue
+            }
             Write-Output "  expected:     $expect"
             foreach ($failure in $failures) { Write-Output "  FAIL: $failure" }
             $script:caseCount++
