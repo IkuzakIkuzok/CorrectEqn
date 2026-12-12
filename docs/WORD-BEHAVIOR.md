@@ -95,3 +95,18 @@ Checked through the object model (`Bookmarks`, `Fields`, `Range.InsertXML`) in a
 | `REF <name> \h \* CHARFORMAT` to the same bookmark | Plain text (`OMaths.Count` = 0) for numbers and tags, before and after renumbering and after `Document.Fields.Update()`; formatted like the field code's first character (font, bold, color of the replaced reference text) | CorrectEqn's reference fields use this switch | 2026-12-11, 20261211-equation-references |
 | `Range.Font = …` on a collapsed range | Fails with E_INVALIDARG ("value does not fall within the expected range") | Keep formatting by replacing text with a placeholder character instead of copying fonts | 2026-12-11, 20261211-equation-references |
 | `Fields.Add(range, wdFieldEmpty, "REF x \h", false)` | Code becomes ` REF x \h ` (Word adds one space on each side) | Pass the code without the outer spaces | 2026-12-11, 20261211-equation-references |
+
+## Stories other than the main text
+
+Checked through the object model with `tools/Test-StoryConversions.ps1` and one-off probes in a separate Word instance.
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| `Document.Range(start, end)`, `Document.Paragraphs`, `Document.Fields` | Always the main text, whatever story the selection is in | A position from a footnote, header etc. used there addresses the main text: build ranges from the converted range (`Duplicate` + `SetRange`) | 2026-12-12, 20261212-story-support |
+| `Document.StoryRanges[type]` | The first story of that type only; the second text box, a later section's header/footer or the first-page header are reached through `NextStoryRange` | Measure the converted range's own story with `Expand(wdStory)`; to visit every story, follow each `NextStoryRange` chain | 2026-12-12, 20261212-story-support |
+| All footnotes (endnotes, comments) of a document | One story; `Paragraph.Next()` at the end of one note returns the first paragraph of the next | "The next paragraph" must be limited to the same note or comment | 2026-12-12, 20261212-story-support |
+| `Footnote.Range` / `Comment.Range` right after `InsertXML` at the end of the first of two notes | Wrong: footnote 1 reported as 2-7 without its equation, footnote 2 as 9-30 including it | Decide note membership before the edit | 2026-12-12, 20261212-story-support |
+| `InsertParagraphAfter` on the last paragraph of a comment followed by another comment (also on a range of just its paragraph mark) | Nothing is added, no error | `InsertBefore("\r")` at the paragraph's `End - 1` (or `Selection.TypeParagraph`) adds the paragraph; the display equation stays display | 2026-12-12, 20261212-story-support |
+| `SEQ` fields in footnotes, endnotes, comments, text boxes | Counted per story, independently of the main text (`(1)` again) | Automatic numbers are refused outside the main text | 2026-12-12, 20261212-story-support |
+| `SEQ` fields in headers and footers | Result "エラー! メイン文書しかありません。" (main document only) | Same | 2026-12-12, 20261212-story-support |
+| Bookmarks in footnotes, text boxes, headers, comments | Listed by `Document.Bookmarks` (`Exists`); `REF` in the main text shows them | `\tag{…}\label{…}` works in every story, and duplicate labels are found across stories | 2026-12-12, 20261212-story-support |
