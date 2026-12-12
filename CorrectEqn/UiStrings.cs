@@ -75,7 +75,6 @@ internal abstract class UiStrings
     internal abstract string ApproximationStyleSizeOnly { get; }
     internal abstract string ApproximationStyleSizePartly { get; }
     internal abstract string ApproximationStyleNotApplied { get; }
-
     internal abstract string ApproximationColor { get; }
     internal abstract string ApproximationQuestion { get; }
     internal abstract string MacroCannotOpen { get; }

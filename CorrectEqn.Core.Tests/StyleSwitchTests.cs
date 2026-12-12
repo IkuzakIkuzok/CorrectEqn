@@ -70,6 +70,9 @@ public sealed class StyleSwitchTests
     [InlineData(@"x_{y_{\textstyle}}", "x_{y_{}}", MathMode.Inline)]
     [InlineData(@"1\textstyle2", "12", MathMode.Inline)]
     [InlineData(@"1\displaystyle2", "12", MathMode.Inline)]
+    [InlineData(@"\sum_i\displaystyle a", @"\sum_i a", MathMode.Display)]
+    [InlineData(@"\sin\textstyle x", @"\sin x", MathMode.Inline)]
+    [InlineData(@"\lim_{n}\textstyle\color{red}x", @"\lim_{n}\color{red}x", MathMode.Inline)]
     public void ExactEquivalents(string source, string expected, MathMode mode)
     {
         Equal(Convert(expected, mode), Convert(source, mode));

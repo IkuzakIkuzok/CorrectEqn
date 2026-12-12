@@ -1062,7 +1062,9 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     private bool OperandEnd()
     {
         var token = Peek();
-        return StyleCommand(token) is not null || token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle" or @"\tag" or @"\notag" or @"\nonumber"
+        // A switch that changes the style ends the operand; a no-op switch stays inside it.
+        if (StyleCommand(token) is MathStyle target) return target != this.style;
+        return token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle" or @"\tag" or @"\notag" or @"\nonumber"
             or "+" or "-" or "−" or "=" or "<" or ">" or "]"
             || (PeekCommand() is string command && LatexSymbols.Relations.Contains(command))
             || (token.Length == 1 && LatexSymbols.RelationCharacters.Contains(token[0]));
@@ -1090,7 +1092,11 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             sub = null;
         }
         names = ApplyScripts(names, sub, sup);
-        while (Peek() == @"\color") ColorDeclaration();
+        while (Peek() == @"\color" || StyleCommand(Peek()) == this.style)
+        {
+            if (Peek() == @"\color") ColorDeclaration();
+            else Take();
+        }
         return E("func", E("fName", names), E("e", OperandEnd() ? [] : Atom()));
     }
 
