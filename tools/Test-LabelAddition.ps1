@@ -1,0 +1,338 @@
+<#
+.SYNOPSIS
+Checks adding a label to a converted numbered equation (spec 20261212-label-addition, section 7, A2-A11) with the
+built add-in in a hidden Word.
+
+.DESCRIPTION
+Builds documents, converts LaTeX with the add-in's real code (tools/ConversionHarness.ps1), and calls the add-in's
+EquationLabelView.ReadRows and EquationLabelView.AddLabel by reflection, as the Labels window does. Prints one block
+per case with a FAIL line for each deviation from the expected result; the last line counts the failed cases, and
+the exit code is 1 when there is any.
+Word must not be running. Message boxes the add-in shows are answered automatically and may flash on screen.
+
+.EXAMPLE
+powershell -ExecutionPolicy Bypass -File tools/Test-LabelAddition.ps1 -Configuration Debug
+powershell -ExecutionPolicy Bypass -File tools/Test-LabelAddition.ps1 -Case Tags,Stories
+#>
+param(
+    [ValidateSet('Debug', 'Release')][string]$Configuration = 'Release',
+    [string[]]$Case = @()
+)
+
+. (Join-Path $PSScriptRoot 'ConversionHarness.ps1')
+
+# Math italic letters as the converter writes tag text. Code points: Windows PowerShell 5.1 reads a script without a
+# BOM as ANSI.
+function Get-Italic([char]$letter) { [char]::ConvertFromUtf32(0x1D434 + [int]$letter - [int][char]'A') }
+
+$flags = [Reflection.BindingFlags]'NonPublic,Public,Static,Instance'
+
+function Get-RowValue($row, [string]$name) { $row.GetType().GetProperty($name, $script:flags).GetValue($row) }
+
+# The add-in's numbered rows of the equations in the range, as plain objects.
+function Get-Rows($range) {
+    $rows = $script:ReadRows.Invoke($null, [object[]]@($range))
+    $result = @()
+    foreach ($row in $rows) {
+        $number = Get-RowValue $row 'NumberRange'
+        $result += [pscustomobject]@{
+            Row = $row; Number = [string](Get-RowValue $row 'Number'); Label = Get-RowValue $row 'Label'
+            Start = $number.Start; End = $number.End; StoryType = $number.StoryType
+        }
+    }
+    return , $result
+}
+
+function Add-Label($row, [string]$label) {
+    $result = $script:AddLabel.Invoke($null, [object[]]@($script:HarnessWord.psobject.BaseObject, $row.Row, $label))
+    return $result
+}
+
+# Converts the whole paragraph (without its mark) of the given range's first paragraph.
+function Convert-Paragraph($paragraph) {
+    $range = $paragraph.Duplicate
+    $range.SetRange($paragraph.Start, $paragraph.End - 1)
+    $messages = Invoke-Conversion $range
+    if ($messages) { throw "Conversion messages: $($messages -join ' | ')" }
+}
+
+# Converts the first occurrence of the text in the range's story.
+function Convert-Text($story, [string]$text) {
+    $range = $story.Duplicate
+    if (-not $range.Find.Execute($text.Replace('^', '^^'))) { throw "Not found: $text" }
+    $messages = Invoke-Conversion $range
+    if ($messages) { throw "Conversion messages for ${text}: $($messages -join ' | ')" }
+}
+
+function New-Document([string[]]$lines) {
+    $doc = $script:HarnessWord.Documents.Add()
+    $doc.ActiveWindow.View.Type = 3 # print layout, so headers, footers and comments can take a selection
+    $doc.Content.Text = $lines -join "`r"
+    return $doc
+}
+
+# Every story's text, the bookmarks (name, story and range) and REF fields (code and result) of the document.
+function Get-Snapshot($doc) {
+    $parts = @()
+    foreach ($story in $doc.StoryRanges) {
+        $current = $story
+        while ($null -ne $current) {
+            $parts += "story $($current.StoryType) [$(Format-StoryText $current.Text)]"
+            foreach ($field in $current.Fields) { if ($field.Type -eq 3) { $parts += "ref $($field.Code.Text)=$($field.Result.Text)" } }
+            $current = $current.NextStoryRange
+        }
+    }
+    foreach ($bookmark in $doc.Bookmarks) { $parts += "bookmark $($bookmark.Name) $($bookmark.Range.StoryType) $($bookmark.Range.Start)-$($bookmark.Range.End)" }
+    return ($parts -join "`n")
+}
+
+function Get-Bookmark($doc, [string]$name) {
+    if (-not $doc.Bookmarks.Exists($name)) { return $null }
+    return $doc.Bookmarks.Item($name)
+}
+
+# Range from a field's begin character to just after its end character: what a converted \label covers.
+function Get-FieldExtent($field) { return "$($field.Code.Start - 1)-$($field.Result.End + 1)" }
+
+function Save-AndReopen($doc) {
+    $saved = Join-Path $script:persistFolder 'case.docx'
+    $copy = Join-Path $script:persistFolder 'copy.docx'
+    $doc.SaveAs2([string]$saved, 16) # wdFormatXMLDocument
+    Copy-Item $saved $copy -Force
+    return $script:HarnessWord.Documents.Open([string]$copy)
+}
+
+function Test-Equal($actual, $expected, [string]$what) {
+    if ("$actual" -ne "$expected") { $script:failures += "${what}: [$actual], expected [$expected]" }
+}
+
+$equation = '\begin{equation} y \end{equation}'
+$mark = [string][char]0x00B6 # paragraph mark, as Format-StoryText shows it
+
+$cases = [ordered]@{
+    # A2, A4: automatic number, reference, renumbering, saving.
+    Automatic = {
+        $doc = New-Document @($equation, 'see \eqref{eq:y} here', 'end')
+        Convert-Paragraph $doc.Paragraphs.Item(1).Range
+        $rows = Get-Rows $doc.Paragraphs.Item(1).Range
+        Test-Equal $rows.Count 1 'rows'
+        Test-Equal $rows[0].Number '1' 'number'
+        Test-Equal $rows[0].Label $null 'label before'
+        Test-Equal (Add-Label $rows[0] 'eq:y') $null 'AddLabel result'
+        $bookmark = Get-Bookmark $doc 'CEq_eq_cy'
+        $field = $doc.Paragraphs.Item(1).Range.Fields.Item(1)
+        if ($null -eq $bookmark) { $script:failures += 'bookmark CEq_eq_cy missing' }
+        else { Test-Equal "$($bookmark.Range.Start)-$($bookmark.Range.End)" (Get-FieldExtent $field) 'bookmark range' }
+        Test-Equal (Get-Rows $doc.Paragraphs.Item(1).Range)[0].Label 'eq:y' 'label after'
+        Convert-Text $doc.Paragraphs.Item(2).Range '\eqref{eq:y}'
+        Test-Equal (Format-StoryText $doc.Paragraphs.Item(2).Range.Text) "see (1) here$mark" 'reference'
+        # A new numbered equation first: inserting at position 0 would go into the equation.
+        $doc.Paragraphs.Item(1).Range.InsertParagraphBefore()
+        $doc.Range(0, 0).InsertBefore('\begin{equation} n \end{equation}')
+        Convert-Paragraph $doc.Paragraphs.Item(1).Range
+        Test-Equal (Format-StoryText $doc.Paragraphs.Item(3).Range.Text) "see (2) here$mark" 'reference after renumbering'
+        $reopened = Save-AndReopen $doc
+        try {
+            $kept = Get-Bookmark $reopened 'CEq_eq_cy'
+            if ($null -eq $kept) { $script:failures += 'after reopening: bookmark missing' }
+            else { Test-Equal $kept.Range.Text '2' 'after reopening: bookmark text' }
+            Test-Equal (Format-StoryText $reopened.Paragraphs.Item(3).Range.Text) "see (2) here$mark" 'after reopening: reference'
+        }
+        finally { $reopened.Close([ref]0) }
+        return $doc
+    }
+    # A3: one undo removes the bookmark only; redo restores it.
+    Undo = {
+        $doc = New-Document @($equation, 'end')
+        Convert-Paragraph $doc.Paragraphs.Item(1).Range
+        $before = Get-Snapshot $doc
+        $rows = Get-Rows $doc.Paragraphs.Item(1).Range
+        Test-Equal (Add-Label $rows[0] 'eq:y') $null 'AddLabel result'
+        $added = Get-Snapshot $doc
+        if ($added -eq $before) { $script:failures += 'nothing added' }
+        $null = $doc.Undo(1)
+        if ((Get-Snapshot $doc) -ne $before) { $script:failures += "one undo did not restore the document: $(Get-Snapshot $doc)" }
+        if ($doc.Paragraphs.Item(1).Range.Fields.Count -ne 1) { $script:failures += 'equation number lost by the undo' }
+        $null = $doc.Redo(1)
+        if ((Get-Snapshot $doc) -ne $added) { $script:failures += 'redo did not restore the label' }
+        return $doc
+    }
+    # A5: rows of an align; only the chosen row gets the label.
+    Align = {
+        $doc = New-Document @('\begin{align}a\label{x}\\b\notag\\c\\d\end{align}', 'end')
+        Convert-Paragraph $doc.Paragraphs.Item(1).Range
+        $rows = Get-Rows $doc.Paragraphs.Item(1).Range
+        Test-Equal (($rows | ForEach-Object { if ($null -eq $_.Label) { '-' } else { $_.Label } }) -join ',') 'x,-,-' 'labels'
+        Test-Equal (($rows | ForEach-Object { $_.Number }) -join ',') '1,2,3' 'numbers'
+        Test-Equal (Add-Label $rows[2] 'eq:d') $null 'AddLabel result'
+        $fields = $doc.Paragraphs.Item(1).Range.Fields
+        $bookmark = Get-Bookmark $doc 'CEq_eq_cd'
+        if ($null -eq $bookmark) { $script:failures += 'bookmark CEq_eq_cd missing' }
+        else { Test-Equal "$($bookmark.Range.Start)-$($bookmark.Range.End)" (Get-FieldExtent $fields.Item($fields.Count)) 'bookmark range' }
+        $after = Get-Rows $doc.Paragraphs.Item(1).Range
+        Test-Equal (($after | ForEach-Object { if ($null -eq $_.Label) { '-' } else { $_.Label } }) -join ',') 'x,-,eq:d' 'labels after'
+        return $doc
+    }
+    # A6: tag, tag* and tag* with parentheses (treated as tag, spec E8).
+    Tags = {
+        $doc = New-Document @('\[ w \tag{C} \]', '\[ v \tag*{E} \]', '\[ u \tag*{(F)} \]', 'see \eqref{eq:w} and \ref{eq:u} here', 'end')
+        for ($i = 1; $i -le 3; $i++) { Convert-Paragraph $doc.Paragraphs.Item($i).Range }
+        $expected = @(
+            @{ Label = 'eq:w'; Name = 'CEq_eq_cw'; Text = (Get-Italic 'C'); Before = '(' },
+            @{ Label = 'eq:e'; Name = 'CEq_eq_ce'; Text = (Get-Italic 'E'); Before = '#' },
+            @{ Label = 'eq:u'; Name = 'CEq_eq_cu'; Text = (Get-Italic 'F'); Before = '(' })
+        for ($i = 0; $i -lt 3; $i++) {
+            $rows = Get-Rows $doc.Paragraphs.Item($i + 1).Range
+            Test-Equal $rows.Count 1 "rows of paragraph $($i + 1)"
+            Test-Equal $rows[0].Number $expected[$i].Text "number of paragraph $($i + 1)"
+            Test-Equal (Add-Label $rows[0] $expected[$i].Label) $null "AddLabel $($expected[$i].Label)"
+            $bookmark = Get-Bookmark $doc $expected[$i].Name
+            if ($null -eq $bookmark) { $script:failures += "bookmark $($expected[$i].Name) missing"; continue }
+            Test-Equal $bookmark.Range.Text $expected[$i].Text "text of $($expected[$i].Name)"
+            Test-Equal $doc.Range($bookmark.Range.Start - 1, $bookmark.Range.Start).Text $expected[$i].Before "character before $($expected[$i].Name)"
+        }
+        $line = $doc.Paragraphs.Item(4).Range
+        Convert-Text $line '\eqref{eq:w}'
+        Convert-Text $doc.Paragraphs.Item(4).Range '\ref{eq:u}'
+        Test-Equal (Format-StoryText $doc.Paragraphs.Item(4).Range.Text) "see ($(Get-Italic 'C')) and $(Get-Italic 'F') here$mark" 'references'
+        return $doc
+    }
+    # A7: equations without numbered rows.
+    Unnumbered = {
+        $doc = New-Document @('\[ u \]', '\begin{equation*} u \end{equation*}', 'see $u$ here', '\[ \begin{aligned} a &= b \\ c &= d \end{aligned} \]', 'end')
+        for ($i = 1; $i -le 4; $i++) {
+            if ($i -eq 3) { Convert-Text $doc.Paragraphs.Item(3).Range '$u$' } else { Convert-Paragraph $doc.Paragraphs.Item($i).Range }
+        }
+        for ($i = 1; $i -le 4; $i++) {
+            if ($doc.Paragraphs.Item($i).Range.OMaths.Count -ne 1) { $script:failures += "paragraph ${i}: not converted" }
+            Test-Equal (Get-Rows $doc.Paragraphs.Item($i).Range).Count 0 "rows of paragraph $i"
+        }
+        return $doc
+    }
+    # A8: refused labels leave the document unchanged.
+    Errors = {
+        $doc = New-Document @('\begin{equation}\label{eq:m} z \end{equation}', $equation, 'end')
+        Convert-Paragraph $doc.Paragraphs.Item(1).Range
+        Convert-Paragraph $doc.Paragraphs.Item(2).Range
+        $end = $doc.Content.End - 1
+        $null = $doc.Footnotes.Add($doc.Range($end, $end))
+        $doc.Footnotes.Item(1).Range.Text = '\[ f \tag{F}\label{eq:f} \]'
+        $note = $doc.Footnotes.Item(1).Range
+        Convert-Paragraph $note.Paragraphs.Item(1).Range
+        $before = Get-Snapshot $doc
+        $rows = Get-Rows $doc.Paragraphs.Item(2).Range
+        $long = 'a' * 37
+        $refusals = [ordered]@{ '' = 'Enter a label.'; 'a{b' = 'cannot be referenced'; $long = 'Label is too long'; 'eq:m' = 'Label already used: eq:m'; 'eq:f' = 'Label already used: eq:f' }
+        foreach ($label in $refusals.Keys) {
+            $message = Add-Label $rows[0] $label
+            if (-not "$message".Contains($refusals[$label])) { $script:failures += "label [$label]: message [$message], expected [$($refusals[$label])]" }
+            if ((Get-Snapshot $doc) -ne $before) { $script:failures += "label [$label]: the document changed" }
+        }
+        return $doc
+    }
+    # A9: other stories; references from the main text; saving.
+    Stories = {
+        foreach ($kind in 'Footnote', 'Endnote', 'TextBox', 'Header', 'Footer') {
+            $doc = New-Document @('Body text.', 'see \eqref{eq:t} here', 'end')
+            $text = '\[ y \tag{A} \]'
+            $end = $doc.Paragraphs.Item(1).Range.End - 1
+            $storyType = 0
+            switch ($kind) {
+                'Footnote' { $null = $doc.Footnotes.Add($doc.Range($end, $end)); $doc.Footnotes.Item(1).Range.Text = $text; $story = $doc.Footnotes.Item(1).Range; $storyType = 2 }
+                'Endnote' { $null = $doc.Endnotes.Add($doc.Range($end, $end)); $doc.Endnotes.Item(1).Range.Text = $text; $story = $doc.Endnotes.Item(1).Range; $storyType = 3 }
+                'TextBox' { $shape = $doc.Shapes.AddTextbox(1, 100, 100, 300, 100); $shape.TextFrame.TextRange.Text = $text; $story = $shape.TextFrame.TextRange; $storyType = 5 }
+                'Header' { $doc.Sections.Item(1).Headers.Item(1).Range.Text = $text; $story = $doc.Sections.Item(1).Headers.Item(1).Range; $storyType = 7 }
+                'Footer' { $doc.Sections.Item(1).Footers.Item(1).Range.Text = $text; $story = $doc.Sections.Item(1).Footers.Item(1).Range; $storyType = 9 }
+            }
+            try {
+                Convert-Paragraph $story.Paragraphs.Item(1).Range
+                $whole = $story.Duplicate; $null = $whole.Expand(6) # wdStory
+                $rows = Get-Rows $whole
+                Test-Equal $rows.Count 1 "${kind}: rows"
+                if ($rows.Count -ne 1) { continue }
+                Test-Equal (Add-Label $rows[0] 'eq:t') $null "${kind}: AddLabel result"
+                Convert-Text $doc.Paragraphs.Item(2).Range '\eqref{eq:t}'
+                Test-Equal (Format-StoryText $doc.Paragraphs.Item(2).Range.Text) "see ($(Get-Italic 'A')) here$mark" "${kind}: reference"
+                $reopened = Save-AndReopen $doc
+                try {
+                    $kept = Get-Bookmark $reopened 'CEq_eq_ct'
+                    if ($null -eq $kept) { $script:failures += "${kind}: after reopening: bookmark missing" }
+                    else {
+                        Test-Equal $kept.Range.StoryType $storyType "${kind}: after reopening: story of the bookmark"
+                        Test-Equal $kept.Range.Text (Get-Italic 'A') "${kind}: after reopening: bookmark text"
+                    }
+                    Test-Equal (Format-StoryText $reopened.Paragraphs.Item(2).Range.Text) "see ($(Get-Italic 'A')) here$mark" "${kind}: after reopening: reference"
+                }
+                finally { $reopened.Close([ref]0) }
+            }
+            catch { $script:failures += "${kind}: HARNESS ERROR: $($_.Exception.Message)" }
+            finally { $doc.Close([ref]0) }
+        }
+        return $null
+    }
+    # A10: a number Word made in a comment is listed, but no label is added there.
+    Comment = {
+        $doc = New-Document @('Body text.', 'end')
+        $comment = $doc.Comments.Add($doc.Range(0, 4), 'x#1')
+        $range = $comment.Range.Duplicate
+        $null = $range.OMaths.Add($range)
+        $null = $comment.Range.OMaths.Item(1).BuildUp()
+        $before = Get-Snapshot $doc
+        $rows = Get-Rows $comment.Range
+        Test-Equal $rows.Count 1 'rows'
+        if ($rows.Count -eq 1) {
+            Test-Equal $rows[0].Number '1' 'number'
+            Test-Equal (Add-Label $rows[0] 'eq:c') 'Labels cannot be added to equations in comments.' 'AddLabel result'
+        }
+        if ((Get-Snapshot $doc) -ne $before) { $script:failures += 'the document changed' }
+        return $doc
+    }
+    # A10b: a number Word made in parentheses is a delimiter object: not listed.
+    WordParenthesized = {
+        $doc = New-Document @('x#(1)', 'end')
+        $null = $doc.Paragraphs.Item(1).Range.OMaths.Add($doc.Range(0, 5))
+        $null = $doc.OMaths.Item(1).BuildUp()
+        if ($doc.OMaths.Item(1).Functions.Item(1).Type -ne 6) { $script:failures += 'setup: no equation array' }
+        Test-Equal (Get-Rows $doc.Paragraphs.Item(1).Range).Count 0 'rows'
+        return $doc
+    }
+    # A11: a selection over several equations lists their rows in document order.
+    Several = {
+        $doc = New-Document @('\begin{align}a\label{x}\\b\notag\\c\\d\end{align}', '\[ w \tag{C} \]', '\[ v \tag*{E} \]', '\[ u \tag*{(F)} \]', 'end')
+        for ($i = 1; $i -le 4; $i++) { Convert-Paragraph $doc.Paragraphs.Item($i).Range }
+        $rows = Get-Rows $doc.Range($doc.Paragraphs.Item(1).Range.Start, $doc.Paragraphs.Item(4).Range.End)
+        Test-Equal (($rows | ForEach-Object { $_.Number }) -join ',') "1,2,3,$(Get-Italic 'C'),$(Get-Italic 'E'),$(Get-Italic 'F')" 'numbers'
+        $starts = @($rows | ForEach-Object { $_.Start })
+        Test-Equal ($starts -join ',') (($starts | Sort-Object) -join ',') 'document order'
+        return $doc
+    }
+}
+
+if (-not $Case) { $Case = @($cases.Keys) }
+$persistFolder = Join-Path ([IO.Path]::GetTempPath()) 'CorrectEqnLabelCheck'
+$null = New-Item -ItemType Directory -Force $persistFolder
+$failedCases = @()
+Start-ConversionHarness -Configuration $Configuration
+try {
+    $addin = [AppDomain]::CurrentDomain.GetAssemblies() | Where-Object { $_.GetName().Name -eq 'CorrectEqn' } | Select-Object -First 1
+    $view = $addin.GetType('CorrectEqn.EquationLabelView')
+    $ReadRows = $view.GetMethod('ReadRows', $flags)
+    $AddLabel = $view.GetMethod('AddLabel', $flags)
+    if ($null -eq $ReadRows -or $null -eq $AddLabel) { throw 'EquationLabelView.ReadRows or AddLabel not found in the built add-in.' }
+    foreach ($name in $Case) {
+        Write-Output "== $name"
+        $script:failures = @()
+        $doc = $null
+        try { $doc = & $cases[$name] }
+        catch { $script:failures += "HARNESS ERROR: $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))" }
+        finally {
+            if ($null -ne $doc) { $doc.Close([ref]0) }
+            Remove-Item (Join-Path $persistFolder '*.docx') -ErrorAction SilentlyContinue
+        }
+        foreach ($failure in $script:failures) { Write-Output "  FAIL: $failure" }
+        if ($script:failures) { $failedCases += $name }
+    }
+}
+finally { Stop-ConversionHarness }
+Write-Output "== $($Case.Count) cases, $($failedCases.Count) failed$(if ($failedCases) { ': ' + ($failedCases -join ', ') })"
+if ($failedCases) { exit 1 }

@@ -67,9 +67,10 @@ Close Word before running the story checks against a built add-in:
 
 ```sh
 powershell -ExecutionPolicy Bypass -File tools/Test-StoryConversions.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/Test-LabelAddition.ps1 -Configuration Release
 ```
 
-The script starts its own hidden Word using `tools/ConversionHarness.ps1`. Message boxes are answered
+The scripts start their own hidden Word using `tools/ConversionHarness.ps1`. Message boxes are answered
 automatically and may flash on screen.
 
 ## Releasing
@@ -165,6 +166,7 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
 | `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
+| `tools/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |
 | `tools/install.cmd` | Installer shipped in the release zip |
 
 ## Design rules
