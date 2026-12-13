@@ -152,16 +152,17 @@ D. No visible difference in this probe (SSSA vs SSS). LaTeX always left-aligns t
 |---|---|---|
 | `nor`, `scr`, `sty` | A | Font commands. They have no effect on text runs (docs/WORD-BEHAVIOR.md). |
 | `lit` (LIT) | D | Keeps an operator literal when Word converts linear format. The rendering is the same. |
-| `brk` (BRK, BRK2, BRK3) | **B / C (unconfirmed)** | Manual line break, as in `multline` or `\\` inside an equation. See below. |
+| `brk` (BRK, BRK2, BRK3) | **C** | Manual line break, as in `multline` or `\\` inside an equation. Kept but not shown. See below. |
 | `brk` `alnAt` (BRKA) | **C** | Dropped on insertion |
 | `aln` (ALN) | B / C | Alignment point, like `&` in `align`. No visible effect outside `eqArr` in this probe. Inside `eqArr` rows Word ignores it (docs/WORD-BEHAVIOR.md). |
 
 Details of `brk`:
 - It is kept only on a run that starts with an operator (BRK2, BRK3), including after a save and reopen. On a run that
   starts with a letter (BRK), Word drops it on insertion.
-- The hidden Word does not show the break, neither in the rendering nor in a PDF export. The same holds for a break made by
-  Word's own `OMath.Breaks.Add`, which writes the same XML.
-- Check it by eye in a visible Word before relying on it.
+- Word does not show the break. The hidden Word shows the equation on one line, both in the rendering and in a PDF
+  export. The same holds for a break made by Word's own `OMath.Breaks.Add`, which writes the same XML.
+- A visible Word does not show it either (checked 2026-12-13). `OMath.Breaks.Count` is 1 for BRK2, BRK3 and ALN, but
+  the equations stay on one line on screen (checked by eye) and in a PDF export.
 
 ### `oMathParaPr` / `jc`
 
@@ -192,7 +193,6 @@ its spec is written.
 | 3 | Style switches | `\scriptstyle`, `\scriptscriptstyle`, `smallmatrix` (`argSz` in a `box`); revisits `\displaystyle` and `\textstyle`, which are ignored today, and the math-style option of `\mathrlap` / `\mathllap` / `\mathclap`, which task 1 approximates | Medium | 20261212-style-switches |
 | 4 | `array` environment | Column specification (`l c r`, `@{}`), `[t]`/`[b]` (`mcJc`, `cGp`, `baseJc`) | Medium to high | 20261212-array-environment |
 | 5 | `\sideset` | Corner scripts on large operators; the OMML layout needs a Word probe first | High | 20261212-sideset |
-| 6 | Manual line breaks, `multline` | `m:brk`; first confirm by eye in a visible Word that the break shows | High, unconfirmed | |
 
 Rules for all tasks:
 - Where Word cannot reproduce what the LaTeX asks for (an option, a size, a per-row value), follow the approximate
@@ -206,3 +206,5 @@ Left out:
 - `\big` as a non-growing `d`: no visible benefit.
 - `oMathParaPr jc`: no per-equation LaTeX syntax.
 - `\mathop` as `box opEmu`: Word does not put limits below it. Revisit with `limLow` if needed.
+- Manual line breaks and `multline` (planned as task 6): Word keeps `m:brk` but does not show the break (see `rPr`
+  above). `multline` stays rejected.
