@@ -70,6 +70,18 @@ internal static class LatexSelectionConverter
                 return;
             }
             var paragraph = ReadEquation(range, macros, ref context);
+            if (IsDisplay(paragraph))
+            {
+                var paragraphs = range.Duplicate;
+                paragraphs.SetRange(range.Paragraphs[1].Range.Start,
+                    range.Paragraphs[range.Paragraphs.Count].Range.End);
+                if (paragraphs.ShapeRange.Count != 0)
+                {
+                    DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");
+                    ShowError(UiStrings.Current.DisplayWithShapeAnchor);
+                    return;
+                }
+            }
             if (range.StoryType != Word.WdStoryType.wdMainTextStory && HasAutomaticNumber(paragraph))
             {
                 DebugLog.Write(() => "Refused: automatic number outside the main text");
@@ -120,6 +132,11 @@ internal static class LatexSelectionConverter
             AddObstacle(math.Range.Start, math.Range.End);
         foreach (Word.Field field in paragraph.Fields)
             AddObstacle(field.Code.Start - 1, field.Result.End + 1);
+        foreach (Word.Shape shape in paragraph.ShapeRange)
+        {
+            var anchor = shape.Anchor;
+            AddObstacle(anchor.Start, anchor.End);
+        }
         var merged = new List<(int Start, int End)>();
         foreach (var obstacle in obstacles.OrderBy(item => item.Start))
         {
@@ -547,7 +564,7 @@ internal static class LatexSelectionConverter
     private static bool IsPlainText(Word.Range range)
     {
         if (range.Start == range.End || range.OMaths.Count != 0 || range.Fields.Count != 0
-            || range.InlineShapes.Count != 0) return false;
+            || range.InlineShapes.Count != 0 || range.ShapeRange.Count != 0) return false;
         var insideCell = IsInsideOneCell(range);
         if (!insideCell && (range.Tables.Count != 0
             || range.Text?.IndexOf('\a') >= 0

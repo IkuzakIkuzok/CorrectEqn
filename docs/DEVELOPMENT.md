@@ -82,6 +82,7 @@ Close Word before running the story checks against a built add-in:
 powershell -ExecutionPolicy Bypass -File tools/Test-StoryConversions.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-LabelAddition.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-SidesetDialog.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/Test-CaretShapeAnchors.ps1 -Configuration Release
 ```
 
 The scripts start their own hidden Word using `tools/ConversionHarness.ps1`. Message boxes are answered
@@ -195,6 +196,7 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
 | `tools/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |
 | `tools/Test-SidesetDialog.ps1` | Checks the sideset approximation dialog (see Story conversion checks) |
+| `tools/Test-CaretShapeAnchors.ps1` | Checks conversions next to text box anchors (see Story conversion checks) |
 | `tools/Invoke-OmmlProbe.ps1`, `tools/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |
 | `tools/Invoke-ConversionRender.ps1`, `tools/render-samples/` | Converts LaTeX samples and renders them in a hidden Word (see Render checks) |
 | `tools/install.cmd` | Installer shipped in the release zip |

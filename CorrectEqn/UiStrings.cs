@@ -67,6 +67,7 @@ internal abstract class UiStrings
     internal abstract string DoubleScript { get; }
     internal abstract string MisplacedToken { get; }
     internal abstract string DisplayRequiresWholeParagraph { get; }
+    internal abstract string DisplayWithShapeAnchor { get; }
     internal abstract string MacroExpansionLimit { get; }
     internal abstract string ErrorPositionMarker { get; }
     internal abstract string UnexpectedError { get; }
@@ -166,6 +167,7 @@ internal abstract class UiStrings
         internal override string DoubleScript => "上付き・下付きが二重になっています。{} で囲んでください。";
         internal override string MisplacedToken => "この位置には書けない記号・コマンドです。";
         internal override string DisplayRequiresWholeParagraph => "別行立て数式は段落全体を選択してから変換してください。";
+        internal override string DisplayWithShapeAnchor => "図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから変換してください。";
         internal override string MacroExpansionLimit => "マクロの展開が終わりません（自分自身を呼び出していませんか）。";
         internal override string ErrorPositionMarker => "⟨ここ⟩";
         internal override string UnexpectedError => "変換中に予期しないエラーが発生しました。";
@@ -255,6 +257,7 @@ internal abstract class UiStrings
         internal override string DoubleScript => "Double superscript or subscript. Enclose one of them in {}.";
         internal override string MisplacedToken => "This symbol or command is not allowed here.";
         internal override string DisplayRequiresWholeParagraph => "Select the whole paragraph to convert a display equation.";
+        internal override string DisplayWithShapeAnchor => "A display equation cannot be placed in a paragraph that holds a shape's anchor. Anchor the shape to another paragraph first.";
         internal override string MacroExpansionLimit => "Macro expansion does not end (does a macro call itself?).";
         internal override string ErrorPositionMarker => "⟨here⟩";
         internal override string UnexpectedError => "An unexpected error occurred during conversion.";
