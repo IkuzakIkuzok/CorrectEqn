@@ -1,0 +1,21 @@
+# Render check M1 of .agents/tasks/20261213-punct-spacing: id, Inline or Display, LaTeX (tab-separated).
+A1-comma	Display	a,b
+A1-semicolon	Display	a;b
+A2-decimal	Display	1,5
+A2-grouped	Display	1{,}5
+A2-number	Display	1{.}5
+A3-inline	Inline	f(x,y)
+A3-set	Display	\{1,2,\ldots,n\}
+A4-subscript	Display	x_{a,b}
+A4-scriptstyle	Display	\scriptstyle a,b
+A4-inline-frac	Inline	\frac{a,b}{c}
+A4-display-frac	Display	\frac{a,b}{c}
+A8-thin	Display	a,\,b
+A8-quad	Display	a,\quad b
+A8-nobreak	Display	a,~b
+A8-negative	Display	a,\!b
+A14-function	Display	\sin x,y
+A14-sum	Display	\sum_i a_i,b_i
+A14-ab	Display	\ab(a,b)
+A14-pab	Display	\pab{a,b}
+M1-minus	Display	(a,-b)

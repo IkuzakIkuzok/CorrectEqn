@@ -273,6 +273,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var scopes = continued ?? [];
         var prefixes = new List<List<XElement>>();
         var result = new List<XElement>();
+        (List<XElement> Content, int Index, XElement Space)? pendingPunctuation = null;
         foreach (var scope in scopes) { prefixes.Add(result); result = []; }
         while (true)
         {
@@ -296,6 +297,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             }
             if (token == "&" && alignment)
             {
+                pendingPunctuation = null;
                 for (var i = scopes.Count - 1; i >= 0; i--)
                 {
                     if (result.Count > 0) FinishStyle(scopes[i]);
@@ -328,7 +330,21 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 else row.Suppress = true;
                 continue;
             }
+            if (!IsNonAtom(token))
+            {
+                if (pendingPunctuation is { } pending) pending.Content.Insert(pending.Index, pending.Space);
+                pendingPunctuation = null;
+            }
+            var punctuation = token is "," or ";" && Level(this.style) == 0;
+            var color = this.activeColor;
             AppendSequence(result, Atom());
+            if (punctuation)
+            {
+                var space = Run("\u2009"); // THIN SPACE
+                ApplyColor([space], color);
+                // Keep the original list and formatting across intervening style/color switches.
+                pendingPunctuation = (result, result.Count, space);
+            }
         }
         for (var i = scopes.Count - 1; i >= 0; i--)
         {
@@ -350,6 +366,11 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             else result.Add(node);
         }
     }
+
+    private static bool IsNonAtom(string token) => token is
+        @"\," or @"\:" or @"\;" or @"\!" or @"\quad" or @"\qquad" or
+        @"\thinspace" or @"\medspace" or @"\thickspace" or @"\negthinspace" or
+        @"\negmedspace" or @"\negthickspace" or @"\nobreakspace" or @"\enspace" or @"\ " or "~" or @"\label";
 
     private static bool IsNumberRun(XElement? node) => node?.Name == M + "r" && node.Element(M + "rPr") is null
         && node.Element(M + "t") is XElement text && text.Value.Length > 0 && text.Value.All(c => c is >= '0' and <= '9' or '.');
