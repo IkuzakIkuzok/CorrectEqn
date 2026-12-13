@@ -151,6 +151,22 @@ Checked through the object model (`Bookmarks`, `Fields`, `Range.InsertXML`) in a
 | `Range.Font = …` on a collapsed range | Fails with E_INVALIDARG ("value does not fall within the expected range") | Keep formatting by replacing text with a placeholder character instead of copying fonts | 2026-12-11, 20261211-equation-references |
 | `Fields.Add(range, wdFieldEmpty, "REF x \h", false)` | Code becomes ` REF x \h ` (Word adds one space on each side) | Pass the code without the outer spaces | 2026-12-11, 20261211-equation-references |
 
+## Shapes and their anchors
+
+Checked through the object model in a separate Word instance, with a text box (`wp:anchor` in `mc:AlternateContent`,
+VML fallback) placed by Word and by `Shapes.AddTextbox`, and a picture added with `InlineShapes.AddPicture`.
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| Anchor of a floating shape (text box) | Takes one character position where its run is: at the start, in the middle of the text, between `$a+` and `b$`, or at the end of the paragraph. `Shape.Anchor` is that one-position range. Its `Range.Text` is null, and the text of any range containing it is one character shorter than `End - Start` (`$a$ and $b$` at positions 0–12 with the anchor at 0: 11 characters). The anchor is not visible to the user | Text positions cannot be computed from a range's text when the range holds an anchor. CorrectEqn's caret search found no equation in such a paragraph until 20261213-caret-shape-anchor | 2026-12-13, 20261213-caret-shape-anchor |
+| `Paragraph.Range.ShapeRange` | Lists the floating shapes anchored in the paragraph, with their anchors, in the main text and in headers (positions in the header's story). Empty, without an error, for a paragraph inside a text box and in a footnote. `InlineShapes` does not count floating shapes | Use it to find anchors in a paragraph | 2026-12-13, 20261213-caret-shape-anchor |
+| `Range.WordOpenXML` of a range holding an anchor | Contains the shape (`w:drawing`, `w:pict`, `mc:AlternateContent`) only when the range includes the paragraph mark: for `$$x$$` with the anchor at 0, range 0–6 (all the text) has none of them, range 0–7 has all; `Range.ShapeRange.Count` is 1 for 0–2, 0–6 and 0–7 and 0 for 1–6 | Detect anchors in a range with `ShapeRange`, not by looking for drawings in its `WordOpenXML`. Until 20261213-caret-shape-anchor a selection of the whole text of such a paragraph passed the plain-text check, and converting it as display math deleted the text box | 2026-12-13, 20261213-caret-shape-anchor |
+| Display equation in a paragraph holding an anchor | Word's own display equation (`OMaths.Add` + `BuildUp` on the whole paragraph, `Type` 0) becomes inline (`Type` 1) when a text box is anchored in its paragraph; setting `Type` to display then fails ("コマンドは正常終了できませんでした"); deleting the shape makes it display again. A display equation converted by CorrectEqn in such a paragraph is also inline | Display math cannot share a paragraph with an anchor: CorrectEqn refuses display conversion there (20261213-caret-shape-anchor) | 2026-12-13, 20261213-caret-shape-anchor |
+| `Range.Characters.Count` on a range with an anchor | Skips an anchor in the middle of the range but counts one at its end (11 for the 12-position example above; 8 for `$c$ end` + anchor at 8 positions) | Not a reliable width; compare `End - Start` with the anchors found by `ShapeRange` | 2026-12-13, 20261213-caret-shape-anchor |
+| Inline picture (`InlineShapes`) | One character position whose text is `/` (U+002F); text length and width agree | Only floating shapes make the text shorter than the range | 2026-12-13, 20261213-caret-shape-anchor |
+| `Shapes.AddTextbox(…, Anchor)` with a collapsed range | The anchor is placed exactly at that position, also inside a word or between `$` signs (the text around it is unchanged) | Tests can put an anchor anywhere in a paragraph | 2026-12-13, 20261213-caret-shape-anchor |
+| `Shapes.AddTextbox` anchored to a range in a footnote | The hidden Word instance crashed (RPC server unavailable) | Do not try it in probes; floating shapes are not anchored in notes | 2026-12-13, 20261213-caret-shape-anchor |
+
 ## Stories other than the main text
 
 Checked through the object model with `tools/Test-StoryConversions.ps1` and one-off probes in a separate Word instance.
