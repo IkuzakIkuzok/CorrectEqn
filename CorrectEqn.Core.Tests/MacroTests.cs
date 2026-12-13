@@ -14,6 +14,11 @@ public sealed class MacroTests
     [InlineData(@"\newcommand{\pair}[2]{(#1,#2)}", @"\pair a{bc}", "(a,bc)")]
     [InlineData(@"\newcommand{\pair}[2]{(#1,#2)}", @"\pair{a} {bc}", "(a,bc)")]
     [InlineData(@"\DeclareMathOperator{\tr}{tr}", @"\tr A", @"\operatorname{tr}A")]
+    [InlineData(@"\DeclareMathOperator{\tr}{tr}", @"\tr_n A", @"\operatorname{tr}_n A")]
+    [InlineData(@"\DeclareMathOperator *{\x}{y}", @"\x_n a", @"\operatorname*{y}_n a")]
+    [InlineData("\\DeclareMathOperator % comment\n *{\\x}{y}", @"\x_n a", @"\operatorname*{y}_n a")]
+    [InlineData(@"\DeclareMathOperator*{\x}{\mathrm{y}}", @"\x_n a", @"\operatorname*{\mathrm{y}}_n a")]
+    [InlineData(@"\DeclareMathOperator*{\x}{y}\renewcommand{\x}{z}", @"\x", "z")]
     [InlineData(@"\renewcommand{\vec}[1]{\mathbf{#1}}", @"\vec{v}", @"\mathbf{v}")]
     [InlineData(@"\newcommand\a{\alpha}", @"\a b", @"\alpha b")]
     [InlineData(@"\newcommand\R{\mathbb{R}}\newcommand\Rn{\R^n}", @"\Rn", @"\mathbb{R}^n")]
@@ -50,7 +55,7 @@ public sealed class MacroTests
     [InlineData(@"\newcommand{\x}{{y}")]
     [InlineData(@"\newcommand{\x}[1]{#2}")]
     [InlineData(@"\newcommand{\x}{#}")]
-    [InlineData(@"\DeclareMathOperator*{\x}{y}")]
+    [InlineData(@"\DeclareMathOperator*{\x}[1]{y}")]
     [InlineData(@"\newcommand\x{a}\newcommand\x{b}")]
     [InlineData(@"\newcommand\x{a}\DeclareMathOperator{\x}{b}")]
     [InlineData(@"\newcommand{\x}")]
@@ -62,6 +67,26 @@ public sealed class MacroTests
         if (definitions == "x") Assert.Equal(0, error.Position);
         if (definitions.StartsWith(@"\newcommand\x{a}", StringComparison.Ordinal))
             Assert.Equal(@"\newcommand\x{a}".Length, error.Position);
+    }
+
+    [Theory]
+    [InlineData(MathMode.Display, "limLow")]
+    [InlineData(MathMode.Inline, "sSub")]
+    public void StarredOperatorMatchesExplicitBodyAndLimitPlacement(MathMode mode, string scriptName)
+    {
+        var macros = LatexMacros.Parse(@"\DeclareMathOperator*{\argmax}{arg\,max}");
+        var input = new LatexInput(@"\argmax_x f", mode);
+        var expected = OmmlConverter.Convert(new LatexInput(@"\operatorname*{arg\,max}_x f", mode));
+        var actual = OmmlConverter.Convert(input, macros);
+        Assert.True(XNode.DeepEquals(expected, actual));
+
+        XNamespace m = "http://schemas.openxmlformats.org/officeDocument/2006/math";
+        var name = Assert.Single(actual.Descendants(m + "fName"));
+        Assert.Equal(m + scriptName, Assert.Single(name.Elements()).Name);
+
+        var approximate = OmmlConverter.ConvertApproximately(input, macros);
+        Assert.True(XNode.DeepEquals(expected, approximate.Paragraph));
+        Assert.Empty(approximate.Approximations);
     }
 
     [Fact]

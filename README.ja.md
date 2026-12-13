@@ -153,7 +153,7 @@ Word の再起動は不要です。ファイルがない場合や空の場合は
 \DeclareMathOperator{\tr}{tr}
 ```
 
-ファイルには空白、`%` コメント、`\newcommand`、`\renewcommand`、`\DeclareMathOperator` を書けます。
+ファイルには空白、`%` コメント、`\newcommand`、`\renewcommand`、`\DeclareMathOperator` を書けます（`*` 付きの演算子は `\lim` と同様に、ディスプレイスタイルでは上下限を下と上に、それ以外では横に置きます）。
 名前には半角英字を使い、大文字と小文字は区別します。`\newcommand` と `\renewcommand` は名前の括弧を省略でき、
 `*` 付きも使えます。引数なし、または `[1]`～`[9]` 個の引数を指定し、本文では `#1`～`#9` で参照します。
 既存のマクロや組み込みコマンドを置き換えるには `\renewcommand` を使います。`\newcommand` で既知の名前は定義できません。
@@ -168,7 +168,7 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 定義ファイルに誤りがあると、直すまで変換できません。エラーメッセージに行番号と誤りの場所が表示されます。
 
 選択範囲内の `\newcommand` などの定義は引き続き未対応です。定義ファイルでも `\def`、`\let`、
-`\DeclareMathOperator*`、`\newenvironment` は使えません。
+`\newenvironment` は使えません。
 
 ## 近似変換
 

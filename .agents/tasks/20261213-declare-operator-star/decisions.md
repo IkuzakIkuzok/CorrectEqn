@@ -1,0 +1,2 @@
+- [Codex] Passed the starred flag from `ReadName` through an `out bool` parameter (minimal change within the named methods).
+- [Codex] Extended the existing `MacroTests` / `MacroDefinitionErrorTests` theories and added one theory for limit placement and approximate conversion (A1); also a row with a `%` comment before `*` (covered by 3.2's trivia rule).

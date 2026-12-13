@@ -159,7 +159,7 @@ every document, and converted equations contain the expansion, so they do not de
 \DeclareMathOperator{\tr}{tr}
 ```
 
-The file accepts whitespace, `%` comments, `\newcommand`, `\renewcommand`, and `\DeclareMathOperator`.
+The file accepts whitespace, `%` comments, `\newcommand`, `\renewcommand`, and `\DeclareMathOperator` (with `*`, the operator takes limits like `\lim`: below and above in display style, beside it otherwise).
 Command names contain ASCII letters and are case-sensitive. `\newcommand` and `\renewcommand` accept a name
 with or without braces, an optional `*`, and zero arguments or `[1]`–`[9]` arguments referenced as `#1`–`#9`.
 Use `\renewcommand` to replace an existing macro or built-in command; `\newcommand` rejects known names.
@@ -174,7 +174,7 @@ write `{[}` for a literal bracket.
 If the file has an error, nothing is converted until it is fixed; the message shows the line and the place.
 
 Definitions such as `\newcommand` inside a selection are still unsupported. `\def`, `\let`,
-`\DeclareMathOperator*`, and `\newenvironment` are not accepted in the file.
+and `\newenvironment` are not accepted in the file.
 
 ## Approximate conversion
 

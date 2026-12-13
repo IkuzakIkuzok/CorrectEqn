@@ -67,11 +67,11 @@ public sealed class LatexMacros
         {
             var declaration = ReadDeclaration();
             var op = declaration.Text == @"\DeclareMathOperator";
-            var name = ReadName(op);
+            var name = ReadName(op, out var starred);
             CheckName(declaration, name, definitions);
             var (count, defaultArgument, opening) = ReadParameters(op);
             var body = ReadBody(opening, count);
-            if (op) WrapOperator(body, declaration.Position);
+            if (op) WrapOperator(body, declaration.Position, starred);
             return (name.Text, new Definition(count, body, defaultArgument: defaultArgument));
         }
 
@@ -83,10 +83,11 @@ public sealed class LatexMacros
             return declaration;
         }
 
-        private Token ReadName(bool op)
+        private Token ReadName(bool op, out bool starred)
         {
             var name = Required();
-            if (name.Text == "*" && !op) name = Required();
+            starred = name.Text == "*";
+            if (starred) name = Required();
             var braced = name.Text == "{";
             if (op && !braced) throw Invalid(name.Position);
             if (braced) name = Required();
@@ -156,9 +157,9 @@ public sealed class LatexMacros
             return new Token("#" + number.Text, marker.Position);
         }
 
-        private static void WrapOperator(List<Token> body, int position)
+        private static void WrapOperator(List<Token> body, int position, bool starred)
         {
-            body.InsertRange(0, Tokenize(@"\operatorname{"));
+            body.InsertRange(0, Tokenize(starred ? @"\operatorname*{" : @"\operatorname{"));
             body.Add(new Token("}", position));
         }
     }
