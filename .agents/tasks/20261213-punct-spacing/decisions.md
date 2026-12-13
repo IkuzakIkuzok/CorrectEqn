@@ -1,0 +1,4 @@
+- [Codex] Pending space tracked as (original list, insertion index, formatted run), so placement and color survive intervening style/color switches.
+- [Codex] Non-atom classification kept in a private parser helper (`IsNonAtom`).
+- [Codex] Tests in `PunctuationSpacingTests.cs`, against public conversion output.
+- [Claude] Recorded in WORD-BEHAVIOR.md that the gap in `\sin x,y` is Word's spacing after `m:func` (present with `\sin x{,}y` too), not this task's space.

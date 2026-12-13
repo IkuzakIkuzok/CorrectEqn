@@ -27,6 +27,8 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `w:i` on a text run, then the paragraph style is set again (`Paragraph.Style`, or `Paragraph.Format` with a different style) | `w:i` is removed from the equation's text runs and also from directly formatted text after the equation in the same paragraph; `w:b` stays | The add-in no longer sets the style again: it inserts the target paragraph's own `WordOpenXML` package with the body replaced, which keeps style, numbering and all run formatting | 2026-12-10, 20261210-exact-commands, 20261210-paragraph-restore |
 | An `m:eqArr` taller than a page (80 rows) | Not split: the equation moves whole to the next page, and the rows that do not fit (61–80) are not shown, also in PDF export | `\\*` needs no conversion of its own; very long arrays are cut off in Word | 2026-12-12, 20261212-environment-options |
 | `m:acc` with U+20D7 COMBINING RIGHT ARROW ABOVE over several letters | The arrow stretches over all of them (also U+20D6, U+20E1) | `\vec{AB}` shows a long arrow, unlike LaTeX's small one | 2026-12-10, 20261210-exact-commands |
+| U+00B7 MIDDLE DOT in an `m:r` between letters | Spaced as an operator on both sides | `\cdotp` does not look like LaTeX's punctuation dot (tight before it); left unchanged | 2026-12-13, 20261213-punct-spacing |
+| `,` directly after an `m:func` (`\sin x,y`) | A gap before the comma, also when no space run follows the function (`\sin x{,}y`) | Word's own spacing after a function; not caused by the space after punctuation | 2026-12-13, 20261213-punct-spacing |
 
 ### Normalized by Word
 
@@ -37,11 +39,14 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `m:sty` = `i` on digits | Dropped; digits stay upright (Unicode has no italic digits) | `\mathit{1}` cannot be italic | 2026-12-10, 20261210-exact-commands |
 | `m:baseJc` = `bot` or `center` in `m:eqArrPr` | `bot` is rendered as bottom but dropped when saved; `center` (the default) is dropped | Write `bottom` | 2026-12-12, 20261212-environment-options |
 | Default property values (e.g. `m:pos` = `bot`, `m:vertJc` = `top` in `m:groupChrPr`) | Omitted | Compare rendered output, not stored XML, when checking a mapping | 2026-12-10, 20261210-x-arrows |
+| Adjacent `m:r` with the same properties (`[1][,][5]`) | Merged into one run (`1,5`) when saved | Compare rendering, not run boundaries | 2026-12-13, 20261213-punct-spacing |
 
 ### Works as expected
 
 | Construct | Result | Used for | Checked |
 |---|---|---|---|
+| `,` or `;` in an `m:r`, alone or in one run with its neighbors, in display, inline and script positions | No space after it | LaTeX's thin space after punctuation is written as a U+2009 run | 2026-12-13, 20261213-punct-spacing |
+| U+2009 run between `,` and `−` (`(a,-b)`) | The minus stays a prefix sign, without binary-operator spacing | The space after punctuation | 2026-12-13, 20261213-punct-spacing |
 | `m:borderBox` with empty properties | A box around the content | `\boxed` | 2026-12-10, 20261210-boxed-cancel-not |
 | `m:borderBox` with all four `hide*` and `strikeBLTR` / `strikeTLBR` | Only the diagonal strokes, also across a fraction | `\cancel \bcancel \xcancel` | 2026-12-10, 20261210-boxed-cancel-not |
 | `m:groupChr` with an arrow, `pos` = `vertJc` = `bot` | Arrow under the content, stretched to it, on the baseline; content in script size | `\xrightarrow{…}` | 2026-12-10, 20261210-x-arrows |
