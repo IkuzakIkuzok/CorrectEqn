@@ -101,8 +101,8 @@ Office の表示言語が日本語の場合は日本語で、それ以外の場�
 | 否定 | `\not` は否定形の文字が存在する場合のみ対応（例: `\not=` `\not\in` `\not\subseteq`）。`\not\leqslant` などは Word が斜線を重ねて表示できないためエラーになります。 |
 | 上付き・下付き | `x^a`、`x_a`、`x_a^b`、土台のない添字（`{}^{14}C`）、`\prescript{上付き}{下付き}{本体}` |
 | 大型演算子 | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`（上下限、`\limits` / `\nolimits` 付きも可）、`\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint`、四隅の添字 `\sideset{_a^b}{_c^d}\sum` |
-| 関数 | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`、`\operatorname{…}` |
-| 極限型の関数 | `\lim \max \min \sup \inf \liminf \limsup \Pr`（下付きは名前の下に置かれます） |
+| 関数 | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \dim \ker \deg \arg \hom`、`\operatorname{…}` |
+| 極限型の関数 | `\lim \max \min \sup \inf \liminf \limsup \Pr \det \gcd`、`\operatorname*{…}`（上下限は、ディスプレイスタイルでは名前の下と上に、それ以外では横に置かれます。`\limits` / `\nolimits` を付けるとそれに従います） |
 | 括弧 | `\left … \middle … \right`（中身に合わせて伸びる）、`\big \Big \bigg \Bigg` とその `l` / `r` / `m` 付き；`\ab(…)`（physics2；`[ ] \{ \} < > \lbrace \langle \vert \Vert`、縦棒、バックスラッシュ + 縦棒にも対応；`\ab*`、`\ab\big` … `\ab\Biggg`）、`\pab \bab \Bab \vab \aab \Vab` |
 | 括弧に使える文字 | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`、縦棒、バックスラッシュ + 縦棒、`\lbrace \rbrace \backslash` |
 | アクセント | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`、`\mathring \dddot \ddddot` |
@@ -196,7 +196,7 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 - **環境**: `multline`、`eqnarray`、および上の表にない環境
 - **`array` の機能**: `\multicolumn`、列指定の `@{text}`、`!{…}`、`>{…}`、`<{…}`、列型 `p{…}`、`m{…}`、`b{…}`、`w{…}{…}`。どちらの変換でもエラーになります。
 - **コマンド**: `\mathop`、および上の表にないコマンド。`\ref` と `\eqref` は本文中でのみ使え（「参照」を参照）、数式の中では使えません。
-  `\limits` / `\nolimits` を大型演算子以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
+  `\limits` / `\nolimits` を大型演算子・極限型の関数以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
 - **未対応の AMS 記号とオプションの `latexsym` 名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。次の 8 個の否定形を除き、近似変換で置き換えを提案します。
   8 個の否定形 `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` には U+0338 COMBINING LONG SOLIDUS OVERLAY が必要ですが、Word はこれを重ねずに別の斜線として表示します。
 - **その他の未対応記号**: `\arrowvert` `\Arrowvert` `\bracevert`（固有の文字なし）、`\lgroup` `\rgroup` `\lmoustache` `\rmoustache`（Word で伸びない）、`\ldotp`（通常のピリオド）、`\smallint`（大きさの違い）、`\idotsint`（単一の記号ではない）。`\lmoustache` と `\rmoustache` を除き、近似変換で置き換えを提案します。

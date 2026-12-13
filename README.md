@@ -107,8 +107,8 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Roots | `\sqrt{x}`, `\sqrt[n]{x}` |
 | Scripts | `x^a`, `x_a`, `x_a^b`, scripts without a base (`{}^{14}C`), and `\prescript{sup}{sub}{base}` |
 | Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits`; `\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint`; corner scripts with `\sideset{_a^b}{_c^d}\sum` |
-| Functions | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \det \dim \ker \deg \gcd \arg \hom`, `\operatorname{…}` |
-| Functions with limits | `\lim \max \min \sup \inf \liminf \limsup \Pr` (a subscript goes under the name) |
+| Functions | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \dim \ker \deg \arg \hom`, `\operatorname{…}` |
+| Functions with limits | `\lim \max \min \sup \inf \liminf \limsup \Pr \det \gcd`, `\operatorname*{…}`; limits go below and above the name in display style and beside it otherwise, unless `\limits` or `\nolimits` follows |
 | Delimiters | `\left … \middle … \right` (growing), `\big \Big \bigg \Bigg` and their `l` / `r` / `m` variants; `\ab(…)` (physics2; also `[ ] \{ \} < > \lbrace \langle \vert \Vert`, vertical bar and backslash + vertical bar; `\ab*`, `\ab\big` … `\ab\Biggg`), `\pab \bab \Bab \vab \aab \Vab` |
 | Delimiter characters | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`, the vertical bar, and backslash + vertical bar; `\lbrace \rbrace \backslash` |
 | Accents | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`; `\mathring \dddot \ddddot` |
@@ -203,7 +203,7 @@ These are rejected with an error message (“Unsupported command: …” or “U
 - **Array features**: `\multicolumn`; in the column specification, `@{text}`, `!{…}`, `>{…}`, `<{…}`, and the column
   types `p{…}`, `m{…}`, `b{…}`, `w{…}{…}`. These are errors in both conversion modes.
 - **Commands**: `\mathop`, and any command not listed above. `\ref` and `\eqref` are supported only in body text
-  (see References), not inside math. `\limits` / `\nolimits` anywhere but after a large operator are rejected as misplaced
+  (see References), not inside math. `\limits` / `\nolimits` anywhere but after a large operator or a function with limits are rejected as misplaced
   (“This symbol or command is not allowed here.”).
 - **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These are offered through approximate conversion, except the eight negations below. The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.
 - **Other excluded symbols**: `\arrowvert` `\Arrowvert` `\bracevert` (no character of their own); `\lgroup` `\rgroup` `\lmoustache` `\rmoustache` (do not stretch in Word); `\ldotp` (plain period); `\smallint` (size variant); `\idotsint` (not one symbol). These are offered through approximate conversion except `\lmoustache` and `\rmoustache`.

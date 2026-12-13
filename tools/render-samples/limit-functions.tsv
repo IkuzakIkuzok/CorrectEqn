@@ -1,0 +1,12 @@
+# Render check M1 of .agents/tasks/20261213-limit-functions: id, Inline or Display, LaTeX (tab-separated).
+P1	Display	\lim_{x\to0}f(x)+\sum_{i=0}^{n}a
+P2	Display	\textstyle\lim_{x\to0}f(x)
+P3	Display	\frac{\lim_{x\to0}f}{2}+\frac{\sum_{i=0}^{n}a}{2}
+P4	Display	\max_{i}^{n}a+\max^{n}a+\sum_{i}^{n}a
+P5	Display	\det_{A}B+\gcd_{i}a
+P6	Display	\begin{pmatrix}\lim_{x}f\end{pmatrix}+\begin{aligned}\lim_{x}f\end{aligned}
+P7	Display	\frac{\displaystyle\lim_{x}f}{2}
+P8	Inline	\lim_{x\to0}f(x)+\sum_{i=0}^{n}a
+P9	Inline	\lim\limits_{x\to0}f+\max_{i}^{n}a
+P10	Display	x^{\lim_{n}a}+\lim\nolimits_{x\to0}f
+P11	Display	\operatorname*{argmax}_{x}f+\frac{\operatorname*{argmax}_{x}f}{2}

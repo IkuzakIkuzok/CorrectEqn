@@ -521,12 +521,12 @@ internal static class LatexSymbols
         "arcsin", "arccos", "arctan",
         "sinh", "cosh", "tanh",
         "log", "ln", "lg", "exp",
-        "det", "dim", "ker", "deg", "gcd", "arg", "hom",
+        "dim", "ker", "deg", "arg", "hom",
     };
 
     internal static readonly HashSet<string> LimitFunctions = new(StringComparer.Ordinal)
     {
-        "lim", "max", "min", "sup", "inf", "liminf", "limsup", "Pr",
+        "lim", "max", "min", "sup", "inf", "liminf", "limsup", "Pr", "det", "gcd",
     };
 
     internal static readonly HashSet<string> DisplayEnvironments = new(StringComparer.Ordinal)

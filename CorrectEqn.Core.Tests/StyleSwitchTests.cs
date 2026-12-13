@@ -50,7 +50,7 @@ public sealed class StyleSwitchTests
     [InlineData(@"x_{\scriptstyle\frac ab}", @"x_{\frac ab}", MathMode.Inline)]
     [InlineData(@"x_{y_{\scriptscriptstyle\frac ab}}", @"x_{y_{\frac ab}}", MathMode.Inline)]
     [InlineData(@"\displaystyle x^2", "x^2", MathMode.Inline)]
-    [InlineData(@"\displaystyle\lim_{n\to\infty}a_n", @"\lim_{n\to\infty}a_n", MathMode.Inline)]
+    [InlineData(@"\displaystyle\lim_{n\to\infty}a_n", @"\lim\limits_{n\to\infty}a_n", MathMode.Inline)]
     [InlineData(@"\displaystyle\sqrt{x}", @"\sqrt{x}", MathMode.Inline)]
     [InlineData(@"\textstyle x^2", "x^2", MathMode.Display)]
     [InlineData(@"\displaystyle\begin{pmatrix}a\end{pmatrix}", @"\begin{pmatrix}a\end{pmatrix}", MathMode.Inline)]

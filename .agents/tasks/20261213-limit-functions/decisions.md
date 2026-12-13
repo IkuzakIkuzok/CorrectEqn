@@ -1,0 +1,2 @@
+- [Codex] Kept the below/above wrapping inside `Function` instead of sharing it with `Sideset` (minimal change within the approved scope).
+- [Codex] Tests in a new `LimitFunctionTests.cs` with shared structure assertions that also check strict/approximate equivalence.

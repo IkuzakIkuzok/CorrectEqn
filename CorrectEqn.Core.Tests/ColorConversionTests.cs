@@ -96,6 +96,7 @@ public sealed class ColorConversionTests
     [InlineData(@"\mathrlap{x}")]
     [InlineData(@"\underset{y}{x}")]
     [InlineData(@"\lim_{x}y")]
+    [InlineData(@"\max_{i}^{n}a")]
     [InlineData(@"\xrightarrow[a]{b}")]
     [InlineData(@"x_i^j")]
     public void WholeStructuresAreColored(string body)

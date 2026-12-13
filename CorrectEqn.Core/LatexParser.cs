@@ -1173,16 +1173,19 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private XElement Function(string command)
     {
-        var name = Run(command == "operatorname" ? RawGroup(@"\operatorname") : command);
+        var starred = command == "operatorname" && Peek() == "*";
+        if (starred) Take();
+        var limitFunction = starred || LatexSymbols.LimitFunctions.Contains(command);
+        var name = Run(command == "operatorname" ? RawGroup(starred ? @"\operatorname*" : @"\operatorname") : command);
         Properties(name).Add(Val("sty", "p"));
-        var (sub, sup, _) = ReadScripts();
+        var (sub, sup, location) = ReadScripts(limits: limitFunction);
         List<XElement> names = [name];
-        if (LatexSymbols.LimitFunctions.Contains(command) && sub is not null)
+        if (limitFunction && (location ?? (this.style == MathStyle.D ? "undOvr" : "subSup")) == "undOvr")
         {
-            names = [E("limLow", E("e", names), E("lim", sub))];
-            sub = null;
+            if (sub is not null) names = [E("limLow", E("e", names), E("lim", sub))];
+            if (sup is not null) names = [E("limUpp", E("e", names), E("lim", sup))];
         }
-        names = ApplyScripts(names, sub, sup);
+        else names = ApplyScripts(names, sub, sup);
         while (Peek() == @"\color" || StyleCommand(Peek()) == this.style)
         {
             if (Peek() == @"\color") ColorDeclaration();

@@ -176,11 +176,9 @@ public sealed class CoverageTests
         { @"\ln", "ln" },
         { @"\lg", "lg" },
         { @"\exp", "exp" },
-        { @"\det", "det" },
         { @"\dim", "dim" },
         { @"\ker", "ker" },
         { @"\deg", "deg" },
-        { @"\gcd", "gcd" },
         { @"\arg", "arg" },
         { @"\hom", "hom" },
     };
@@ -195,6 +193,8 @@ public sealed class CoverageTests
         { @"\liminf", "liminf" },
         { @"\limsup", "limsup" },
         { @"\Pr", "Pr" },
+        { @"\det", "det" },
+        { @"\gcd", "gcd" },
     };
 
     [Theory]
@@ -297,7 +297,7 @@ public sealed class CoverageTests
     [MemberData(nameof(LimitFunctions))]
     public void LimitFunctionSubscriptIsUnderName(string command, string name)
     {
-        var function = OnlyChild(Math(Convert(command + "_{n} x")), "func");
+        var function = OnlyChild(Math(Convert(command + "_{n} x", MathMode.Display)), "func");
         var limit = OnlyChild(function.Element(M + "fName")!, "limLow");
         var run = OnlyChild(limit.Element(M + "e")!, "r");
         Assert.Equal(name, Text(run));

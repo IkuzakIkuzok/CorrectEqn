@@ -162,7 +162,7 @@ public sealed class ConversionTests
     [Fact] // A17
     public void LimitHasLowerNameLimit()
     {
-        var function = One(Convert(@"\lim_{x\to 0} f(x)"), "func");
+        var function = One(Convert(@"\lim_{x\to 0} f(x)", MathMode.Display), "func");
         var limit = function.Element(M + "fName")!.Element(M + "limLow")!;
         Assert.Equal("lim", Text(limit.Element(M + "e")!));
         Assert.Equal("x→0", Text(limit.Element(M + "lim")!));
