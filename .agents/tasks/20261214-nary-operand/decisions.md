@@ -1,0 +1,3 @@
+- [Codex] The operand predicate is a private `NaryOperand` method beside `Nary`, keeping the operand rule next to its only caller.
+- [Codex] The bracket helpers keep their function-specific names (`CurrentFunctionBracket`, `FunctionBracketEnd`); the spec allowed a rename, and Codex kept the diff minimal.
+- [Codex] The `\int(-x)` row moved from `FunctionOperandTests.ExistingOutputIsUnchanged` into `NaryOperandTests`, as the spec allowed.

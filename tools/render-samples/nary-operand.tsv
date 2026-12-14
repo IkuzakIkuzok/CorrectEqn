@@ -1,0 +1,14 @@
+# M1 large-operator operand render samples: id, mode, LaTeX (tab-separated).
+A1	Display	\int(-x)\,dx
+A2	Display	\sum_{i}(-1)^i a_i
+A2-inline	Inline	\sum_{i}(-1)^i a_i
+A3-paren	Display	\sum_i (a_i+b_i)
+A3-square	Display	\sum_i [a-b]
+A4-single	Display	\sum_i |a_i-b|
+A4-double	Display	\sum_i \|x-y\|
+A4-sized	Display	\sum_i \bigl(a-b\bigr)
+A5-plus	Display	\int_0^1 (x-1)\,dx+C
+A5-rel	Display	\sum_i(a-b)=c
+A6	Display	\sum_i(\sum_j(-1)^j)
+A7	Inline	\sum_i (\displaystyle a-b)
+A8-closer	Display	(\sum_i a_i)^2

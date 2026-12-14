@@ -30,6 +30,7 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | U+00B7 MIDDLE DOT in an `m:r` between letters | Spaced as an operator on both sides | `\cdotp` does not look like LaTeX's punctuation dot (tight before it); left unchanged | 2026-12-13, 20261213-punct-spacing |
 | `,` directly after an `m:func` (`\sin x,y`) | A gap before the comma, also when no space run follows the function (`\sin x{,}y`) | Word's own spacing after a function; not caused by the space after punctuation | 2026-12-13, 20261213-punct-spacing |
 | `−` after an `m:func` whose `m:e` holds only `(` (`[(]` in `m:e`, then `[−][x][)]`) | The minus gets binary-operator spacing: "sin( − x)" | A whole bracket pair after a function name goes into `m:e` | 2026-12-14, 20261214-function-operand |
+| `−` after an `m:nary` whose `m:e` holds only `(` (`\int(-x)`, `\sum_i(-1)^i`) | The minus gets binary-operator spacing: "∫( − x)", "∑( − 1)ⁱ" | A whole bracket pair in a large operator's operand goes into `m:e` | 2026-12-14, 20261214-nary-operand |
 | Items after an `m:func` (`f(x)` after `lim`, `B` after `det A⁻¹`, `x` after `sin 2`) | A gap after the function, where LaTeX has none | Items TeX sets without space after the first one go into `m:e`; the argument still ends at operators, relations, punctuation, functions, fractions, `\left`, spaces and text | 2026-12-14, 20261214-function-operand |
 
 ### Normalized by Word
