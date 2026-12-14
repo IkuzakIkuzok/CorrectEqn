@@ -51,6 +51,9 @@
 - Conventions: <follow .editorconfig / analyzer settings, etc.>
 - Design rules: <rules from docs/DEVELOPMENT.md that apply here (layer dependencies, validation responsibilities,
   units, acquisition identity, background publication, etc.), stated concretely for this task>
+- Existing tests whose expectations change: list them from a run of the full test suite against a prototype or stub of
+  the change, not from a search of test inputs (inputs can be assembled in code); state that all other tests pass
+  unchanged.
 
 ## 5. Non-goals
 
