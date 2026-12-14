@@ -76,8 +76,9 @@ Success: both spaces appear, as `\;` and `\quad` do today.
     「Word では一部の記号の空白が LaTeX と異なるため…」:
   - EN: "`\iff`, `\implies`, and `\impliedby` include the spaces amsmath puts around their arrows, as `\;` does. In
     `align`, `align*`, and `aligned`, a `\quad` space separates the column pairs (`a &= b & c &= d`). In `align` and
-    `align*`, LaTeX spreads the pairs across the line; Word shows them a `\quad` apart."
-  - JA: 「`\iff`、`\implies`、`\impliedby` には、amsmath と同じく矢印の前後に `\;` と同じ空白が入ります。`align`、`align*`、`aligned` では、列の組（`a &= b & c &= d`）の間に `\quad` と同じ空白が入ります。`align` と `align*` では、LaTeX は組を行全体に広げますが、Word では `\quad` 分の間隔になります。」
+    `align*`, LaTeX spreads the pairs across the line; Word shows them a `\quad` apart, or spreads them
+    itself when the rows have equation numbers."
+  - JA: 「`\iff`、`\implies`、`\impliedby` には、amsmath と同じく矢印の前後に `\;` と同じ空白が入ります。`align`、`align*`、`aligned` では、列の組（`a &= b & c &= d`）の間に `\quad` と同じ空白が入ります。`align` と `align*` では、LaTeX は組を行全体に広げますが、Word では `\quad` 分の間隔になります。式番号の付いた行では、Word も組を行全体に広げます。」
 
 ## 4. Constraints
 
@@ -141,7 +142,7 @@ Success: both spaces appear, as `\;` and `\quad` do today.
 | A16 | `a:\iff b`, `a\xrightarrow{f}\iff b`, `a\iff -1`, `x:\implies^a y` | as in 3.1 (last bullet); the last: `[x][U+2004]▢[:][U+2004]▢sSup{⟹}{a}[U+2004][U+2004][y]` | R1 | Automated |
 | A17 | `\begin{aligned}\scriptstyle a&=b&c&=d\end{aligned}`, `\begin{aligned}a&=b\color{red}&c&=d\end{aligned}` | U+2003 run before the 2nd `&`, outside the style box, uncolored | R2 | Automated |
 | A18 | `tools/Compare-ConversionOutputs.ps1` run from a 3e6eb3c checkout (baseline: its build; candidate: the task build) | every differing input contains `\iff`, `\implies`, `\impliedby`, or an `align`-type row with two or more `&` (Claude checks the list) | R3 | Manual (Claude) |
-| M1 | `tools/render-samples/explicit-spaces.tsv`: A2, A3, A10, A11, A16 in display, plus `\begin{align}a&=b&c&=d\\eeee&=f&g&=h\end{align}` and the same rows in `align*` and `aligned`, and the em references `a\quad a` and `aa` in display. Render the file with `tools/Invoke-ConversionRender.ps1` (Word closed) twice: with the task build and with the 3e6eb3c build (baseline, no gap); render the `\iff` and `aligned` inputs with LuaLaTeX (10pt) | `\iff` family (A2, A3, A16) and `aligned`: gaps match the LuaLaTeX rendering (`aligned` pairs are `\minalignsep` = 10pt apart, a `\quad` at 10pt). `align` / `align*`: in the row whose first pair is widest (row 2), the second pair starts one `\quad` further right than in the baseline rendering (the width difference between `a\quad a` and `aa`); the second pair's alignment point is aligned across rows; the pairs are not spread across the line as in LaTeX (intended, see 1) | R1, R2 | Manual (Claude) |
+| M1 | `tools/render-samples/explicit-spaces.tsv`: A2, A3, A10, A11, A16 in display, plus `\begin{align}a&=b&c&=d\\eeee&=f&g&=h\end{align}` the same rows in `align*` and `aligned`, the `align` rows with `\notag` on both, and the em references `a\quad a` and `aa` in display. Render the file with `tools/Invoke-ConversionRender.ps1` (Word closed) twice: with the task build and with the 3e6eb3c build (baseline, no gap); render the `\iff` and `aligned` inputs with LuaLaTeX (10pt) | `\iff` family (A2, A3, A16) and `aligned`: gaps match the LuaLaTeX rendering (`aligned` pairs are `\minalignsep` = 10pt apart, a `\quad` at 10pt). `align` / `align*` without equation numbers (all rows `\notag`, or `align*` without `\tag`): in the row whose first pair is widest (row 2), the second pair starts one `\quad` further right than in the baseline rendering (the width difference between `a\quad a` and `aa`). With equation numbers, Word spreads the pairs across the line in the baseline too (found in M1 on 2026-12-14; README states it); check only that the pairs stay spread; the second pair's alignment point is aligned across rows; the pairs are not spread across the line as in LaTeX (intended, see 1) | R1, R2 | Manual (Claude) |
 
 ## 8. Validation
 

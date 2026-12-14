@@ -9,6 +9,7 @@ A16-4	Display	x:\implies^a y
 A10	Display	\begin{aligned}a&=b&c&=d\end{aligned}
 A11	Display	\begin{align}a&=b&c&=d&e&=f\\g&=h&i&=j\end{align}
 R-align	Display	\begin{align}a&=b&c&=d\\eeee&=f&g&=h\end{align}
+R-align-notag	Display	\begin{align}a&=b&c&=d\notag\\eeee&=f&g&=h\notag\end{align}
 R-align-star	Display	\begin{align*}a&=b&c&=d\\eeee&=f&g&=h\end{align*}
 R-aligned	Display	\begin{aligned}a&=b&c&=d\\eeee&=f&g&=h\end{aligned}
 EM-quad	Display	a\quad a
