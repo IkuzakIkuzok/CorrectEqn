@@ -1,0 +1,31 @@
+# M1 math-class spacing render samples (20261214-math-classes): id, mode, LaTeX (tab-separated).
+E1	Inline	a:b
+E2	Inline	x:=y
+E3	Inline	a=:b
+E4	Inline	x::y
+E5	Inline	\{x:x>0\}
+E6	Inline	(:)
+E7	Inline	x_{a:b}
+E8	Inline	n!=m
+E9	Inline	\triangle ABC
+E10	Inline	a\xrightarrow{f}b
+E11	Inline	\sum_i a_i:b
+E12	Inline	x\colon y
+E13	Inline	x:=-1
+E14	Inline	a:-1
+E15	Inline	a\xrightarrow{f}-b
+A4-1	Display	a:b
+A4-2	Display	x:=y
+A5-1	Inline	x^{a:b}
+A5-2	Inline	x_{n!}
+A5-3	Inline	x^{\triangle}
+A6	Inline	\scriptstyle a:b\textstyle a:b
+A7	Display	\begin{aligned}f&:A\to B\end{aligned}
+A8-1	Display	\begin{aligned}f:&A\end{aligned}
+A8-2	Display	\begin{cases}a&:b\end{cases}
+A11	Inline	a\xrightarrow{f}=b
+A11b-1	Inline	x:\pm 1
+A11b-2	Inline	a+:b
+A11b-3	Inline	\scriptstyle x:=-1
+X1	Display	f : A \to B
+X2	Display	\{x : x \in A\}

@@ -50,6 +50,14 @@ without stretching and rewrote the inserted XML (2026-12-09).
 |---|---|---|---|
 | `,` or `;` in an `m:r`, alone or in one run with its neighbors, in display, inline and script positions | No space after it | LaTeX's thin space after punctuation is written as a U+2009 run | 2026-12-13, 20261213-punct-spacing |
 | U+2009 run between `,` and `−` (`(a,-b)`) | The minus stays a prefix sign, without binary-operator spacing | The space after punctuation | 2026-12-13, 20261213-punct-spacing |
+| `:` in an `m:r` between letters (`a:b`, `f:A→B`) | Spaced like punctuation, not as a relation as in LaTeX | `:` goes in an `m:box` with U+2004 runs around it | 2026-12-14, 20261214-math-classes |
+| `!` in an `m:r` (`n!`, before `=` or `+`) | Sometimes a gap after it, as after a closing bracket | `!` goes in an `m:box` | 2026-12-14, 20261214-math-classes |
+| `△` (U+25B3) in an `m:r` (`\triangle ABC`) | Spaced as a binary operator; TeX's `\triangle` is ordinary | `\triangle` goes in an `m:box` | 2026-12-14, 20261214-math-classes |
+| `m:box` with no properties around one symbol | The content is spaced as an ordinary symbol, in display, inline and script positions | Used to cancel Word's own class of a symbol | 2026-12-14, 20261214-math-classes |
+| `m:groupChr` (`\xrightarrow`) between letters | No relation spacing around it; treated as ordinary | U+2004 runs around `\xrightarrow`, `\xleftarrow` | 2026-12-14, 20261214-math-classes |
+| U+2004 run, `m:box` holding `:`, then `=` in an `m:r` (`x:=y`) | A gap between `:` and `=` (Word spaces `=` as a relation after the ordinary box) | Every relation next to a boxed `:` is boxed too; boxing both, or `:=` in one box, renders as LaTeX | 2026-12-14, 20261214-math-classes |
+| `−` or `+` directly after a boxed relation and a U+2004 run (`x:=-1`, `a:-1`) | Binary-operator spacing ("x := − 1"); an unboxed `=` keeps the minus a prefix sign | A sign next to a corrected relation goes in an `m:box`, which renders as a prefix sign | 2026-12-14, 20261214-math-classes |
+| `m:nary`, `m:func`, `m:f` after a boxed `:=` and a U+2004 run | Same gap as after a plain `=` | No correction needed | 2026-12-14, 20261214-math-classes |
 | `m:borderBox` with empty properties | A box around the content | `\boxed` | 2026-12-10, 20261210-boxed-cancel-not |
 | `m:borderBox` with all four `hide*` and `strikeBLTR` / `strikeTLBR` | Only the diagonal strokes, also across a fraction | `\cancel \bcancel \xcancel` | 2026-12-10, 20261210-boxed-cancel-not |
 | `m:groupChr` with an arrow, `pos` = `vertJc` = `bot` | Arrow under the content, stretched to it, on the baseline; content in script size | `\xrightarrow{…}` | 2026-12-10, 20261210-x-arrows |
