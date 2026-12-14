@@ -98,6 +98,11 @@ Success: both spaces appear, as `\;` and `\quad` do today.
     (U+2003 before the 2nd `&`).
   - `MathClassSpacingTests.cs` `ReadmeDocumentsCorrections` (lines 170–171): the expected preceding sentence becomes
     the new one of 3.3.
+  - `ConversionTests.cs` lines 341–358 (`AlignmentRunsPreservePositionsAndSeparateNumbers`,
+    `\begin{<env>}&12&34&&56&\end{<env>}`): for `align`, `align*` and `aligned` the expected row content becomes
+    `["&", "12", " ", "&", "34", "&", " ", "&", "56", "&"]` (U+2003 before the 2nd and 4th `&`); the
+    `split` row keeps `["&", "12", "&", "34", "&", "&", "56", "&"]`. Keep the other assertions (every item is an
+    `m:r` with one `m:t`, no `m:aln`). (Added 2026-12-14 after Codex run 1; omitted from the first Approved version.)
   The other tests with `align`-type rows have one `&` per row (checked on 3e6eb3c: `ConversionTests.cs` lines 25, 317,
   415, 474, `ColorConversionTests.cs` line 68, `EquationReferenceTests.cs` line 177,
   `MathClassSpacingTests.AlignmentRightHandCellsHaveImplicitOther`). `MathClassTests` checks only classes (`\iff`
@@ -131,7 +136,7 @@ Success: both spaces appear, as `\;` and `\quad` do today.
 | A11 | `align`, `align*` with `a&=b&c&=d&e&=f\\g&=h&i&=j` (display mode; the converter accepts these today) | U+2003 before the 2nd and 4th `&` of row 1 and the 2nd `&` of row 2 | R2 | Automated |
 | A12 | `\begin{aligned}a&=b\\c&=d\end{aligned}`, `\begin{gathered}a\\b\end{gathered}`, `\begin{cases}a&b\\c&d\end{cases}`, `\begin{matrix}a&b&c\end{matrix}`, `\begin{split}a&=b&c&=d\end{split}` (display) | unchanged (no U+2003) | R2, R3 | Automated |
 | A13 | `\begin{aligned}\color{red}a&=b&c&=d\end{aligned}` | the U+2003 run has no color | R2 | Automated |
-| A14 | changed rows of 4 (CoverageTests 71–72, LatexSymbolTests 49, MathClassSpacingTests 113–114 and 170–171) | CoverageTests / LatexSymbolTests rows moved to the new tests of A1–A2; MathClassSpacingTests expectations as in 4 | R1, R2 | Automated |
+| A14 | changed rows of 4 (CoverageTests 71–72, LatexSymbolTests 49, MathClassSpacingTests 113–114 and 170–171, ConversionTests 341–358) | CoverageTests / LatexSymbolTests rows moved to the new tests of A1–A2; MathClassSpacingTests and ConversionTests expectations as in 4 | R1, R2 | Automated |
 | A15 | README paragraphs of 3.3 in both languages; `ReadmeConsistencyTests` | text present; tests green | R3 | Automated + review |
 | A16 | `a:\iff b`, `a\xrightarrow{f}\iff b`, `a\iff -1`, `x:\implies^a y` | as in 3.1 (last bullet); the last: `[x][U+2004]▢[:][U+2004]▢sSup{⟹}{a}[U+2004][U+2004][y]` | R1 | Automated |
 | A17 | `\begin{aligned}\scriptstyle a&=b&c&=d\end{aligned}`, `\begin{aligned}a&=b\color{red}&c&=d\end{aligned}` | U+2003 run before the 2nd `&`, outside the style box, uncolored | R2 | Automated |

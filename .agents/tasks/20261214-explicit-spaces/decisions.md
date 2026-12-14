@@ -1,0 +1,2 @@
+- [Codex] Produce arrow spaces in the parser; apply scripts and relation boxes only to the arrow.
+- [Codex] Reuse the row’s cell counter for gaps before even-numbered alignment tabs.
