@@ -1172,7 +1172,21 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         location ??= command.Contains("int") ? "subSup" : "undOvr";
         return E("nary", E("naryPr", Val("chr", character), Val("limLoc", location),
             Val("subHide", sub is null ? "1" : "0"), Val("supHide", sup is null ? "1" : "0")),
-            E("sub", sub), E("sup", sup), E("e", this.probeItems ? [] : SequenceContent(OperandEnd)));
+            E("sub", sub), E("sup", sup), E("e", this.probeItems ? [] : NaryOperand()));
+    }
+
+    private List<XElement> NaryOperand()
+    {
+        var through = -1;
+        return SequenceContent(() =>
+        {
+            if (this.index <= through) return false;
+            if (OperandEnd()) return true;
+            var kind = CurrentFunctionBracket();
+            if (kind is FunctionBracket.Open or FunctionBracket.SingleBar or FunctionBracket.DoubleBar)
+                through = FunctionBracketEnd(this.index, kind);
+            return false;
+        });
     }
 
     private XElement Function(string command)
