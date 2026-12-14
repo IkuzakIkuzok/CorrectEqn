@@ -160,6 +160,12 @@ public sealed class LatexSymbolTests
         var argument = symbolClass == "nary" ? "_{i=1}^{n} A" : symbolClass == "accent" ? command == @"\mathring" ? "{A}" : "{x}" : "";
         var math = Assert.Single(Convert(command + argument).Descendants(M + "oMath"));
         var element = Assert.Single(math.Elements());
+        if (command == @"\triangle")
+        {
+            Assert.Equal(M + "box", element.Name);
+            Assert.Null(element.Element(M + "boxPr"));
+            element = Assert.Single(element.Element(M + "e")!.Elements());
+        }
         var expected = char.ConvertFromUtf32(codePoint);
         if (symbolClass == "nary")
         {

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
+using static CorrectEqn.Core.LatexSymbols;
 using static CorrectEqn.Core.Omml;
 
 namespace CorrectEqn.Core;
@@ -257,6 +258,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var prefixes = new List<List<XElement>>();
         var result = new List<XElement>();
         (List<XElement> Content, int Index, XElement Space)? pendingPunctuation = null;
+        var items = new List<SequenceItem>();
+        var cell = 0;
         foreach (var scope in scopes) { prefixes.Add(result); result = []; }
         while (true)
         {
@@ -281,6 +284,9 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             if (token == "&" && alignment)
             {
                 pendingPunctuation = null;
+                CorrectRelations(items, cell % 2 == 1);
+                items.Clear();
+                cell++;
                 for (var i = scopes.Count - 1; i >= 0; i--)
                 {
                     if (result.Count > 0) FinishStyle(scopes[i]);
@@ -320,7 +326,12 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             }
             var punctuation = token is "," or ";" && Level(this.style) == 0;
             var color = this.activeColor;
-            AppendSequence(result, Atom());
+            var itemStyle = this.style;
+            var nodes = Atom();
+            if (token is "!" or ":" or @"\triangle") nodes = [E("box", E("e", nodes))];
+            var itemIndex = result.Count;
+            AppendSequence(result, nodes);
+            if (!IsNonAtom(token)) items.Add(new SequenceItem(token, result, nodes, itemIndex, itemStyle, color));
             if (punctuation)
             {
                 var space = Run("\u2009"); // THIN SPACE
@@ -329,6 +340,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 pendingPunctuation = (result, result.Count, space);
             }
         }
+        CorrectRelations(items, alignment && cell % 2 == 1);
         for (var i = scopes.Count - 1; i >= 0; i--)
         {
             if (continued is null && result.Count > 0) FinishStyle(scopes[i]);
@@ -336,6 +348,74 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             result = prefixes[i];
         }
         return result;
+    }
+
+    // Keep output-list references until the style scopes are folded into size boxes.
+    // This permits a later corrected relation to box earlier relations and adjacent signs.
+    private sealed class SequenceItem(string token, List<XElement> content, List<XElement> nodes, int index, MathStyle style, string? color)
+    {
+        internal readonly string Token = token;
+        internal readonly MathClass Class = ClassOf(token);
+        internal readonly List<XElement> Content = content;
+        internal List<XElement> Nodes = nodes;
+        internal readonly int Index = index;
+        internal readonly MathStyle Style = style;
+        internal readonly string? Color = color;
+        internal bool Boxed = token is "!" or ":" or @"\triangle";
+        internal bool Arrow => this.Token is @"\xrightarrow" or @"\xleftarrow";
+
+        internal void Box()
+        {
+            if (this.Boxed || this.Nodes.Count == 0) return;
+            var index = this.Content.IndexOf(this.Nodes[0]);
+            foreach (var node in this.Nodes) this.Content.Remove(node);
+            var box = E("box", E("e", this.Nodes));
+            this.Content.Insert(index, box);
+            this.Nodes = [box];
+            this.Boxed = true;
+        }
+    }
+
+    private static void CorrectRelations(List<SequenceItem> items, bool implicitOther)
+    {
+        for (var start = 0; start < items.Count; start++)
+        {
+            if (items[start].Class != MathClass.Rel) continue;
+            var end = start;
+            while (end + 1 < items.Count && items[end + 1].Class == MathClass.Rel) end++;
+            var corrected = false;
+            for (var i = start; i <= end; i++) corrected |= items[i].Token == ":" || items[i].Arrow;
+            if (corrected)
+            {
+                var first = items[start];
+                var last = items[end];
+                var before = start == 0 ? null : items[start - 1];
+                var after = end + 1 == items.Count ? null : items[end + 1];
+                for (var i = start; i <= end; i++)
+                    if (!items[i].Arrow) items[i].Box();
+                if (before?.Class == MathClass.Bin) before.Box();
+                if (after?.Class == MathClass.Bin) after.Box();
+                if (Level(first.Style) == 0 && (before?.Class is MathClass.Other or MathClass.Bin or MathClass.Close
+                    || before is null && implicitOther))
+                {
+                    var content = before?.Content ?? first.Content;
+                    var index = content == first.Content ? content.IndexOf(first.Nodes[0]) : content.Count;
+                    var space = Run("\u2004");
+                    ApplyColor([space], first.Color);
+                    content.Insert(index, space);
+                }
+                if (Level(last.Style) == 0 && after?.Class is MathClass.Other or MathClass.Bin or MathClass.Open)
+                {
+                    var content = after.Content;
+                    var index = content == last.Content ? content.IndexOf(last.Nodes.Last()) + 1
+                        : after.Nodes.Count == 0 ? after.Index : content.IndexOf(after.Nodes[0]);
+                    var space = Run("\u2004");
+                    ApplyColor([space], last.Color);
+                    content.Insert(index, space);
+                }
+            }
+            start = end;
+        }
     }
 
     private static void AppendSequence(List<XElement> result, IEnumerable<XElement> nodes)
@@ -363,7 +443,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var token = Peek();
         if (token is "" or "}" or @"\end" or @"\right" or "&" or @"\\" or "^" or "_")
             throw Error(LatexErrorKind.MissingArgument, detail: command);
-        return Primary();
+        var content = Primary();
+        return token is "!" or ":" or @"\triangle" ? [E("box", E("e", content))] : content;
     }
 
     private List<XElement> Atom()
@@ -1099,9 +1180,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         // A switch that changes the style ends the operand; a no-op switch stays inside it.
         if (StyleCommand(token) is MathStyle target) return target != this.style;
         return token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle" or @"\tag" or @"\notag" or @"\nonumber"
-            or "+" or "-" or "−" or "=" or "<" or ">" or "]"
-            || (PeekCommand() is string command && LatexSymbols.Relations.Contains(command))
-            || (token.Length == 1 && LatexSymbols.RelationCharacters.Contains(token[0]));
+            or "+" or "-" or "\u2212" or "]"
+            || ClassOf(token) == MathClass.Rel;
     }
 
     private (List<XElement>? Sub, List<XElement>? Sup) CornerScripts(string command)
@@ -1214,17 +1294,13 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     }
 
     private static readonly HashSet<string> FunctionEndingCommands = new(
-        ("colon cdotp pm mp times div cdot ast circ bullet oplus ominus otimes oslash odot cap cup wedge land vee lor " +
-        "setminus smallsetminus amalg bigtriangledown bigtriangleup dagger ddagger diamond star triangleleft triangleright " +
-        "uplus wr bigcirc sqcap sqcup Cap Cup doublecap doublecup barwedge veebar doublebarwedge boxdot boxminus boxplus " +
-        "boxtimes centerdot circledast circledcirc circleddash curlyvee curlywedge divideontimes dotplus intercal " +
-        "leftthreetimes rightthreetimes ltimes rtimes bmod pmod mod pod operatorname sideset overbrace underbrace " +
-        "overset underset stackrel xrightarrow xleftarrow bigm Bigm biggm Biggm " +
+        ("bmod pmod mod pod operatorname sideset overbrace underbrace overset underset stackrel " +
         "frac dfrac tfrac cfrac sfrac nicefrac binom dbinom tbinom left " +
         ", : ; quad qquad thinspace medspace thickspace nobreakspace enspace text textrm mbox textbf textit").Split(' '),
         StringComparer.Ordinal);
 
-    private bool FunctionEndingItem() => OperandEnd() || Peek() is ":" or "," or ";" or "*" or "~" or @"\ "
+    private bool FunctionEndingItem() => OperandEnd() || ClassOf(Peek()) is MathClass.Bin or MathClass.Rel or MathClass.Punct
+        || Peek() is "~" or @"\ "
         || PeekCommand() is string command && (FunctionEndingCommands.Contains(command)
             || LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command)
             || LatexSymbols.Nary.ContainsKey(command));

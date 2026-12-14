@@ -93,9 +93,11 @@ public sealed class ExtensibleArrowTests
     public void SurroundingRunsRemainOutsideArrow()
     {
         var children = Math(@"A\xrightarrow{f}B").Elements().ToArray();
-        Assert.Equal(["r", "groupChr", "r"], children.Select(e => e.Name.LocalName));
+        Assert.Equal(["r", "r", "groupChr", "r", "r"], children.Select(e => e.Name.LocalName));
         Assert.Equal("A", Text(children[0]));
-        Assert.Equal("B", Text(children[2]));
+        Assert.Equal("B", Text(children[4]));
+        Assert.Equal("\u2004", Text(children[1]));
+        Assert.Equal("\u2004", Text(children[3]));
     }
 
     [Theory]
@@ -104,10 +106,12 @@ public sealed class ExtensibleArrowTests
     public void ArrowEndsLargeOperatorOperand(string arrow, string element)
     {
         var children = Math(@"\sum_i a_i " + arrow + " b").Elements().ToArray();
-        Assert.Equal(["nary", element, "r"], children.Select(e => e.Name.LocalName));
+        Assert.Equal(["nary", "r", element, "r", "r"], children.Select(e => e.Name.LocalName));
         AssertContent(children[0].Element(M + "e")!.Elements(), "a_i");
-        Assert.True(XNode.DeepEquals(Assert.Single(Math(arrow).Elements()), children[1]));
-        Assert.Equal("b", Text(children[2]));
+        Assert.True(XNode.DeepEquals(Assert.Single(Math(arrow).Elements()), children[2]));
+        Assert.Equal("b", Text(children[4]));
+        Assert.Equal("\u2004", Text(children[1]));
+        Assert.Equal("\u2004", Text(children[3]));
     }
 
     [Theory]

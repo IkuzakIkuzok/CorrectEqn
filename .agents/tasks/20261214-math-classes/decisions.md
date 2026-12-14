@@ -1,1 +1,3 @@
 - [Codex] None (run 1 stopped before implementing)
+- [Codex] Used internal `MathClass`, a command dictionary, and character classification in `LatexSymbols` (one classification source).
+- [Codex] Tracked items and their output lists until style scopes close (preserves relation boundaries and space placement).
