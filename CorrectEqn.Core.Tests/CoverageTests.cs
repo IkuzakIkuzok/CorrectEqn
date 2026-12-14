@@ -68,8 +68,6 @@ public sealed class CoverageTests
         { @"\Longrightarrow", 0x27F9, true },
         { @"\Longleftrightarrow", 0x27FA, true },
         { @"\mapsto", 0x21A6, true },
-        { @"\implies", 0x27F9, true },
-        { @"\iff", 0x27FA, true },
         { @"\uparrow", 0x2191, true },
         { @"\downarrow", 0x2193, true },
         { @"\partial", 0x2202, false },

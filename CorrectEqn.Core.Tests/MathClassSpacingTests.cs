@@ -111,7 +111,7 @@ public sealed class MathClassSpacingTests
     public void CellsEndRunsAndOnlyOddAlignmentCellsHaveImplicitOther()
     {
         var row = Assert.Single(Math(@"\begin{aligned}f:&A&:b&:c\end{aligned}").Descendants(M + "eqArr")).Element(M + "e")!;
-        Assert.Equal("[f][THICK]box{e{[:]}}[&][A][&]box{e{[:]}}[THICK][b][&][THICK]box{e{[:]}}[THICK][c]", Shape(row.Elements()));
+        Assert.Equal("[f][THICK]box{e{[:]}}[&][A][QUAD][&]box{e{[:]}}[THICK][b][&][THICK]box{e{[:]}}[THICK][c]", Shape(row.Elements()));
         var cells = Assert.Single(Math(@"\begin{cases}a&:b\end{cases}").Descendants(M + "mr")).Elements(M + "e").ToArray();
         Assert.Equal("[a]", Shape(cells[0].Elements()));
         Assert.Equal("box{e{[:]}}[THICK][b]", Shape(cells[1].Elements()));
@@ -167,8 +167,8 @@ public sealed class MathClassSpacingTests
         Assert.Contains(paragraph, readme);
         var preceding = readme.Substring(0, readme.IndexOf(paragraph, System.StringComparison.Ordinal)).TrimEnd();
         Assert.EndsWith(file == "README.md"
-            ? "Other spacing between math items is left to Word, except for the symbols in the next paragraph."
-            : "それ以外の数式要素間の空白は、次の段落の記号を除いて Word に任せます。", preceding);
+            ? "Other spacing between math items is left to Word, except as described in the next two paragraphs."
+            : "それ以外の数式要素間の空白は、次の2つの段落で説明するものを除いて Word に任せます。", preceding);
     }
 
 }

@@ -238,19 +238,19 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return token;
     }
 
-    private List<XElement> Sequence(Func<bool> stop, Row? row = null, bool alignment = false)
+    private List<XElement> Sequence(Func<bool> stop, Row? row = null, bool alignment = false, bool pairGaps = false)
     {
         var savedStyle = this.style;
         var savedReducedContext = this.reducedContext;
         var savedColor = this.activeColor;
-        var result = SequenceContent(stop, row, alignment, savedColor);
+        var result = SequenceContent(stop, row, alignment, savedColor, pairGaps: pairGaps);
         this.activeColor = savedColor;
         this.style = savedStyle;
         this.reducedContext = savedReducedContext;
         return result;
     }
 
-    private List<XElement> SequenceContent(Func<bool> stop, Row? row = null, bool alignment = false, string? entryColor = null, List<StyleScope>? continued = null)
+    private List<XElement> SequenceContent(Func<bool> stop, Row? row = null, bool alignment = false, string? entryColor = null, List<StyleScope>? continued = null, bool pairGaps = false)
     {
         // Each prefix is the content before one nested switch. Delimiter segments share
         // scopes, but build separate boxes because a box cannot span two m:e arguments.
@@ -299,6 +299,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 prefixes.Clear();
                 Take();
                 this.activeColor = entryColor;
+                if (pairGaps && cell % 2 == 0) result.Add(Run("\u2003"));
                 result.Add(Run("&"));
                 continue;
             }
@@ -350,6 +351,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return result;
     }
 
+    private static bool ExplicitArrowSpaces(string token) => token is @"\iff" or @"\implies" or @"\impliedby";
+
     // Symbols Word spaces unlike their TeX class; in a box Word spaces them as ordinary symbols.
     private static bool AlwaysBoxed(string token) => token is "!" or ":" or @"\triangle";
 
@@ -370,6 +373,17 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         internal void Box()
         {
             if (this.Boxed || this.Nodes.Count == 0) return;
+            if (ExplicitArrowSpaces(this.Token))
+            {
+                var arrow = this.Nodes[1];
+                var arrowIndex = this.Content.IndexOf(arrow);
+                this.Content.RemoveAt(arrowIndex);
+                var arrowBox = E("box", E("e", arrow));
+                this.Content.Insert(arrowIndex, arrowBox);
+                this.Nodes[1] = arrowBox;
+                this.Boxed = true;
+                return;
+            }
             var index = this.Content.IndexOf(this.Nodes[0]);
             foreach (var node in this.Nodes) this.Content.Remove(node);
             var box = E("box", E("e", this.Nodes));
@@ -453,7 +467,9 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     private List<XElement> Atom()
     {
         var color = this.activeColor;
-        var content = Scripts(Primary());
+        var spaced = ExplicitArrowSpaces(Peek());
+        var content = Primary();
+        content = spaced ? [content[0], .. Scripts([content[1]]), content[2]] : Scripts(content);
         ApplyColor(content, color);
         return content;
     }
@@ -477,7 +493,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         if (token is "}" or @"\end" or @"\right" or @"\middle") throw Error(LatexErrorKind.UnbalancedGroup, position);
         if (token is "&" or @"\\" or "$" or "#" or "") throw Error(LatexErrorKind.MisplacedToken, position);
         if (command is null) return [Character(token)];
-        if (LatexSymbols.Characters.TryGetValue(command, out var character)) return [Symbol(command, character)];
+        if (LatexSymbols.Characters.TryGetValue(command, out var character))
+            return ExplicitArrowSpaces(token) ? [Run("\u2004"), Symbol(command, character), Run("\u2004")] : [Symbol(command, character)];
         if (LatexSymbols.Nary.TryGetValue(command, out character)) return [Nary(command, character)];
         if (LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command) || command == "operatorname")
             return [Function(command)];
@@ -1501,7 +1518,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             while (true)
             {
                 var content = InStyle(matrix ? (name == "smallmatrix" ? MathStyle.S : MathStyle.T) : MathStyle.D,
-                    () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : row, alignment));
+                    () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : row, alignment, name is "align" or "align*" or "aligned"));
                 if (matrix) cells.Add(E("e", content));
                 else row.Content.AddRange(content);
                 if (!matrix || Peek() != "&") break;

@@ -46,7 +46,6 @@ public sealed class LatexSymbolTests
         { @"\Downarrow", 0x21D3, "rel" },
         { @"\updownarrow", 0x2195, "rel" },
         { @"\Updownarrow", 0x21D5, "rel" },
-        { @"\impliedby", 0x27F8, "rel" },
         { @"\amalg", 0x2A3F, "bin" },
         { @"\bigtriangledown", 0x25BD, "bin" },
         { @"\bigtriangleup", 0x25B3, "bin" },

@@ -348,7 +348,10 @@ public sealed class ConversionTests
         var xml = Convert(@"\begin{" + environment + @"}&12&34&&56&\end{" + environment + "}", MathMode.Display);
         var row = Assert.Single(One(xml, "eqArr").Elements(M + "e"));
         var content = row.Elements().TakeWhile(run => Text(run) != "#").ToArray();
-        Assert.Equal(["&", "12", "&", "34", "&", "&", "56", "&"], content.Select(Text));
+        string[] expected = environment == "split"
+            ? ["&", "12", "&", "34", "&", "&", "56", "&"]
+            : ["&", "12", "\u2003", "&", "34", "&", "\u2003", "&", "56", "&"];
+        Assert.Equal(expected, content.Select(Text));
         Assert.All(content, run =>
         {
             Assert.Equal(M + "r", run.Name);
