@@ -12,7 +12,7 @@ public sealed class ExplicitSpacingTests
     private static XElement Math(string source, MathMode mode = MathMode.Inline)
         => Assert.Single(OmmlConverter.Convert(new LatexInput(source, mode)).Descendants(M + "oMath"));
     private static string Shape(IEnumerable<XElement> nodes) => string.Concat(nodes.Select(n =>
-        n.Name == M + "r" ? "[" + n.Element(M + "t")!.Value.Replace("\u2004", "T").Replace("\u2003", "Q").Replace("\u2009", "N") + "]"
+        n.Name == M + "r" ? "[" + n.Element(M + "t")!.Value.Replace("\u2004", "THICK").Replace("\u2003", "QUAD").Replace("\u2009", "THIN") + "]"
         : n.Name.LocalName.EndsWith("Pr", System.StringComparison.Ordinal) ? ""
         : n.Name.LocalName + "{" + Shape(n.Elements()) + "}"));
 
@@ -27,26 +27,26 @@ public sealed class ExplicitSpacingTests
             var math = Math(command, mode);
             Assert.Equal(3, math.Elements().Count());
             Assert.All(math.Elements(), n => Assert.Equal(M + "r", n.Name));
-            Assert.Equal("[T][" + arrow + "][T]", Shape(math.Elements()));
-            Assert.Equal("nary{sub{[i]}sup{}e{sSub{e{[a]}sub{[i]}}}}[T][" + arrow + "][T][b]",
+            Assert.Equal("[THICK][" + arrow + "][THICK]", Shape(math.Elements()));
+            Assert.Equal("nary{sub{[i]}sup{}e{sSub{e{[a]}sub{[i]}}}}[THICK][" + arrow + "][THICK][b]",
                 Shape(Math(@"\sum_i a_i" + command + " b", mode).Elements()));
         }
     }
 
     [Theory]
-    [InlineData(@"a\iff b", "[a][T][⟺][T][b]")]
-    [InlineData(@"x^{a\iff b}", "sSup{e{[x]}sup{[a][T][⟺][T][b]}}")]
-    [InlineData(@"\scriptscriptstyle a\implies b", "box{e{[a][T][⟹][T][b]}}")]
-    [InlineData(@"\sin x\implies y", "func{fName{[sin]}e{[x]}}[T][⟹][T][y]")]
-    [InlineData(@"\iff^a", "[T]sSup{e{[⟺]}sup{[a]}}[T]")]
-    [InlineData(@"a,\iff b", "[a][,][N][T][⟺][T][b]")]
+    [InlineData(@"a\iff b", "[a][THICK][⟺][THICK][b]")]
+    [InlineData(@"x^{a\iff b}", "sSup{e{[x]}sup{[a][THICK][⟺][THICK][b]}}")]
+    [InlineData(@"\scriptscriptstyle a\implies b", "box{e{[a][THICK][⟹][THICK][b]}}")]
+    [InlineData(@"\sin x\implies y", "func{fName{[sin]}e{[x]}}[THICK][⟹][THICK][y]")]
+    [InlineData(@"\iff^a", "[THICK]sSup{e{[⟺]}sup{[a]}}[THICK]")]
+    [InlineData(@"a,\iff b", "[a][,][THIN][THICK][⟺][THICK][b]")]
     [InlineData(@"\Longleftrightarrow", "[⟺]")]
     [InlineData(@"a\Longrightarrow b", "[a][⟹][b]")]
     [InlineData(@"\Longleftarrow", "[⟸]")]
-    [InlineData(@"a:\iff b", "[a][T]box{e{[:]}}[T]box{e{[⟺]}}[T][T][b]")]
-    [InlineData(@"a\xrightarrow{f}\iff b", "[a][T]groupChr{e{[Q][f][Q]}}[T]box{e{[⟺]}}[T][T][b]")]
-    [InlineData(@"a\iff -1", "[a][T][⟺][T][−][1]")]
-    [InlineData(@"x:\implies^a y", "[x][T]box{e{[:]}}[T]box{e{sSup{e{[⟹]}sup{[a]}}}}[T][T][y]")]
+    [InlineData(@"a:\iff b", "[a][THICK]box{e{[:]}}[THICK]box{e{[⟺]}}[THICK][THICK][b]")]
+    [InlineData(@"a\xrightarrow{f}\iff b", "[a][THICK]groupChr{e{[QUAD][f][QUAD]}}[THICK]box{e{[⟺]}}[THICK][THICK][b]")]
+    [InlineData(@"a\iff -1", "[a][THICK][⟺][THICK][−][1]")]
+    [InlineData(@"x:\implies^a y", "[x][THICK]box{e{[:]}}[THICK]box{e{sSup{e{[⟹]}sup{[a]}}}}[THICK][THICK][y]")]
     public void Structure(string source, string expected)
         => Assert.Equal(expected, Shape(Math(source).Elements()));
 
@@ -65,7 +65,7 @@ public sealed class ExplicitSpacingTests
 
     [Fact]
     public void AlignedPairs()
-        => Assert.Equal("eqArr{e{[a][&][=][b][Q][&][c][&][=][d]}}",
+        => Assert.Equal("eqArr{e{[a][&][=][b][QUAD][&][c][&][=][d]}}",
             Shape(Math(@"\begin{aligned}a&=b&c&=d\end{aligned}").Elements()));
 
     [Theory]
@@ -76,8 +76,8 @@ public sealed class ExplicitSpacingTests
         var math = Math(@"\begin{" + environment + @"}a&=b&c&=d&e&=f\\g&=h&i&=j\end{" + environment + "}", MathMode.Display);
         var rows = Assert.Single(math.Descendants(M + "eqArr")).Elements(M + "e").ToArray();
         Assert.Equal(2, rows.Length);
-        Assert.Equal("[a][&][=][b][Q][&][c][&][=][d][Q][&][e][&][=][f]", Shape(rows[0].Elements().TakeWhile(n => n.Element(M + "t")?.Value != "#")));
-        Assert.Equal("[g][&][=][h][Q][&][i][&][=][j]", Shape(rows[1].Elements().TakeWhile(n => n.Element(M + "t")?.Value != "#")));
+        Assert.Equal("[a][&][=][b][QUAD][&][c][&][=][d][QUAD][&][e][&][=][f]", Shape(rows[0].Elements().TakeWhile(n => n.Element(M + "t")?.Value != "#")));
+        Assert.Equal("[g][&][=][h][QUAD][&][i][&][=][j]", Shape(rows[1].Elements().TakeWhile(n => n.Element(M + "t")?.Value != "#")));
     }
 
     [Theory]

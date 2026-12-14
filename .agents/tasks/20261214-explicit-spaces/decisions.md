@@ -1,2 +1,5 @@
 - [Codex] Produce arrow spaces in the parser; apply scripts and relation boxes only to the arrow.
 - [Codex] Reuse the row’s cell counter for gaps before even-numbered alignment tabs.
+- [Codex] Retained parser-generated arrow spaces and per-row alignment counting from run 1.
+- [Codex] Recorded decisions here, following AGENTS.md’s prohibition on notes files.
+- [Claude] ExplicitSpacingTests name spaces THICK/QUAD/THIN like MathClassSpacingTests (Codex used T/Q/N).

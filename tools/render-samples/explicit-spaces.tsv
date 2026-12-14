@@ -1,0 +1,15 @@
+# M1 explicit-space render samples (20261214-explicit-spaces): id, mode, LaTeX (tab-separated).
+A2	Display	a\iff b
+A3-1	Display	x^{a\iff b}
+A3-2	Display	\scriptscriptstyle a\implies b
+A16-1	Display	a:\iff b
+A16-2	Display	a\xrightarrow{f}\iff b
+A16-3	Display	a\iff -1
+A16-4	Display	x:\implies^a y
+A10	Display	\begin{aligned}a&=b&c&=d\end{aligned}
+A11	Display	\begin{align}a&=b&c&=d&e&=f\\g&=h&i&=j\end{align}
+R-align	Display	\begin{align}a&=b&c&=d\\eeee&=f&g&=h\end{align}
+R-align-star	Display	\begin{align*}a&=b&c&=d\\eeee&=f&g&=h\end{align*}
+R-aligned	Display	\begin{aligned}a&=b&c&=d\\eeee&=f&g&=h\end{aligned}
+EM-quad	Display	a\quad a
+EM-none	Display	aa
