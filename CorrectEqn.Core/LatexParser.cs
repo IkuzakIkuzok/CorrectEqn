@@ -328,7 +328,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             var color = this.activeColor;
             var itemStyle = this.style;
             var nodes = Atom();
-            if (token is "!" or ":" or @"\triangle") nodes = [E("box", E("e", nodes))];
+            if (AlwaysBoxed(token)) nodes = [E("box", E("e", nodes))];
             var itemIndex = result.Count;
             AppendSequence(result, nodes);
             if (!IsNonAtom(token)) items.Add(new SequenceItem(token, result, nodes, itemIndex, itemStyle, color));
@@ -350,6 +350,9 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         return result;
     }
 
+    // Symbols Word spaces unlike their TeX class; in a box Word spaces them as ordinary symbols.
+    private static bool AlwaysBoxed(string token) => token is "!" or ":" or @"\triangle";
+
     // Keep output-list references until the style scopes are folded into size boxes.
     // This permits a later corrected relation to box earlier relations and adjacent signs.
     private sealed class SequenceItem(string token, List<XElement> content, List<XElement> nodes, int index, MathStyle style, string? color)
@@ -361,7 +364,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         internal readonly int Index = index;
         internal readonly MathStyle Style = style;
         internal readonly string? Color = color;
-        internal bool Boxed = token is "!" or ":" or @"\triangle";
+        internal bool Boxed = AlwaysBoxed(token);
         internal bool Arrow => this.Token is @"\xrightarrow" or @"\xleftarrow";
 
         internal void Box()
@@ -444,7 +447,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         if (token is "" or "}" or @"\end" or @"\right" or "&" or @"\\" or "^" or "_")
             throw Error(LatexErrorKind.MissingArgument, detail: command);
         var content = Primary();
-        return token is "!" or ":" or @"\triangle" ? [E("box", E("e", content))] : content;
+        return AlwaysBoxed(token) ? [E("box", E("e", content))] : content;
     }
 
     private List<XElement> Atom()

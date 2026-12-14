@@ -13,34 +13,37 @@ public sealed class MathClassSpacingTests
     private static XElement Math(string source, MathMode mode = MathMode.Inline)
         => Assert.Single(OmmlConverter.Convert(new LatexInput(source, mode)).Descendants(M + "oMath"));
 
+    // Spaces are shown by name so that expectations stay readable.
+    private static string Visible(string text) => text.Replace("\u2004", "THICK").Replace("\u2009", "THIN").Replace("\u2003", "QUAD");
+
     // Include every content element and run, omitting only formatting properties.
     private static string Shape(IEnumerable<XElement> elements) => string.Concat(elements.Select(element =>
-        element.Name == M + "r" ? "[" + element.Element(M + "t")!.Value + "]"
+        element.Name == M + "r" ? "[" + Visible(element.Element(M + "t")!.Value) + "]"
         : element.Name.LocalName.EndsWith("Pr", System.StringComparison.Ordinal) ? ""
         : element.Name.LocalName + "{" + Shape(element.Elements()) + "}"));
 
     [Theory]
-    [InlineData("a:b", "[a][ ]box{e{[:]}}[ ][b]")]
-    [InlineData("x:=y", "[x][ ]box{e{[:]}}box{e{[=]}}[ ][y]")]
-    [InlineData("a=:b", "[a][ ]box{e{[=]}}box{e{[:]}}[ ][b]")]
-    [InlineData("x::y", "[x][ ]box{e{[:]}}box{e{[:]}}[ ][y]")]
-    [InlineData("x:=-1", "[x][ ]box{e{[:]}}box{e{[=]}}[ ]box{e{[−]}}[1]")]
-    [InlineData("a:-1", "[a][ ]box{e{[:]}}[ ]box{e{[−]}}[1]")]
-    [InlineData(@"a\xrightarrow{f}-b", "[a][ ]groupChr{e{[ ][f][ ]}}[ ]box{e{[−]}}[b]")]
-    [InlineData(@"\{x:x>0\}", "[{][x][ ]box{e{[:]}}[ ][x][>][0][}]")]
+    [InlineData("a:b", "[a][THICK]box{e{[:]}}[THICK][b]")]
+    [InlineData("x:=y", "[x][THICK]box{e{[:]}}box{e{[=]}}[THICK][y]")]
+    [InlineData("a=:b", "[a][THICK]box{e{[=]}}box{e{[:]}}[THICK][b]")]
+    [InlineData("x::y", "[x][THICK]box{e{[:]}}box{e{[:]}}[THICK][y]")]
+    [InlineData("x:=-1", "[x][THICK]box{e{[:]}}box{e{[=]}}[THICK]box{e{[−]}}[1]")]
+    [InlineData("a:-1", "[a][THICK]box{e{[:]}}[THICK]box{e{[−]}}[1]")]
+    [InlineData(@"a\xrightarrow{f}-b", "[a][THICK]groupChr{e{[QUAD][f][QUAD]}}[THICK]box{e{[−]}}[b]")]
+    [InlineData(@"\{x:x>0\}", "[{][x][THICK]box{e{[:]}}[THICK][x][>][0][}]")]
     [InlineData("(:)", "[(]box{e{[:]}}[)]")]
     [InlineData("x_{a:b}", "sSub{e{[x]}sub{[a]box{e{[:]}}[b]}}")]
     [InlineData("n!=m", "[n]box{e{[!]}}[=][m]")]
     [InlineData(@"\triangle ABC", "box{e{[△]}}[A][B][C]")]
-    [InlineData(@"a\xrightarrow{f}b", "[a][ ]groupChr{e{[ ][f][ ]}}[ ][b]")]
-    [InlineData(@"\sum_i a_i:b", "nary{sub{[i]}sup{}e{sSub{e{[a]}sub{[i]}}}}[ ]box{e{[:]}}[ ][b]")]
+    [InlineData(@"a\xrightarrow{f}b", "[a][THICK]groupChr{e{[QUAD][f][QUAD]}}[THICK][b]")]
+    [InlineData(@"\sum_i a_i:b", "nary{sub{[i]}sup{}e{sSub{e{[a]}sub{[i]}}}}[THICK]box{e{[:]}}[THICK][b]")]
     [InlineData(@"x\colon y", "[x][:][y]")]
-    [InlineData("a,:b", "[a][,][ ]box{e{[:]}}[ ][b]")]
-    [InlineData("a:,b", "[a][ ]box{e{[:]}}[,][ ][b]")]
+    [InlineData("a,:b", "[a][,][THIN]box{e{[:]}}[THICK][b]")]
+    [InlineData("a:,b", "[a][THICK]box{e{[:]}}[,][THIN][b]")]
     [InlineData("[:]", "[[]box{e{[:]}}[]]")]
-    [InlineData(@"a\xrightarrow{f}=b", "[a][ ]groupChr{e{[ ][f][ ]}}box{e{[=]}}[ ][b]")]
-    [InlineData(@"x:\pm 1", "[x][ ]box{e{[:]}}[ ]box{e{[±]}}[1]")]
-    [InlineData("a+:b", "[a]box{e{[+]}}[ ]box{e{[:]}}[ ][b]")]
+    [InlineData(@"a\xrightarrow{f}=b", "[a][THICK]groupChr{e{[QUAD][f][QUAD]}}box{e{[=]}}[THICK][b]")]
+    [InlineData(@"x:\pm 1", "[x][THICK]box{e{[:]}}[THICK]box{e{[±]}}[1]")]
+    [InlineData("a+:b", "[a]box{e{[+]}}[THICK]box{e{[:]}}[THICK][b]")]
     [InlineData("a=-1", "[a][=][−][1]")]
     [InlineData(@"a\le -1", "[a][≤][−][1]")]
     [InlineData("n!-1", "[n]box{e{[!]}}[−][1]")]
@@ -49,19 +52,19 @@ public sealed class MathClassSpacingTests
     [InlineData(@"\sum_i a_i=b", "nary{sub{[i]}sup{}e{sSub{e{[a]}sub{[i]}}}}[=][b]")]
     [InlineData(@"a\mid b", "[a][∣][b]")]
     [InlineData(@"\sin x\colon y", "func{fName{[sin]}e{[x]}}[:][y]")]
-    [InlineData("a:^2b", "[a][ ]box{e{sSup{e{[:]}sup{[2]}}}}[ ][b]")]
+    [InlineData("a:^2b", "[a][THICK]box{e{sSup{e{[:]}sup{[2]}}}}[THICK][b]")]
     [InlineData("n!^2", "[n]box{e{sSup{e{[!]}sup{[2]}}}}")]
     [InlineData(@"\triangle_i", "box{e{sSub{e{[△]}sub{[i]}}}}")]
-    [InlineData(@"a\,=\color{red}:\!b", "[a][ ][ ]box{e{[=]}}box{e{[:]}}[ ][b]")]
-    [InlineData(@"a:+^2b", "[a][ ]box{e{[:]}}[ ]box{e{sSup{e{[+]}sup{[2]}}}}[b]")]
-    [InlineData(@"a\xleftarrow{f}b", "[a][ ]groupChr{e{[ ][f][ ]}}[ ][b]")]
+    [InlineData(@"a\,=\color{red}:\!b", "[a][THIN][THICK]box{e{[=]}}box{e{[:]}}[THICK][b]")]
+    [InlineData(@"a:+^2b", "[a][THICK]box{e{[:]}}[THICK]box{e{sSup{e{[+]}sup{[2]}}}}[b]")]
+    [InlineData(@"a\xleftarrow{f}b", "[a][THICK]groupChr{e{[QUAD][f][QUAD]}}[THICK][b]")]
     [InlineData(":", "box{e{[:]}}")]
-    [InlineData(@"a\not=:b", "[a][ ]box{e{[≠]}}box{e{[:]}}[ ][b]")]
-    [InlineData("a:{}", "[a][ ]box{e{[:]}}[ ]")]
-    [InlineData("{}:b", "[ ]box{e{[:]}}[ ][b]")]
-    [InlineData("a:()", "[a][ ]box{e{[:]}}[ ][(][)]")]
-    [InlineData("():b", "[(][)][ ]box{e{[:]}}[ ][b]")]
-    [InlineData(@"a+\,:\!b", "[a]box{e{[+]}}[ ][ ]box{e{[:]}}[ ][b]")]
+    [InlineData(@"a\not=:b", "[a][THICK]box{e{[≠]}}box{e{[:]}}[THICK][b]")]
+    [InlineData("a:{}", "[a][THICK]box{e{[:]}}[THICK]")]
+    [InlineData("{}:b", "[THICK]box{e{[:]}}[THICK][b]")]
+    [InlineData("a:()", "[a][THICK]box{e{[:]}}[THICK][(][)]")]
+    [InlineData("():b", "[(][)][THICK]box{e{[:]}}[THICK][b]")]
+    [InlineData(@"a+\,:\!b", "[a]box{e{[+]}}[THIN][THICK]box{e{[:]}}[THICK][b]")]
     public void InlineStructure(string source, string expected)
     {
         var math = Math(source);
@@ -70,8 +73,8 @@ public sealed class MathClassSpacingTests
     }
 
     [Theory]
-    [InlineData("a:b", "[a][ ]box{e{[:]}}[ ][b]")]
-    [InlineData("x:=y", "[x][ ]box{e{[:]}}box{e{[=]}}[ ][y]")]
+    [InlineData("a:b", "[a][THICK]box{e{[:]}}[THICK][b]")]
+    [InlineData("x:=y", "[x][THICK]box{e{[:]}}box{e{[=]}}[THICK][y]")]
     public void DisplayStructure(string source, string expected)
         => Assert.Equal(expected, Shape(Math(source, MathMode.Display).Elements()));
 
@@ -82,11 +85,11 @@ public sealed class MathClassSpacingTests
     [InlineData(@"\scriptstyle a:b", "box{e{[a]box{e{[:]}}[b]}}")]
     [InlineData(@"\scriptscriptstyle a:b", "box{e{[a]box{e{[:]}}[b]}}")]
     [InlineData(@"\scriptstyle x:=-1", "box{e{[x]box{e{[:]}}box{e{[=]}}box{e{[−]}}[1]}}")]
-    [InlineData(@"\scriptstyle a:b\textstyle a:b", "box{e{[a]box{e{[:]}}[b]box{e{[a][ ]box{e{[:]}}[ ][b]}}}}")]
-    [InlineData(@"a:\scriptstyle b", "[a][ ]box{e{[:]}}box{e{[ ][b]}}")]
-    [InlineData(@"a:\scriptstyle {}", "[a][ ]box{e{[:]}}box{e{[ ]}}")]
+    [InlineData(@"\scriptstyle a:b\textstyle a:b", "box{e{[a]box{e{[:]}}[b]box{e{[a][THICK]box{e{[:]}}[THICK][b]}}}}")]
+    [InlineData(@"a:\scriptstyle b", "[a][THICK]box{e{[:]}}box{e{[THICK][b]}}")]
+    [InlineData(@"a:\scriptstyle {}", "[a][THICK]box{e{[:]}}box{e{[THICK]}}")]
     [InlineData(@"a\scriptstyle :\textstyle b", "[a]box{e{box{e{[:]}}box{e{[b]}}}}")]
-    [InlineData(@"\scriptstyle a\textstyle :b", "box{e{[a][ ]box{e{box{e{[:]}}[ ][b]}}}}")]
+    [InlineData(@"\scriptstyle a\textstyle :b", "box{e{[a][THICK]box{e{box{e{[:]}}[THICK][b]}}}}")]
     [InlineData(@"\overset{!}{=}", "limUpp{e{[=]}lim{box{e{[!]}}}}")]
     [InlineData(@"\overset!{=}", "limUpp{e{[=]}lim{box{e{[!]}}}}")]
     public void ScriptsAndStyleBoundaries(string source, string expected)
@@ -101,24 +104,24 @@ public sealed class MathClassSpacingTests
     {
         var math = Math(@"\begin{" + environment + @"}f&:A\to B\notag\end{" + environment + "}", MathMode.Display);
         var row = Assert.Single(math.Descendants(M + "eqArr")).Element(M + "e")!;
-        Assert.Equal("[f][&][ ]box{e{[:]}}[ ][A][→][B]", Shape(row.Elements()));
+        Assert.Equal("[f][&][THICK]box{e{[:]}}[THICK][A][→][B]", Shape(row.Elements()));
     }
 
     [Fact]
     public void CellsEndRunsAndOnlyOddAlignmentCellsHaveImplicitOther()
     {
         var row = Assert.Single(Math(@"\begin{aligned}f:&A&:b&:c\end{aligned}").Descendants(M + "eqArr")).Element(M + "e")!;
-        Assert.Equal("[f][ ]box{e{[:]}}[&][A][&]box{e{[:]}}[ ][b][&][ ]box{e{[:]}}[ ][c]", Shape(row.Elements()));
+        Assert.Equal("[f][THICK]box{e{[:]}}[&][A][&]box{e{[:]}}[THICK][b][&][THICK]box{e{[:]}}[THICK][c]", Shape(row.Elements()));
         var cells = Assert.Single(Math(@"\begin{cases}a&:b\end{cases}").Descendants(M + "mr")).Elements(M + "e").ToArray();
         Assert.Equal("[a]", Shape(cells[0].Elements()));
-        Assert.Equal("box{e{[:]}}[ ][b]", Shape(cells[1].Elements()));
+        Assert.Equal("box{e{[:]}}[THICK][b]", Shape(cells[1].Elements()));
     }
 
     [Fact]
     public void CorrectionPreservesColor()
     {
         var math = Math(@"\color{red}a:b");
-        Assert.Equal("[a][ ]box{e{[:]}}[ ][b]", Shape(math.Elements()));
+        Assert.Equal("[a][THICK]box{e{[:]}}[THICK][b]", Shape(math.Elements()));
         Assert.All(math.Descendants(M + "r"), run =>
             Assert.Equal("FF0000", (string?)run.Element(W + "rPr")!.Element(W + "color")!.Attribute(W + "val")));
     }
@@ -150,7 +153,7 @@ public sealed class MathClassSpacingTests
     {
         Assert.Equal("[a]box{e{[:]}}[b]", Shape(Math("a{:}b").Elements()));
         var delimiter = Assert.Single(Math(@"\left(a:\middle|:b\right)").Descendants(M + "d"));
-        Assert.Equal(["[a][ ]box{e{[:]}}", "box{e{[:]}}[ ][b]"], delimiter.Elements(M + "e").Select(e => Shape(e.Elements())));
+        Assert.Equal(["[a][THICK]box{e{[:]}}", "box{e{[:]}}[THICK][b]"], delimiter.Elements(M + "e").Select(e => Shape(e.Elements())));
     }
     [Theory]
     [InlineData("README.md", @"Word spaces a few symbols differently from LaTeX, so the add-in corrects them: `:` is spaced as a relation as in LaTeX (`f : A \to B`, `x := y`; `\colon` stays a punctuation colon), `!` and `\triangle` are spaced as ordinary symbols, and `\xrightarrow` / `\xleftarrow` are spaced as relations. For this, `:`, `!`, `\triangle`, relations written next to `:`, `\xrightarrow`, or `\xleftarrow` (as in `x := y`), and a sign written right after or before them (as in `x := -1`) are placed in a box (`m:box`). The spaces around `:` and the arrows are inserted as space characters, which you can see and delete in Word. No space is added in script or scriptscript style.")]

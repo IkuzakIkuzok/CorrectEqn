@@ -1,3 +1,5 @@
 - [Codex] None (run 1 stopped before implementing)
 - [Codex] Used internal `MathClass`, a command dictionary, and character classification in `LatexSymbols` (one classification source).
 - [Codex] Tracked items and their output lists until style scopes close (preserves relation boundaries and space placement).
+- [Claude] One helper (AlwaysBoxed) names the always-boxed symbols instead of repeating the condition in three places.
+- [Claude] MathClassSpacingTests show U+2004/U+2009/U+2003 runs as [THICK]/[THIN]/[QUAD] so that expectations contain no invisible characters.
