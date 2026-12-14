@@ -74,6 +74,18 @@ discovery intact, such as strings with unpaired surrogates, uses `[MemberData(..
 executes every row. The difference is expected, not a missing or duplicated test. `dotnet test --list-tests` shows
 the discovered count.
 
+## README wording
+
+- The README is user-facing documentation, not a record of development history or an explanation of implementation details.
+- Each language version must be understandable on its own, without the other version, the source code, or the development history.
+- The English and Japanese versions describe the same functionality, behavior, and limitations, but need not be literal translations. Prefer natural, clear wording in each language over sentence-by-sentence correspondence.
+- Describe what users can do, what they get, and what is lost or limited, not how the implementation works. Name the commands and environments users write, not internal categories (e.g. not "fixed-style structures").
+- Describe the current behavior. Avoid release-note wording ("still", "now", "as before"; 「引き続き」「従来どおり」) unless history is relevant.
+- Use one term per concept in each language (e.g. ディスプレイスタイル, not also 表示スタイル), and do not reuse a term with two meanings (e.g. 本文 for both the main text story and text outside math).
+- Keep one feature per paragraph; start a new paragraph rather than appending to an existing one.
+- When the documentation alone does not settle a behavior, check the implementation or the actual behavior before writing it.
+- When changing either language version, review the other for the same meaning.
+
 ## Story conversion checks
 
 Close Word before running the story checks against a built add-in:
