@@ -146,6 +146,10 @@ Existing tests whose expected values change (replace the expected value with the
 - `FunctionOperandTests.cs` line 51 (`\sin x\xrightarrow{f}y`): rest becomes `"  f  y"`.
 - `ExtensibleArrowTests.cs` line 95 (`A\xrightarrow{f}B`): children become `r r groupChr r r`
   (`A`, U+2004, arrow, U+2004, `B`).
+- `ExtensibleArrowTests.cs` lines 102–103 (`ArrowEndsLargeOperatorOperand`, `\sum_i a_i \xrightarrow{f} b` and
+  `\sum_i a_i \xleftarrow[n]{f} b`): children become `nary r groupChr r r` / `nary r limLow r r` (operand, U+2004,
+  arrow, U+2004, `b`). Keep the other assertions: the operand holds `a_i`, the arrow element equals the arrow converted
+  alone, the last run is `b`. (Added 2026-12-14 after Codex run 1; omitted from the first Approved version.)
 
 All other existing tests must pass unchanged (`FunctionOperandTests` lines 40 and 50, `ConversionTests` line 218 and
 `CoverageTests` line 323 compare text only and keep passing).
@@ -219,7 +223,7 @@ All other existing tests must pass unchanged (`FunctionOperandTests` lines 40 an
 | A12 | `a\le b`, `a=b`, `\sum_i a_i=b`, `a\mid b` | unchanged (no box, no space) | R2 | Automated |
 | A13 | `\sum_i a_i\bigm| b`, `\sin x\lessdot y`, `\sin x\gtrdot y` | operand ends before `\bigm|` / `\lessdot` / `\gtrdot` | R1, 3.4 | Automated |
 | A14 | `x\colon y`, `\sin x\colon y` | unchanged | R2 | Automated |
-| A15 | the four test rows in 3.4 | new expected values | 3.4 | Automated |
+| A15 | the six test rows in 3.4 | new expected values | 3.4 | Automated |
 | A16 | `tools/Compare-ConversionOutputs.ps1` run from a 48e70d1 checkout (baseline: its build; candidate: the task build) | every reported difference is an input of 3.4 items 1–5 (Claude checks the list) | R2 | Manual (Claude) |
 | A17 | README paragraphs of 3.5 in both languages; `ReadmeConsistencyTests` | text present; tests green | R7 | Automated + review |
 | M1 | `tools/render-samples/math-classes.tsv` with the 3.3 examples, A5–A8, A11, A11b, plus `f : A \to B` and `\{x : x \in A\}` in display; render with `tools/Invoke-ConversionRender.ps1` (Word closed) | spacing matches LaTeX (compare with a LuaLaTeX rendering of the same inputs) | R3–R6 | Manual (Claude) |
