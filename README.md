@@ -4,7 +4,7 @@
 
 A Word add-in that converts LaTeX math into native Word equations.
 
-The add-in is shown in Japanese when Office's display language is Japanese, and in English otherwise.
+Ribbon buttons, dialogs, error messages, and the page opened by **Help** are in Japanese when Office's display language is Japanese, and in English otherwise.
 
 Select LaTeX text in a document, press **Insert → LaTeX → LaTeX → Equation**, and the selection is replaced by a
 Word equation (OMML). The result is an ordinary Word equation: the document does not depend on CorrectEqn, and anyone
@@ -50,14 +50,14 @@ paragraphs). The paragraph's style and formatting are kept.
   of a row. Starred environments are not numbered.
 - `\tag{X}` gives `(X)`; `\tag*{X}` gives `X`. Both work in any display equation.
 - Numbers are placed at the right margin, as in equations numbered in Word itself.
-- Automatic numbers are Word `SEQ Equation` fields. They are renumbered in document order after every conversion.
+- Automatic numbers are Word `SEQ Equation` fields. They are renumbered in document order after every conversion of an equation with automatic numbers.
   After moving or deleting equations by hand, update them with Word's field update (select all, then F9).
 
 ### References
 
 Put `\label{eq:energy}` in a numbered equation row, then select `\ref{eq:energy}` or
-`\eqref{eq:energy}` in body text (or place the caret inside it) and press **Convert**.
-These become a Word REF field showing `1` or `(1)`. Convert the labeled equation first:
+`\eqref{eq:energy}` written outside math (or place the caret inside it) and press **Convert**.
+These become a Word REF field showing `1` or `(1)`. References can be converted wherever equations can. Convert the labeled equation first:
 undefined references and labels already used in the document are refused without changes.
 Labels in inline or unnumbered rows are ignored; empty labels are errors. References inside math are not supported.
 
@@ -109,7 +109,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits`; `\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint`; corner scripts with `\sideset{_a^b}{_c^d}\sum` |
 | Functions | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \dim \ker \deg \arg \hom`, `\operatorname{…}` |
 | Functions with limits | `\lim \max \min \sup \inf \liminf \limsup \Pr \det \gcd`, `\operatorname*{…}`; limits go below and above the name in display style and beside it otherwise, unless `\limits` or `\nolimits` follows |
-| Delimiters | `\left … \middle … \right` (growing), `\big \Big \bigg \Bigg` and their `l` / `r` / `m` variants; `\ab(…)` (physics2; also `[ ] \{ \} < > \lbrace \langle \vert \Vert`, vertical bar and backslash + vertical bar; `\ab*`, `\ab\big` … `\ab\Biggg`), `\pab \bab \Bab \vab \aab \Vab` |
+| Delimiters | `\left … \middle … \right` (growing), `\big \Big \bigg \Bigg` and their `l` / `r` / `m` variants (shown at normal size); `\ab(…)` (physics2; also `[ ] \{ \} < > \lbrace \langle \vert \Vert`, vertical bar and backslash + vertical bar; `\ab*`, `\ab\big` … `\ab\Biggg`), `\pab \bab \Bab \vab \aab \Vab` |
 | Delimiter characters | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`, the vertical bar, and backslash + vertical bar; `\lbrace \rbrace \backslash` |
 | Accents | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`; `\mathring \dddot \ddddot` |
 | Over/under | `\overline \underline \overbracket \underbracket \overparen \underparen \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset \overrightarrow \overleftarrow \overleftrightarrow \underrightarrow \underleftarrow \underleftrightarrow` |
@@ -127,9 +127,20 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 
 Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.
 Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.
+
 `\!`, `\negthinspace`, `\negmedspace`, and `\negthickspace` are ignored because Word equations have no negative space.
-A `,` or `;` in display or text style is followed by a thin space when another math item follows it in the same group, cell, or equation (spacing commands, `\label`, `\color`, `\tag`, and style switches are skipped when looking for it). No space is added in script or scriptscript style, at the end of a group, cell, equation, `\left…\right` part, or large-operator operand, or after `{,}`; write `{,}` for a comma without the space, such as `1{,}5`. Only this space after punctuation is added; all other spacing between math items is left to Word.
-`\sfrac` and `\nicefrac` produce skewed fractions. `\smash{x}` (or `[tb]`) removes ascent and descent; `[t]` removes only ascent and `[b]` only descent. `\mathrlap{x}` keeps visible content with zero width. The bracket and parenthesis group commands take labels with `^` for over forms and `_` for under forms, like braces. `\prescript{sup}{sub}{base}` places scripts before the base; empty scripts and ordinary scripts after the command are supported. `\sideset{_a^b}{_c^d}\sum` places scripts at the corners of a large operator (primes such as `{'}` are allowed). Limits written after the operator go above and below it in display style and beside it otherwise, unless `\limits` or `\nolimits` follows. Outside display style it needs approximate conversion (see Approximate conversion).
+
+A `,` or `;` in display or text style is followed by a thin space when another math item follows it in the same group, cell, or equation (spacing commands, `\label`, `\color`, `\tag`, and style switches are skipped when looking for it). No space is added in script or scriptscript style, or at the end of a group, cell, equation, `\left…\right` part, or large-operator operand. Write `{,}` or `{;}` to suppress the space, as in `1{,}5`. Only this space after punctuation is added; all other spacing between math items is left to Word.
+
+`\sfrac` and `\nicefrac` produce skewed fractions.
+
+`\smash{x}` (or `[tb]`) removes ascent and descent; `[t]` removes only ascent and `[b]` only descent. `\mathrlap{x}` keeps visible content with zero width.
+
+`\overbracket`, `\underbracket`, `\overparen`, and `\underparen` take labels with `^` for over forms and `_` for under forms, like `\overbrace` and `\underbrace`.
+
+`\prescript{sup}{sub}{base}` places scripts before the base; empty scripts and ordinary scripts after the command are supported.
+
+`\sideset{_a^b}{_c^d}\sum` places scripts at the corners of a large operator (primes such as `{'}` are allowed). Limits written after the `\sideset` operator go above and below it in display style and beside it otherwise, unless `\limits` or `\nolimits` follows. Outside display style `\sideset` needs approximate conversion (see Approximate conversion).
 
 The environments `aligned` and `gathered` accept `[t]`, `[b]`, or `[c]` after `\begin{…}`:
 the first row, last row, or center aligns with the surrounding math. Omitting the option is the same as `[c]`.
@@ -137,13 +148,22 @@ Whitespace and comments may precede the option. Other values are errors in both 
 Where `\\` ends a row, `\\*` is also supported without approximation: Word keeps the equation array on one page.
 An optional row-spacing argument is recognized even after whitespace or comments; write `\\ {[}…` when the next row starts with a literal bracket.
 
-`\displaystyle`, `\textstyle`, `\scriptstyle`, and `\scriptscriptstyle` apply through the rest of the enclosing group, argument, matrix cell, or alignment cell. Size changes are preserved, including nested switches. A switch already matching the current style is exact. When Word cannot reproduce a changed style (fractions, display-style changes around large operators, resizing fixed-style structures, or enlargement by two levels), strict conversion rejects it. Approximate conversion applies the available size change and lists whether text size alone, part of the size change, or nothing was applied. Entries are listed once per command and kind.
+`\displaystyle`, `\textstyle`, `\scriptstyle`, and `\scriptscriptstyle` apply through the rest of the enclosing group, argument, matrix cell, or alignment cell. Size changes are preserved, including nested switches. A switch already matching the current style is exact.
+
+Strict conversion rejects a style change that Word cannot reproduce (for fractions, see the exceptions in display math below):
+
+- a fraction in its scope
+- a large operator in the scope of a switch to or from display style
+- `\boxed` or an environment such as a matrix in the scope of a size change
+- enlarging scriptscript style by two levels
+
+Approximate conversion applies the available size change and lists whether text size alone, part of the size change, or nothing was applied. Entries are listed once per command and kind.
 
 `\dfrac` / `\dbinom` / `\cfrac` select display style and `\tfrac` / `\tbinom` select text style for the fraction; as in amsmath, the parts of `\cfrac` are in text style, like those of `\dfrac`. They are exact in the matching style; otherwise they follow the same approximation policy. In display math, outside script and scriptscript style, Word draws a fraction inside a fraction or a matrix cell at full size. There `\dfrac`, `\dbinom` and `\cfrac` are exact too (for example the continued fraction `\cfrac{1}{1+\cfrac{1}{x}}`), and so is `\displaystyle` when its scope contains no large operator. A fraction in text style there, such as the inner fraction of `\frac{1}{1+\frac{1}{x}}`, a fraction in a matrix cell, or `\tfrac`, gets its parts at script size as in LaTeX, and `\textstyle` before a fraction there is exact when its scope contains no large operator. `smallmatrix` sets its cells in script style, using Word's default matrix spacing. In scriptscript style it requires approximation and keeps the smaller size; fractions or display-style large operators in its cells may also require approximation.
 
 `array` supports `l c r` columns, nested `*{n}{…}` repetition (up to 255 columns), and vertical position `[t]`/`[b]`/`[c]`. Columns have a 1em gap and outer edges have 0.5em padding, removed by edge `@{}`. Vertical rules, row-start `\hline` and `\cline`, and `@{}` between columns are rejected in strict conversion and dropped in approximate conversion. Other column types and `@{text}` are unsupported.
 
-`\mathrlap[style]{x}` accepts any one of the four style commands (surrounding whitespace is allowed), or an empty option. Other options are rejected by strict conversion and dropped by approximate conversion. `\mathllap` and `\mathclap` remain overlap approximations, but preserve a style switch in their option.
+`\mathrlap[style]{x}` accepts any one of the four style commands (surrounding whitespace is allowed), or an empty option. Other options are rejected by strict conversion and dropped by approximate conversion. `\mathllap` and `\mathclap` need approximate conversion, which loses the overlap but keeps a style switch in their option.
 
 `\cfrac`'s alignment option is not supported.
 
@@ -162,7 +182,7 @@ every document, and converted equations contain the expansion, so they do not de
 
 The file accepts whitespace, `%` comments, `\newcommand`, `\renewcommand`, and `\DeclareMathOperator` (with `*`, the operator takes limits like `\lim`: below and above in display style, beside it otherwise).
 Command names contain ASCII letters and are case-sensitive. `\newcommand` and `\renewcommand` accept a name
-with or without braces, an optional `*`, and zero arguments or `[1]`–`[9]` arguments referenced as `#1`–`#9`.
+with or without braces, a `*` (accepted, but it changes nothing), and zero arguments or `[1]`–`[9]` arguments referenced as `#1`–`#9`.
 Use `\renewcommand` to replace an existing macro or built-in command; `\newcommand` rejects known names.
 Arguments may be braced groups or single tokens. Nested macros expand too, including inside text and tags;
 expansion is limited to 1000 calls per selection.
@@ -174,12 +194,12 @@ write `{[}` for a literal bracket.
 
 If the file has an error, nothing is converted until it is fixed; the message shows the line and the place.
 
-Definitions such as `\newcommand` inside a selection are still unsupported. `\def`, `\let`,
+Definitions such as `\newcommand` inside a selection are unsupported. `\def`, `\let`,
 and `\newenvironment` are not accepted in the file.
 
 ## Approximate conversion
 
-When strict conversion fails, the add-in tries the fixed substitutions below. Only a successful result is offered in a Yes/No dialog listing every substitution. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and their bodies can use these substitutions. Unsupported color specifications are dropped; the dialog warns about this. Optional arguments and star forms of argument-taking substitutions are not supported, except that `\mathllap` and `\mathclap` typeset their option before the argument, preserving style switches while dropping the overlap behavior.
+When strict conversion fails, the add-in tries approximate conversion by the rules below. Only a successful result is offered in a Yes/No dialog listing every approximation. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and the substitutions also apply to their expansions. Unsupported color specifications are dropped; the dialog warns about this. Commands in the list below that take an argument do not accept optional arguments or star forms. `\mathllap` and `\mathclap` are the exception: a style switch in their optional argument is applied, but the overlap is lost.
 
 Options of `\sfrac[instance]{a}[separator]{b}`, `\nicefrac[font]{a}{b}`, `\overbracket[thickness][height]{x}`, `\underbracket[thickness][height]{x}` are rejected in strict conversion. Approximate conversion drops the options and lists each affected command once. Invalid `\smash` options remain errors in both modes.
 
@@ -203,8 +223,8 @@ These are rejected with an error message (“Unsupported command: …” or “U
 - **Environments**: `multline`, `eqnarray`, and any environment not listed above.
 - **Array features**: `\multicolumn`; in the column specification, `@{text}`, `!{…}`, `>{…}`, `<{…}`, and the column
   types `p{…}`, `m{…}`, `b{…}`, `w{…}{…}`. These are errors in both conversion modes.
-- **Commands**: `\mathop`, and any command not listed above. `\ref` and `\eqref` are supported only in body text
-  (see References), not inside math. `\limits` / `\nolimits` anywhere but after a large operator or a function with limits are rejected as misplaced
+- **Commands**: `\mathop`, and any command not listed above. `\ref` and `\eqref` are supported only outside math
+  (see References), not inside it. `\limits` / `\nolimits` anywhere but after a large operator or a function with limits are rejected as misplaced
   (“This symbol or command is not allowed here.”).
 - **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These are offered through approximate conversion, except the eight negations below. The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.
 - **Other excluded symbols**: `\arrowvert` `\Arrowvert` `\bracevert` (no character of their own); `\lgroup` `\rgroup` `\lmoustache` `\rmoustache` (do not stretch in Word); `\ldotp` (plain period); `\smallint` (size variant); `\idotsint` (not one symbol). These are offered through approximate conversion except `\lmoustache` and `\rmoustache`.
