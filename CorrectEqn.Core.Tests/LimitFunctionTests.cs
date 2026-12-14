@@ -41,12 +41,12 @@ public sealed class LimitFunctionTests
     }
 
     [Theory] // A1, A2, A7, A8, A11, A14
-    [InlineData(@"\lim_{x\to0}f(x)", MathMode.Display, true, "lim", "x→0", "f")]
+    [InlineData(@"\lim_{x\to0}f(x)", MathMode.Display, true, "lim", "x→0", "f(x)")]
     [InlineData(@"\begin{aligned}\lim_{x}f\end{aligned}", MathMode.Display, true, "lim", "x", "f")]
     [InlineData(@"\displaystyle\lim_{x\to0}f", MathMode.Inline, true, "lim", "x→0", "f")]
     [InlineData(@"\frac{\displaystyle\lim_{x}f}{2}", MathMode.Display, true, "lim", "x", "f")]
-    [InlineData(@"\lim_{x\to0}f(x)", MathMode.Inline, false, "lim", "x→0", "f")]
-    [InlineData(@"\textstyle\lim_{x\to0}f(x)", MathMode.Display, false, "lim", "x→0", "f")]
+    [InlineData(@"\lim_{x\to0}f(x)", MathMode.Inline, false, "lim", "x→0", "f(x)")]
+    [InlineData(@"\textstyle\lim_{x\to0}f(x)", MathMode.Display, false, "lim", "x→0", "f(x)")]
     [InlineData(@"\frac{\lim_{x\to0}f}{2}", MathMode.Display, false, "lim", "x→0", "f")]
     [InlineData(@"\dfrac{\lim_{x}f}{2}", MathMode.Display, false, "lim", "x", "f")]
     [InlineData(@"x^{\lim_{n}a}", MathMode.Display, false, "lim", "n", "a")]

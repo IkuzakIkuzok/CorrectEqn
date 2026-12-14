@@ -1212,7 +1212,218 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             if (Peek() == @"\color") ColorDeclaration();
             else Take();
         }
-        return E("func", E("fName", names), E("e", OperandEnd() ? [] : Atom()));
+        return E("func", E("fName", names), E("e", FunctionArgument()));
+    }
+
+    private static readonly HashSet<string> FunctionEndingCommands = new(
+        ("colon cdotp pm mp times div cdot ast circ bullet oplus ominus otimes oslash odot cap cup wedge land vee lor " +
+        "setminus smallsetminus amalg bigtriangledown bigtriangleup dagger ddagger diamond star triangleleft triangleright " +
+        "uplus wr bigcirc sqcap sqcup Cap Cup doublecap doublecup barwedge veebar doublebarwedge boxdot boxminus boxplus " +
+        "boxtimes centerdot circledast circledcirc circleddash curlyvee curlywedge divideontimes dotplus intercal " +
+        "leftthreetimes rightthreetimes ltimes rtimes bmod pmod mod pod operatorname sideset overbrace underbrace " +
+        "overset underset stackrel xrightarrow xleftarrow bigm Bigm biggm Biggm " +
+        "frac dfrac tfrac cfrac sfrac nicefrac binom dbinom tbinom left " +
+        ", : ; quad qquad thinspace medspace thickspace nobreakspace enspace text textrm mbox textbf textit").Split(' '),
+        StringComparer.Ordinal);
+
+    private bool FunctionEndingItem() => OperandEnd() || Peek() is ":" or "," or ";" or "*" or "~" or @"\ "
+        || PeekCommand() is string command && (FunctionEndingCommands.Contains(command)
+            || LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command)
+            || LatexSymbols.Nary.ContainsKey(command));
+
+    private enum FunctionBracket { None, Open, Close, SingleBar, DoubleBar }
+
+    private static FunctionBracket FunctionBracketKind(string token) => token switch
+    {
+        "(" or "[" or @"\{" or @"\lbrace" or @"\langle" or @"\lfloor" or @"\lceil" => FunctionBracket.Open,
+        ")" or "]" or @"\}" or @"\rbrace" or @"\rangle" or @"\rfloor" or @"\rceil" => FunctionBracket.Close,
+        "|" or @"\vert" or @"\lvert" or @"\rvert" => FunctionBracket.SingleBar,
+        @"\|" or @"\Vert" or @"\lVert" or @"\rVert" => FunctionBracket.DoubleBar,
+        _ => FunctionBracket.None,
+    };
+
+    private List<XElement> FunctionArgument()
+    {
+        if (OperandEnd()) return [];
+        var first = true;
+        var single = false;
+        var through = -1;
+        return SequenceContent(() =>
+        {
+            if (this.index <= through) return false;
+            if (single) return true;
+            var cursor = this.index;
+            var token = FunctionLookaheadToken(ref cursor);
+            if (token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle") return true;
+            if (token is @"\color" or @"\label" or @"\!" or @"\negthinspace" or @"\negmedspace" or @"\negthickspace"
+                || StyleCommand(token) == this.style) return false;
+            var kind = FunctionLookaheadBracket(token, ref cursor);
+            if (!first && (FunctionEndingItem() || kind is FunctionBracket.Close or FunctionBracket.SingleBar or FunctionBracket.DoubleBar)) return true;
+            if (first && FunctionEndingItem()) single = true;
+            else if (kind is FunctionBracket.Open or FunctionBracket.SingleBar or FunctionBracket.DoubleBar)
+            {
+                through = FunctionBracketEnd(cursor, kind);
+                if (through < 0)
+                {
+                    if (!first) return true;
+                    single = true;
+                }
+            }
+            first = false;
+            return false;
+        });
+    }
+
+    // Lookahead uses only local source offsets. Groups, command arguments and scripts
+    // are skipped as units; their delimiters cannot match a delimiter in this list.
+    private string FunctionLookaheadToken(ref int cursor)
+    {
+        while (cursor < this.limit)
+        {
+            if (char.IsWhiteSpace(this.source[cursor])) { cursor++; continue; }
+            if (this.source[cursor] != '%') break;
+            while (cursor < this.limit && this.source[cursor] != '\n') cursor++;
+        }
+        if (cursor == this.limit) return "";
+        var start = cursor++;
+        if (this.source[start] == '\\' && cursor < this.limit)
+        {
+            if (IsLetter(this.source[cursor]))
+                while (cursor < this.limit && IsLetter(this.source[cursor])) cursor++;
+            else cursor++;
+        }
+        return this.source.Substring(start, cursor - start);
+    }
+
+    private FunctionBracket FunctionLookaheadBracket(string token, ref int cursor)
+    {
+        if (token.StartsWith("\\", StringComparison.Ordinal) && LatexSymbols.SizedDelimiterCommands.Contains(token.Substring(1)))
+        {
+            var delimiter = FunctionLookaheadToken(ref cursor);
+            if (token.EndsWith("m", StringComparison.Ordinal)) return FunctionBracket.None;
+            token = delimiter;
+        }
+        return FunctionBracketKind(token);
+    }
+
+    private int FunctionBracketEnd(int cursor, FunctionBracket opening)
+    {
+        var depth = opening == FunctionBracket.Open ? 1 : 0;
+        while (cursor < this.limit)
+        {
+            while (true)
+            {
+                var next = cursor;
+                var script = FunctionLookaheadToken(ref next);
+                if (script is not ("^" or "_")) break;
+                cursor = next;
+                FunctionLookaheadArgument(FunctionLookaheadToken(ref cursor), ref cursor);
+            }
+            var token = FunctionLookaheadToken(ref cursor);
+            var start = cursor - token.Length;
+            if (token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle") return -1;
+            var kind = FunctionLookaheadBracket(token, ref cursor);
+            if (kind == FunctionBracket.Open) depth++;
+            else if (kind == FunctionBracket.Close)
+            {
+                if (depth == 0) return -1;
+                if (--depth == 0 && opening == FunctionBracket.Open) return start;
+            }
+            else if (depth == 0 && kind == opening) return start;
+            if (kind == FunctionBracket.None && !(token.StartsWith("\\", StringComparison.Ordinal)
+                && LatexSymbols.SizedDelimiterCommands.Contains(token.Substring(1)))) FunctionLookaheadArgument(token, ref cursor);
+        }
+        return -1;
+    }
+
+    private void FunctionLookaheadArgument(string token, ref int cursor)
+    {
+        if (token == "{")
+        {
+            var depth = 1;
+            while (depth > 0 && cursor < this.limit)
+            {
+                var next = FunctionLookaheadToken(ref cursor);
+                if (next == "{") depth++;
+                if (next == "}") depth--;
+            }
+            return;
+        }
+        if (!token.StartsWith("\\", StringComparison.Ordinal)) return;
+        var command = token.Substring(1);
+        if (LatexSymbols.SizedDelimiterCommands.Contains(command) || command == "not")
+        {
+            FunctionLookaheadToken(ref cursor);
+            return;
+        }
+        if (command == "ab")
+        {
+            var delimiter = FunctionLookaheadToken(ref cursor);
+            if (delimiter == "*" || delimiter.StartsWith("\\", StringComparison.Ordinal)
+                && LatexSymbols.AutoBraceSizes.Contains(delimiter.Substring(1))) delimiter = FunctionLookaheadToken(ref cursor);
+            if (!LatexSymbols.AutoBracePairs.TryGetValue(delimiter, out var closing)) return;
+            var depth = 1;
+            while (depth > 0 && cursor < this.limit)
+            {
+                var next = FunctionLookaheadToken(ref cursor);
+                if (next == closing) depth--;
+                else if (next == delimiter) depth++;
+                if (next == "{") FunctionLookaheadArgument(next, ref cursor);
+            }
+            return;
+        }
+        if (command is "left" or "begin")
+        {
+            var depth = 1;
+            var end = command == "left" ? @"\right" : @"\end";
+            while (depth > 0 && cursor < this.limit)
+            {
+                var next = FunctionLookaheadToken(ref cursor);
+                if (next == token) depth++;
+                if (next == end) depth--;
+                if (next == "{") FunctionLookaheadArgument(next, ref cursor);
+            }
+            FunctionLookaheadArgument(FunctionLookaheadToken(ref cursor), ref cursor);
+            return;
+        }
+        var count = command switch
+        {
+            "frac" or "dfrac" or "tfrac" or "cfrac" or "sfrac" or "nicefrac" or "binom" or "dbinom" or "tbinom"
+                or "overset" or "underset" or "stackrel" or "textcolor" => 2,
+            "prescript" or "sideset" => 3,
+            "color" or "label" or "text" or "textrm" or "mbox" or "textbf" or "textit" or "operatorname"
+                or "sqrt" or "phantom" or "hphantom" or "vphantom" or "smash" or "mathrlap" or "ensuremath"
+                or "overline" or "underline" or "overbrace" or "underbrace" or "overbracket" or "underbracket"
+                or "overparen" or "underparen" or "overrightarrow" or "overleftarrow" or "overleftrightarrow"
+                or "underrightarrow" or "underleftarrow" or "underleftrightarrow" or "boxed" or "cancel" or "bcancel" or "xcancel"
+                or "mathrm" or "mathit" or "mathbf" or "mathsf" or "mathtt" or "mathbb" or "mathcal" or "mathfrak"
+                or "boldsymbol" or "bm" or "mathnormal" or "pmod" or "pod" or "mod" or "xrightarrow" or "xleftarrow"
+                or "pab" or "bab" or "Bab" or "vab" or "aab" or "Vab" => 1,
+            _ => LatexSymbols.Accents.ContainsKey(command) ? 1 : 0,
+        };
+        if (count == 0) return;
+        var option = cursor;
+        var optionToken = FunctionLookaheadToken(ref option);
+        if ((command == "operatorname" || LatexSymbols.NamedAutoBraces.ContainsKey(command)) && optionToken == "*")
+        {
+            cursor = option;
+            optionToken = FunctionLookaheadToken(ref option);
+        }
+        if (command is "sqrt" or "color" or "textcolor" or "smash" or "mathrlap" or "sfrac" or "nicefrac"
+            or "overbracket" or "underbracket" or "xrightarrow" or "xleftarrow" or "pab" or "bab" or "Bab" or "vab" or "aab" or "Vab")
+        {
+            if (optionToken == "[")
+            {
+                cursor = option;
+                while (cursor < this.limit)
+                {
+                    var next = FunctionLookaheadToken(ref cursor);
+                    if (next == "]") break;
+                    if (next == "{") FunctionLookaheadArgument(next, ref cursor);
+                }
+            }
+        }
+        for (var i = 0; i < count; i++) FunctionLookaheadArgument(FunctionLookaheadToken(ref cursor), ref cursor);
     }
 
     private string ReadDelimiter()

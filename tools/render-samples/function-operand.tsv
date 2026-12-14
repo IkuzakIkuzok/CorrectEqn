@@ -1,0 +1,14 @@
+# M1 function operand render samples: id, mode, LaTeX (tab-separated).
+A1	Display	\sin(-x)
+A2	Display	\exp(-x)+\Pr[X]
+A3	Display	\lim_{x\to0}f(x)
+A5	Display	\det A^{-1}B
+A6	Display	\sin 2x
+A7	Display	\max(a,b)
+A8	Display	\sin x+1
+A12	Display	\sin x\cos x
+A19-single	Display	\log|x-1|
+A19-double	Display	\log\Vert x-y\Vert
+A19-named	Display	\log\lvert x\rvert
+A19-sized	Display	\log\bigl|x\bigr|
+A3-inline	Inline	\lim_{x\to0}f(x)
