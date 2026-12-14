@@ -79,6 +79,7 @@ codex exec --sandbox workspace-write -o <scratchpad>/codex-report.md "Read AGENT
 - When sending work back, also pass the path to `review.md`.
 - Codex cannot see this conversation. Put everything it needs in spec.md / review.md.
 - Codex's own rules are in `AGENTS.md`.
+- Codex does not run the solution `MSBuild` command of "8. Validation" (AGENTS.md): signing needs the certificate store, which its sandbox cannot open. Claude runs it in step 5 of §1; a build error there that comes from Codex's code is category 1 or 2 like any other finding.
 
 ## 5. Reporting to the human
 

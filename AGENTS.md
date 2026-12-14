@@ -12,7 +12,9 @@ Implementation requests are given as `.agents/tasks/<Task ID>/spec.md`.
 - **Do not touch anything in 5. Non-goals.** No unrequested refactoring, formatting, or improvements to surrounding code.
 - List each decision you make within 6. Implementation freedom under "Decisions" in your final report.
 - Implement every case in 7. Acceptance criteria as a test. Tests must fail if the behavior breaks, and must not depend on implementation internals.
-- Before finishing, run `dotnet format CorrectEqn.slnx` to format your changes (it follows `.editorconfig`), then run every command in 8. Validation and confirm they pass. Do not run the UI tests (`Category=UI`): they open windows and read the real keyboard and mouse, and Claude runs them with the human's go-ahead.
+- Before finishing, run `dotnet format CorrectEqn.slnx` to format your changes (it follows `.editorconfig`), then run every command in 8. Validation except the ones below and confirm they pass. In "Validation" of your final report, list the skipped commands as "not run (Claude runs it)".
+  - Do not run `MSBuild` (the solution build). Signing the add-in needs the certificate store, which your sandbox cannot open, so it always fails there; do not retry it or ask for approval to run it outside the sandbox. Do not substitute `dotnet build CorrectEqn.slnx` either (the add-in project needs the Visual Studio MSBuild). `dotnet test` builds the projects it tests, which is enough to check your changes compile.
+  - Do not run the UI tests (`Category=UI`): they open windows and read the real keyboard and mouse, and Claude runs them with the human's go-ahead.
 
 ## Git
 
