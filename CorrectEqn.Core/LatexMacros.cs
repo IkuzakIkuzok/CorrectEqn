@@ -23,7 +23,7 @@ public sealed class LatexMacros
         internal int Position { get; } = position;
         internal bool Expanded { get; } = expanded;
         internal bool Trivia => char.IsWhiteSpace(this.Text[0]) || this.Text[0] == '%';
-        internal bool ControlWord => this.Text.Length > 1 && this.Text[0] == '\\' && IsLetter(this.Text[1]);
+        internal bool ControlWord => this.Text.Length > 1 && this.Text[0] == '\\' && LatexLexer.IsLetter(this.Text[1]);
     }
 
     private LatexMacros(Dictionary<string, Definition> definitions) => this.definitions = definitions;
@@ -269,7 +269,7 @@ public sealed class LatexMacros
 
         internal void Append(Token token)
         {
-            if (this.previous is not null && this.previous.ControlWord && IsLetter(token.Text[0]))
+            if (this.previous is not null && this.previous.ControlWord && LatexLexer.IsLetter(token.Text[0]))
             {
                 this.text.Append(' ');
                 this.positions.Add(this.previous.Position);
@@ -345,24 +345,14 @@ public sealed class LatexMacros
         while (tokens.First is not null && tokens.First.Value.Trivia) tokens.RemoveFirst();
     }
 
-    private static bool IsLetter(char value) => value is >= 'a' and <= 'z' or >= 'A' and <= 'Z';
-
     private static IEnumerable<Token> Tokenize(string source)
     {
         for (var index = 0; index < source.Length;)
         {
             var start = index++;
             var c = source[start];
-            if (c == '\\' && index < source.Length)
-            {
-                if (IsLetter(source[index]))
-                    while (index < source.Length && IsLetter(source[index])) index++;
-                else index++;
-            }
-            else if (c == '%')
-            {
-                while (index < source.Length && source[index] != '\n') index++;
-            }
+            if (c == '\\') index = LatexLexer.ControlSequenceEnd(source, start, source.Length);
+            else if (c == '%') index = LatexLexer.CommentEnd(source, start, source.Length);
             else if (char.IsHighSurrogate(c) && index < source.Length && char.IsLowSurrogate(source[index])) index++;
             yield return new Token(source.Substring(start, index - start), start);
         }
