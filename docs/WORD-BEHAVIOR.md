@@ -29,6 +29,8 @@ without stretching and rewrote the inserted XML (2026-12-09).
 | `m:acc` with U+20D7 COMBINING RIGHT ARROW ABOVE over several letters | The arrow stretches over all of them (also U+20D6, U+20E1) | `\vec{AB}` shows a long arrow, unlike LaTeX's small one | 2026-12-10, 20261210-exact-commands |
 | U+00B7 MIDDLE DOT in an `m:r` between letters | Spaced as an operator on both sides | `\cdotp` does not look like LaTeX's punctuation dot (tight before it); left unchanged | 2026-12-13, 20261213-punct-spacing |
 | `,` directly after an `m:func` (`\sin x,y`) | A gap before the comma, also when no space run follows the function (`\sin x{,}y`) | Word's own spacing after a function; not caused by the space after punctuation | 2026-12-13, 20261213-punct-spacing |
+| `−` after an `m:func` whose `m:e` holds only `(` (`[(]` in `m:e`, then `[−][x][)]`) | The minus gets binary-operator spacing: "sin( − x)" | A whole bracket pair after a function name goes into `m:e` | 2026-12-14, 20261214-function-operand |
+| Items after an `m:func` (`f(x)` after `lim`, `B` after `det A⁻¹`, `x` after `sin 2`) | A gap after the function, where LaTeX has none | Items TeX sets without space after the first one go into `m:e`; the argument still ends at operators, relations, punctuation, functions, fractions, `\left`, spaces and text | 2026-12-14, 20261214-function-operand |
 
 ### Normalized by Word
 

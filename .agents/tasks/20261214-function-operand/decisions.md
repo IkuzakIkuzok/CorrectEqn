@@ -1,0 +1,2 @@
+- [Codex] Ending-command tables and the lookahead helpers are private members of `LatexParser`, keeping the change local to the parser.
+- [Codex] The bracket lookahead scans source offsets from the current index without changing parser state; groups, command arguments and scripts are skipped as units so their contents cannot pair with a bracket in the list.
