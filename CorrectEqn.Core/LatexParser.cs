@@ -1280,7 +1280,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
     private int FunctionBracketEnd(int start, FunctionBracket opening)
     {
         // Read TeX items with the same handlers, without consuming layout operands or
-        // sharing numbering, style tracking, or approximations with the real parse.
+        // sharing numbering, state, or approximations with the real parse.
         var probe = new LatexParser(new LatexInput(this.source, this.mode), approximations is null ? null : [])
         {
             index = start,

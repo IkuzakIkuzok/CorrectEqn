@@ -218,7 +218,6 @@ built add-in's registration), and uninstall the release before building again.
 - Command syntax (argument counts, options, stars, special scanning) is defined only by the parser's handlers. Code
   that needs to know where an item ends asks the parser (a throwaway `LatexParser` on the same source) instead of
   keeping its own table; token rules live in `LatexLexer`.
-
 - `CorrectEqn.Core` must not reference Office or VSTO assemblies. All LaTeX knowledge lives in Core; the add-in only
   handles the selection, insertion, undo, field update, and messages.
 - The add-in writes nothing to the document except the converted equation, reference fields, label bookmarks

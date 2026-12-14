@@ -1,0 +1,3 @@
+- [Codex] The probe is built with an object initializer, so the state it copies from the real parser is listed in one place.
+- [Codex] `CurrentFunctionBracket` classifies the item at the current position for both the real argument and the probe, restoring the parser index afterwards.
+- [Claude] `tools/Compare-ConversionOutputs.ps1` takes its inputs from every string literal of the Core tests and every render sample, so it needs no input list to maintain; non-LaTeX literals convert the same way in both builds and are not reported.
