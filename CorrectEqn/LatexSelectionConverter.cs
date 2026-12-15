@@ -206,7 +206,7 @@ internal static class LatexSelectionConverter
         {
             return OmmlConverter.Convert(input, macros);
         }
-        catch (LatexConversionException exception)
+        catch (LatexConversionException exception) when (exception.Kind != LatexErrorKind.NestingLimit)
         {
             DebugLog.Exception(exception);
             var approximate = OmmlConverter.ConvertApproximately(input, macros);
@@ -645,6 +645,7 @@ internal static class LatexSelectionConverter
             LatexErrorKind.MisplacedToken => UiStrings.Current.MisplacedToken,
             LatexErrorKind.DisplayRequiresWholeParagraph => UiStrings.Current.DisplayRequiresWholeParagraph,
             LatexErrorKind.MacroExpansionLimit => UiStrings.Current.MacroExpansionLimit,
+            LatexErrorKind.NestingLimit => UiStrings.Current.NestingLimit,
             _ => exception.Message,
         };
         return message + "\n" + ErrorContext(source, exception.Position);

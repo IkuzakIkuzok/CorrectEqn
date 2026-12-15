@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -11,10 +12,13 @@ namespace CorrectEqn.Core;
 
 internal sealed class LatexParser(LatexInput input, List<Approximation>? approximations = null)
 {
+    internal const int MaxNesting = 255;
+
     private readonly string source = input.Body;
     private int limit = input.Body.Length;
     private readonly MathMode mode = input.Mode;
     private int index;
+    private int nesting;
     private string? activeColor;
     private enum MathStyle { D, T, S, SS }
     private MathStyle style = input.Mode == MathMode.Display ? MathStyle.D : MathStyle.T;
@@ -476,10 +480,29 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
 
     private List<XElement> Primary()
     {
-        var color = this.activeColor;
-        var content = PrimaryContent();
-        ApplyColor(content, color);
-        return content;
+        var position = this.index;
+        if (this.nesting == MaxNesting) throw Error(LatexErrorKind.NestingLimit, position);
+        try
+        {
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+        }
+        catch (InsufficientExecutionStackException)
+        {
+            throw Error(LatexErrorKind.NestingLimit, position);
+        }
+
+        this.nesting++;
+        try
+        {
+            var color = this.activeColor;
+            var content = PrimaryContent();
+            ApplyColor(content, color);
+            return content;
+        }
+        finally
+        {
+            this.nesting--;
+        }
     }
 
     private List<XElement> PrimaryContent()
@@ -1395,6 +1418,8 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         {
             index = start,
             limit = this.limit,
+            // After an unmatched opener, the real parse reads the following items as siblings of the function.
+            nesting = this.nesting - 1,
             style = this.style,
             reducedContext = this.reducedContext,
             probeItems = true,
@@ -1431,7 +1456,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 probe.Atom();
             }
         }
-        catch (LatexConversionException)
+        catch (LatexConversionException exception) when (exception.Kind != LatexErrorKind.NestingLimit)
         {
             return -1;
         }

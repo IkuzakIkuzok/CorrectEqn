@@ -70,6 +70,7 @@ internal abstract class UiStrings
     internal abstract string DisplayRequiresWholeParagraph { get; }
     internal abstract string DisplayWithShapeAnchor { get; }
     internal abstract string MacroExpansionLimit { get; }
+    internal abstract string NestingLimit { get; }
     internal abstract string ErrorPositionMarker { get; }
     internal abstract string UnexpectedError { get; }
     internal abstract string ApproximationIntro { get; }
@@ -170,6 +171,7 @@ internal abstract class UiStrings
         internal override string DisplayRequiresWholeParagraph => "別行立て数式は段落全体を選択してから変換してください。";
         internal override string DisplayWithShapeAnchor => "図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから変換してください。";
         internal override string MacroExpansionLimit => "マクロの展開が終わりません（自分自身を呼び出していませんか）。";
+        internal override string NestingLimit => "数式の入れ子が深すぎます。";
         internal override string ErrorPositionMarker => "⟨ここ⟩";
         internal override string UnexpectedError => "変換中に予期しないエラーが発生しました。";
         internal override string ApproximationIntro => "このままでは変換できませんが、次のように置き換えると変換できます。";
@@ -260,6 +262,7 @@ internal abstract class UiStrings
         internal override string DisplayRequiresWholeParagraph => "Select the whole paragraph to convert a display equation.";
         internal override string DisplayWithShapeAnchor => "A display equation cannot be placed in a paragraph that holds a shape's anchor. Anchor the shape to another paragraph first.";
         internal override string MacroExpansionLimit => "Macro expansion does not end (does a macro call itself?).";
+        internal override string NestingLimit => "The equation is nested too deeply.";
         internal override string ErrorPositionMarker => "⟨here⟩";
         internal override string UnexpectedError => "An unexpected error occurred during conversion.";
         internal override string ApproximationIntro => "This cannot be converted as written, but it can be with these replacements:";
