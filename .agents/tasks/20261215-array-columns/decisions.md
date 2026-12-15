@@ -1,0 +1,6 @@
+- [Codex] Used a private `Reader` with an offset to centralize scanning.
+- [Codex] Used an explicit stack for nested repetitions to avoid call-stack growth.
+- [Codex] Appended single repetitions directly to their parent to avoid repeated copying at depth.
+- [Codex] Used a private `Sequence` to manage column counts and marker collapsing.
+- [Codex] Named the private OMML output method `ArrayMatrix`.
+- [Codex] Computed `ColumnGroups()` on demand because conversion calls it once.
