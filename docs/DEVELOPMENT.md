@@ -113,6 +113,18 @@ It converts each sample with the built `CorrectEqn.Core.dll` and writes contact 
 `%TEMP%\CorrectEqn-conversion-render`. Inline samples are set between text so that Word renders them as inline math.
 Sample files used by earlier tasks are kept in `tools/render-samples/`.
 
+To time how long Word takes to insert, lay out and render converted equations (for example deeply nested
+ones), run, with Word closed:
+
+```sh
+powershell -ExecutionPolicy Bypass -File tools/Measure-EquationLayout.ps1 -Samples tools/render-samples/layout-chains.tsv
+```
+
+It reads the same sample files, takes the `CorrectEqn.Core.dll` to use with `-Dll` (the built Release by default), and
+writes one line per sample to the console and to `layout.log`, and a PNG of each rendering, in
+`%TEMP%\CorrectEqn-layout`. Running it with two builds and comparing the PNGs shows whether a change alters the
+rendering.
+
 ## Releasing
 
 Users install from a zip on GitHub Releases (see the README). To make one:
@@ -211,6 +223,7 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/Test-CaretShapeAnchors.ps1` | Checks conversions next to text box anchors (see Story conversion checks) |
 | `tools/Invoke-OmmlProbe.ps1`, `tools/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |
 | `tools/Invoke-ConversionRender.ps1`, `tools/render-samples/` | Converts LaTeX samples and renders them in a hidden Word (see Render checks) |
+| `tools/Measure-EquationLayout.ps1` | Times insertion, layout and rendering of converted samples in a hidden Word (see Render checks) |
 | `tools/install.cmd` | Installer shipped in the release zip |
 
 ## Design rules

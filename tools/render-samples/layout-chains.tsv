@@ -1,0 +1,12 @@
+# Layout and render check M3 of .agents/tasks/20261215-layout-chains: id, Inline or Display, LaTeX (tab-separated).
+# Accepted by f55a1e0 and the new build, and fast in both: compare the PNGs of the two builds.
+C1	Display	\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{x}}}}}}
+C2	Display	\sqrt[3]{\sqrt[3]{\sqrt[3]{\sqrt[3]{\sqrt[3]{\sqrt[3]{x}}}}}}
+C3	Display	\hat{\hat{\hat{\hat{\hat{\hat{x}}}}}}
+C4	Display	\overline{\overline{\overline{\overline{\overline{\overline{x}}}}}}
+C5	Display	\boxed{\boxed{\boxed{\boxed{\boxed{\boxed{x}}}}}}
+C6	Display	\underset{2}{\underset{2}{\underset{2}{\underset{2}{\underset{2}{\underset{2}{x}}}}}}
+C7	Display	\prescript{1}{2}{\prescript{1}{2}{\prescript{1}{2}{\prescript{1}{2}{\prescript{1}{2}{\prescript{1}{2}{x}}}}}}
+C8	Display	{{{{{{x}_2}_2}_2}_2}_2}_2
+C9	Display	\sqrt{\sqrt{\sqrt{\sqrt{x^2}^2}^2}^2}
+C10	Display	\underline{\underline{\underline{\underline{x}_2}_2}_2}_2
