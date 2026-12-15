@@ -10,7 +10,7 @@ internal static class OmmlNesting
     // Word allows 256 levels including the five enclosing package elements.
     internal const int MaxParagraphDepth = 251;
     // Word's layout cost doubles for each unbroken step on a path.
-    internal const int MaxUnbrokenSteps = 3;
+    internal const int MaxUnbrokenSteps = 6;
 
     private sealed class SourcePosition(int value)
     {

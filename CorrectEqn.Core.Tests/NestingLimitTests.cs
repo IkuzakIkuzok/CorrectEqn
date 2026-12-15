@@ -96,22 +96,23 @@ public sealed class NestingLimitTests
     }
 
     [Theory] // Layout chains A2
-    [InlineData(@"\sqrt{", "}", 4)]
-    [InlineData(@"\sqrt{", "}", 5, "rad")]
-    [InlineData(@"\sqrt{", "}", 6, "rad", "rad")]
-    [InlineData(@"\sqrt[3]{", "}", 5, "rad")]
-    [InlineData(@"\hat{", "}", 5, "acc")]
-    [InlineData(@"\overline{", "}", 5, "bar")]
-    [InlineData(@"\boxed{", "}", 5, "borderBox")]
-    [InlineData(@"\underset{2}{", "}", 5, "limLow")]
-    [InlineData(@"\overset{2}{", "}", 5, "limUpp")]
-    [InlineData(@"\prescript{1}{2}{", "}", 5, "sPre")]
-    [InlineData("{", "}_2", 5, "sSub")]
-    [InlineData("{", "}_2^3", 5, "sSubSup")]
-    [InlineData(@"\sqrt{", "^2}", 2)]
-    [InlineData(@"\sqrt{", "^2}", 3, "rad", "sSup")]
-    [InlineData(@"\underline{", "}_2", 5, "sSub", "bar", "sSub", "bar", "sSub", "bar")]
-    [InlineData(@"\sqrt{\textcolor{red}{", "}}", 5, "rad")]
+    [InlineData(@"\sqrt{", "}", 7)]
+    [InlineData(@"\sqrt{", "}", 8, "rad")]
+    [InlineData(@"\sqrt{", "}", 9, "rad", "rad")]
+    [InlineData(@"\sqrt[3]{", "}", 8, "rad")]
+    [InlineData(@"\hat{", "}", 8, "acc")]
+    [InlineData(@"\overline{", "}", 8, "bar")]
+    [InlineData(@"\boxed{", "}", 8, "borderBox")]
+    [InlineData(@"\underset{2}{", "}", 8, "limLow")]
+    [InlineData(@"\overset{2}{", "}", 8, "limUpp")]
+    [InlineData(@"\prescript{1}{2}{", "}", 8, "sPre")]
+    [InlineData("{", "}_2", 8, "sSub")]
+    [InlineData("{", "}_2^3", 8, "sSubSup")]
+    [InlineData(@"\sqrt{", "^2}", 3)]
+    [InlineData(@"\sqrt{", "^2}", 4, "rad")]
+    [InlineData(@"\sqrt{", "^2}", 5, "rad", "sSup", "rad")]
+    [InlineData(@"\underline{", "}_2", 5, "sSub", "bar", "sSub")]
+    [InlineData(@"\sqrt{\textcolor{red}{", "}}", 8, "rad")]
     public void BreaksOutermostSteps(string opening, string closing, int count, params string[] expected)
     {
         foreach (var mode in new[] { MathMode.Display, MathMode.Inline })
@@ -127,15 +128,15 @@ public sealed class NestingLimitTests
     public void StepsCountAcrossFractionsButFractionsAreNotSteps()
     {
         var fraction = @"\frac{" + Nested(@"\sqrt{", "}", 4) + "}{2}";
-        var paragraph = AssertConverts(Nested(@"\sqrt{", "}", 2, fraction));
+        var paragraph = AssertConverts(Nested(@"\sqrt{", "}", 5, fraction));
         Assert.Same(paragraph.Descendants(M + "rad").First(), Assert.Single(BreakerOwners(paragraph)));
-        Assert.Empty(BreakerOwners(AssertConverts(Nested(@"\sqrt{", "}", 1, fraction))));
+        Assert.Empty(BreakerOwners(AssertConverts(Nested(@"\sqrt{", "}", 4, fraction))));
     }
 
     [Fact] // Layout chains A2
     public void OnlyTheSecondTermNeedsABreaker()
     {
-        var sum = Nested(@"\sqrt{", "}", 3) + "+" + Nested(@"\sqrt{", "}", 5, "y");
+        var sum = Nested(@"\sqrt{", "}", 4) + "+" + Nested(@"\sqrt{", "}", 8, "y");
         var paragraph = AssertConverts(@"\sqrt{" + sum + "}");
         var outer = paragraph.Descendants(M + "rad").First();
         var second = outer.Element(M + "e")!.Elements(M + "rad").Last();
@@ -143,23 +144,23 @@ public sealed class NestingLimitTests
         Assert.Same(second, Assert.Single(BreakerOwners(paragraph)));
     }
 
-    [Fact] // Layout chains R2
+    [Fact] // Layout chains A2
     public void ScriptUsesTheLongerOfItsBaseAndSuperscriptPaths()
     {
         const string Prefix = @"\sqrt{\sqrt{x}}^{";
-        var shorter = AssertConverts(Prefix + Nested(@"\sqrt{", "}", 3, "y") + "}");
+        var shorter = AssertConverts(Prefix + Nested(@"\sqrt{", "}", 6, "y") + "}");
         Assert.Empty(BreakerOwners(shorter));
-        var longer = AssertConverts(Prefix + Nested(@"\sqrt{", "}", 4, "y") + "}");
+        var longer = AssertConverts(Prefix + Nested(@"\sqrt{", "}", 7, "y") + "}");
         Assert.Same(Assert.Single(longer.Descendants(M + "sSup")), Assert.Single(BreakerOwners(longer)));
     }
 
     [Theory] // Layout chains A4, A5
-    [InlineData(@"\sqrt{", "}", 123, 119, 251)]
-    [InlineData(@"\sqrt{", "}", 123, 119, 250, MathMode.Inline)]
-    [InlineData(@"\sqrt ", "", 123, 119)]
-    [InlineData(@"\sqrt{", "^2}", 61, 118)]
-    [InlineData(@"\hat{", "}", 123, 119)]
-    public void DeepChainsKeepThreeSteps(string opening, string closing, int count, int breakers, int? depth = null, MathMode mode = MathMode.Display)
+    [InlineData(@"\sqrt{", "}", 123, 116, 251)]
+    [InlineData(@"\sqrt{", "}", 123, 116, 250, MathMode.Inline)]
+    [InlineData(@"\sqrt ", "", 123, 116)]
+    [InlineData(@"\sqrt{", "^2}", 61, 115)]
+    [InlineData(@"\hat{", "}", 123, 116)]
+    public void DeepChainsKeepSixSteps(string opening, string closing, int count, int breakers, int? depth = null, MathMode mode = MathMode.Display)
     {
         var paragraph = AssertConverts(Nested(opening, closing, count), mode);
         Assert.Equal(breakers, BreakerOwners(paragraph).Length);
@@ -171,14 +172,14 @@ public sealed class NestingLimitTests
             var children = element.Element(M + "e")!.Elements().ToArray();
             return children.Length == 1 && IsChainStructure(children[0]);
         }).ToHashSet();
-        Assert.Equal(3, paragraph.Descendants().Max(element => element.AncestorsAndSelf().Count(steps.Contains)));
+        Assert.Equal(6, paragraph.Descendants().Max(element => element.AncestorsAndSelf().Count(steps.Contains)));
     }
 
     [Theory] // Layout chains A5
-    [InlineData(@"\sqrt{", "}", 19, 15)]
-    [InlineData(@"\sqrt{", "}", 19, 15, MathMode.Inline)]
-    [InlineData(@"\sqrt ", "", 19, 15)]
-    [InlineData(@"\sqrt[3]{", "}", 19, 15)]
+    [InlineData(@"\sqrt{", "}", 19, 12)]
+    [InlineData(@"\sqrt{", "}", 19, 12, MathMode.Inline)]
+    [InlineData(@"\sqrt ", "", 19, 12)]
+    [InlineData(@"\sqrt[3]{", "}", 19, 12)]
     [InlineData(@"\sqrt[", "]{x}", 19, 0)]
     [InlineData(@"\sqrt[", "]{x}", 123, 0)]
     [InlineData(@"\frac{\sqrt{", "}}{2}", 19, 0)]
@@ -222,7 +223,7 @@ public sealed class NestingLimitTests
     {
         var paragraph = AssertConverts(Nested(@"\sqrt{", "}", 18, @"x^{\sqrt{y}}"));
         Assert.Equal(19, paragraph.Descendants(M + "rad").Count());
-        Assert.Equal(15, BreakerOwners(paragraph).Length);
+        Assert.Equal(12, BreakerOwners(paragraph).Length);
     }
 
     [Fact] // Layout chains A6
