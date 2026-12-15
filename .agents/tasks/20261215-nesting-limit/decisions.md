@@ -1,0 +1,4 @@
+- [Codex] Named the nesting counter `nesting` for consistency with existing parser fields.
+- [Codex] Kept the stack check inside `Primary()` to keep both guards together.
+- [Codex] Added `NestingLimitTests.cs` to isolate the new regression tests.
+- [Codex] Built nested inputs using repeated opening and closing strings to support large inputs efficiently.
