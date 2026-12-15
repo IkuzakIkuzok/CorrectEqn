@@ -497,6 +497,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
             var color = this.activeColor;
             var content = PrimaryContent();
             ApplyColor(content, color);
+            OmmlNesting.MarkSource(content, position);
             return content;
         }
         finally

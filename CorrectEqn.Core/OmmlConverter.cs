@@ -29,17 +29,18 @@ public static class OmmlConverter
     private static XElement ConvertExpanded(LatexInput input, LatexMacros macros, List<Approximation>? approximations = null)
     {
         var (Text, Positions) = macros.Expand(input.Body, approximations);
-        XElement math;
         try
         {
-            math = new XElement(Omml.M + "oMath", new LatexParser(new LatexInput(Text, input.Mode), approximations).Parse());
+            var math = new XElement(Omml.M + "oMath", new LatexParser(new LatexInput(Text, input.Mode), approximations).Parse());
+            var paragraph = new XElement(Omml.W + "p", input.Mode == MathMode.Display
+                ? new XElement(Omml.M + "oMathPara", math) : math);
+            OmmlNesting.Check(paragraph);
+            return paragraph;
         }
         catch (LatexConversionException exception)
         {
             throw new LatexConversionException(exception.Kind, Positions[exception.Position], exception.Detail);
         }
-        return new XElement(Omml.W + "p", input.Mode == MathMode.Display
-            ? new XElement(Omml.M + "oMathPara", math) : math);
     }
 }
 

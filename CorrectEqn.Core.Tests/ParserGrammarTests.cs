@@ -47,9 +47,9 @@ public sealed class ParserGrammarTests
     }
 
     [Theory] // A4
-    [InlineData(@"\sin(", ")", 200, true)]
+    [InlineData(@"\sin(", ")", 120, true)]
     [InlineData(@"\sin(", ")", 400, false)]
-    [InlineData(@"\sin(\frac{", "}{2})", 80, true)]
+    [InlineData(@"\sin(\frac{", "}{2})", 60, true)]
     public void LookaheadDoesNotGrowExponentially(string opening, string closing, int count, bool nested)
     {
         var source = nested ? string.Concat(Enumerable.Repeat(opening, count)) + "x" + string.Concat(Enumerable.Repeat(closing, count))
