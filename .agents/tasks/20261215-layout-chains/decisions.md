@@ -7,3 +7,5 @@
 - [Codex] Shared `Omml.ZeroSizePhantom()` with `Sideset` (ensures identical breaker XML).
 - [Codex] Extended `NestingLimitTests` with independent XML and path assertions (verifies observable conversion results).
 - [Codex] Added coverage for `sSubSup`, `limUpp`, and competing sibling paths (covers all ten chain structures and maximum-height propagation).
+- [Codex] (revision 3) Retained the existing algorithm and breaker construction (revision 3 changes only the threshold).
+- [Codex] (revision 3) Retained the existing test helpers and renamed the deep-chain test to reflect six steps (preserves independent verification of the output).
