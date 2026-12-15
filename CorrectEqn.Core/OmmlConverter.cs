@@ -34,6 +34,7 @@ public static class OmmlConverter
             var math = new XElement(Omml.M + "oMath", new LatexParser(new LatexInput(Text, input.Mode), approximations).Parse());
             var paragraph = new XElement(Omml.W + "p", input.Mode == MathMode.Display
                 ? new XElement(Omml.M + "oMathPara", math) : math);
+            OmmlNesting.BreakLayoutChains(paragraph);
             OmmlNesting.Check(paragraph);
             return paragraph;
         }
@@ -51,6 +52,8 @@ internal static class Omml
     internal static XElement E(string name, params object?[] content) => new(M + name, content);
     internal static XElement Val(string name, string value) => E(name, new XAttribute(M + "val", value));
     internal static XElement Run(string text) => E("r", E("t", new XAttribute(XNamespace.Xml + "space", "preserve"), text));
+    internal static XElement ZeroSizePhantom() => E("phant",
+        E("phantPr", Val("show", "0"), Val("zeroWid", "1"), Val("zeroAsc", "1"), Val("zeroDesc", "1")), E("e"));
     internal static XElement Delimiter(string begin, string end, object content) => E("d",
         E("dPr", Val("begChr", begin), Val("endChr", end)), E("e", content));
 }

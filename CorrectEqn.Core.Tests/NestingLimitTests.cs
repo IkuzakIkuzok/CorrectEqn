@@ -14,13 +14,13 @@ public sealed class NestingLimitTests
     private static string Nested(string opening, string closing, int count, string content = "x")
         => string.Concat(Enumerable.Repeat(opening, count)) + content + string.Concat(Enumerable.Repeat(closing, count));
 
-    private static XElement AssertConverts(string source, MathMode mode = MathMode.Display, LatexMacros? macros = null)
+    private static XElement AssertConverts(string source, MathMode mode = MathMode.Display, LatexMacros? macros = null, string expectedText = "x")
     {
         var input = new LatexInput(source, mode);
         macros ??= LatexMacros.Empty;
         var strict = OmmlConverter.Convert(input, macros);
         var approximate = OmmlConverter.ConvertApproximately(input, macros);
-        Assert.Contains(strict.Descendants(M + "t"), text => text.Value == "x");
+        Assert.Contains(strict.Descendants(M + "t"), text => text.Value == expectedText);
         Assert.Empty(approximate.Approximations);
         Assert.True(XNode.DeepEquals(strict, approximate.Paragraph));
         return strict;
@@ -69,57 +69,185 @@ public sealed class NestingLimitTests
         AssertNestingLimit(Nested(opening, closing, count + 1), position);
     }
 
-    [Theory] // A2, A3, A3a
-    [InlineData(MathMode.Display)]
-    [InlineData(MathMode.Inline)]
-    public void RadicalNestingBoundary(MathMode mode)
+    private static bool IsChainStructure(XElement element) => element.Name.Namespace == M && element.Name.LocalName is
+        "rad" or "sSup" or "sSub" or "sSubSup" or "sPre" or "acc" or "bar" or "borderBox" or "limLow" or "limUpp";
+
+    private static XElement[] BreakerOwners(XElement paragraph)
     {
-        var paragraph = AssertConverts(Nested(@"\sqrt{", "}", 18), mode);
-        Assert.Equal(18, paragraph.Descendants(M + "rad").Max(rad => rad.AncestorsAndSelf(M + "rad").Count()));
-        AssertNestingLimit(Nested(@"\sqrt{", "}", 19), 108, mode);
+        var expected = new XElement(M + "phant",
+            new XElement(M + "phantPr",
+                new XElement(M + "show", new XAttribute(M + "val", "0")),
+                new XElement(M + "zeroWid", new XAttribute(M + "val", "1")),
+                new XElement(M + "zeroAsc", new XAttribute(M + "val", "1")),
+                new XElement(M + "zeroDesc", new XAttribute(M + "val", "1"))),
+            new XElement(M + "e"));
+        XElement Owner(XElement phantom)
+        {
+            Assert.True(XNode.DeepEquals(expected, phantom), phantom.ToString());
+            var argument = phantom.Parent!;
+            Assert.Equal(M + "e", argument.Name);
+            Assert.Same(phantom, argument.FirstNode);
+            var owner = argument.Parent!;
+            Assert.True(IsChainStructure(owner));
+            Assert.True(IsChainStructure(Assert.Single(phantom.ElementsAfterSelf())));
+            return owner;
+        }
+        return [.. paragraph.Descendants(M + "phant").Select(Owner)];
     }
 
-    [Theory] // A3
+    [Theory] // Layout chains A2
+    [InlineData(@"\sqrt{", "}", 4)]
+    [InlineData(@"\sqrt{", "}", 5, "rad")]
+    [InlineData(@"\sqrt{", "}", 6, "rad", "rad")]
+    [InlineData(@"\sqrt[3]{", "}", 5, "rad")]
+    [InlineData(@"\hat{", "}", 5, "acc")]
+    [InlineData(@"\overline{", "}", 5, "bar")]
+    [InlineData(@"\boxed{", "}", 5, "borderBox")]
+    [InlineData(@"\underset{2}{", "}", 5, "limLow")]
+    [InlineData(@"\overset{2}{", "}", 5, "limUpp")]
+    [InlineData(@"\prescript{1}{2}{", "}", 5, "sPre")]
+    [InlineData("{", "}_2", 5, "sSub")]
+    [InlineData("{", "}_2^3", 5, "sSubSup")]
+    [InlineData(@"\sqrt{", "^2}", 2)]
+    [InlineData(@"\sqrt{", "^2}", 3, "rad", "sSup")]
+    [InlineData(@"\underline{", "}_2", 5, "sSub", "bar", "sSub", "bar", "sSub", "bar")]
+    [InlineData(@"\sqrt{\textcolor{red}{", "}}", 5, "rad")]
+    public void BreaksOutermostSteps(string opening, string closing, int count, params string[] expected)
+    {
+        foreach (var mode in new[] { MathMode.Display, MathMode.Inline })
+        {
+            var paragraph = AssertConverts(Nested(opening, closing, count), mode);
+            var owners = BreakerOwners(paragraph);
+            Assert.Equal(expected, owners.Select(owner => owner.Name.LocalName));
+            Assert.Equal(paragraph.Descendants().Where(IsChainStructure).Take(expected.Length), owners);
+        }
+    }
+
+    [Fact] // Layout chains A2
+    public void StepsCountAcrossFractionsButFractionsAreNotSteps()
+    {
+        var fraction = @"\frac{" + Nested(@"\sqrt{", "}", 4) + "}{2}";
+        var paragraph = AssertConverts(Nested(@"\sqrt{", "}", 2, fraction));
+        Assert.Same(paragraph.Descendants(M + "rad").First(), Assert.Single(BreakerOwners(paragraph)));
+        Assert.Empty(BreakerOwners(AssertConverts(Nested(@"\sqrt{", "}", 1, fraction))));
+    }
+
+    [Fact] // Layout chains A2
+    public void OnlyTheSecondTermNeedsABreaker()
+    {
+        var sum = Nested(@"\sqrt{", "}", 3) + "+" + Nested(@"\sqrt{", "}", 5, "y");
+        var paragraph = AssertConverts(@"\sqrt{" + sum + "}");
+        var outer = paragraph.Descendants(M + "rad").First();
+        var second = outer.Element(M + "e")!.Elements(M + "rad").Last();
+        Assert.Equal("y", second.Value);
+        Assert.Same(second, Assert.Single(BreakerOwners(paragraph)));
+    }
+
+    [Fact] // Layout chains R2
+    public void ScriptUsesTheLongerOfItsBaseAndSuperscriptPaths()
+    {
+        const string Prefix = @"\sqrt{\sqrt{x}}^{";
+        var shorter = AssertConverts(Prefix + Nested(@"\sqrt{", "}", 3, "y") + "}");
+        Assert.Empty(BreakerOwners(shorter));
+        var longer = AssertConverts(Prefix + Nested(@"\sqrt{", "}", 4, "y") + "}");
+        Assert.Same(Assert.Single(longer.Descendants(M + "sSup")), Assert.Single(BreakerOwners(longer)));
+    }
+
+    [Theory] // Layout chains A4, A5
+    [InlineData(@"\sqrt{", "}", 123, 119, 251)]
+    [InlineData(@"\sqrt{", "}", 123, 119, 250, MathMode.Inline)]
+    [InlineData(@"\sqrt ", "", 123, 119)]
+    [InlineData(@"\sqrt{", "^2}", 61, 118)]
+    [InlineData(@"\hat{", "}", 123, 119)]
+    public void DeepChainsKeepThreeSteps(string opening, string closing, int count, int breakers, int? depth = null, MathMode mode = MathMode.Display)
+    {
+        var paragraph = AssertConverts(Nested(opening, closing, count), mode);
+        Assert.Equal(breakers, BreakerOwners(paragraph).Length);
+        if (depth is not null)
+            Assert.Equal(depth, paragraph.DescendantsAndSelf().Max(element => element.AncestorsAndSelf().Count()));
+
+        var steps = paragraph.Descendants().Where(IsChainStructure).Where(element =>
+        {
+            var children = element.Element(M + "e")!.Elements().ToArray();
+            return children.Length == 1 && IsChainStructure(children[0]);
+        }).ToHashSet();
+        Assert.Equal(3, paragraph.Descendants().Max(element => element.AncestorsAndSelf().Count(steps.Contains)));
+    }
+
+    [Theory] // Layout chains A5
+    [InlineData(@"\sqrt{", "}", 19, 15)]
+    [InlineData(@"\sqrt{", "}", 19, 15, MathMode.Inline)]
+    [InlineData(@"\sqrt ", "", 19, 15)]
+    [InlineData(@"\sqrt[3]{", "}", 19, 15)]
+    [InlineData(@"\sqrt[", "]{x}", 19, 0)]
+    [InlineData(@"\sqrt[", "]{x}", 123, 0)]
+    [InlineData(@"\frac{\sqrt{", "}}{2}", 19, 0)]
+    public void RadicalsCanExceedEighteenLevels(string opening, string closing, int count, int breakers, MathMode mode = MathMode.Display)
+    {
+        var paragraph = AssertConverts(Nested(opening, closing, count), mode);
+        Assert.Equal(count, paragraph.Descendants(M + "rad").Count());
+        Assert.Equal(breakers, BreakerOwners(paragraph).Length);
+    }
+
+    [Fact] // Layout chains A5
+    public void RadicalsSeparatedByAdditionNeedNoBreakers()
+    {
+        var source = string.Concat(Enumerable.Range(1, 23).Select(i => i + @"+\sqrt{")) + "24" + new string('}', 23);
+        var paragraph = AssertConverts(source, expectedText: "24");
+        Assert.Equal(23, paragraph.Descendants(M + "rad").Count());
+        Assert.Empty(BreakerOwners(paragraph));
+    }
+
+    [Theory] // A3, layout chains A6
     [InlineData("{", "}", 255, 255)]
     [InlineData(@"\frac{", "}{2}", 128, 767)]
     [InlineData(@"\sqrt ", "", 255, 1530)]
     [InlineData("x^{", "}", 255, 765)]
     [InlineData(@"\sin(", ")", 255, 1274)]
     [InlineData(@"\mathbf{", "}", 128, 1023)]
-    [InlineData(@"\sqrt ", "", 19, 108)]
-    [InlineData(@"\sqrt[3]{", "}", 19, 162)]
-    [InlineData(@"\sqrt[", "]{x}", 19, 108)]
-    [InlineData(@"\frac{\sqrt{", "}}{2}", 19, 222)]
+    [InlineData(@"\sqrt{", "}", 124, 738)]
+    [InlineData(@"\sqrt{", "}", 124, 744, MathMode.Inline)]
+    [InlineData(@"\sqrt ", "", 124, 738)]
+    [InlineData(@"\sqrt[", "]{x}", 124, 738)]
+    [InlineData(@"\sqrt{", "^2}", 62, 372)]
+    [InlineData(@"\hat{", "}", 124, 615)]
     [InlineData("x^{", "}", 124, 369)]
     [InlineData("x^{", "}", 124, 369, MathMode.Inline)]
     [InlineData(@"\left(", @"\right)", 124, 738)]
     public void ReportsFirstItemBeyondLimit(string opening, string closing, int count, int position, MathMode mode = MathMode.Display)
         => AssertNestingLimit(Nested(opening, closing, count), position, mode);
 
-    [Fact] // A3
-    public void RadicalInsideSuperscriptCountsTowardNesting()
-        => AssertNestingLimit(Nested(@"\sqrt{", "}", 18, @"x^{\sqrt{y}}"), 111);
-
-    [Fact] // R7
-    public void FirstOutputViolationInDocumentOrderWins()
+    [Fact] // Layout chains A5
+    public void RadicalInsideSuperscriptDoesNotMakeAStep()
     {
-        var radicals = Nested(@"\sqrt{", "}", 19);
-        var fractions = Nested(@"\frac{", "}{2}", 123);
-        AssertNestingLimit(radicals + "+" + fractions, 108);
-        AssertNestingLimit(fractions + "+" + radicals, 738);
+        var paragraph = AssertConverts(Nested(@"\sqrt{", "}", 18, @"x^{\sqrt{y}}"));
+        Assert.Equal(19, paragraph.Descendants(M + "rad").Count());
+        Assert.Equal(15, BreakerOwners(paragraph).Length);
     }
 
-    [Fact] // R7
+    [Fact] // Layout chains A6
+    public void FirstOutputViolationInDocumentOrderWins()
+    {
+        var scripts = Nested("x^{", "}", 124);
+        var radicals = Nested(@"\sqrt{", "}", 19);
+        var fractions = Nested(@"\frac{", "}{2}", 123);
+        AssertNestingLimit(scripts + "+" + fractions, 369);
+        AssertNestingLimit(fractions + "+" + scripts, 738);
+        AssertNestingLimit(radicals + "+" + fractions, 873);
+    }
+
+    [Fact] // Layout chains A6
     public void LaterParseErrorTakesPrecedenceOverOutputLimit()
     {
-        var radicals = Nested(@"\sqrt{", "}", 19);
-        var input = new LatexInput(radicals + "}", MathMode.Display);
+        var fractions = Nested(@"\frac{", "}{2}", 123);
+        var input = new LatexInput(fractions + "}", MathMode.Display);
         var strict = Assert.Throws<LatexConversionException>(() => OmmlConverter.Convert(input));
         var approximate = Assert.Throws<LatexConversionException>(() => OmmlConverter.ConvertApproximately(input, LatexMacros.Empty));
         foreach (var error in new[] { strict, approximate })
         {
             Assert.Equal(LatexErrorKind.UnbalancedGroup, error.Kind);
-            Assert.Equal(radicals.Length, error.Position);
+            Assert.Equal(1231, error.Position);
+            Assert.Null(error.Detail);
         }
     }
 

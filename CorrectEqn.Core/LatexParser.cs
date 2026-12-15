@@ -1274,7 +1274,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
         var block = E("nary", E("naryPr", Val("chr", character), Val("limLoc", "subSup"),
             Val("subHide", rightSub is null ? "1" : "0"), Val("supHide", rightSup is null ? "1" : "0")),
             E("sub", rightSub), E("sup", rightSup),
-            E("e", E("phant", E("phantPr", Val("show", "0"), Val("zeroWid", "1"), Val("zeroAsc", "1"), Val("zeroDesc", "1")), E("e"))));
+            E("e", ZeroSizePhantom()));
         if (leftSub is not null || leftSup is not null)
             block = E("sPre", E("sub", leftSub), E("sup", leftSup), E("e", block));
         FinishStyle(scope);
