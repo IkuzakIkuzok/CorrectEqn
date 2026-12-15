@@ -26,6 +26,11 @@ Reply to the human in the language they use. Write everything committed to the r
        in the code and README and copy them instead of restating them;
      - after any change to the spec, recheck the inputs of the manual checks (render samples, Word probes)
        against the new rules, e.g. which conversion mode still accepts them.
+     - when the design relies on Word behaviour in a context not used before (a new OMML element or placement,
+       a Word call in a new story or selection), probe it in Word for every aspect the human will meet, not only the
+       one that motivated the design: the result's structure (not only its text), the paragraph after the add-in's
+       restore, saving and reopening, and editing it afterwards (caret movement, typing, Backspace); record what was
+       probed in `docs/WORD-BEHAVIOR.md` before presenting the spec.
 3. **Wait for the go-ahead**: Present the spec to the human and stop. Once the human approves, set Status to `Approved`.
    **Never invoke Codex before the spec is Approved.**
 4. **Delegate implementation**: Create the branch `agents/<slug>` following the Git rules in §6, then hand the spec to Codex (§4).
