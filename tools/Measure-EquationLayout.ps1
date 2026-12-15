@@ -29,11 +29,14 @@ powershell -ExecutionPolicy Bypass -File tools/Measure-EquationLayout.ps1 -Sampl
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Samples,
-    [string]$Dll = (Join-Path $PSScriptRoot '..\CorrectEqn.Core\bin\Release\net472\CorrectEqn.Core.dll'),
+    # Default: the built Release of this repository.
+    [string]$Dll,
     [string]$OutDir = (Join-Path $env:TEMP 'CorrectEqn-layout')
 )
 
 $ErrorActionPreference = 'Stop'
+# $PSScriptRoot is empty in parameter defaults in Windows PowerShell 5.1.
+if (-not $Dll) { $Dll = Join-Path $PSScriptRoot '..\CorrectEqn.Core\bin\Release\net472\CorrectEqn.Core.dll' }
 if (Get-Process WINWORD -ErrorAction SilentlyContinue) { throw 'Close Word first: the script starts its own hidden Word.' }
 if (-not (Test-Path $Dll)) { throw "CorrectEqn.Core.dll not found: $Dll" }
 Add-Type -AssemblyName System.Xml.Linq
