@@ -253,6 +253,12 @@
     <Compile Include="ThisAddIn.Designer.cs">
       <DependentUpon>ThisAddIn.Designer.xml</DependentUpon>
     </Compile>
+    <Compile Include="..\Compatibility\CallerInformation.cs"
+             Link="Compatibility\CallerInformation.cs" />
+    <Compile Include="..\Compatibility\ExceptionHelper.cs"
+             Link="Compatibility\ExceptionHelper.cs" />
+    <Compile Include="..\Compatibility\Nullability.cs"
+             Link="Compatibility\Nullability.cs" />
     <AppDesigner Include="Properties\" />
   </ItemGroup>
   <PropertyGroup>

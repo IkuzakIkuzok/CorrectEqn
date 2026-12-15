@@ -15,7 +15,7 @@ public static class ReleaseFeed
     // The README on GitHub: at the tag of a release, or on main when there is no release version.
     public static Uri ReadmeUri(string fileName, Version? release)
     {
-        if (fileName == null) throw new ArgumentNullException(nameof(fileName));
+        ArgumentNullException.ThrowIfNull(fileName);
         if (fileName.Length == 0) throw new ArgumentException("The file name is empty.", nameof(fileName));
         if (release != null && release.Build < 0) throw new ArgumentException("The release version needs three components.", nameof(release));
         var reference = release == null ? "main" : "v" + release.ToString(3);

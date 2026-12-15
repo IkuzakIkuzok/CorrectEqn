@@ -89,7 +89,7 @@ public static class FlatOpcPackage
 
     public static string Create(XElement paragraph)
     {
-        if (paragraph is null) throw new ArgumentNullException(nameof(paragraph));
+        ArgumentNullException.ThrowIfNull(paragraph);
         XNamespace pkg = "http://schemas.microsoft.com/office/2006/xmlPackage";
         XNamespace rel = "http://schemas.openxmlformats.org/package/2006/relationships";
         return new XElement(pkg + "package", new XAttribute(XNamespace.Xmlns + "pkg", pkg),

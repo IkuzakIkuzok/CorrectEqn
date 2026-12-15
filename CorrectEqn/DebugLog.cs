@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace CorrectEqn;
@@ -38,7 +39,7 @@ internal static class DebugLog
     }
 
     [Conditional("DEBUG")]
-    internal static void Exception(string where, Exception exception)
+    internal static void Exception(Exception exception, [CallerMemberName] string where = "")
     {
         Write(() => $"Exception in {where}:\r\n{exception}");
     }

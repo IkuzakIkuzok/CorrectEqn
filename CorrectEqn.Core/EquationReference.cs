@@ -55,7 +55,7 @@ public sealed class EquationReference
 
     public static (int Start, int End)? Find(string text, int caret)
     {
-        if (text is null) throw new ArgumentNullException(nameof(text));
+        ArgumentNullException.ThrowIfNull(text);
         if (caret < 0 || caret > text.Length) throw new ArgumentOutOfRangeException(nameof(caret));
         for (var i = 0; i < text.Length; i++)
         {
@@ -77,13 +77,13 @@ public static class EquationLabels
 
     public static bool IsReferable(string label)
     {
-        if (label is null) throw new ArgumentNullException(nameof(label));
+        ArgumentNullException.ThrowIfNull(label);
         return EquationReference.TryRead(EquationReference.Format(label, EquationReferenceStyle.Number))?.Label == label;
     }
 
     public static bool TryGetBookmarkName(string label, out string? name)
     {
-        if (label is null) throw new ArgumentNullException(nameof(label));
+        ArgumentNullException.ThrowIfNull(label);
         name = null;
         if (label.Length == 0) return false;
         var encoded = new StringBuilder();

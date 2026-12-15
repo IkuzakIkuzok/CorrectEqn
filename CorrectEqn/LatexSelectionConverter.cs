@@ -105,12 +105,12 @@ internal static class LatexSelectionConverter
         }
         catch (LatexConversionException exception)
         {
-            DebugLog.Exception("Convert", exception);
+            DebugLog.Exception(exception);
             ShowError(Describe(exception, context));
         }
         catch (Exception exception)
         {
-            DebugLog.Exception("Convert", exception);
+            DebugLog.Exception(exception);
             ReportInsertionFailure(application, insertion, exception);
         }
         finally
@@ -208,7 +208,7 @@ internal static class LatexSelectionConverter
         }
         catch (LatexConversionException exception)
         {
-            DebugLog.Exception("ReadEquation", exception);
+            DebugLog.Exception(exception);
             var approximate = OmmlConverter.ConvertApproximately(input, macros);
             if (approximate.Approximations.Count == 0) throw;
             var accepted = ConfirmApproximation(approximate);
@@ -293,7 +293,7 @@ internal static class LatexSelectionConverter
         }
         catch (Exception rollbackException)
         {
-            DebugLog.Exception("ReportInsertionFailure", rollbackException);
+            DebugLog.Exception(rollbackException);
             message += "\n" + rollbackException.Message;
         }
         ShowError(message);
@@ -307,7 +307,7 @@ internal static class LatexSelectionConverter
         }
         catch (Exception exception)
         {
-            DebugLog.Exception("CloseRecord", exception);
+            DebugLog.Exception(exception);
             ShowError(UiStrings.Current.UnexpectedError + "\n" + exception.Message);
         }
     }
@@ -471,7 +471,7 @@ internal static class LatexSelectionConverter
             }
             catch (Exception exception)
             {
-                DebugLog.Exception("TryMoveCaret", exception);
+                DebugLog.Exception(exception);
                 // The conversion itself succeeded; keep it.
             }
         }
@@ -497,9 +497,9 @@ internal static class LatexSelectionConverter
         private static bool? HasNextParagraphInNote(Word.Paragraph paragraph)
         {
             var range = paragraph.Range;
-            if (range.StoryType != Word.WdStoryType.wdFootnotesStory
-                && range.StoryType != Word.WdStoryType.wdEndnotesStory
-                && range.StoryType != Word.WdStoryType.wdCommentsStory) return null;
+            if (range.StoryType is not Word.WdStoryType.wdFootnotesStory
+                and not Word.WdStoryType.wdEndnotesStory
+                and not Word.WdStoryType.wdCommentsStory) return null;
             var next = paragraph.Next();
             if (next is null) return false;
             // Notes and comments share a story, but the caret must stay in the individual container.

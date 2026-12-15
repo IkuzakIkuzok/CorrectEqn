@@ -10,4 +10,12 @@
     <Reference Include="System.IO.Compression.FileSystem" />
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Compatibility\CallerInformation.cs"
+             Link="Compatibility\CallerInformation.cs" />
+    <Compile Include="..\Compatibility\ExceptionHelper.cs"
+             Link="Compatibility\ExceptionHelper.cs" />
+    <Compile Include="..\Compatibility\Nullability.cs"
+             Link="Compatibility\Nullability.cs" />
+  </ItemGroup>
 </Project>

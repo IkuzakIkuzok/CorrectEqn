@@ -37,13 +37,13 @@ internal sealed class UpdateCommand
         try { UpdateSettings.Default.CheckAtStartup = value; }
         catch (UpdateException ex)
         {
-            DebugLog.Exception("SetCheckAtStartup", ex);
+            DebugLog.Exception(ex);
             Show(UiStrings.Current.UpdateSettingFailed + Environment.NewLine + ex.Message, MessageBoxIcon.Error);
             this.ribbon?.InvalidateControl("CheckUpdatesAtStartup");
         }
         catch (Exception exception)
         {
-            DebugLog.Exception("SetCheckAtStartup", exception);
+            DebugLog.Exception(exception);
             Show(UiStrings.Current.UnexpectedError, MessageBoxIcon.Error);
         }
     }
@@ -83,7 +83,7 @@ internal sealed class UpdateCommand
             }
             catch (UpdateException ex)
             {
-                DebugLog.Exception("Check", ex);
+                DebugLog.Exception(ex);
                 Show(strings.UpdateCheckFailed + Environment.NewLine + ex.Message, MessageBoxIcon.Error);
                 return;
             }
@@ -108,7 +108,7 @@ internal sealed class UpdateCommand
             }
             catch (Exception ex) when (ex is UpdateException or IOException or UnauthorizedAccessException)
             {
-                DebugLog.Exception("Check", ex);
+                DebugLog.Exception(ex);
                 Show(strings.UpdateFailed + Environment.NewLine + ex.Message, MessageBoxIcon.Error);
                 return;
             }
@@ -117,7 +117,7 @@ internal sealed class UpdateCommand
         }
         catch (Exception exception)
         {
-            DebugLog.Exception("Check", exception);
+            DebugLog.Exception(exception);
             Show(UiStrings.Current.UnexpectedError, MessageBoxIcon.Error);
         }
         finally { Cursor.Current = cursor; }
@@ -134,7 +134,7 @@ internal sealed class UpdateCommand
         }
         catch (Exception exception)
         {
-            DebugLog.Exception("StartAutomaticCheck", exception);
+            DebugLog.Exception(exception);
         }
     }
 
@@ -157,7 +157,7 @@ internal sealed class UpdateCommand
         }
         catch (Exception exception)
         {
-            DebugLog.Exception("AutomaticCheck", exception);
+            DebugLog.Exception(exception);
         }
     }
 
@@ -171,7 +171,7 @@ internal sealed class UpdateCommand
             try { SetAvailable(version); }
             catch (Exception exception)
             {
-                DebugLog.Exception("ShowIfAvailable", exception);
+                DebugLog.Exception(exception);
             }
         }));
     }

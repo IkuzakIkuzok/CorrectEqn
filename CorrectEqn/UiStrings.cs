@@ -13,12 +13,13 @@ internal abstract class UiStrings
     {
         try
         {
-            if (Globals.ThisAddIn.Application.LanguageSettings.LanguageID[Office.MsoAppLanguageID.msoLanguageIDUI] == 1041)
+            var language = (Office.MsoLanguageID)Globals.ThisAddIn.Application.LanguageSettings.LanguageID[Office.MsoAppLanguageID.msoLanguageIDUI];
+            if (language == Office.MsoLanguageID.msoLanguageIDJapanese)
                 return new Japanese();
         }
         catch (Exception exception)
         {
-            DebugLog.Exception("Create", exception);
+            DebugLog.Exception(exception);
             // Use English if Office cannot provide its display language.
         }
         return new English();
