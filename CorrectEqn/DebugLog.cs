@@ -51,13 +51,17 @@ internal static class DebugLog
         var builder = new StringBuilder(text.Length);
         foreach (var character in text)
         {
+            if (character >= ' ')
+            {
+                builder.Append(character);
+                continue;
+            }
             builder.Append(character switch
             {
                 '\r' or '\n' => "¶",
                 '\v' => "↵",
                 '\t' => "→",
-                < ' ' => $"U+{(int)character:X4}",
-                _ => character.ToString(),
+                _ => $"U+{(int)character:X4}",
             });
         }
         return builder.ToString();
