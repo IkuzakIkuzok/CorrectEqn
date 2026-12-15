@@ -3,6 +3,9 @@
 - Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261215-layout-chains
 - Branch: agents/layout-chains
+- Revision 2 (after implementation 262d8e2): M3 found that the outer accents of an `m:acc` chain over an italic
+  letter move; probes showed no breaker placement avoids it (1, M3). M1's expectation now accounts for the task's own
+  sample files. Design and code are unchanged.
 
 ---
 
@@ -32,8 +35,13 @@ wrong shape:
 
 An invisible element next to the inner structure ends a step. The hidden zero-size phantom that `\sideset` already
 emits (`m:phant` with `show` 0, `zeroWid`, `zeroAsc`, `zeroDesc` 1 and an empty `m:e`) made every chain above fast at
-24 levels (layout 0.2 s or less), rendered pixel-identical to the plain chain for every kind except `m:acc` (a
-sub-pixel difference, also with `m:box` or a shown `m:phant` as the breaker), and was kept by a save and reopen.
+24 levels (layout 0.2 s or less), rendered pixel-identical to the plain chain for every kind except `m:acc`, and was
+kept by a save and reopen. For `m:acc` over a letter (`\hat{` ×6 `x`, also `A`), each accent whose base holds a breaker
+moves left by about a sixth of the accent's width: Word no longer aligns it with the letter's slant (the accents below
+it keep their place). The same happens with the breaker after the inner structure, with a zero-width space before or
+after it, with `m:box`, and with a shown `m:phant`; it does not happen over a radical (`\sqrt{\hat{` …). Leaving
+`m:acc` out of the chain structures is no option: `\hat{` alone takes 0.7 s at 22 levels and doubles further. This
+affects only accents stacked five or more deep over a letter (at least 4 steps).
 Placing breakers in all but the 3 innermost steps of each path (prototype of 3.2) gave the same times as breaking every
 step (`\sqrt{R}` 100 levels 2.3 s vs 2.4 s; `\sqrt{R^2}` 48 levels 1.5 s vs 1.6 s), while breaking all but the 8
 innermost was slower (`\sqrt{R^2}` 48 levels 2.3 s) and leaving the 8 outermost unbroken much slower (`\sqrt{R}`
@@ -230,10 +238,10 @@ Exceptions / null / threading / ownership / async: unchanged.
 | A5 | The "converts" rows of 3.2 that were NestingLimit on `main` (human's sample, `\sqrt{` ×19 display and inline, `\sqrt ` ×19, `\sqrt[3]{` ×19, `\sqrt[` ×19 and ×123, `\frac{\sqrt{` ×19, `\sqrt{` ×18 `x^{\sqrt{y}}`, `\sqrt{` ×123 display and inline, `\sqrt ` ×123, `\sqrt{`…`^2}` ×61, `\hat{` ×123), strict and approximate | Convert without error; depth of `\sqrt{` ×123 is 251 (inline 250); the human's sample, `\frac{\sqrt{` ×19 and `\sqrt[` ×19 get no breaker (R3's exception) | R1, R3 | Automated |
 | A6 | The NestingLimit and UnbalancedGroup rows of 3.2 (`\sqrt{` ×124 display 738 / inline 744, `\sqrt ` ×124 738, `\sqrt[` ×124 738, `\sqrt{`…`^2}` ×62 372, `\hat{` ×124 615, the two document-order inputs 369 / 738, `\frac{` ×123 + `}` UnbalancedGroup 1231, `\sqrt{` ×19 + `\frac{` ×123 873), strict and approximate | That kind and position, no detail | R1, R4 | Automated |
 | A7 | Review: the insertion does not recurse per level; it runs before the depth check inside the `try`; `MaxRadicalNesting` and its count are gone | As stated | R1, R2, R4 | Manual: review |
-| M1 | `tools/Compare-ConversionOutputs.ps1`, f55a1e0 build vs new build | 0 cases differ (prototype: 12764 cases, 0 differ) | R3 | Manual: Claude runs it |
+| M1 | `tools/Compare-ConversionOutputs.ps1`, f55a1e0 build vs new build | Only inputs of the task's sample files `tools/render-samples/layout-chains.tsv` and `layout-chains-deep.tsv` differ (all have more than 3 steps or more than 18 radicals); 0 others (prototype before those files: 12764 cases, 0 differ) | R3 | Manual: Claude runs it |
 | M1a | The A2 inputs converted (strict and approximate, display) with the f55a1e0 build and the new build; every breaker element removed from the new build's paragraph | Deep-equal to the f55a1e0 paragraph: the breakers are the only change | R2, R3 | Manual: Claude runs it |
 | M2 | `tools/Measure-EquationLayout.ps1` with the new build on the inputs of the layout table in 3.2 (hidden Word, Word closed first) | Every sample inserts; each layout 5 s or less on this PC. A criterion for these inputs only, not a guarantee for other inputs (5) | R2 | Manual: Claude runs it |
-| M3 | `tools/Measure-EquationLayout.ps1` with the f55a1e0 build and the new build on `\sqrt{` ×6, `\sqrt[3]{` ×6, `\hat{` ×6, `\overline{` ×6, `\boxed{` ×6, `\underset{2}{` ×6, `\prescript{1}{2}{` ×6, `{` ×6 `x` `}_2` ×6, `\sqrt{`…`^2}` ×4, `\underline{`…`}_2` ×4 (all accepted by both) | The PNGs of the two builds are pixel-identical, except possibly a sub-pixel difference for `\hat{` (seen in the probes for every breaker kind) | R2 | Manual: Claude runs it |
+| M3 | `tools/Measure-EquationLayout.ps1` with the f55a1e0 build and the new build on `\sqrt{` ×6, `\sqrt[3]{` ×6, `\hat{` ×6, `\overline{` ×6, `\boxed{` ×6, `\underset{2}{` ×6, `\prescript{1}{2}{` ×6, `{` ×6 `x` `}_2` ×6, `\sqrt{`…`^2}` ×4, `\underline{`…`}_2` ×4 (all accepted by both) | The PNGs of the two builds are pixel-identical, except `\hat{` ×6, whose two outer accents (those with a breaker) move left by about a sixth of the accent's width (1) | R2 | Manual: Claude runs it |
 | M4 | In Word with the add-in: convert `$$` + `\sqrt{` ×24 + `x` + `}` ×24 + `$$`, `$$` + `\sqrt{` ×10 + `x` + `^2}` ×10 + `$$`, and the human's `1+\sqrt{2+…}` with 23 radicals. In the first equation (23 steps; breakers in the 20 outermost radicals, none in the 4 innermost: the 3 unbroken steps and the innermost radical, which holds only `x`): (a) type a character into the innermost radicand; (b) put the caret at the start of the outermost radicand, where its breaker is, and move with Left / Right through the outer levels and on into the 4 innermost ones; (c) press Backspace at the start of an outer radicand (with a breaker) and at the start of an innermost one (without), undoing after each; then save, close and reopen the document | Each conversion finishes and the equation shows without a noticeable delay; typing shows no noticeable lag; no placeholder box or extra space appears in any equation; the reopened document shows the same. Caret movement and Backspace at the outer levels behave as at the 4 innermost ones (same number of key presses per level, same result of Backspace). Any difference, such as an extra invisible caret stop or a Backspace that deletes nothing visible, is reported to the human before completion (category 4) | R1, R2 | Manual: the human, with steps from Claude |
 
 ## 8. Validation
