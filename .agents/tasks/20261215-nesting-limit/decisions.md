@@ -2,3 +2,6 @@
 - [Codex] Kept the stack check inside `Primary()` to keep both guards together.
 - [Codex] Added `NestingLimitTests.cs` to isolate the new regression tests.
 - [Codex] Built nested inputs using repeated opening and closing strings to support large inputs efficiently.
+- [Codex] Added `OmmlNesting.cs` with a private `SourcePosition` annotation to keep output validation and source tracking together.
+- [Codex] Used an iterative document-order traversal with an ancestor stack to track both limits and identify the innermost source position.
+- [Codex] Extended `NestingLimitTests` using its existing input generator and added coverage for radical degrees, document order and parse-error precedence.
