@@ -213,3 +213,16 @@ Findings from the 2026-12-12 Word probe, recorded for task `20261212-array-envir
 - U+2002 EN SPACE runs immediately before and after the matrix inside a delimiter supply LaTeX's outer array padding, including inside `\left( … \right)`.
 - Measured `cGpRule` gaps: absent or `0`, 1em; `1`, 1.5em; `2`, 2em; `3`, absolute `cGp` in twips; `4`, `cGp` in units of 0.5em.
 - Word inserts a 255-column matrix (`mcPr count=255`) but refuses a 256-column matrix.
+
+## Nesting depth
+
+Checked with `Range.InsertXML` in a separate Word instance, one display equation per try in an empty document (or in
+the target named below). The package is CorrectEqn's Flat OPC package: `pkg:package` > `pkg:part` > `pkg:xmlData` >
+`w:document` > `w:body` > `w:p`, so the paragraph is at element depth 6. "Paragraph depth" below counts `w:p` as 1.
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| Element nesting of the inserted package | Accepted up to paragraph depth 251 (256 elements deep from `pkg:package`). At paragraph depth 252 or more the call fails within 0.3 s with "XML マークアップは指定した場所に挿入できません。" (the XML markup cannot be inserted at the specified location) and nothing is inserted. Boundary checked with nested `\sum_{…}` (odd depths) and `\sin(…)` (even depths) at depths 250–253 | Deepest accepted nesting of one construct (display): `\sqrt{…}`, `\sum_{…}`, `x^{…}`, `\left( … \right)` 123 levels; `\frac{…}{…}`, `\sin(…)` 122; `matrix` 82 (2 to 3 paragraph-depth levels per nesting level). Braced groups add no OMML level. CorrectEqn rejects a deeper paragraph itself | 2026-12-15, 20261215-nesting-limit |
+| The same equations inserted elsewhere | The same boundary (251 accepted, 252 refused) in the main text, a table cell, the innermost cell of tables nested 2, 5 and 20 deep, and a text box | Only the inserted package's own depth counts, not where it goes | 2026-12-15, 20261215-nesting-limit |
+| Saving and reopening | A paragraph-depth-251 equation saved as .docx in the main text and in the innermost cell of tables nested 1, 5 and 20 deep (`word/document.xml` 254, 257, 269 and 314 elements deep) reopens in about 2 s with the equation (`OMaths.Count` = 1) | The limit is on `InsertXML`'s input, not on documents | 2026-12-15, 20261215-nesting-limit |
+| Nested radicals (`m:rad` in the `m:e` of `m:rad`) | The insertion time doubles with each level: 16 levels 0.4 s, 18 1.6 s, 20 6.2 s, 22 24.1 s, 24 98.9 s; Word does not respond meanwhile. 123 levels did not finish in 8 minutes. The other constructs above insert within 0.3 s at their deepest accepted nesting | CorrectEqn rejects more than 18 nested radicals | 2026-12-15, 20261215-nesting-limit |
