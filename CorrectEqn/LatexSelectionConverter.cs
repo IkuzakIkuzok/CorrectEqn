@@ -31,6 +31,12 @@ internal static class LatexSelectionConverter
                 DebugLog.Write(() => "Refused: macro file not usable");
                 return;
             }
+            if (range.Document.TrackRevisions && Original(range))
+            {
+                DebugLog.Write(() => "Refused: Original view with Track Changes on");
+                ShowError(UiStrings.Current.RevisionsInOriginalView);
+                return;
+            }
             var fromCaret = range.Start == range.End;
             if (fromCaret)
             {
@@ -48,8 +54,15 @@ internal static class LatexSelectionConverter
                 ShowError(UiStrings.Current.SelectionNotPlainText);
                 return;
             }
-            DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(range.Text)}");
-            var reference = EquationReference.TryRead(range.Text);
+            var refusal = RevisionRefusal(range);
+            if (refusal is not null)
+            {
+                ShowError(refusal);
+                return;
+            }
+            context = FinalText(range);
+            DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
+            var reference = EquationReference.TryRead(context);
             if (reference is not null)
             {
                 if (!EquationLabels.TryGetBookmarkName(reference.Label, out var name))
@@ -72,9 +85,7 @@ internal static class LatexSelectionConverter
             var paragraph = ReadEquation(range, macros, ref context);
             if (IsDisplay(paragraph))
             {
-                var paragraphs = range.Duplicate;
-                paragraphs.SetRange(range.Paragraphs[1].Range.Start,
-                    range.Paragraphs[range.Paragraphs.Count].Range.End);
+                var paragraphs = FinalParagraphs(range);
                 if (paragraphs.ShapeRange.Count != 0)
                 {
                     DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");
@@ -119,9 +130,90 @@ internal static class LatexSelectionConverter
         }
     }
 
+    private static string RevisionRefusal(Word.Range range)
+    {
+        var any = false;
+        var unsupported = false;
+        foreach (Word.Revision revision in range.Revisions)
+        {
+            DebugLog.Write(() => $"Revision: {revision.Type} {revision.Range.Start}-{revision.Range.End}");
+            any = true;
+            if (revision.Type is Word.WdRevisionType.wdRevisionProperty or Word.WdRevisionType.wdRevisionParagraphProperty
+                or Word.WdRevisionType.wdRevisionStyle) continue;
+            if (!LeftOut(revision) && revision.Type is not Word.WdRevisionType.wdRevisionInsert
+                and not Word.WdRevisionType.wdRevisionMovedTo) unsupported = true;
+        }
+        if (any && !range.Document.TrackRevisions) return UiStrings.Current.RevisionsWithTrackingOff;
+        return unsupported ? UiStrings.Current.RevisionsNotSupported : null;
+    }
+
+    private static bool Original(Word.Range range) =>
+        range.Application.ActiveWindow.View.RevisionsFilter.View == Word.WdRevisionsView.wdRevisionsViewOriginal;
+
+    private static bool LeftOut(Word.Revision revision) =>
+        revision.Type is Word.WdRevisionType.wdRevisionDelete or Word.WdRevisionType.wdRevisionMovedFrom;
+
+    private static Word.Range Slice(Word.Range story, int start, int end)
+    {
+        var part = story.Duplicate;
+        part.SetRange(start, end);
+        return part;
+    }
+
+    private static IEnumerable<Word.Range> FinalPieces(Word.Range range)
+    {
+        var position = range.Start;
+        var end = range.End;
+        var omitted = new List<(int Start, int End)>();
+        foreach (Word.Revision revision in range.Revisions)
+        {
+            if (!LeftOut(revision)) continue;
+            var part = revision.Range;
+            omitted.Add((Math.Max(position, part.Start), Math.Min(end, part.End)));
+        }
+        foreach (var (start, stop) in omitted.OrderBy(item => item.Start))
+        {
+            if (position < start) yield return Slice(range, position, start);
+            position = Math.Max(position, stop);
+        }
+        if (position < end) yield return Slice(range, position, end);
+    }
+
+    private static string PieceText(Word.Range piece)
+    {
+        var value = piece.Text ?? "";
+        DebugLog.Write(() => $"Piece: {piece.Start}-{piece.End} {DebugLog.OneLine(value)}");
+        return value;
+    }
+
+    private static string FinalText(Word.Range range) => string.Concat(FinalPieces(range).Select(PieceText));
+
+    // In All Markup Word still breaks paragraphs at deleted marks. In other views it may already
+    // have joined them. Only cross a boundary when its mark belongs to an omitted revision.
+    private static Word.Range FinalParagraphs(Word.Range range)
+    {
+        var first = range.Paragraphs[1];
+        var last = range.Paragraphs[range.Paragraphs.Count];
+        while (first.Range.Start > 0 && OmittedMark(first.Range.Start))
+        {
+            var previous = first.Previous();
+            if (previous is null || previous.Range.Start >= first.Range.Start) break;
+            first = previous;
+        }
+        while (OmittedMark(last.Range.End))
+        {
+            var next = last.Next();
+            if (next is null || next.Range.End <= last.Range.End) break;
+            last = next;
+        }
+        return Slice(range, first.Range.Start, last.Range.End);
+
+        bool OmittedMark(int end) => !FinalPieces(Slice(range, end - 1, end)).Any();
+    }
+
     private static Word.Range FindMathAtCaret(Word.Range selection)
     {
-        var paragraph = selection.Paragraphs[1].Range;
+        var paragraph = FinalParagraphs(selection);
         var contentStart = paragraph.Start;
         var contentEnd = paragraph.End - 1;
         var caret = selection.Start;
@@ -165,40 +257,39 @@ internal static class LatexSelectionConverter
         var source = text.ToString();
         var found = LatexMathLocator.Find(source, mappedCaret) ?? EquationReference.Find(source, mappedCaret);
         if (found is not { } located) return null;
-        foreach (var (documentStart, textStart, length) in pieces)
-        {
-            if (textStart > located.Start || located.End > textStart + length) continue;
-            var result = selection.Duplicate;
-            result.SetRange(documentStart + located.Start - textStart,
-                documentStart + located.End - textStart);
-            return result.Text == source.Substring(located.Start, located.End - located.Start) && IsPlainText(result)
-                ? result : null;
-        }
-        return null;
+        var (firstPosition, firstOffset, firstLength) = pieces.FirstOrDefault(p => p.TextStart <= located.Start && located.Start < p.TextStart + p.Length);
+        var (lastPosition, lastOffset, lastLength) = pieces.FirstOrDefault(p => p.TextStart < located.End && located.End <= p.TextStart + p.Length);
+        if (firstLength == 0 || lastLength == 0) return null;
+        var result = Slice(selection, firstPosition + located.Start - firstOffset,
+            lastPosition + located.End - lastOffset);
+        return FinalText(result) == source.Substring(located.Start, located.End - located.Start) && IsPlainText(result)
+            ? result : null;
 
         void AddObstacle(int start, int end)
         {
             start = Math.Max(start, contentStart);
             end = Math.Min(end, contentEnd);
-            if (start < end) obstacles.Add((start, end));
+            if (start < end && FinalPieces(Slice(selection, start, end)).Any()) obstacles.Add((start, end));
         }
 
         bool AppendPiece(int start, int end)
         {
-            var piece = selection.Duplicate;
-            piece.SetRange(start, end);
-            var value = piece.Text ?? "";
-            if (value.Length != end - start) return false;
-            if (start <= caret && caret <= end) mappedCaret = text.Length + caret - start;
-            pieces.Add((start, text.Length, end - start));
-            text.Append(value);
+            if (start <= caret && caret <= end) mappedCaret = text.Length;
+            foreach (var piece in FinalPieces(Slice(selection, start, end)))
+            {
+                var value = PieceText(piece);
+                if (value.Length != piece.End - piece.Start) return false;
+                if (piece.Start <= caret && caret <= end) mappedCaret = text.Length + Math.Min(caret, piece.End) - piece.Start;
+                pieces.Add((piece.Start, text.Length, value.Length));
+                text.Append(value);
+            }
             return true;
         }
     }
 
     private static XElement ReadEquation(Word.Range range, LatexMacros macros, ref string context)
     {
-        context = range.Text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
+        context = context.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
         var input = LatexInputReader.Read(context, CoversWholeParagraphs(range));
         context = input.Body;
         DebugLog.Write(() => $"ReadEquation: mode {input.Mode}");
@@ -338,7 +429,7 @@ internal static class LatexSelectionConverter
             this.story = range.Duplicate;
             this.storyType = range.StoryType;
             this.storyLength = StoryLength();
-            this.paragraphCount = WholeStory().Paragraphs.Count;
+            this.paragraphCount = ParagraphCount();
             DebugLog.Write(() => $"InsertionState: range {this.start}-{this.end}, story {this.storyType}, story length {this.storyLength}, paragraphs {this.paragraphCount}");
         }
 
@@ -346,10 +437,14 @@ internal static class LatexSelectionConverter
         {
             // Note ranges are reliable only before the edit. This check protects the content as well as the caret,
             // so a failure must stop the conversion rather than silently skip the temporary paragraph.
-            var lastParagraph = range.Paragraphs[range.Paragraphs.Count];
+            var lastParagraph = LastFinalParagraph(range);
             this.hasNextParagraphInNote = HasNextParagraphInNote(lastParagraph);
             var needsTemporaryParagraph = (this.storyType == Word.WdStoryType.wdFootnotesStory
                 || this.storyType == Word.WdStoryType.wdEndnotesStory) && this.hasNextParagraphInNote == false;
+            var split = range.Revisions.Cast<Word.Revision>().Any(LeftOut);
+            var paragraphEnd = lastParagraph.Range.End;
+            var separateDisplay = display && split && (this.end == paragraphEnd
+                || this.end == paragraphEnd - 1 && (needsTemporaryParagraph || paragraphEnd == this.storyLength));
             application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
             this.recordOpen = true;
             this.insertionAttempted = true;
@@ -358,27 +453,76 @@ internal static class LatexSelectionConverter
                 // Not InsertParagraphAfter: when another note follows, its paragraph goes to the start of that note.
                 var endOfContent = lastParagraph.Range.End - 1;
                 StoryRange(endOfContent, endOfContent).InsertBefore("\r");
-                if (WholeStory().Paragraphs.Count <= this.paragraphCount)
+                if (ParagraphCount() <= this.paragraphCount)
                     throw new InvalidOperationException("Could not add the temporary paragraph inside the note.");
                 // Keep the original replacement bounds even if Word expanded the range when adding the paragraph.
                 range.SetRange(this.start, this.end);
             }
+            if (separateDisplay)
+            {
+                // Keep the XML paragraph intact. Delete the old mark along with the visible source,
+                // but never replace a story's mandatory final mark or a cell boundary.
+                var cell = CellAt(range, this.start);
+                var limit = needsTemporaryParagraph ? paragraphEnd : cell?.End ?? this.storyLength;
+                range.SetRange(this.start, Math.Min(this.end, limit - 1));
+            }
+            PrepareReplacement(range, split);
             range.InsertXML(package);
-            RemoveExtraParagraphMark(this.paragraphCount + (needsTemporaryParagraph ? 1 : 0));
+            if (!separateDisplay)
+                RemoveExtraParagraphMark(this.paragraphCount + (needsTemporaryParagraph ? 1 : 0));
+            else if (needsTemporaryParagraph)
+            {
+                // Keep the guard inside the note until InsertXML has finished. The XML now
+                // supplies the equation's mark and the original note boundary ends the empty line.
+                var guard = paragraphEnd + (StoryLength() - this.storyLength) - 2;
+                StoryRange(guard, guard + 1).Text = "";
+            }
             if (needsTemporaryParagraph && !display)
             {
-                var mark = StoryRange(this.start, this.start).Paragraphs[1].Range.End - 1;
+                var mark = LastFinalParagraph(StoryRange(this.start, this.start)).Range.End - 1;
                 StoryRange(mark, mark + 1).Delete();
-                if (WholeStory().Paragraphs.Count != this.paragraphCount)
+                if (ParagraphCount() != this.paragraphCount)
                     throw new InvalidOperationException("Could not remove the temporary paragraph inside the note.");
             }
-            var retainedParagraph = needsTemporaryParagraph && display;
-            if (retainedParagraph) this.hasNextParagraphInNote = true;
+            var retainedParagraph = needsTemporaryParagraph && display && !separateDisplay;
+            if (needsTemporaryParagraph && display) this.hasNextParagraphInNote = true;
             // Read the story length afresh: a Range kept from before shrinks when its end is replaced.
             // The retained empty paragraph is outside the converted content.
             this.inserted = range.Duplicate;
             this.inserted.SetRange(this.start, this.end + StoryLength() - this.storyLength - (retainedParagraph ? 1 : 0));
-            DebugLog.Write(() => $"Inserted: story length {StoryLength()}, paragraphs {WholeStory().Paragraphs.Count}, range {this.inserted.Start}-{this.inserted.End}");
+            DebugLog.Write(() => $"Inserted: story length {StoryLength()}, paragraphs {ParagraphCount()}, range {this.inserted.Start}-{this.inserted.End}");
+        }
+
+        // Leave earlier deletions in place. Editing from the end keeps the remaining bounds valid.
+        private void PrepareReplacement(Word.Range range, bool collapse = false)
+        {
+            if (range.Revisions.Count == 0) return;
+            var parts = FinalPieces(range).Select(part => (part.Start, part.End)).ToList();
+            // InsertXML over a whole physical paragraph's text can take its deleted mark too.
+            // For split equations insert at a point, even when that boundary is hidden.
+            for (var i = parts.Count - 1; i >= (collapse ? 0 : 1); i--)
+            {
+                var (start, end) = parts[i];
+                // Range.Delete applies Word's smart spacing to adjacent text.
+                StoryRange(start, end).Text = "";
+            }
+            range.SetRange(parts[0].Start, collapse ? parts[0].Start : parts[0].End);
+        }
+
+        private int ParagraphCount()
+        {
+            var whole = WholeStory();
+            var count = whole.Paragraphs.Count;
+            // Only subtract marks Word actually shows and therefore counts as paragraph boundaries.
+            foreach (Word.Revision revision in whole.Revisions)
+                if (LeftOut(revision)) count -= revision.Range.Text?.Count(c => c == '\r') ?? 0;
+            return count;
+        }
+
+        private static Word.Paragraph LastFinalParagraph(Word.Range range)
+        {
+            var paragraphs = FinalParagraphs(range).Paragraphs;
+            return paragraphs[paragraphs.Count];
         }
 
         private Word.Range WholeStory()
@@ -390,12 +534,7 @@ internal static class LatexSelectionConverter
 
         private int StoryLength() => WholeStory().End;
 
-        private Word.Range StoryRange(int start, int end)
-        {
-            var range = this.story.Duplicate;
-            range.SetRange(start, end);
-            return range;
-        }
+        private Word.Range StoryRange(int start, int end) => Slice(this.story, start, end);
 
         internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
         {
@@ -406,8 +545,9 @@ internal static class LatexSelectionConverter
             // Replacing the text keeps the formatting of its first character; the field then replaces a one-character
             // placeholder and takes that formatting over. \* CHARFORMAT keeps the result plain text in it.
             var parenthesized = style == EquationReferenceStyle.Parenthesized;
+            PrepareReplacement(range);
+            var placeholderStart = range.Start + (parenthesized ? 1 : 0);
             range.Text = parenthesized ? "(X)" : "X";
-            var placeholderStart = this.start + (parenthesized ? 1 : 0);
             var placeholder = StoryRange(placeholderStart, placeholderStart + 1);
             // Word adds the spaces around the code, giving exactly ReferenceCode(name).
             var field = placeholder.Fields.Add(placeholder, Word.WdFieldType.wdFieldEmpty, ReferenceCode(name).Trim(), false);
@@ -443,21 +583,22 @@ internal static class LatexSelectionConverter
                     return;
                 }
                 // Typing in a display equation's paragraph would make it inline, so continue in the next paragraph.
-                addParagraph = !HasNextParagraphInSameContainer(math.Range.Paragraphs[1]);
+                var paragraph = LastFinalParagraph(math.Range);
+                addParagraph = !HasNextParagraphInSameContainer(paragraph);
                 DebugLog.Write(() => $"PlaceCaretAfterEquation: {(addParagraph ? "added paragraph" : "next paragraph")}");
-                if (!addParagraph) Select(this.inserted, math.Range.Paragraphs[1].Next().Range.Start);
+                if (!addParagraph) SelectNextParagraph(paragraph);
             });
             if (addParagraph)
             {
-                var paragraphsBefore = WholeStory().Paragraphs.Count;
-                math.Range.Paragraphs[1].Range.InsertParagraphAfter();
-                if (WholeStory().Paragraphs.Count <= paragraphsBefore)
+                var paragraphsBefore = ParagraphCount();
+                LastFinalParagraph(math.Range).Range.InsertParagraphAfter();
+                if (ParagraphCount() <= paragraphsBefore)
                 {
                     // Word can silently ignore InsertParagraphAfter at the end of a non-final comment.
-                    var endOfContent = math.Range.Paragraphs[1].Range.End - 1;
+                    var endOfContent = LastFinalParagraph(math.Range).Range.End - 1;
                     StoryRange(endOfContent, endOfContent).InsertBefore("\r");
                 }
-                TryMoveCaret(() => Select(this.inserted, math.Range.Paragraphs[1].Next().Range.Start));
+                TryMoveCaret(() => SelectNextParagraph(LastFinalParagraph(math.Range)));
             }
             DebugLog.Write(() => $"PlaceCaretAfterEquation: final selection {application.Selection.Start}-{application.Selection.End}");
         }
@@ -484,12 +625,19 @@ internal static class LatexSelectionConverter
             caret.Select();
         }
 
+        private void SelectNextParagraph(Word.Paragraph paragraph)
+        {
+            var next = FinalPieces(StoryRange(paragraph.Range.End, StoryLength())).First();
+            // Paragraphs can include a hidden prefix of deleted LaTeX and its paragraph mark.
+            Select(this.inserted, next.Start);
+        }
+
         private bool HasNextParagraphInSameContainer(Word.Paragraph paragraph)
         {
             var cell = CellAt(paragraph.Range, paragraph.Range.Start);
             if (cell is not null) return paragraph.Range.End < cell.End;
-            var next = paragraph.Next();
-            if (next is null || CellAt(next.Range, next.Range.Start) is not null) return false;
+            var next = FinalPieces(StoryRange(paragraph.Range.End, StoryLength())).FirstOrDefault();
+            if (next is null || CellAt(next, next.Start) is not null) return false;
             return this.hasNextParagraphInNote ?? true;
         }
 
@@ -527,11 +675,9 @@ internal static class LatexSelectionConverter
 
         private void RemoveExtraParagraphMark(int expectedParagraphCount)
         {
-            if (WholeStory().Paragraphs.Count > expectedParagraphCount)
-            {
-                var mark = StoryRange(this.start, this.start).Paragraphs[1].Range.End - 1;
-                StoryRange(mark, mark + 1).Delete();
-            }
+            if (ParagraphCount() <= expectedParagraphCount) return;
+            var mark = LastFinalParagraph(StoryRange(this.start, this.start)).Range.End - 1;
+            StoryRange(mark, mark + 1).Delete();
         }
 
         internal void EndRecord(Word.Application application)
@@ -617,13 +763,10 @@ internal static class LatexSelectionConverter
 
     private static bool CoversWholeParagraphs(Word.Range range)
     {
-        var first = range.Paragraphs[1].Range;
-        var last = range.Paragraphs[range.Paragraphs.Count].Range;
-        var before = range.Duplicate;
-        before.SetRange(first.Start, range.Start);
-        var after = range.Duplicate;
-        after.SetRange(Math.Min(range.End, last.End - 1), last.End - 1);
-        return string.IsNullOrWhiteSpace(before.Text) && string.IsNullOrWhiteSpace(after.Text);
+        var paragraphs = FinalParagraphs(range);
+        var end = paragraphs.End - 1;
+        return string.IsNullOrWhiteSpace(FinalText(Slice(range, paragraphs.Start, range.Start)))
+            && string.IsNullOrWhiteSpace(FinalText(Slice(range, Math.Min(range.End, end), end)));
     }
 
     private static string Describe(LatexConversionException exception, string source)

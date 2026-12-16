@@ -92,6 +92,7 @@ Close Word before running the story checks against a built add-in:
 
 ```sh
 powershell -ExecutionPolicy Bypass -File tools/Test-StoryConversions.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/Test-TrackedRevisions.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-LabelAddition.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-SidesetDialog.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-CaretShapeAnchors.ps1 -Configuration Release
@@ -218,6 +219,7 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
 | `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
+| `tools/Test-TrackedRevisions.ps1` | Checks conversions with tracked changes across markup views (see Story conversion checks) |
 | `tools/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |
 | `tools/Test-SidesetDialog.ps1` | Checks the sideset approximation dialog (see Story conversion checks) |
 | `tools/Test-CaretShapeAnchors.ps1` | Checks conversions next to text box anchors (see Story conversion checks) |

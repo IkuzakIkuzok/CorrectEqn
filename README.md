@@ -31,6 +31,15 @@ or at the start of the paragraph after a display equation (an empty paragraph is
 One conversion is one undo step (“LaTeX → Equation” in Word's undo list). On an error, a message shows the reason and the
 place in the input (`⟨here⟩`), and the document is left unchanged.
 
+With Track Changes on, a conversion is recorded as a change: the equation as an insertion and the LaTeX as a
+deletion. LaTeX that already has tracked changes, including inserted or deleted paragraph marks, is converted as it
+reads with all changes accepted, whichever markup view is shown. Rejecting the conversion later leaves the earlier
+changes as they were; only a deletion of your own made just before converting may be joined with the
+conversion's and restored with it.
+
+LaTeX with tracked changes is not converted while Track Changes is off, since the conversion would accept the
+changes. While Track Changes is on, nothing is converted in the Original view, which would not show the result.
+
 **Insert → LaTeX → Help** opens this page in your browser, as it stands for the installed version.
 
 ### Inline and display equations
