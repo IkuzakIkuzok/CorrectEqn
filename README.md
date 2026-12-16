@@ -38,7 +38,7 @@ changes as they were; only a deletion of your own made just before converting ma
 conversion's and restored with it.
 
 LaTeX with tracked changes is not converted while Track Changes is off, since the conversion would accept the
-changes. LaTeX with tracked insertions, deletions or moves is not converted while the Original view is shown.
+changes. While Track Changes is on, nothing is converted in the Original view, which would not show the result.
 
 **Insert → LaTeX → Help** opens this page in your browser, as it stands for the installed version.
 

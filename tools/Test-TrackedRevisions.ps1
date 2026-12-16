@@ -79,6 +79,20 @@ $cases = [ordered]@{
         Setup   = { param($doc) $doc.Content.Text = 'x $a+b$ y'; $doc.TrackRevisions = $true }
         Targets = @({ param($doc) $doc.Range(2, 7) })
     }
+    # A20/A25: a clean display paragraph followed by 'next', selected up to the closing '$$', as a whole paragraph,
+    # and from the caret. Original refuses all three with Track Changes on.
+    'CleanDisplay-Dollars-Selection' = @{
+        Setup   = { param($doc) Set-CleanDisplay $doc }
+        Targets = @({ param($doc) $doc.Range(0, 7) })
+    }
+    'CleanDisplay-Paragraph-Selection' = @{
+        Setup   = { param($doc) Set-CleanDisplay $doc }
+        Targets = @({ param($doc) $doc.Range(0, 8) })
+    }
+    'CleanDisplay-Caret' = @{
+        Setup   = { param($doc) Set-CleanDisplay $doc }
+        Targets = @({ param($doc) $doc.Range(3, 3) })
+    }
     # A revision elsewhere in the document; the target has none. Track Changes on / off.
     'RevisionElsewhere-On'        = @{
         Setup   = { param($doc) $doc.Content.Text = 'x $a+b$ y z'; $doc.TrackRevisions = $true; $null = $doc.Range(10, 11).Delete() }
@@ -237,6 +251,7 @@ $cases = [ordered]@{
     }
 }
 
+function Set-CleanDisplay($doc) { $doc.Content.Text = '$$a+b$$' + "`rnext"; $doc.TrackRevisions = $true }
 function Get-Display { Get-Paragraph ((Get-Run '$$a') + (Get-Deleted '+c') + (Get-Run '+b$$')) }
 function Set-Note($doc, $body) {
     $doc.Content.Text = 'main'
@@ -294,7 +309,7 @@ $minus = "a$([char]0x2212)b"
 $expectations = @{
     'TrackingOn-Clean' = @{ Math = 'a+b'; Original = $true; Reject = 'x $a+b$ y' } # A1
     'RevisionElsewhere-On' = @{ Math = 'a+b'; Reject = 'x $a+b$ y z' } # A2
-    'RevisionElsewhere-Off' = @{ Math = 'a+b'; Reject = "x $(ConvertTo-MathItalic 'a+b') y z" }
+    'RevisionElsewhere-Off' = @{ Math = 'a+b'; Original = $true; Reject = "x $(ConvertTo-MathItalic 'a+b') y z" }
     Deleted = @{ Math = 'a+b'; Original = $true; Reject = '$a$+b$' } # A3
     Replaced = @{ Math = $minus; Reject = '$a+b$' } # A4
     Inserted = @{ Math = 'a+b'; Reject = '$a$' } # A5
@@ -306,6 +321,9 @@ $expectations = @{
     'Coauthor-MovedOut' = @{ Math = 'a' }
     'Coauthor-Display-Deleted' = @{ Math = 'a+b'; Next = '' } # A9
     'Display-Next' = @{ Math = 'a+b'; Next = 'next' }
+    'CleanDisplay-Dollars' = @{ Math = 'a+b'; Next = 'next'; Original = $true; Reject = '$$a+b$$' + "`rnext" } # A25
+    'CleanDisplay-Paragraph' = @{ Math = 'a+b'; Next = 'next'; Original = $true; Reject = '$$a+b$$' + "`rnext" } # A25
+    'CleanDisplay' = @{ Math = 'a+b'; Next = 'next'; Original = $true; Reject = '$$a+b$$' + "`rnext" } # A25
     'Numbered-Reference-On' = @{ Ref = '1'; Reject = "\begin{equation}\label{eq:x} a+b \end{equation}`rsee \ref{eq:x}." } # A10
     'Reference-Deleted' = @{ Ref = '(1)' } # A11
     'Own-Replaced' = @{ Math = $minus } # A12
@@ -482,7 +500,7 @@ function Test-Case {
     }
     Set-View $doc $setting
     $setupRevisions = (Get-Story $doc).Revisions
-    if ($name -notin 'TrackingOn-Clean', 'Numbered-Reference-On') {
+    if ($name -notin 'TrackingOn-Clean', 'Numbered-Reference-On' -and $name -notlike 'CleanDisplay-*') {
         Check ($setupRevisions.Count -gt 0) $true 'setup revisions'
     }
     if ($name -like 'Coauthor-Moved*') {
@@ -497,8 +515,12 @@ function Test-Case {
     }
     $tracking = $doc.TrackRevisions
     $reason = $expect.Error
-    if ($viewName -eq 'Original' -and $name -ne 'TrackingOn-Clean') {
-        $reason = 'The LaTeX has tracked changes and the Original view is shown. Switch to a view that shows the changes (for example Simple Markup) and convert again.'
+    if ($viewName -eq 'Original') {
+        # A20: Original refuses every conversion while Track Changes is on.
+        Check $doc.ActiveWindow.View.RevisionsFilter.View 1 'Original view set'
+        if ($doc.TrackRevisions) {
+            $reason = 'Track Changes is on and the Original view is shown, where the converted equation would not be visible. Switch to a view that shows the changes (for example Simple Markup) and convert again.'
+        }
     }
     if ($reason) {
         Test-Refusal $doc (& $definition.Targets[0] $doc) $reason

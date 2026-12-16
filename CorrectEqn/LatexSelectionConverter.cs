@@ -31,6 +31,12 @@ internal static class LatexSelectionConverter
                 DebugLog.Write(() => "Refused: macro file not usable");
                 return;
             }
+            if (range.Document.TrackRevisions && Original(range))
+            {
+                DebugLog.Write(() => "Refused: Original view with Track Changes on");
+                ShowError(UiStrings.Current.RevisionsInOriginalView);
+                return;
+            }
             var fromCaret = range.Start == range.End;
             if (fromCaret)
             {
@@ -127,7 +133,6 @@ internal static class LatexSelectionConverter
     private static string RevisionRefusal(Word.Range range)
     {
         var any = false;
-        var content = false;
         var unsupported = false;
         foreach (Word.Revision revision in range.Revisions)
         {
@@ -135,12 +140,10 @@ internal static class LatexSelectionConverter
             any = true;
             if (revision.Type is Word.WdRevisionType.wdRevisionProperty or Word.WdRevisionType.wdRevisionParagraphProperty
                 or Word.WdRevisionType.wdRevisionStyle) continue;
-            content = true;
             if (!LeftOut(revision) && revision.Type is not Word.WdRevisionType.wdRevisionInsert
                 and not Word.WdRevisionType.wdRevisionMovedTo) unsupported = true;
         }
         if (any && !range.Document.TrackRevisions) return UiStrings.Current.RevisionsWithTrackingOff;
-        if (content && Original(range)) return UiStrings.Current.RevisionsInOriginalView;
         return unsupported ? UiStrings.Current.RevisionsNotSupported : null;
     }
 
@@ -180,12 +183,7 @@ internal static class LatexSelectionConverter
     {
         var value = piece.Text ?? "";
         DebugLog.Write(() => $"Piece: {piece.Start}-{piece.End} {DebugLog.OneLine(value)}");
-        // Original hides insertions. Recover plain text for locating the target before the view check.
-        if (value.Length == piece.End - piece.Start || !Original(piece) || piece.Revisions.Count == 0) return value;
-        XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-        var body = XElement.Parse(piece.WordOpenXML).Descendants(w + "body").First();
-        return string.Join("\r", body.Descendants(w + "p").Select(p => string.Concat(p.Descendants().Select(e =>
-            e.Name == w + "t" ? e.Value : e.Name == w + "tab" ? "\t" : e.Name == w + "br" ? "\v" : ""))));
+        return value;
     }
 
     private static string FinalText(Word.Range range) => string.Concat(FinalPieces(range).Select(PieceText));
@@ -514,17 +512,6 @@ internal static class LatexSelectionConverter
         private int ParagraphCount()
         {
             var whole = WholeStory();
-            if (Original(whole) && this.Document.TrackRevisions)
-            {
-                // Original hides inserted marks, including the one imported by InsertXML.
-                XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-                var body = XElement.Parse(whole.WordOpenXML).Descendants(w + "body").First();
-                return body.Descendants(w + "p").Count(p =>
-                {
-                    var mark = p.Element(w + "pPr")?.Element(w + "rPr");
-                    return mark?.Element(w + "del") is null && mark?.Element(w + "moveFrom") is null;
-                });
-            }
             var count = whole.Paragraphs.Count;
             // Only subtract marks Word actually shows and therefore counts as paragraph boundaries.
             foreach (Word.Revision revision in whole.Revisions)
@@ -688,19 +675,6 @@ internal static class LatexSelectionConverter
 
         private void RemoveExtraParagraphMark(int expectedParagraphCount)
         {
-            if (Original(this.story) && this.Document.TrackRevisions)
-            {
-                // The source remains as a deletion. Only the XML insertion and any temporary
-                // note mark contribute to the increase in story length. Avoid exporting WordOpenXML
-                // between InsertXML and removing the hidden mark in the custom undo record.
-                if (this.selectedText.Contains("\r")) return;
-                var end = this.start + StoryLength() - this.storyLength;
-                if (this.hasNextParagraphInNote == false) end--;
-                var maths = StoryRange(this.start, end).OMaths;
-                if (maths.Count > 0 && maths[maths.Count].Range.End == end - 1)
-                    StoryRange(end - 1, end).Text = "";
-                return;
-            }
             if (ParagraphCount() <= expectedParagraphCount) return;
             var mark = LastFinalParagraph(StoryRange(this.start, this.start)).Range.End - 1;
             StoryRange(mark, mark + 1).Delete();

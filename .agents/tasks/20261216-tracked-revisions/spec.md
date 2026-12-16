@@ -3,6 +3,9 @@
 - Status: Approved
 - Task ID: 20261216-tracked-revisions
 - Branch: agents/issue-1-tracked-revisions
+- Changed after approval (2026-12-17, human's decision): R5b refuses every conversion in the Original view while
+  Track Changes is on, whatever the target holds, since the converted equation would not be visible there; the
+  Original-view-only handling of the implementation is removed (A20, A25, M4, the message and the README follow).
 
 ---
 
@@ -55,11 +58,12 @@ splits a final paragraph. *Formatting revisions* are `wdRevisionProperty`,
 - R5 (refusals): the conversion is refused with a message and the document, the selection and the undo list are left
   unchanged when:
   - R5a: Track Changes is off and the target has any revision (converting would accept them silently);
-  - R5b: the target has a revision other than a formatting revision, and the view of the window is Original;
+  - R5b: Track Changes is on and the view of the window is Original, whatever the target holds (the equation the
+    conversion inserts would not be shown there). This check runs first, before the target is looked for;
   - R5c: the target has a revision of a type other than insertion, deletion, moved from, moved to and the formatting
     revisions.
-  The checks run in this order, after the target is found and before the LaTeX is converted (so they come before any
-  LaTeX error and before the approximation question).
+  R5a and R5c run in this order after the target is found and before the LaTeX is converted (so they come before any
+  LaTeX error and before the approximation question). With Track Changes off the Original view converts as before.
 - R6 (unchanged elsewhere): with no revisions in the target and Track Changes off, nothing changes. One conversion
   stays one undo step; caret placement stays as now (see 3.2); results survive saving as .docx and reopening; the rules
   hold in every story where conversion works.
@@ -83,7 +87,7 @@ None. `CorrectEqn.Core` does not change.
   | Key | English | Japanese |
   |---|---|---|
   | `RevisionsWithTrackingOff` (R5a) | The LaTeX has tracked changes, and converting it now would accept them. Turn on Track Changes, or accept or reject the changes first. | 変換する LaTeX に変更履歴があります。このまま変換すると、それらの変更を承諾したことになります。変更履歴の記録をオンにするか、先に変更を承諾または元に戻してください。 |
-  | `RevisionsInOriginalView` (R5b) | The LaTeX has tracked changes and the Original view is shown. Switch to a view that shows the changes (for example Simple Markup) and convert again. | 変更履歴のある LaTeX が「初版」の表示になっています。「シンプルな変更履歴/コメント」など変更後の内容が見える表示に切り替えてから変換してください。 |
+  | `RevisionsInOriginalView` (R5b) | Track Changes is on and the Original view is shown, where the converted equation would not be visible. Switch to a view that shows the changes (for example Simple Markup) and convert again. | 変更履歴の記録がオンで、「初版」の表示になっています。この表示では変換した数式が見えません。「シンプルな変更履歴/コメント」など変更後の内容が見える表示に切り替えてから変換してください。 |
   | `RevisionsNotSupported` (R5c) | The LaTeX has a kind of tracked change that cannot be converted. Accept or reject it first. | 変換できない種類の変更履歴が LaTeX にあります。先に変更を承諾または元に戻してください。 |
 
 - Error messages about the LaTeX show the final text around the error position (R1).
@@ -113,7 +117,7 @@ None. `CorrectEqn.Core` does not change.
   > conversion's and restored with it.
   >
   > LaTeX with tracked changes is not converted while Track Changes is off, since the conversion would accept the
-  > changes. LaTeX with tracked insertions, deletions or moves is not converted while the Original view is shown.
+  > changes. While Track Changes is on, nothing is converted in the Original view, which would not show the result.
 
 - README.ja.md, section 「使い方」, two new paragraphs after the paragraph that starts 「1 回の変換は、元に戻す操作 1 回分です」:
 
@@ -123,7 +127,7 @@ None. `CorrectEqn.Core` does not change.
   > まとめられ、一緒に元に戻ることがあります。
   >
   > 変更履歴の記録がオフのときは、変換すると変更を承諾したことになるため、変更履歴のある LaTeX は変換しません。
-  > 挿入・削除・移動の変更履歴がある LaTeX は、「初版」の表示のときも変換しません。
+  > 変更履歴の記録がオンのときは、「初版」の表示では変換しません（変換した数式が表示されないため）。
 
 ## 4. Constraints
 
@@ -171,7 +175,7 @@ None. `CorrectEqn.Core` does not change.
 
 ## 7. Acceptance criteria
 
-The add-in has no automated test project. A1–A23 are run by `tools/Test-TrackedRevisions.ps1` against the built
+The add-in has no automated test project. A1–A23 and A25 are run by `tools/Test-TrackedRevisions.ps1` against the built
 add-in in a hidden Word, which checks each against the expected result. Unless stated, each case runs in All Markup,
 Simple Markup and No Markup, with Track Changes on, and expects for every successful conversion:
 one undo restores the document (text and revisions); saved as .docx and reopened it is unchanged; where the earlier
@@ -204,15 +208,16 @@ made with the object model.
 | A17 | `\begin{equation}\label{eq:old} a+b \end{equation}` with A's replacement of `old` by `new`, then `see \eqref{eq:new} and \eqref{eq:old}.`; convert the equation, then each reference | Bookmark for `eq:new` only (none for `eq:old` or `eq:oldnew`); `\eqref{eq:new}` gives `(1)`; `\eqref{eq:old}` is refused with "Label not found: eq:old". After rejecting the conversions' revisions: no bookmark, A's replacement as before, and converting the equation again succeeds with the bookmark for `eq:new` | R1, R3 | Automated (script) |
 | A18 | `\begin{equation}\label{eq:new} a+b \end{equation}` / `see \eqref{eq:old}.` with A's replacement of `old` by `new` in the reference; convert both | `\eqref` gives `(1)`; after rejecting the conversions' revisions, A's replacement in the reference is as before | R1, R3 | Automated (script) |
 | A19 | `$a$+b$` with A's deletion of the middle `$`, Track Changes off; selection and caret | `RevisionsWithTrackingOff` message; nothing changes | R5a | Automated (script) |
-| A20 | A3, A7 and A13 in the Original view (set on the document after saving and reopening it) | `RevisionsInOriginalView` message; nothing changes. `x $a+b$ y` without revisions in the Original view converts as A1 | R5b | Automated (script) |
+| A20 | Every case of the script in the Original view with Track Changes on (set on the document after saving and reopening it, read back as Original), including `x $a+b$ y` without revisions; `x $a+b$ y z` with a revision elsewhere and Track Changes off | `RevisionsInOriginalView` message and nothing changes, before any other check; with Track Changes off it converts as in A2 | R5b | Automated (script) |
 | A21 | `$a+c+b$`, own deletion of `+c`; caret inside the deleted `+c` (All Markup only); and `$a$+\foo$` with the middle `$` deleted, selected | `a+b`; the error for `\foo` shows `a+\foo` (the final text) around the position | R1, R2 | Automated (script) |
 | A22 | A footnote holding `$a+b$` with A's replacement of `+` by `-`, selected; and the footnote's last paragraph `$$a+c+b$$` with A's deletion of `+c` | As A7 and A9, inside the footnote; the main text unchanged | R3, R6 | Automated (script) |
+| A25 | `$$a+b$$` / `next` without revisions, Track Changes on: selected up to the closing `$$`, as the whole paragraph, and from the caret | Display equation `a+b` in every markup view; caret at the start of `next`; Accept All gives the equation and `next` with no empty paragraph; in the Original view, A20 | R4, R5b, R6 | Automated (script) |
 | A23 | Every case without revisions in `tools/Test-StoryConversions.ps1` | Passes unchanged | R6 | Automated (script) |
 | A24 | R5c: a revision type outside the list (cannot be made reliably from a probe) | Code review: the check rejects every type outside insertion, deletion, moved from, moved to, property, paragraph property and style | R5c | Review (Claude) |
 | M1 | Word UI, Debug build: a document with A's replacement of `+` by `-` in `$a+b$` (written by the script with `-Write <path>`); Track Changes on; convert in All Markup | `a−b`; Review → Reject on the conversion's revisions (the equation and the deleted LaTeX): back to `$a+b$` with A's `+`/`-` change shown as A's | R3 | Manual |
 | M2 | Word UI: M1's document; type `Z` right after converting in All Markup; then Backspace twice | `Z` goes right after the equation, as part of the conversion's insertion, before the struck LaTeX; the first Backspace removes `Z`, the second deletes the equation's last character `b`, as without Track Changes | 3.2 | Manual |
 | M3 | Word UI: M1's document with Track Changes off; convert | `RevisionsWithTrackingOff`; nothing changes | R5a | Manual |
-| M4 | Word UI: M1's document in the Original view; convert | `RevisionsInOriginalView`; nothing changes | R5b | Manual |
+| M4 | Word UI: M1's document in the Original view; convert. Then a new document `$$a+b$$` / `next` without revisions, saved and reopened, Track Changes on, Original view; convert from the caret | `RevisionsInOriginalView` both times; nothing changes | R5b | Manual |
 
 ## 8. Validation
 
