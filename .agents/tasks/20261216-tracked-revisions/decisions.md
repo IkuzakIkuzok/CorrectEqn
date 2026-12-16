@@ -10,3 +10,5 @@
 - [Codex] Used the first surviving text position for display caret placement because Word can include hidden deletions in paragraph ranges.
 - [Codex] Used equation bounds and story-length changes to identify the hidden extra mark in Original view, avoiding an intervening XML export.
 - [Codex] Used exact fixture text and story-end positions for caret assertions to avoid view-dependent expectations.
+- [Claude] The two Original-view decisions of runs 2 and 3 (WordprocessingML paragraph count, extra mark from story lengths) are superseded by 0cea3d6: R5b now refuses in the Original view while Track Changes is on.
+- [Claude] With Track Changes off in the Original view, a caret conversion whose target holds hidden insertions may report "no math at the caret" instead of `RevisionsWithTrackingOff`; nothing is converted either way (the text recovery for hidden insertions was removed with the other Original-only code).
