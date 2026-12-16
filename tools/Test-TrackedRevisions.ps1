@@ -267,11 +267,20 @@ foreach ($mode in 'Selection','Caret') {
 
 # Expectations shared by the selection and caret variants. Reject is the text after Reject All.
 # Cases with dated revisions instead reject just the conversions and compare the full snapshot.
+# Word returns equation letters as Unicode math italic (h is U+210E, outside the run).
+function ConvertTo-MathItalic([string]$text) {
+    -join ($text.ToCharArray() | ForEach-Object {
+        if ($_ -eq 'h') { [string][char]0x210E }
+        elseif ($_ -ge 'a' -and $_ -le 'z') { [char]::ConvertFromUtf32(0x1D44E + [int]$_ - [int][char]'a') }
+        else { [string]$_ }
+    })
+}
+
 $minus = "a$([char]0x2212)b"
 $expectations = @{
     'TrackingOn-Clean' = @{ Math = 'a+b'; Original = $true; Reject = 'x $a+b$ y' } # A1
     'RevisionElsewhere-On' = @{ Math = 'a+b'; Reject = 'x $a+b$ y z' } # A2
-    'RevisionElsewhere-Off' = @{ Math = 'a+b'; Reject = 'x a+b y z' }
+    'RevisionElsewhere-Off' = @{ Math = 'a+b'; Reject = "x $(ConvertTo-MathItalic 'a+b') y z" }
     Deleted = @{ Math = 'a+b'; Original = $true; Reject = '$a$+b$' } # A3
     Replaced = @{ Math = $minus; Reject = '$a+b$' } # A4
     Inserted = @{ Math = 'a+b'; Reject = '$a$' } # A5
@@ -288,8 +297,8 @@ $expectations = @{
     'Own-Replaced' = @{ Math = $minus } # A12
     'Own-Deleted' = @{ Math = 'a+b' }
     'Own-Inserted' = @{ Math = 'a+b' }
-    'ParaDeleted-Inline' = @{ Math = 'a+b'; Text = "a+b end`r"; Original = $true } # A13
-    'ParaInserted-Inline' = @{ Math = 'a+b'; Text = "a+b`r end`r" } # A14
+    'ParaDeleted-Inline' = @{ Math = 'a+b'; Text = "$(ConvertTo-MathItalic 'a+b') end`r"; Original = $true } # A13
+    'ParaInserted-Inline' = @{ Math = 'a+b'; Text = "$(ConvertTo-MathItalic 'a+b')`r end`r" } # A14
     'ParaDeleted-Display' = @{ Math = 'a+b'; Next = 'next' } # A15
     'ParaDeleted-AfterDisplay' = @{ Error = 'Select the whole paragraph to convert a display equation.' } # A16
     'Label-Renamed' = @{ Ref = '(1)' } # A17
@@ -345,7 +354,7 @@ function Test-Refusal($doc, $range, $reason) {
     $before = Get-Snapshot $doc
     $trackingBefore = $doc.TrackRevisions
     $doc.UndoClear()
-    $message = @(Invoke-Conversion $range) -join '|'
+    $message = @(Invoke-Conversion $range | Where-Object { $_ }) -join '|'
     Check ($message.StartsWith("CorrectEqn: $reason")) $true "refusal ($message)"
     if ($name -eq 'Error-Selection') {
         $marker = "$([char]0x27e8)here$([char]0x27e9)"
@@ -386,7 +395,7 @@ function Test-Result($doc, $step) {
         if ($name -eq 'Label-Renamed') { Test-Bookmark $doc }
         Check $selection.Start (Get-TextRange $doc 'see ').Start 'following paragraph'
     } else {
-        Check ($math.Range.Text.Trim("`r")) $expect.Math 'equation text'
+        Check ($math.Range.Text.Trim("`r")) (ConvertTo-MathItalic $expect.Math) 'equation text'
         if ($expect.ContainsKey('Next')) {
             Check $math.Type 0 'display'
             $next = $selection.Paragraphs.Item(1).Range
