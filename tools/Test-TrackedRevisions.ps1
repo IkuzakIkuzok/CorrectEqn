@@ -1,35 +1,9 @@
-﻿<#
-.SYNOPSIS
-Probes how tracked revisions affect what the add-in reads and what its conversion does (GitHub issue #1).
-
-.DESCRIPTION
-For each revisions view (All Markup, Simple Markup, No Markup, Original) and each case, builds a new document in a
-hidden Word, makes tracked revisions, and prints what Word reports for the text (Range.Text, Start/End,
-Characters.Count, the revisions in the target and in the document). It then converts with the add-in's real code
-(tools/ConversionHarness.ps1) and prints the messages, the text, the equations, the fields and the revisions
-afterwards; whether one undo per conversion restores the document; and, after saving as .docx and reopening, the
-document as reopened, after Reject All, after rejecting only the revisions made by the conversion (told by
-their date: the cases' earlier revisions, by another author or by the user, are dated 2026-01-01), and after Accept All.
-With -Replace Pieces, the add-in's replacement is not used: the visible LaTeX is converted in a scratch document, and
-in the case's document each part of the target outside earlier deletions is deleted, the first by inserting the
-equation over it, in one custom undo record (a candidate way to keep earlier deletions apart).
-The view is a window setting. The script reads the view Word starts with and sets it back before quitting, and
-prints both.
-Word must not be running. Message boxes the add-in shows are answered automatically and may flash on screen.
-
-.EXAMPLE
-powershell -ExecutionPolicy Bypass -File tools/Test-TrackedRevisions.ps1 -Configuration Debug
-powershell -ExecutionPolicy Bypass -File tools/Test-TrackedRevisions.ps1 -View 'All Markup' -Case Replaced-Caret
-#>
+﻿# Checks conversions in a hidden Word. Close Word first. -Write creates the manual test fixture.
 param(
     [ValidateSet('Debug', 'Release')][string]$Configuration = 'Release',
     [string[]]$View = @(),
     [string[]]$Case = @(),
-    [ValidateSet('AddIn', 'Pieces')][string]$Replace = 'AddIn',
-    # After the conversions, type Z at the selection, then press Backspace twice, printing the document after each.
-    [switch]$Edit,
-    # After rejecting the conversion's revisions, convert the targets again.
-    [switch]$Again
+    [string]$Write
 )
 
 . (Join-Path $PSScriptRoot 'ConversionHarness.ps1')
@@ -63,7 +37,7 @@ $coauthor = 'Coauthor A'
 $script:earlierAuthor = $coauthor
 $script:earlierDate = '2026-01-01T00:00:00Z'
 function Set-Runs($doc, [string]$runs) { Set-Body $doc "<w:p>$runs</w:p>" }
-function Set-Body($doc, [string]$body) {
+function Set-Body($doc, [string]$body, $destination = $null) {
     $w = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
     $package = '<?xml version="1.0" standalone="yes"?><pkg:package xmlns:pkg="http://schemas.microsoft.com/office/2006/xmlPackage">' +
         '<pkg:part pkg:name="/_rels/.rels" pkg:contentType="application/vnd.openxmlformats-package.relationships+xml"><pkg:xmlData>' +
@@ -73,6 +47,7 @@ function Set-Body($doc, [string]$body) {
         'pkg:contentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"><pkg:xmlData>' +
         "<w:document xmlns:w=`"$w`"><w:body>$body</w:body></w:document>" +
         '</pkg:xmlData></pkg:part></pkg:package>'
+    if ($destination) { $destination.InsertXML($package); return }
     $doc.Content.InsertXML($package)
     # InsertXML leaves the document's own empty paragraph after the inserted one.
     $last = $doc.Paragraphs($doc.Paragraphs.Count).Range
@@ -91,9 +66,8 @@ function Get-Paragraph([string]$runs, [string]$mark = '') {
     return "<w:p>$properties$runs</w:p>"
 }
 # Runs a setup with the user's own name on the earlier revisions.
-function Use-OwnName([scriptblock]$setup, [int]$minutesAgo = -1) {
+function Use-OwnName([scriptblock]$setup) {
     $script:earlierAuthor = $script:HarnessWord.UserName
-    if ($minutesAgo -ge 0) { $script:earlierDate = (Get-Date).AddMinutes(-$minutesAgo).ToString('yyyy-MM-ddTHH:mm:ssZ') }
     try { & $setup } finally { $script:earlierAuthor = $coauthor; $script:earlierDate = '2026-01-01T00:00:00Z' }
 }
 
@@ -123,11 +97,6 @@ $cases = [ordered]@{
         Setup   = { param($doc) $doc.Content.Text = '$a$+b$'; $doc.TrackRevisions = $true; $null = $doc.Range(2, 3).Delete() }
         Targets = @({ param($doc) $doc.Range(0, 6) })
     }
-    # The deletion stays in the target, but Track Changes is off while converting.
-    'Deleted-Selection-Off'       = @{
-        Setup   = { param($doc) $doc.Content.Text = '$a$+b$'; $doc.TrackRevisions = $true; $null = $doc.Range(2, 3).Delete(); $doc.TrackRevisions = $false }
-        Targets = @({ param($doc) $doc.Range(0, 6) })
-    }
     # '$a$' with '+b' inserted before the closing '$'.
     'Inserted-Caret'              = @{
         Setup   = { param($doc) $doc.Content.Text = '$a$'; $doc.TrackRevisions = $true; $doc.Range(2, 2).InsertAfter('+b') }
@@ -146,11 +115,6 @@ $cases = [ordered]@{
     'Formatted-Selection'         = @{
         Setup   = { param($doc) $doc.Content.Text = '$a+b$'; $doc.TrackRevisions = $true; $doc.Range(1, 2).Font.Bold = $true }
         Targets = @({ param($doc) $doc.Range(0, 5) })
-    }
-    # Display equation, '+c' deleted from '$$a+c+b$$'; the whole paragraph selected.
-    'Display-Deleted'             = @{
-        Setup   = { param($doc) $doc.Content.Text = '$$a+c+b$$'; $doc.TrackRevisions = $true; $null = $doc.Range(3, 5).Delete() }
-        Targets = @({ param($doc) $doc.Paragraphs(1).Range })
     }
     # Revisions by another author: '+' replaced by '-' in '$a+b$', or the middle '$' deleted from '$a$+b$'.
     # Converted by the user with Track Changes on; afterwards only the user's revisions are rejected.
@@ -196,29 +160,6 @@ $cases = [ordered]@{
         Setup   = { param($doc) Use-OwnName { Set-Runs $doc ((Get-Run '$a') + (Get-Deleted '$') + (Get-Run '+b$')) }; $doc.TrackRevisions = $true }
         Targets = @({ param($doc) $doc.Range(0, $doc.Content.End - 1) })
     }
-    'Own-Display-Deleted'         = @{
-        Setup   = { param($doc) Use-OwnName { Set-Runs $doc ((Get-Run '$$a') + (Get-Deleted '+c') + (Get-Run '+b$$')) }; $doc.TrackRevisions = $true }
-        Targets = @({ param($doc) $doc.Paragraphs(1).Range })
-    }
-    # The user's own deletion made 5 minutes / 1 minute / just before the conversion: does Word keep it apart?
-    'Own5Min-Deleted-Selection'   = @{
-        Setup   = { param($doc) Use-OwnName { Set-Runs $doc ((Get-Run '$a') + (Get-Deleted '$') + (Get-Run '+b$')) } 5; $doc.TrackRevisions = $true }
-        Targets = @({ param($doc) $doc.Range(0, $doc.Content.End - 1) })
-    }
-    'Own1Min-Deleted-Selection'   = @{
-        Setup   = { param($doc) Use-OwnName { Set-Runs $doc ((Get-Run '$a') + (Get-Deleted '$') + (Get-Run '+b$')) } 1; $doc.TrackRevisions = $true }
-        Targets = @({ param($doc) $doc.Range(0, $doc.Content.End - 1) })
-    }
-    'OwnNow-Deleted-Selection'    = @{
-        Setup   = { param($doc) Use-OwnName { Set-Runs $doc ((Get-Run '$a') + (Get-Deleted '$') + (Get-Run '+b$')) } 0; $doc.TrackRevisions = $true }
-        Targets = @({ param($doc) $doc.Range(0, $doc.Content.End - 1) })
-    }
-    # '$a+' / 'b$ end' as two plain paragraphs, without Track Changes: what Accept All before converting gives for
-    # ParaInserted-Inline-Selection.
-    'Para-Plain-Inline-Selection' = @{
-        Setup   = { param($doc) Set-Body $doc ((Get-Paragraph (Get-Run '$a+')) + (Get-Paragraph (Get-Run 'b$ end'))) }
-        Targets = @({ param($doc) $doc.Range(0, 6) })
-    }
     # Tracked paragraph marks by A. '$a+' / 'b$ end' with the first mark deleted (one paragraph once accepted) or
     # inserted (two paragraphs either way).
     'ParaDeleted-Inline-Caret'    = @{
@@ -233,10 +174,6 @@ $cases = [ordered]@{
         Setup   = { param($doc) Set-Body $doc ((Get-Paragraph (Get-Run '$a+') 'ins') + (Get-Paragraph (Get-Run 'b$ end'))); $doc.TrackRevisions = $true }
         Targets = @({ param($doc) $doc.Range(0, 6) })
     }
-    'Own-ParaDeleted-Inline-Selection' = @{
-        Setup   = { param($doc) Use-OwnName { Set-Body $doc ((Get-Paragraph (Get-Run '$a+') 'del') + (Get-Paragraph (Get-Run 'b$ end'))) }; $doc.TrackRevisions = $true }
-        Targets = @({ param($doc) $doc.Range(0, 6) })
-    }
     # '\[' / 'a+b' / '\]' with the first two marks deleted by A (one paragraph '\[a+b\]' once accepted), all selected.
     'ParaDeleted-Display-Selection' = @{
         Setup   = { param($doc) Set-Body $doc ((Get-Paragraph (Get-Run '\[') 'del') + (Get-Paragraph (Get-Run 'a+b') 'del') + (Get-Paragraph (Get-Run '\]')) + (Get-Paragraph (Get-Run 'next'))); $doc.TrackRevisions = $true }
@@ -245,7 +182,7 @@ $cases = [ordered]@{
     # '$$a+b$$' / 'next' with the first mark deleted by A: once accepted, '$$a+b$$next' is one paragraph.
     'ParaDeleted-AfterDisplay'    = @{
         Setup   = { param($doc) Set-Body $doc ((Get-Paragraph (Get-Run '$$a+b$$') 'del') + (Get-Paragraph (Get-Run 'next'))); $doc.TrackRevisions = $true }
-        Targets = @({ param($doc) $doc.Paragraphs(1).Range })
+        Targets = @({ param($doc) $doc.Range(0, 8) })
     }
     # A label renamed by A from eq:old to eq:new, with \eqref{eq:new} and \eqref{eq:old} after it; and a plain label
     # eq:new with a reference renamed by A from eq:old to eq:new.
@@ -257,83 +194,112 @@ $cases = [ordered]@{
         Setup   = { param($doc) Set-Body $doc ((Get-Paragraph (Get-Run '\begin{equation}\label{eq:new} a+b \end{equation}')) + (Get-Paragraph ((Get-Run 'see \eqref{eq:') + (Get-Deleted 'old') + (Get-Inserted 'new') + (Get-Run '}.')))); $doc.TrackRevisions = $true }
         Targets = @({ param($doc) Get-Span $doc '\begin{equation}' '\end{equation}' }, { param($doc) Get-Span $doc '\eqref{' '}' })
     }
-    # The same as Numbered-Reference-On without Track Changes, to compare with.
-    'Numbered-Reference-Off'      = @{
-        Setup   = { param($doc) $doc.Content.Text = "\begin{equation}\label{eq:x} a+b \end{equation}`rsee \ref{eq:x}." }
-        Targets = @({ param($doc) $doc.Paragraphs(1).Range }, { param($doc) Get-TextRange $doc '\ref{eq:x}' })
-    }
     # Numbered equation, then a reference to it, with Track Changes on and no earlier revisions.
     'Numbered-Reference-On'       = @{
         Setup   = { param($doc) $doc.Content.Text = "\begin{equation}\label{eq:x} a+b \end{equation}`rsee \ref{eq:x}."; $doc.TrackRevisions = $true }
         Targets = @({ param($doc) $doc.Paragraphs(1).Range }, { param($doc) Get-TextRange $doc '\ref{eq:x}' })
     }
-}
 
-function Get-Revisions($range) {
-    return @($range.Revisions | ForEach-Object { "type $($_.Type)$(if ($_.Author -eq $coauthor) { ' by A' } elseif ($_.Date -lt [datetime]'2026-06-01') { ' earlier' } else { " $($_.Date.ToString('HH:mm'))" }) [$($_.Range.Start)-$($_.Range.End)] '$(Format-StoryText $_.Range.Text)'" })
-}
-
-function Get-Snapshot($doc) {
-    $content = $doc.Content
-    $fields = @($doc.Fields | ForEach-Object { "$($_.Type):'$(Format-StoryText $_.Result.Text)'" }) -join ' '
-    return "text '$(Format-StoryText $content.Text)' [$($content.Start)-$($content.End)] chars $($content.Characters.Count) OMaths $($doc.OMaths.Count) paragraphs $($doc.Paragraphs.Count) fields [$fields] bookmarks [$(@($doc.Bookmarks | ForEach-Object { "$($_.Name)[$($_.Range.Start)-$($_.Range.End)]" }) -join ' ')] revisions [$((Get-Revisions $content) -join '; ')]"
-}
-
-# Paragraphs as text with the number of equations in each, to compare structures.
-function Get-Paragraphs($doc) {
-    return (@($doc.Paragraphs | ForEach-Object { "'$(Format-StoryText $_.Range.Text)' OMaths $($_.Range.OMaths.Count)" }) -join ' | ')
-}
-
-# Parts of the range outside tracked deletions and moved-from text.
-function Get-VisiblePieces($range) {
-    $hidden = @($range.Revisions | Where-Object { $_.Type -eq 2 -or $_.Type -eq 14 } |
-        ForEach-Object { [pscustomobject]@{ Start = [Math]::Max($_.Range.Start, $range.Start); End = [Math]::Min($_.Range.End, $range.End) } } |
-        Sort-Object Start)
-    $pieces = @()
-    $position = $range.Start
-    foreach ($part in $hidden) {
-        if ($part.Start -gt $position) { $pieces += [pscustomobject]@{ Start = $position; End = $part.Start } }
-        $position = [Math]::Max($position, $part.End)
+    'Own-Inserted-Selection' = @{
+        Setup = { param($doc) Use-OwnName { Set-Runs $doc ((Get-Run '$a') + (Get-Inserted '+b') + (Get-Run '$')) }; $doc.TrackRevisions = $true }
+        Targets = @({ param($doc) $doc.Range(0, 5) })
     }
-    if ($range.End -gt $position) { $pieces += [pscustomobject]@{ Start = $position; End = $range.End } }
-    return $pieces
-}
-
-# The candidate replacement of -Replace Pieces (see the description). Returns the lines to print.
-function Invoke-PieceReplacement($doc, $range) {
-    $display = $range.End -eq $range.Paragraphs($range.Paragraphs.Count).Range.End
-    $pieces = @(Get-VisiblePieces $range)
-    $texts = @($pieces | ForEach-Object { $doc.Range($_.Start, $_.End).Text })
-    "  pieces: $(@($pieces | ForEach-Object { "[$($_.Start)-$($_.End)]" }) -join ' ') text '$(Format-StoryText ($texts -join ''))'"
-    for ($i = 0; $i -lt $pieces.Count; $i++) {
-        if ($texts[$i].Length -ne $pieces[$i].End - $pieces[$i].Start) { "  pieces: text length differs from the range; not replaced"; return }
+    'Display-Next' = @{
+        Setup = { param($doc) Set-Body $doc ((Get-Display) + (Get-Paragraph (Get-Run 'next'))); $doc.TrackRevisions = $true }
+        Targets = @({ param($doc) $doc.Paragraphs(1).Range })
     }
-    $latex = ($texts -join '').TrimEnd("`r")
-    $scratch = $script:HarnessWord.Documents.Add()
-    $scratch.Content.Text = $latex
-    $source = if ($display) { $scratch.Paragraphs(1).Range } else { $scratch.Range(0, $latex.Length) }
-    foreach ($message in @(Invoke-Conversion $source | Where-Object { $_ })) { "  scratch message: $(Format-StoryText $message)" }
-    if ($scratch.OMaths.Count -eq 0) { $scratch.Close([ref]0); "  scratch: not converted"; return }
-    $xml = if ($display) { $scratch.OMaths(1).Range.Paragraphs(1).Range.WordOpenXML } else { $scratch.OMaths(1).Range.WordOpenXML }
-    $scratch.Close([ref]0)
-    $doc.Activate()
-    $script:HarnessWord.UndoRecord.StartCustomRecord('Pieces')
-    for ($i = $pieces.Count - 1; $i -ge 1; $i--) { $null = $doc.Range($pieces[$i].Start, $pieces[$i].End).Delete() }
-    $paragraphs = $doc.Paragraphs.Count
-    $doc.Range($pieces[0].Start, $pieces[0].End).InsertXML($xml)
-    if (-not $display -and $doc.Paragraphs.Count -gt $paragraphs) {
-        $mark = $doc.Range($pieces[0].Start, $pieces[0].Start).Paragraphs(1).Range.End - 1
-        $null = $doc.Range($mark, $mark + 1).Delete()
+    'Reference-Deleted' = @{
+        Setup = {
+            param($doc)
+            Set-Body $doc ((Get-Paragraph (Get-Run '\begin{equation}\label{eq:x} a+b \end{equation}')) +
+                (Get-Paragraph (Get-Run 'see \ref{eq:x}.')) +
+                (Get-Paragraph ((Get-Run 'see \eqref{eq:x') + (Get-Deleted 'y') + (Get-Run '}.'))))
+            $doc.TrackRevisions = $true
+        }
+        Targets = @({ param($doc) $doc.Paragraphs(1).Range }, { param($doc) Get-TextRange $doc '\ref{eq:x}' },
+            { param($doc) $r = Get-TextRange $doc '\eqref{'; $doc.Range($r.End + 2, $r.End + 2) })
     }
-    $script:HarnessWord.UndoRecord.EndCustomRecord()
-    # Place the caret as the add-in does after an inline equation.
-    if (-not $display) {
-        $math = $doc.OMaths(1)
-        $doc.Range($math.Range.End, $math.Range.End).Select()
-        $script:HarnessWord.Selection.MoveRight(1, 1) | Out-Null
+    'Inside-Deletion' = @{
+        Setup = { param($doc) $doc.Content.Text = '$a+c+b$'; $doc.TrackRevisions = $true; $doc.Range(2, 4).Text = '' }
+        Targets = @({ param($doc) $doc.Range(3, 3) })
+    }
+    'Error-Selection' = @{
+        Setup = { param($doc) $doc.Content.Text = '$a$+\foo$'; $doc.TrackRevisions = $true; $null = $doc.Range(2, 3).Delete() }
+        Targets = @({ param($doc) $doc.Range(0, 9) })
+    }
+    'Footnote-Inline' = @{
+        Setup = { param($doc) Set-Note $doc (Get-Paragraph ((Get-Run '$a') + (Get-Deleted '+') + (Get-Inserted '-') + (Get-Run 'b$'))) }
+        Targets = @({ param($doc) Get-NoteTarget $doc })
+    }
+    'Footnote-Display' = @{
+        Setup = { param($doc) Set-Note $doc (Get-Display) }
+        Targets = @({ param($doc) Get-NoteTarget $doc })
     }
 }
 
+function Get-Display { Get-Paragraph ((Get-Run '$$a') + (Get-Deleted '+c') + (Get-Run '+b$$')) }
+function Set-Note($doc, $body) {
+    $doc.Content.Text = 'main'
+    $note = $doc.Footnotes.Add($doc.Range(4, 4))
+    $note.Range.Text = "intro`rX"
+    $r = $note.Range
+    $r.SetRange($r.End - 1, $r.End)
+    Set-Body $doc $body $r
+    $last = $note.Range.Paragraphs($note.Range.Paragraphs.Count).Range
+    if ($last.Text -eq "`r") { $last.SetRange($last.Start - 1, $last.Start); $null = $last.Delete() }
+    $doc.TrackRevisions = $true
+}
+function Get-NoteTarget($doc) {
+    $r = $doc.Footnotes.Item(1).Range
+    $r.SetRange($r.Start + 6, $r.End)
+    return $r
+}
+
+foreach ($stem in 'Coauthor-Deleted','Coauthor-Inserted','Coauthor-MovedIn','Own-Deleted','Own-Inserted','Own-Replaced') {
+    $cases["$stem-Caret"] = @{ Setup = $cases["$stem-Selection"].Setup; Targets = $cases['Deleted-Caret'].Targets }
+}
+foreach ($mode in 'Selection','Caret') {
+    $cases["TrackingOff-$mode"] = @{
+        Setup = { param($doc) & $cases['Coauthor-Deleted-Selection'].Setup $doc; $doc.TrackRevisions = $false }
+        Targets = $cases["Coauthor-Deleted-$mode"].Targets
+    }
+}
+
+# Expectations shared by the selection and caret variants. Reject is the text after Reject All.
+# Cases with dated revisions instead reject just the conversions and compare the full snapshot.
+$minus = "a$([char]0x2212)b"
+$expectations = @{
+    'TrackingOn-Clean' = @{ Math = 'a+b'; Original = $true; Reject = 'x $a+b$ y' } # A1
+    'RevisionElsewhere-On' = @{ Math = 'a+b'; Reject = 'x $a+b$ y z' } # A2
+    'RevisionElsewhere-Off' = @{ Math = 'a+b'; Reject = 'x a+b y z' }
+    Deleted = @{ Math = 'a+b'; Original = $true; Reject = '$a$+b$' } # A3
+    Replaced = @{ Math = $minus; Reject = '$a+b$' } # A4
+    Inserted = @{ Math = 'a+b'; Reject = '$a$' } # A5
+    Formatted = @{ Math = 'a+b'; Reject = '$a+b$' } # A6
+    'Coauthor-Replaced' = @{ Math = $minus; Original = $true } # A7
+    'Coauthor-Inserted' = @{ Math = 'a+b'; Original = $true }
+    'Coauthor-Deleted' = @{ Math = 'a+b'; Original = $true }
+    'Coauthor-MovedIn' = @{ Math = 'a+b' } # A8
+    'Coauthor-MovedOut' = @{ Math = 'a' }
+    'Coauthor-Display-Deleted' = @{ Math = 'a+b'; Next = '' } # A9
+    'Display-Next' = @{ Math = 'a+b'; Next = 'next' }
+    'Numbered-Reference-On' = @{ Ref = '1'; Reject = "\begin{equation}\label{eq:x} a+b \end{equation}`rsee \ref{eq:x}." } # A10
+    'Reference-Deleted' = @{ Ref = '(1)' } # A11
+    'Own-Replaced' = @{ Math = $minus } # A12
+    'Own-Deleted' = @{ Math = 'a+b' }
+    'Own-Inserted' = @{ Math = 'a+b' }
+    'ParaDeleted-Inline' = @{ Math = 'a+b'; Text = "a+b end`r"; Original = $true } # A13
+    'ParaInserted-Inline' = @{ Math = 'a+b'; Text = "a+b`r end`r" } # A14
+    'ParaDeleted-Display' = @{ Math = 'a+b'; Next = 'next' } # A15
+    'ParaDeleted-AfterDisplay' = @{ Error = 'Select the whole paragraph to convert a display equation.' } # A16
+    'Label-Renamed' = @{ Ref = '(1)' } # A17
+    'Reference-Renamed' = @{ Ref = '(1)' } # A18
+    TrackingOff = @{ Error = 'The LaTeX has tracked changes, and converting it now would accept them. Turn on Track Changes, or accept or reject the changes first.' } # A19
+    'Inside-Deletion' = @{ Math = 'a+b'; Reject = '$a+c+b$' } # A21
+    Error = @{ Error = 'Unsupported command' }
+    'Footnote-Inline' = @{ Math = $minus } # A22
+    'Footnote-Display' = @{ Math = 'a+b'; Next = '' }
+}
 function Set-View($doc, $setting) {
     $doc.ActiveWindow.View.RevisionsFilter.Markup = $setting[0]
     $doc.ActiveWindow.View.RevisionsFilter.View = $setting[1]
@@ -347,101 +313,270 @@ function Open-Copy([string]$saved, [string]$name, $setting) {
     return $reopened
 }
 
-$selectedViews = @($views.Keys | Where-Object { $View.Count -eq 0 -or $View -contains $_ })
-$selectedCases = @($cases.Keys | Where-Object { $Case.Count -eq 0 -or $Case -contains $_ })
+function Get-Story($doc) {
+    if (!$doc.Footnotes.Count) { return $doc.Content }
+    $story = $doc.Footnotes.Item(1).Range.Duplicate
+    $null = $story.Expand(6) # wdStory
+    return $story
+}
+
+function Get-Snapshot($doc) {
+    $story = Get-Story $doc
+    $math = @($story.OMaths | ForEach-Object { "$($_.Type):$($_.Range.Text)" })
+    $fields = @($story.Fields | ForEach-Object { "$($_.Type):$($_.Code.Text):$($_.Result.Text)" })
+    $marks = @($doc.Bookmarks | ForEach-Object { "$($_.Name):$($_.Range.Start)-$($_.Range.End)" })
+    $revisions = @($story.Revisions | ForEach-Object {
+        "$($_.Type):$($_.Author):$($_.Date.ToString('yyyyMMddHHmm')):$($_.Range.Start)-$($_.Range.End):$($_.Range.Text)"
+    })
+    return Format-StoryText "$($doc.Content.Text)|$($story.Text)|$($story.Paragraphs.Count)|$math|$fields|$marks|$revisions"
+}
+
+function Check($actual, $expected, $what) {
+    if ($actual -cne $expected) {
+        $script:failures++
+        Write-Host "FAIL $viewName / $name / $what expected [$expected], got [$actual]"
+    }
+}
+
+function Test-Refusal($doc, $range, $reason) {
+    $range.Select()
+    $selection = $script:HarnessWord.Selection
+    $bounds = "$($selection.StoryType):$($selection.Start)-$($selection.End)"
+    $before = Get-Snapshot $doc
+    $trackingBefore = $doc.TrackRevisions
+    $doc.UndoClear()
+    $message = @(Invoke-Conversion $range) -join '|'
+    Check ($message.StartsWith("CorrectEqn: $reason")) $true "refusal ($message)"
+    if ($name -eq 'Error-Selection') {
+        $marker = "$([char]0x27e8)here$([char]0x27e9)"
+        Check ($message.Replace($marker, '').EndsWith('a+\foo')) $true 'final error context'
+    }
+    Check (Get-Snapshot $doc) $before 'refusal document'
+    Check $doc.TrackRevisions $trackingBefore 'refusal tracking'
+    Check $doc.ActiveWindow.View.RevisionsFilter.View $setting[1] 'refusal view'
+    Check $doc.ActiveWindow.View.RevisionsFilter.Markup $setting[0] 'refusal markup'
+    Check "$($selection.StoryType):$($selection.Start)-$($selection.End)" $bounds 'refusal selection'
+    Check ($doc.Undo(1)) $false 'refusal undo list'
+}
+
+function Test-Bookmark($doc) {
+    Check ($doc.Bookmarks.Exists('CEq_eq_cnew')) $true 'new bookmark'
+    Check ($doc.Bookmarks.Exists('CEq_eq_cold')) $false 'old bookmark'
+    Check ($doc.Bookmarks.Exists('CEq_eq_coldnew')) $false 'combined bookmark'
+}
+
+function Test-Result($doc, $step) {
+    $story = Get-Story $doc
+    $selection = $script:HarnessWord.Selection
+    Check $selection.Start $selection.End 'collapsed caret'
+    Check $selection.StoryType $story.StoryType 'caret story'
+    Check $story.OMaths.Count 1 'equation count'
+    $math = $story.OMaths.Item(1)
+    if ($step -gt 0) {
+        $field = $story.Fields.Item($story.Fields.Count)
+        Check $field.Type 3 'REF field'
+        Check $field.Result.Text '1' 'field result'
+        $paren = $expect.Ref -eq '(1)' -and !($name -eq 'Reference-Deleted' -and $step -eq 1)
+        Check $selection.Start ($field.Result.End + 1 + [int]$paren) 'reference caret'
+        if ($paren) {
+            Check ($doc.Range($field.Code.Start - 2, $field.Result.End + 2).Text) '(1)' 'parentheses'
+        }
+    } elseif ($expect.Ref) {
+        Check ($math.Range.Text.Contains('(1)')) $true 'equation number'
+        if ($name -eq 'Label-Renamed') { Test-Bookmark $doc }
+        Check $selection.Start (Get-TextRange $doc 'see ').Start 'following paragraph'
+    } else {
+        Check ($math.Range.Text.Trim("`r")) $expect.Math 'equation text'
+        if ($expect.ContainsKey('Next')) {
+            Check $math.Type 0 'display'
+            $next = $selection.Paragraphs.Item(1).Range
+            Check $selection.Start $next.Start 'next paragraph start'
+            Check $next.Text "$($expect.Next)`r" 'next paragraph'
+        } else {
+            Check $selection.Start $math.Range.End 'inline caret'
+            if ($name -like 'ParaDeleted-Inline*') { Check $math.Type 1 'inline type' }
+        }
+    }
+    if ($name -like 'RevisionElsewhere*') {
+        $last = $doc.Range($doc.Content.End - 2, $doc.Content.End - 1)
+        Check $last.Revisions.Count 1 'outside revision'
+        Check $last.Revisions.Item(1).Type 2 'outside deletion'
+        Check $last.Revisions.Item(1).Author $outsideAuthor 'outside author'
+    }
+    if ($name -eq 'TrackingOn-Clean' -or $name -like 'RevisionElsewhere*') {
+        $types = @($story.Revisions | ForEach-Object { $_.Type } | Sort-Object) -join ','
+        $wanted = switch ($name) { 'TrackingOn-Clean' { '1,2' } 'RevisionElsewhere-On' { '1,2,2' } default { '2' } }
+        Check $types $wanted 'revision types'
+    }
+}
+
+# Repeat with the setup changes accepted first. Fixed selections crossing deleted characters shrink.
+function Get-Baseline {
+    $plain = $script:HarnessWord.Documents.Add()
+    try {
+        Set-View $plain $views['All Markup']
+        & $definition.Setup $plain
+        $plain.TrackRevisions = $false
+        $plain.AcceptAllRevisions()
+        for ($i = 0; $i -lt $steps; $i++) {
+            $range = switch ($name) {
+                'Deleted-Selection' { $plain.Range(0, 5) }
+                'ParaDeleted-Inline-Selection' { $plain.Range(0, 5) }
+                'Coauthor-MovedOut-Selection' { $plain.Range(0, 3) }
+                default { & $definition.Targets[$i] $plain }
+            }
+            Check (@(Invoke-Conversion $range) -join '|') '' 'untracked baseline'
+        }
+        return Get-Snapshot $plain
+    } finally { $plain.Close([ref]0) }
+}
+
+function Test-Case {
+    $doc = $script:HarnessWord.Documents.Add()
+    Set-View $doc $views['All Markup']
+    & $definition.Setup $doc
+    if ($viewName -eq 'Original') {
+        # A20 needs a reopened document for Original to take effect.
+        $path = Join-Path $script:workFolder 'original.docx'
+        $doc.SaveAs2([string]$path, 16)
+        $doc.Close([ref]0)
+        $doc = $script:HarnessWord.Documents.Open([string]$path)
+    }
+    Set-View $doc $setting
+    $setupRevisions = (Get-Story $doc).Revisions
+    if ($name -notin 'TrackingOn-Clean', 'Numbered-Reference-On') {
+        Check ($setupRevisions.Count -gt 0) $true 'setup revisions'
+    }
+    if ($name -like 'Coauthor-Moved*') {
+        Check (@($setupRevisions | ForEach-Object { $_.Type } | Sort-Object) -join ',') '14,15' 'move setup'
+    }
+    if (!$expect.Reject -and $name -ne 'Error-Selection') {
+        $author = if ($name -like 'Own-*') { $script:HarnessWord.UserName } else { $coauthor }
+        foreach ($revision in $setupRevisions) {
+            Check $revision.Author $author 'setup author'
+            Check ($revision.Date -lt [datetime]'2026-06-01') $true 'setup date'
+        }
+    }
+    $tracking = $doc.TrackRevisions
+    $reason = $expect.Error
+    if ($viewName -eq 'Original' -and $name -ne 'TrackingOn-Clean') {
+        $reason = 'The LaTeX has tracked changes and the Original view is shown. Switch to a view that shows the changes (for example Simple Markup) and convert again.'
+    }
+    if ($reason) {
+        Test-Refusal $doc (& $definition.Targets[0] $doc) $reason
+        return
+    }
+    Check $tracking ($name -ne 'RevisionElsewhere-Off') 'setup tracking'
+    $main = $doc.Content.Text
+    if ($name -like 'RevisionElsewhere*') { $outsideAuthor = $doc.Content.Revisions.Item(1).Author }
+    $before = Get-Snapshot $doc
+    $steps = $definition.Targets.Count
+    if ($name -eq 'Label-Renamed') { $steps-- }
+    $history = @()
+    for ($i = 0; $i -lt $steps; $i++) {
+        $range = & $definition.Targets[$i] $doc
+        $history += Get-Snapshot $doc
+        Check (@(Invoke-Conversion $range) -join '|') '' "conversion $i"
+        Check $doc.TrackRevisions $tracking 'tracking'
+        Check $doc.ActiveWindow.View.RevisionsFilter.View $setting[1] 'view'
+        Check $doc.ActiveWindow.View.RevisionsFilter.Markup $setting[0] 'markup'
+        if ($viewName -eq 'Original') { Set-View $doc $views['All Markup'] }
+        Test-Result $doc $i
+        if ($name -like 'Footnote-*') { Check $doc.Content.Text $main 'main story' }
+        Set-View $doc $setting
+    }
+    if ($tracking -and $viewName -ne 'Original') {
+        $insertions = @((Get-Story $doc).Revisions | Where-Object { $_.Type -eq 1 -and $_.Range.OMaths.Count })
+        Check ($insertions.Count -gt 0) $true 'tracked equation insertion'
+    }
+    $after = Get-Snapshot $doc
+    for ($i = $steps - 1; $i -ge 0; $i--) {
+        $null = $doc.Undo(1)
+        Check (Get-Snapshot $doc) $history[$i] "undo $i"
+    }
+    $null = $doc.Redo($steps)
+    Check (Get-Snapshot $doc) $after 'redo'
+    if ($name -eq 'Label-Renamed') {
+        Test-Refusal $doc (& $definition.Targets[2] $doc) 'Label not found: eq:old'
+    }
+    $saved = Join-Path $script:workFolder 'converted.docx'
+    $doc.SaveAs2([string]$saved, 16)
+    $doc.Close([ref]0)
+    $copy = Open-Copy $saved 'reject.docx' $setting
+    Check (Get-Snapshot $copy) $after 'reopened'
+    if ($expect.Reject) {
+        $copy.RejectAllRevisions()
+        Check $copy.Content.Text "$($expect.Reject)`r" 'reject all'
+        Check $copy.Content.Revisions.Count 0 'remaining revisions'
+    } else {
+        # Rejecting a field can remove several revisions. Refresh the collection each time.
+        $limit = (Get-Story $copy).Revisions.Count
+        while ($own = (Get-Story $copy).Revisions | Where-Object { $_.Date -ge [datetime]'2026-06-01' } | Select-Object -First 1) {
+            if ($limit-- -le 0) { throw 'Reject made no progress' }
+            $own.Reject()
+        }
+        Check (Get-Snapshot $copy) $before 'reject only conversions'
+        if ($name -eq 'Label-Renamed') {
+            Check ($copy.Bookmarks.Exists('CEq_eq_cnew')) $false 'bookmark after rejection'
+            Check (@(Invoke-Conversion (& $definition.Targets[0] $copy)) -join '|') '' 'convert again'
+            Test-Bookmark $copy
+        }
+    }
+    $copy.Close([ref]0)
+    $copy = Open-Copy $saved 'accept.docx' $setting
+    $copy.AcceptAllRevisions()
+    if ($expect.Text) { Check $copy.Content.Text $expect.Text 'accepted paragraphs' }
+    if ($name -eq 'Numbered-Reference-On') {
+        Check $copy.Paragraphs.Count 2 'accepted paragraph count'
+        Check $copy.Paragraphs(2).Range.Text "see 1.`r" 'accepted reference'
+    }
+    if ($name -eq 'ParaDeleted-Display-Selection') { Check $copy.Paragraphs.Count 2 'accepted display paragraphs' }
+    Check (Get-Snapshot $copy) (Get-Baseline) 'accept all vs untracked'
+    $copy.Close([ref]0)
+}
+
+$script:failures = 0
 $script:workFolder = Join-Path ([IO.Path]::GetTempPath()) ("CorrectEqn-revisions-" + [Guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory $script:workFolder
-
 Start-ConversionHarness -Configuration $Configuration
 try {
     $probe = $script:HarnessWord.Documents.Add()
     $start = @($probe.ActiveWindow.View.RevisionsFilter.Markup, $probe.ActiveWindow.View.RevisionsFilter.View)
+    if ($Write) {
+        Set-View $probe $views['All Markup']
+        & $cases['Coauthor-Replaced-Selection'].Setup $probe
+        $probe.SaveAs2([IO.Path]::GetFullPath($Write), 16)
+        return
+    }
     $probe.Close([ref]0)
-    "Word starts with Markup $($start[0]), View $($start[1])"
-
-    foreach ($viewName in $selectedViews) {
+    foreach ($viewName in $views.Keys) {
+        if ($View.Count -and $View -notcontains $viewName) { continue }
         $setting = $views[$viewName]
-        foreach ($name in $selectedCases) {
+        foreach ($name in $cases.Keys) {
+            if ($Case.Count -and $Case -notcontains $name) { continue }
             $definition = $cases[$name]
-            $began = Get-Date
-            "[$($began.ToString('HH:mm:ss'))] $viewName / $name"
-            $doc = $script:HarnessWord.Documents.Add()
-            Set-View $doc $setting
-            & $definition.Setup $doc
-            $before = Get-Snapshot $doc
-            "  before: $before"
-            $converted = 0
-            foreach ($target in $definition.Targets) {
-                $range = & $target $doc
-                "  target [$($range.Start)-$($range.End)] text '$(Format-StoryText $range.Text)' chars $($range.Characters.Count) revisions in target $($range.Revisions.Count), in document $($doc.Revisions.Count), TrackRevisions $($doc.TrackRevisions)"
-                $snapshot = Get-Snapshot $doc
-                if ($Replace -eq 'Pieces') { Invoke-PieceReplacement $doc $range }
-                else {
-                    $messages = @(Invoke-Conversion $range | Where-Object { $_ })
-                    foreach ($message in $messages) { "  message: $(Format-StoryText $message)" }
-                }
-                if ((Get-Snapshot $doc) -ne $snapshot) { $converted++ }
-                "  after:  $(Get-Snapshot $doc)"
-                $selection = $script:HarnessWord.Selection
-                "  selection [$($selection.Start)-$($selection.End)]"
-            }
-
-            if ($Edit -and $converted -gt 0) {
-                $selection = $script:HarnessWord.Selection
-                $selection.TypeText('Z')
-                "  typed Z: $(Get-Snapshot $doc) selection [$($selection.Start)-$($selection.End)]"
-                $selection.TypeBackspace()
-                "  backspace: $(Get-Snapshot $doc) selection [$($selection.Start)-$($selection.End)]"
-                $selection.TypeBackspace()
-                "  backspace: $(Get-Snapshot $doc) selection [$($selection.Start)-$($selection.End)]"
-                $doc.Close([ref]0)
-                continue
-            }
-            if ($converted -gt 0) {
-                $after = Get-Snapshot $doc
-                $null = $doc.Undo($converted)
-                $undone = Get-Snapshot $doc
-                "  $converted undo restores: $(if ($undone -eq $before) { 'True' } else { 'False -> ' + $undone })"
-                $null = $doc.Redo($converted)
-                if ((Get-Snapshot $doc) -ne $after) { "  redo differs: $(Get-Snapshot $doc)" }
-
-                $saved = Join-Path $script:workFolder 'case.docx'
-                $doc.SaveAs2([string]$saved, 16) # wdFormatXMLDocument
-                $reopened = Open-Copy $saved 'reopened.docx' $setting
-                $snapshot = Get-Snapshot $reopened
-                "  reopened: $(if ($snapshot -eq $after) { 'same' } else { $snapshot })"
-                $reopened.Revisions.RejectAll()
-                "  reject all: $(Get-Snapshot $reopened)"
-                $reopened.Close([ref]0)
-                $reopened = Open-Copy $saved 'own-rejected.docx' $setting
-                # Rejecting one revision can remove others (a field's), so look them up again after each.
-                while ($own = @($reopened.Revisions | Where-Object { $_.Date -ge $began.AddMinutes(-1) }) | Select-Object -First 1) { $own.Reject() }
-                "  reject the conversion's: $(Get-Snapshot $reopened)"
-                if ($Again) {
-                    foreach ($target in $definition.Targets) {
-                        $range = & $target $reopened
-                        foreach ($message in @(Invoke-Conversion $range | Where-Object { $_ })) { "  again, message: $(Format-StoryText $message)" }
-                    }
-                    "  converted again: $(Get-Snapshot $reopened)"
-                }
-                $reopened.Close([ref]0)
-                $reopened = Open-Copy $saved 'accepted.docx' $setting
-                $reopened.Revisions.AcceptAll()
-                "  accept all: $(Get-Snapshot $reopened)"
-                "  accept all paragraphs: $(Get-Paragraphs $reopened)"
-                $reopened.Close([ref]0)
-            }
-            $doc.Close([ref]0)
-            "  ($([int]((Get-Date) - $began).TotalSeconds) s)"
+            $expect = $expectations[$name -replace '-(Selection|Caret)$','']
+            if (!$expect) { throw "Missing expectation for $name" }
+            if ($viewName -eq 'Original' -and !$expect.Original) { continue }
+            if ($name -eq 'Inside-Deletion' -and $viewName -ne 'All Markup') { continue }
+            "$viewName / $name"
+            try { Test-Case }
+            catch { $script:failures++; "FAIL $viewName / $name / $_ at $($_.InvocationInfo.ScriptLineNumber)" }
+            finally { foreach ($open in @($script:HarnessWord.Documents)) { $open.Close([ref]0) } }
         }
     }
-
-    $restore = $script:HarnessWord.Documents.Add()
-    Set-View $restore $start
-    "View set back to Markup $($restore.ActiveWindow.View.RevisionsFilter.Markup), View $($restore.ActiveWindow.View.RevisionsFilter.View)"
-    $restore.Close([ref]0)
 }
 finally {
-    Stop-ConversionHarness
-    Remove-Item -Recurse -Force $script:workFolder -ErrorAction SilentlyContinue
+    try {
+        if ($start) {
+            $restore = $script:HarnessWord.Documents.Add()
+            Set-View $restore $start
+            $restore.Close([ref]0)
+        }
+    } finally {
+        Stop-ConversionHarness
+        Remove-Item -LiteralPath $script:workFolder -Recurse -Force -ErrorAction SilentlyContinue
+    }
 }
+"$script:failures failures"
+if ($script:failures) { exit 1 }
