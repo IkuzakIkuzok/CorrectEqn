@@ -412,16 +412,17 @@ function Test-Result($doc, $step) {
         Check ($math.Range.Text.Trim("`r")) (ConvertTo-MathItalic $expect.Math) 'equation text'
         if ($expect.ContainsKey('Next')) {
             Check $math.Type 0 'display'
-            $next = $selection.Paragraphs.Item(1).Range
+            # The displayed paragraph can start inside hidden deletions. These fixtures end
+            # with either the literal 'next' or an empty paragraph in the same story.
+            $next = $story.Duplicate
+            $next.Start = $story.End - 1 - $expect.Next.Length
             Check $selection.Start $next.Start 'next paragraph start'
-            # At the story end the mandatory final mark can follow the struck source.
-            # In All Markup verify every skipped character is tracked as deleted.
             if ($viewName -eq 'All Markup' -and $expect.Next -eq '') {
-                while ($next.Start -lt $next.End - 1) {
-                    $character = $next.Duplicate
+                $character = $next.Paragraphs.Item(1).Range
+                while ($character.Start -lt $next.Start) {
                     $character.End = $character.Start + 1
-                    if (!$character.Revisions.Count -or $character.Revisions.Item(1).Type -ne 2) { break }
-                    $next.Start = $character.End
+                    Check ($character.Revisions.Count -gt 0 -and $character.Revisions.Item(1).Type -eq 2) $true 'deleted prefix'
+                    $character.Start = $character.End
                 }
             }
             Check $next.Text "$($expect.Next)`r" 'next paragraph'
@@ -440,6 +441,10 @@ function Test-Result($doc, $step) {
         $types = @($story.Revisions | ForEach-Object { $_.Type } | Sort-Object) -join ','
         $wanted = switch ($name) { 'TrackingOn-Clean' { '1,2' } 'RevisionElsewhere-On' { '1,2,2' } default { '2' } }
         Check $types $wanted 'revision types'
+        if ($name -eq 'TrackingOn-Clean') {
+            $insertion = $story.Revisions | Where-Object { $_.Type -eq 1 }
+            Check $insertion.Range.End $math.Range.End 'insertion ends at inline equation'
+        }
     }
 }
 

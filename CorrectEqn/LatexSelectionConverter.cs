@@ -641,8 +641,8 @@ internal static class LatexSelectionConverter
         private void SelectNextParagraph(Word.Paragraph paragraph)
         {
             var next = FinalPieces(StoryRange(paragraph.Range.End, StoryLength())).First();
-            // Hidden deleted paragraphs can be a prefix of the paragraph containing the first live character.
-            Select(this.inserted, StoryRange(next.Start, next.Start + 1).Paragraphs[1].Range.Start);
+            // Paragraphs can include a hidden prefix of deleted LaTeX and its paragraph mark.
+            Select(this.inserted, next.Start);
         }
 
         private bool HasNextParagraphInSameContainer(Word.Paragraph paragraph)
@@ -688,18 +688,22 @@ internal static class LatexSelectionConverter
 
         private void RemoveExtraParagraphMark(int expectedParagraphCount)
         {
-            if (ParagraphCount() > expectedParagraphCount)
+            if (Original(this.story) && this.Document.TrackRevisions)
             {
-                var mark = LastFinalParagraph(StoryRange(this.start, this.start)).Range.End - 1;
-                if (Original(this.story) && this.Document.TrackRevisions)
-                {
-                    // Original permits only clean or formatting-only targets. The source stays
-                    // as a deletion, so the increase in story length is the entire XML insertion.
-                    mark = this.start + StoryLength() - this.storyLength - 1;
-                    if (this.hasNextParagraphInNote == false) mark--;
-                }
-                StoryRange(mark, mark + 1).Delete();
+                // The source remains as a deletion. Only the XML insertion and any temporary
+                // note mark contribute to the increase in story length. Avoid exporting WordOpenXML
+                // between InsertXML and removing the hidden mark in the custom undo record.
+                if (this.selectedText.Contains("\r")) return;
+                var end = this.start + StoryLength() - this.storyLength;
+                if (this.hasNextParagraphInNote == false) end--;
+                var maths = StoryRange(this.start, end).OMaths;
+                if (maths.Count > 0 && maths[maths.Count].Range.End == end - 1)
+                    StoryRange(end - 1, end).Text = "";
+                return;
             }
+            if (ParagraphCount() <= expectedParagraphCount) return;
+            var mark = LastFinalParagraph(StoryRange(this.start, this.start)).Range.End - 1;
+            StoryRange(mark, mark + 1).Delete();
         }
 
         internal void EndRecord(Word.Application application)
