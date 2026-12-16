@@ -204,15 +204,23 @@ Checked through the object model with `tools/Test-StoryConversions.ps1` and one-
 
 ## Tracked revisions
 
-Checked through the object model with `tools/Test-TrackedRevisions.ps1` in a separate Word instance (GitHub issue #1).
+Checked through the object model with `tools/Test-TrackedRevisions.ps1` in a separate Word instance (GitHub issue #1),
+in All Markup, Simple Markup, No Markup and Original. "Before" is the add-in at 3253cdd.
 
 | Construct or operation | What Word does | Consequence | Checked |
 |---|---|---|---|
-| Tracked deletion, `Range.Start` / `End` | Deleted text is counted in every markup mode | Positions do not depend on the view | 2026-12-16, issue #1 |
-| Tracked deletion, `Range.Text` and `Characters.Count` | Deleted text is included in All Markup and left out in Simple Markup and No Markup (`$a$+b$` with the middle `$` deleted: `Text` is `$a$+b$` or `$a+b$`, `Characters.Count` 7 or 6, range 0–7 in both) | Text offsets map to positions one to one only in All Markup; in the other modes `Text.Length` is shorter than `End - Start`. Text read in All Markup contains deleted characters | 2026-12-16, issue #1 |
-| Tracked insertion, `Range.Text` | Included in every markup mode, and counted in positions | No mismatch | 2026-12-16, issue #1 |
-| Replacing text while Track Changes is on (the add-in's conversion) | The equation is recorded as an insertion and the LaTeX as a deletion; an earlier tracked deletion inside the replaced range is merged into the new deletion, and an earlier tracked insertion inside it is removed without a deletion mark. In All Markup the deleted LaTeX is shown struck through right after the equation | Undo, save and reopen, and Accept / Reject of these revisions are not checked yet | 2026-12-16, issue #1 |
-| `View.RevisionsFilter.Markup` set in a hidden Word | Word started with All Markup (2); the probe set each document's window and set the mode back before quitting | Not checked whether the setting would leak to the user's Word without the restore | 2026-12-16, issue #1 |
+| Tracked deletion or insertion, `Range.Start` / `End` | Both are counted in every view | Positions do not depend on the view | 2026-12-16, issue #1 |
+| Tracked deletion, `Range.Text` and `Characters.Count` | Deleted text is included in All Markup and left out in Simple Markup and No Markup (`$a$+b$` with the middle `$` deleted: `Text` is `$a$+b$` or `$a+b$`, `Characters.Count` 7 or 6, range 0–7 in both) | Text offsets map to positions one to one only in All Markup; in the other views `Text.Length` is shorter than `End - Start`. Text read in All Markup contains deleted characters | 2026-12-16, issue #1 |
+| Tracked insertion, `Range.Text` | Included in All Markup, Simple Markup and No Markup. In Original, on a reopened document, inserted text is left out and deleted text included (`Text` is the original version) | Text read in Original is the text before the revisions | 2026-12-16, issue #1 |
+| `RevisionsFilter.View = wdRevisionsViewOriginal` set on a new document before its revisions were made | `Range.Text` behaved as in No Markup; set on a document opened with revisions, it took effect | Do not rely on the view a hidden probe sets on a new document | 2026-12-16, issue #1 |
+| A replacement (`+` typed over with `-`) | A deletion and an insertion; All Markup `Text` is `$a-+b$`, the other views `$a-b$` | Read in All Markup, both versions together can be valid LaTeX: before, the add-in converted `$a-+b$` to `a−+b` without an error. A deletion inside display math (`$$a+c+b$$` with `+c` deleted) was converted to `a+c+b` the same way | 2026-12-16, issue #1 |
+| Formatting revision (`a` made bold) | Type 3 (property); `Range.Text` unchanged | Does not change what the add-in reads | 2026-12-16, issue #1 |
+| `Range.Revisions.Count` of the target | Counts only revisions overlapping the target (0 when the only revision is elsewhere in the document) | Tells "revisions in the target" from "revisions elsewhere" | 2026-12-16, issue #1 |
+| Converting while Track Changes is on | The equation (with its fields) is one insertion and the LaTeX one deletion. Earlier deletions inside the target merge into the new deletion; earlier insertions inside it are removed without a deletion mark. In All Markup the deleted LaTeX stays visible right after the equation, and the caret is placed between them. One undo per conversion restores the document, revisions included; save and reopen keep everything; Reject All gives the text before the earlier revisions too (`$a$+b$`), Accept All gives the equation; revisions elsewhere are untouched | Converting with Track Changes on keeps the history: nothing is accepted or discarded | 2026-12-16, issue #1 |
+| Converting a numbered display equation followed by a paragraph while Track Changes is on, in All Markup | Accept All gives `¶a+b#(1)¶see 1.¶`; the same conversion in Simple Markup, No Markup, or without Track Changes gives `¶a+b#(1)¶¶see 1.¶` (one more paragraph mark) | The add-in's paragraph handling after a display equation reads the deleted LaTeX paragraph in All Markup; the resulting structure is not checked yet | 2026-12-16, issue #1 |
+| Converting while Track Changes is off, with revisions in the target | The revisions in the target disappear without a trace (Reject All no longer gives the earlier text); revisions elsewhere are untouched | Converting there accepts the target's revisions silently | 2026-12-16, issue #1 |
+| `Range.Delete` of `+c` in `$$a+c+b$$` with Track Changes on | Word's smart cut and paste also inserts a space (tracked) | Probe setups get extra revisions; check the "before" text | 2026-12-16, issue #1 |
+| `View.RevisionsFilter` set in a hidden Word | Word started with All Markup, Final; the probe set it back before quitting | Not checked whether it would leak to the user's Word without the restore | 2026-12-16, issue #1 |
 
 ## Array and matrix layout
 
