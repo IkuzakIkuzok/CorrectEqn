@@ -202,6 +202,18 @@ Checked through the object model with `tools/Test-StoryConversions.ps1` and one-
 | `SEQ` fields in headers and footers | Result "エラー! メイン文書しかありません。" (main document only) | Same | 2026-12-12, 20261212-story-support |
 | Bookmarks in footnotes, text boxes, headers, comments | Listed by `Document.Bookmarks` (`Exists`); `REF` in the main text shows them | `\tag{…}\label{…}` works in every story, and duplicate labels are found across stories | 2026-12-12, 20261212-story-support |
 
+## Tracked revisions
+
+Checked through the object model with `tools/Test-TrackedRevisions.ps1` in a separate Word instance (GitHub issue #1).
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| Tracked deletion, `Range.Start` / `End` | Deleted text is counted in every markup mode | Positions do not depend on the view | 2026-12-16, issue #1 |
+| Tracked deletion, `Range.Text` and `Characters.Count` | Deleted text is included in All Markup and left out in Simple Markup and No Markup (`$a$+b$` with the middle `$` deleted: `Text` is `$a$+b$` or `$a+b$`, `Characters.Count` 7 or 6, range 0–7 in both) | Text offsets map to positions one to one only in All Markup; in the other modes `Text.Length` is shorter than `End - Start`. Text read in All Markup contains deleted characters | 2026-12-16, issue #1 |
+| Tracked insertion, `Range.Text` | Included in every markup mode, and counted in positions | No mismatch | 2026-12-16, issue #1 |
+| Replacing text while Track Changes is on (the add-in's conversion) | The equation is recorded as an insertion and the LaTeX as a deletion; an earlier tracked deletion inside the replaced range is merged into the new deletion, and an earlier tracked insertion inside it is removed without a deletion mark. In All Markup the deleted LaTeX is shown struck through right after the equation | Undo, save and reopen, and Accept / Reject of these revisions are not checked yet | 2026-12-16, issue #1 |
+| `View.RevisionsFilter.Markup` set in a hidden Word | Word started with All Markup (2); the probe set each document's window and set the mode back before quitting | Not checked whether the setting would leak to the user's Word without the restore | 2026-12-16, issue #1 |
+
 ## Array and matrix layout
 
 Findings from the 2026-12-12 Word probe, recorded for task `20261212-array-environment`:
