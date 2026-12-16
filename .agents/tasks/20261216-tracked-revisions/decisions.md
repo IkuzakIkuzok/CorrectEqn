@@ -1,0 +1,4 @@
+- [Codex] Used story-relative range pieces to exclude deleted and moved-from text while retaining document positions.
+- [Codex] Used reverse-order piece replacement to preserve earlier deletions.
+- [Codex] Adjusted paragraph counts and boundaries for tracked paragraph marks.
+- [Codex] Used an independently converted, accepted document as the comparison baseline for successful conversion checks.
