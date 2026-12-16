@@ -443,6 +443,10 @@ internal static class LatexSelectionConverter
             this.hasNextParagraphInNote = HasNextParagraphInNote(lastParagraph);
             var needsTemporaryParagraph = (this.storyType == Word.WdStoryType.wdFootnotesStory
                 || this.storyType == Word.WdStoryType.wdEndnotesStory) && this.hasNextParagraphInNote == false;
+            var split = range.Revisions.Cast<Word.Revision>().Any(LeftOut);
+            var paragraphEnd = lastParagraph.Range.End;
+            var separateDisplay = display && split && (this.end == paragraphEnd
+                || this.end == paragraphEnd - 1 && (needsTemporaryParagraph || paragraphEnd == this.storyLength));
             application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
             this.recordOpen = true;
             this.insertionAttempted = true;
@@ -456,9 +460,25 @@ internal static class LatexSelectionConverter
                 // Keep the original replacement bounds even if Word expanded the range when adding the paragraph.
                 range.SetRange(this.start, this.end);
             }
-            PrepareReplacement(range);
+            if (separateDisplay)
+            {
+                // Keep the XML paragraph intact. Delete the old mark along with the visible source,
+                // but never replace a story's mandatory final mark or a cell boundary.
+                var cell = CellAt(range, this.start);
+                var limit = needsTemporaryParagraph ? paragraphEnd : cell?.End ?? this.storyLength;
+                range.SetRange(this.start, Math.Min(this.end, limit - 1));
+            }
+            PrepareReplacement(range, split);
             range.InsertXML(package);
-            RemoveExtraParagraphMark(this.paragraphCount + (needsTemporaryParagraph ? 1 : 0));
+            if (!separateDisplay)
+                RemoveExtraParagraphMark(this.paragraphCount + (needsTemporaryParagraph ? 1 : 0));
+            else if (needsTemporaryParagraph)
+            {
+                // Keep the guard inside the note until InsertXML has finished. The XML now
+                // supplies the equation's mark and the original note boundary ends the empty line.
+                var guard = paragraphEnd + (StoryLength() - this.storyLength) - 2;
+                StoryRange(guard, guard + 1).Text = "";
+            }
             if (needsTemporaryParagraph && !display)
             {
                 var mark = LastFinalParagraph(StoryRange(this.start, this.start)).Range.End - 1;
@@ -466,8 +486,8 @@ internal static class LatexSelectionConverter
                 if (ParagraphCount() != this.paragraphCount)
                     throw new InvalidOperationException("Could not remove the temporary paragraph inside the note.");
             }
-            var retainedParagraph = needsTemporaryParagraph && display;
-            if (retainedParagraph) this.hasNextParagraphInNote = true;
+            var retainedParagraph = needsTemporaryParagraph && display && !separateDisplay;
+            if (needsTemporaryParagraph && display) this.hasNextParagraphInNote = true;
             // Read the story length afresh: a Range kept from before shrinks when its end is replaced.
             // The retained empty paragraph is outside the converted content.
             this.inserted = range.Duplicate;
@@ -476,21 +496,35 @@ internal static class LatexSelectionConverter
         }
 
         // Leave earlier deletions in place. Editing from the end keeps the remaining bounds valid.
-        private void PrepareReplacement(Word.Range range)
+        private void PrepareReplacement(Word.Range range, bool collapse = false)
         {
             if (range.Revisions.Count == 0) return;
             var parts = FinalPieces(range).Select(part => (part.Start, part.End)).ToList();
-            for (var i = parts.Count - 1; i > 0; i--)
+            // InsertXML over a whole physical paragraph's text can take its deleted mark too.
+            // For split equations insert at a point, even when that boundary is hidden.
+            for (var i = parts.Count - 1; i >= (collapse ? 0 : 1); i--)
             {
                 var (start, end) = parts[i];
-                StoryRange(start, end).Delete();
+                // Range.Delete applies Word's smart spacing to adjacent text.
+                StoryRange(start, end).Text = "";
             }
-            range.SetRange(parts[0].Start, parts[0].End);
+            range.SetRange(parts[0].Start, collapse ? parts[0].Start : parts[0].End);
         }
 
         private int ParagraphCount()
         {
             var whole = WholeStory();
+            if (Original(whole) && this.Document.TrackRevisions)
+            {
+                // Original hides inserted marks, including the one imported by InsertXML.
+                XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+                var body = XElement.Parse(whole.WordOpenXML).Descendants(w + "body").First();
+                return body.Descendants(w + "p").Count(p =>
+                {
+                    var mark = p.Element(w + "pPr")?.Element(w + "rPr");
+                    return mark?.Element(w + "del") is null && mark?.Element(w + "moveFrom") is null;
+                });
+            }
             var count = whole.Paragraphs.Count;
             // Only subtract marks Word actually shows and therefore counts as paragraph boundaries.
             foreach (Word.Revision revision in whole.Revisions)
@@ -606,16 +640,17 @@ internal static class LatexSelectionConverter
 
         private void SelectNextParagraph(Word.Paragraph paragraph)
         {
-            var next = FinalParagraphs(paragraph.Next().Range);
-            Select(this.inserted, FinalPieces(next).First().Start);
+            var next = FinalPieces(StoryRange(paragraph.Range.End, StoryLength())).First();
+            // Hidden deleted paragraphs can be a prefix of the paragraph containing the first live character.
+            Select(this.inserted, StoryRange(next.Start, next.Start + 1).Paragraphs[1].Range.Start);
         }
 
         private bool HasNextParagraphInSameContainer(Word.Paragraph paragraph)
         {
             var cell = CellAt(paragraph.Range, paragraph.Range.Start);
             if (cell is not null) return paragraph.Range.End < cell.End;
-            var next = paragraph.Next();
-            if (next is null || CellAt(next.Range, next.Range.Start) is not null) return false;
+            var next = FinalPieces(StoryRange(paragraph.Range.End, StoryLength())).FirstOrDefault();
+            if (next is null || CellAt(next, next.Start) is not null) return false;
             return this.hasNextParagraphInNote ?? true;
         }
 
@@ -656,6 +691,13 @@ internal static class LatexSelectionConverter
             if (ParagraphCount() > expectedParagraphCount)
             {
                 var mark = LastFinalParagraph(StoryRange(this.start, this.start)).Range.End - 1;
+                if (Original(this.story) && this.Document.TrackRevisions)
+                {
+                    // Original permits only clean or formatting-only targets. The source stays
+                    // as a deletion, so the increase in story length is the entire XML insertion.
+                    mark = this.start + StoryLength() - this.storyLength - 1;
+                    if (this.hasNextParagraphInNote == false) mark--;
+                }
                 StoryRange(mark, mark + 1).Delete();
             }
         }

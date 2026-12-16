@@ -241,12 +241,26 @@ function Get-Display { Get-Paragraph ((Get-Run '$$a') + (Get-Deleted '+c') + (Ge
 function Set-Note($doc, $body) {
     $doc.Content.Text = 'main'
     $note = $doc.Footnotes.Add($doc.Range(4, 4))
-    $note.Range.Text = "intro`rX"
+    # Keep InsertXML away from the end of the note. Remove the guard after importing the revisions.
+    $note.Range.Text = "intro`rX`rZ"
     $r = $note.Range
-    $r.SetRange($r.End - 1, $r.End)
+    $r.SetRange($r.End - 3, $r.End - 2)
     Set-Body $doc $body $r
-    $last = $note.Range.Paragraphs($note.Range.Paragraphs.Count).Range
-    if ($last.Text -eq "`r") { $last.SetRange($last.Start - 1, $last.Start); $null = $last.Delete() }
+    $r = $note.Range
+    if ($r.Text -notmatch '\r+Z$') { throw 'Missing footnote guard' }
+    $r.SetRange($r.End - $Matches[0].Length, $r.End)
+    $r.Text = ''
+    $target = Get-NoteTarget $doc
+    $expected = if ($name -eq 'Footnote-Inline') { '$a+-b$' } else { '$$a+c+b$$' }
+    if ($note.Range.Text -cne "intro`r$expected" -or $target.Text -cne $expected) {
+        throw "Unexpected footnote content [$($note.Range.Text)]"
+    }
+    $changes = foreach ($revision in $target.Revisions) {
+        if ($revision.Author -cne $coauthor) { throw "Unexpected footnote author [$($revision.Author)]" }
+        "$($revision.Type):$($revision.Range.Text)"
+    }
+    $wanted = if ($name -eq 'Footnote-Inline') { '1:-,2:+' } else { '2:+c' }
+    if (($changes | Sort-Object) -join ',' -cne $wanted) { throw "Unexpected footnote revisions [$changes]" }
     $doc.TrackRevisions = $true
 }
 function Get-NoteTarget($doc) {
@@ -400,6 +414,16 @@ function Test-Result($doc, $step) {
             Check $math.Type 0 'display'
             $next = $selection.Paragraphs.Item(1).Range
             Check $selection.Start $next.Start 'next paragraph start'
+            # At the story end the mandatory final mark can follow the struck source.
+            # In All Markup verify every skipped character is tracked as deleted.
+            if ($viewName -eq 'All Markup' -and $expect.Next -eq '') {
+                while ($next.Start -lt $next.End - 1) {
+                    $character = $next.Duplicate
+                    $character.End = $character.Start + 1
+                    if (!$character.Revisions.Count -or $character.Revisions.Item(1).Type -ne 2) { break }
+                    $next.Start = $character.End
+                }
+            }
             Check $next.Text "$($expect.Next)`r" 'next paragraph'
         } else {
             Check $selection.Start $math.Range.End 'inline caret'
