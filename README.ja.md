@@ -4,6 +4,8 @@
 
 LaTeX の数式を Word の数式に変換する Word アドインです。
 
+![Word に LaTeX を入力して選択し、LaTeX → Equation を押すと Word の数式に変わる様子](docs/images/demo.gif)
+
 リボンのボタン、ダイアログ、エラーメッセージ、**ヘルプ**で開くページは、Office の表示言語が日本語の場合は日本語に、それ以外の場合は英語になります。
 
 文書中の LaTeX を選択して **挿入タブ → LaTeX → 「LaTeX → 数式」** を押すと、選択範囲が Word の数式（OMML）に置き換わります。

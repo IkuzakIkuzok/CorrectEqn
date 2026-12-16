@@ -4,6 +4,8 @@
 
 A Word add-in that converts LaTeX math into native Word equations.
 
+![Typing LaTeX in Word, selecting it, and pressing LaTeX → Equation turns it into a Word equation](docs/images/demo.gif)
+
 Ribbon buttons, dialogs, error messages, and the page opened by **Help** are in Japanese when Office's display language is Japanese, and in English otherwise.
 
 Select LaTeX text in a document, press **Insert → LaTeX → LaTeX → Equation**, and the selection is replaced by a
