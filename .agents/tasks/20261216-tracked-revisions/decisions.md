@@ -2,3 +2,8 @@
 - [Codex] Used reverse-order piece replacement to preserve earlier deletions.
 - [Codex] Adjusted paragraph counts and boundaries for tracked paragraph marks.
 - [Codex] Used an independently converted, accepted document as the comparison baseline for successful conversion checks.
+- [Codex] Used empty-text replacement and collapsed XML insertion to avoid smart spacing and overwriting earlier deleted marks.
+- [Codex] Counted final paragraph marks from WordprocessingML in Original view.
+- [Codex] Retained the inserted display paragraph mark where the source paragraph is replaced.
+- [Codex] Added a temporary footnote guard and explicit fixture validation.
+- [Codex] Allowed the empty-paragraph assertion to skip individually verified tracked deletions in All Markup.
