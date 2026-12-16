@@ -7,3 +7,6 @@
 - [Codex] Retained the inserted display paragraph mark where the source paragraph is replaced.
 - [Codex] Added a temporary footnote guard and explicit fixture validation.
 - [Codex] Allowed the empty-paragraph assertion to skip individually verified tracked deletions in All Markup.
+- [Codex] Used the first surviving text position for display caret placement because Word can include hidden deletions in paragraph ranges.
+- [Codex] Used equation bounds and story-length changes to identify the hidden extra mark in Original view, avoiding an intervening XML export.
+- [Codex] Used exact fixture text and story-end positions for caret assertions to avoid view-dependent expectations.
