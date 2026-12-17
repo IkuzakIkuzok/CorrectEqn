@@ -1,0 +1,23 @@
+using System;
+using System.Windows.Forms;
+
+namespace CorrectEqn;
+
+internal static class Messages
+{
+    internal const string Caption = "CorrectEqn";
+
+    internal static void ShowError(string message) =>
+        MessageBox.Show(message, Caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+    internal static void ShowInformation(string message) =>
+        MessageBox.Show(message, Caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+    internal static bool Ask(string message) =>
+        MessageBox.Show(message, Caption, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+
+    internal static void Show(IWin32Window owner, string message, string caption, MessageBoxIcon icon) =>
+        MessageBox.Show(owner, message, caption, MessageBoxButtons.OK, icon);
+
+    internal static string Unexpected(Exception exception) => UiStrings.Current.UnexpectedError + "\n" + exception.Message;
+}

@@ -1692,7 +1692,7 @@ internal sealed class LatexParser(LatexInput input, List<Approximation>? approxi
                 Run("("),
                 E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "begin"))),
                 E("r", new XElement(W + "instrText",
-                    new XAttribute(XNamespace.Xml + "space", "preserve"), @" SEQ Equation \* ARABIC ")),
+                    new XAttribute(XNamespace.Xml + "space", "preserve"), EquationFieldCodes.Sequence)),
                 E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "separate"))),
                 Run("1"),
                 E("r", new XElement(W + "fldChar", new XAttribute(W + "fldCharType", "end"))),

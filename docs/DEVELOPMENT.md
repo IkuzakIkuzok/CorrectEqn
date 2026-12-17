@@ -213,7 +213,13 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/LatexRibbon.cs` | Ribbon XML and control callbacks |
 | `CorrectEqn/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
 | `CorrectEqn/HelpCommand.cs` | Opens the README on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
-| `CorrectEqn/LatexSelectionConverter.cs` | Reads the selection, inserts the result, undo record, field update, error messages |
+| `CorrectEqn/LatexSelectionConverter.cs` | Coordinates conversion, refusal checks and undo records |
+| `CorrectEqn/TrackedText.cs` | Reads text and paragraphs without left-out revisions |
+| `CorrectEqn/ConversionTarget.cs` | Finds and checks the conversion target |
+| `CorrectEqn/InsertionState.cs` | Inserts content, places the caret and rolls back failed insertions |
+| `CorrectEqn/EquationFields.cs` | Identifies and updates equation fields and builds reference codes |
+| `CorrectEqn/LatexErrorText.cs` | Formats conversion errors and asks about approximations |
+| `CorrectEqn/Messages.cs` | Shows message boxes and formats unexpected errors |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
 | `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |

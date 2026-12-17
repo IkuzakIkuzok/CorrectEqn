@@ -38,13 +38,13 @@ internal sealed class UpdateCommand
         catch (UpdateException ex)
         {
             DebugLog.Exception(ex);
-            Show(UiStrings.Current.UpdateSettingFailed + Environment.NewLine + ex.Message, MessageBoxIcon.Error);
+            Messages.ShowError(UiStrings.Current.UpdateSettingFailed + Environment.NewLine + ex.Message);
             this.ribbon?.InvalidateControl("CheckUpdatesAtStartup");
         }
         catch (Exception exception)
         {
             DebugLog.Exception(exception);
-            Show(UiStrings.Current.UnexpectedError, MessageBoxIcon.Error);
+            Messages.ShowError(UiStrings.Current.UnexpectedError);
         }
     }
 
@@ -70,7 +70,7 @@ internal sealed class UpdateCommand
             var deployment = Deployment.Default;
             if (!deployment.IsInstalledFrom(Manifest()))
             {
-                Show(strings.UpdateNotInstalled);
+                Messages.ShowInformation(strings.UpdateNotInstalled);
                 return;
             }
             var running = RunningVersion;
@@ -84,23 +84,23 @@ internal sealed class UpdateCommand
             catch (UpdateException ex)
             {
                 DebugLog.Exception(ex);
-                Show(strings.UpdateCheckFailed + Environment.NewLine + ex.Message, MessageBoxIcon.Error);
+                Messages.ShowError(strings.UpdateCheckFailed + Environment.NewLine + ex.Message);
                 return;
             }
             if (release.Version <= running)
             {
                 SetAvailable(null);
-                Show(string.Format(strings.UpdateUpToDate, running));
+                Messages.ShowInformation(string.Format(strings.UpdateUpToDate, running));
                 return;
             }
             var staged = deployment.StagedVersion();
             if (staged != null && staged >= release.Version)
             {
                 SetAvailable(null);
-                Show(string.Format(strings.UpdateAlreadyStaged, staged));
+                Messages.ShowInformation(string.Format(strings.UpdateAlreadyStaged, staged));
                 return;
             }
-            if (MessageBox.Show(string.Format(strings.UpdateAvailable, release.Version, running), "CorrectEqn", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            if (!Messages.Ask(string.Format(strings.UpdateAvailable, release.Version, running))) return;
             try
             {
                 var bytes = ReleaseClient.Download(release, running);
@@ -109,16 +109,16 @@ internal sealed class UpdateCommand
             catch (Exception ex) when (ex is UpdateException or IOException or UnauthorizedAccessException)
             {
                 DebugLog.Exception(ex);
-                Show(strings.UpdateFailed + Environment.NewLine + ex.Message, MessageBoxIcon.Error);
+                Messages.ShowError(strings.UpdateFailed + Environment.NewLine + ex.Message);
                 return;
             }
             SetAvailable(null);
-            Show(string.Format(strings.UpdateStaged, release.Version));
+            Messages.ShowInformation(string.Format(strings.UpdateStaged, release.Version));
         }
         catch (Exception exception)
         {
             DebugLog.Exception(exception);
-            Show(UiStrings.Current.UnexpectedError, MessageBoxIcon.Error);
+            Messages.ShowError(UiStrings.Current.UnexpectedError);
         }
         finally { Cursor.Current = cursor; }
     }
@@ -175,7 +175,4 @@ internal sealed class UpdateCommand
             }
         }));
     }
-
-    private static void Show(string message, MessageBoxIcon icon = MessageBoxIcon.Information) =>
-        MessageBox.Show(message, "CorrectEqn", MessageBoxButtons.OK, icon);
 }

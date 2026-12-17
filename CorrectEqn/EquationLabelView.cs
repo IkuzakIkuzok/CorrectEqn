@@ -55,7 +55,7 @@ internal static class EquationLabelView
                 {
                     if (number.Fields.Count != 1) continue;
                     var field = number.Fields[1];
-                    if (field.Type != Word.WdFieldType.wdFieldSequence || field.Code.Text != @" SEQ Equation \* ARABIC ") continue;
+                    if (!EquationFields.IsEquationSequence(field)) continue;
                     number.SetRange(field.Code.Start - 1, field.Result.End + 1);
                 }
                 else
@@ -108,8 +108,8 @@ internal static class EquationLabelView
             var owner = new WordWindow(new IntPtr(application.ActiveWindow.Hwnd));
             if (equations.Count == 0)
             {
-                MessageBox.Show(owner, UiStrings.Current.NoEquationAtCursor, UiStrings.Current.LabelsWindowTitle,
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Messages.Show(owner, UiStrings.Current.NoEquationAtCursor, UiStrings.Current.LabelsWindowTitle,
+                    MessageBoxIcon.Error);
                 return;
             }
 
@@ -117,8 +117,8 @@ internal static class EquationLabelView
 
             if (rows.Count == 0)
             {
-                MessageBox.Show(owner, UiStrings.Current.NoNumberedEquation, UiStrings.Current.LabelsWindowTitle,
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Messages.Show(owner, UiStrings.Current.NoNumberedEquation, UiStrings.Current.LabelsWindowTitle,
+                    MessageBoxIcon.Information);
                 return;
             }
 
@@ -128,7 +128,7 @@ internal static class EquationLabelView
         catch (Exception exception)
         {
             DebugLog.Exception(exception);
-            LatexSelectionConverter.ShowError(UiStrings.Current.UnexpectedError + "\n" + exception.Message);
+            Messages.ShowError(Messages.Unexpected(exception));
         }
     }
 
@@ -217,8 +217,8 @@ internal static class EquationLabelView
             catch (Exception exception)
             {
                 DebugLog.Exception(exception);
-                MessageBox.Show(this, UiStrings.Current.UnexpectedError + "\n" + exception.Message,
-                    UiStrings.Current.LabelsWindowTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Messages.Show(this, Messages.Unexpected(exception),
+                    UiStrings.Current.LabelsWindowTitle, MessageBoxIcon.Error);
             }
         }
     }
@@ -251,7 +251,7 @@ internal static class EquationLabelView
                 catch (Exception exception)
                 {
                     DebugLog.Exception(exception);
-                    message = UiStrings.Current.UnexpectedError + "\n" + exception.Message;
+                    message = Messages.Unexpected(exception);
                 }
                 if (message is null)
                 {
@@ -259,7 +259,7 @@ internal static class EquationLabelView
                     Close();
                     return;
                 }
-                MessageBox.Show(this, message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Messages.Show(this, message, this.Text, MessageBoxIcon.Error);
                 this.entry.Focus();
                 this.entry.SelectAll();
             };

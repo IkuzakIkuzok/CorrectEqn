@@ -47,8 +47,8 @@ public static class OmmlConverter
 
 internal static class Omml
 {
-    internal static readonly XNamespace M = "http://schemas.openxmlformats.org/officeDocument/2006/math";
-    internal static readonly XNamespace W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    internal static readonly XNamespace M = OpenXmlNamespaces.Math;
+    internal static readonly XNamespace W = OpenXmlNamespaces.WordprocessingML;
     internal static XElement E(string name, params object?[] content) => new(M + name, content);
     internal static XElement Val(string name, string value) => E(name, new XAttribute(M + "val", value));
     internal static XElement Run(string text) => E("r", E("t", new XAttribute(XNamespace.Xml + "space", "preserve"), text));
