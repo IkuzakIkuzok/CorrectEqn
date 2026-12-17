@@ -127,8 +127,8 @@ public static class EquationLabels
                 case 'k':
                     if (++i == bookmarkName.Length) return null;
                     var letter = ToLower(bookmarkName[i]);
-                    if (letter is < 'a' or > 'z') return null;
-                    label.Append((char)(letter - ('a' - 'A'))); break;
+                    if (!IsLower(letter)) return null;
+                    label.Append(ToUpper(letter)); break;
                 case 'x':
                     // A character with a shorter form is not canonical.
                     if (i + 4 >= bookmarkName.Length || !TryReadHex(bookmarkName, i + 1, out var value) || HasShorterForm(value)) return null;
@@ -142,31 +142,42 @@ public static class EquationLabels
     private const int MaxEncodedLength = 36;
     private const string HexDigits = "0123456789abcdef";
 
-    private static bool IsPlain(char c) => c is >= 'a' and <= 'z' or >= '0' and <= '9';
+    private static bool IsLower(char c) => c is >= 'a' and <= 'z';
 
-    private static bool HasShorterForm(char c) => IsPlain(c) || c is >= 'A' and <= 'Z' or ':' or '-' or '.' or '_';
+    private static bool IsUpper(char c) => c is >= 'A' and <= 'Z';
 
-    // Bookmark names are ASCII here, so lowering A-Z is ToLowerInvariant.
-    private static char ToLower(char c) => c is >= 'A' and <= 'Z' ? (char)(c + ('a' - 'A')) : c;
+    // Characters written as themselves in a bookmark name.
+    private static bool IsPlain(char c) => IsLower(c) || c is >= '0' and <= '9';
+
+    private static bool HasShorterForm(char c) => IsPlain(c) || IsUpper(c) || c is ':' or '-' or '.' or '_';
+
+    // On ASCII letters these are ToLowerInvariant and ToUpperInvariant; bookmark names are ASCII here.
+    private static char ToLower(char c) => IsUpper(c) ? (char)(c + ('a' - 'A')) : c;
+
+    private static char ToUpper(char c) => IsLower(c) ? (char)(c - ('a' - 'A')) : c;
 
     // Appends the encoding of c, unless it would make the encoded part longer than MaxEncodedLength.
     private static bool TryAppendEncoded(StringBuilder encoded, char c)
     {
         var room = Prefix.Length + MaxEncodedLength - encoded.Length;
+        if (IsPlain(c))
+        {
+            if (room < 1) return false;
+            encoded.Append(c);
+            return true;
+        }
+        if (IsUpper(c))
+        {
+            if (room < 3) return false;
+            encoded.Append('_').Append('k').Append(ToLower(c));
+            return true;
+        }
         switch (c)
         {
-            case >= 'a' and <= 'z' or >= '0' and <= '9':
-                if (room < 1) return false;
-                encoded.Append(c);
-                return true;
             case ':': return TryAppendEscape(encoded, room, 'c');
             case '-': return TryAppendEscape(encoded, room, 'h');
             case '.': return TryAppendEscape(encoded, room, 'd');
             case '_': return TryAppendEscape(encoded, room, 'u');
-            case >= 'A' and <= 'Z':
-                if (room < 3) return false;
-                encoded.Append('_').Append('k').Append(ToLower(c));
-                return true;
             default:
                 if (room < 6) return false;
                 encoded.Append('_').Append('x');
