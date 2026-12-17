@@ -1,0 +1,4 @@
+- [Codex] Used `internal` visibility for helpers shared across classes and retained `private` visibility elsewhere (limits access to what callers need).
+- [Codex] Preserved the original member order where practical (simplifies review).
+- [Codex] Kept `Slice`, `StoryRange`, and `Select` separate (preserves existing COM operations).
+- [Codex] Moved `PieceText` into `TrackedText` (shared by text extraction and caret resolution).
