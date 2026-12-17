@@ -5,7 +5,8 @@ that a refactoring leaves the conversion output unchanged.
 
 .DESCRIPTION
 The inputs are every string literal in CorrectEqn.Core.Tests/*.cs (regular and verbatim; interpolated strings are
-skipped) and the LaTeX column of every tools/render-samples/*.tsv file. Each input is converted in Display and Inline
+skipped), the LaTeX column of every tools/render-samples/*.tsv file, and, with -InputList, every line of that file
+(for example the output of tools/New-BracketInputs.ps1). Each input is converted in Display and Inline
 mode, both with OmmlConverter.Convert (strict) and with OmmlConverter.ConvertApproximately, with no macros. A result
 is the OMML (unformatted), the approximation list (approximate conversion), or the error kind, position and detail.
 
@@ -25,6 +26,8 @@ powershell -ExecutionPolicy Bypass -File tools/Compare-ConversionOutputs.ps1 `
 param(
     [Parameter(Mandatory = $true)][string]$Baseline,
     [Parameter(Mandatory = $true)][string]$Candidate,
+    # A UTF-8 file with one more input per line.
+    [string]$InputList,
     [string]$WorkDir = (Join-Path $env:TEMP 'CorrectEqn-conversion-compare'),
     # Internal: run as the worker process for one build.
     [string]$Worker,
@@ -90,6 +93,10 @@ foreach ($file in Get-ChildItem (Join-Path $root 'tools\render-samples') -Filter
         $fields = $line.Split("`t", 3)
         if ($fields.Count -eq 3) { Add-Input $fields[2] }
     }
+}
+
+if ($InputList) {
+    foreach ($line in Get-Content -LiteralPath $InputList -Encoding UTF8) { Add-Input $line }
 }
 
 New-Item -ItemType Directory -Force $WorkDir | Out-Null

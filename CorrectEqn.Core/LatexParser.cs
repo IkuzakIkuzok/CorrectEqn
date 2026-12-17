@@ -386,6 +386,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     {
         var position = this.index;
         if (this.nesting == MaxNesting) throw Error(LatexErrorKind.NestingLimit, position);
+        if (this.nesting > this.peakNesting) this.peakNesting = this.nesting;
         try
         {
             RuntimeHelpers.EnsureSufficientExecutionStack();

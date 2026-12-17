@@ -106,8 +106,19 @@ internal sealed partial class LatexParser
         }
     }
 
+    // The end of the bracket opened at an index, as a probe found it: the closing bracket's index or -1. A probe
+    // from that index gives the same result if it starts in the same style, context and limit, and does not reach
+    // the nesting limit: Depth is how far its items went below its own level.
+    private readonly Dictionary<int, (int End, MathStyle Style, bool ReducedContext, int Limit, int Depth)> bracketEnds = [];
+
+    // The deepest nesting at which a probe entered an item.
+    private int peakNesting;
+
     private int FunctionBracketEnd(int start, FunctionBracket opening)
     {
+        if (opening == FunctionBracket.Open && this.bracketEnds.TryGetValue(start, out var known) && known.Style == this.style
+            && known.ReducedContext == this.reducedContext && known.Limit == this.limit && this.nesting - 1 + known.Depth < MaxNesting)
+            return known.End;
         // Read TeX items with the same handlers, without consuming layout operands or
         // sharing numbering, state, or approximations with the real parse.
         var probe = new LatexParser(new LatexInput(this.source, this.mode), approximations is null ? null : [])
@@ -120,16 +131,36 @@ internal sealed partial class LatexParser
             reducedContext = this.reducedContext,
             probeItems = true,
         };
+        // The open brackets the probe is inside, each with the peak nesting before it.
+        var open = new Stack<(int Start, MathStyle Style, bool ReducedContext, int SavedPeak)>();
+        var level = probe.nesting;
+        void Open(int position)
+        {
+            open.Push((position, probe.style, probe.reducedContext, probe.peakNesting));
+            probe.peakNesting = level;
+        }
+        void Close(int end)
+        {
+            var (bracketStart, bracketStyle, bracketContext, savedPeak) = open.Pop();
+            this.bracketEnds[bracketStart] = (end, bracketStyle, bracketContext, this.limit, probe.peakNesting - level);
+            probe.peakNesting = Math.Max(savedPeak, probe.peakNesting);
+        }
+        int Unmatched()
+        {
+            while (open.Count > 0) Close(-1);
+            return -1;
+        }
         try
         {
+            probe.peakNesting = level;
+            if (opening == FunctionBracket.Open) Open(start);
             probe.Atom();
-            var depth = opening == FunctionBracket.Open ? 1 : 0;
             while (true)
             {
                 var token = probe.Peek();
                 var position = probe.index;
                 if (token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle"
-                    or @"\tag" or @"\notag" or @"\nonumber") return -1;
+                    or @"\tag" or @"\notag" or @"\nonumber") return Unmatched();
                 if (StyleCommand(token) is MathStyle target)
                 {
                     probe.Take();
@@ -142,19 +173,20 @@ internal sealed partial class LatexParser
                     continue;
                 }
                 var kind = probe.CurrentFunctionBracket();
-                if (kind == FunctionBracket.Open) depth++;
+                if (kind == FunctionBracket.Open) Open(position);
                 else if (kind == FunctionBracket.Close)
                 {
-                    if (depth == 0) return -1;
-                    if (--depth == 0 && opening == FunctionBracket.Open) return position;
+                    if (open.Count == 0) return -1;
+                    Close(position);
+                    if (open.Count == 0 && opening == FunctionBracket.Open) return position;
                 }
-                else if (depth == 0 && kind == opening) return position;
+                else if (open.Count == 0 && kind == opening) return position;
                 probe.Atom();
             }
         }
         catch (LatexConversionException exception) when (exception.Kind != LatexErrorKind.NestingLimit)
         {
-            return -1;
+            return Unmatched();
         }
     }
 }

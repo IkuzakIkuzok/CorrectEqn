@@ -282,6 +282,28 @@ public sealed class NestingLimitTests
         }
     }
 
+    // Task 20261217-function-bracket-cache, A2: each function looked ahead to the end of the input, so these took
+    // 82 s and about 16 s.
+    [Theory]
+    [InlineData(@"\sin(", "", 10_000, -1)]
+    [InlineData(@"\sin(", ")", 30_000, 1274)]
+    [InlineData(@"\sum(", "", 30_000, 1274)]
+    public void FunctionBracketLookaheadIsLinear(string opening, string closing, int count, int limitPosition)
+    {
+        var input = new LatexInput(Nested(opening, closing, count), MathMode.Display);
+        var watch = Stopwatch.StartNew();
+        if (limitPosition < 0) OmmlConverter.Convert(input);
+        else Assert.Equal(limitPosition, Assert.Throws<LatexConversionException>(() => OmmlConverter.Convert(input)).Position);
+        watch.Stop();
+        Assert.True(watch.Elapsed < TimeSpan.FromSeconds(3), $"Conversion took {watch.Elapsed}.");
+    }
+
+    // A recorded bracket end is not reused where the probe would reach the limit inside the bracket: here the probes
+    // of the deeper functions reach it in the inner braces first (with reuse, the error moved to 743).
+    [Fact]
+    public void RecordedBracketEndsKeepTheLimitOfDeeperProbes() => AssertNestingLimit(
+        new string('{', 100) + Nested(@"\sin(", ")", 122, Nested("{", "}", 54)) + new string('}', 100), 764);
+
     [Fact] // A5
     public void GroupsWithinLimitRequireSufficientThreadStack()
     {

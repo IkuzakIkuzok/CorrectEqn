@@ -243,6 +243,8 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/Measure-EquationLayout.ps1` | Times insertion, layout and rendering of converted samples in a hidden Word (see Render checks) |
 | `tools/Measure-RevisionCost.ps1` | Times one conversion in documents with many tracked deletions in a hidden Word (`-Count 0,1000`; Word closed) |
 | `tools/Measure-BookmarkNames.ps1` | Times and counts allocations of bookmark-name encoding and decoding for a Core DLL (`-Dll`; run in a fresh process per DLL) |
+| `tools/Compare-ConversionOutputs.ps1` | Converts every test input with two Core DLLs and lists the differences (`-Baseline`, `-Candidate`, `-InputList`) |
+| `tools/New-BracketInputs.ps1` | Writes random and deep bracket inputs for `Compare-ConversionOutputs.ps1 -InputList` |
 | `tools/install.cmd` | Installer shipped in the release zip |
 
 ## Design rules
