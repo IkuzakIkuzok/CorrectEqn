@@ -1,4 +1,4 @@
-# Encode bookmark names without a string per character
+# Encode and decode bookmark names without a string per character
 
 - Status: Draft
 - Task ID: 20261217-bookmark-name-alloc
@@ -13,8 +13,11 @@ expression that yields a string per character: `c.ToString()` for every letter a
 concatenation for each upper-case letter (`"_k" + …`) and a formatted number for the others (`"_x" + ….ToString("x4")`).
 The `StringBuilder` starts at its default capacity and grows, and the result is a second concatenation
 (`Prefix + encoded`). Requested by the human: no allocation per character, a sized builder, and a label that needs no
-encoding copied in one piece. Success: the same result for every input, with one string for a label that needs no
-encoding and one builder of fixed capacity otherwise.
+encoding copied in one piece. On review the human asked to improve the decoding side as well: `EquationLabels.LabelOf`
+(called for every bookmark by `EquationFields`, the Labels window and `EquationLabels.Of`) allocates a LINQ enumerator
+(`Any`), a `Substring` and a `ToLowerInvariant` copy, a default-capacity builder, a `Substring` per `_x`, and re-encodes
+its result with `TryGetBookmarkName` to reject non-canonical names. Success: the same result for every input on both
+sides; one string for a name or label that needs no conversion, and one builder of fixed capacity otherwise.
 
 ## 2. Requirements
 
@@ -27,6 +30,20 @@ encoding and one builder of fixed capacity otherwise.
   and the rest are encoded one by one without creating a string per character.
 - R4: The builder is created with capacity `Prefix.Length + 36` (40) and never grows: each piece's length is checked
   before it is appended.
+- R5: `LabelOf` keeps its contract: `ArgumentNullException` for null; the same label or `null` as now for every
+  string.
+- R6: `LabelOf` allocates no enumerator, no substring and no lower-case copy: it reads the name in place, lowering
+  `A`–`Z` per character. A name whose part after the prefix is only `a`–`z` / `0`–`9` in lower case is returned as one
+  `Substring`; otherwise the plain characters before the first `_` or upper-case letter are copied in one
+  `Append(string, int, int)` into a builder of capacity 36, and the rest decoded per character.
+- R7: `_x` takes four hexadecimal digits (either case) parsed in place, without `ushort.TryParse` on a substring.
+- R8: The canonical-form check no longer re-encodes the label. A decoded name is rejected exactly when the current
+  re-encoding check rejects it: the label is empty, or an `_x` encodes a character that has a shorter form
+  (`a`–`z`, `A`–`Z`, `0`–`9`, `:`, `-`, `.`, `_`). The other cases the check covers are already implied by the decoding
+  rules and the length limit of 40 (encoded part at most 36; names compared ignoring case).
+  Checked before the spec: the current decoding with the re-encoding check replaced by these two rules gave the same
+  result as the current `LabelOf` for 400 000 pseudo-random names (two seeds; about 22 000 accepted), including `_x`
+  forms of the shorter-form characters and upper-case hexadecimal.
 
 ## 3. Design
 
@@ -54,19 +71,28 @@ None changed. A private constant may name the limit 36.
    a `char` (`_k`), or `_x` and four hexadecimal digits written as `char`s, after checking that the piece fits.
 5. `name = builder.ToString()`.
 
-- `LabelOf` and the other members are unchanged.
+`LabelOf`:
+
+1. Null check; prefix (ignoring case), length at most 40 and no character above 127, checked with a loop.
+2. Find the first index after the prefix holding `_` or `A`–`Z`. None: every character must be `a`–`z` / `0`–`9`
+   (else `null`) and the rest non-empty; return `bookmarkName.Substring(Prefix.Length)`.
+3. `new StringBuilder(36)`, `Append(bookmarkName, Prefix.Length, index - Prefix.Length)`; decode the rest with the
+   current rules, lowering `A`–`Z` first, parsing `_x` digits in place and rejecting an `_x` value with a shorter form.
+4. Reject an empty result; return `builder.ToString()`.
+
+- `IsReferable`, `Of` and the other members are unchanged.
 - README changes: none.
 
 ## 4. Constraints
 
 - Core depends only on the BCL; `net472`, nullable enabled; C# as in the file.
-- Do not modify: other Core members, the add-in, existing tests.
+- Do not modify: Core members other than `TryGetBookmarkName` and `LabelOf`, the add-in, existing tests.
 - Existing tests whose expectations change: none (`EncodingIsReversibleAndCaseInsensitive`, `EncodingLimit`,
   `NullArgumentsAreRejected` and the rest pass unchanged).
 
 ## 5. Non-goals
 
-- No change to `LabelOf` (its `Substring`, `ToLowerInvariant` and builder), `IsReferable` or `Of`.
+- No change to `IsReferable` or `Of`.
 - No `Span`/`stackalloc` or new package references.
 
 ## 6. Implementation freedom
@@ -81,6 +107,8 @@ None changed. A private constant may name the limit 36.
 | A2 | Boundaries of the new paths: 36 plain → `CEq_` + label; 37 plain → false; 37 plain then `:` → false; 33 plain + `A` → true (`_ka` ends at 36); 34 plain + `A` → false; 30 plain + `式` → true (`_x5f0f` ends at 36); 31 plain + `式` → false; `A` first; `式` alone; plain after encoded (`a:b1`) | The reference's result for each (also checked by name in the test) | R1–R4 | Automated |
 | A3 | Existing `EquationReferenceTests` | Pass unchanged | R1 | Automated |
 | A4 | Timing, 1 000 000 calls each for `eq1`, `eq:navier-stokes`, `eq:E_field`, before and after (Release Core DLLs, same process run twice) | Reported in the completion report (no threshold) | R2–R4 | Manual (Claude) |
+| A5 | Differential test for `LabelOf`: the current implementation copied as the reference; inputs: the names of A1's valid labels, each also in upper case and in random mixed case; 5000 deterministic pseudo-random strings of length 0–45 that start with `CEq_` or `ceq_` (or not) over `a z 0 9 A Z _ c h d u k x f -`, `é`; the existing `RejectsNoncanonicalNames` rows; `_x` with each shorter-form character (`_x0061`, `_x0041`, `_x0031`, `_x003a`, `_x002d`, `_x002e`, `_x005f`) and with upper-case hex (`_X5F0F`, `_x5F0f`); `CEq_` alone | For each, the same label or `null` as the reference | R5–R8 | Automated |
+| A6 | Timing, 1 000 000 calls each of `LabelOf` for the names of A4's labels, before and after | Reported (no threshold) | R6–R8 | Manual (Claude) |
 
 ## 8. Validation
 
