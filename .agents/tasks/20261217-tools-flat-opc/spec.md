@@ -1,6 +1,6 @@
 # One Flat OPC builder for the PowerShell tools
 
-- Status: Draft
+- Status: Approved
 - Task ID: 20261217-tools-flat-opc
 - Branch: agents/tools-flat-opc
 
