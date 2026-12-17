@@ -1,6 +1,6 @@
 # Check the bookmark name of each label before the "label already used" test
 
-- Status: Draft
+- Status: Approved
 - Task ID: 20261217-label-name-check
 - Branch: agents/label-name-check
 
