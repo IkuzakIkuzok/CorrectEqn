@@ -201,7 +201,15 @@ built add-in's registration), and uninstall the release before building again.
 |---|---|
 | `CorrectEqn.Core/LatexInput.cs` | Public types and `LatexInputReader` (delimiters, inline/display decision) |
 | `CorrectEqn.Core/LatexMathLocator.cs` | Locates delimited math around a caret, respecting escapes and non-text obstacles |
-| `CorrectEqn.Core/LatexParser.cs` | Recursive-descent parser that produces OMML elements |
+| `CorrectEqn.Core/LatexParser.cs` | Recursive-descent parser that produces OMML elements: state, tokens, sequences, primaries and argument readers |
+| `CorrectEqn.Core/LatexParser.Styles.cs` | Parser: style scopes (`\displaystyle` and the others) and their size boxes |
+| `CorrectEqn.Core/LatexParser.Color.cs` | Parser: `\color`, `\textcolor` and color specifications |
+| `CorrectEqn.Core/LatexParser.Numbering.cs` | Parser: equation numbers, `\label` and equation arrays |
+| `CorrectEqn.Core/LatexParser.Constructs.cs` | Parser: text, fractions, phantoms, radicals, arrows, boxes, braces, negation and fonts |
+| `CorrectEqn.Core/LatexParser.Delimiters.cs` | Parser: auto-sized and sized delimiters, `\left` … `\right` |
+| `CorrectEqn.Core/LatexParser.Scripts.cs` | Parser: subscripts and superscripts, `\prescript`, `\sideset` and large operators |
+| `CorrectEqn.Core/LatexParser.Functions.cs` | Parser: function names and the extent of their arguments |
+| `CorrectEqn.Core/LatexParser.Environments.cs` | Parser: `\begin` … `\end` environments, matrices and `cases` |
 | `CorrectEqn.Core/LatexMacros.cs` | Immutable macro definitions, token expansion, and original-position mapping |
 | `CorrectEqn.Core/LatexSymbols.cs` | Lookup tables of supported commands, symbols and environments |
 | `CorrectEqn.Core/OmmlConverter.cs` | `OmmlConverter`, OMML helpers, `FlatOpcPackage` for `Range.InsertXML` |
