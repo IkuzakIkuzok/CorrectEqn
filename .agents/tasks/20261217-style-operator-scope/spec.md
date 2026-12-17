@@ -1,6 +1,6 @@
 # Large operators with their own style in a display-style switch
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261217-style-operator-scope
 - Branch: agents/style-operator-scope
 
