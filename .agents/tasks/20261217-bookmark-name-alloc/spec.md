@@ -1,6 +1,6 @@
 # Encode and decode bookmark names without a string per character
 
-- Status: Draft
+- Status: Approved
 - Task ID: 20261217-bookmark-name-alloc
 - Branch: agents/bookmark-name-alloc (from agents/label-name-check, which changes the same test file)
 
