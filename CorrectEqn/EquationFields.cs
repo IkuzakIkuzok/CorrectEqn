@@ -1,5 +1,6 @@
 using CorrectEqn.Core;
 using System;
+using System.Linq;
 using System.Xml.Linq;
 using Word = Microsoft.Office.Interop.Word;
 
@@ -7,9 +8,15 @@ namespace CorrectEqn;
 
 internal static class EquationFields
 {
+    internal static bool HasAutomaticNumber(XElement paragraph)
+    {
+        var w = OpenXmlNamespaces.WordprocessingML;
+        return paragraph.Descendants(w + "instrText").Any();
+    }
+
     internal static void UpdateEquationNumbers(Word.Document document, XElement paragraph)
     {
-        if (!LatexSelectionConverter.HasAutomaticNumber(paragraph)) return;
+        if (!HasAutomaticNumber(paragraph)) return;
         foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
         {
             if (IsEquationSequence(field) && field.Code.OMaths.Count > 0)

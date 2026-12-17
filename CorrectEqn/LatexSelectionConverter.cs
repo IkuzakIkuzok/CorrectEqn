@@ -1,6 +1,5 @@
 using CorrectEqn.Core;
 using System;
-using System.Linq;
 using System.Xml.Linq;
 using Word = Microsoft.Office.Interop.Word;
 
@@ -90,7 +89,7 @@ internal static class LatexSelectionConverter
                     return;
                 }
             }
-            if (range.StoryType != Word.WdStoryType.wdMainTextStory && HasAutomaticNumber(paragraph))
+            if (range.StoryType != Word.WdStoryType.wdMainTextStory && EquationFields.HasAutomaticNumber(paragraph))
             {
                 DebugLog.Write(() => "Refused: automatic number outside the main text");
                 Messages.ShowError(UiStrings.Current.AutomaticNumberOutsideMainText);
@@ -170,12 +169,6 @@ internal static class LatexSelectionConverter
     {
         var m = OpenXmlNamespaces.Math;
         return paragraph.Element(m + "oMathPara") is not null;
-    }
-
-    internal static bool HasAutomaticNumber(XElement paragraph)
-    {
-        var w = OpenXmlNamespaces.WordprocessingML;
-        return paragraph.Descendants(w + "instrText").Any();
     }
 
     private static void ReportInsertionFailure(Word.Application application, InsertionState insertion, Exception exception)
