@@ -17,9 +17,11 @@ exactly as before.
 
 ## 2. Requirements
 
-- R1: `ReadRows` keeps its signature and result. Its body only loops over the equations and their rows and adds the
-  rows that one new method reads; that method calls one method per step (3.3, D1). No method in the file nests deeper
-  than two levels of loops and conditions.
+- R1: `ReadRows` keeps its signature and result. Its body only loops over the equations and their rows and adds each
+  row that one new method reads (`if (ReadRow(...) is { } row) rows.Add(row);`); that method calls one method per step
+  (3.3, D1). No helper exists only to move a condition out of a loop. Outside `ReadRows`, no method in the file nests
+  deeper than two levels of loops and conditions. (Revised 2026-12-17 at the human's request: the first version set a
+  two-level limit for every method, which made the implementation wrap the `if` of the row loop in `AddIfNumbered`.)
 - R2: The shared dialog setup is one private static method that both dialog constructors call first (3.3, D2).
 - R3: No behavior change: the same rows (number text, label, number range) in the same order, the same added bookmarks,
   messages and undo entries, and the same windows.
@@ -88,7 +90,7 @@ File `CorrectEqn/EquationLabelView.cs` only.
 | ID | Condition / input | Expected result | Requirement | Verification |
 |----|-------------------|-----------------|-------------|--------------|
 | A1 | `tools/Test-LabelAddition.ps1 -Configuration Release` (its 10 cases call `ReadRows` and `AddLabel`: numbered and unnumbered rows, `\notag`, `\tag` / `\tag*` with and without parentheses, notes, comments, a number Word built in parentheses, labels before and after adding) | 10 cases, 0 failed | R1, R3 | Automated (script, Claude, Word closed) |
-| A2 | Reading the new methods | No method in `EquationLabelView.cs` nests more than two levels of loops and conditions; each D1 step is its own method | R1 | Review (Claude) |
+| A2 | Reading the new methods | `ReadRows` is the equation loop, the row loop and the `if` that adds a read row; no other method in `EquationLabelView.cs` nests more than two levels; each D1 step is its own method; no wrapper only for nesting | R1 | Review (Claude) |
 | A3 | Search of the file for `FormBorderStyle.FixedDialog` and `SystemFonts.MessageBoxFont` | Each occurs once, in `SetUpDialog` | R2 | Automated (grep) |
 | M1 | In Word with the built add-in (Japanese UI): a document with `\begin{align}a\label{eq:a}\\b\end{align}` converted; caret in it; **ラベル** (Labels) | The window shows `(1)  eq:a` and `(2)  (ラベルなし)`, titled CorrectEqn, centered on Word, no minimize/maximize buttons, not in the taskbar, same size and font as before. Select `(2)`, **ラベルを付ける...**: the dialog (two prompt lines, entry focused) adds `eq:b`; the list shows it; **\eqref をコピー** copies `\eqref{eq:b}` and closes the window | R2, R3 | Manual (human) |
 
