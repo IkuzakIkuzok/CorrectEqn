@@ -1,6 +1,6 @@
 # Reuse bracket ends found by the function-argument lookahead
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261217-function-bracket-cache
 - Branch: agents/function-bracket-cache
 
