@@ -184,6 +184,35 @@ $cases = [ordered]@{
         Setup   = { param($doc) Set-Body $doc ((Get-Paragraph (Get-Run '$a+') 'del') + (Get-Paragraph (Get-Run 'b$ end'))); $doc.TrackRevisions = $true }
         Targets = @({ param($doc) $doc.Range(0, 6) })
     }
+    'ParaDeletedAround-Inline-Selection' = @{
+        Setup   = {
+            param($doc)
+            Set-Body $doc ((Get-Paragraph (Get-Run 'p') 'del') + (Get-Paragraph (Get-Run 'q')) +
+                (Get-Paragraph (Get-Run 'x $a+b$ y')) +
+                (Get-Paragraph (Get-Run 'r') 'del') + (Get-Paragraph (Get-Run 's')))
+            $doc.TrackRevisions = $true
+        }
+        Targets = @({ param($doc) Get-TextRange $doc '$a+b$' })
+    }
+    'ParaDeletedAround-Display-Selection' = @{
+        Setup   = {
+            param($doc)
+            Set-Body $doc ((Get-Paragraph (Get-Run 'p') 'del') + (Get-Paragraph (Get-Run 'q')) +
+                (Get-Paragraph (Get-Run '$$a+b$$')) +
+                (Get-Paragraph (Get-Run 'next') 'del') + (Get-Paragraph (Get-Run 's')))
+            $doc.TrackRevisions = $true
+        }
+        Targets = @({ param($doc) (Get-TextRange $doc '$$a+b$$').Paragraphs.Item(1).Range })
+    }
+    'Display-LongHiddenNext' = @{
+        Setup   = {
+            param($doc)
+            Set-Body $doc ((Get-Paragraph (Get-Run '$$a+b$$')) +
+                (Get-Paragraph ((Get-Deleted ('z' * 300)) + (Get-Run 'next'))))
+            $doc.TrackRevisions = $true
+        }
+        Targets = @({ param($doc) $doc.Range(0, 8) })
+    }
     'ParaInserted-Inline-Selection' = @{
         Setup   = { param($doc) Set-Body $doc ((Get-Paragraph (Get-Run '$a+') 'ins') + (Get-Paragraph (Get-Run 'b$ end'))); $doc.TrackRevisions = $true }
         Targets = @({ param($doc) $doc.Range(0, 6) })
@@ -321,6 +350,9 @@ $expectations = @{
     'Coauthor-MovedOut' = @{ Math = 'a' }
     'Coauthor-Display-Deleted' = @{ Math = 'a+b'; Next = '' } # A9
     'Display-Next' = @{ Math = 'a+b'; Next = 'next' }
+    'Display-LongHiddenNext' = @{ Math = 'a+b'; Next = 'next' }
+    'ParaDeletedAround-Inline' = @{ Math = 'a+b'; Text = "pq`rx $(ConvertTo-MathItalic 'a+b') y`rrs`r" }
+    'ParaDeletedAround-Display' = @{ Math = 'a+b'; Next = 'next' }
     'CleanDisplay-Dollars' = @{ Math = 'a+b'; Next = 'next'; Original = $true; Reject = '$$a+b$$' + "`rnext" } # A25
     'CleanDisplay-Paragraph' = @{ Math = 'a+b'; Next = 'next'; Original = $true; Reject = '$$a+b$$' + "`rnext" } # A25
     'CleanDisplay' = @{ Math = 'a+b'; Next = 'next'; Original = $true; Reject = '$$a+b$$' + "`rnext" } # A25
@@ -430,6 +462,11 @@ function Test-Result($doc, $step) {
         Check ($math.Range.Text.Trim("`r")) (ConvertTo-MathItalic $expect.Math) 'equation text'
         if ($expect.ContainsKey('Next')) {
             Check $math.Type 0 'display'
+            if ($name -eq 'ParaDeletedAround-Display-Selection') {
+                # The deleted mark between 'next' and 's' makes the trailing text view-dependent.
+                Check $selection.Start (Get-TextRange $doc $expect.Next).Start 'next paragraph start'
+                return
+            }
             # The displayed paragraph can start inside hidden deletions. These fixtures end
             # with either the literal 'next' or an empty paragraph in the same story.
             $next = $story.Duplicate
@@ -446,7 +483,7 @@ function Test-Result($doc, $step) {
             Check $next.Text "$($expect.Next)`r" 'next paragraph'
         } else {
             Check $selection.Start $math.Range.End 'inline caret'
-            if ($name -like 'ParaDeleted-Inline*') { Check $math.Type 1 'inline type' }
+            if ($name -like 'ParaDeleted-Inline*' -or $name -eq 'ParaDeletedAround-Inline-Selection') { Check $math.Type 1 'inline type' }
         }
     }
     if ($name -like 'RevisionElsewhere*') {
@@ -591,6 +628,8 @@ function Test-Case {
         Check $copy.Paragraphs(2).Range.Text "see 1.`r" 'accepted reference'
     }
     if ($name -eq 'ParaDeleted-Display-Selection') { Check $copy.Paragraphs.Count 2 'accepted display paragraphs' }
+    if ($name -eq 'ParaDeletedAround-Display-Selection') { Check $copy.Paragraphs.Count 3 'accepted display paragraphs' }
+    if ($name -eq 'Display-LongHiddenNext') { Check $copy.Paragraphs.Count 2 'accepted display paragraphs' }
     Check (Get-Snapshot $copy) (Get-Baseline) 'accept all vs untracked'
     $copy.Close([ref]0)
 }

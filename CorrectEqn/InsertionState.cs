@@ -1,5 +1,6 @@
 using CorrectEqn.Core;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Word = Microsoft.Office.Interop.Word;
 
@@ -13,6 +14,7 @@ internal sealed class InsertionState
     private readonly Word.Range story;
     private readonly Word.WdStoryType storyType;
     private readonly int storyLength;
+    private readonly (int Start, int Tail) insertionWindow;
     private readonly int paragraphCount;
     private bool? hasNextParagraphInNote;
     private bool recordOpen;
@@ -31,6 +33,8 @@ internal sealed class InsertionState
         this.story = range.Duplicate;
         this.storyType = range.StoryType;
         this.storyLength = StoryLength();
+        var paragraphs = TrackedText.FinalParagraphs(range).Paragraphs;
+        this.insertionWindow = CountingWindow(paragraphs[1], paragraphs[paragraphs.Count], this.storyLength);
         this.paragraphCount = ParagraphCount();
         DebugLog.Write(() => $"InsertionState: range {this.start}-{this.end}, story {this.storyType}, story length {this.storyLength}, paragraphs {this.paragraphCount}");
     }
@@ -111,14 +115,31 @@ internal sealed class InsertionState
         range.SetRange(parts[0].Start, collapse ? parts[0].Start : parts[0].End);
     }
 
-    private int ParagraphCount()
+    // Edits leave the text before the preceding paragraph and after the following one unchanged.
+    private static (int Start, int Tail) CountingWindow(Word.Paragraph first, Word.Paragraph last, int storyLength)
     {
-        var whole = WholeStory();
-        var count = whole.Paragraphs.Count;
+        var start = first.Previous()?.Range.Start ?? 0;
+        var end = last.Next()?.Range.End ?? storyLength;
+        return (start, storyLength - end);
+    }
+
+    private int ParagraphCount() => ParagraphCount(this.insertionWindow);
+
+    private int ParagraphCount((int Start, int Tail) window)
+    {
+        var end = StoryLength() - window.Tail;
+        var range = StoryRange(window.Start, end);
+        var count = range.Paragraphs.Count;
         // Word's paragraph count minus marks inside left-out revisions. In Simple and No Markup,
         // Word already excludes deleted marks, so only differences between calls in the same view are meaningful.
-        foreach (Word.Revision revision in whole.Revisions)
-            if (TrackedText.LeftOut(revision)) count -= revision.Range.Text?.Count(c => c == '\r') ?? 0;
+        foreach (Word.Revision revision in range.Revisions)
+        {
+            if (!TrackedText.LeftOut(revision)) continue;
+            var part = revision.Range;
+            var start = Math.Max(window.Start, part.Start);
+            var stop = Math.Min(end, part.End);
+            if (start < stop) count -= StoryRange(start, stop).Text?.Count(c => c == '\r') ?? 0;
+        }
         return count;
     }
 
@@ -193,9 +214,12 @@ internal sealed class InsertionState
         });
         if (addParagraph)
         {
-            var paragraphsBefore = ParagraphCount();
-            LastFinalParagraph(math.Range).Range.InsertParagraphAfter();
-            if (ParagraphCount() <= paragraphsBefore)
+            // Renumbering fields may have shifted either boundary of the insertion window.
+            var paragraph = LastFinalParagraph(math.Range);
+            var window = CountingWindow(paragraph, paragraph, StoryLength());
+            var paragraphsBefore = ParagraphCount(window);
+            paragraph.Range.InsertParagraphAfter();
+            if (ParagraphCount(window) <= paragraphsBefore)
             {
                 // Word can silently ignore InsertParagraphAfter at the end of a non-final comment.
                 var endOfContent = LastFinalParagraph(math.Range).Range.End - 1;
@@ -228,9 +252,25 @@ internal sealed class InsertionState
         caret.Select();
     }
 
+    private IEnumerable<Word.Range> NextPieces(Word.Paragraph paragraph)
+    {
+        var start = paragraph.Range.End;
+        var length = StoryLength();
+        for (long size = 64; ; size *= 2)
+        {
+            var end = (int)Math.Min(start + size, length);
+            foreach (var piece in TrackedText.FinalPieces(StoryRange(start, end)))
+            {
+                yield return piece;
+                yield break;
+            }
+            if (end == length) yield break;
+        }
+    }
+
     private void SelectNextParagraph(Word.Paragraph paragraph)
     {
-        var next = TrackedText.FinalPieces(StoryRange(paragraph.Range.End, StoryLength())).First();
+        var next = NextPieces(paragraph).First();
         // Paragraphs can include a hidden prefix of deleted LaTeX and its paragraph mark.
         Select(this.inserted, next.Start);
     }
@@ -239,7 +279,7 @@ internal sealed class InsertionState
     {
         var cell = ConversionTarget.CellAt(paragraph.Range, paragraph.Range.Start);
         if (cell is not null) return paragraph.Range.End < cell.End;
-        var next = TrackedText.FinalPieces(StoryRange(paragraph.Range.End, StoryLength())).FirstOrDefault();
+        var next = NextPieces(paragraph).FirstOrDefault();
         if (next is null || ConversionTarget.CellAt(next, next.Start) is not null) return false;
         return this.hasNextParagraphInNote ?? true;
     }
