@@ -35,6 +35,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'FlatOpc.ps1')
 # $PSScriptRoot is empty in parameter defaults in Windows PowerShell 5.1.
 if (-not $Dll) { $Dll = Join-Path $PSScriptRoot '..\CorrectEqn.Core\bin\Release\net472\CorrectEqn.Core.dll' }
 if (Get-Process WINWORD -ErrorAction SilentlyContinue) { throw 'Close Word first: the script starts its own hidden Word.' }
@@ -52,16 +53,6 @@ function New-TextRun([string]$text) {
     $t.SetAttributeValue([System.Xml.Linq.XNamespace]::Xml + 'space', 'preserve')
     New-Object System.Xml.Linq.XElement(($w + 'r'), $t)
 }
-
-$head = '<?xml version="1.0" standalone="yes"?><pkg:package xmlns:pkg="http://schemas.microsoft.com/office/2006/xmlPackage">' +
-    '<pkg:part pkg:name="/_rels/.rels" pkg:contentType="application/vnd.openxmlformats-package.relationships+xml"><pkg:xmlData>' +
-    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" ' +
-    'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
-    '</Relationships></pkg:xmlData></pkg:part><pkg:part pkg:name="/word/document.xml" ' +
-    'pkg:contentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"><pkg:xmlData>' +
-    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
-    'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><w:body>'
-$tail = '</w:body></w:document></pkg:xmlData></pkg:part></pkg:package>'
 
 # Writes the start of a sample's line now and the rest when it is known, to the console and the log.
 function Write-Start([string]$text) {
@@ -110,7 +101,7 @@ try {
         $doc = $word.Documents.Add()
         try {
             $watch = [Diagnostics.Stopwatch]::StartNew()
-            $doc.Range(0, 0).InsertXML($head + $paragraph.ToString([System.Xml.Linq.SaveOptions]::DisableFormatting) + $tail)
+            $doc.Range(0, 0).InsertXML((New-FlatOpcPackage ($paragraph.ToString([System.Xml.Linq.SaveOptions]::DisableFormatting))))
             $insert = Format-Seconds $watch
             $watch.Restart()
             $null = $doc.Content.Information(6) # wdVerticalPositionRelativeToPage

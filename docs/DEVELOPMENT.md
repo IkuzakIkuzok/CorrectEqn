@@ -232,6 +232,7 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
 | `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
+| `tools/FlatOpc.ps1` | Builds the Flat OPC package that `Range.InsertXML` takes, for the tools scripts |
 | `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
 | `tools/Test-TrackedRevisions.ps1` | Checks conversions with tracked changes across markup views (see Story conversion checks) |
 | `tools/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |

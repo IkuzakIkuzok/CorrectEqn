@@ -23,6 +23,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'FlatOpc.ps1')
 $dll = Join-Path $PSScriptRoot "..\CorrectEqn.Core\bin\$Configuration\net472\CorrectEqn.Core.dll"
 if (-not (Test-Path $dll)) { throw "Build CorrectEqn.Core ($Configuration) first: $dll not found." }
 Add-Type -AssemblyName System.Xml.Linq
@@ -37,16 +38,6 @@ function New-TextRun([string]$text) {
     New-Object System.Xml.Linq.XElement(($w + 'r'), $t)
 }
 
-$head = '<?xml version="1.0" standalone="yes"?><pkg:package xmlns:pkg="http://schemas.microsoft.com/office/2006/xmlPackage">' +
-    '<pkg:part pkg:name="/_rels/.rels" pkg:contentType="application/vnd.openxmlformats-package.relationships+xml"><pkg:xmlData>' +
-    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" ' +
-    'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
-    '</Relationships></pkg:xmlData></pkg:part><pkg:part pkg:name="/word/document.xml" ' +
-    'pkg:contentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"><pkg:xmlData>' +
-    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
-    'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><w:body>'
-$tail = '</w:body></w:document></pkg:xmlData></pkg:part></pkg:package>'
-
 $cases = @()
 foreach ($line in Get-Content $Samples -Encoding UTF8) {
     if ($line.Trim() -eq '' -or $line.StartsWith('#')) { continue }
@@ -57,7 +48,7 @@ foreach ($line in Get-Content $Samples -Encoding UTF8) {
         $paragraph.Add((New-TextRun ' text after'))
     }
     $label = "<w:p><w:r><w:t xml:space=`"preserve`">${id}: $([Security.SecurityElement]::Escape($latex))</w:t></w:r></w:p>"
-    $xml = $head + $label + $paragraph.ToString([System.Xml.Linq.SaveOptions]::DisableFormatting) + $tail
+    $xml = New-FlatOpcPackage ($label + $paragraph.ToString([System.Xml.Linq.SaveOptions]::DisableFormatting))
     [IO.File]::WriteAllText((Join-Path $OutDir "case$($cases.Count).xml"), $xml, (New-Object Text.UTF8Encoding($false)))
     $cases += [pscustomobject]@{ id = $id; label = "$mode  $latex"; keys = @() }
 }

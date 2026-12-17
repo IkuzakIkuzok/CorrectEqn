@@ -7,6 +7,7 @@ param(
 )
 
 . (Join-Path $PSScriptRoot 'ConversionHarness.ps1')
+. (Join-Path $PSScriptRoot 'FlatOpc.ps1')
 
 # Name = (RevisionsFilter.Markup, RevisionsFilter.View).
 $views = [ordered]@{
@@ -38,15 +39,7 @@ $script:earlierAuthor = $coauthor
 $script:earlierDate = '2026-01-01T00:00:00Z'
 function Set-Runs($doc, [string]$runs) { Set-Body $doc "<w:p>$runs</w:p>" }
 function Set-Body($doc, [string]$body, $destination = $null) {
-    $w = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
-    $package = '<?xml version="1.0" standalone="yes"?><pkg:package xmlns:pkg="http://schemas.microsoft.com/office/2006/xmlPackage">' +
-        '<pkg:part pkg:name="/_rels/.rels" pkg:contentType="application/vnd.openxmlformats-package.relationships+xml"><pkg:xmlData>' +
-        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" ' +
-        'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
-        '</Relationships></pkg:xmlData></pkg:part><pkg:part pkg:name="/word/document.xml" ' +
-        'pkg:contentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"><pkg:xmlData>' +
-        "<w:document xmlns:w=`"$w`"><w:body>$body</w:body></w:document>" +
-        '</pkg:xmlData></pkg:part></pkg:package>'
+    $package = New-FlatOpcPackage $body
     if ($destination) { $destination.InsertXML($package); return }
     $doc.Content.InsertXML($package)
     # InsertXML leaves the document's own empty paragraph after the inserted one.

@@ -11,6 +11,7 @@ param(
 )
 
 . (Join-Path $PSScriptRoot 'ConversionHarness.ps1')
+. (Join-Path $PSScriptRoot 'FlatOpc.ps1')
 
 function Get-Body([int]$count, [string]$equation, [string]$where) {
     $parts = New-Object System.Collections.Generic.List[string]
@@ -25,15 +26,7 @@ function Get-Body([int]$count, [string]$equation, [string]$where) {
 }
 
 function Set-Body($doc, [string]$body) {
-    $w = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
-    $package = '<?xml version="1.0" standalone="yes"?><pkg:package xmlns:pkg="http://schemas.microsoft.com/office/2006/xmlPackage">' +
-        '<pkg:part pkg:name="/_rels/.rels" pkg:contentType="application/vnd.openxmlformats-package.relationships+xml"><pkg:xmlData>' +
-        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" ' +
-        'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
-        '</Relationships></pkg:xmlData></pkg:part><pkg:part pkg:name="/word/document.xml" ' +
-        'pkg:contentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"><pkg:xmlData>' +
-        "<w:document xmlns:w=`"$w`"><w:body>$body</w:body></w:document>" +
-        '</pkg:xmlData></pkg:part></pkg:package>'
+    $package = New-FlatOpcPackage $body
     $doc.Content.InsertXML($package)
 }
 
