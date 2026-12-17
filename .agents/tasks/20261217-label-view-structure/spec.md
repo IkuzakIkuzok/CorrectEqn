@@ -1,6 +1,6 @@
 # Flatten EquationLabelView.ReadRows and share the dialogs' setup
 
-- Status: Draft
+- Status: Approved
 - Task ID: 20261217-label-view-structure
 - Branch: agents/label-view-structure
 
