@@ -107,19 +107,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             }
         }
         var result = Numbered(row) ? [EquationArray([row])] : row.Content;
-        var labels = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var labeled in this.labelRows.OrderBy(item => item.LabelPosition))
-        {
-            if (!Numbered(labeled)) continue;
-            if (!labels.Add(labeled.Label!)) throw Error(LatexErrorKind.DuplicateLabel, labeled.LabelPosition, labeled.Label);
-        }
-        var bookmarkId = 0;
-        foreach (var start in result.SelectMany(element => element.DescendantsAndSelf(W + "bookmarkStart")))
-        {
-            var end = start.ElementsAfterSelf(W + "bookmarkEnd").First();
-            start.SetAttributeValue(W + "id", bookmarkId);
-            end.SetAttributeValue(W + "id", bookmarkId++);
-        }
+        FinishLabels(result);
         return result;
     }
 
@@ -235,19 +223,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             }
             if (token is @"\tag" or @"\notag" or @"\nonumber")
             {
-                var position = this.index;
-                Take();
-                if (this.mode != MathMode.Display || row is null) throw Error(LatexErrorKind.MisplacedToken, position);
-                if (token == @"\tag")
-                {
-                    if (row.Tag is not null) throw Error(LatexErrorKind.MisplacedToken, position);
-                    var star = Peek() == "*";
-                    if (star) Take();
-                    var tag = RawGroup(token);
-                    row.TagStar = star;
-                    row.Tag = star ? tag : "(" + tag + ")";
-                }
-                else row.Suppress = true;
+                ReadNumberCommand(token, row);
                 continue;
             }
             if (!IsNonAtom(token))
