@@ -1,6 +1,6 @@
 # Approximate multline as gather
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261217-multline-approximation
 - Branch: agents/multline-approximation
 
