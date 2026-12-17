@@ -109,7 +109,6 @@ public sealed class NestedFractionTests
     }
 
     [Theory] // A7, A9, A11
-    [InlineData(@"\textstyle\frac{\sum_i a}{2}", @"\textstyle", 0, ApproximationKind.StyleNotApplied, "-1,-1", MathMode.Display)]
     [InlineData(@"\frac{1}{\frac{\displaystyle\sum_i a}{x}}", @"\displaystyle", 15, ApproximationKind.StyleSizeOnly, "-1,1,-1", MathMode.Display)]
     [InlineData(@"\textstyle\sum_i a", @"\textstyle", 0, ApproximationKind.StyleNotApplied, "", MathMode.Display)]
     [InlineData(@"\displaystyle\frac{1}{\frac{1}{x}}", @"\displaystyle", 0, ApproximationKind.StyleNotApplied, "", MathMode.Inline)]

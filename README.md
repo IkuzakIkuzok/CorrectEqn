@@ -170,7 +170,7 @@ An optional row-spacing argument is recognized even after whitespace or comments
 Strict conversion rejects a style change that Word cannot reproduce (for fractions, see the exceptions in display math below):
 
 - a fraction in its scope
-- a large operator in the scope of a switch to or from display style
+- a large operator in the scope of a switch to or from display style, unless it has a style of its own there: in a fraction's numerator or denominator, a subscript or superscript (also limits, `\underset`, `\overset` and arrow labels) or a radical's degree, and after `\textstyle` in `\boxed` or in `aligned`, `gathered` or `split`
 - `\boxed` or an environment such as a matrix in the scope of a size change
 - enlarging scriptscript style by two levels
 

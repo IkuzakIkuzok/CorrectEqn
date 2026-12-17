@@ -24,7 +24,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private bool probeItems;
     // Monotonic counters include descendants without inspecting or annotating the output XML.
     // A scope's snapshots let its reproducibility check include every nested construct.
-    private int fractions, largeOperators, fixedStyles;
+    private int fractions, fixedStyles;
+    // Large operators by the style they are set in (indexed by MathStyle): a switch counts only those in its target style.
+    private readonly int[] largeOperators = new int[4];
     private readonly List<(int Position, Approximation Entry, LatexErrorKind Error, string Detail)> styleApproximations = [];
     private readonly List<(int Position, string Command)> parserApproximations = [];
     private Row? numberingRow;

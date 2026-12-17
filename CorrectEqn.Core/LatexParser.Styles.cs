@@ -51,7 +51,7 @@ internal sealed partial class LatexParser
 
     private StyleScope StartStyle(MathStyle target, string token, int position)
     {
-        var scope = new StyleScope(this.style, target, token, position, this.fractions, this.largeOperators, this.fixedStyles, this.reducedContext,
+        var scope = new StyleScope(this.style, target, token, position, this.fractions, this.largeOperators[(int)target], this.fixedStyles, this.reducedContext,
             this.FullSizeContext);
         this.style = target;
         this.reducedContext |= Level(target) > 0;
@@ -65,7 +65,7 @@ internal sealed partial class LatexParser
         var fullSizeDisplay = scope.FullSizeContext && Level(scope.To) == 0;
         var fractionScope = scope.Command is @"\dfrac" or @"\dbinom" or @"\cfrac" or @"\tfrac" or @"\tbinom";
         if (!(smallMatrix && scope.From == MathStyle.SS) && (this.fractions == scope.Fractions || fullSizeDisplay)
-            && ((scope.From == MathStyle.D) == (scope.To == MathStyle.D) || this.largeOperators == scope.Operators
+            && ((scope.From == MathStyle.D) == (scope.To == MathStyle.D) || this.largeOperators[(int)scope.To] == scope.Operators
                 || fullSizeDisplay && fractionScope)
             && (size == 0 || this.fixedStyles == scope.FixedStyles) && size != 2) return;
         var kind = smallMatrix && scope.From == MathStyle.SS || size == 0 ? ApproximationKind.StyleNotApplied

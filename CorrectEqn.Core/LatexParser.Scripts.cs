@@ -104,7 +104,7 @@ internal sealed partial class LatexParser
         if (PeekCommand() is not string command || !LatexSymbols.Nary.TryGetValue(command, out var character))
             throw Error(LatexErrorKind.MisplacedToken);
         Take();
-        this.largeOperators++;
+        this.largeOperators[(int)this.style]++;
         var block = E("nary", E("naryPr", Val("chr", character), Val("limLoc", "subSup"),
             Val("subHide", rightSub is null ? "1" : "0"), Val("supHide", rightSup is null ? "1" : "0")),
             E("sub", rightSub), E("sup", rightSup),
@@ -125,7 +125,7 @@ internal sealed partial class LatexParser
 
     private XElement Nary(string command, string character)
     {
-        this.largeOperators++;
+        this.largeOperators[(int)this.style]++;
         var (sub, sup, location) = ReadScripts(true);
         location ??= command.Contains("int") ? "subSup" : "undOvr";
         return E("nary", E("naryPr", Val("chr", character), Val("limLoc", location),
