@@ -1,6 +1,6 @@
 # Keep the conversion time independent of tracked deletions elsewhere in the story
 
-- Status: Draft
+- Status: Approved
 - Task ID: 20261217-paragraph-count-cost
 - Branch: agents/paragraph-count-cost
 
