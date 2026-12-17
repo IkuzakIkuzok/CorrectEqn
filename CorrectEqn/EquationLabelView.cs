@@ -30,52 +30,93 @@ internal static class EquationLabelView
             // OMathArgs has no enumerator in the interop assembly.
             var arguments = function.EqArray.E;
             for (var index = 1; index <= arguments.Count; index++)
-            {
-                var row = arguments.Item(index);
-                var rowRange = row.Range;
-                var number = rowRange.Duplicate;
-                var start = -1;
-                // Use document positions: field codes are absent from Range.Text.
-                for (var position = rowRange.Start; position < rowRange.End; position++)
-                {
-                    number.SetRange(position, position + 1);
-                    if (number.Text == "#") start = number.End;
-                }
-                if (start < 0 || start == rowRange.End) continue;
-                number.SetRange(start, rowRange.End);
-                var hasMathObject = false;
-                foreach (Word.OMathFunction part in row.Functions)
-                {
-                    if (part.Type != Word.WdOMathFunctionType.wdOMathFunctionText
-                        && part.Range.Start < number.End && part.Range.End > number.Start)
-                        hasMathObject = true;
-                }
-                if (hasMathObject) continue;
-                if (number.Fields.Count != 0)
-                {
-                    if (number.Fields.Count != 1) continue;
-                    var field = number.Fields[1];
-                    if (!EquationFields.IsEquationSequence(field)) continue;
-                    number.SetRange(field.Code.Start - 1, field.Result.End + 1);
-                }
-                else
-                {
-                    var text = number.Text;
-                    if (string.IsNullOrEmpty(text)) continue;
-                    if (text.Length > 2 && text.StartsWith("(", StringComparison.Ordinal) && text.EndsWith(")", StringComparison.Ordinal))
-                        number.SetRange(number.Start + 1, number.End - 1);
-                }
-                string? label = null;
-                foreach (Word.Bookmark bookmark in rowRange.Bookmarks)
-                {
-                    if (bookmark.Range.Start < rowRange.Start || bookmark.Range.End > rowRange.End) continue;
-                    label = EquationLabels.LabelOf(bookmark.Name);
-                    if (label is not null) break;
-                }
-                rows.Add(new NumberedRow(number.Text, label, number));
-            }
+                AddIfNumbered(rows, ReadRow(arguments.Item(index)));
         }
         return rows.OrderBy(row => row.NumberRange.Start).ToList().AsReadOnly();
+    }
+
+    private static void AddIfNumbered(List<NumberedRow> rows, NumberedRow? row)
+    {
+        if (row is not null) rows.Add(row);
+    }
+
+    private static NumberedRow? ReadRow(Word.OMath row)
+    {
+        var rowRange = row.Range;
+        var number = RangeAfterLastHash(rowRange);
+        if (number is null) return null;
+        if (OverlapsMathObject(row, number)) return null;
+        if (!TryNarrowNumber(number)) return null;
+        var label = FindLabel(rowRange);
+        return new NumberedRow(number.Text, label, number);
+    }
+
+    private static Word.Range? RangeAfterLastHash(Word.Range rowRange)
+    {
+        var number = rowRange.Duplicate;
+        var start = -1;
+        // Use document positions: field codes are absent from Range.Text.
+        for (var position = rowRange.Start; position < rowRange.End; position++)
+        {
+            number.SetRange(position, position + 1);
+            if (number.Text == "#") start = number.End;
+        }
+        if (start < 0 || start == rowRange.End) return null;
+        number.SetRange(start, rowRange.End);
+        return number;
+    }
+
+    private static bool OverlapsMathObject(Word.OMath row, Word.Range number)
+    {
+        foreach (Word.OMathFunction part in row.Functions)
+        {
+            if (part.Type != Word.WdOMathFunctionType.wdOMathFunctionText
+                && part.Range.Start < number.End && part.Range.End > number.Start)
+                return true;
+        }
+        return false;
+    }
+
+    private static bool TryNarrowNumber(Word.Range number)
+    {
+        if (number.Fields.Count != 0)
+        {
+            if (number.Fields.Count != 1) return false;
+            var field = number.Fields[1];
+            if (!EquationFields.IsEquationSequence(field)) return false;
+            number.SetRange(field.Code.Start - 1, field.Result.End + 1);
+            return true;
+        }
+
+        var text = number.Text;
+        if (string.IsNullOrEmpty(text)) return false;
+        if (text.Length > 2 && text.StartsWith("(", StringComparison.Ordinal) && text.EndsWith(")", StringComparison.Ordinal))
+            number.SetRange(number.Start + 1, number.End - 1);
+        return true;
+    }
+
+    private static string? FindLabel(Word.Range rowRange)
+    {
+        foreach (Word.Bookmark bookmark in rowRange.Bookmarks)
+        {
+            if (bookmark.Range.Start < rowRange.Start || bookmark.Range.End > rowRange.End) continue;
+            var label = EquationLabels.LabelOf(bookmark.Name);
+            if (label is not null) return label;
+        }
+        return null;
+    }
+
+    private static void SetUpDialog(Form dialog, string title, Size clientSize)
+    {
+        dialog.Text = title;
+        dialog.Font = SystemFonts.MessageBoxFont;
+        dialog.AutoScaleMode = AutoScaleMode.Font;
+        dialog.StartPosition = FormStartPosition.CenterParent;
+        dialog.FormBorderStyle = FormBorderStyle.FixedDialog;
+        dialog.MinimizeBox = false;
+        dialog.MaximizeBox = false;
+        dialog.ShowInTaskbar = false;
+        dialog.ClientSize = clientSize;
     }
 
     internal static string? AddLabel(Word.Application application, NumberedRow row, string label)
@@ -143,15 +184,7 @@ internal static class EquationLabelView
 
         internal LabelsWindow(Word.Application application, IEnumerable<NumberedRow> rows)
         {
-            this.Text = UiStrings.Current.LabelsWindowTitle;
-            this.Font = SystemFonts.MessageBoxFont;
-            this.AutoScaleMode = AutoScaleMode.Font;
-            this.StartPosition = FormStartPosition.CenterParent;
-            this.FormBorderStyle = FormBorderStyle.FixedDialog;
-            this.MinimizeBox = false;
-            this.MaximizeBox = false;
-            this.ShowInTaskbar = false;
-            this.ClientSize = new Size(540, 220);
+            SetUpDialog(this, UiStrings.Current.LabelsWindowTitle, new Size(540, 220));
 
             this.list = new ListBox
             {
@@ -230,15 +263,7 @@ internal static class EquationLabelView
 
         internal AddLabelDialog(Word.Application application, NumberedRow row)
         {
-            this.Text = UiStrings.Current.AddLabelTitle;
-            this.Font = SystemFonts.MessageBoxFont;
-            this.AutoScaleMode = AutoScaleMode.Font;
-            this.StartPosition = FormStartPosition.CenterParent;
-            this.FormBorderStyle = FormBorderStyle.FixedDialog;
-            this.MinimizeBox = false;
-            this.MaximizeBox = false;
-            this.ShowInTaskbar = false;
-            this.ClientSize = new Size(360, 135); // two prompt lines
+            SetUpDialog(this, UiStrings.Current.AddLabelTitle, new Size(360, 135)); // two prompt lines
             var ok = new Button { Text = UiStrings.Current.Ok, AutoSize = true };
             var cancel = new Button { Text = UiStrings.Current.Cancel, AutoSize = true, DialogResult = DialogResult.Cancel };
             ok.Click += (_, _) =>
