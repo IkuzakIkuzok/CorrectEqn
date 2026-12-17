@@ -24,6 +24,8 @@ sides; one string for a name or label that needs no conversion, and one builder 
 - R1: Same contract as now for every input: `ArgumentNullException` for null; `false` and `name == null` for an empty
   label or when the encoded label would exceed 36 characters; otherwise `true` and the same name as the current
   implementation.
+- R2a: A label longer than 36 characters returns `false` before any other work: every character encodes to at least
+  one character, so its encoded part is longer than 36 (suggested by the human).
 - R2: A label made only of `a`–`z` and `0`–`9`, of at most 36 characters, is returned as `Prefix + label`, with no
   builder.
 - R3: Otherwise the characters before the first one that needs encoding are copied in one `Append(string, int, int)`,
@@ -63,7 +65,7 @@ None changed. A private constant may name the limit 36.
 
 `CorrectEqn.Core/EquationReference.cs`, `TryGetBookmarkName` only:
 
-1. Null check, empty check as now.
+1. Null check, empty check as now; `label.Length > 36` returns `false`.
 2. Find the index of the first character outside `a`–`z` / `0`–`9`. None: return `Prefix + label` when the length is
    at most 36, else `false`. More than 36 plain characters before it: `false`.
 3. `new StringBuilder(Prefix.Length + 36)`, `Append(Prefix)`, `Append(label, 0, index)`.
@@ -106,9 +108,9 @@ None changed. A private constant may name the limit 36.
 | A1 | Differential test: the current implementation copied into the test file as the reference; 5000 deterministic pseudo-random labels (fixed seed) of length 0–45 over `a z 0 9 A Z : - . _`, space, `é`, `式`, U+FFFF, a lone high and a lone low surrogate, plus the fixed labels of A2 | For each, the same return value and the same `name` as the reference | R1 | Automated |
 | A2 | Boundaries of the new paths: 36 plain → `CEq_` + label; 37 plain → false; 37 plain then `:` → false; 33 plain + `A` → true (`_ka` ends at 36); 34 plain + `A` → false; 30 plain + `式` → true (`_x5f0f` ends at 36); 31 plain + `式` → false; `A` first; `式` alone; plain after encoded (`a:b1`) | The reference's result for each (also checked by name in the test) | R1–R4 | Automated |
 | A3 | Existing `EquationReferenceTests` | Pass unchanged | R1 | Automated |
-| A4 | Timing, 1 000 000 calls each for `eq1`, `eq:navier-stokes`, `eq:E_field`, before and after (Release Core DLLs, same process run twice) | Reported in the completion report (no threshold) | R2–R4 | Manual (Claude) |
+| A4 | `tools/Measure-BookmarkNames.ps1 -Dll <Core DLL>` in a fresh process for the Core DLL before the change and after: 1 000 000 calls of `TryGetBookmarkName` each for `eq1`, `eq:navier-stokes`, `eq:E_field` | Time (ns/call) and allocated bytes per call (`AppDomain.MonitoringTotalAllocatedMemorySize`) reported in the completion report (no threshold). Before (Release, 2026-12-17): 107 / 255 / 178 ns, 273 / 794 / 514 B | R2–R4 | Manual (Claude) |
 | A5 | Differential test for `LabelOf`: the current implementation copied as the reference; inputs: the names of A1's valid labels, each also in upper case and in random mixed case; 5000 deterministic pseudo-random strings of length 0–45 that start with `CEq_` or `ceq_` (or not) over `a z 0 9 A Z _ c h d u k x f -`, `é`; the existing `RejectsNoncanonicalNames` rows; `_x` with each shorter-form character (`_x0061`, `_x0041`, `_x0031`, `_x003a`, `_x002d`, `_x002e`, `_x005f`) and with upper-case hex (`_X5F0F`, `_x5F0f`); `CEq_` alone | For each, the same label or `null` as the reference | R5–R8 | Automated |
-| A6 | Timing, 1 000 000 calls each of `LabelOf` for the names of A4's labels, before and after | Reported (no threshold) | R6–R8 | Manual (Claude) |
+| A6 | The same script: 1 000 000 calls of `LabelOf` for the names of A4's labels | Time and bytes per call reported (no threshold). Before: 311 / 684 / 544 ns, 506 / 1123 / 810 B | R6–R8 | Manual (Claude) |
 
 ## 8. Validation
 
@@ -119,8 +121,9 @@ dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
 ```
 
-The change is one method and its tests; Claude implements it directly. No Word check is needed: the add-in calls the
-method with the same results (A1).
+The change is two methods (`TryGetBookmarkName` and `LabelOf`) and their tests; Claude implements it directly. No Word
+check is needed: the add-in calls both with the same results (A1, A5). `tools/Measure-BookmarkNames.ps1` (A4, A6) is
+added with a row in the Project layout table of `docs/DEVELOPMENT.md`.
 
 ## 9. Open questions
 
