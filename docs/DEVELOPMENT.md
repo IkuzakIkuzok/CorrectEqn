@@ -240,6 +240,7 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/Invoke-OmmlProbe.ps1`, `tools/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |
 | `tools/Invoke-ConversionRender.ps1`, `tools/render-samples/` | Converts LaTeX samples and renders them in a hidden Word (see Render checks) |
 | `tools/Measure-EquationLayout.ps1` | Times insertion, layout and rendering of converted samples in a hidden Word (see Render checks) |
+| `tools/Measure-RevisionCost.ps1` | Times one conversion in documents with many tracked deletions in a hidden Word (`-Count 0,1000`; Word closed) |
 | `tools/install.cmd` | Installer shipped in the release zip |
 
 ## Design rules
