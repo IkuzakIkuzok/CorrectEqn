@@ -97,7 +97,9 @@ internal static class LatexSelectionConverter
             }
             foreach (var label in EquationLabels.Of(paragraph))
             {
-                EquationLabels.TryGetBookmarkName(label, out var name);
+                // EquationLabels.Of returns only labels whose bookmark name LabelOf has checked.
+                if (!EquationLabels.TryGetBookmarkName(label, out var name))
+                    throw new InvalidOperationException($"EquationLabels.Of returned a label without a bookmark name: {label}");
                 if (!range.Document.Bookmarks.Exists(name)) continue;
                 DebugLog.Write(() => $"Refused: label already used: {label}");
                 Messages.ShowError(string.Format(UiStrings.Current.LabelAlreadyUsed, label));

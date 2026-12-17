@@ -186,6 +186,21 @@ public sealed class EquationReferenceTests
         Assert.Single(xml.Descendants(W + "bookmarkStart"));
     }
 
+    [Fact]
+    public void EveryReturnedLabelHasItsBookmarkName()
+    {
+        var longest = new string('a', 36);
+        var xml = Convert(@"\begin{align}a\label{eq:a}\\b\label{X.y-z_1}\\c\label{" + longest + @"}\end{align}");
+        var names = xml.Descendants(W + "bookmarkStart").Select(start => (string)start.Attribute(W + "name")!).ToList();
+        var labels = EquationLabels.Of(xml);
+        Assert.Equal(["eq:a", "X.y-z_1", longest], labels);
+        for (var i = 0; i < labels.Count; i++)
+        {
+            Assert.True(EquationLabels.TryGetBookmarkName(labels[i], out var name));
+            Assert.Equal(names[i], name, StringComparer.OrdinalIgnoreCase);
+        }
+    }
+
     [Theory]
     [InlineData(@"\begin{equation*}a\label{x}\end{equation*}", MathMode.Display)]
     [InlineData(@"a\label{x}", MathMode.Display)]
