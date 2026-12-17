@@ -30,14 +30,11 @@ internal static class EquationLabelView
             // OMathArgs has no enumerator in the interop assembly.
             var arguments = function.EqArray.E;
             for (var index = 1; index <= arguments.Count; index++)
-                AddIfNumbered(rows, ReadRow(arguments.Item(index)));
+            {
+                if (ReadRow(arguments.Item(index)) is { } row) rows.Add(row);
+            }
         }
         return rows.OrderBy(row => row.NumberRange.Start).ToList().AsReadOnly();
-    }
-
-    private static void AddIfNumbered(List<NumberedRow> rows, NumberedRow? row)
-    {
-        if (row is not null) rows.Add(row);
     }
 
     private static NumberedRow? ReadRow(Word.OMath row)
