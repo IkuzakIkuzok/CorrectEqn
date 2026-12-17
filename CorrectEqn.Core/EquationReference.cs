@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Xml.Linq;
@@ -85,57 +84,117 @@ public static class EquationLabels
     {
         ArgumentNullException.ThrowIfNull(label);
         name = null;
-        if (label.Length == 0) return false;
-        var encoded = new StringBuilder();
-        foreach (var c in label)
+        // Every character encodes to at least one character.
+        if (label.Length is 0 or > MaxEncodedLength) return false;
+        var plain = 0;
+        while (plain < label.Length && IsPlain(label[plain])) plain++;
+        if (plain == label.Length)
         {
-            encoded.Append(c switch
-            {
-                >= 'a' and <= 'z' or >= '0' and <= '9' => c.ToString(),
-                ':' => "_c",
-                '-' => "_h",
-                '.' => "_d",
-                '_' => "_u",
-                >= 'A' and <= 'Z' => "_k" + char.ToLowerInvariant(c),
-                _ => "_x" + ((int)c).ToString("x4", CultureInfo.InvariantCulture),
-            });
-            if (encoded.Length > 36) return false;
+            name = Prefix + label;
+            return true;
         }
-        name = Prefix + encoded;
+        var encoded = new StringBuilder(Prefix.Length + MaxEncodedLength);
+        encoded.Append(Prefix).Append(label, 0, plain);
+        for (var i = plain; i < label.Length; i++)
+            if (!TryAppendEncoded(encoded, label[i])) return false;
+        name = encoded.ToString();
         return true;
     }
 
     public static string? LabelOf(string bookmarkName)
     {
         if (bookmarkName is null) throw new ArgumentNullException(nameof(bookmarkName));
-        if (!bookmarkName.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase) || bookmarkName.Length > 40
-            || bookmarkName.Any(c => c > 127)) return null;
-        var text = bookmarkName.Substring(Prefix.Length).ToLowerInvariant();
-        var label = new StringBuilder();
-        for (var i = 0; i < text.Length; i++)
+        if (bookmarkName.Length > Prefix.Length + MaxEncodedLength
+            || !bookmarkName.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase)) return null;
+        foreach (var c in bookmarkName)
+            if (c > 127) return null;
+        var plain = Prefix.Length;
+        while (plain < bookmarkName.Length && IsPlain(bookmarkName[plain])) plain++;
+        if (plain == bookmarkName.Length) return plain == Prefix.Length ? null : bookmarkName.Substring(Prefix.Length);
+        var label = new StringBuilder(MaxEncodedLength);
+        label.Append(bookmarkName, Prefix.Length, plain - Prefix.Length);
+        for (var i = plain; i < bookmarkName.Length; i++)
         {
-            var c = text[i];
-            if (c is >= 'a' and <= 'z' or >= '0' and <= '9') { label.Append(c); continue; }
-            if (c != '_' || ++i == text.Length) return null;
-            switch (text[i])
+            var c = ToLower(bookmarkName[i]);
+            if (IsPlain(c)) { label.Append(c); continue; }
+            if (c != '_' || ++i == bookmarkName.Length) return null;
+            switch (ToLower(bookmarkName[i]))
             {
                 case 'c': label.Append(':'); break;
                 case 'h': label.Append('-'); break;
                 case 'd': label.Append('.'); break;
                 case 'u': label.Append('_'); break;
                 case 'k':
-                    if (++i == text.Length || text[i] is < 'a' or > 'z') return null;
-                    label.Append(char.ToUpperInvariant(text[i])); break;
+                    if (++i == bookmarkName.Length) return null;
+                    var letter = ToLower(bookmarkName[i]);
+                    if (letter is < 'a' or > 'z') return null;
+                    label.Append((char)(letter - ('a' - 'A'))); break;
                 case 'x':
-                    if (i + 4 >= text.Length || !ushort.TryParse(text.Substring(i + 1, 4), NumberStyles.AllowHexSpecifier,
-                        CultureInfo.InvariantCulture, out var value)) return null;
-                    label.Append((char)value); i += 4; break;
+                    // A character with a shorter form is not canonical.
+                    if (i + 4 >= bookmarkName.Length || !TryReadHex(bookmarkName, i + 1, out var value) || HasShorterForm(value)) return null;
+                    label.Append(value); i += 4; break;
                 default: return null;
             }
         }
-        var result = label.ToString();
-        return TryGetBookmarkName(result, out var canonical) && string.Equals(canonical, bookmarkName, StringComparison.OrdinalIgnoreCase)
-            ? result : null;
+        return label.ToString();
+    }
+
+    private const int MaxEncodedLength = 36;
+    private const string HexDigits = "0123456789abcdef";
+
+    private static bool IsPlain(char c) => c is >= 'a' and <= 'z' or >= '0' and <= '9';
+
+    private static bool HasShorterForm(char c) => IsPlain(c) || c is >= 'A' and <= 'Z' or ':' or '-' or '.' or '_';
+
+    // Bookmark names are ASCII here, so lowering A-Z is ToLowerInvariant.
+    private static char ToLower(char c) => c is >= 'A' and <= 'Z' ? (char)(c + ('a' - 'A')) : c;
+
+    // Appends the encoding of c, unless it would make the encoded part longer than MaxEncodedLength.
+    private static bool TryAppendEncoded(StringBuilder encoded, char c)
+    {
+        var room = Prefix.Length + MaxEncodedLength - encoded.Length;
+        switch (c)
+        {
+            case >= 'a' and <= 'z' or >= '0' and <= '9':
+                if (room < 1) return false;
+                encoded.Append(c);
+                return true;
+            case ':': return TryAppendEscape(encoded, room, 'c');
+            case '-': return TryAppendEscape(encoded, room, 'h');
+            case '.': return TryAppendEscape(encoded, room, 'd');
+            case '_': return TryAppendEscape(encoded, room, 'u');
+            case >= 'A' and <= 'Z':
+                if (room < 3) return false;
+                encoded.Append('_').Append('k').Append(ToLower(c));
+                return true;
+            default:
+                if (room < 6) return false;
+                encoded.Append('_').Append('x');
+                for (var shift = 12; shift >= 0; shift -= 4) encoded.Append(HexDigits[(c >> shift) & 0xF]);
+                return true;
+        }
+    }
+
+    private static bool TryAppendEscape(StringBuilder encoded, int room, char letter)
+    {
+        if (room < 2) return false;
+        encoded.Append('_').Append(letter);
+        return true;
+    }
+
+    private static bool TryReadHex(string text, int start, out char value)
+    {
+        value = '\0';
+        var result = 0;
+        for (var i = start; i < start + 4; i++)
+        {
+            var c = ToLower(text[i]);
+            var digit = HexDigits.IndexOf(c);
+            if (digit < 0) return false;
+            result = (result << 4) | digit;
+        }
+        value = (char)result;
+        return true;
     }
 
     public static IReadOnlyList<string> Of(XElement paragraph)
