@@ -56,6 +56,8 @@ public static class LatexInputReader
         (@"\begin{align*}", @"\end{align*}"),
         (@"\begin{gather}", @"\end{gather}"),
         (@"\begin{gather*}", @"\end{gather*}"),
+        (@"\begin{multline}", @"\end{multline}"),
+        (@"\begin{multline*}", @"\end{multline*}"),
     ];
 
     public static LatexInput Read(string selectedText, bool coversWholeParagraphs)

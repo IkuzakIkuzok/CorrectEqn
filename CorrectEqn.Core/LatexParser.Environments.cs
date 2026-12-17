@@ -11,8 +11,13 @@ internal sealed partial class LatexParser
     private List<XElement> Environment(int position)
     {
         var name = RawGroup(@"\begin");
-        if (!LatexSymbols.Environments.Contains(name)) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
-        if (this.mode == MathMode.Inline && LatexSymbols.DisplayEnvironments.Contains(name)) throw Error(LatexErrorKind.MisplacedToken, position);
+        // multline is approximated by gather: its lines are centred, and its one number goes on the last line.
+        var multline = name is "multline" or "multline*";
+        if (multline && approximations is null) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
+        if (!multline && !LatexSymbols.Environments.Contains(name)) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
+        if (this.mode == MathMode.Inline && (multline || LatexSymbols.DisplayEnvironments.Contains(name)))
+            throw Error(LatexErrorKind.MisplacedToken, position);
+        if (multline) this.parserApproximations.Add((position, @"\begin{" + name + "}"));
         string? baseJc = null;
         if (name is "aligned" or "gathered" or "array")
         {
@@ -44,7 +49,9 @@ internal sealed partial class LatexParser
         var alignment = name is "align" or "align*" or "aligned" or "split";
         var automatic = name is "equation" or "align" or "gather";
         var savedRow = this.numberingRow;
-        var ownsRow = equation || name is "align" or "align*" or "gather" or "gather*";
+        var ownsRow = equation || multline || name is "align" or "align*" or "gather" or "gather*";
+        // The number commands and the label of every line of multline go to one row, which becomes the last line.
+        var shared = multline ? new Row { Automatic = name == "multline" } : null;
         var rows = new List<Row>();
         var matrixRows = new List<XElement>();
         while (true)
@@ -55,12 +62,12 @@ internal sealed partial class LatexParser
                 if (Peek() == @"\end" && matrixRows.Count > 0) break;
             }
             var row = new Row { Automatic = automatic };
-            if (ownsRow) this.numberingRow = row;
+            if (ownsRow) this.numberingRow = shared ?? row;
             var cells = new List<XElement>();
             while (true)
             {
                 var content = InStyle(matrix ? (name == "smallmatrix" ? MathStyle.S : MathStyle.T) : MathStyle.D,
-                    () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : row, alignment, name is "align" or "align*" or "aligned"));
+                    () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : shared ?? row, alignment, name is "align" or "align*" or "aligned"));
                 if (matrix) cells.Add(E("e", content));
                 else row.Content.AddRange(content);
                 if (!matrix || Peek() != "&") break;
@@ -75,6 +82,11 @@ internal sealed partial class LatexParser
             if (Peek() == @"\end") break;
         }
         this.numberingRow = savedRow;
+        if (shared is not null)
+        {
+            shared.Content.AddRange(rows[rows.Count - 1].Content);
+            rows[rows.Count - 1] = shared;
+        }
         this.style = savedStyle;
         this.reducedContext = savedReducedContext;
         Take();

@@ -226,6 +226,8 @@ An option missing its closing `]` remains an error in both modes.
 
 In `array`, vertical rules, `\hline`, `\cline`, and `@{}` between columns are rejected in strict conversion. Approximate conversion drops them and lists each kind once, in order of first occurrence.
 
+`multline` and `multline*` are rejected in strict conversion. Approximate conversion sets their lines as the rows of `gather`, all centred (LaTeX sets the first line on the left and the last line on the right), and lists `\begin{multline}` → `\begin{gather}` (or `\begin{multline*}` → `\begin{gather*}`) once. `multline` keeps its one number, on the last line. `\tag`, `\label` and `\notag` may be on any line; `\tag` and `\label` at most once.
+
 `\sideset` draws its operator at display size, as amsmath does. Where Word cannot (inline math, fractions in text style, scripts), strict conversion rejects it; approximate conversion keeps Word's operator size and lists `\sideset` with "(operator size not applied)".
 
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
@@ -237,7 +239,7 @@ In `array`, vertical rules, `\hline`, `\cline`, and `@{}` between columns are re
 
 These are rejected with an error message (“Unsupported command: …” or “Unsupported environment: …”) unless noted.
 
-- **Environments**: `multline`, `eqnarray`, and any environment not listed above.
+- **Environments**: `multline` (offered through approximate conversion), `eqnarray`, and any environment not listed above.
 - **Array features**: `\multicolumn`; in the column specification, `@{text}`, `!{…}`, `>{…}`, `<{…}`, and the column
   types `p{…}`, `m{…}`, `b{…}`, `w{…}{…}`. These are errors in both conversion modes.
 - **Commands**: `\mathop`, and any command not listed above. `\ref` and `\eqref` are supported only outside math

@@ -82,7 +82,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                 if (approximations.Any(existing => existing.Command == Command)) continue;
                 var suffix = Command switch
                 {
-                    @"\hline" or @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" => "",
+                    @"\hline" or @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" or @"\begin{multline}" or @"\begin{multline*}" => "",
                     @"\\" => "[\u2026]",
                     @"\sfrac" => "[\u2026]{a}[\u2026]{b}",
                     @"\nicefrac" => "[\u2026]{a}{b}",
@@ -93,6 +93,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                 var replacement = Command switch
                 {
                     @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" => @"\begin{array}{cc}",
+                    @"\begin{multline}" => @"\begin{gather}",
+                    @"\begin{multline*}" => @"\begin{gather*}",
                     @"\\" => Command,
                     @"\sfrac" or @"\nicefrac" => Command + "{a}{b}",
                     @"\overbracket" or @"\underbracket" or @"\mathrlap" => Command + "{x}",

@@ -207,4 +207,4 @@ Left out:
 - `oMathParaPr jc`: no per-equation LaTeX syntax.
 - `\mathop` as `box opEmu`: Word does not put limits below it. Revisit with `limLow` if needed.
 - Manual line breaks and `multline` (planned as task 6): Word keeps `m:brk` but does not show the break (see `rPr`
-  above). `multline` stays rejected.
+  above). `multline` is offered through approximate conversion as `gather` (task 20261217-multline-approximation).
