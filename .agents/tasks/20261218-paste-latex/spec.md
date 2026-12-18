@@ -1,8 +1,30 @@
 # Paste LaTeX from the clipboard as an equation
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: On hold (2026-12-18, never Approved; see "On hold" below)  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261218-paste-latex
 - Branch: agents/paste-latex
+
+---
+
+## On hold
+
+Put on hold by the human on 2026-12-18, before approval; nothing was implemented and Codex was never invoked.
+
+- Reason: the paste cannot be made safe in one state. While a new modern comment is being written and not yet
+  posted, the add-in sees a collapsed main-text selection right after the commented word. `Document.Comments` does
+  not list the draft (empty or with text typed), the main text is unchanged, and the focused window is the document
+  pane, as with a caret in the main text (docs/WORD-BEHAVIOR.md, "Stories other than the main text"). The paste
+  would put the equation into the main text. Documenting this as a limitation was rejected: comments cannot hold
+  equations at all (the card shows "content not supported yet"), so the user cannot be pointed to a workaround, and a
+  silent change of the main text is not acceptable.
+- Resume condition: a reliable way to tell, at the moment the button is pressed, that a comment card (new and
+  unposted included) has the keyboard, so that 3.2 step 2 refuses the paste there as it refuses edits and replies;
+  or a Word change that makes the unposted comment visible to the object model. Recheck Q2 and A35 against it, and
+  re-run the probes in `probes/` against the then-current build before asking for approval.
+- Probes: `probes/Probe-CommentFocus.ps1` (read-only, attaches to the running Word; run per state with `-Label`);
+  `probes/probe-paste*.ps1` (hidden Word through `tools/ConversionHarness.ps1`, calling the add-in's
+  `InsertionState` by reflection; close Word first). Logs and documents go to `%TEMP%`. Results are in
+  docs/WORD-BEHAVIOR.md ("Inserting at a caret" and "Stories other than the main text").
 
 ---
 
@@ -330,5 +352,6 @@ installing the build.
   is a collapsed range in the main text, so the paste would insert the equation into the main text; the focused
   window (the document pane in every case) does not tell this apart. Under investigation: a second read-only probe
   logs the document's comments (scope, body, Done) and the main text around the caret in that state, to find whether
-  the unposted comment is visible to the object model. Then: refuse in that state if it can be recognized, or
-  document the limitation in the README.
+  the unposted comment is visible to the object model. Result of that probe (2026-12-18): it is not; the comment
+  list, the main text and the selection are the same as with a caret right after the commented word. The task is on
+  hold ("On hold" above).
