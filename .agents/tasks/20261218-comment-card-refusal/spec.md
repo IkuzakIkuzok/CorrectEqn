@@ -1,6 +1,6 @@
 # Refuse conversion while a comment card is selected (issue #3)
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261218-comment-card-refusal
 - Branch: agents/comment-card-refusal
 
@@ -167,7 +167,7 @@ scripts need Word, with Word closed). The last command registers the Release bui
 
 ## 9. Open questions
 
-- Q1: The message. The spec uses one new message naming the three states, because the add-in cannot tell them apart
+- Q1 (decided 2026-12-18 by the human: the single message of 3.1): The message. The spec uses one new message naming the three states, because the add-in cannot tell them apart
   without further reads, and further reads may close the unposted comment's card. Alternatives: show
   `ConversionInComment` for error 4605 (wrong for forms and Read Mode), or probe whether `Document.ProtectionType` and
   `View.ReadingLayout` can be read safely while a new comment is open and give each state its own message.
