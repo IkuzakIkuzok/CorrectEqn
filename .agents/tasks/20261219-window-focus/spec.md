@@ -112,12 +112,12 @@ pressing the `a` key once without clicking anywhere first.
 | A4 | In the document type `see`. Press **Insert → LaTeX → LaTeX エディタ**, click the window's close box (×) at its top-right corner, type `a` | The paragraph reads `seea` | R1 | Manual |
 | A5 | In the document type `see `. Press **Insert → LaTeX → LaTeX エディタ**, type `$y$` in its text box, press Ctrl+Enter, type `a` | The paragraph reads `see `, the inline equation `y`, then `a` | R1 | Manual |
 | A6 | In the document type `see `. Press **Insert → LaTeX → LaTeX エディタ**, type `$y$` in its text box, click its 「挿入 (Ctrl+Enter)」 button, type `a` | The paragraph reads `see `, the inline equation `y`, then `a` | R1 | Manual |
-| A7 | Switch the input mode to 「あ」. In the document type `see` (it is composed as Japanese; press Enter to commit it, then press Backspace if a line break was added). Press **Insert → LaTeX → LaTeX エディタ**, press Esc, press the `a` key once | The composition 「あ」 appears in the paragraph right after the committed text, not at the screen's top-left corner | R1 | Manual |
+| A7 | In the document type `see`, then switch the input mode to 「あ」. Press **Insert → LaTeX → LaTeX エディタ**, press Esc, press the `a` key once | The composition 「あ」 appears in the paragraph right after `see`, not at the screen's top-left corner | R1 | Manual |
 | A8 | Double-click the top margin of the page to edit the header. Press **Insert → LaTeX → LaTeX エディタ**, press Esc, type `a` | `a` is in the header | R1 | Manual |
 | A9 | Press **Insert → テキスト ボックス → シンプル - テキスト ボックス**, press Delete to remove its sample text. Press **Insert → LaTeX → LaTeX エディタ**, type `$y$` in its text box, press Ctrl+Enter, type `a` | The text box holds the inline equation `y` followed by `a` | R1 | Manual |
 | A10 | Press **Insert → LaTeX → LaTeX エディタ**, type `\begin{equation} x \end{equation}` in its text box, press Ctrl+Enter. Click the equation `x`. Press **Insert → LaTeX → ラベル**, press Esc in the window, type `a` | `a` is typed in the document (where the caret was when the window opened: in or next to the equation), not lost | R2 | Manual |
 | A11 | As A10, but close the Labels window with its 「閉じる」 button | Same as A10 | R2 | Manual |
-| A12 | As A10, but in the Labels window click 「\eqref をコピー」 (the window closes or stays open as it does today; close it with Esc if it stays), then type `a` | Same as A10; the clipboard holds `\eqref{…}` for the equation as today | R2 | Manual |
+| A12 | Press **Insert → LaTeX → LaTeX エディタ**, type `\begin{equation} x \label{eq:a} \end{equation}` in its text box, press Ctrl+Enter. Click the equation `x`. Press **Insert → LaTeX → ラベル**, click 「\eqref をコピー」 in the window (the window closes), type `a` | `a` is typed in the document (in or next to the equation), not lost; pasting with Ctrl+V elsewhere gives `\eqref{eq:a}` | R2 | Manual |
 
 ## 8. Validation
 
@@ -146,4 +146,3 @@ Release build again. A2–A12 are checked by the human with the Release build re
   `$\foo$`, or 「コメント内では変換できません。」): whether the focus also stays on Word's frame window after they close
   has not been probed. Recommendation: probe it with `tools/Watch-WordFocus.ps1` (observe only) before approving this
   spec; if they lose the focus too, include them here (a `Messages` change), otherwise keep them out.
-- A12: whether 「\eqref をコピー」 closes the Labels window is today's behaviour, not decided here.
