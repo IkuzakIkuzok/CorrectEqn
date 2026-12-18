@@ -61,7 +61,8 @@ internal static class WordDialog
   the insertion, or the caret position (`SetFocus` does not move the selection: WORD-BEHAVIOR "Focus after a modal
   window").
 - Message boxes shown directly over Word (conversion errors, refusals, and the Labels and editor refusals before a
-  window opens) are not changed by this task (see 9).
+  window opens) are not changed: Windows returns the focus to the document pane when they close (WORD-BEHAVIOR
+  "Focus after a modal window").
 - Thread safety: everything runs on Word's STA UI thread. Logging: only the failure line of 3.1; Release builds have
   no `DebugLog` calls.
 
@@ -89,7 +90,10 @@ internal static class WordDialog
 
 ## 5. Non-goals
 
-- Message boxes shown directly over Word (see 9).
+- Message boxes shown directly over Word: they return the focus already (3.2).
+- A posted comment that leaves editing when a refusal message box over it closes (the next key reaches nothing until
+  the comment is clicked again; WORD-BEHAVIOR "Focus after a modal window"). It is not a window-focus problem, and
+  conversion, paste and the editor are refused in comments anyway.
 - The IME change of the editor (branch `agents/editor-ime-off`, merged after this task).
 - Any other change to the two windows.
 
@@ -142,7 +146,5 @@ Release build again. A2–A12 are checked by the human with the Release build re
 
 ## 9. Open questions
 
-- Message boxes shown directly over Word, without a CorrectEqn window (for example the error after converting
-  `$\foo$`, or 「コメント内では変換できません。」): whether the focus also stays on Word's frame window after they close
-  has not been probed. Recommendation: probe it with `tools/Watch-WordFocus.ps1` (observe only) before approving this
-  spec; if they lose the focus too, include them here (a `Messages` change), otherwise keep them out.
+- None. Message boxes were probed on 2026-12-19 (WORD-BEHAVIOR "Focus after a modal window"): they return the focus,
+  so they are out of scope (3.2, 5).
