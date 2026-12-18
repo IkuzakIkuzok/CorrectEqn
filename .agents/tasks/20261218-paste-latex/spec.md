@@ -2,7 +2,7 @@
 
 - Status: On hold (2026-12-18, never Approved; see "On hold" below)  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261218-paste-latex
-- Branch: agents/paste-latex
+- Branch: archive/paste-latex (was agents/paste-latex; renamed when put on hold)
 
 ---
 
