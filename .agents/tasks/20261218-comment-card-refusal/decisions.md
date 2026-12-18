@@ -1,0 +1,2 @@
+- [Codex] Implemented the filtered COM exception handler inline in Convert (keeps the required read order explicit).
+- [Codex] Used an ordered collection of case setup scripts with shared assertions in tools/Test-UnavailableDocuments.ps1 (keeps the six Word cases consistent).
