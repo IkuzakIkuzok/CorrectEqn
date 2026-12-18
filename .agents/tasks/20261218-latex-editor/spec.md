@@ -1,6 +1,6 @@
 # LaTeX editor with brace completion, inserting at the cursor
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261218-latex-editor
 - Branch: agents/latex-editor
 
