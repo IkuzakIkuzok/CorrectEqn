@@ -1,6 +1,6 @@
 # Return the focus to the document after CorrectEqn's windows close (issue #4)
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261219-window-focus
 - Branch: agents/window-focus
 
