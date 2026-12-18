@@ -1,6 +1,6 @@
 # Paste LaTeX from the clipboard as an equation
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261218-paste-latex
 - Branch: agents/paste-latex (the first draft is kept on archive/paste-latex)
 
