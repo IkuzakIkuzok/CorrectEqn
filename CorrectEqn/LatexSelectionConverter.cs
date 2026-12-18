@@ -1,5 +1,6 @@
 using CorrectEqn.Core;
 using System;
+using System.Runtime.InteropServices;
 using System.Xml.Linq;
 using Word = Microsoft.Office.Interop.Word;
 
@@ -21,13 +22,25 @@ internal static class LatexSelectionConverter
                 Messages.ShowError(UiStrings.Current.ConversionInComment);
                 return;
             }
+            // Other Word reads can close an unposted comment card.
+            bool tracking;
+            try
+            {
+                tracking = range.Document.TrackRevisions;
+            }
+            catch (COMException exception) when (exception.ErrorCode == unchecked((int)0x800A11FD))
+            {
+                DebugLog.Write(() => "Refused: Word refuses TrackRevisions (error 4605)");
+                Messages.ShowError(UiStrings.Current.ConversionUnavailable);
+                return;
+            }
             ConversionTarget.TrimEndOfCellMark(range);
             if (!MacroFile.TryLoad(out var macros))
             {
                 DebugLog.Write(() => "Refused: macro file not usable");
                 return;
             }
-            if (range.Document.TrackRevisions && TrackedText.IsOriginalView(range))
+            if (tracking && TrackedText.IsOriginalView(range))
             {
                 DebugLog.Write(() => "Refused: Original view with Track Changes on");
                 Messages.ShowError(UiStrings.Current.RevisionsInOriginalView);
