@@ -15,7 +15,7 @@ in the editor too, and LaTeX has to be typed after switching it off. The editor'
 ## 2. Requirements
 
 - R1: Each time the editor opens, the IME is off in its text box, whatever the IME state in Word was.
-- R2: The IME can be switched on in the text box with the usual key (半角/全角, or the IME's own switch), and Japanese
+- R2: The IME can be switched on in the text box in the usual way (whatever key or click the user's IME setup uses), and Japanese
   text can then be typed. The IME is not disabled (`ImeMode.Disable` is not used).
 
 ## 3. Design
@@ -66,7 +66,7 @@ Microsoft IME (Japanese) as the input method. "IME on" / "IME off" means the inp
 |----|-------------------|-----------------|-------------|--------------|
 | A1 | In the document, switch the IME on (indicator 「あ」). Press **Insert → LaTeX → LaTeX エディタ**. In the editor's text box, press the keys `x`, `^`, `{` | The indicator shows 「A」 when the editor opens; the editor's text box shows `x^{}` | R1 | Manual |
 | A2 | In the document, keep the IME off (indicator 「A」). Press **Insert → LaTeX → LaTeX エディタ** | The indicator shows 「A」 when the editor opens | R1 | Manual |
-| A3 | In the document, switch the IME on. Press **Insert → LaTeX → LaTeX エディタ**. In the editor's text box, press 半角/全角, type `あ` (keys `a`, Enter), press Tab twice so that the focus leaves the text box and comes back, then type `い` (keys `i`, Enter) | After 半角/全角 the indicator shows 「あ」 and the text box shows `あ`; record what the indicator shows after the two Tabs and the text box's final content (WinForms' behaviour, 3.2; no pass/fail on that part) | R2 | Manual |
+| A3 | In the document, switch the IME on. Press **Insert → LaTeX → LaTeX エディタ**. In the editor's text box, switch the IME on (with whatever key or click turns it on in the tester's IME setup; the goal is the state, not a particular key), type `a`, Enter, press Tab twice so that the focus leaves the text box and comes back, then type `i`, Enter | After switching on the indicator shows 「あ」 and the text box shows `あ`; record what the indicator shows after the two Tabs and the text box's final content (WinForms' behaviour, 3.2; no pass/fail on that part) | R2 | Manual |
 | A4 | In the document, switch the IME on. Press **Insert → LaTeX → LaTeX エディタ**, then press Esc. In the document, type the keys `a`, Enter | Record what the indicator shows after the editor closes and what is typed in the document (`あ` or `a`); this decides 9 | — | Manual |
 | A5 | Press **Insert → LaTeX → LaTeX エディタ**. In the editor's text box, type `$y$` (IME off) and press Ctrl+Enter | The editor closes and an inline equation `y` is inserted at the cursor | — | Manual |
 
