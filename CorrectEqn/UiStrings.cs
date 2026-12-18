@@ -33,6 +33,11 @@ internal abstract class UiStrings
     internal abstract string ClipboardUnreadable { get; }
     internal abstract string PasteInsideEquationOrField { get; }
     internal abstract string PasteDisplayRequiresWholeParagraph { get; }
+    internal abstract string EditorLabel { get; }
+    internal abstract string EditorScreenTip { get; }
+    internal abstract string EditorWindowTitle { get; }
+    internal abstract string EditorInsertButton { get; }
+    internal abstract string EditorEmpty { get; }
     internal abstract string MacrosLabel { get; }
     internal abstract string MacrosScreenTip { get; }
     internal abstract string LabelsLabel { get; }
@@ -154,6 +159,11 @@ internal abstract class UiStrings
         internal override string ClipboardUnreadable => "クリップボードを読み取れませんでした。もう一度試してください。";
         internal override string PasteInsideEquationOrField => "数式やフィールドの中には貼り付けられません。";
         internal override string PasteDisplayRequiresWholeParagraph => "別行立て数式は、空の段落にカーソルを置くか段落全体を選択してから貼り付けてください。";
+        internal override string EditorLabel => "LaTeX エディタ";
+        internal override string EditorScreenTip => "LaTeX を書いて、カーソル位置に数式として挿入するエディタを開きます";
+        internal override string EditorWindowTitle => "LaTeX エディタ";
+        internal override string EditorInsertButton => "挿入 (Ctrl+Enter)";
+        internal override string EditorEmpty => "挿入する LaTeX を入力してください。";
         internal override string MacrosLabel => "マクロ定義";
         internal override string MacrosScreenTip => "よく使うコマンドを定義するファイルを開きます";
         internal override string LabelsLabel => "ラベル";
@@ -255,6 +265,11 @@ internal abstract class UiStrings
         internal override string ClipboardUnreadable => "Could not read the clipboard. Try again.";
         internal override string PasteInsideEquationOrField => "Cannot paste inside an equation or a field.";
         internal override string PasteDisplayRequiresWholeParagraph => "To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph.";
+        internal override string EditorLabel => "LaTeX Editor";
+        internal override string EditorScreenTip => "Open an editor to write LaTeX and insert it as an equation at the cursor";
+        internal override string EditorWindowTitle => "LaTeX Editor";
+        internal override string EditorInsertButton => "Insert (Ctrl+Enter)";
+        internal override string EditorEmpty => "Type the LaTeX to insert.";
         internal override string MacrosLabel => "Macros";
         internal override string MacrosScreenTip => "Open the file that defines your frequently used commands";
         internal override string LabelsLabel => "Labels";

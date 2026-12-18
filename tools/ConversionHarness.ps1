@@ -124,7 +124,8 @@ function Invoke-Paste {
     $paste = $script:HarnessConvert.DeclaringType.GetMethod('Paste', [Reflection.BindingFlags]'NonPublic,Static')
     $Range.Select()
     [void][CorrectEqnHarness.DialogWatcher]::Take()
-    try { $paste.Invoke($null, [object[]]@($script:HarnessWord.psobject.BaseObject, $Text)) }
+    $script:HarnessPasteResult = $null
+    try { $script:HarnessPasteResult = $paste.Invoke($null, [object[]]@($script:HarnessWord.psobject.BaseObject, $Text)) }
     catch { return @("THROWN: " + $_.Exception.Message) }
     Start-Sleep -Milliseconds 300
     return [CorrectEqnHarness.DialogWatcher]::Take()

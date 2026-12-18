@@ -217,6 +217,7 @@
     </ProjectReference>
     <Compile Include="DebugLog.cs" />
     <Compile Include="UpdateCommand.cs" />
+    <Compile Include="LatexEditorCommand.cs" />
     <Compile Include="LatexRibbon.cs" />
     <Compile Include="EquationLabelView.cs" />
     <Compile Include="HelpCommand.cs" />

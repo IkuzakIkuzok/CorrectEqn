@@ -203,6 +203,7 @@ built add-in's registration), and uninstall the release before building again.
 |---|---|
 | `CorrectEqn.Core/LatexInput.cs` | Public types and `LatexInputReader` (delimiters, inline/display decision) |
 | `CorrectEqn.Core/LatexMathLocator.cs` | Locates delimited math around a caret, respecting escapes and non-text obstacles |
+| `CorrectEqn.Core/BraceCompletion.cs` | Brace completion rules of the LaTeX editor (escaped braces by backslash parity) |
 | `CorrectEqn.Core/LatexParser.cs` | Recursive-descent parser that produces OMML elements: state, tokens, sequences, primaries and argument readers |
 | `CorrectEqn.Core/LatexParser.Styles.cs` | Parser: style scopes (`\displaystyle` and the others) and their size boxes |
 | `CorrectEqn.Core/LatexParser.Color.cs` | Parser: `\color`, `\textcolor` and color specifications |
@@ -224,6 +225,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
 | `CorrectEqn/HelpCommand.cs` | Opens the README on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
 | `CorrectEqn/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
+| `CorrectEqn/LatexEditorCommand.cs` | LaTeX editor window with brace completion; inserts through the paste path |
 | `CorrectEqn/TrackedText.cs` | Reads text and paragraphs without left-out revisions |
 | `CorrectEqn/ConversionTarget.cs` | Finds and checks the conversion target, and checks a target for inserted content |
 | `CorrectEqn/InsertionState.cs` | Inserts content, places the caret and rolls back failed insertions |

@@ -56,9 +56,9 @@ internal static class LatexSelectionConverter
         }
     }
 
-    internal static void Paste(Word.Application application, string text) => ConvertOrPaste(application, text);
+    internal static bool Paste(Word.Application application, string text) => ConvertOrPaste(application, text);
 
-    private static void ConvertOrPaste(Word.Application application, string clipboardText)
+    private static bool ConvertOrPaste(Word.Application application, string clipboardText)
     {
         var paste = clipboardText is not null;
         var context = "";
@@ -70,7 +70,7 @@ internal static class LatexSelectionConverter
             var resolved = paste
                 ? TryResolvePasteTarget(range, out var fromCaret, out var macros)
                 : TryResolveConversionTarget(ref range, out fromCaret, out macros);
-            if (!resolved) return;
+            if (!resolved) return false;
             context = paste ? clipboardText : TrackedText.FinalText(range);
             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
             var reference = EquationReference.TryRead(context);
@@ -80,18 +80,18 @@ internal static class LatexSelectionConverter
                 {
                     DebugLog.Write(() => $"Refused: label too long: {reference.Label}");
                     Messages.ShowError(string.Format(UiStrings.Current.LabelTooLong, reference.Label));
-                    return;
+                    return false;
                 }
                 if (!range.Document.Bookmarks.Exists(name))
                 {
                     DebugLog.Write(() => $"Refused: undefined reference: {reference.Label}");
                     Messages.ShowError(string.Format(UiStrings.Current.ReferenceUndefined, reference.Label));
-                    return;
+                    return false;
                 }
                 insertion = new InsertionState(range);
                 insertion.InsertReference(application, range, name, reference.Style);
                 insertion.EndRecord(application);
-                return;
+                return true;
             }
             var paragraph = ReadEquation(range, macros, ref context);
             if (IsDisplay(paragraph))
@@ -103,14 +103,14 @@ internal static class LatexSelectionConverter
                 {
                     DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");
                     Messages.ShowError(UiStrings.Current.DisplayWithShapeAnchor);
-                    return;
+                    return false;
                 }
             }
             if (range.StoryType != Word.WdStoryType.wdMainTextStory && EquationFields.HasAutomaticNumber(paragraph))
             {
                 DebugLog.Write(() => "Refused: automatic number outside the main text");
                 Messages.ShowError(UiStrings.Current.AutomaticNumberOutsideMainText);
-                return;
+                return false;
             }
             foreach (var label in EquationLabels.Of(paragraph))
             {
@@ -120,7 +120,7 @@ internal static class LatexSelectionConverter
                 if (!range.Document.Bookmarks.Exists(name)) continue;
                 DebugLog.Write(() => $"Refused: label already used: {label}");
                 Messages.ShowError(string.Format(UiStrings.Current.LabelAlreadyUsed, label));
-                return;
+                return false;
             }
             var package = FlatOpcPackage.Create(paragraph, range.Paragraphs[1].Range.WordOpenXML);
             insertion = new InsertionState(range);
@@ -128,6 +128,7 @@ internal static class LatexSelectionConverter
             EquationFields.UpdateEquationNumbers(insertion.Document, paragraph);
             insertion.PlaceCaretAfterEquation(application, IsDisplay(paragraph));
             insertion.EndRecord(application);
+            return true;
         }
         catch (LatexConversionException exception)
         {
@@ -144,6 +145,7 @@ internal static class LatexSelectionConverter
         {
             CloseRecord(application, insertion);
         }
+        return false;
     }
 
     // A paste needs a target that can take new content (ConversionTarget.CheckInsertionTarget); the macro file is read

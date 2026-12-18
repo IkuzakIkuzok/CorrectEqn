@@ -11,15 +11,17 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
 {
     private readonly Action convert;
     private readonly Action paste;
+    private readonly Action openEditor;
     private readonly Action editMacros;
     private readonly Action showLabels;
 
     private readonly UpdateCommand updates;
 
-    internal LatexRibbon(Action convert, Action paste, Action editMacros, Action showLabels, UpdateCommand updates)
+    internal LatexRibbon(Action convert, Action paste, Action openEditor, Action editMacros, Action showLabels, UpdateCommand updates)
     {
         this.convert = convert;
         this.paste = paste;
+        this.openEditor = openEditor;
         this.editMacros = editMacros;
         this.showLabels = showLabels;
         this.updates = updates;
@@ -33,6 +35,8 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
                 screentip="{UiStrings.Current.ConvertScreenTip}" onAction="ConvertSelection" />
               <button id="PasteLatex" label="{UiStrings.Current.PasteLabel}" size="large" imageMso="Paste"
                 screentip="{UiStrings.Current.PasteScreenTip}" onAction="PasteLatex" />
+              <button id="LatexEditor" label="{UiStrings.Current.EditorLabel}" size="large" imageMso="TextBoxInsert"
+                screentip="{UiStrings.Current.EditorScreenTip}" onAction="OpenLatexEditor" />
               <button id="EditMacros" label="{UiStrings.Current.MacrosLabel}" size="normal"
                 screentip="{UiStrings.Current.MacrosScreenTip}" onAction="EditMacros" />
               <button id="ShowLabels" label="{UiStrings.Current.LabelsLabel}" size="normal" imageMso="CrossReferenceInsert"
@@ -57,6 +61,7 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
 
     public void ConvertSelection(Office.IRibbonControl control) => this.convert();
     public void PasteLatex(Office.IRibbonControl control) => this.paste();
+    public void OpenLatexEditor(Office.IRibbonControl control) => this.openEditor();
     public void EditMacros(Office.IRibbonControl control) => this.editMacros();
     public void ShowLabels(Office.IRibbonControl control) => this.showLabels();
     public void OpenHelp(Office.IRibbonControl control) => HelpCommand.Open();

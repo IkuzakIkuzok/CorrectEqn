@@ -33,6 +33,13 @@ clipboard is left as it is. Everything that can be converted from a selection ca
 cannot be inside an equation or a field. A paste is one undo step, and with Track Changes on the equation is
 recorded as an insertion.
 
+To write LaTeX with help for braces, press **Insert → LaTeX → LaTeX Editor**, write the LaTeX, and press
+**Ctrl+Enter** (or **Insert**). It is inserted as **Paste LaTeX** inserts the clipboard's text: at the cursor or in
+place of the selected text, with the same rules and checks. When it cannot be inserted, the editor stays open
+with your text. Typing `{` also types the closing `}` (around the selected text, if any), except for an escaped
+brace such as `\{`; typing `}` right before a `}` moves past it, and Backspace between `{` and `}` deletes both.
+**Esc** closes the editor without inserting.
+
 After a conversion the caret is placed where you continue writing: right after an inline equation or a reference,
 or at the start of the paragraph after a display equation (an empty paragraph is added when there is none).
 

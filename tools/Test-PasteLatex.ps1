@@ -114,6 +114,7 @@ function New-Target($doc, $id, $variant, $spec, [switch]$Typed) {
         A18 {
             $doc.Content.Text = "p1`r`rp3`rp1`r`rp3"
             $messages = @(Invoke-Paste $doc.Range(3,3) $numbered | Where-Object { $_ })
+            Check-Equal $script:HarnessPasteResult $true 'paste result'
             if ($messages.Count -or !$doc.Bookmarks.Exists('CEq_eq_cp')) { throw "Label setup failed: $messages" }
             $p = $doc.Paragraphs.Item(5).Range.Start
             return , $doc.Range($p,$p)
@@ -269,6 +270,7 @@ function Check-Reference($doc) {
     $p = $doc.Paragraphs.Last.Range.Start + 4
     $before = $doc.Content.Text
     $messages = @(Invoke-Paste $doc.Range($p,$p) '\eqref{eq:p}' | Where-Object { $_ })
+    Check-Equal $script:HarnessPasteResult $true 'paste result'
     Check-Equal ($messages -join ' | ') '' 'reference messages'
     $last = $doc.Paragraphs.Last.Range
     Check-Equal $last.Text "see (1) here`r" 'reference text'
@@ -291,6 +293,7 @@ function Test-PasteCase($id, $variant) {
         $main = $doc.Content.Text
         $before = Get-State $doc.StoryRanges.Item($type)
         $messages = @(Invoke-Paste -Range $range -Text $spec.Text | Where-Object { $_ })
+        Check-Equal $script:HarnessPasteResult (!$spec.Error) 'paste result'
         $story = $doc.StoryRanges.Item($type)
         if ($type -ne 1) { Check-Equal $doc.Content.Text $main 'main text' }
         if ($spec.Error) {
