@@ -324,13 +324,11 @@ installing the build.
 
 - Q1 (decided 2026-12-18): a caret right before or after an inline equation is accepted; the result joins that
   equation, as a conversion does, and the README says so (3.3). Decided by the human to match the existing command.
-- Q2: Modern comments. While a comment card of Word's current ("modern") comments is being edited, the selection
-  the add-in sees is in the main text (docs/WORD-BEHAVIOR.md "Stories other than the main text"; spec
-  20261212-story-support E13). For **LaTeX → Equation** this is harmless (it reports "no equation at the cursor"),
-  but a paste would insert the equation into the main text at that selection, which may be the commented text
-  itself, and replace it. The comment-story check of 3.2 step 2 cannot see this. This was not probed: the comment
-  card cannot be driven in a hidden Word. Proposed: a probe run by the human in their own Word (a script that,
-  after a countdown, logs `Selection.StoryType`, its range and text, and Word's keyboard-focus window class from
-  `GetGUIThreadInfo`, once with the caret in the document and once in a comment card), to find whether the
-  focused window tells the two apart; then either refuse the paste when the focus is not in a document pane
-  (message to be defined), or, if nothing tells them apart, document the limitation in the README.
+- Q2: Modern comments. Probed in the human's Word on 2026-12-18 (docs/WORD-BEHAVIOR.md "Stories other than the main
+  text"): while a posted comment is edited (pen button) or a reply is written, `Selection.StoryType` is
+  `wdCommentsStory`, so 3.2 step 2 refuses the paste. While a new comment is written before it is posted, `Selection`
+  is a collapsed range in the main text, so the paste would insert the equation into the main text; the focused
+  window (the document pane in every case) does not tell this apart. Under investigation: a second read-only probe
+  logs the document's comments (scope, body, Done) and the main text around the caret in that state, to find whether
+  the unposted comment is visible to the object model. Then: refuse in that state if it can be recognized, or
+  document the limitation in the README.
