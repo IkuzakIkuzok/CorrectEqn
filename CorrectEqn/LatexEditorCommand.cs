@@ -125,6 +125,7 @@ internal static class LatexEditorCommand
             this.AcceptsTab = false;
             this.WordWrap = false;
             this.ScrollBars = ScrollBars.Both;
+            this.ImeMode = ImeMode.Off;
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
