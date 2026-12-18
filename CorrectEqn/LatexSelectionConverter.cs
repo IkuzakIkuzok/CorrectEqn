@@ -67,69 +67,10 @@ internal static class LatexSelectionConverter
         {
             var range = application.Selection.Range.Duplicate;
             DebugLog.WriteConversionStart(() => $"{(paste ? "Paste" : "Convert")}: selection {range.Start}-{range.End}, story {range.StoryType}");
-            if (range.StoryType == Word.WdStoryType.wdCommentsStory)
-            {
-                DebugLog.Write(() => "Refused: comment");
-                Messages.ShowError(UiStrings.Current.ConversionInComment);
-                return;
-            }
-            // Other Word reads can close an unposted comment card.
-            bool tracking;
-            try
-            {
-                tracking = range.Document.TrackRevisions;
-            }
-            catch (COMException exception) when (exception.ErrorCode == unchecked((int)0x800A11FD))
-            {
-                DebugLog.Write(() => "Refused: Word refuses TrackRevisions (error 4605)");
-                Messages.ShowError(UiStrings.Current.ConversionUnavailable);
-                return;
-            }
-            ConversionTarget.TrimEndOfCellMark(range);
-            if (!MacroFile.TryLoad(out var macros))
-            {
-                DebugLog.Write(() => "Refused: macro file not usable");
-                return;
-            }
-            if (tracking && TrackedText.IsOriginalView(range))
-            {
-                DebugLog.Write(() => "Refused: Original view with Track Changes on");
-                Messages.ShowError(UiStrings.Current.RevisionsInOriginalView);
-                return;
-            }
-            var fromCaret = range.Start == range.End;
-            if (fromCaret && paste)
-            {
-                if (IsBlockedCaret(range))
-                {
-                    DebugLog.Write(() => "Refused: caret inside equation, field or end-of-row mark");
-                    Messages.ShowError(UiStrings.Current.PasteInsideEquationOrField);
-                    return;
-                }
-            }
-            else if (fromCaret)
-            {
-                range = ConversionTarget.FindMathAtCaret(range);
-                if (range is null)
-                {
-                    DebugLog.Write(() => "Refused: no math at the caret");
-                    Messages.ShowError(UiStrings.Current.NoMathAtCursor);
-                    return;
-                }
-            }
-            else if (!ConversionTarget.IsPlainText(range))
-            {
-                DebugLog.Write(() => "Refused: selection is not plain text");
-                Messages.ShowError(UiStrings.Current.SelectionNotPlainText);
-                return;
-            }
-            var refusal = paste && fromCaret ? null : RevisionRefusal(range);
-            if (refusal is not null)
-            {
-                DebugLog.Write(() => $"Refused: {refusal}");
-                Messages.ShowError(refusal);
-                return;
-            }
+            var resolved = paste
+                ? TryResolvePasteTarget(range, out var fromCaret, out var macros)
+                : TryResolveConversionTarget(ref range, out fromCaret, out macros);
+            if (!resolved) return;
             context = paste ? clipboardText : TrackedText.FinalText(range);
             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
             var reference = EquationReference.TryRead(context);
@@ -205,34 +146,55 @@ internal static class LatexSelectionConverter
         }
     }
 
-    private static bool IsBlockedCaret(Word.Range range)
+    // A paste needs a target that can take new content (ConversionTarget.CheckInsertionTarget); the macro file is read
+    // after it.
+    private static bool TryResolvePasteTarget(Word.Range range, out bool fromCaret, out LatexMacros macros)
     {
-        var caret = range.Start;
-        if ((bool)range.Information[Word.WdInformation.wdWithInTable] && ConversionTarget.CellAt(range, caret) is null)
-            return true;
-        var paragraph = range.Paragraphs[1].Range;
-        foreach (Word.OMath math in paragraph.OMaths)
-            if (math.Range.Start < caret && caret < math.Range.End) return true;
-        foreach (Word.Field field in paragraph.Fields)
-            if (field.Code.Start - 1 < caret && caret < field.Result.End + 1) return true;
+        macros = null;
+        var refusal = ConversionTarget.CheckInsertionTarget(range);
+        fromCaret = range.Start == range.End;
+        if (refusal is not null)
+        {
+            Messages.ShowError(refusal);
+            return false;
+        }
+        if (MacroFile.TryLoad(out macros)) return true;
+        DebugLog.Write(() => "Refused: macro file not usable");
         return false;
     }
 
-    private static string RevisionRefusal(Word.Range range)
+    // A conversion needs LaTeX: the selection, or the math around the caret.
+    private static bool TryResolveConversionTarget(ref Word.Range range, out bool fromCaret, out LatexMacros macros)
     {
-        var any = false;
-        var unsupported = false;
-        foreach (Word.Revision revision in range.Revisions)
+        macros = null;
+        var refusal = ConversionTarget.CheckSelectionStory(range, out var tracking);
+        fromCaret = range.Start == range.End;
+        if (refusal is not null)
         {
-            DebugLog.Write(() => $"Revision: {revision.Type} {revision.Range.Start}-{revision.Range.End}");
-            any = true;
-            if (revision.Type is Word.WdRevisionType.wdRevisionProperty or Word.WdRevisionType.wdRevisionParagraphProperty
-                or Word.WdRevisionType.wdRevisionStyle) continue;
-            if (!TrackedText.LeftOut(revision) && revision.Type is not Word.WdRevisionType.wdRevisionInsert
-                and not Word.WdRevisionType.wdRevisionMovedTo) unsupported = true;
+            Messages.ShowError(refusal);
+            return false;
         }
-        if (any && !range.Document.TrackRevisions) return UiStrings.Current.RevisionsWithTrackingOff;
-        return unsupported ? UiStrings.Current.RevisionsNotSupported : null;
+        if (!MacroFile.TryLoad(out macros))
+        {
+            DebugLog.Write(() => "Refused: macro file not usable");
+            return false;
+        }
+        refusal = ConversionTarget.OriginalViewRefusal(range, tracking);
+        if (refusal is null && fromCaret)
+        {
+            range = ConversionTarget.FindMathAtCaret(range);
+            if (range is null)
+            {
+                DebugLog.Write(() => "Refused: no math at the caret");
+                refusal = UiStrings.Current.NoMathAtCursor;
+            }
+            else refusal = ConversionTarget.RevisionRefusal(range);
+        }
+        else
+            refusal ??= ConversionTarget.SelectionRefusal(range);
+        if (refusal is null) return true;
+        Messages.ShowError(refusal);
+        return false;
     }
 
     private static XElement ReadEquation(Word.Range range, LatexMacros macros, ref string context)

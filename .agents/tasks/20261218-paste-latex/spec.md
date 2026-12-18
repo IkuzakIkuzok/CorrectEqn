@@ -106,7 +106,10 @@ New strings in `UiStrings` (abstract property, Japanese, English):
    `ClipboardUnreadable`. Otherwise call `Paste(application, text)`.
 
 `Paste(application, text)`. The target is `application.Selection.Range.Duplicate`. Steps 2–7 are the selection
-conversion's checks in the same order and with the same messages, applied to the target:
+conversion's checks with the same messages, applied to the target. Steps 2, 3, 5 and 6 are one call,
+`ConversionTarget.CheckInsertionTarget(range)` (returns the refusal message or null; reads only and never changes the
+document), meant for any later way of inserting at the selection too; step 4 comes after it (amended 2026-12-18 by the
+human, before release, so that the target check is one call):
 
 2. Comment story: `ConversionInComment` (as `Convert`). Then, before any other read from Word, the `TrackRevisions`
    read of `Convert`: Word error 4605 (`COMException` with `ErrorCode` `unchecked((int)0x800A11FD)`) shows
@@ -114,7 +117,7 @@ conversion's checks in the same order and with the same messages, applied to the
    an unposted comment's card (docs/WORD-BEHAVIOR.md "Stories other than the main text"). Reading the clipboard in
    step 1 reads nothing from Word.
 3. Non-empty target: `ConversionTarget.TrimEndOfCellMark`.
-4. `MacroFile.TryLoad` (macros apply as in a conversion); refusal as `Convert`.
+4. `MacroFile.TryLoad` (macros apply as in a conversion); refusal as `Convert`. Made after steps 5 and 6.
 5. Track Changes on (the value read in step 2) and Original view: `RevisionsInOriginalView`.
 6. Target checks.
    - Non-empty target: `ConversionTarget.IsPlainText`, else `SelectionNotPlainText`; then the revision refusal of

@@ -2,6 +2,7 @@ using CorrectEqn.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Xml.Linq;
 using Word = Microsoft.Office.Interop.Word;
@@ -119,6 +120,118 @@ internal static class ConversionTarget
         // At an end-of-row mark Word reports a table but no cell (Cells[1] throws).
         return (bool)point.Information[Word.WdInformation.wdWithInTable] && point.Cells.Count != 0
             ? point.Cells[1].Range : null;
+    }
+
+    // Word error 4605, "this method or property is not available because ...".
+    private const int MethodNotAvailable = unchecked((int)0x800A11FD);
+
+    // The first checks of every conversion and insertion: the selection's story, and whether Word lets the add-in work
+    // on the document (TryReadTrackRevisions). Then trims an end-of-cell mark off the range. Returns the message to refuse
+    // with, or null; reads only and never changes the document.
+    internal static string CheckSelectionStory(Word.Range range, out bool tracking)
+    {
+        tracking = false;
+        if (range.StoryType == Word.WdStoryType.wdCommentsStory)
+        {
+            DebugLog.Write(() => "Refused: comment");
+            return UiStrings.Current.ConversionInComment;
+        }
+        if (!TryReadTrackRevisions(range, out tracking))
+        {
+            DebugLog.Write(() => "Refused: Word refuses TrackRevisions (error 4605)");
+            return UiStrings.Current.ConversionUnavailable;
+        }
+        TrimEndOfCellMark(range);
+        return null;
+    }
+
+    // Reads range.Document.TrackRevisions; false when Word refuses it with error 4605.
+    //
+    // Word refuses this property with error 4605 while a comment card is selected, including a new comment that is
+    // not posted yet. In that state Selection stays in the main text (right after the commented text) and
+    // Document.Comments does not list the comment; in what we tried, nothing else told this state apart from a caret
+    // in the main text. Word gives the same error in Read Mode and in documents whose editing is restricted to filling
+    // in forms. Its message is localized, so the three are not told apart and share one refusal. In what we tried, some
+    // other reads closed the card of an unposted comment, so nothing but the selection's range, story and document is
+    // read before this. Probes: docs/WORD-BEHAVIOR.md, "Stories other than the main text".
+    internal static bool TryReadTrackRevisions(Word.Range range, out bool tracking)
+    {
+        try
+        {
+            tracking = range.Document.TrackRevisions;
+            return true;
+        }
+        catch (COMException exception) when (exception.ErrorCode == MethodNotAvailable)
+        {
+            tracking = false;
+            return false;
+        }
+    }
+
+    // With Track Changes on, the Original view hides what the add-in would insert.
+    internal static string OriginalViewRefusal(Word.Range range, bool tracking)
+    {
+        if (!tracking || !TrackedText.IsOriginalView(range)) return null;
+        DebugLog.Write(() => "Refused: Original view with Track Changes on");
+        return UiStrings.Current.RevisionsInOriginalView;
+    }
+
+    // Checks that new content can be inserted at the selection, in place of the selected text or at the caret: a
+    // paste, or any other way of inserting. Trims an end-of-cell mark off the range, as a conversion does. Returns the
+    // message to refuse with, or null; reads only and never changes the document.
+    internal static string CheckInsertionTarget(Word.Range range)
+    {
+        var refusal = CheckSelectionStory(range, out var tracking) ?? OriginalViewRefusal(range, tracking);
+        if (refusal is not null || range.Start != range.End) return refusal ?? SelectionRefusal(range);
+        if (!IsBlockedCaret(range)) return null;
+        DebugLog.Write(() => "Refused: caret inside equation, field or end-of-row mark");
+        return UiStrings.Current.PasteInsideEquationOrField;
+    }
+
+    // A non-empty selection to convert or replace: plain text, with no tracked revisions the add-in cannot keep.
+    internal static string SelectionRefusal(Word.Range range)
+    {
+        if (!IsPlainText(range))
+        {
+            DebugLog.Write(() => "Refused: selection is not plain text");
+            return UiStrings.Current.SelectionNotPlainText;
+        }
+        return RevisionRefusal(range);
+    }
+
+    // A caret inside an equation or a field, or at a table's end-of-row mark, cannot take new content. A collapsed
+    // Range.Fields is empty inside a field result, so the fields are taken from the paragraph.
+    private static bool IsBlockedCaret(Word.Range range)
+    {
+        var caret = range.Start;
+        if ((bool)range.Information[Word.WdInformation.wdWithInTable] && CellAt(range, caret) is null)
+            return true;
+        var paragraph = range.Paragraphs[1].Range;
+        foreach (Word.OMath math in paragraph.OMaths)
+            if (math.Range.Start < caret && caret < math.Range.End) return true;
+        foreach (Word.Field field in paragraph.Fields)
+            if (field.Code.Start - 1 < caret && caret < field.Result.End + 1) return true;
+        return false;
+    }
+
+    // Tracked revisions in the LaTeX: kept only while Track Changes is on, and only insertions and deletions.
+    internal static string RevisionRefusal(Word.Range range)
+    {
+        var any = false;
+        var unsupported = false;
+        foreach (Word.Revision revision in range.Revisions)
+        {
+            DebugLog.Write(() => $"Revision: {revision.Type} {revision.Range.Start}-{revision.Range.End}");
+            any = true;
+            if (revision.Type is Word.WdRevisionType.wdRevisionProperty or Word.WdRevisionType.wdRevisionParagraphProperty
+                or Word.WdRevisionType.wdRevisionStyle) continue;
+            if (!TrackedText.LeftOut(revision) && revision.Type is not Word.WdRevisionType.wdRevisionInsert
+                and not Word.WdRevisionType.wdRevisionMovedTo) unsupported = true;
+        }
+        var refusal = any && !range.Document.TrackRevisions ? UiStrings.Current.RevisionsWithTrackingOff
+            : unsupported ? UiStrings.Current.RevisionsNotSupported : null;
+        if (refusal is not null) DebugLog.Write(() => $"Refused: {refusal}");
+        return refusal;
     }
 
     internal static void TrimEndOfCellMark(Word.Range range)

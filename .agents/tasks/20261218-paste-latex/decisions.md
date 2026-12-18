@@ -3,3 +3,4 @@
 - [Codex] Caret checks against the caret paragraph's equations and fields and the table cell at the caret (IsBlockedCaret).
 - [Codex] Test-PasteLatex.ps1: one case table with separate setup, conversion comparison, undo and save checks.
 - [Claude] The paste error context is the LaTeX body, as for a conversion (3.2 step 7 "as ReadEquation"), not the whole clipboard text with an estimated offset; A14/A15 expectations follow it.
+- [Claude] The insertion-target check is ConversionTarget.CheckInsertionTarget(range) without an out tracking value: nothing after the checks needs it.

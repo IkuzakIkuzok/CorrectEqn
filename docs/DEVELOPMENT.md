@@ -225,7 +225,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/HelpCommand.cs` | Opens the README on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
 | `CorrectEqn/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
 | `CorrectEqn/TrackedText.cs` | Reads text and paragraphs without left-out revisions |
-| `CorrectEqn/ConversionTarget.cs` | Finds and checks the conversion target |
+| `CorrectEqn/ConversionTarget.cs` | Finds and checks the conversion target, and checks a target for inserted content |
 | `CorrectEqn/InsertionState.cs` | Inserts content, places the caret and rolls back failed insertions |
 | `CorrectEqn/EquationFields.cs` | Identifies and updates equation fields and builds reference codes |
 | `CorrectEqn/LatexErrorText.cs` | Formats conversion errors and asks about approximations |
