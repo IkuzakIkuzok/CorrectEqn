@@ -15,7 +15,8 @@ public partial class ThisAddIn
 
     protected override Office.IRibbonExtensibility CreateRibbonExtensibilityObject()
     {
-        return new LatexRibbon(() => LatexSelectionConverter.Convert(this.Application), MacroFile.Edit,
+        return new LatexRibbon(() => LatexSelectionConverter.Convert(this.Application),
+            () => LatexSelectionConverter.PasteClipboard(this.Application), MacroFile.Edit,
             () => EquationLabelView.Show(this.Application), this.updates);
     }
 

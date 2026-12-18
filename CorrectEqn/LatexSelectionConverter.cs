@@ -1,6 +1,8 @@
 using CorrectEqn.Core;
 using System;
 using System.Runtime.InteropServices;
+using System.Threading;
+using System.Windows.Forms;
 using System.Xml.Linq;
 using Word = Microsoft.Office.Interop.Word;
 
@@ -8,14 +10,67 @@ namespace CorrectEqn;
 
 internal static class LatexSelectionConverter
 {
-    internal static void Convert(Word.Application application)
+    internal static void Convert(Word.Application application) => ConvertOrPaste(application, null);
+
+    internal static void PasteClipboard(Word.Application application)
     {
+        string text;
+        try
+        {
+            text = ReadClipboard();
+        }
+        catch (ExternalException exception)
+        {
+            DebugLog.Exception(exception);
+            DebugLog.Write(() => "Refused: clipboard unreadable");
+            Messages.ShowError(UiStrings.Current.ClipboardUnreadable);
+            return;
+        }
+        catch (Exception exception)
+        {
+            DebugLog.Exception(exception);
+            Messages.ShowError(Messages.Unexpected(exception));
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            DebugLog.Write(() => "Refused: no clipboard text");
+            Messages.ShowError(UiStrings.Current.NoClipboardText);
+            return;
+        }
+        Paste(application, text);
+    }
+
+    private static string ReadClipboard()
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                return Clipboard.ContainsText(TextDataFormat.UnicodeText) ? Clipboard.GetText(TextDataFormat.UnicodeText) : "";
+            }
+            catch (ExternalException) when (attempt < 4)
+            {
+                Thread.Sleep(75);
+            }
+        }
+    }
+
+    internal static void Paste(Word.Application application, string text) => ConvertOrPaste(application, text);
+
+    private static void ConvertOrPaste(Word.Application application, string clipboardText)
+    {
+        var paste = clipboardText is not null;
         var context = "";
+        var bodyOffset = 0;
         InsertionState insertion = null;
         try
         {
             var range = application.Selection.Range.Duplicate;
-            DebugLog.WriteConversionStart(() => $"Convert: selection {range.Start}-{range.End}, story {range.StoryType}");
+            if (paste)
+                DebugLog.WriteConversionStart(() => "Paste: clipboard text");
+            else
+                DebugLog.WriteConversionStart(() => $"Convert: selection {range.Start}-{range.End}, story {range.StoryType}");
             if (range.StoryType == Word.WdStoryType.wdCommentsStory)
             {
                 DebugLog.Write(() => "Refused: comment");
@@ -47,7 +102,16 @@ internal static class LatexSelectionConverter
                 return;
             }
             var fromCaret = range.Start == range.End;
-            if (fromCaret)
+            if (fromCaret && paste)
+            {
+                if (IsBlockedCaret(range))
+                {
+                    DebugLog.Write(() => "Refused: caret inside equation, field or end-of-row mark");
+                    Messages.ShowError(UiStrings.Current.PasteInsideEquationOrField);
+                    return;
+                }
+            }
+            else if (fromCaret)
             {
                 range = ConversionTarget.FindMathAtCaret(range);
                 if (range is null)
@@ -63,13 +127,14 @@ internal static class LatexSelectionConverter
                 Messages.ShowError(UiStrings.Current.SelectionNotPlainText);
                 return;
             }
-            var refusal = RevisionRefusal(range);
+            var refusal = paste && fromCaret ? null : RevisionRefusal(range);
             if (refusal is not null)
             {
+                DebugLog.Write(() => $"Refused: {refusal}");
                 Messages.ShowError(refusal);
                 return;
             }
-            context = TrackedText.FinalText(range);
+            context = paste ? Normalize(clipboardText) : TrackedText.FinalText(range);
             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
             var reference = EquationReference.TryRead(context);
             if (reference is not null)
@@ -91,10 +156,12 @@ internal static class LatexSelectionConverter
                 insertion.EndRecord(application);
                 return;
             }
-            var paragraph = ReadEquation(range, macros, ref context);
+            var paragraph = ReadEquation(range, macros, paste, ref context, ref bodyOffset);
             if (IsDisplay(paragraph))
             {
                 var paragraphs = TrackedText.FinalParagraphs(range);
+                if (paste && fromCaret)
+                    range.SetRange(paragraphs.Start, paragraphs.End - 1);
                 if (paragraphs.ShapeRange.Count != 0)
                 {
                     DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");
@@ -128,7 +195,8 @@ internal static class LatexSelectionConverter
         catch (LatexConversionException exception)
         {
             DebugLog.Exception(exception);
-            Messages.ShowError(LatexErrorText.Describe(exception, context));
+            DebugLog.Write(() => $"Refused: {exception.Kind}");
+            Messages.ShowError(LatexErrorText.Describe(exception, context, paste, bodyOffset));
         }
         catch (Exception exception)
         {
@@ -139,6 +207,19 @@ internal static class LatexSelectionConverter
         {
             CloseRecord(application, insertion);
         }
+    }
+
+    private static bool IsBlockedCaret(Word.Range range)
+    {
+        var caret = range.Start;
+        if ((bool)range.Information[Word.WdInformation.wdWithInTable] && ConversionTarget.CellAt(range, caret) is null)
+            return true;
+        var paragraph = range.Paragraphs[1].Range;
+        foreach (Word.OMath math in paragraph.OMaths)
+            if (math.Range.Start < caret && caret < math.Range.End) return true;
+        foreach (Word.Field field in paragraph.Fields)
+            if (field.Code.Start - 1 < caret && caret < field.Result.End + 1) return true;
+        return false;
     }
 
     private static string RevisionRefusal(Word.Range range)
@@ -158,11 +239,21 @@ internal static class LatexSelectionConverter
         return unsupported ? UiStrings.Current.RevisionsNotSupported : null;
     }
 
-    private static XElement ReadEquation(Word.Range range, LatexMacros macros, ref string context)
+    private static string Normalize(string text) => text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
+
+    private static XElement ReadEquation(Word.Range range, LatexMacros macros, bool paste, ref string context, ref int bodyOffset)
     {
-        context = context.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
+        if (!paste) context = Normalize(context);
         var input = LatexInputReader.Read(context, ConversionTarget.CoversWholeParagraphs(range));
-        context = input.Body;
+        // Converter positions are relative to Body. Keep the clipboard's surrounding text in paste errors.
+        if (paste)
+        {
+            // The reader trims whitespace and removes equal lengths from each end of the trimmed input.
+            var trimmed = context.TrimStart();
+            bodyOffset = context.Length - trimmed.Length + (trimmed.TrimEnd().Length - input.Body.Length) / 2;
+        }
+        else
+            context = input.Body;
         DebugLog.Write(() => $"ReadEquation: mode {input.Mode}");
         try
         {

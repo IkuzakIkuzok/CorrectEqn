@@ -10,14 +10,16 @@ namespace CorrectEqn;
 public sealed class LatexRibbon : Office.IRibbonExtensibility
 {
     private readonly Action convert;
+    private readonly Action paste;
     private readonly Action editMacros;
     private readonly Action showLabels;
 
     private readonly UpdateCommand updates;
 
-    internal LatexRibbon(Action convert, Action editMacros, Action showLabels, UpdateCommand updates)
+    internal LatexRibbon(Action convert, Action paste, Action editMacros, Action showLabels, UpdateCommand updates)
     {
         this.convert = convert;
+        this.paste = paste;
         this.editMacros = editMacros;
         this.showLabels = showLabels;
         this.updates = updates;
@@ -29,6 +31,8 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
             <group id="LatexGroup" label="LaTeX" insertAfterMso="GroupInsertSymbols">
               <button id="ConvertLatex" label="{UiStrings.Current.ConvertLabel}" size="large" imageMso="EquationInsertNew"
                 screentip="{UiStrings.Current.ConvertScreenTip}" onAction="ConvertSelection" />
+              <button id="PasteLatex" label="{UiStrings.Current.PasteLabel}" size="large" imageMso="Paste"
+                screentip="{UiStrings.Current.PasteScreenTip}" onAction="PasteLatex" />
               <button id="EditMacros" label="{UiStrings.Current.MacrosLabel}" size="normal"
                 screentip="{UiStrings.Current.MacrosScreenTip}" onAction="EditMacros" />
               <button id="ShowLabels" label="{UiStrings.Current.LabelsLabel}" size="normal" imageMso="CrossReferenceInsert"
@@ -52,6 +56,7 @@ public sealed class LatexRibbon : Office.IRibbonExtensibility
     public void SetCheckAtStartup(Office.IRibbonControl control, bool pressed) => this.updates.SetCheckAtStartup(pressed);
 
     public void ConvertSelection(Office.IRibbonControl control) => this.convert();
+    public void PasteLatex(Office.IRibbonControl control) => this.paste();
     public void EditMacros(Office.IRibbonControl control) => this.editMacros();
     public void ShowLabels(Office.IRibbonControl control) => this.showLabels();
     public void OpenHelp(Office.IRibbonControl control) => HelpCommand.Open();

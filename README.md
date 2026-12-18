@@ -25,6 +25,14 @@ Automatic equation numbers are available only in the main text; use `\tag{…}` 
 With nothing selected, the math around the cursor (`$…$`, `$$…$$`, `\(…\)`, or `\[…\]`) is converted when the cursor
 is inside or right after it.
 
+To insert LaTeX written elsewhere, copy it and press **Insert → LaTeX → Paste LaTeX**. The LaTeX on the clipboard
+is converted and inserted at the cursor, or replaces the selected text. It is read as plain text, and the
+clipboard is left as it is. Everything that can be converted from a selection can be pasted, including
+`\ref{…}` / `\eqref{…}`, where conversion is possible, with the same rules for inline and display equations
+(below): a display equation needs the cursor in an empty paragraph or the whole paragraph selected. The cursor
+cannot be inside an equation or a field. A paste is one undo step, and with Track Changes on the equation is
+recorded as an insertion.
+
 After a conversion the caret is placed where you continue writing: right after an inline equation or a reference,
 or at the start of the paragraph after a display equation (an empty paragraph is added when there is none).
 
@@ -51,6 +59,12 @@ changes. While Track Changes is on, nothing is converted in the Original view, w
 | `\begin{equation}…\end{equation}` (also `equation*`, `align`, `align*`, `gather`, `gather*`) | Display equation |
 | No delimiters, whole paragraph selected | Display equation |
 | No delimiters, part of a paragraph selected | Inline equation |
+
+When pasting, a cursor in an empty paragraph counts as the whole paragraph selected.
+
+An inline equation converted or pasted right next to another equation, with nothing between them, joins it:
+Word makes the two one equation. Word also joins two equations when the text between them is deleted later. Leave
+a space or other text between equations that should stay separate.
 
 A display equation occupies its own paragraph, so it must be converted by selecting the whole paragraph (or
 paragraphs). The paragraph's style and formatting are kept.

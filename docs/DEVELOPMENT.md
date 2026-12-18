@@ -96,6 +96,7 @@ powershell -ExecutionPolicy Bypass -File tools/Test-TrackedRevisions.ps1 -Config
 powershell -ExecutionPolicy Bypass -File tools/Test-LabelAddition.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-SidesetDialog.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-CaretShapeAnchors.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/Test-PasteLatex.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-UnavailableDocuments.ps1 -Configuration Release
 ```
 
@@ -222,7 +223,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/LatexRibbon.cs` | Ribbon XML and control callbacks |
 | `CorrectEqn/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
 | `CorrectEqn/HelpCommand.cs` | Opens the README on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
-| `CorrectEqn/LatexSelectionConverter.cs` | Coordinates conversion, refusal checks and undo records |
+| `CorrectEqn/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
 | `CorrectEqn/TrackedText.cs` | Reads text and paragraphs without left-out revisions |
 | `CorrectEqn/ConversionTarget.cs` | Finds and checks the conversion target |
 | `CorrectEqn/InsertionState.cs` | Inserts content, places the caret and rolls back failed insertions |
@@ -238,6 +239,7 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/Test-TrackedRevisions.ps1` | Checks conversions with tracked changes across markup views (see Story conversion checks) |
 | `tools/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |
 | `tools/Test-SidesetDialog.ps1` | Checks the sideset approximation dialog (see Story conversion checks) |
+| `tools/Test-PasteLatex.ps1` | Checks pasting LaTeX at the cursor or over a selection (see Story conversion checks) |
 | `tools/Test-CaretShapeAnchors.ps1` | Checks conversions next to text box anchors (see Story conversion checks) |
 | `tools/Test-UnavailableDocuments.ps1` | Checks that conversion is refused in Read Mode and in documents restricted to filling in forms (see Story conversion checks) |
 | `tools/Invoke-OmmlProbe.ps1`, `tools/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |

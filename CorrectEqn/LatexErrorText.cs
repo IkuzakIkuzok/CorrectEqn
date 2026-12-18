@@ -25,7 +25,7 @@ internal static class LatexErrorText
         return Messages.Ask(message);
     }
 
-    internal static string Describe(LatexConversionException exception, string source)
+    internal static string Describe(LatexConversionException exception, string source, bool paste, int bodyOffset)
     {
         var message = exception.Kind switch
         {
@@ -42,12 +42,12 @@ internal static class LatexErrorText
             LatexErrorKind.InvalidDelimiter => UiStrings.Current.InvalidDelimiter,
             LatexErrorKind.DoubleScript => UiStrings.Current.DoubleScript,
             LatexErrorKind.MisplacedToken => UiStrings.Current.MisplacedToken,
-            LatexErrorKind.DisplayRequiresWholeParagraph => UiStrings.Current.DisplayRequiresWholeParagraph,
+            LatexErrorKind.DisplayRequiresWholeParagraph => paste ? UiStrings.Current.PasteDisplayRequiresWholeParagraph : UiStrings.Current.DisplayRequiresWholeParagraph,
             LatexErrorKind.MacroExpansionLimit => UiStrings.Current.MacroExpansionLimit,
             LatexErrorKind.NestingLimit => UiStrings.Current.NestingLimit,
             _ => exception.Message,
         };
-        return message + "\n" + ErrorContext(source, exception.Position);
+        return message + "\n" + ErrorContext(source, bodyOffset + exception.Position);
     }
 
     internal static string ErrorContext(string source, int errorPosition)

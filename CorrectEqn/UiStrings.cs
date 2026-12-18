@@ -27,6 +27,12 @@ internal abstract class UiStrings
 
     internal abstract string ConvertLabel { get; }
     internal abstract string ConvertScreenTip { get; }
+    internal abstract string PasteLabel { get; }
+    internal abstract string PasteScreenTip { get; }
+    internal abstract string NoClipboardText { get; }
+    internal abstract string ClipboardUnreadable { get; }
+    internal abstract string PasteInsideEquationOrField { get; }
+    internal abstract string PasteDisplayRequiresWholeParagraph { get; }
     internal abstract string MacrosLabel { get; }
     internal abstract string MacrosScreenTip { get; }
     internal abstract string LabelsLabel { get; }
@@ -142,6 +148,12 @@ internal abstract class UiStrings
         internal override string HelpCannotOpen => "ブラウザーで README を開けませんでした。";
         internal override string ConvertLabel => "LaTeX → 数式";
         internal override string ConvertScreenTip => "選択した LaTeX を Word の数式に変換します";
+        internal override string PasteLabel => "LaTeX を貼り付け";
+        internal override string PasteScreenTip => "クリップボードの LaTeX を Word の数式に変換して貼り付けます";
+        internal override string NoClipboardText => "クリップボードに貼り付けられるテキストがありません。";
+        internal override string ClipboardUnreadable => "クリップボードを読み取れませんでした。もう一度試してください。";
+        internal override string PasteInsideEquationOrField => "数式やフィールドの中には貼り付けられません。";
+        internal override string PasteDisplayRequiresWholeParagraph => "別行立て数式は、空の段落にカーソルを置くか段落全体を選択してから貼り付けてください。";
         internal override string MacrosLabel => "マクロ定義";
         internal override string MacrosScreenTip => "よく使うコマンドを定義するファイルを開きます";
         internal override string LabelsLabel => "ラベル";
@@ -237,6 +249,12 @@ internal abstract class UiStrings
         internal override string HelpCannotOpen => "Could not open the README in your browser.";
         internal override string ConvertLabel => "LaTeX → Equation";
         internal override string ConvertScreenTip => "Convert the selected LaTeX to a Word equation";
+        internal override string PasteLabel => "Paste LaTeX";
+        internal override string PasteScreenTip => "Paste the LaTeX on the clipboard as a Word equation";
+        internal override string NoClipboardText => "The clipboard holds no text to paste.";
+        internal override string ClipboardUnreadable => "Could not read the clipboard. Try again.";
+        internal override string PasteInsideEquationOrField => "Cannot paste inside an equation or a field.";
+        internal override string PasteDisplayRequiresWholeParagraph => "To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph.";
         internal override string MacrosLabel => "Macros";
         internal override string MacrosScreenTip => "Open the file that defines your frequently used commands";
         internal override string LabelsLabel => "Labels";

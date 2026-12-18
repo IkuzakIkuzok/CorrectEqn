@@ -119,6 +119,17 @@ function Invoke-Conversion {
     return [CorrectEqnHarness.DialogWatcher]::Take()
 }
 
+function Invoke-Paste {
+    param([Parameter(Mandatory = $true)]$Range, [Parameter(Mandatory = $true)][AllowEmptyString()][string]$Text)
+    $paste = $script:HarnessConvert.DeclaringType.GetMethod('Paste', [Reflection.BindingFlags]'NonPublic,Static')
+    $Range.Select()
+    [void][CorrectEqnHarness.DialogWatcher]::Take()
+    try { $paste.Invoke($null, [object[]]@($script:HarnessWord.psobject.BaseObject, $Text)) }
+    catch { return @("THROWN: " + $_.Exception.Message) }
+    Start-Sleep -Milliseconds 300
+    return [CorrectEqnHarness.DialogWatcher]::Take()
+}
+
 function Stop-ConversionHarness {
     [CorrectEqnHarness.DialogWatcher]::Stop()
     if ($script:HarnessWord) {
