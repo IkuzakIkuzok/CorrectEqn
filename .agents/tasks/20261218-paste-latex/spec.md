@@ -28,7 +28,8 @@ and converting it.
   a paste-specific one: comments, Original view with Track Changes on, selections that are not plain text, tracked
   revisions in the selection, display math in a paragraph with a shape anchor, automatic numbers outside the main
   text, labels already used, undefined or too long references, conversion errors, declined approximations.
-- R6: A caret inside an equation or inside a field is refused (3.2; the caret next to an equation: see 9).
+- R6: A caret inside an equation or inside a field is refused (3.2). A caret right before or after an equation is
+  accepted, and the pasted inline math joins that equation, as a conversion of LaTeX typed there does.
 - R7: The clipboard is read as plain text only, and never written or cleared. No text (or only whitespace) is
   refused with a message.
 - R8: On any refusal or error the document is unchanged. A successful paste is one undo step, named like a
@@ -82,7 +83,6 @@ New strings in `UiStrings` (abstract property, Japanese, English):
 | `PasteInsideEquationOrField` | `数式やフィールドの中には貼り付けられません。` | `Cannot paste inside an equation or a field.` |
 | `PasteDisplayRequiresWholeParagraph` | `別行立て数式は、空の段落にカーソルを置くか段落全体を選択してから貼り付けてください。` | `To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph.` |
 
-(`PasteInsideEquationOrField` changes with the answer to 9.)
 
 ### 3.2 Behavioral contract
 
@@ -104,7 +104,8 @@ conversion's checks in the same order and with the same messages, applied to the
    - Non-empty target: `ConversionTarget.IsPlainText`, else `SelectionNotPlainText`; then the revision refusal of
      `Convert` (`RevisionsWithTrackingOff` / `RevisionsNotSupported`).
    - Caret (collapsed target): refused with `PasteInsideEquationOrField` when the caret is inside an equation
-     (an `OMath` of the caret's paragraph with `Start < caret < End`; the boundaries: see 9), inside a field (a field
+     (an `OMath` of the caret's paragraph with `Start < caret < End`; at `Start` or `End` the paste goes ahead and
+     Word joins the result into that equation, as for a conversion), inside a field (a field
      of the caret's paragraph with `Code.Start - 1 < caret < Result.End + 1`, as `IsPlainText` delimits fields), or
      at a table's end-of-row mark (`ConversionTarget.CellAt` returns null while `wdWithInTable` is true). A collapsed
      `Range.Fields` is empty inside a field result (docs/WORD-BEHAVIOR.md "Inserting at a caret"), so the fields
@@ -194,7 +195,13 @@ Other contract points:
   In "Inline and display equations", after the table, a new paragraph:
   EN: `When pasting, a cursor in an empty paragraph counts as the whole paragraph selected.`
   JA: `貼り付けでは、空の段落に置いたカーソルは段落全体の選択と同じに扱います。`
-  (Both READMEs: the sentence about the cursor next to an equation follows the answer to 9.)
+  In "Inline and display equations", after that paragraph, another new paragraph:
+  EN: `An inline equation converted or pasted right next to another equation, with nothing between them, joins it:
+  Word makes the two one equation. Word also joins two equations when the text between them is deleted later. Leave
+  a space or other text between equations that should stay separate.`
+  JA: `ほかの数式のすぐ前後に、間に何もない状態でインライン数式を変換または貼り付けると、Word が二つを一つの数式に
+  まとめます。後から間の文字を削除した場合も、Word は二つの数式をまとめます。別々にしておきたい数式の間には、空白
+  などの文字を入れてください。`
 
 ## 4. Constraints
 
@@ -268,7 +275,7 @@ count and selection start/end.
 | A10 | `see $x+y$ end` converted first, caret strictly inside the equation (`OMath.Range.Start + 1`), text `$z$` | Refused: `PasteInsideEquationOrField`; one `OMath` with its text unchanged | R6 | Automated |
 | A11 | `a ` + field `QUOTE "xyz"` + ` b`, caret inside the result (`Result.Start + 1`), text `$z$` | Refused: `PasteInsideEquationOrField` | R6 | Automated |
 | A12 | Caret at the end-of-row mark of a 1×2 table, text `$z$` | Refused: `PasteInsideEquationOrField`; table unchanged | R6 | Automated |
-| A13 | Caret right after / right before an equation converted from `see $x$ end` | Per the answer to 9 | R6 | Automated |
+| A13 | Caret right after, then right before, an equation converted from `see $x$ end` (also at the caret the conversion left), text `$y$` | One `OMath` holding both contents (joined); same as conversion of `see $x$$y$ end` / `see $y$$x$ end` with the new LaTeX selected | R6 | Automated |
 | A14 | `ab |cd`, text `$\foo$` | Refused: the `UnsupportedCommand` message for `\foo`; the error context is built from the clipboard text, with the marker (`⟨here⟩`, JA as in the string table) right before `\foo` | R5, R8 | Automated |
 | A15 | `ab |cd`, text `$a\shortmid b$` (the harness answers No to the approximation question) | The approximation question shown, then refused; document unchanged | R5 | Automated |
 | A16 | `p1¶|¶p3`, text `\begin{equation}`CRLF`a=1\label{eq:p}`CRLF`\end{equation}`; then `see | here` in a new last paragraph, text `\eqref{eq:p}` | First: display with number `(1)` (a `SEQ Equation` field with result `1`). Second: `see (1) here` with one REF field `REF CEq_eq_cp \h \* CHARFORMAT`, caret right after `)` | R1, R5 | Automated |
@@ -315,16 +322,8 @@ installing the build.
 
 ## 9. Open questions
 
-- Q1: A caret right after or right before an existing inline equation (including where the caret is left after
-  converting or pasting one). Word's `InsertXML` there joins the pasted math into that equation (one `OMath` with
-  both contents); converting LaTeX typed at that place joins them in the same way (docs/WORD-BEHAVIOR.md "Inserting
-  at a caret").
-  - A: Allow it; the result joins the equation, as a conversion does.
-  - B (recommended): Refuse it with the same message as inside an equation, reworded to
-    `数式の中や数式のすぐ前後、フィールドの中には貼り付けられません。` /
-    `Cannot paste inside or right next to an equation, or inside a field.` The user types a space first. Rationale:
-    with a paste the user never saw adjacent LaTeX, so silently merging into an existing equation is unexpected;
-    after an inline paste the caret is exactly at this position, so a second paste without a space would merge.
+- Q1 (decided 2026-12-18): a caret right before or after an inline equation is accepted; the result joins that
+  equation, as a conversion does, and the README says so (3.3). Decided by the human to match the existing command.
 - Q2: Modern comments. While a comment card of Word's current ("modern") comments is being edited, the selection
   the add-in sees is in the main text (docs/WORD-BEHAVIOR.md "Stories other than the main text"; spec
   20261212-story-support E13). For **LaTeX → Equation** this is harmless (it reports "no equation at the cursor"),
