@@ -143,7 +143,7 @@ internal static class EquationLabelView
         try
         {
             var equations = application.Selection.Range.OMaths;
-            var owner = new WordWindow(new IntPtr(application.ActiveWindow.Hwnd));
+            var owner = WordDialog.OwnerOf(application);
             if (equations.Count == 0)
             {
                 Messages.Show(owner, UiStrings.Current.NoEquationAtCursor, UiStrings.Current.LabelsWindowTitle,
@@ -161,18 +161,13 @@ internal static class EquationLabelView
             }
 
             using var window = new LabelsWindow(application, rows);
-            window.ShowDialog(owner);
+            WordDialog.Show(application, window);
         }
         catch (Exception exception)
         {
             DebugLog.Exception(exception);
             Messages.ShowError(Messages.Unexpected(exception));
         }
-    }
-
-    private sealed class WordWindow(IntPtr handle) : IWin32Window
-    {
-        public IntPtr Handle { get; } = handle;
     }
 
     private sealed class LabelsWindow : Form

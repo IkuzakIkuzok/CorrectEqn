@@ -20,21 +20,15 @@ internal static class LatexEditorCommand
                 return;
             }
             DebugLog.Write(() => "Editor: opened");
-            var owner = new WordWindow(new IntPtr(application.ActiveWindow.Hwnd));
             using var font = new Font("Consolas", 11);
             using var window = new EditorWindow(application, font);
-            window.ShowDialog(owner);
+            WordDialog.Show(application, window);
         }
         catch (Exception exception)
         {
             DebugLog.Exception(exception);
             Messages.ShowError(Messages.Unexpected(exception));
         }
-    }
-
-    private sealed class WordWindow(IntPtr handle) : IWin32Window
-    {
-        public IntPtr Handle { get; } = handle;
     }
 
     private sealed class EditorWindow : Form
