@@ -4,7 +4,7 @@ Logs where Word's keyboard focus is while a CorrectEqn window opens and closes, 
 Optionally applies one way of returning the focus to the document right after the window closes.
 
 .DESCRIPTION
-Reads the focus of Word's UI thread with GetGUIThreadInfo, so the terminal that runs the script can stay in the
+Waits up to -Seconds for a Word window, then reads the focus of Word's UI thread with GetGUIThreadInfo, so the terminal that runs the script can stay in the
 background. Prints one line each time the foreground window or the focused window changes: time, the class names of
 both (with the focused window's parent chain), and the event.
 
@@ -82,15 +82,25 @@ public static class FocusProbe
 }
 '@
 
-$word = [Runtime.InteropServices.Marshal]::GetActiveObject('Word.Application')
-$wordWindow = [IntPtr]$word.ActiveWindow.Hwnd
+$deadline = (Get-Date).AddSeconds($Seconds)
+$word = $null
+$wordWindow = [IntPtr]::Zero
+while ($wordWindow -eq [IntPtr]::Zero) {
+    try {
+        $word = [Runtime.InteropServices.Marshal]::GetActiveObject('Word.Application')
+        if ($word.Windows.Count -gt 0) { $wordWindow = [IntPtr]$word.ActiveWindow.Hwnd }
+    } catch { }
+    if ($wordWindow -eq [IntPtr]::Zero) {
+        if ((Get-Date) -ge $deadline) { "{0:HH:mm:ss.fff} end: no Word window" -f (Get-Date); return }
+        Start-Sleep -Seconds 1
+    }
+}
 $wordProcess = [uint32]0
 $thread = [FocusProbe]::GetWindowThreadProcessId($wordWindow, [ref]$wordProcess)
 "{0:HH:mm:ss.fff} start: Word window {1} ({2}), process {3}, thread {4}, candidate {5}, {6} s" -f (Get-Date), $wordWindow, [FocusProbe]::ClassOf($wordWindow), $wordProcess, $thread, $Candidate, $Seconds
 
 $last = ''
 $dialogOpen = $false
-$deadline = (Get-Date).AddSeconds($Seconds)
 while ((Get-Date) -lt $deadline) {
     $foreground = [FocusProbe]::GetForegroundWindow()
     $foregroundProcess = [uint32]0
