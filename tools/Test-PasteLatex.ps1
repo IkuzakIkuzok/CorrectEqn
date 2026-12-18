@@ -33,8 +33,8 @@ $cases = [ordered]@{
     A11 = @{ Text = '$z$'; Error = $inside }
     A12 = @{ Text = '$z$'; Error = $inside }
     A13 = @{ Text = '$y$'; Compare = 1; Variants = 'After','Before','LeftByConversion' }
-    A14 = @{ At = 'ab |cd'; Text = '$\foo$'; Error = 'Unsupported command: \foo / $' + $marker + '\foo$' }
-    A15 = @{ At = 'ab |cd'; Text = '$a\shortmid b$'; Error = 'Unsupported command: \shortmid / $a' + $marker + '\shortmid b$' }
+    A14 = @{ At = 'ab |cd'; Text = '$\foo$'; Error = 'Unsupported command: \foo / ' + $marker + '\foo' }
+    A15 = @{ At = 'ab |cd'; Text = '$a\shortmid b$'; Error = 'Unsupported command: \shortmid / a' + $marker + '\shortmid b' }
     A16 = @{ At = $middle; Text = $numbered; Display = 1 }
     A17 = @{ At = 'see | here'; Text = '\eqref{eq:none}'; Error = 'Label not found: eq:none' }
     A18 = @{ Text = '\[ y \tag{B}\label{eq:p} \]'; Error = 'Label already used: eq:p' }
@@ -307,7 +307,7 @@ function Test-PasteCase($id, $variant) {
             [void]$doc.Redo(1)
             if ($id -eq 'A16') { Check-Reference $doc }
             else {
-                $path = Join-Path $env:TEMP "CorrectEqn-$([guid]::NewGuid()).docx"
+                $path = [string](Join-Path $env:TEMP "CorrectEqn-$([guid]::NewGuid()).docx")
                 $doc.SaveAs2([ref]$path, [ref]16)
                 $doc.Close([ref]0)
                 $doc = $null

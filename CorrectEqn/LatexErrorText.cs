@@ -25,7 +25,7 @@ internal static class LatexErrorText
         return Messages.Ask(message);
     }
 
-    internal static string Describe(LatexConversionException exception, string source, bool paste, int bodyOffset)
+    internal static string Describe(LatexConversionException exception, string source, bool paste)
     {
         var message = exception.Kind switch
         {
@@ -47,7 +47,7 @@ internal static class LatexErrorText
             LatexErrorKind.NestingLimit => UiStrings.Current.NestingLimit,
             _ => exception.Message,
         };
-        return message + "\n" + ErrorContext(source, bodyOffset + exception.Position);
+        return message + "\n" + ErrorContext(source, exception.Position);
     }
 
     internal static string ErrorContext(string source, int errorPosition)

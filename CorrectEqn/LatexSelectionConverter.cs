@@ -62,15 +62,11 @@ internal static class LatexSelectionConverter
     {
         var paste = clipboardText is not null;
         var context = "";
-        var bodyOffset = 0;
         InsertionState insertion = null;
         try
         {
             var range = application.Selection.Range.Duplicate;
-            if (paste)
-                DebugLog.WriteConversionStart(() => "Paste: clipboard text");
-            else
-                DebugLog.WriteConversionStart(() => $"Convert: selection {range.Start}-{range.End}, story {range.StoryType}");
+            DebugLog.WriteConversionStart(() => $"{(paste ? "Paste" : "Convert")}: selection {range.Start}-{range.End}, story {range.StoryType}");
             if (range.StoryType == Word.WdStoryType.wdCommentsStory)
             {
                 DebugLog.Write(() => "Refused: comment");
@@ -134,7 +130,7 @@ internal static class LatexSelectionConverter
                 Messages.ShowError(refusal);
                 return;
             }
-            context = paste ? Normalize(clipboardText) : TrackedText.FinalText(range);
+            context = paste ? clipboardText : TrackedText.FinalText(range);
             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
             var reference = EquationReference.TryRead(context);
             if (reference is not null)
@@ -156,7 +152,7 @@ internal static class LatexSelectionConverter
                 insertion.EndRecord(application);
                 return;
             }
-            var paragraph = ReadEquation(range, macros, paste, ref context, ref bodyOffset);
+            var paragraph = ReadEquation(range, macros, ref context);
             if (IsDisplay(paragraph))
             {
                 var paragraphs = TrackedText.FinalParagraphs(range);
@@ -196,7 +192,7 @@ internal static class LatexSelectionConverter
         {
             DebugLog.Exception(exception);
             DebugLog.Write(() => $"Refused: {exception.Kind}");
-            Messages.ShowError(LatexErrorText.Describe(exception, context, paste, bodyOffset));
+            Messages.ShowError(LatexErrorText.Describe(exception, context, paste));
         }
         catch (Exception exception)
         {
@@ -239,21 +235,11 @@ internal static class LatexSelectionConverter
         return unsupported ? UiStrings.Current.RevisionsNotSupported : null;
     }
 
-    private static string Normalize(string text) => text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
-
-    private static XElement ReadEquation(Word.Range range, LatexMacros macros, bool paste, ref string context, ref int bodyOffset)
+    private static XElement ReadEquation(Word.Range range, LatexMacros macros, ref string context)
     {
-        if (!paste) context = Normalize(context);
+        context = context.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
         var input = LatexInputReader.Read(context, ConversionTarget.CoversWholeParagraphs(range));
-        // Converter positions are relative to Body. Keep the clipboard's surrounding text in paste errors.
-        if (paste)
-        {
-            // The reader trims whitespace and removes equal lengths from each end of the trimmed input.
-            var trimmed = context.TrimStart();
-            bodyOffset = context.Length - trimmed.Length + (trimmed.TrimEnd().Length - input.Body.Length) / 2;
-        }
-        else
-            context = input.Body;
+        context = input.Body;
         DebugLog.Write(() => $"ReadEquation: mode {input.Mode}");
         try
         {
