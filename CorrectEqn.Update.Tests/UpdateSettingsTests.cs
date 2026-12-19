@@ -1,9 +1,13 @@
 using CorrectEqn.Update;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.Serialization.Json;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Xunit;
 
@@ -115,14 +119,103 @@ public sealed class UpdateSettingsTests : IDisposable
         first.LatestVersion = new Version(1, 8, 0);
         var next = Now.AddHours(1);
         var version = new Version(1, 9, 0);
+        void AssertComplete(UpdateSettings settings)
+        {
+            Assert.True(settings.CheckAtStartup);
+            Assert.Contains(settings.LastCheckUtc, new DateTime?[] { Now, next });
+            Assert.Contains(settings.LatestVersion, new[] { new Version(1, 8, 0), version });
+        }
+
         await Task.WhenAll(
             Task.Run(() => { for (var i = 0; i < 200; i++) { first.LastCheckUtc = Now; first.LatestVersion = new Version(1, 8, 0); } }),
             Task.Run(() => { for (var i = 0; i < 200; i++) { second.LastCheckUtc = next; second.LatestVersion = version; } }),
-            Task.Run(() => { for (var i = 0; i < 400; i++) { _ = reader.CheckAtStartup; _ = reader.LastCheckUtc; _ = reader.LatestVersion; } }));
+            Task.Run(() => { for (var i = 0; i < 400; i++) AssertComplete(reader); }));
         Assert.NotEmpty(ReadJson());
-        var result = new UpdateSettings(this.SettingsPath);
-        Assert.Contains(result.LastCheckUtc, new DateTime?[] { Now, next });
-        Assert.Contains(result.LatestVersion, new[] { new Version(1, 8, 0), version });
+        AssertComplete(new UpdateSettings(this.SettingsPath));
         Assert.Equal(["update.json"], Directory.GetFiles(Path.GetDirectoryName(this.SettingsPath)!).Select(Path.GetFileName));
+    }
+
+    [Fact]
+    public void UnreadableSettingsReturnDefaultsAndCannotBeOverwritten()
+    {
+        var settings = new UpdateSettings(this.SettingsPath)
+        {
+            CheckAtStartup = false,
+            LastCheckUtc = Now,
+            LatestVersion = new Version(1, 8, 0)
+        };
+        var original = File.ReadAllBytes(this.SettingsPath);
+        using (File.Open(this.SettingsPath, FileMode.Open, FileAccess.Read, FileShare.Delete))
+        {
+            AssertDefaults(settings);
+            settings.LastCheckUtc = Now.AddHours(1);
+            settings.LatestVersion = new Version(1, 9, 0);
+            var error = Assert.Throws<UpdateException>(() => settings.CheckAtStartup = true);
+            Assert.Equal("Could not write the update settings.", error.Message);
+            Assert.NotNull(error.InnerException);
+        }
+        Assert.Equal(original, File.ReadAllBytes(this.SettingsPath));
+        Assert.Equal(["update.json"], Directory.GetFiles(Path.GetDirectoryName(this.SettingsPath)!).Select(Path.GetFileName));
+    }
+
+    private string SettingsMutexName()
+    {
+        var path = Path.GetFullPath(this.SettingsPath).ToUpperInvariant();
+        using var sha256 = SHA256.Create();
+        var hash = sha256.ComputeHash(Encoding.UTF8.GetBytes(path));
+        return @"Local\CorrectEqn.UpdateSettings." + string.Concat(hash.Select(b => b.ToString("X2")));
+    }
+
+    [Fact]
+    public void MutexTimeoutAppliesAcrossPathCasingAndPreservesSettings()
+    {
+        _ = new UpdateSettings(this.SettingsPath) { CheckAtStartup = false, LastCheckUtc = Now };
+        var original = File.ReadAllBytes(this.SettingsPath);
+        var name = SettingsMutexName();
+        using var acquired = new ManualResetEventSlim();
+        using var release = new ManualResetEventSlim();
+        var owner = new Thread(() =>
+        {
+            using var mutex = new Mutex(false, name);
+            mutex.WaitOne();
+            acquired.Set();
+            // Bound the test even if a regression makes the settings wait indefinitely.
+            release.Wait(TimeSpan.FromSeconds(35));
+            mutex.ReleaseMutex();
+        });
+        owner.Start();
+        try
+        {
+            acquired.Wait();
+            var settings = new UpdateSettings(this.SettingsPath.ToLowerInvariant());
+            var timer = Stopwatch.StartNew();
+            Assert.True(settings.CheckAtStartup);
+            Assert.InRange(timer.Elapsed.TotalSeconds, 4.5, 15);
+            timer.Restart();
+            var error = Assert.Throws<UpdateException>(() => settings.CheckAtStartup = true);
+            Assert.InRange(timer.Elapsed.TotalSeconds, 4.5, 15);
+            Assert.Equal("Could not write the update settings.", error.Message);
+            Assert.NotNull(error.InnerException);
+        }
+        finally
+        {
+            release.Set();
+            owner.Join();
+        }
+        Assert.Equal(original, File.ReadAllBytes(this.SettingsPath));
+        Assert.False(new UpdateSettings(this.SettingsPath).CheckAtStartup);
+    }
+
+    [Fact]
+    public void AbandonedMutexAllowsWritingSettings()
+    {
+        // Keep the named mutex alive after its owner exits without releasing it.
+        using var mutex = new Mutex(false, SettingsMutexName());
+        var owner = new Thread(() => mutex.WaitOne());
+        owner.Start();
+        owner.Join();
+
+        _ = new UpdateSettings(this.SettingsPath) { CheckAtStartup = false };
+        Assert.False(new UpdateSettings(this.SettingsPath).CheckAtStartup);
     }
 }
