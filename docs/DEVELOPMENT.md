@@ -255,11 +255,12 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/LatexOrigin.cs` | Where the LaTeX of an insertion comes from: selection, clipboard or editor; chooses the wording of some messages |
 | `CorrectEqn/Messages.cs` | Shows message boxes and formats unexpected errors |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
-| `CorrectEqn/TestAutomation.cs` | Test-only automation entry for the Word checks (`TEST_AUTOMATION` builds only) |
+| `CorrectEqn/TestAutomation.cs` | Automation entry for the Word checks (`TEST_AUTOMATION` builds only). Can run a helper assembly's static method in Word |
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
 | `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
 | `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
+| `tools/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
 | `tools/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |
 | `tools/FlatOpc.ps1` | Builds the Flat OPC package that `Range.InsertXML` takes, for the tools scripts |
 | `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |

@@ -186,14 +186,9 @@ function Get-NoteRange($notes) {
 # Text of every story in the document, every instance included (NextStoryRange), keyed by type and instance.
 function Get-AllStories($doc) {
     $result = [ordered]@{}
-    foreach ($story in $doc.StoryRanges) {
-        $index = 1
-        $current = $story
-        while ($null -ne $current) {
-            $result["$($current.StoryType).$index"] = $current.Text
-            $current = $current.NextStoryRange
-            $index++
-        }
+    $pairs = Invoke-InWord 'AllStories' @($doc)
+    for ($i = 0; $i -lt $pairs.Length; $i += 2) {
+        $result[[string]$pairs[$i]] = $pairs[$i + 1]
     }
     return $result
 }
@@ -230,15 +225,7 @@ function Get-TypeContent($snapshot, [string]$type) {
 
 # CorrectEqn's reference fields in every story: code and result.
 function Get-References($doc) {
-    $result = @()
-    foreach ($story in $doc.StoryRanges) {
-        $current = $story
-        while ($null -ne $current) {
-            foreach ($field in $current.Fields) { if ($field.Type -eq 3) { $result += "$($field.Code.Text)=$($field.Result.Text)" } }
-            $current = $current.NextStoryRange
-        }
-    }
-    return ($result -join ' | ')
+    return [string](Invoke-InWord 'References' @($doc))
 }
 
 # Saves the document as .docx, opens a copy, and returns what differs (spec A13): story texts, the equations of the

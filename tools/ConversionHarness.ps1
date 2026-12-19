@@ -138,12 +138,19 @@ function Start-ConversionHarness {
             throw "Word loaded a different build of $addinPath (MVID $wordMvid instead of $fileMvid). Close Word and run again."
         }
         $script:HarnessAutomation.UseLanguage('en')
+        $wordInterop = [Microsoft.Office.Interop.Word.Document].Assembly.Location
+        $script:HarnessSnapshotsPath = Join-Path $env:TEMP ('CorrectEqnHarness-' + [guid]::NewGuid().ToString('N') + '.dll')
+        Add-Type -Path (Join-Path $PSScriptRoot 'HarnessSnapshots.cs') -ReferencedAssemblies $wordInterop -OutputAssembly $script:HarnessSnapshotsPath
         [CorrectEqnHarness.DialogWatcher]::Start($wordProcesses[0].Id)
     }
     catch {
         Stop-ConversionHarness
         throw
     }
+}
+
+function Invoke-InWord([string]$Method, [object[]]$Arguments) {
+    return $script:HarnessAutomation.Run($script:HarnessSnapshotsPath, 'CorrectEqnHarness.Snapshots', $Method, $Arguments)
 }
 
 # Selects the range in its own story and runs the add-in's conversion; returns the messages it showed.
@@ -183,6 +190,10 @@ function Stop-ConversionHarness {
         $script:HarnessWord.Quit([ref]0)
         [void][Runtime.InteropServices.Marshal]::ReleaseComObject($script:HarnessWord)
         $script:HarnessWord = $null
+    }
+    if ($script:HarnessSnapshotsPath) {
+        Remove-Item -LiteralPath $script:HarnessSnapshotsPath -ErrorAction SilentlyContinue
+        $script:HarnessSnapshotsPath = $null
     }
 }
 

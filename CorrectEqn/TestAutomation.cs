@@ -1,5 +1,6 @@
 #if TEST_AUTOMATION
 using System;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using Word = Microsoft.Office.Interop.Word;
 
@@ -15,6 +16,7 @@ public interface ITestAutomation
     void UseLanguage(string language);
     void Convert();
     bool Paste(string text);
+    object Run(string assemblyPath, string typeName, string methodName, object[] arguments);
 }
 
 [ComVisible(true)]
@@ -43,5 +45,13 @@ public sealed class TestAutomation : StandardOleMarshalObject, ITestAutomation
     public void Convert() => LatexSelectionConverter.Convert(this.application);
 
     public bool Paste(string text) => LatexSelectionConverter.Paste(this.application, text);
+
+    public object Run(string assemblyPath, string typeName, string methodName, object[] arguments)
+    {
+        var type = Assembly.LoadFrom(assemblyPath).GetType(typeName, true);
+        var method = type.GetMethod(methodName, BindingFlags.Public | BindingFlags.Static)
+            ?? throw new MissingMethodException(typeName, methodName);
+        return method.Invoke(null, arguments);
+    }
 }
 #endif

@@ -387,14 +387,7 @@ function Get-Story($doc) {
 }
 
 function Get-Snapshot($doc) {
-    $story = Get-Story $doc
-    $math = @($story.OMaths | ForEach-Object { "$($_.Type):$($_.Range.Text)" })
-    $fields = @($story.Fields | ForEach-Object { "$($_.Type):$($_.Code.Text):$($_.Result.Text)" })
-    $marks = @($doc.Bookmarks | ForEach-Object { "$($_.Name):$($_.Range.Start)-$($_.Range.End)" })
-    $revisions = @($story.Revisions | ForEach-Object {
-        "$($_.Type):$($_.Author):$($_.Date.ToString('yyyyMMddHHmm')):$($_.Range.Start)-$($_.Range.End):$($_.Range.Text)"
-    })
-    return Format-StoryText "$($doc.Content.Text)|$($story.Text)|$($story.Paragraphs.Count)|$math|$fields|$marks|$revisions"
+    return Format-StoryText ([string](Invoke-InWord 'TrackedSnapshot' @($doc)))
 }
 
 function Check($actual, $expected, $what) {
