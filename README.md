@@ -38,6 +38,8 @@ To write LaTeX with help for braces, press **Insert → LaTeX → LaTeX Editor**
 place of the selected text, with the same rules and checks. When it cannot be inserted, the editor stays open
 with your text. Typing `{` also types the closing `}` (around the selected text, if any), except for an escaped
 brace such as `\{`; typing `}` right before a `}` moves past it, and Backspace between `{` and `}` deletes both.
+Typing the `}` that closes `\begin{…}` also types the matching `\end{…}` after the cursor, unless the text
+already has an `\end` for it.
 **Esc** closes the editor without inserting.
 
 After a conversion the caret is placed where you continue writing: right after an inline equation or a reference,
