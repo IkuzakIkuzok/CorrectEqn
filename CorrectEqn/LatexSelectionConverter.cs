@@ -73,9 +73,10 @@ internal static class LatexSelectionConverter
             if (!resolved) return false;
             context = paste ? clipboardText : TrackedText.FinalText(range);
             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
-            var reference = EquationReference.TryRead(context);
-            if (reference is not null)
+            var reading = EquationSource.Read(context, () => ConversionTarget.CoversWholeParagraphs(range), macros);
+            if (reading.Kind == EquationReadingKind.Reference)
             {
+                var reference = reading.Reference;
                 if (!EquationLabels.TryGetBookmarkName(reference.Label, out var name))
                 {
                     DebugLog.Write(() => $"Refused: label too long: {reference.Label}");
@@ -93,7 +94,19 @@ internal static class LatexSelectionConverter
                 insertion.EndRecord(application);
                 return true;
             }
-            var paragraph = ReadEquation(range, macros, ref context);
+            if (reading.Input is not null)
+            {
+                context = reading.Input.Body;
+                DebugLog.Write(() => $"ReadEquation: mode {reading.Input.Mode}");
+            }
+            var paragraph = reading.Paragraph;
+            if (reading.Kind == EquationReadingKind.Approximable && ConfirmApproximation(reading))
+                paragraph = reading.Approximation.Paragraph;
+            if (paragraph is null)
+            {
+                ReportConversionError(reading.Error, reading.ErrorSource, paste);
+                return false;
+            }
             if (IsDisplay(paragraph))
             {
                 var paragraphs = TrackedText.FinalParagraphs(range);
@@ -132,9 +145,7 @@ internal static class LatexSelectionConverter
         }
         catch (LatexConversionException exception)
         {
-            DebugLog.Exception(exception);
-            DebugLog.Write(() => $"Refused: {exception.Kind}");
-            Messages.ShowError(LatexErrorText.Describe(exception, context, paste));
+            ReportConversionError(exception, context, paste);
         }
         catch (Exception exception)
         {
@@ -199,26 +210,19 @@ internal static class LatexSelectionConverter
         return false;
     }
 
-    private static XElement ReadEquation(Word.Range range, LatexMacros macros, ref string context)
+    private static bool ConfirmApproximation(EquationReading reading)
     {
-        context = context.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
-        var input = LatexInputReader.Read(context, ConversionTarget.CoversWholeParagraphs(range));
-        context = input.Body;
-        DebugLog.Write(() => $"ReadEquation: mode {input.Mode}");
-        try
-        {
-            return OmmlConverter.Convert(input, macros);
-        }
-        catch (LatexConversionException exception) when (exception.Kind != LatexErrorKind.NestingLimit)
-        {
-            DebugLog.Exception(exception);
-            var approximate = OmmlConverter.ConvertApproximately(input, macros);
-            if (approximate.Approximations.Count == 0) throw;
-            var accepted = LatexErrorText.ConfirmApproximation(approximate);
-            DebugLog.Write(() => $"ReadEquation: mode {input.Mode}, approximation offered true, accepted {accepted}");
-            if (!accepted) throw;
-            return approximate.Paragraph;
-        }
+        DebugLog.Exception(reading.Error);
+        var accepted = LatexErrorText.ConfirmApproximation(reading.Approximation);
+        DebugLog.Write(() => $"ReadEquation: mode {reading.Input.Mode}, approximation offered true, accepted {accepted}");
+        return accepted;
+    }
+
+    private static void ReportConversionError(LatexConversionException exception, string context, bool paste)
+    {
+        DebugLog.Exception(exception);
+        DebugLog.Write(() => $"Refused: {exception.Kind}");
+        Messages.ShowError(LatexErrorText.Describe(exception, context, paste));
     }
 
     private static bool IsDisplay(XElement paragraph)

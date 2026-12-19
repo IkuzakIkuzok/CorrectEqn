@@ -25,9 +25,11 @@ internal static class LatexErrorText
         return Messages.Ask(message);
     }
 
-    internal static string Describe(LatexConversionException exception, string source, bool paste)
-    {
-        var message = exception.Kind switch
+    internal static string Describe(LatexConversionException exception, string source, bool paste) =>
+        Message(exception, paste) + "\n" + ErrorContext(source, exception.Position);
+
+    internal static string Message(LatexConversionException exception, bool paste) =>
+        exception.Kind switch
         {
             LatexErrorKind.DuplicateLabel => string.Format(UiStrings.Current.DuplicateLabel, exception.Detail),
             LatexErrorKind.LabelTooLong => string.Format(UiStrings.Current.LabelTooLong, exception.Detail),
@@ -47,8 +49,6 @@ internal static class LatexErrorText
             LatexErrorKind.NestingLimit => UiStrings.Current.NestingLimit,
             _ => exception.Message,
         };
-        return message + "\n" + ErrorContext(source, exception.Position);
-    }
 
     internal static string ErrorContext(string source, int errorPosition)
     {

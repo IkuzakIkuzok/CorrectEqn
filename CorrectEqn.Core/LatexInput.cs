@@ -60,11 +60,14 @@ public static class LatexInputReader
         (@"\begin{multline*}", @"\end{multline*}"),
     ];
 
-    public static LatexInput Read(string selectedText, bool coversWholeParagraphs)
+    public static LatexInput Read(string selectedText, bool coversWholeParagraphs) =>
+        Read(selectedText, coversWholeParagraphs, out _);
+
+    internal static LatexInput Read(string selectedText, bool coversWholeParagraphs, out int offset)
     {
         if (selectedText is null) throw new ArgumentNullException(nameof(selectedText));
         var body = selectedText.Trim();
-        var offset = selectedText.Length - selectedText.TrimStart().Length;
+        offset = selectedText.Length - selectedText.TrimStart().Length;
         var mode = coversWholeParagraphs ? MathMode.Display : MathMode.Inline;
         var delimited = false;
         foreach (var (start, end, pairMode) in MathDelimiters)

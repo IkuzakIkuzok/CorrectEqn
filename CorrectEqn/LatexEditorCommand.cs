@@ -2,6 +2,7 @@
 using CorrectEqn.Core;
 using System;
 using System.Drawing;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Word = Microsoft.Office.Interop.Word;
 
@@ -19,9 +20,10 @@ internal static class LatexEditorCommand
                 Messages.ShowError(refusal);
                 return;
             }
+            var checkInputs = ReadCheckInputs(application);
             DebugLog.Write(() => "Editor: opened");
             using var font = new Font("Consolas", 11);
-            using var window = new EditorWindow(application, font);
+            using var window = new EditorWindow(application, font, checkInputs);
             WordDialog.Show(application, window);
         }
         catch (Exception exception)
@@ -31,14 +33,35 @@ internal static class LatexEditorCommand
         }
     }
 
+    private static (bool Covers, LatexMacros Macros)? ReadCheckInputs(Word.Application application)
+    {
+        try
+        {
+            var covers = ConversionTarget.CoversWholeParagraphs(application.Selection.Range.Duplicate);
+            return MacroFile.TryLoadQuietly(out var macros) ? (covers, macros) : null;
+        }
+        catch (Exception exception)
+        {
+            DebugLog.Exception(exception);
+            return null;
+        }
+    }
+
     private sealed class EditorWindow : Form
     {
         private readonly Word.Application application;
         private readonly LatexTextBox input;
+        private readonly Label status;
+        private readonly Timer checkTimer = new() { Interval = 300 };
+        private readonly (bool Covers, LatexMacros Macros)? checkInputs;
+        private int revision;
+        private bool checking;
+        private volatile bool closed;
 
-        internal EditorWindow(Word.Application application, Font editorFont)
+        internal EditorWindow(Word.Application application, Font editorFont, (bool Covers, LatexMacros Macros)? checkInputs)
         {
             this.application = application;
+            this.checkInputs = checkInputs;
             this.Text = UiStrings.Current.EditorWindowTitle;
             this.Font = SystemFonts.MessageBoxFont;
             this.AutoScaleMode = AutoScaleMode.Font;
@@ -51,6 +74,21 @@ internal static class LatexEditorCommand
             this.Padding = new Padding(8);
 
             this.input = new LatexTextBox { Font = editorFont, Dock = DockStyle.Fill, TabIndex = 0 };
+            this.status = new Label
+            {
+                Dock = DockStyle.Bottom,
+                Height = this.Font.Height + 6,
+                TextAlign = ContentAlignment.MiddleLeft,
+                AutoEllipsis = true,
+                UseMnemonic = false,
+            };
+            if (checkInputs is null)
+                this.status.Text = UiStrings.Current.EditorCheckUnavailable;
+            else
+            {
+                this.input.TextChanged += (_, _) => ScheduleCheck();
+                this.checkTimer.Tick += (_, _) => StartCheck();
+            }
             var insert = new Button { Text = UiStrings.Current.EditorInsertButton, AutoSize = true, TabIndex = 0 };
             insert.Click += (_, _) => Insert();
             var close = new Button
@@ -72,10 +110,91 @@ internal static class LatexEditorCommand
             buttons.Controls.Add(close);
             buttons.Controls.Add(insert);
             this.Controls.Add(this.input);
+            this.Controls.Add(this.status);
             this.Controls.Add(buttons);
             var row = buttons.GetPreferredSize(Size.Empty);
-            this.MinimumSize = SizeFromClientSize(new Size(row.Width + this.Padding.Horizontal, row.Height + this.Padding.Vertical + 60));
+            this.MinimumSize = SizeFromClientSize(new Size(row.Width + this.Padding.Horizontal,
+                row.Height + this.status.Height + this.Padding.Vertical + 60));
             this.ActiveControl = this.input;
+        }
+
+        private void ScheduleCheck()
+        {
+            if (this.closed) return;
+            this.revision++;
+            this.checkTimer.Stop();
+            this.checkTimer.Start();
+        }
+
+        private void StartCheck()
+        {
+            this.checkTimer.Stop();
+            if (this.closed || this.checking || this.checkInputs is not { } inputs) return;
+            var text = this.input.Text;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                this.status.Text = "";
+                return;
+            }
+            var version = this.revision;
+            this.checking = true;
+            _ = Task.Run(() =>
+            {
+                EquationReading? reading = null;
+                Exception? failure = null;
+                try
+                {
+                    reading = EquationSource.Read(text, () => inputs.Covers, inputs.Macros);
+                }
+                catch (Exception exception)
+                {
+                    failure = exception;
+                }
+                if (this.closed) return;
+                try
+                {
+                    BeginInvoke(new Action(() => FinishCheck(version, text, reading, failure)));
+                }
+                catch (InvalidOperationException) when (this.closed)
+                {
+                    // The window closed between the flag check and BeginInvoke.
+                }
+            });
+        }
+
+        private void FinishCheck(int version, string text, EquationReading? reading, Exception? failure)
+        {
+            if (this.closed) return;
+            this.checking = false;
+            if (failure is not null) DebugLog.Exception(failure);
+            if (version != this.revision)
+            {
+                StartCheck();
+                return;
+            }
+            if (reading?.Error is null)
+            {
+                this.status.Text = "";
+                return;
+            }
+            var (line, column) = EquationSource.LineAndColumn(text, reading.ErrorPosition);
+            var format = reading.Kind == EquationReadingKind.Approximable
+                ? UiStrings.Current.EditorApproximationAt : UiStrings.Current.EditorErrorAt;
+            this.status.Text = string.Format(format, line, column, LatexErrorText.Message(reading.Error, paste: true));
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            this.closed = true;
+            this.checkTimer.Stop();
+            base.OnFormClosed(e);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            this.closed = true;
+            if (disposing) this.checkTimer.Dispose();
+            base.Dispose(disposing);
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
