@@ -46,6 +46,7 @@ namespace CorrectEqnHarness
         private static readonly HashSet<IntPtr> seen = new HashSet<IntPtr>();
         private static Thread thread;
         private static volatile bool running;
+        private static long sweeps;
 
         public static void Start(uint wordPid)
         {
@@ -56,6 +57,19 @@ namespace CorrectEqnHarness
         }
 
         public static void Stop() { running = false; }
+
+        public static bool WaitForSweep(int timeoutMilliseconds)
+        {
+            // The first pass to finish may already be in progress.
+            var start = Interlocked.Read(ref sweeps);
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            while (timer.ElapsedMilliseconds < timeoutMilliseconds)
+            {
+                if (Interlocked.Read(ref sweeps) - start >= 2) return true;
+                Thread.Sleep(5);
+            }
+            return false;
+        }
 
         public static string[] Take()
         {
@@ -88,7 +102,8 @@ namespace CorrectEqnHarness
                     else PostMessage(hwnd, 0x0010, IntPtr.Zero, IntPtr.Zero);
                     return true;
                 }, IntPtr.Zero);
-                Thread.Sleep(100);
+                Interlocked.Increment(ref sweeps);
+                Thread.Sleep(20);
             }
         }
     }
@@ -135,22 +150,26 @@ function Start-ConversionHarness {
 function Invoke-Conversion {
     param([Parameter(Mandatory = $true)]$Range)
     $Range.Select()
-    [void][CorrectEqnHarness.DialogWatcher]::Take()
+    $stray = @([CorrectEqnHarness.DialogWatcher]::Take() | ForEach-Object { "STRAY: $_" })
     try { $script:HarnessAutomation.Convert() }
-    catch { return @("THROWN: " + $_.Exception.InnerException.Message) }
-    Start-Sleep -Milliseconds 300
-    return [CorrectEqnHarness.DialogWatcher]::Take()
+    catch { return $stray + ("THROWN: " + $_.Exception.InnerException.Message) }
+    if (-not [CorrectEqnHarness.DialogWatcher]::WaitForSweep(5000)) {
+        throw 'The dialog watcher did not complete a sweep.'
+    }
+    return $stray + [CorrectEqnHarness.DialogWatcher]::Take()
 }
 
 function Invoke-Paste {
     param([Parameter(Mandatory = $true)]$Range, [Parameter(Mandatory = $true)][AllowEmptyString()][string]$Text)
     $Range.Select()
-    [void][CorrectEqnHarness.DialogWatcher]::Take()
+    $stray = @([CorrectEqnHarness.DialogWatcher]::Take() | ForEach-Object { "STRAY: $_" })
     $script:HarnessPasteResult = $null
     try { $script:HarnessPasteResult = $script:HarnessAutomation.Paste($Text) }
-    catch { return @("THROWN: " + $_.Exception.InnerException.Message) }
-    Start-Sleep -Milliseconds 300
-    return [CorrectEqnHarness.DialogWatcher]::Take()
+    catch { return $stray + ("THROWN: " + $_.Exception.InnerException.Message) }
+    if (-not [CorrectEqnHarness.DialogWatcher]::WaitForSweep(5000)) {
+        throw 'The dialog watcher did not complete a sweep.'
+    }
+    return $stray + [CorrectEqnHarness.DialogWatcher]::Take()
 }
 
 function Stop-ConversionHarness {

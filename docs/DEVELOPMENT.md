@@ -48,6 +48,7 @@ Run these before committing; all must pass.
 dotnet format CorrectEqn.slnx --verify-no-changes --severity info
 MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -warnaserror -nologo -v:m
 powershell -ExecutionPolicy Bypass -File tools/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
+powershell -ExecutionPolicy Bypass -File tools/Test-ConversionHarness.ps1
 dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
 ```
@@ -100,6 +101,8 @@ powershell -ExecutionPolicy Bypass -File tools/Test-TestAutomation.ps1 -Configur
 Each script starts its own hidden Word through `tools/ConversionHarness.ps1` and runs conversions and pastes
 inside Word through the test automation entry. The harness refuses to start the checks if Word loaded a different
 build. It answers message boxes automatically in both Word and PowerShell. They may flash on screen.
+The harness reports messages shown outside a conversion or paste with the next call as `STRAY: …`, so a check
+that does not expect them fails.
 
 ```sh
 powershell -ExecutionPolicy Bypass -File tools/Test-StoryConversions.ps1 -Configuration Release
@@ -257,6 +260,7 @@ built add-in's registration), and uninstall the release before building again.
 | `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
 | `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
+| `tools/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |
 | `tools/FlatOpc.ps1` | Builds the Flat OPC package that `Range.InsertXML` takes, for the tools scripts |
 | `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
 | `tools/Test-TrackedRevisions.ps1` | Checks conversions with tracked changes across markup views (see Story conversion checks) |
