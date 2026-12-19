@@ -1,5 +1,6 @@
 using CorrectEqn.Core;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
 using Word = Microsoft.Office.Interop.Word;
@@ -14,9 +15,8 @@ internal static class EquationFields
         return paragraph.Descendants(w + "instrText").Any();
     }
 
-    internal static void UpdateEquationNumbers(Word.Document document, XElement paragraph)
+    internal static void UpdateEquationNumbers(Word.Document document)
     {
-        if (!HasAutomaticNumber(paragraph)) return;
         foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
         {
             if (IsEquationSequence(field) && field.Code.OMaths.Count > 0)
@@ -24,12 +24,18 @@ internal static class EquationFields
                 field.Update();
             }
         }
+        foreach (var (field, _) in References(document)) field.Update();
+    }
+
+    internal static IEnumerable<(Word.Field Field, string Label)> References(Word.Document document)
+    {
         foreach (Word.Range first in document.StoryRanges)
         {
             for (var story = first; story is not null; story = story.NextStoryRange)
             {
                 foreach (Word.Field field in story.Fields)
-                    if (field.Type == Word.WdFieldType.wdFieldRef && IsReferenceCode(field.Code.Text)) field.Update();
+                    if (field.Type == Word.WdFieldType.wdFieldRef && ReferenceLabel(field.Code.Text) is { } label)
+                        yield return (field, label);
             }
         }
     }
@@ -42,12 +48,12 @@ internal static class EquationFields
 
     internal static string ReferenceCode(string bookmarkName) => ReferenceCodeStart + bookmarkName + ReferenceCodeEnd;
 
-    private static bool IsReferenceCode(string code)
+    private static string ReferenceLabel(string code)
     {
         if (code.Length <= ReferenceCodeStart.Length + ReferenceCodeEnd.Length
             || !code.StartsWith(ReferenceCodeStart, StringComparison.Ordinal)
-            || !code.EndsWith(ReferenceCodeEnd, StringComparison.Ordinal)) return false;
+            || !code.EndsWith(ReferenceCodeEnd, StringComparison.Ordinal)) return null;
         var name = code.Substring(ReferenceCodeStart.Length, code.Length - ReferenceCodeStart.Length - ReferenceCodeEnd.Length);
-        return EquationLabels.LabelOf(name) is not null;
+        return EquationLabels.LabelOf(name);
     }
 }

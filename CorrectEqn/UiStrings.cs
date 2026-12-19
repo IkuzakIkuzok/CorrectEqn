@@ -50,7 +50,7 @@ internal abstract class UiStrings
     internal abstract string EditorEditTitle { get; }
     internal abstract string EditorReplaceButton { get; }
     internal abstract string EditorEmptyReplacement { get; }
-    internal abstract string EditorNumberedEquation { get; }
+    internal abstract string EditorReferencedLabel { get; }
     internal abstract string EditorMultipleEquations { get; }
     internal abstract string EditorTrackedEquation { get; }
     internal abstract string EditorNotWritable { get; }
@@ -192,7 +192,7 @@ internal abstract class UiStrings
         internal override string EditorEditTitle => "LaTeX エディタ - 数式の編集";
         internal override string EditorReplaceButton => "置き換え (Ctrl+Enter)";
         internal override string EditorEmptyReplacement => "LaTeX を入力してください。";
-        internal override string EditorNumberedEquation => "番号やラベルの付いた数式は、エディタで編集できません。";
+        internal override string EditorReferencedLabel => "参照されているラベル {0} がなくなるため、置き換えられません。";
         internal override string EditorMultipleEquations => "複数の数式からなる段落は、エディタで編集できません。";
         internal override string EditorTrackedEquation => "変更履歴のある数式は、エディタで編集できません。";
         internal override string EditorNotWritable => "この数式は LaTeX に戻せません（{0}）。";
@@ -314,7 +314,7 @@ internal abstract class UiStrings
         internal override string EditorEditTitle => "LaTeX Editor - Edit Equation";
         internal override string EditorReplaceButton => "Replace (Ctrl+Enter)";
         internal override string EditorEmptyReplacement => "Type the LaTeX.";
-        internal override string EditorNumberedEquation => "Equations with numbers or labels cannot be edited in the editor.";
+        internal override string EditorReferencedLabel => "Cannot replace: the label {0} is referenced in the document.";
         internal override string EditorMultipleEquations => "A paragraph of several equations cannot be edited in the editor.";
         internal override string EditorTrackedEquation => "Equations with tracked changes cannot be edited in the editor.";
         internal override string EditorNotWritable => "This equation cannot be written as LaTeX ({0}).";

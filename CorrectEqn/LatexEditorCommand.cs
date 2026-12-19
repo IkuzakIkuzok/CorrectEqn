@@ -53,12 +53,8 @@ internal static class LatexEditorCommand
         initialText = null;
         var range = equation.Range;
         var strings = UiStrings.Current;
-        if (range.Fields.Count != 0 || range.Bookmarks.Count != 0) return strings.EditorNumberedEquation;
         var m = OpenXmlNamespaces.Math;
-        var w = OpenXmlNamespaces.WordprocessingML;
         var math = XElement.Parse(range.WordOpenXML, LoadOptions.PreserveWhitespace).Descendants(m + "oMath").First();
-        if (math.Descendants(w + "fldChar").Any() || math.Descendants(w + "bookmarkStart").Any())
-            return strings.EditorNumberedEquation;
         var display = equation.Type == Word.WdOMathType.wdOMathDisplay;
         if (display && XElement.Parse(range.Paragraphs[1].Range.WordOpenXML).Descendants(m + "oMathPara")
             .Any(paragraph => paragraph.Elements(m + "oMath").Skip(1).Any()))
@@ -294,7 +290,7 @@ internal static class LatexEditorCommand
                     var message = this.initialText is null ? UiStrings.Current.EditorEmpty : UiStrings.Current.EditorEmptyReplacement;
                     Messages.Show(this, message, Messages.Caption, MessageBoxIcon.Error);
                 }
-                else if (LatexSelectionConverter.InsertFromEditor(this.application, text))
+                else if (LatexSelectionConverter.InsertFromEditor(this.application, text, this.initialText is not null))
                 {
                     this.DialogResult = DialogResult.OK;
                     return;

@@ -221,17 +221,26 @@ public static partial class OmmlLatexWriter
     private static string EquationArray(XElement node, Style style)
     {
         var options = VerticalPosition(node);
-        var name = node.Parent?.Name == M + "oMath" && style.Display && options.Length == 0 ? "align*" : "aligned";
+        var display = node.Parent?.Name == M + "oMath" && style.Display && options.Length == 0;
+        var numbered = Property(node, "maxDist") == "1";
+        if (numbered && (!display || node.Parent!.Elements().Skip(1).Any())) throw Unsupported(node);
+        var source = node.Elements(M + "e").ToArray();
+        var automatic = numbered && source.Any(row => row.Elements(M + "r").Elements(W + "fldChar").Any());
+        var singleTag = numbered && !automatic && source.Length == 1;
+        var aligned = false;
         var rows = new List<string>();
-        foreach (var row in node.Elements(M + "e"))
+        foreach (var row in source)
         {
+            var content = row.Elements().ToList();
+            var suffix = numbered ? ReadNumber(content, automatic) : "";
+            if (singleTag) return Sequence(content, style) + suffix;
             // Word merges alignment markers with ordinary text. Each second &
-            // in aligned/align* regenerates the preceding EM SPACE automatically.
+            // in aligned/align/align* regenerates the preceding EM SPACE automatically.
             var cell = new List<XElement>();
             var text = new StringBuilder();
             var rowStyle = new Style(style.Groups, true, style.FullSize);
             var markers = 0;
-            foreach (var item in row.Elements())
+            foreach (var item in content)
             {
                 if (item.Name != M + "r" || item.Elements().Count() != 1 || !item.Value.Contains('&'))
                 {
@@ -255,8 +264,12 @@ public static partial class OmmlLatexWriter
                 }
                 if (start < value.Length) cell.Add(Run(value.Substring(start)));
             }
-            rows.Add(text + Sequence(cell, rowStyle));
+            aligned |= markers > 0;
+            rows.Add(text + Sequence(cell, rowStyle) + suffix);
         }
-        return Environment(name, options, rows);
+        if (!display) return Environment("aligned", options, rows);
+        if (automatic && !aligned && rows.Count == 1) return Environment("equation", "", rows);
+        var name = aligned ? "align" : "gather";
+        return Environment(automatic ? name : name + "*", "", rows);
     }
 }

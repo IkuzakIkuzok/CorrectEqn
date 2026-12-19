@@ -21,6 +21,24 @@ public sealed class OmmlLatexWriterTests
         math.DescendantsAndSelf().Attributes(XNamespace.Xml + "space").Remove();
         math.Descendants(W + "rPr").Elements().Where(element => element.Name != W + "color").Remove();
         math.Descendants(M + "ctrlPr").Remove();
+        math.Descendants(W + "bookmarkStart").Attributes(W + "id").Remove();
+        math.Descendants(W + "bookmarkEnd").Attributes(W + "id").Remove();
+        foreach (var instruction in math.Descendants(W + "instrText").ToList()) instruction.Name = M + "t";
+        foreach (var row in math.Descendants(M + "eqArr").Elements(M + "e"))
+        {
+            var inField = false;
+            var result = false;
+            foreach (var run in row.Elements(M + "r").ToList())
+            {
+                var type = (string?)run.Element(W + "fldChar")?.Attribute(W + "fldCharType");
+                if (type == "begin") inField = true;
+                if (!inField) continue;
+                run.Elements(M + "rPr").Remove();
+                if (type == "end") inField = result = false;
+                else if (type == "separate") result = true;
+                else if (result) run.Remove();
+            }
+        }
         foreach (var (parent, property, value) in new[]
         {
             ("radPr", "degHide", "0"), ("naryPr", "subHide", "0"), ("naryPr", "supHide", "0"),
@@ -42,7 +60,7 @@ public sealed class OmmlLatexWriterTests
             XElement? previous = null;
             foreach (var child in parent.Elements().ToList())
             {
-                if (child.Name != M + "r") previous = null;
+                if (child.Name != M + "r" || child.Element(M + "t") is null) previous = null;
                 else if (previous is null || !XNode.DeepEquals(previous.Element(M + "rPr"), child.Element(M + "rPr"))
                     || !XNode.DeepEquals(previous.Element(W + "rPr"), child.Element(W + "rPr"))) previous = child;
                 else
@@ -246,11 +264,14 @@ public sealed class OmmlLatexWriterTests
     [Theory]
     [InlineData("README.md", "**Ctrl+Tab** moves to the buttons. ",
         "With the cursor in an equation (or the equation selected), **LaTeX Editor** opens with that equation written as " +
-        "LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. Equations with numbers or labels, with tracked changes, or with " +
-        "parts that cannot be written as LaTeX cannot be edited this way.")]
+        "LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. Equation numbers, `\\tag` and `\\label` are written back too, and a " +
+        "replacement keeps references to the labels it keeps; it cannot remove a label that is referenced in the document. " +
+        "Equations with tracked changes, or with parts that cannot be written as LaTeX, cannot be edited this way.")]
     [InlineData("README.ja.md", "**Ctrl+Tab** で移動します。",
         "数式の中にカーソルを置いて（または数式を選択して）**LaTeX エディタ** を押すと、その数式を LaTeX に戻した状態で" +
-        "エディタが開き、**Ctrl+Enter**（**置き換え**）で置き換えます。番号やラベルの付いた数式、変更履歴のある数式、" +
+        "エディタが開き、**Ctrl+Enter**（**置き換え**）で置き換えます。式番号、`\\tag`、`\\label`" +
+        " も LaTeX に戻り、置き換えても残したラベルへの参照はそのまま使えます。文書中で参照されている" +
+        "ラベルは、置き換えでなくすことはできません。変更履歴のある数式、" +
         "LaTeX に戻せない部分を含む数式は、この方法では編集できません。")]
     public void ReadmeDescribesReplacementAfterKeyboardNavigation(string file, string preceding, string description)
     {
@@ -308,12 +329,95 @@ public sealed class OmmlLatexWriterTests
     }
 
     [Theory]
-    [InlineData(@"\begin{equation}x\end{equation}")] // A field carries the equation number.
-    [InlineData(@"x\tag{a}\label{eq:a}")] // A bookmark carries the label.
-    [InlineData(@"x\tag*{a}")] // A literal number with maxDist also requires stage 2.
-    public void NumberedEquationsAreOutsideStageOne(string source)
+    [InlineData(@"\begin{equation}x\end{equation}")]
+    [InlineData(@"x\tag{a}\label{eq:a}")]
+    [InlineData(@"x\tag*{a}")]
+    [InlineData(@"\begin{equation}a=b\label{eq:a}\end{equation}")]
+    [InlineData(@"\begin{equation}a=b\end{equation}")]
+    [InlineData(@"\begin{align}a&=b\label{eq:a}\\c&=d\nonumber\end{align}", @"\begin{align}a&=b\label{eq:a}\\c&=d\notag\end{align}")]
+    [InlineData(@"\begin{gather}a\notag\\b\label{eq:b}\end{gather}")]
+    [InlineData(@"x\tag*{B}")]
+    [InlineData(@"x\tag{A}\label{eq:x}")]
+    [InlineData(@"\begin{equation*}a\tag{A}\end{equation*}", @"a\tag{A}")]
+    [InlineData(@"\begin{align*}a&=b\tag{1a}\\c&=d\end{align*}")]
+    [InlineData(@"\begin{gather*}a\\b\end{gather*}")]
+    [InlineData(@"x\tag*{(A)}\label{eq:x}")]
+    [InlineData(@"\begin{align}a&=b\end{align}")]
+    [InlineData(@"\begin{gather}a\tag{A}\label{eq:a}\\b\label{eq:b}\\c\notag\end{gather}")]
+    [InlineData(@"\begin{gather*}a\tag*{B}\\b\end{gather*}")]
+    [InlineData(@"\begin{gather}\begin{matrix}a&b\end{matrix}\\c\end{gather}")]
+    [InlineData(@"\begin{align*}a&=b\tag{1}\end{align*}", @"a\&=b\tag{1}")]
+    [InlineData(@"\begin{equation}\frac{a}{b}\label{eq:frac}\end{equation}")]
+    [InlineData(@"\begin{gather}x\label{eq:z}\\y\label{eq:a}\end{gather}")]
+    [InlineData(@"\begin{equation}x\#y\end{equation}")]
+    [InlineData(@"x\tag{A&B}\label{eq:t}")]
+    public void DisplayNumbering(string source, string? expected = null) => RoundTrip(source, MathMode.Display, expected ?? source);
+
+    [Fact]
+    public void WordSequenceWithLabelIgnoresTheDisplayedResult()
+    {
+        var math = XElement.Parse($"""
+            <m:oMath xmlns:m="{M}" xmlns:w="{W}">
+              <m:eqArr>
+                <m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr>
+                <m:e>
+                  <m:r><m:t>a=b#(</m:t></m:r>
+                  <w:bookmarkStart w:id="0" w:name="CEq_eq_ca"/>
+                  <m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="begin"/></m:r>
+                  <m:r><m:rPr><m:sty m:val="p"/></m:rPr><m:t>{EquationFieldCodes.Sequence}</m:t></m:r>
+                  <m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="separate"/></m:r>
+                  <m:r><m:rPr><m:sty m:val="p"/></m:rPr><m:t>42</m:t></m:r>
+                  <m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="end"/></m:r>
+                  <w:bookmarkEnd w:id="0"/>
+                  <m:r><m:t>)</m:t></m:r>
+                </m:e>
+              </m:eqArr>
+            </m:oMath>
+            """);
+        Assert.Equal(@"\begin{equation}a=b\label{eq:a}\end{equation}", OmmlLatexWriter.Write(math, MathMode.Display));
+    }
+
+    [Fact]
+    public void WordTagWithLabelInsideParentheses()
+    {
+        var math = XElement.Parse($"""
+            <m:oMath xmlns:m="{M}" xmlns:w="{W}">
+              <m:eqArr>
+                <m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr>
+                <m:e>
+                  <m:r><m:t>a#(</m:t></m:r>
+                  <w:bookmarkStart w:id="17" w:name="CEq_eq_ct"/>
+                  <m:r><m:t>A</m:t></m:r>
+                  <w:bookmarkEnd w:id="17"/>
+                  <m:r><m:t>)</m:t></m:r>
+                </m:e>
+              </m:eqArr>
+            </m:oMath>
+            """);
+        Assert.Equal(@"a\tag{A}\label{eq:t}", OmmlLatexWriter.Write(math, MathMode.Display));
+    }
+
+    [Theory]
+    [InlineData(@"\begin{equation}x\end{equation}", "w:fldChar")]
+    [InlineData(@"x\tag{A}\label{eq:x}", "w:bookmarkStart")]
+    public void NumberMarkupOutsideTheNumberIsRefused(string source, string construct)
     {
         var math = Convert(source, MathMode.Display);
-        Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+        var marker = math.Descendants(M + "t").Single(text => text.Value == "#");
+        marker.Value = "+";
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+        Assert.Equal(construct, error.Construct);
+    }
+
+    [Theory]
+    [InlineData("fldChar")]
+    [InlineData("bookmarkStart")]
+    public void ForeignNumberMarkupIsRefused(string construct)
+    {
+        var math = Convert(@"\begin{equation}a=b\label{eq:a}\end{equation}", MathMode.Display);
+        if (construct == "fldChar") math.Descendants(W + "instrText").Single().Value = " PAGE ";
+        else math.Descendants(W + "bookmarkStart").Single().SetAttributeValue(W + "name", "MyMark");
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+        Assert.Equal("w:" + construct, error.Construct);
     }
 }

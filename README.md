@@ -44,8 +44,9 @@ already has an `\end` for it.
 level. **Enter** keeps the current line's indentation; between `\begin{…}` and its `\end{…}` it puts the
 `\end{…}` on its own line, with an indented line in between. **Ctrl+Tab** moves to the buttons.
 With the cursor in an equation (or the equation selected), **LaTeX Editor** opens with that equation written as
-LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. Equations with numbers or labels, with tracked changes, or with
-parts that cannot be written as LaTeX cannot be edited this way.
+LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. Equation numbers, `\tag` and `\label` are written back too, and a
+replacement keeps references to the labels it keeps; it cannot remove a label that is referenced in the document.
+Equations with tracked changes, or with parts that cannot be written as LaTeX, cannot be edited this way.
 While you type, the line under the text shows the first conversion error and where it is (line and character);
 the document-dependent checks, such as undefined labels, are made when inserting.
 **Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and

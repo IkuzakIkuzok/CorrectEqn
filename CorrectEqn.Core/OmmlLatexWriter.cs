@@ -23,7 +23,7 @@ public static partial class OmmlLatexWriter
     {
         ArgumentNullException.ThrowIfNull(oMath);
         if (oMath.Name != M + "oMath") throw Unsupported(oMath);
-        var math = Normalize(oMath);
+        var math = Normalize(oMath, mode);
         var groups = new Grouping();
         var style = new Style(groups, mode == MathMode.Display, mode == MathMode.Display);
         string Render()
@@ -40,7 +40,7 @@ public static partial class OmmlLatexWriter
             try
             {
                 var paragraph = OmmlConverter.Convert(new LatexInput(text, mode));
-                var actual = Normalize(paragraph.Descendants(M + "oMath").First());
+                var actual = Normalize(paragraph.Descendants(M + "oMath").First(), mode);
                 if (XNode.DeepEquals(math, actual)) return true;
                 if (required) throw Unsupported(Difference(math, actual));
             }
@@ -131,7 +131,7 @@ public static partial class OmmlLatexWriter
 
     private static string? Property(XElement node, string name) => Value(node.Element(M + (node.Name.LocalName + "Pr")), name);
 
-    private static XElement Normalize(XElement source)
+    private static XElement Normalize(XElement source, MathMode mode)
     {
         var math = new XElement(source);
         math.DescendantsAndSelf().Attributes().Where(a => a.IsNamespaceDeclaration || a.Name == XNamespace.Xml + "space").Remove();
@@ -141,8 +141,15 @@ public static partial class OmmlLatexWriter
             properties.Elements().Where(e => e.Name != W + "color").Remove();
             if (!properties.HasElements) properties.Remove();
         }
+        var numberMarkup = new HashSet<XElement>();
+        if (mode == MathMode.Display && math.Element(M + "eqArr") is { } array
+            && !math.Elements().Skip(1).Any() && Property(array, "maxDist") == "1")
+        {
+            foreach (var row in array.Elements(M + "e")) NormalizeNumbering(row, numberMarkup);
+        }
         foreach (var node in math.Descendants().ToList())
         {
+            if (numberMarkup.Contains(node)) continue;
             if (node.Name.Namespace == W && (node.Name == W + "rPr" || node.Name == W + "color" && node.Parent?.Name == W + "rPr"))
                 continue;
             if (node.Name.Namespace != M) throw Unsupported(node);
@@ -176,6 +183,7 @@ public static partial class OmmlLatexWriter
         var merged = new StringBuilder();
         foreach (var run in math.Descendants(M + "r").ToList())
         {
+            if (run.Element(W + "fldChar") is not null) continue;
             var text = Child(run, "t");
             if (run.Elements().Any(e => e != text && e.Name != W + "rPr" && e.Name != M + "rPr") || text.HasElements)
                 throw Unsupported(run);

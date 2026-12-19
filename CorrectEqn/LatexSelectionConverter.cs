@@ -1,5 +1,7 @@
 using CorrectEqn.Core;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
@@ -58,10 +60,10 @@ internal static class LatexSelectionConverter
 
     internal static bool Paste(Word.Application application, string text) => ConvertOrPaste(application, LatexOrigin.Clipboard, text);
 
-    internal static bool InsertFromEditor(Word.Application application, string text) =>
-        ConvertOrPaste(application, LatexOrigin.Editor, text);
+    internal static bool InsertFromEditor(Word.Application application, string text, bool replacing) =>
+        ConvertOrPaste(application, LatexOrigin.Editor, text, replacing);
 
-    private static bool ConvertOrPaste(Word.Application application, LatexOrigin origin, string pastedText)
+    private static bool ConvertOrPaste(Word.Application application, LatexOrigin origin, string pastedText, bool replacing = false)
     {
         var paste = origin != LatexOrigin.Selection;
         var context = "";
@@ -77,6 +79,14 @@ internal static class LatexSelectionConverter
             context = paste ? pastedText : TrackedText.FinalText(range);
             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
             var reading = EquationSource.Read(context, () => ConversionTarget.CoversWholeParagraphs(range), macros);
+            // The modal editor selected the whole equation before opening. Read its
+            // bookmarks in document order before insertion replaces the range.
+            var oldLabels = replacing ? range.Bookmarks.Cast<Word.Bookmark>()
+                .Where(bookmark => bookmark.Range.Start >= range.Start && bookmark.Range.End <= range.End)
+                .OrderBy(bookmark => bookmark.Range.Start)
+                .Select(bookmark => EquationLabels.LabelOf(bookmark.Name)).Where(label => label is not null).ToArray()
+                : Array.Empty<string>();
+            var updateOld = replacing && (oldLabels.Length != 0 || range.Fields.Cast<Word.Field>().Any(EquationFields.IsEquationSequence));
             if (reading.Kind == EquationReadingKind.Reference)
             {
                 var reference = reading.Reference;
@@ -92,8 +102,10 @@ internal static class LatexSelectionConverter
                     Messages.ShowError(string.Format(UiStrings.Current.ReferenceUndefined, reference.Label));
                     return false;
                 }
+                if (RemovesReferencedLabel(range.Document, oldLabels, Array.Empty<string>())) return false;
                 insertion = new InsertionState(range);
                 insertion.InsertReference(application, range, name, reference.Style);
+                if (updateOld) EquationFields.UpdateEquationNumbers(insertion.Document);
                 insertion.EndRecord(application);
                 return true;
             }
@@ -122,14 +134,17 @@ internal static class LatexSelectionConverter
                     return false;
                 }
             }
-            if (range.StoryType != Word.WdStoryType.wdMainTextStory && EquationFields.HasAutomaticNumber(paragraph))
+            var automatic = EquationFields.HasAutomaticNumber(paragraph);
+            if (range.StoryType != Word.WdStoryType.wdMainTextStory && automatic)
             {
                 DebugLog.Write(() => "Refused: automatic number outside the main text");
                 Messages.ShowError(UiStrings.Current.AutomaticNumberOutsideMainText);
                 return false;
             }
-            foreach (var label in EquationLabels.Of(paragraph))
+            var labels = EquationLabels.Of(paragraph);
+            foreach (var label in labels)
             {
+                if (oldLabels.Contains(label)) continue;
                 // EquationLabels.Of returns only labels whose bookmark name LabelOf has checked.
                 if (!EquationLabels.TryGetBookmarkName(label, out var name))
                     throw new InvalidOperationException($"EquationLabels.Of returned a label without a bookmark name: {label}");
@@ -138,10 +153,12 @@ internal static class LatexSelectionConverter
                 Messages.ShowError(string.Format(UiStrings.Current.LabelAlreadyUsed, label));
                 return false;
             }
+            if (RemovesReferencedLabel(range.Document, oldLabels, labels)) return false;
             var package = FlatOpcPackage.Create(paragraph, range.Paragraphs[1].Range.WordOpenXML);
             insertion = new InsertionState(range);
             insertion.Insert(application, range, package, IsDisplay(paragraph));
-            EquationFields.UpdateEquationNumbers(insertion.Document, paragraph);
+            if (automatic || updateOld || replacing && labels.Count != 0)
+                EquationFields.UpdateEquationNumbers(insertion.Document);
             insertion.PlaceCaretAfterEquation(application, IsDisplay(paragraph));
             insertion.EndRecord(application);
             return true;
@@ -158,6 +175,20 @@ internal static class LatexSelectionConverter
         finally
         {
             CloseRecord(application, insertion);
+        }
+        return false;
+    }
+
+    private static bool RemovesReferencedLabel(Word.Document document, string[] oldLabels, IReadOnlyList<string> labels)
+    {
+        if (oldLabels.All(labels.Contains)) return false;
+        var referenced = new HashSet<string>(EquationFields.References(document).Select(reference => reference.Label));
+        foreach (var label in oldLabels)
+        {
+            if (labels.Contains(label) || !referenced.Contains(label)) continue;
+            DebugLog.Write(() => $"Refused: referenced label would be removed: {label}");
+            Messages.ShowError(string.Format(UiStrings.Current.EditorReferencedLabel, label));
+            return true;
         }
         return false;
     }
