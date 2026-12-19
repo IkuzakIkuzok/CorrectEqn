@@ -1,6 +1,6 @@
 # Edit numbered and labelled equations in the LaTeX editor (stage 2)
 
-- Status: Approved
+- Status: Approved (3.2: lone tagged row with `&` amended 2026-12-20, approved by the human)
 - Task ID: 20261220-edit-numbered
 - Branch: agents/edit-numbered
 
@@ -50,8 +50,8 @@ and "Reading and replacing an existing equation" (stage 1).
 normalized OMML, else it throws `OmmlNotWritableException`. It now also writes numbered equations (Display mode):
 
 - Environment: when any row has an automatic number, `equation` for one row without a top-level `&`, else `align`
-  when any row has a top-level `&`, else `gather`. When no row has an automatic number: one row is written without an
-  environment (`x\tag{A}`); several rows use `align*` when any row has a top-level `&`, else `gather*`. The same
+  when any row has a top-level `&`, else `gather`. When no row has an automatic number: one row without a top-level `&`
+  is written without an environment (`x\tag{A}`); otherwise `align*` when any row has a top-level `&`, else `gather*`. The same
   `align*` / `gather*` choice now applies to an unnumbered top-level display `m:eqArr` too
   (`\begin{gather*}a\\b\end{gather*}` is written back as `\begin{gather*}a\\b\end{gather*}`, not `align*`).
 - Each row ends, in this order, with: `\tag{text}` or `\tag*{text}` for a tag; `\notag` for a row without a number
@@ -73,6 +73,7 @@ Exact examples (input converted in Display mode, then written):
 | `\begin{equation*}a\tag{A}\end{equation*}` | `a\tag{A}` |
 | `\begin{align*}a&=b\tag{1a}\\c&=d\end{align*}` | `\begin{align*}a&=b\tag{1a}\\c&=d\end{align*}` |
 | `\begin{gather*}a\\b\end{gather*}` | `\begin{gather*}a\\b\end{gather*}` |
+| `\begin{align*}a&=b\tag{1}\end{align*}` | `\begin{align*}a&=b\tag{1}\end{align*}` |
 
 (Checked with the current converter: `x\tag{A}` and `\begin{equation*}x\tag{A}\end{equation*}`, `\begin{equation}a\end{equation}`
 and `\begin{gather}a\end{gather}`, `\notag` and `\nonumber` give the same OMML; `x\tag*{(A)}\label{eq:x}` puts the
