@@ -128,7 +128,7 @@ the line between the editor's text box and its buttons.
 | A6 | Open the editor, type `$xyz$`, press Ctrl+Enter (the caret is now right after the equation). Press ← twice, then open the editor | The editor does not open; a message 「数式やフィールドの中には挿入できません。」 appears | R2 | Manual |
 | A7 | Press **挿入 → 図形 → 正方形/長方形** and drag on the page to draw a rectangle. Click the page outside the rectangle, press Ctrl+Home. Open the editor, type `\[a\]`, press Ctrl+Enter | A message 「図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから挿入してください。」 appears and the editor stays open | R2 | Manual |
 | A8 | Open Notepad, type `$$$$`, press Ctrl+A, then Ctrl+C. Click Word's blank document and press **Insert → LaTeX → LaTeX を貼り付け** | An error message appears whose first line is 「貼り付ける LaTeX がありません。」 | R1 | Manual |
-| A9 | Press **挿入 → 図形 → 正方形/長方形** and drag on the page to draw a rectangle. Click the page outside the rectangle, press Ctrl+Home. Open Notepad, type `\[a\]`, press Ctrl+A, then Ctrl+C. Click Word's document outside the rectangle, press Ctrl+Home, and press **Insert → LaTeX → LaTeX を貼り付け** | A message 「図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから貼り付けてください。」 appears | R1 | Manual |
+| A9 | Press **挿入 → 図形 → 正方形/長方形** and drag on the page to draw a rectangle. Open Notepad, type `\[a\]`, press Ctrl+A, then Ctrl+C. Click Word's document outside the rectangle, press Ctrl+Home, and press **Insert → LaTeX → LaTeX を貼り付け** | A message 「図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから貼り付けてください。」 appears | R1 | Manual |
 
 ## 8. Validation
 
