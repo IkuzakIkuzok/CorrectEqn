@@ -218,6 +218,9 @@ public static partial class OmmlLatexWriter
             string.Join("&", row.Elements(M + "e").Select(cell => Sequence(cell, cellStyle)))));
     }
 
+    private static bool IsAlignmentRun(XElement item) =>
+        item.Name == M + "r" && item.Elements().Count() == 1 && item.Value.Contains('&');
+
     private static string EquationArray(XElement node, Style style)
     {
         var options = VerticalPosition(node);
@@ -233,7 +236,8 @@ public static partial class OmmlLatexWriter
         {
             var content = row.Elements().ToList();
             var suffix = numbered ? ReadNumber(content, automatic) : "";
-            if (singleTag) return Sequence(content, style) + suffix;
+            // A lone tagged row needs no environment unless it has alignment markers.
+            if (singleTag && !content.Any(IsAlignmentRun)) return Sequence(content, style) + suffix;
             // Word merges alignment markers with ordinary text. Each second &
             // in aligned/align/align* regenerates the preceding EM SPACE automatically.
             var cell = new List<XElement>();
@@ -242,7 +246,7 @@ public static partial class OmmlLatexWriter
             var markers = 0;
             foreach (var item in content)
             {
-                if (item.Name != M + "r" || item.Elements().Count() != 1 || !item.Value.Contains('&'))
+                if (!IsAlignmentRun(item))
                 {
                     cell.Add(item);
                     continue;

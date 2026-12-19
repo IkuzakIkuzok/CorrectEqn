@@ -346,7 +346,7 @@ public sealed class OmmlLatexWriterTests
     [InlineData(@"\begin{gather}a\tag{A}\label{eq:a}\\b\label{eq:b}\\c\notag\end{gather}")]
     [InlineData(@"\begin{gather*}a\tag*{B}\\b\end{gather*}")]
     [InlineData(@"\begin{gather}\begin{matrix}a&b\end{matrix}\\c\end{gather}")]
-    [InlineData(@"\begin{align*}a&=b\tag{1}\end{align*}", @"a\&=b\tag{1}")]
+    [InlineData(@"\begin{align*}a&=b\tag{1}\end{align*}")]
     [InlineData(@"\begin{equation}\frac{a}{b}\label{eq:frac}\end{equation}")]
     [InlineData(@"\begin{gather}x\label{eq:z}\\y\label{eq:a}\end{gather}")]
     [InlineData(@"\begin{equation}x\#y\end{equation}")]
