@@ -267,24 +267,44 @@ internal static class LatexEditorCommand
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            if (keyData != (Keys.Control | Keys.A)) return base.ProcessCmdKey(ref msg, keyData);
-            SelectAll();
-            return true;
+            switch (keyData)
+            {
+                case Keys.Control | Keys.A:
+                    SelectAll();
+                    return true;
+                case Keys.Control | Keys.Tab:
+                case Keys.Control | Keys.Shift | Keys.Tab:
+                    return base.ProcessDialogKey(keyData & ~Keys.Control);
+                case Keys.Tab:
+                    TryApplyEdit(EditorIndent.Tab(this.Text, this.SelectionStart, this.SelectionLength));
+                    return true;
+                case Keys.Shift | Keys.Tab:
+                    TryApplyEdit(EditorIndent.ShiftTab(this.Text, this.SelectionStart, this.SelectionLength));
+                    return true;
+                case Keys.Enter:
+                    TryApplyEdit(EditorIndent.Enter(this.Text, this.SelectionStart, this.SelectionLength));
+                    return true;
+                default:
+                    return base.ProcessCmdKey(ref msg, keyData);
+            }
         }
 
         protected override void OnKeyPress(KeyPressEventArgs e)
         {
             base.OnKeyPress(e);
             if (e.Handled || this.ReadOnly || e.KeyChar is not ('{' or '}' or '\b')) return;
-            var edit = BraceCompletion.Apply(this.Text, this.SelectionStart, this.SelectionLength, e.KeyChar);
-            if (edit is null) return;
-            if (this.MaxLength > 0 && this.TextLength - edit.ReplaceLength + edit.Replacement.Length > this.MaxLength) return;
+            e.Handled = TryApplyEdit(BraceCompletion.Apply(this.Text, this.SelectionStart, this.SelectionLength, e.KeyChar));
+        }
 
-            e.Handled = true;
+        private bool TryApplyEdit(BraceEdit? edit)
+        {
+            if (this.ReadOnly || edit is null) return false;
+            if (this.MaxLength > 0 && this.TextLength - edit.ReplaceLength + edit.Replacement.Length > this.MaxLength) return false;
             Select(edit.ReplaceStart, edit.ReplaceLength);
             if (edit.ReplaceLength != 0 || edit.Replacement.Length != 0)
                 this.SelectedText = edit.Replacement;
             Select(edit.SelectionStart, edit.SelectionLength);
+            return true;
         }
     }
 }

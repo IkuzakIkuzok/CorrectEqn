@@ -40,6 +40,9 @@ with your text. Typing `{` also types the closing `}` (around the selected text,
 brace such as `\{`; typing `}` right before a `}` moves past it, and Backspace between `{` and `}` deletes both.
 Typing the `}` that closes `\begin{…}` also types the matching `\end{…}` after the cursor, unless the text
 already has an `\end` for it.
+**Tab** inserts two spaces at the cursor, or indents every selected line by two spaces, and **Shift+Tab** removes one
+level. **Enter** keeps the current line's indentation; between `\begin{…}` and its `\end{…}` it puts the
+`\end{…}` on its own line, with an indented line in between. **Ctrl+Tab** moves to the buttons.
 While you type, the line under the text shows the first conversion error and where it is (line and character);
 the document-dependent checks, such as undefined labels, are made when inserting.
 **Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and
