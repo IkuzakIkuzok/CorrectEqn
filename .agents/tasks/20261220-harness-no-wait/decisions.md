@@ -1,0 +1,4 @@
+- [Codex] A long sweep counter read with Interlocked.Read and incremented with Interlocked.Increment.
+- [Codex] Stopwatch for the WaitForSweep timeout.
+- [Codex] Fake automation and range as PSCustomObject instances with script methods and a mode property.
+- [Codex] The question case also checks that the box was answered No, not only the recorded text.
