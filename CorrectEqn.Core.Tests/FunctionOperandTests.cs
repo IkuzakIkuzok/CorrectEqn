@@ -190,9 +190,9 @@ public sealed class FunctionOperandTests
         Assert.Equal(expected, Text(Convert(source).Descendants(M + "func").First().Element(M + "e")!));
 
     [Theory] // A29
-    [InlineData("README.md", "Brackets, letters, and digits written right after a function name such as `\\sin` or `\\lim` are spaced as in LaTeX: `\\sin(-x)`, `\\lim_{x\\to0} f(x)`, and `\\sin 2x` show no extra gap. In Word they become the function's argument; this only sets the spacing and does not say what the function applies to. In `\\sin x, y`, Word still leaves a small gap before the comma.")]
-    [InlineData("README.ja.md", "`\\sin` や `\\lim` などの関数名の直後に書いた括弧・文字・数字は、LaTeX と同じ間隔で表示されます。たとえば `\\sin(-x)`、`\\lim_{x\\to0} f(x)`、`\\sin 2x` に余分な隙間は入りません。Word ではこれらが関数の引数になりますが、間隔を合わせるためのもので、関数が何に作用するかを表すものではありません。`\\sin x, y` では、カンマの前に Word によって小さな隙間が入ります。")]
-    public void ReadmeContainsVerbatimParagraph(string name, string paragraph)
+    [InlineData("docs/LATEX-REFERENCE.md", "Brackets, letters, and digits written right after a function name such as `\\sin` or `\\lim` are spaced as in LaTeX: `\\sin(-x)`, `\\lim_{x\\to0} f(x)`, and `\\sin 2x` show no extra gap. In Word they become the function's argument; this only sets the spacing and does not say what the function applies to. In `\\sin x, y`, Word still leaves a small gap before the comma.")]
+    [InlineData("docs/LATEX-REFERENCE.ja.md", "`\\sin` や `\\lim` などの関数名の直後に書いた括弧・文字・数字は、LaTeX と同じ間隔で表示されます。たとえば `\\sin(-x)`、`\\lim_{x\\to0} f(x)`、`\\sin 2x` に余分な隙間は入りません。Word ではこれらが関数の引数になりますが、間隔を合わせるためのもので、関数が何に作用するかを表すものではありません。`\\sin x, y` では、カンマの前に Word によって小さな隙間が入ります。")]
+    public void ReferenceContainsVerbatimParagraph(string name, string paragraph)
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
         while (directory is not null && !File.Exists(Path.Combine(directory.FullName, name))) directory = directory.Parent;

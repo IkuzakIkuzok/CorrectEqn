@@ -31,18 +31,22 @@ public sealed class ReleaseFeedTests
     [InlineData("README.md", null, "https://github.com/IkuzakIkuzok/CorrectEqn/blob/main/README.md")]
     [InlineData("README.md", "1.10.12", "https://github.com/IkuzakIkuzok/CorrectEqn/blob/v1.10.12/README.md")]
     [InlineData("README.md", "1.8.0.0", "https://github.com/IkuzakIkuzok/CorrectEqn/blob/v1.8.0/README.md")]
-    public void ReadmeUriPointsToTheReleaseTagOrMain(string fileName, string? release, string expected) =>
-        Assert.Equal(expected, ReleaseFeed.ReadmeUri(fileName, release == null ? null : new Version(release)).AbsoluteUri);
+    [InlineData("docs/USAGE.md", "1.17.0", "https://github.com/IkuzakIkuzok/CorrectEqn/blob/v1.17.0/docs/USAGE.md")]
+    [InlineData("docs/USAGE.ja.md", "1.17.0", "https://github.com/IkuzakIkuzok/CorrectEqn/blob/v1.17.0/docs/USAGE.ja.md")]
+    [InlineData("docs/USAGE.md", null, "https://github.com/IkuzakIkuzok/CorrectEqn/blob/main/docs/USAGE.md")]
+    [InlineData("docs/USAGE.ja.md", null, "https://github.com/IkuzakIkuzok/CorrectEqn/blob/main/docs/USAGE.ja.md")]
+    public void DocumentUriPointsToTheReleaseTagOrMain(string fileName, string? release, string expected) =>
+        Assert.Equal(expected, ReleaseFeed.DocumentUri(fileName, release == null ? null : new Version(release)).AbsoluteUri);
 
     [Fact]
-    public void ReadmeUriRejectsTwoComponentVersions() =>
-        Assert.Throws<ArgumentException>(() => ReleaseFeed.ReadmeUri("README.md", new Version(1, 8)));
+    public void DocumentUriRejectsTwoComponentVersions() =>
+        Assert.Throws<ArgumentException>(() => ReleaseFeed.DocumentUri("README.md", new Version(1, 8)));
 
     [Fact]
-    public void ReadmeUriRejectsMissingFileNames()
+    public void DocumentUriRejectsMissingFileNames()
     {
-        Assert.Throws<ArgumentNullException>(() => ReleaseFeed.ReadmeUri(null!, null));
-        Assert.Throws<ArgumentException>(() => ReleaseFeed.ReadmeUri("", null));
+        Assert.Throws<ArgumentNullException>(() => ReleaseFeed.DocumentUri(null!, null));
+        Assert.Throws<ArgumentException>(() => ReleaseFeed.DocumentUri("", null));
     }
 
     [Theory]

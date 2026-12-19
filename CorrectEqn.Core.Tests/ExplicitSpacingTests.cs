@@ -104,9 +104,9 @@ public sealed class ExplicitSpacingTests
     }
 
     [Theory]
-    [InlineData("README.md", @"`\iff`, `\implies`, and `\impliedby` include the spaces amsmath puts around their arrows, as `\;` does. In `align`, `align*`, and `aligned`, a `\quad` space separates the column pairs (`a &= b & c &= d`). In `align` and `align*`, LaTeX spreads the pairs across the line; Word shows them a `\quad` apart, or spreads them itself when the rows have equation numbers.")]
-    [InlineData("README.ja.md", @"`\iff`、`\implies`、`\impliedby` には、amsmath と同じく矢印の前後に `\;` と同じ空白が入ります。`align`、`align*`、`aligned` では、列の組（`a &= b & c &= d`）の間に `\quad` と同じ空白が入ります。`align` と `align*` では、LaTeX は組を行全体に広げますが、Word では `\quad` 分の間隔になります。式番号の付いた行では、Word も組を行全体に広げます。")]
-    public void ReadmeDocumentsSpaces(string file, string paragraph)
+    [InlineData("docs/LATEX-REFERENCE.md", @"`\iff`, `\implies`, and `\impliedby` include the spaces amsmath puts around their arrows, as `\;` does. In `align`, `align*`, and `aligned`, a `\quad` space separates the column pairs (`a &= b & c &= d`). In `align` and `align*`, LaTeX spreads the pairs across the line; Word shows them a `\quad` apart, or spreads them itself when the rows have equation numbers.")]
+    [InlineData("docs/LATEX-REFERENCE.ja.md", @"`\iff`、`\implies`、`\impliedby` には、amsmath と同じく矢印の前後に `\;` と同じ空白が入ります。`align`、`align*`、`aligned` では、列の組（`a &= b & c &= d`）の間に `\quad` と同じ空白が入ります。`align` と `align*` では、LaTeX は組を行全体に広げますが、Word では `\quad` 分の間隔になります。式番号の付いた行では、Word も組を行全体に広げます。")]
+    public void ReferenceDocumentsSpaces(string file, string paragraph)
     {
         var directory = new DirectoryInfo(System.AppDomain.CurrentDomain.BaseDirectory);
         while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "CorrectEqn.slnx"))) directory = directory.Parent;
@@ -114,6 +114,6 @@ public sealed class ExplicitSpacingTests
         var readme = File.ReadAllText(Path.Combine(directory.FullName, file)).Replace("\r\n", "\n");
         Assert.Contains(paragraph, readme);
         var preceding = readme.Substring(0, readme.IndexOf(paragraph, System.StringComparison.Ordinal)).TrimEnd();
-        Assert.StartsWith(file == "README.md" ? "Word spaces a few symbols differently" : "Word では一部の記号の空白", preceding.Substring(preceding.LastIndexOf("\n\n", System.StringComparison.Ordinal) + 2));
+        Assert.StartsWith(file == "docs/LATEX-REFERENCE.md" ? "Word spaces a few symbols differently" : "Word では一部の記号の空白", preceding.Substring(preceding.LastIndexOf("\n\n", System.StringComparison.Ordinal) + 2));
     }
 }

@@ -1,0 +1,163 @@
+# CorrectEqn LaTeX リファレンス
+
+[English](LATEX-REFERENCE.md) · [README](../README.ja.md) · [ユーザーガイド](USAGE.ja.md)
+
+このリファレンスでは、CorrectEqn が変換する LaTeX とその変換方法を説明します。変換の操作は
+[ユーザーガイド](USAGE.ja.md)で説明しています。
+
+## 対応している LaTeX
+
+トークン間の空白は無視され、`%` から行末まではコメントです。記号は `unicode-math` パッケージと同じ文字に変換されます。
+そのほかの文字（`α`、`→`、日本語など）はそのまま使われます。
+
+| 分類 | 対応しているもの |
+|---|---|
+| 文字・数字・記号 | `+ - = < > ( ) [ ] , . ; : ! / ' ''` と縦棒（`-` はマイナス記号、`'` はプライムになります） |
+| ギリシャ文字 | `\alpha` … `\omega`、`\varepsilon \vartheta \varpi \varrho \varsigma \varphi`、`\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Upsilon \Phi \Psi \Omega`（立体）、`\varGamma \varDelta \varTheta \varLambda \varXi \varPi \varSigma \varUpsilon \varPhi \varPsi \varOmega`（斜体） |
+| 二項演算子 | `\pm \mp \times \div \cdot \ast \circ \bullet \oplus \ominus \otimes \cap \cup \wedge \land \vee \lor \neg \lnot \setminus`、`\amalg \bigtriangledown \bigtriangleup \dagger \ddagger \odot \oslash \sqcap \sqcup \star \triangleleft \triangleright \uplus \wr \diamond \bigcirc` |
+| 関係記号 | `\leq \le \geq \ge \neq \ne \approx \equiv \sim \simeq \cong \propto \ll \gg \subset \subseteq \supset \supseteq \in \notin \ni \perp \parallel \mid`、`\asymp \bowtie \dashv \doteq \frown \smile \models \prec \preceq \succ \succeq \sqsubseteq \sqsupseteq \vdash \owns` |
+| 矢印 | `\xrightarrow[…]{…} \xleftarrow[…]{…}`（上下両方にラベルがある場合、Word 上で後から下側のラベルを編集しても矢印の幅は変わりません）、`\to \rightarrow \leftarrow \gets \Rightarrow \Leftarrow \Leftrightarrow \leftrightarrow \longrightarrow \longleftarrow \Longrightarrow \Longleftrightarrow \mapsto \implies \iff \uparrow \downarrow`、`\hookleftarrow \hookrightarrow \leftharpoondown \leftharpoonup \rightharpoondown \rightharpoonup \Longleftarrow \longleftrightarrow \longmapsto \nearrow \nwarrow \searrow \swarrow \Uparrow \Downarrow \updownarrow \Updownarrow \impliedby` |
+| その他の記号 | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`、`\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso` |
+| AMS symbols | `amssymb` の全記号（「対応していないもの」に挙げたものを除く） |
+| エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
+| 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`、バックスラッシュ + スペース |
+| 分数 | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom` |
+| 根号 | `\sqrt{x}`、`\sqrt[n]{x}` |
+| 囲み | `\boxed{…}` |
+| 打ち消し線 | `\cancel{…} \bcancel{…} \xcancel{…}` |
+| 否定 | `\not` は否定形の文字が存在する場合のみ対応（例: `\not=` `\not\in` `\not\subseteq`）。`\not\leqslant` などは Word が斜線を重ねて表示できないためエラーになります。 |
+| 上付き・下付き | `x^a`、`x_a`、`x_a^b`、土台のない添字（`{}^{14}C`）、`\prescript{上付き}{下付き}{本体}` |
+| 大型演算子 | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`（上下限、`\limits` / `\nolimits` 付きも可）、`\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint`、四隅の添字 `\sideset{_a^b}{_c^d}\sum` |
+| 関数 | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \dim \ker \deg \arg \hom`、`\operatorname{…}` |
+| 極限型の関数 | `\lim \max \min \sup \inf \liminf \limsup \Pr \det \gcd`、`\operatorname*{…}`（上下限は、ディスプレイスタイルでは名前の下と上に、それ以外では横に置かれます。`\limits` / `\nolimits` を付けるとそれに従います） |
+| 括弧 | `\left … \middle … \right`（中身に合わせて伸びる）、`\big \Big \bigg \Bigg` とその `l` / `r` / `m` 付き（大きさは反映されず、通常の大きさの括弧になります）；`\ab(…)`（physics2；`[ ] \{ \} < > \lbrace \langle \vert \Vert`、縦棒、バックスラッシュ + 縦棒にも対応；`\ab*`、`\ab\big` … `\ab\Biggg`）、`\pab \bab \Bab \vab \aab \Vab` |
+| 括弧に使える文字 | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`、縦棒、バックスラッシュ + 縦棒、`\lbrace \rbrace \backslash` |
+| アクセント | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`、`\mathring \dddot \ddddot` |
+| 上下に置くもの | `\overline \underline \overbracket \underbracket \overparen \underparen \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset \overrightarrow \overleftarrow \overleftrightarrow \underrightarrow \underleftarrow \underleftrightarrow` |
+| 剰余 | `\bmod \pmod{n} \mod{n} \pod{n}` |
+| 見えない数式・寸法の調整 | `\phantom \hphantom \vphantom \smash \mathrlap` |
+| 数式のグループ | `\ensuremath{…}` |
+| 色 | `\color{spec}`、`\textcolor{spec}{x}`。xcolor の基本色名: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white。`[model]{values}` による `rgb`、`RGB`、`HTML`、`gray` モデル |
+| 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
+| テキスト | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}`（空白も保持） |
+| 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array`（`array` は `l c r`、`*{n}{…}`、`[t]`/`[b]`/`[c]`、両端の `@{}`） |
+| 場合分け | `cases`（列は左揃え、括弧は伸びる） |
+| 複数行 | `align align* gather gather* equation equation*`（別行立てのみ）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
+| 式番号 | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
+| 数式スタイル | `\displaystyle \textstyle \scriptstyle \scriptscriptstyle` |
+
+書体コマンドの入れ子は LaTeX に従い、内側の指定が優先されます。`\boldsymbol` / `\bm` は太字を追加します。
+`\mathit` 内の数字は立体のままで、`\mathnormal` の数字はオールドスタイルにはなりません。Word に該当する数字がないためです。
+
+`\!`、`\negthinspace`、`\negmedspace`、`\negthickspace` は、Word の数式に負の空白がないため無視されます。
+
+ディスプレイスタイルまたはテキストスタイルの `,` と `;` の後には、同じグループ・セル・数式の中で別の数式要素が続く場合に細い空白が入ります（続く数式要素を探すときは、空白コマンド、`\label`、`\color`、`\tag`、スタイル切り替えを飛ばします）。スクリプトスタイルとスクリプトスクリプトスタイルでは空白を入れません。グループ・セル・数式・`\left…\right` の区間・大型演算子の被演算子の末尾にも入れません。`1{,}5` のように空白を入れたくないときは、`{,}` や `{;}` と書いてください。それ以外の数式要素間の空白は、次の2つの段落で説明するものを除いて Word に任せます。
+
+Word では一部の記号の空白が LaTeX と異なるため、アドインで補正します。`:` は LaTeX と同じく関係記号として空白が入り（`f : A \to B`、`x := y`。`\colon` は句読点のコロンのまま）、`!` と `\triangle` は通常の記号として、`\xrightarrow` と `\xleftarrow` は関係記号として空白が入ります。`:` と矢印の前後の空白は空白文字として挿入されます。Word 上で見えるので削除もできます。スクリプトスタイルとスクリプトスクリプトスタイルでは空白を入れません。
+
+`\iff`、`\implies`、`\impliedby` には、amsmath と同じく矢印の前後に `\;` と同じ空白が入ります。`align`、`align*`、`aligned` では、列の組（`a &= b & c &= d`）の間に `\quad` と同じ空白が入ります。`align` と `align*` では、LaTeX は組を行全体に広げますが、Word では `\quad` 分の間隔になります。式番号の付いた行では、Word も組を行全体に広げます。
+
+`\sin` や `\lim` などの関数名の直後に書いた括弧・文字・数字は、LaTeX と同じ間隔で表示されます。たとえば `\sin(-x)`、`\lim_{x\to0} f(x)`、`\sin 2x` に余分な隙間は入りません。Word ではこれらが関数の引数になりますが、間隔を合わせるためのもので、関数が何に作用するかを表すものではありません。`\sin x, y` では、カンマの前に Word によって小さな隙間が入ります。
+
+`\sfrac` と `\nicefrac` は斜めの分数になります。
+
+`\smash{x}`（または `[tb]`）はベースラインより上の高さと下の深さを、`[t]` は上側だけ、`[b]` は下側だけをゼロにします。`\mathrlap{x}` は内容を表示したまま幅をゼロにします。
+
+`\overbracket`・`\underbracket`・`\overparen`・`\underparen` にも、`\overbrace`・`\underbrace` と同様に、上に置く括弧には `^`、下に置く括弧には `_` で注釈を付けられます。
+
+`\prescript{上付き}{下付き}{本体}` は本体の前に添字を置きます。空の添字や、コマンドの後に通常の添字を付ける形にも対応します。
+
+`\sideset{_a^b}{_c^d}\sum` は大型演算子の四隅に添字を置きます（`{'}` のようなプライムも使えます）。`\sideset` の演算子の後に書いた上下限は、ディスプレイスタイルでは上下に、それ以外では横に置かれます（`\limits` / `\nolimits` があればそれに従います）。`\sideset` はディスプレイスタイル以外では近似変換が必要です（[近似変換](#近似変換)を参照）。
+
+`aligned` と `gathered` では `\begin{…}` の後に `[t]`、`[b]`、`[c]` を指定できます。
+それぞれ先頭行、最終行、中央を周囲の数式に揃えます。省略時は `[c]` と同じです。
+オプションの前には空白やコメントを置けます。それ以外の値は通常・近似どちらの変換でもエラーになります。
+`\\` で改行できる場所では `\\*` も近似なしで使用できます。Word は数式配列をページ間で分割しません。
+改行の行間オプションは空白やコメントの後でも認識されます。次の行を文字としての角括弧で始めるには `\\ {[}…` と書いてください。
+
+`\displaystyle`、`\textstyle`、`\scriptstyle`、`\scriptscriptstyle` は、グループ・引数・行列のセル・`&` で区切られた位置合わせの各部分の末尾まで適用されます。入れ子の指定を含め、文字の大きさの変化を反映します。現在と同じスタイルの指定はそのまま変換できます。
+
+次の場合は Word で再現できないため、通常の変換ではエラーになります（分数については、別行立て数式での例外を後述します）。
+
+- 指定の範囲に分数がある
+- ディスプレイスタイルとほかのスタイルを切り替える範囲に大型演算子がある（ただし、分数の分子・分母、上付き・下付きの添字（上下限、`\underset`・`\overset`、矢印のラベルを含む）、根号の指数の中の大型演算子は、それぞれのスタイルになるので数えません。`\textstyle` の後では、`\boxed` の中や `aligned`・`gathered`・`split` の中の大型演算子も数えません）
+- 文字の大きさを変える範囲に `\boxed` や行列などの環境がある
+- スクリプトスクリプトスタイルから 2 段階大きくする
+
+近似変換では反映できる範囲で文字の大きさを変え、「文字の大きさだけ反映」「文字の大きさの変化を一部だけ反映」「反映されません」のいずれかを、コマンドと種類ごとに一度ずつ確認画面に表示します。
+
+`\dfrac` / `\dbinom` / `\cfrac` は分数全体をディスプレイスタイル、`\tfrac` / `\tbinom` はテキストスタイルにします。`\cfrac` の分子と分母は、amsmath に合わせて `\dfrac` と同じテキストスタイルになります。現在と同じスタイルならそのまま変換でき、それ以外は同じ近似方針に従います。別行立て数式の中では、スクリプトスタイル・スクリプトスクリプトスタイルの部分を除き、Word は分数の中や行列のセルの中にある分数も元の大きさで描きます。この範囲では `\dfrac`・`\dbinom`・`\cfrac`（たとえば連分数 `\cfrac{1}{1+\cfrac{1}{x}}`）もそのまま変換でき、`\displaystyle` も、指定の範囲に大型演算子がなければそのまま変換できます。この範囲のテキストスタイルの分数（`\frac{1}{1+\frac{1}{x}}` の内側の分数、行列のセルの分数、`\tfrac` など）は、LaTeX と同じく分子と分母をスクリプトスタイルの大きさにします。この範囲で分数の前に置いた `\textstyle` も、指定の範囲に大型演算子がなければそのまま変換できます。`smallmatrix` はセルをスクリプトスタイルにし、行と列の間隔には Word の行列の既定値を使います。スクリプトスクリプトスタイル内では近似変換が必要で、小さいままになります。セル内の分数やディスプレイスタイルの大型演算子も近似変換が必要になる場合があります。
+
+`array` は `l c r` の列指定、入れ子を含む `*{n}{…}` の繰り返し（最大 255 列）、縦位置 `[t]`/`[b]`/`[c]` に対応します。列間は 1em、両端は 0.5em で、両端の `@{}` はその余白を取り除きます。縦罫線、行頭の `\hline` と `\cline`、列間の `@{}` は通常の変換ではエラーになり、近似変換では削除されます。その他の列型と `@{text}` には対応していません。
+
+`\mathrlap[style]{x}` のオプションには上記 4 個のスタイルコマンドのいずれか（前後の空白可）、または空の指定を使えます。それ以外のオプションは通常の変換ではエラー、近似変換では削除されます。`\mathllap` と `\mathclap` は近似変換が必要で、文字を重ねて表示する効果は失われますが、オプションのスタイル指定は反映されます。
+
+`\cfrac` の配置オプションには対応しません。
+
+## マクロ定義
+
+**挿入 → LaTeX → マクロ定義** で開く定義ファイルには、次の規則で定義を書きます（ユーザーガイドの
+[マクロ](USAGE.ja.md#マクロ)を参照）。例:
+
+```latex
+\newcommand{\R}{\mathbb{R}}
+\newcommand\abs[1]{\left|#1\right|}
+\DeclareMathOperator{\tr}{tr}
+```
+
+ファイルには空白、`%` コメント、`\newcommand`、`\renewcommand`、`\DeclareMathOperator` を書けます（`*` 付きの演算子は `\lim` と同様に、ディスプレイスタイルでは上下限を下と上に、それ以外では横に置きます）。
+名前には半角英字を使い、大文字と小文字は区別します。`\newcommand` と `\renewcommand` はマクロ名を囲む波括弧を省略できます。
+`*` 付きの形も書けますが、`*` の有無で動作は変わりません。引数の個数は 0～9 個で、1 個以上の場合は `[1]`～`[9]` で指定し、定義の中では `#1`～`#9` で参照します。
+既存のマクロや組み込みコマンドを置き換えるには `\renewcommand` を使います。`\newcommand` で既知の名前は定義できません。
+引数は波括弧で囲んだグループまたは単一トークンです。テキストやタグの中も含めて入れ子のマクロを展開し、
+1 回の変換で 1000 回を超える展開はエラーになります。
+
+LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数を省略可能にできます。
+たとえば `\newcommand{\name}[2][D]{(#1|#2)}` に対して、`\name[value]{x}` は最初の引数を指定し、
+`\name{x}` は既定値を使います。このようなマクロの直後の `[` は常に省略可能な引数の開始になります。
+角括弧そのものを書くには `{[}` と書いてください。
+
+選択範囲内の `\newcommand` などの定義には対応していません。定義ファイルでも `\def`、`\let`、
+`\newenvironment` は使えません。
+
+## 近似変換
+
+近似変換は通常の変換に失敗したときに試みます。確認画面については、ユーザーガイドの
+[近似変換](USAGE.ja.md#近似変換)を参照してください。近似変換は以下の規則に従います。
+
+未対応の色指定は削除され、確認画面にも表示されます。下の一覧にあるコマンドのうち、引数を取るものについては、省略可能な引数や `*` 付きの形には対応しません。ただし `\mathllap` と `\mathclap` は例外です。省略可能な引数によるスタイル指定は反映されますが、文字を重ねて表示する効果は失われます。
+
+`\sfrac[instance]{a}[separator]{b}`、`\nicefrac[font]{a}{b}`、`\overbracket[thickness][height]{x}`、`\underbracket[thickness][height]{x}` のオプションは通常の変換ではエラーになります。近似変換ではオプションを削除し、該当するコマンドをそれぞれ一度ずつ一覧に表示します。無効な `\smash` オプションはどちらの変換でもエラーになります。
+
+行間指定 `\\[length]` と `\\*[length]` は通常の変換ではエラーになります。近似変換では行間指定を削除し、
+複数行に指定があっても `\\[…]` → `\\` を一度だけ一覧に表示します。Word の行間指定は個々の行ではなく配列全体に適用されるためです。
+閉じる `]` がないオプションは、どちらの変換でもエラーになります。
+
+`array` の縦罫線、`\hline`、`\cline`、列間の `@{}` は通常の変換ではエラーになります。近似変換ではこれらを削除し、種類ごとに一度ずつ、最初に現れた順に一覧に表示します。
+
+`multline` と `multline*` は通常の変換ではエラーになります。近似変換では各行を `gather` の行として、すべて中央にそろえます（LaTeX では最初の行が左寄せ、最後の行が右寄せになります）。一覧には `\begin{multline}` → `\begin{gather}`（星付きは `\begin{multline*}` → `\begin{gather*}`）を一度だけ表示します。`multline` の式番号は 1 つで、最後の行に付きます。`\tag`・`\label`・`\notag` はどの行に書いてもかまいません。`\tag` と `\label` はそれぞれ 1 回までです。
+
+`\sideset` は amsmath と同じく演算子をディスプレイの大きさで描きます。Word で再現できない位置（インライン数式、テキストスタイルの分数、添字の中）では通常の変換はエラーになります。近似変換では Word の演算子の大きさのまま変換し、`\sideset` を「（演算子の大きさの指定は反映されません）」として一覧に表示します。
+
+- `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
+- `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
+- `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`
+- `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除
+
+## 対応していないもの
+
+以下のうち特に断りのないものは、「対応していないコマンドです」または「対応していない環境です」というエラーになります。
+
+- **環境**: `multline`（近似変換で変換できます）、`eqnarray`、および上の表にない環境
+- **`array` の機能**: `\multicolumn`、列指定の `@{text}`、`!{…}`、`>{…}`、`<{…}`、列型 `p{…}`、`m{…}`、`b{…}`、`w{…}{…}`。どちらの変換でもエラーになります。
+- **コマンド**: `\mathop`、および上の表にないコマンド。`\ref` と `\eqref` は数式の外でのみ使え（ユーザーガイドの[参照とラベル](USAGE.ja.md#参照とラベル)を参照）、数式の中では使えません。
+  `\limits` / `\nolimits` を大型演算子・極限型の関数以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
+- **未対応の AMS 記号と `latexsym` パッケージの記号名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。次の 8 個の否定形を除き、近似変換で置き換えを提案します。
+  8 個の否定形 `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` には U+0338 COMBINING LONG SOLIDUS OVERLAY が必要ですが、Word はこれを重ねずに別の斜線として表示します。
+- **その他の未対応記号**: `\arrowvert` `\Arrowvert` `\bracevert`（固有の文字なし）、`\lgroup` `\rgroup` `\lmoustache` `\rmoustache`（Word で伸びない）、`\ldotp`（文字としては通常のピリオドと同じ）、`\smallint`（小さい積分記号で、固有の文字がない）、`\idotsint`（1 文字の記号がない）。`\lmoustache` と `\rmoustache` を除き、近似変換で置き換えを提案します。
+- **色**: 色の式（例: `red!50`）、上記以外のモデル、dvipsnames / svgnames などの色名セットには未対応です。未対応の色指定は近似変換で削除されます。`\definecolor`、`\colorbox` / `\fcolorbox` には未対応です。`\left … \right` の括弧（`\middle` を含む）は、すべて `\left` の位置の色になります。LaTeX では各括弧の位置で色を変えられますが、Word では括弧構造全体に一つの色しか指定できません。
+- **フォント**: `\textsf` / `\texttt` は、使用するフォントが文書ごとの選択になるため対応しません。
+- **スクリプト書体**: `\mathscr` は未対応です。Word が `\mathcal` と `\mathscr` を同じ字形で表示するためです。
+- **パッケージ**: `siunitx`、化学式のパッケージ（`mhchem` など）、`physics`、physics2 の `ab` 以外のモジュール（physics2 の `ab` コマンドのみ対応）
+- **括弧の大きさ**: `\big` … `\Bigg` は通常の大きさの括弧になります（伸びる括弧には `\left … \right` を使ってください）。
+- **深すぎる入れ子**: 入れ子が深すぎる数式は「数式の入れ子が深すぎます。」というエラーになります。Word が受け付ける入れ子は、分数・添字・大型演算子・`\left … \right`・関数でおよそ 120 段、行列でおよそ 80 段までです。このほか、読み取る入れ子は 255 段までです。数式の要素（文字、記号、コマンド、波かっこのグループ、`\left … \right`、環境）はそれぞれ 1 段と数え、コマンドの引数や、グループ・`\left … \right`・環境の中にある要素は、それより 1 段深くなります（`{x}` の `x` は 2 段目、`\frac{x}{y}` の `x` は 3 段目です）。

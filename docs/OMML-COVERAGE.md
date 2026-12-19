@@ -7,7 +7,7 @@ for it.
 ## Method
 
 - **Generated today**: the element and property names emitted by `CorrectEqn.Core/LatexParser.cs` and
-  `OmmlConverter.cs`, checked against the README's support tables.
+  `OmmlConverter.cs`, checked against the support tables of the LaTeX reference.
 - **Not generated**: hand-written OMML cases. `tools/Invoke-OmmlProbe.ps1` inserts each case into a separate hidden
   Word with `Range.InsertXML` and then:
   - renders each case to PNG contact sheets;

@@ -7,7 +7,7 @@ using Xunit;
 
 namespace CorrectEqn.Core.Tests;
 
-public sealed class ReadmeConsistencyTests
+public sealed class ReferenceConsistencyTests
 {
     // Copied from TeX Live 2024 via task 20261212-amssymb-aliases/amssymb-names.txt.
     // Independent of the production tables, including aliases and composites.
@@ -50,29 +50,29 @@ public sealed class ReadmeConsistencyTests
     private static readonly string[] JapaneseHeadings = ["## 対応している LaTeX", "## 近似変換", "## 対応していないもの"];
 
     [Fact]
-    public void C1SupportedNamesAreSupported() => AssertClean(SupportedErrors(ReadSections("README.md", EnglishHeadings)));
+    public void C1SupportedNamesAreSupported() => AssertClean(SupportedErrors(ReadSections("docs/LATEX-REFERENCE.md", EnglishHeadings)));
 
     [Fact]
-    public void C2UnsupportedNamesAreRejected() => AssertClean(UnsupportedErrors(ReadSections("README.md", EnglishHeadings)));
+    public void C2UnsupportedNamesAreRejected() => AssertClean(UnsupportedErrors(ReadSections("docs/LATEX-REFERENCE.md", EnglishHeadings)));
 
     [Fact]
-    public void C3AmssymbClaimIsComplete() => AssertClean(AmsErrors(ReadSections("README.md", EnglishHeadings)));
+    public void C3AmssymbClaimIsComplete() => AssertClean(AmsErrors(ReadSections("docs/LATEX-REFERENCE.md", EnglishHeadings)));
 
     [Fact]
-    public void C4TableNamesAreDocumented() => AssertClean(CoverageErrors(ReadSections("README.md", EnglishHeadings)));
+    public void C4TableNamesAreDocumented() => AssertClean(CoverageErrors(ReadSections("docs/LATEX-REFERENCE.md", EnglishHeadings)));
 
     [Fact]
-    public void C5ApproximatePairsMatchImplementation() => AssertClean(ApproximationErrors(ReadSections("README.md", EnglishHeadings)));
+    public void C5ApproximatePairsMatchImplementation() => AssertClean(ApproximationErrors(ReadSections("docs/LATEX-REFERENCE.md", EnglishHeadings)));
 
     [Fact]
     public void C6TranslationsAgree() => AssertClean(TranslationErrors(
-        ReadSections("README.md", EnglishHeadings), ReadSections("README.ja.md", JapaneseHeadings)));
+        ReadSections("docs/LATEX-REFERENCE.md", EnglishHeadings), ReadSections("docs/LATEX-REFERENCE.ja.md", JapaneseHeadings)));
 
     [Fact]
-    public void ReadmeMutationsExposeInconsistencies()
+    public void ReferenceMutationsExposeInconsistencies()
     {
-        // Mutations pick their targets from the README itself, so README edits do not break this test.
-        var original = ReadSections("README.md", EnglishHeadings);
+        // Mutations pick their targets from the reference itself, so reference edits do not break this test.
+        var original = ReadSections("docs/LATEX-REFERENCE.md", EnglishHeadings);
         var sections = (string[])original.Clone();
         sections[0] += "\n`\\foo` `\\AnotherUnknown`";
         Assert.Equal(["AnotherUnknown", "foo"], SupportedErrors(sections).OrderBy(name => name, StringComparer.Ordinal));
@@ -98,7 +98,7 @@ public sealed class ReadmeConsistencyTests
 
         var english = (string[])original.Clone();
         english[1] += "\n- `\\shortmid` → `\\bar`";
-        Assert.Contains(TranslationErrors(english, ReadSections("README.ja.md", JapaneseHeadings)),
+        Assert.Contains(TranslationErrors(english, ReadSections("docs/LATEX-REFERENCE.ja.md", JapaneseHeadings)),
             error => error.Contains(@"\shortmid → \bar"));
 
         var supported = Names(original[0]).OrderBy(name => name, StringComparer.Ordinal)
@@ -114,8 +114,8 @@ public sealed class ReadmeConsistencyTests
     [Fact]
     public void ContextSpecificCommandsRemainDescribableInBothLanguages()
     {
-        var english = ReadSections("README.md", EnglishHeadings);
-        var japanese = ReadSections("README.ja.md", JapaneseHeadings);
+        var english = ReadSections("docs/LATEX-REFERENCE.md", EnglishHeadings);
+        var japanese = ReadSections("docs/LATEX-REFERENCE.ja.md", JapaneseHeadings);
         english[0] += "\n`\\ref{…}` and `\\eqref{…}` work in body text only, and `\\tag{…}` only in display environments.";
         japanese[0] += "\n`\\ref{…}` と `\\eqref{…}` は本文中でのみ、`\\tag{…}` は別行立ての環境の中でのみ使えます。";
         english[2] += "\n`\\tag` inside `aligned`, `\\middle` outside `\\left … \\right`, `\\limits` after a function";
@@ -242,6 +242,6 @@ public sealed class ReadmeConsistencyTests
     private static void AssertClean(IEnumerable<string> errors)
     {
         var all = errors.Distinct(StringComparer.Ordinal).OrderBy(error => error, StringComparer.Ordinal).ToArray();
-        Assert.True(all.Length == 0, "README inconsistencies:\n" + string.Join("\n", all));
+        Assert.True(all.Length == 0, "LaTeX reference inconsistencies:\n" + string.Join("\n", all));
     }
 }

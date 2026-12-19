@@ -57,8 +57,8 @@ The tests cover `CorrectEqn.Core` and `CorrectEqn.Update`. Behavior inside Word 
 equation numbers, rendering, the update flow) is checked by hand in Word; the manual checks of each task are listed in
 its spec under `.agents/tasks/`.
 
-`ReadmeConsistencyTests` checks command names in backticks in the READMEs' Supported / Approximate / Not supported
-sections. Adding or moving a command must keep these checks consistent; prose outside backticks is free.
+`ReferenceConsistencyTests` checks command names in backticks in the Supported / Approximate / Not supported sections
+of the LaTeX reference (`docs/LATEX-REFERENCE.md`, `docs/LATEX-REFERENCE.ja.md`). Adding or moving a command must keep these checks consistent; prose outside backticks is free.
 
 - C1: Supported names work in strict math conversion or are also named in Approximate or Not supported.
 - C2: Not supported names are rejected in strict math conversion or are also named in Supported.
@@ -76,9 +76,31 @@ discovery intact, such as strings with unpaired surrogates, uses `[MemberData(..
 executes every row. The difference is expected, not a missing or duplicated test. `dotnet test --list-tests` shows
 the discovered count.
 
-## README wording
+## User documentation
 
-- The README is user-facing documentation, not a record of development history or an explanation of implementation details.
+The user documents come in English and Japanese, `*.md` and `*.ja.md`. Each one has a role, and a change is
+written in the document whose role it fits:
+
+| Document | Role |
+|---|---|
+| `README.md` | Overview, one line per feature, requirements, installation steps, getting started, links |
+| `docs/USAGE.md` (user guide) | Every operation: buttons, windows, keys, messages, where it works, limits |
+| `docs/LATEX-REFERENCE.md` (LaTeX reference) | Accepted LaTeX, spacing and style rules, macro definition syntax, approximate conversion rules, unsupported LaTeX |
+| `docs/DEVELOPMENT.md`, `docs/WORD-BEHAVIOR.md` | Implementation details and Word's behaviour, for developers |
+
+- The README lists a feature in one line and links to the guide. It has no key-by-key behaviour, no command lists, no
+  rule details and no messages, and it stays at about 100 lines per language. A new feature gets a README line only
+  when it is a new kind of operation; otherwise it goes only into the guide or the reference.
+- An operation that depends on LaTeX rules (macros, approximate conversion) is described in the guide, which links to
+  the rules in the reference; the reference links back to the guide for the operation.
+- Links between repository documents are relative (`docs/USAGE.md` from the README, `USAGE.md`, `../README.md`
+  from `docs/`), so a page opened at a release tag links to the same release. `DocumentLinksTests` checks this.
+- The Help button opens `docs/USAGE.md` / `docs/USAGE.ja.md` at the running version's tag (`HelpCommand`); keep these
+  paths or change the string table with them.
+
+Wording rules for every user document:
+
+- User documents describe the product for users, not development history or implementation details.
 - Each language version must be understandable on its own, without the other version, the source code, or the development history.
 - The English and Japanese versions describe the same functionality, behavior, and limitations, but need not be literal translations. Prefer natural, clear wording in each language over sentence-by-sentence correspondence.
 - Describe what users can do, what they get, and what is lost or limited, not how the implementation works. Name the commands and environments users write, not internal categories (e.g. not "fixed-style structures").
@@ -87,6 +109,20 @@ the discovered count.
 - Keep one feature per paragraph; start a new paragraph rather than appending to an existing one.
 - When the documentation alone does not settle a behavior, check the implementation or the actual behavior before writing it.
 - When changing either language version, review the other for the same meaning.
+
+## Label bookmark names
+
+A label is stored in a bookmark named with the reserved prefix `CEq_` and a reversible ASCII encoding of the label
+(`EquationReference`): ASCII lowercase letters and digits stay as they are; `:` `-` `.` `_` become `_c` `_h` `_d`
+`_u`; an uppercase letter becomes `_k` and its lowercase letter; every other UTF-16 code unit becomes `_x` and four
+hexadecimal digits. The encoded part may be at most 36 characters (`MaxEncodedLength`). For example, `eq:energy`
+becomes `CEq_eq_cenergy`. The user guide states the resulting length rule per UTF-16 code unit.
+
+## Spacing corrections in the output
+
+For the spacing corrections that the LaTeX reference describes, `:`, `!`, `\triangle`, relations written next to `:`,
+`\xrightarrow`, or `\xleftarrow` (as in `x := y`), and a sign written right after or before them (as in `x := -1`)
+are placed in a box (`m:box`). The probes behind this are in [WORD-BEHAVIOR.md](WORD-BEHAVIOR.md) (Rendering).
 
 ## Story conversion checks
 
@@ -246,7 +282,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/WordDialog.cs` | Shows windows over Word and returns the focus to the document when they close |
 | `CorrectEqn/AppIcon.cs` | The add-in's window icon, read from `Resources/CorrectEqn.ico` |
 | `CorrectEqn/Resources/CorrectEqn.ico` | Window icon; generated by `tools/New-Icon.ps1` |
-| `CorrectEqn/HelpCommand.cs` | Opens the README on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
+| `CorrectEqn/HelpCommand.cs` | Opens the user guide (`docs/USAGE.md`) on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
 | `CorrectEqn/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
 | `CorrectEqn/LatexEditorCommand.cs` | LaTeX editor window with brace completion; inserts through the paste path |
 | `CorrectEqn/TrackedText.cs` | Reads text and paragraphs without left-out revisions |

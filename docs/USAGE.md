@@ -1,0 +1,184 @@
+# CorrectEqn user guide
+
+[日本語](USAGE.ja.md) · [README](../README.md) · [LaTeX reference](LATEX-REFERENCE.md)
+
+This guide describes every operation of CorrectEqn. The LaTeX that conversion accepts is described in the
+[LaTeX reference](LATEX-REFERENCE.md).
+
+## Where you can convert
+
+Conversion works in the main text, footnotes, endnotes, text boxes, headers and footers.
+Conversion is not available in comments, in Read Mode, or in documents whose editing is restricted to filling in forms.
+Automatic equation numbers are available only in the main text; use `\tag{…}` elsewhere.
+
+## Converting LaTeX in the document
+
+1. Type the LaTeX in the document, e.g. `$\frac{a}{b}$` or `\begin{align} x &= 1 \end{align}`.
+2. Select it.
+3. Press **LaTeX → Equation** on the Insert tab.
+
+With nothing selected, the math around the cursor (`$…$`, `$$…$$`, `\(…\)`, or `\[…\]`) is converted when the cursor
+is inside or right after it.
+
+After a conversion the caret is placed where you continue writing: right after an inline equation or a reference,
+or at the start of the paragraph after a display equation (an empty paragraph is added when there is none).
+
+One conversion is one undo step (“LaTeX → Equation” in Word's undo list). On an error, a message shows the reason and the
+place in the input (`⟨here⟩`), and the document is left unchanged.
+
+## Inline and display equations
+
+| Selection | Result |
+|---|---|
+| `$…$`, `\(…\)` | Inline equation |
+| `$$…$$`, `\[…\]` | Display equation |
+| `\begin{equation}…\end{equation}` (also `equation*`, `align`, `align*`, `gather`, `gather*`) | Display equation |
+| No delimiters, whole paragraph selected | Display equation |
+| No delimiters, part of a paragraph selected | Inline equation |
+
+When pasting, a cursor in an empty paragraph counts as the whole paragraph selected.
+
+An inline equation converted or pasted right next to another equation, with nothing between them, joins it:
+Word makes the two one equation. Word also joins two equations when the text between them is deleted later. Leave
+a space or other text between equations that should stay separate.
+
+A display equation occupies its own paragraph, so it must be converted by selecting the whole paragraph (or
+paragraphs). The paragraph's style and formatting are kept.
+
+## Pasting LaTeX
+
+To insert LaTeX written elsewhere, copy it and press **Insert → LaTeX → Paste LaTeX**. The LaTeX on the clipboard
+is converted and inserted at the cursor, or replaces the selected text. It is read as plain text, and the
+clipboard is left as it is. Everything that can be converted from a selection can be pasted, including
+`\ref{…}` / `\eqref{…}`, where conversion is possible, with the same rules for inline and display equations
+([Inline and display equations](#inline-and-display-equations)): a display equation needs the cursor in an empty paragraph or the whole paragraph selected. The cursor
+cannot be inside an equation or a field. A paste is one undo step, and with Track Changes on the equation is
+recorded as an insertion.
+
+## LaTeX Editor
+
+To write LaTeX with help for braces, press **Insert → LaTeX → LaTeX Editor**, write the LaTeX, and press
+**Ctrl+Enter** (or **Insert**). It is inserted as **Paste LaTeX** inserts the clipboard's text: at the cursor or in
+place of the selected text, with the same rules and checks. When it cannot be inserted, the editor stays open
+with your text. Typing `{` also types the closing `}` (around the selected text, if any), except for an escaped
+brace such as `\{`; typing `}` right before a `}` moves past it, and Backspace between `{` and `}` deletes both.
+Typing the `}` that closes `\begin{…}` also types the matching `\end{…}` after the cursor, unless the text
+already has an `\end` for it.
+**Tab** inserts two spaces at the cursor, or indents every selected line by two spaces, and **Shift+Tab** removes one
+level. **Enter** keeps the current line's indentation; between `\begin{…}` and its `\end{…}` it puts the
+`\end{…}` on its own line, with an indented line in between. **Ctrl+Tab** moves to the buttons.
+While you type, the line under the text shows the first conversion error and where it is (line and character);
+the document-dependent checks, such as undefined labels, are made when inserting.
+**Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and
+**No** returns to the text.
+
+## Editing an existing equation
+
+With the cursor in an equation (or the equation selected), **LaTeX Editor** opens with that equation written as
+LaTeX, and **Ctrl+Enter** (**Replace**) replaces it.
+Equation numbers, `\tag` and `\label` are written back too, and a replacement keeps references to the labels it keeps;
+it cannot remove a label that is referenced in the document.
+Equations with tracked changes, or with parts that cannot be written as LaTeX, cannot be edited this way.
+
+## Equation numbers
+
+- Rows of `equation`, `align` and `gather` are numbered automatically; `\notag` / `\nonumber` suppress the number
+  of a row. Starred environments are not numbered.
+- `\tag{X}` gives `(X)`; `\tag*{X}` gives `X`. Both work in any display equation.
+- Numbers are placed at the right margin, as in equations numbered in Word itself.
+- Automatic numbers are Word `SEQ Equation` fields. They are renumbered in document order after every conversion of an equation with automatic numbers.
+  After moving or deleting equations by hand, update them with Word's field update (select all, then F9).
+
+## References and labels
+
+Put `\label{eq:energy}` in a numbered equation row, then select `\ref{eq:energy}` or
+`\eqref{eq:energy}` written outside math (or place the caret inside it) and press **Convert**.
+These become a Word REF field showing `1` or `(1)`. References can be converted wherever equations can. Convert the labeled equation first:
+undefined references and labels already used in the document are refused without changes.
+Labels in inline or unnumbered rows are ignored; empty labels are errors. References inside math are not supported.
+
+Place the cursor in a converted equation, or select several equations, and press **Insert → LaTeX → Labels**
+to see each numbered row and its decoded label, such as `(2)  eq:energy`, in document order.
+Rows without a label appear as `(2)  (no label)`. Select one and press **Add Label...** (also Enter or
+double-click) to add a label, using the same rules as `\label`; one undo removes it.
+Select a labeled row and press **Copy \eqref** (also Enter or double-click) or **Copy \ref** to copy the reference
+and close the window. **Close** or Esc copies nothing.
+Only **Add Label...** changes the document; the selection never changes.
+A number in parentheses is labeled inside the parentheses, as for `\tag{…}`. For an equation converted
+with `\tag*{(A)}`, `\ref` to the added label therefore shows `A`.
+
+Label text is preserved exactly, including case and spaces. Labels are stored in bookmarks whose names start with
+the reserved prefix `CEq_`, followed by the label in an encoded form that must fit **36 characters**: each UTF-16
+code unit of the label counts 1 if it is an ASCII lowercase letter or digit, 2 if it is `:`, `-`, `.`, `_` or an
+ASCII uppercase letter, and 6 otherwise, so a character outside the Basic Multilingual Plane (a surrogate pair, such
+as an emoji) counts 12. Longer labels are refused. These visible bookmark names (for example, `CEq_eq_cenergy` for
+`eq:energy`) appear in Word's **Bookmark** and **Cross-reference** dialogs. Do not use `CEq_` names for your own
+bookmarks.
+
+After inserting automatic equation numbers, CorrectEqn updates its equation number fields in
+the main text and then its reference fields everywhere in the document (main text, footnotes, endnotes, comments,
+text boxes, headers and footers). Equation number fields exist only in the main text. It updates only its exact
+field forms; caption fields outside math and other fields are not updated.
+References survive saving and reopening the document.
+
+## Track Changes
+
+With Track Changes on, a conversion is recorded as a change: the equation as an insertion and the LaTeX as a
+deletion. LaTeX that already has tracked changes, including inserted or deleted paragraph marks, is converted as it
+reads with all changes accepted, whichever markup view is shown. Rejecting the conversion later leaves the earlier
+changes as they were; only a deletion of your own made just before converting may be joined with the
+conversion's and restored with it.
+
+LaTeX with tracked changes is not converted while Track Changes is off, since the conversion would accept the
+changes. While Track Changes is on, nothing is converted in the Original view, which would not show the result.
+
+## Macros
+
+Use **Insert → LaTeX → Macros** to open `%APPDATA%\CorrectEqn\macros.tex` in Notepad. The button creates
+the UTF-8 file with commented examples if it is missing. Save your definitions; they are read again on every
+conversion, without restarting Word. A missing or empty file leaves conversion unchanged. Definitions apply in
+every document, and converted equations contain the expansion, so they do not depend on the file.
+
+If the file has an error, nothing is converted until it is fixed; the message shows the line and the place.
+
+The definitions the file accepts are described in [Macro definitions](LATEX-REFERENCE.md#macro-definitions) in the
+LaTeX reference.
+
+## Approximate conversion
+
+When strict conversion fails, the add-in tries approximate conversion by the rules in [Approximate conversion](LATEX-REFERENCE.md#approximate-conversion) in the LaTeX reference. Only a successful result is offered in a Yes/No dialog listing every approximation. Yes inserts it with the usual single undo; No shows the original error. If the retry fails, its error is shown instead. User macros take precedence, and the substitutions also apply to their expansions.
+
+## Limitations
+
+- **More than one equation per selection**: `$a$ and $b$` is not split into two equations; convert each one separately.
+- **Selections with non-text content**: equations, fields and shapes cannot be part of the selection.
+  Math inside one table cell can be converted, but a selection cannot cross cell boundaries or contain a table.
+  A display equation cannot be converted in a paragraph that holds the anchor of a text box or other floating shape: Word cannot show display math there. Anchor the shape to another paragraph first.
+- **Whole-document conversion**: there is no command that finds and converts every `$…$` in a document.
+- **Original LaTeX**: the LaTeX you typed is not kept in the document. **LaTeX Editor** writes an existing
+  equation back as LaTeX ([Editing an existing equation](#editing-an-existing-equation)), but the text may differ from
+  what you typed: macros are expanded and the spelling is normalized. Keep the source elsewhere if you need it exactly.
+
+## Help
+
+**Insert → LaTeX → Help** opens this guide in your browser, as it stands for the installed version.
+
+## Installing, updating and uninstalling
+
+The installation steps are in the [README](../README.md#installing).
+
+**If installation fails** with "the certificate is not trusted, or the application is not in a trusted location":
+Windows marks files downloaded from the internet, and Office refuses such an add-in signed with a self-signed
+certificate. `install.cmd` removes the mark from its copy. If installation still fails, right-click
+the zip → Properties → General → check **Unblock** → OK, extract it again, and run `install.cmd` again.
+If Windows asks whether to run `install.cmd` itself, choose **Run**.
+
+**Updating**: click **Check for Updates** in the LaTeX ribbon group and accept the update, then restart Word to use it.
+At Word start, CorrectEqn also checks silently in the background, at most once a day. A newer version changes the
+button to **Update Available**; nothing is downloaded until you accept. Turn off **Check at Startup** to disable the
+automatic check. Settings and the last check result are saved in `%LOCALAPPDATA%\CorrectEqn\update.json`.
+You can still install a newer zip using the same steps above; there is no need to uninstall first, and the zip may
+be extracted to a different folder.
+
+**Uninstalling**: Windows Settings → Apps → *CorrectEqn* → Uninstall, then restart Word.
+The folder `%LOCALAPPDATA%\CorrectEqn` can be deleted afterwards.

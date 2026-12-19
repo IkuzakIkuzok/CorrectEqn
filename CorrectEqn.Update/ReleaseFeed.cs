@@ -12,8 +12,8 @@ public static class ReleaseFeed
 {
     public static readonly Uri LatestReleaseUri = new("https://api.github.com/repos/IkuzakIkuzok/CorrectEqn/releases/latest");
 
-    // The README on GitHub: at the tag of a release, or on main when there is no release version.
-    public static Uri ReadmeUri(string fileName, Version? release)
+    // A repository document on GitHub: at the tag of a release, or on main when there is no release version.
+    public static Uri DocumentUri(string fileName, Version? release)
     {
         ArgumentNullException.ThrowIfNull(fileName);
         if (fileName.Length == 0) throw new ArgumentException("The file name is empty.", nameof(fileName));

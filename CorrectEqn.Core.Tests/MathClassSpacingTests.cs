@@ -156,9 +156,9 @@ public sealed class MathClassSpacingTests
         Assert.Equal(["[a][THICK]box{e{[:]}}", "box{e{[:]}}[THICK][b]"], delimiter.Elements(M + "e").Select(e => Shape(e.Elements())));
     }
     [Theory]
-    [InlineData("README.md", @"Word spaces a few symbols differently from LaTeX, so the add-in corrects them: `:` is spaced as a relation as in LaTeX (`f : A \to B`, `x := y`; `\colon` stays a punctuation colon), `!` and `\triangle` are spaced as ordinary symbols, and `\xrightarrow` / `\xleftarrow` are spaced as relations. For this, `:`, `!`, `\triangle`, relations written next to `:`, `\xrightarrow`, or `\xleftarrow` (as in `x := y`), and a sign written right after or before them (as in `x := -1`) are placed in a box (`m:box`). The spaces around `:` and the arrows are inserted as space characters, which you can see and delete in Word. No space is added in script or scriptscript style.")]
-    [InlineData("README.ja.md", @"Word では一部の記号の空白が LaTeX と異なるため、アドインで補正します。`:` は LaTeX と同じく関係記号として空白が入り（`f : A \to B`、`x := y`。`\colon` は句読点のコロンのまま）、`!` と `\triangle` は通常の記号として、`\xrightarrow` と `\xleftarrow` は関係記号として空白が入ります。このため、`:`、`!`、`\triangle`、`:` や `\xrightarrow`、`\xleftarrow` に隣接する関係記号（`x := y` など）、それらの直前・直後の符号（`x := -1` など）はボックス（`m:box`）に入り、`:` と矢印の前後の空白は空白文字として挿入されます。Word 上で見えるので削除もできます。スクリプトスタイルとスクリプトスクリプトスタイルでは空白を入れません。")]
-    public void ReadmeDocumentsCorrections(string file, string paragraph)
+    [InlineData("docs/LATEX-REFERENCE.md", @"Word spaces a few symbols differently from LaTeX, so the add-in corrects them: `:` is spaced as a relation as in LaTeX (`f : A \to B`, `x := y`; `\colon` stays a punctuation colon), `!` and `\triangle` are spaced as ordinary symbols, and `\xrightarrow` / `\xleftarrow` are spaced as relations. The spaces around `:` and the arrows are inserted as space characters, which you can see and delete in Word. No space is added in script or scriptscript style.")]
+    [InlineData("docs/LATEX-REFERENCE.ja.md", @"Word では一部の記号の空白が LaTeX と異なるため、アドインで補正します。`:` は LaTeX と同じく関係記号として空白が入り（`f : A \to B`、`x := y`。`\colon` は句読点のコロンのまま）、`!` と `\triangle` は通常の記号として、`\xrightarrow` と `\xleftarrow` は関係記号として空白が入ります。`:` と矢印の前後の空白は空白文字として挿入されます。Word 上で見えるので削除もできます。スクリプトスタイルとスクリプトスクリプトスタイルでは空白を入れません。")]
+    public void ReferenceDocumentsCorrections(string file, string paragraph)
     {
         var directory = new DirectoryInfo(System.AppDomain.CurrentDomain.BaseDirectory);
         while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "CorrectEqn.slnx"))) directory = directory.Parent;
@@ -166,7 +166,7 @@ public sealed class MathClassSpacingTests
         var readme = File.ReadAllText(Path.Combine(directory.FullName, file));
         Assert.Contains(paragraph, readme);
         var preceding = readme.Substring(0, readme.IndexOf(paragraph, System.StringComparison.Ordinal)).TrimEnd();
-        Assert.EndsWith(file == "README.md"
+        Assert.EndsWith(file == "docs/LATEX-REFERENCE.md"
             ? "Other spacing between math items is left to Word, except as described in the next two paragraphs."
             : "それ以外の数式要素間の空白は、次の2つの段落で説明するものを除いて Word に任せます。", preceding);
     }

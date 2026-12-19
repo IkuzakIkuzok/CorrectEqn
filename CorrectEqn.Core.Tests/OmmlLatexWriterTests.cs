@@ -344,25 +344,25 @@ public sealed class OmmlLatexWriterTests
     }
 
     [Theory]
-    [InlineData("README.md", "**Ctrl+Tab** moves to the buttons. ",
+    [InlineData("docs/USAGE.md", "## Editing an existing equation ",
         "With the cursor in an equation (or the equation selected), **LaTeX Editor** opens with that equation written as " +
-        "LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. Environments are written one row per line, indented by two spaces. " +
+        "LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. " +
         "Equation numbers, `\\tag` and `\\label` are written back too, and a " +
         "replacement keeps references to the labels it keeps; it cannot remove a label that is referenced in the document. " +
         "Equations with tracked changes, or with parts that cannot be written as LaTeX, cannot be edited this way.")]
-    [InlineData("README.ja.md", "**Ctrl+Tab** で移動します。",
+    [InlineData("docs/USAGE.ja.md", "## 既存の数式の編集 ",
         "数式の中にカーソルを置いて（または数式を選択して）**LaTeX エディタ** を押すと、その数式を LaTeX に戻した状態で" +
-        "エディタが開き、**Ctrl+Enter**（**置き換え**）で置き換えます。環境は 1 行に 1 行ずつ、空白 2 つで字下げして書き出します。" +
+        "エディタが開き、**Ctrl+Enter**（**置き換え**）で置き換えます。" +
         "式番号、`\\tag`、`\\label`" +
         " も LaTeX に戻り、置き換えても残したラベルへの参照はそのまま使えます。文書中で参照されている" +
         "ラベルは、置き換えでなくすことはできません。変更履歴のある数式、" +
         "LaTeX に戻せない部分を含む数式は、この方法では編集できません。")]
-    public void ReadmeDescribesReplacementAfterKeyboardNavigation(string file, string preceding, string description)
+    public void UserGuideDescribesReplacementUnderItsHeading(string file, string preceding, string description)
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
         while (root is not null && !File.Exists(Path.Combine(root.FullName, "CorrectEqn.slnx"))) root = root.Parent;
         Assert.NotNull(root);
-        Assert.Contains(preceding + description, string.Join(" ", File.ReadAllLines(Path.Combine(root.FullName, file))));
+        Assert.Contains(preceding + description, string.Join(" ", File.ReadAllLines(Path.Combine(root.FullName, file)).Where(line => line.Length > 0)));
     }
 
     [Fact]
