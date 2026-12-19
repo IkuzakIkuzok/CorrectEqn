@@ -79,6 +79,28 @@ Rules:
   `\mathbb`, `\text`, …), one command around each maximal sequence of adjacent runs with the same style; `w:color`
   as a braced group around each maximal sequence with the same color: `{\color[HTML]{FF0000}x}+y` (checked: only `x`
   is colored).
+- Readability (added 2026-12-20 after review, approved by the human):
+  1. Braces that are not argument braces are written only where the text would otherwise not convert back to the
+     same OMML; decide by converting the candidate without them (argument braces such as `x^{2}`, `\frac{a}{b}` stay).
+  2. A `,` or `;` is written as itself, and the space `Convert` adds after it automatically is not written.
+  3. A single prime is written `'` (as `''` is for a double prime).
+  4. When the OMML is exactly what `pmatrix`, `bmatrix`, `Bmatrix`, `vmatrix`, `Vmatrix`, `matrix`, `cases`,
+     `\underbrace{…}_{…}` or `\overbrace{…}^{…}` produces, that environment or command is written.
+  5. Further exact examples:
+
+| `Convert` input (inline) | `Write` output |
+|---|---|
+| `f(x,y)` | `f(x,y)` |
+| `\sin^2 x + \cos^2 x = 1` | `\sin^{2}x+\cos^{2}x=1` |
+| `\int_0^\infty e^{-x^2}\,dx` | `\int_{0}^{\infty}e^{-x^{2}}\,dx` |
+| `\sum_{k=0}^{n} \binom{n}{k}` | `\sum_{k=0}^{n}\binom{n}{k}` |
+| `\operatorname{rank} A` | `\operatorname{rank}A` |
+| `\mathbb{R}^n` | `\mathbb{R}^{n}` |
+| `x'' + y'` | `x''+y'` |
+| `\begin{pmatrix}a&b\\c&d\end{pmatrix}` | `\begin{pmatrix}a&b\\c&d\end{pmatrix}` |
+| `\begin{cases}1 & x>0\\0&\text{otherwise}\end{cases}` | `\begin{cases}1&x>0\\0&\text{otherwise}\end{cases}` |
+| `\underbrace{a+b}_{2}` | `\underbrace{a+b}_{2}` |
+
 - The zero-size breakers `Convert` adds for layout chains (WORD-BEHAVIOR.md, "Nesting depth") are not written.
 - Anything else in the OMML (an element or property `Convert` never produces, a character it cannot read back, a
   `w:` element other than `w:rPr` inside the math, such as fields, bookmarks or revisions) throws
