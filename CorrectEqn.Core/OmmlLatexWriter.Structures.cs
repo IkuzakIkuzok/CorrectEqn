@@ -9,13 +9,14 @@ namespace CorrectEqn.Core;
 
 public static partial class OmmlLatexWriter
 {
-    private readonly struct Style(bool display, bool fullSize, int level = 0)
+    private readonly struct Style(Grouping groups, bool display, bool fullSize, int level = 0)
     {
+        internal Grouping Groups { get; } = groups;
         internal bool Display { get; } = display;
         internal bool FullSize { get; } = fullSize;
         internal int Level { get; } = level;
-        internal Style Script => new(false, false, Math.Min(2, this.Level + 1));
-        internal Style Fraction => this.Display ? new(false, this.FullSize) : this.Script;
+        internal Style Script => new(this.Groups, false, false, Math.Min(2, this.Level + 1));
+        internal Style Fraction => this.Display ? new(this.Groups, false, this.FullSize) : this.Script;
     }
 
     private static string Sequence(XElement parent, Style style) => Sequence(parent.Elements(), style);
@@ -38,7 +39,7 @@ public static partial class OmmlLatexWriter
                     do
                     {
                         var run = nodes[i];
-                        Append(styled, Colored(RunText(run, includeFont: false), Color(run)));
+                        Append(styled, Colored(RunText(run, style, includeFont: false), Color(run), style));
                         i++;
                     } while (i < nodes.Length && XNode.DeepEquals(properties, nodes[i].Element(M + "rPr")));
                     i--;
@@ -46,10 +47,10 @@ public static partial class OmmlLatexWriter
                     continue;
                 }
                 var color = Color(node);
-                var runs = new StringBuilder(RunText(node));
+                var runs = new StringBuilder(RunText(node, style));
                 while (i + 1 < nodes.Length && nodes[i + 1].Name == M + "r" && Color(nodes[i + 1]) == color)
-                    Append(runs, RunText(nodes[++i]));
-                Append(result, Colored(runs.ToString(), color));
+                    Append(runs, RunText(nodes[++i], style));
+                Append(result, Colored(runs.ToString(), color, style));
             }
             else if (IsRelationPart(node))
             {
@@ -59,20 +60,21 @@ public static partial class OmmlLatexWriter
             {
                 var text = Structure(node, style);
                 // Functions and large operators consume following items. End their scope explicitly.
-                if (i + 1 < nodes.Length && node.Name.LocalName is "func" or "nary") text = Braces(text);
+                if (i + 1 < nodes.Length && node.Name.LocalName is "func" or "nary") text = style.Groups.Group(text);
                 Append(result, text);
             }
         }
         return result.ToString();
     }
 
-    private static string Colored(string text, string? color) => color is null ? text : Braces(@"\color[HTML]" + Braces(color) + text);
+    private static string Colored(string text, string? color, Style style) =>
+        color is null ? text : style.Groups.Group(@"\color[HTML]" + Braces(color) + text);
 
     private static bool IsBreaker(XElement node) => node.Name == M + "phant" && XNode.DeepEquals(node, ZeroSizePhantom());
 
     private static string Argument(XElement node, Style style, string name = "e") => Braces(Sequence(Child(node, name), style));
 
-    private static string Optional(string text) => "[" + (text.Contains("]") ? Braces(text) : text) + "]";
+    private static string Optional(string text, Style style) => "[" + (text.Contains("]") ? style.Groups.Group(text) : text) + "]";
 
     private static string Structure(XElement node, Style style)
     {
@@ -81,11 +83,8 @@ public static partial class OmmlLatexWriter
             case "sSub":
             case "sSup":
             case "sSubSup":
-                var content = Child(node, "e");
-                var basis = Sequence(content, style);
-                if (basis.Length != 1 && !(basis.StartsWith(@"\", StringComparison.Ordinal)
-                    && basis.Length > 1 && basis.Skip(1).All(LatexLexer.IsLetter) && content.Element(M + "r") is not null))
-                    basis = Braces(basis);
+                var basis = Sequence(Child(node, "e"), style);
+                if (basis.Length != 1 || !char.IsLetterOrDigit(basis[0])) basis = style.Groups.Group(basis);
                 return basis + Scripts(node, style);
             case "sPre":
                 if (Child(node, "e").Element(M + "nary") is { } nary && IsSideset(nary))
@@ -94,7 +93,7 @@ public static partial class OmmlLatexWriter
             case "f":
                 return Fraction(node, style);
             case "rad":
-                var degree = Property(node, "degHide") == "1" ? "" : Optional(Sequence(Child(node, "deg"), style.Script.Script));
+                var degree = Property(node, "degHide") == "1" ? "" : Optional(Sequence(Child(node, "deg"), style.Script.Script), style);
                 return @"\sqrt" + degree + Argument(node, style);
             case "acc":
                 var accent = Property(node, "chr") ?? "\u0302";
@@ -110,7 +109,7 @@ public static partial class OmmlLatexWriter
                     (_, "1") => @"\bcancel",
                     _ => @"\boxed",
                 };
-                return box + Argument(node, box == @"\boxed" ? new Style(true, style.FullSize) : style);
+                return box + Argument(node, box == @"\boxed" ? new Style(style.Groups, true, style.FullSize) : style);
             case "phant":
                 var phantom = (Property(node, "show"), Property(node, "zeroWid"), Property(node, "zeroAsc"), Property(node, "zeroDesc")) switch
                 {
@@ -130,7 +129,12 @@ public static partial class OmmlLatexWriter
                 return GroupCharacter(node, style);
             case "limLow":
             case "limUpp":
-                return (node.Name == M + "limLow" ? @"\underset" : @"\overset") + Argument(node, style.Script, "lim") + Argument(node, style);
+                var lower = node.Name == M + "limLow";
+                var basisNodes = Child(node, "e").Elements().Where(e => !IsBreaker(e)).ToArray();
+                if (basisNodes.Length == 1 && basisNodes[0].Name == M + "groupChr"
+                    && Property(basisNodes[0], "chr") == (lower ? "⏟" : "⏞"))
+                    return GroupCharacter(basisNodes[0], style) + (lower ? "_" : "^") + Argument(node, style.Script, "lim");
+                return (lower ? @"\underset" : @"\overset") + Argument(node, style.Script, "lim") + Argument(node, style);
             case "func":
                 return Function(node, style);
             case "nary":
@@ -178,7 +182,7 @@ public static partial class OmmlLatexWriter
             else if (!style.Display)
             {
                 name = "d" + name;
-                partStyle = new Style(false, true);
+                partStyle = new Style(style.Groups, false, true);
             }
         }
         return @"\" + name + Braces(Sequence(numerator, partStyle)) + Braces(Sequence(denominator, partStyle));
@@ -191,8 +195,8 @@ public static partial class OmmlLatexWriter
         var content = Child(node, "e");
         var (command, target) = SizeSwitch(node, style);
         if (target.Level == 1 && content.Element(M + "m") is { } matrix && content.Elements().Count() == 2)
-            return Matrix(matrix, style, small: true);
-        return Braces(Join(command, Sequence(content, target)));
+            return Matrix(matrix, style, "smallmatrix");
+        return style.Groups.Group(Join(command, Sequence(content, target)));
     }
 
     private static (string Command, Style Target) SizeSwitch(XElement node, Style style)
@@ -211,7 +215,7 @@ public static partial class OmmlLatexWriter
             2 => @"\scriptscriptstyle",
             _ => throw Unsupported(node),
         };
-        return (command, new Style(false, false, level));
+        return (command, new Style(style.Groups, false, false, level));
     }
 
     private static string GroupCharacter(XElement node, Style style)
@@ -248,7 +252,7 @@ public static partial class OmmlLatexWriter
         var limits = Property(node, "limLoc") == "undOvr";
         if (limits == name.Contains("int")) name += limits ? @"\limits" : @"\nolimits";
         var operand = Sequence(Child(node, "e"), style);
-        if (operand.Length > 1 || operand.Length == 1 && !char.IsLetterOrDigit(operand[0])) operand = Braces(operand);
+        if (operand.Length != 0) operand = style.Groups.Group(operand);
         return Join(name + Scripts(node, style), operand);
     }
 
@@ -276,10 +280,10 @@ public static partial class OmmlLatexWriter
         if (scripts.Length > 0 && (standard || limits) && style.Display != limits)
             command += limits ? @"\limits" : @"\nolimits";
         var operand = Sequence(Child(node, "e"), style);
-        var function = command + scripts + Braces(operand);
+        var function = Join(command + scripts, style.Groups.Group(operand));
         if (run is null) return function;
         var font = Value(run.Element(M + "rPr"), "sty");
         if (font is "b" or "bi") function = @"\boldsymbol" + Braces(function);
-        return Colored(function, Color(run));
+        return Colored(function, Color(run), style);
     }
 }

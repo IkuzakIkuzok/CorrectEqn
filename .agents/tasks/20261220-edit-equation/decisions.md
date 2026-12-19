@@ -1,0 +1,9 @@
+- [Codex] Split the writer into normalization, structure and layout files.
+- [Codex] Verify the written LaTeX by reconverting it and comparing normalized OMML; refuse on any difference.
+- [Codex] Tests normalize OMML with their own helper, independent of the writer's.
+- [Codex] Deterministic command spellings; align* for an ordinary top-level display equation array.
+- [Codex] The editor constructor takes nullable initial text to tell editing from inserting.
+- [Codex] Optional groups: try the compact spelling first; if it does not reconvert, start from all groups and drop each one that is not needed.
+- [Codex] Keep {,}, explicit thin spaces and grouped primes where reconversion needs them.
+- [Codex] Recognize matrix environments, cases and over/underbrace from the normalized structure.
+- [Claude] Accepted the greedy group search: typical equations take a few ms; a contrived 150-term equation where the compact spelling fails takes about 2.6 s.

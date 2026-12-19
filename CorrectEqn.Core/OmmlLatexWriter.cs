@@ -24,23 +24,89 @@ public static partial class OmmlLatexWriter
         ArgumentNullException.ThrowIfNull(oMath);
         if (oMath.Name != M + "oMath") throw Unsupported(oMath);
         var math = Normalize(oMath);
-        var text = Sequence(math, new Style(mode == MathMode.Display, mode == MathMode.Display));
-        if (text.Length == 0) text = "{}";
-        if (text.EndsWith(@"\ ", StringComparison.Ordinal)) text += "{}";
+        var groups = new Grouping();
+        var style = new Style(groups, mode == MathMode.Display, mode == MathMode.Display);
+        string Render()
+        {
+            groups.Reset();
+            var text = Sequence(math, style);
+            return text.Length == 0 || text.EndsWith(@"\ ", StringComparison.Ordinal) ? text + "{}" : text;
+        }
 
         // Check the entire tree, including properties and extra children that have no LaTeX
         // spelling. Never offer a replacement that would silently discard part of an equation.
-        try
+        bool Matches(string text, bool required = false)
         {
-            var paragraph = OmmlConverter.Convert(new LatexInput(text, mode));
-            var actual = Normalize(paragraph.Descendants(M + "oMath").First());
-            if (!XNode.DeepEquals(math, actual)) throw Unsupported(Difference(math, actual));
+            try
+            {
+                var paragraph = OmmlConverter.Convert(new LatexInput(text, mode));
+                var actual = Normalize(paragraph.Descendants(M + "oMath").First());
+                if (XNode.DeepEquals(math, actual)) return true;
+                if (required) throw Unsupported(Difference(math, actual));
+            }
+            catch (LatexConversionException error)
+            {
+                if (required) throw new OmmlNotWritableException(error.Detail ?? "m:oMath");
+            }
+            return false;
         }
-        catch (LatexConversionException error)
+
+        var compact = Render();
+        var choices = groups.Choices;
+        if (Matches(compact, required: choices.Count == 0)) return compact;
+
+        // Start from explicit scopes, then remove each redundant group in context.
+        // Re-rendering also restores token separators, e.g. \sin{x} becomes \sin x.
+        var result = Render();
+        Matches(result, required: true);
+        bool TrySpelling(int index, Spelling spelling)
         {
-            throw new OmmlNotWritableException(error.Detail ?? "m:oMath");
+            choices[index] = spelling;
+            var candidate = Render();
+            if (!Matches(candidate)) return false;
+            result = candidate;
+            return true;
         }
-        return text;
+
+        for (var i = 0; i < choices.Count; i++)
+        {
+            var original = choices[i];
+            if (TrySpelling(i, Spelling.Compact)) continue;
+            // A trailing thin space or one in a script may be explicit.
+            if (original == Spelling.GroupedWithSpace && TrySpelling(i, Spelling.ExplicitSpace)) continue;
+            choices[i] = original;
+        }
+        return result;
+    }
+
+    private enum Spelling { Compact, Grouped, GroupedWithSpace, ExplicitSpace }
+
+    // Only optional groups participate. Their order follows the OMML traversal,
+    // independent of the spelling chosen on any particular pass.
+    private sealed class Grouping
+    {
+        private int index;
+        internal List<Spelling> Choices { get; } = [];
+
+        internal void Reset() => this.index = 0;
+
+        internal string Group(string text, bool thinSpace = false)
+        {
+            var position = this.index++;
+            if (position == this.Choices.Count)
+            {
+                // First pass: try the shortest spelling and record its fallback.
+                this.Choices.Add(thinSpace ? Spelling.GroupedWithSpace : Spelling.Grouped);
+                return text;
+            }
+            return this.Choices[position] switch
+            {
+                Spelling.Grouped => Braces(text),
+                Spelling.GroupedWithSpace => Braces(text) + @"\,",
+                Spelling.ExplicitSpace => text + @"\,",
+                _ => text,
+            };
+        }
     }
 
     private static XElement Difference(XElement expected, XElement actual)
@@ -169,6 +235,7 @@ public static partial class OmmlLatexWriter
         "{" or "}" or "#" or "%" or "&" or "_" or "$" => @"\" + value,
         "|" => "|",
         "−" => "-",
+        "′" => "'",
         "″" => "''",
         " " => @"\ ",
         "\u2009" => @"\,",
@@ -186,7 +253,7 @@ public static partial class OmmlLatexWriter
 
     private static string? Color(XElement run) => (string?)run.Element(W + "rPr")?.Element(W + "color")?.Attribute(W + "val");
 
-    private static string RunText(XElement run, bool boxed = false, bool includeFont = true)
+    private static string RunText(XElement run, Style styleContext, bool boxed = false, bool includeFont = true)
     {
         var properties = run.Element(M + "rPr");
         var value = Child(run, "t").Value;
@@ -198,16 +265,18 @@ public static partial class OmmlLatexWriter
         {
             var c = value[i].ToString();
             if (char.IsSurrogatePair(value, i)) c += value[++i];
+            var thinSpace = c is "," or ";" && i + 1 < value.Length && value[i + 1] == '\u2009';
             var token = c switch
             {
                 ":" when boxed => ":",
                 "△" when boxed => @"\triangle",
-                // Keep literal spaces explicit. A group suppresses the parser's automatic punctuation space.
-                "," or ";" => Braces(c),
+                "," or ";" => styleContext.Groups.Group(c, thinSpace),
+                "′" when i + 1 < value.Length && value[i + 1] is '′' or '″' => styleContext.Groups.Group("'"),
                 _ => Character(c, style is not null || script is not null),
             };
             if (i > 0 && LatexLexer.IsLetter(c[0]) && LatexLexer.IsLetter(value[i - 1])) result.Append(token);
             else Append(result, token);
+            if (thinSpace) i++;
         }
         return boxed || !includeFont ? result.ToString() : WithFont(result.ToString(), run);
     }

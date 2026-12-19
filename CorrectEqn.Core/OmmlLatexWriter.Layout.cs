@@ -47,7 +47,7 @@ public static partial class OmmlLatexWriter
             {
                 var atom = Child(node, "e").Elements().FirstOrDefault() ?? throw Unsupported(node);
                 var run = atom.Name == M + "r" ? atom : Child(Child(atom, "e"), "r");
-                var token = RunText(run, boxed: true);
+                var token = RunText(run, style, boxed: true);
                 binary = LatexSymbols.ClassOf(token) == LatexSymbols.MathClass.Bin;
                 Append(group, token + Scripts(atom, style));
             }
@@ -59,7 +59,7 @@ public static partial class OmmlLatexWriter
                 if (arrow != node)
                 {
                     var upper = Child(Child(content, "eqArr"), "e");
-                    group.Append(command + Optional(Sequence(Child(node, "lim"), style.Script)) + Braces(Sequence(upper, style.Script)));
+                    group.Append(command + Optional(Sequence(Child(node, "lim"), style.Script), style) + Braces(Sequence(upper, style.Script)));
                 }
                 else
                 {
@@ -73,19 +73,19 @@ public static partial class OmmlLatexWriter
                     last.Value = last.Value.Substring(0, last.Value.Length - 1);
                     padded.Elements(M + "r").Where(r => r.Value.Length == 0).Remove();
                     var label = Sequence(padded, style.Script);
-                    group.Append(command + (Property(arrow, "pos") == "top" ? Optional(label) + "{}" : Braces(label)));
+                    group.Append(command + (Property(arrow, "pos") == "top" ? Optional(label, style) + "{}" : Braces(label)));
                 }
             }
             if (index + 2 < nodes.Length && nodes[index + 1].Name == M + "r" && nodes[index + 1].Value.All(char.IsWhiteSpace)
                 && SameRelation(node, nodes[index + 2]))
             {
-                var space = RunText(nodes[++index]);
+                var space = RunText(nodes[++index], style);
                 var next = nodes[index + 1];
                 if (style.Level == 0 && binary && space.EndsWith(@"\;", StringComparison.Ordinal))
                     space = space.Substring(0, space.Length - 2);
                 else if (style.Level == 0 && next.Name == M + "box" && space.StartsWith(@"\;", StringComparison.Ordinal)
                     && next.Descendants(M + "r").FirstOrDefault() is { } sign
-                    && LatexSymbols.ClassOf(RunText(sign, boxed: true)) == LatexSymbols.MathClass.Bin)
+                    && LatexSymbols.ClassOf(RunText(sign, style, boxed: true)) == LatexSymbols.MathClass.Bin)
                     space = space.Substring(2);
                 group.Append(space);
             }
@@ -102,7 +102,7 @@ public static partial class OmmlLatexWriter
                     var prefix = Sequence(inner.Take(start), target);
                     if (style.Level == 0 && prefix.StartsWith(@"\;", StringComparison.Ordinal) && inner[start].Name == M + "box"
                         && inner[start].Descendants(M + "r").FirstOrDefault() is { } run
-                        && LatexSymbols.ClassOf(RunText(run, boxed: true)) == LatexSymbols.MathClass.Bin)
+                        && LatexSymbols.ClassOf(RunText(run, target, boxed: true)) == LatexSymbols.MathClass.Bin)
                         prefix = prefix.Substring(2);
                     var next = Relation(inner, ref start, target, continued: true);
                     group.Append(Join(command, prefix + next));
@@ -114,7 +114,7 @@ public static partial class OmmlLatexWriter
             if (index + 1 == nodes.Length || !SameRelation(node, nodes[index + 1])) break;
             index++;
         } while (true);
-        return continued ? group.ToString() : WithFont(Braces(group.ToString()), font);
+        return continued ? group.ToString() : WithFont(style.Groups.Group(group.ToString()), font);
     }
 
     private static string DelimiterToken(string text) => text.Length == 0 ? "." : Character(text);
@@ -124,8 +124,33 @@ public static partial class OmmlLatexWriter
         var entries = node.Elements(M + "e").ToArray();
         if (entries.Length == 1 && entries[0].Element(M + "f") is { } fraction && Property(fraction, "type") == "noBar")
             return Fraction(fraction, style);
-        var begin = DelimiterToken(Property(node, "begChr") ?? "(");
-        var end = DelimiterToken(Property(node, "endChr") ?? ")");
+        var left = Property(node, "begChr") ?? "(";
+        var right = Property(node, "endChr") ?? ")";
+        if (entries.Length == 1 && entries[0].Elements().Count() == 1 && entries[0].Element(M + "m") is { } matrix)
+        {
+            if (matrix.Element(M + "mPr") is null)
+            {
+                var name = (left, right) switch
+                {
+                    ("(", ")") => "pmatrix",
+                    ("[", "]") => "bmatrix",
+                    ("{", "}") => "Bmatrix",
+                    ("|", "|") => "vmatrix",
+                    ("‖", "‖") => "Vmatrix",
+                    _ => null,
+                };
+                if (name is not null) return Matrix(matrix, style, name);
+            }
+            else if (left == "{" && right == "")
+            {
+                var width = Child(matrix, "mr").Elements(M + "e").Count();
+                var properties = E("mPr", E("mcs", E("mc", E("mcPr",
+                    Val("count", width.ToString(System.Globalization.CultureInfo.InvariantCulture)), Val("mcJc", "left")))));
+                if (XNode.DeepEquals(matrix.Element(M + "mPr"), properties)) return Matrix(matrix, style, "cases");
+            }
+        }
+        var begin = DelimiterToken(left);
+        var end = DelimiterToken(right);
         var middle = DelimiterToken(Property(node, "sepChr") ?? "|");
         var result = new StringBuilder(@"\left" + begin);
         for (var i = 0; i < entries.Length; i++)
@@ -145,17 +170,25 @@ public static partial class OmmlLatexWriter
 
     private static string Environment(string name, string options, IEnumerable<string> rows)
     {
-        // Do not let a leading bracket or star become an environment or row-break option.
-        var text = string.Join(@"\\", rows.Select(row => row.Length == 0 || row[0] is '[' or '*' ? "{}" + row : row));
+        // Protect row-break options, an initial aligned option and a final empty row.
+        var lines = rows.ToArray();
+        for (var i = 0; i < lines.Length; i++)
+        {
+            var row = lines[i];
+            var option = i == 0 && name == "aligned" && options.Length == 0 && row.StartsWith("[", StringComparison.Ordinal);
+            var afterBreak = i > 0 && (row.Length == 0 ? i == lines.Length - 1 : row[0] is '[' or '*');
+            if (option || afterBreak) lines[i] = "{}" + row;
+        }
+        var text = string.Join(@"\\", lines);
         return @"\begin" + Braces(name) + options + text + @"\end" + Braces(name);
     }
 
-    private static string Matrix(XElement node, Style style, bool small = false)
+    private static string Matrix(XElement node, Style style, string name = "matrix")
     {
-        var name = small ? "smallmatrix" : "matrix";
+        var small = name == "smallmatrix";
         var options = VerticalPosition(node);
         var groups = node.Element(M + "mPr")?.Element(M + "mcs");
-        if (groups is not null || options.Length != 0)
+        if (name != "cases" && (groups is not null || options.Length != 0))
         {
             name = "array";
             // Padding, if present, is already written as EN SPACE runs on the outside.
@@ -180,7 +213,7 @@ public static partial class OmmlLatexWriter
             }
             options += Braces(spec.Append("@{}").ToString());
         }
-        var cellStyle = small ? style.Script : new Style(false, style.FullSize);
+        var cellStyle = small ? style.Script : new Style(style.Groups, false, style.FullSize);
         return Environment(name, options, node.Elements(M + "mr").Select(row =>
             string.Join("&", row.Elements(M + "e").Select(cell => Sequence(cell, cellStyle)))));
     }
@@ -196,7 +229,7 @@ public static partial class OmmlLatexWriter
             // in aligned/align* regenerates the preceding EM SPACE automatically.
             var cell = new List<XElement>();
             var text = new StringBuilder();
-            var rowStyle = new Style(true, style.FullSize);
+            var rowStyle = new Style(style.Groups, true, style.FullSize);
             var markers = 0;
             foreach (var item in row.Elements())
             {
