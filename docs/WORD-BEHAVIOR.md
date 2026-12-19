@@ -264,6 +264,21 @@ hold for any insertion at a caret.
 | `Range.Fields` of a collapsed range inside a field's result | 0 | Find a field around a caret from the paragraph's fields by position, as `ConversionTarget.IsPlainText` does | 2026-12-18, 20261218-paste-latex |
 | `InsertReference` (`\eqref`, `\ref`) at a collapsed range, main text (Track Changes off and on) and the end of a footnote | `see (1) here` / `see 1 here`; typing goes after the field; one undo removes it; kept after save and reopen. With tracking: insertion of `(1)` and a formatting revision on the result | Same | 2026-12-18, 20261218-paste-latex |
 
+## Focus after a modal window
+
+Checked on 2026-12-19 for task `20261219-window-focus` (issue #4), in the human's visible Word with the add-in built
+from main at 904154a, Microsoft IME and ATOK. `tools/Watch-WordFocus.ps1` logged the focus of Word's UI thread
+(`GetGUIThreadInfo`) while the human opened the LaTeX Editor and closed it, and applied one object-model call from
+outside the process right after the editor closed (10–40 ms later). The Labels window opens the same way and showed
+the same symptom (keys typed after Esc reach nothing); it was not logged.
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| A WinForms form shown with `ShowDialog(owner)`, the owner wrapping `Application.ActiveWindow.Hwnd` (class `OpusApp`), closed by Esc, the Close button or after an insertion | Before opening, the focus is on the document pane `_WwG` (`_WwG < _WwB < _WwF < OpusApp`). After closing, `OpusApp` is in the foreground but the focus stays on `OpusApp` itself; Word does not move it back to `_WwG`. Keys typed next reach nothing; with the IME on, the composition text shows at the screen's top-left corner | The add-in has to return the focus to the document after its windows close | 2026-12-19, 20261219-window-focus |
+| `Application.ActiveWindow.Activate()` right after closing | No change: the focus stays on `OpusApp` | Not a fix | 2026-12-19, 20261219-window-focus |
+| `Application.ActiveWindow.SetFocus()` right after closing, caret in the main text, a header, a footnote and a text box (closed by Esc); and in a text box after Ctrl+Enter inserted `$y$` | The focus returns to `_WwG` within about 100 ms; the next key goes to where the caret was: the main text, the header, the footnote, the text box, or right after the inserted equation. A second text box in the same document did not confuse it | Calling it after the window closes fixes the focus without Win32 calls (the call from inside the add-in is checked by the task's acceptance criteria) | 2026-12-19, 20261219-window-focus |
+| A message box (`MessageBox.Show`, class `#32770`) shown directly over Word and closed with OK: the conversion error for a selected `$\foo$`, and 「コメント内では変換できません。」 from the LaTeX Editor button while a posted comment is being edited (logged without any call) | The focus is on the box's button while it is open and back on `_WwG` after it closes. After the error the next key replaces the selection, as usual. After the comment refusal the key reaches nothing although the focus is on `_WwG`: the comment card is not a separate window (the focus stayed on `_WwG` while the comment was being edited) and leaves editing when the box closes | Message boxes need no focus fix. The comment card leaving editing is a separate matter that a window-focus call does not address | 2026-12-19, 20261219-window-focus |
+
 ## Array and matrix layout
 
 Findings from the 2026-12-12 Word probe, recorded for task `20261212-array-environment`:

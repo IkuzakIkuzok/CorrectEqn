@@ -223,6 +223,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn.Update/UpdateSettings.cs`, `UpdateSchedule.cs` | Persistent settings and 24-hour scheduling |
 | `CorrectEqn/LatexRibbon.cs` | Ribbon XML and control callbacks |
 | `CorrectEqn/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
+| `CorrectEqn/WordDialog.cs` | Shows windows over Word and returns the focus to the document when they close |
 | `CorrectEqn/HelpCommand.cs` | Opens the README on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
 | `CorrectEqn/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
 | `CorrectEqn/LatexEditorCommand.cs` | LaTeX editor window with brace completion; inserts through the paste path |

@@ -220,6 +220,7 @@
     <Compile Include="LatexEditorCommand.cs" />
     <Compile Include="LatexRibbon.cs" />
     <Compile Include="EquationLabelView.cs" />
+    <Compile Include="WordDialog.cs" />
     <Compile Include="HelpCommand.cs" />
     <Compile Include="LatexSelectionConverter.cs" />
     <Compile Include="TrackedText.cs" />
