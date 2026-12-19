@@ -202,6 +202,7 @@ built add-in's registration), and uninstall the release before building again.
 | File | Role |
 |---|---|
 | `CorrectEqn.Core/LatexInput.cs` | Public types and `LatexInputReader` (delimiters, inline/display decision) |
+| `CorrectEqn.Core/EquationSource.cs` | Reads a text as an insertion does (reference, delimiters, conversion, approximation offer); shared by insertion and the editor's check |
 | `CorrectEqn.Core/LatexMathLocator.cs` | Locates delimited math around a caret, respecting escapes and non-text obstacles |
 | `CorrectEqn.Core/BraceCompletion.cs` | Brace completion rules of the LaTeX editor (escaped braces by backslash parity) |
 | `CorrectEqn.Core/LatexParser.cs` | Recursive-descent parser that produces OMML elements: state, tokens, sequences, primaries and argument readers |

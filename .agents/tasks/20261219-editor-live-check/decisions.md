@@ -1,0 +1,6 @@
+- [Codex] The body's start offset comes from an internal `LatexInputReader.Read` overload with an `out int offset`.
+- [Codex] A revision counter detects stale results; a volatile closed flag makes late completions do nothing.
+- [Codex] The status label is the window font's height plus 6 px, text vertically centred, with ellipsis and no mnemonics.
+- [Codex] `MacroFile` shares one loader with a `showErrors` flag; `LatexErrorText.Message` and `ReportConversionError` are factored out.
+- [Codex] The scheduling helpers stay inside `EditorWindow`, so no add-in file is added.
+- [Claude] `docs/DEVELOPMENT.md` lists `CorrectEqn.Core/EquationSource.cs` in the project layout.
