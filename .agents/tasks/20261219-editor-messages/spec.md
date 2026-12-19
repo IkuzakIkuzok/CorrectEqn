@@ -1,6 +1,6 @@
 # Messages worded for the LaTeX Editor
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261219-editor-messages
 - Branch: agents/editor-messages
 
