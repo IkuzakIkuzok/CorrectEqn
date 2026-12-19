@@ -47,6 +47,13 @@ internal abstract class UiStrings
     internal abstract string EditorScreenTip { get; }
     internal abstract string EditorWindowTitle { get; }
     internal abstract string EditorInsertButton { get; }
+    internal abstract string EditorEditTitle { get; }
+    internal abstract string EditorReplaceButton { get; }
+    internal abstract string EditorEmptyReplacement { get; }
+    internal abstract string EditorNumberedEquation { get; }
+    internal abstract string EditorMultipleEquations { get; }
+    internal abstract string EditorTrackedEquation { get; }
+    internal abstract string EditorNotWritable { get; }
     internal abstract string EditorEmpty { get; }
     internal abstract string EditorDisplayRequiresWholeParagraph { get; }
     internal abstract string EditorInsideEquationOrField { get; }
@@ -182,6 +189,13 @@ internal abstract class UiStrings
         internal override string EditorScreenTip => "LaTeX を書いて、カーソル位置に数式として挿入するエディタを開きます";
         internal override string EditorWindowTitle => "LaTeX エディタ";
         internal override string EditorInsertButton => "挿入 (Ctrl+Enter)";
+        internal override string EditorEditTitle => "LaTeX エディタ - 数式の編集";
+        internal override string EditorReplaceButton => "置き換え (Ctrl+Enter)";
+        internal override string EditorEmptyReplacement => "LaTeX を入力してください。";
+        internal override string EditorNumberedEquation => "番号やラベルの付いた数式は、エディタで編集できません。";
+        internal override string EditorMultipleEquations => "複数の数式からなる段落は、エディタで編集できません。";
+        internal override string EditorTrackedEquation => "変更履歴のある数式は、エディタで編集できません。";
+        internal override string EditorNotWritable => "この数式は LaTeX に戻せません（{0}）。";
         internal override string EditorEmpty => "挿入する LaTeX を入力してください。";
         internal override string EditorDisplayRequiresWholeParagraph => "別行立て数式を挿入するには、空の段落にカーソルを置くか段落全体を選択してから、エディタを開いてください。";
         internal override string EditorInsideEquationOrField => "数式やフィールドの中には挿入できません。";
@@ -297,6 +311,13 @@ internal abstract class UiStrings
         internal override string EditorScreenTip => "Open an editor to write LaTeX and insert it as an equation at the cursor";
         internal override string EditorWindowTitle => "LaTeX Editor";
         internal override string EditorInsertButton => "Insert (Ctrl+Enter)";
+        internal override string EditorEditTitle => "LaTeX Editor - Edit Equation";
+        internal override string EditorReplaceButton => "Replace (Ctrl+Enter)";
+        internal override string EditorEmptyReplacement => "Type the LaTeX.";
+        internal override string EditorNumberedEquation => "Equations with numbers or labels cannot be edited in the editor.";
+        internal override string EditorMultipleEquations => "A paragraph of several equations cannot be edited in the editor.";
+        internal override string EditorTrackedEquation => "Equations with tracked changes cannot be edited in the editor.";
+        internal override string EditorNotWritable => "This equation cannot be written as LaTeX ({0}).";
         internal override string EditorEmpty => "Type the LaTeX to insert.";
         internal override string EditorDisplayRequiresWholeParagraph => "To insert a display equation, place the cursor in an empty paragraph or select the whole paragraph before opening the editor.";
         internal override string EditorInsideEquationOrField => "Cannot insert inside an equation or a field.";

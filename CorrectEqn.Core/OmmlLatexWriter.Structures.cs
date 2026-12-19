@@ -1,0 +1,285 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Xml.Linq;
+using static CorrectEqn.Core.Omml;
+
+namespace CorrectEqn.Core;
+
+public static partial class OmmlLatexWriter
+{
+    private readonly struct Style(bool display, bool fullSize, int level = 0)
+    {
+        internal bool Display { get; } = display;
+        internal bool FullSize { get; } = fullSize;
+        internal int Level { get; } = level;
+        internal Style Script => new(false, false, Math.Min(2, this.Level + 1));
+        internal Style Fraction => this.Display ? new(false, this.FullSize) : this.Script;
+    }
+
+    private static string Sequence(XElement parent, Style style) => Sequence(parent.Elements(), style);
+
+    private static string Sequence(IEnumerable<XElement> elements, Style style)
+    {
+        var nodes = elements.Where(e => e.Name != M + "argPr" && !IsBreaker(e)).ToArray();
+        var result = new StringBuilder();
+        for (var i = 0; i < nodes.Length; i++)
+        {
+            var node = nodes[i];
+            if (node.Name == M + "r")
+            {
+                var properties = node.Element(M + "rPr");
+                if (properties is not null && properties.Element(M + "nor") is null && i + 1 < nodes.Length
+                    && XNode.DeepEquals(properties, nodes[i + 1].Element(M + "rPr")))
+                {
+                    // The same font can span several colors after Word merges like runs.
+                    var styled = new StringBuilder();
+                    do
+                    {
+                        var run = nodes[i];
+                        Append(styled, Colored(RunText(run, includeFont: false), Color(run)));
+                        i++;
+                    } while (i < nodes.Length && XNode.DeepEquals(properties, nodes[i].Element(M + "rPr")));
+                    i--;
+                    Append(result, WithFont(styled.ToString(), node));
+                    continue;
+                }
+                var color = Color(node);
+                var runs = new StringBuilder(RunText(node));
+                while (i + 1 < nodes.Length && nodes[i + 1].Name == M + "r" && Color(nodes[i + 1]) == color)
+                    Append(runs, RunText(nodes[++i]));
+                Append(result, Colored(runs.ToString(), color));
+            }
+            else if (IsRelationPart(node))
+            {
+                Append(result, Relation(nodes, ref i, style));
+            }
+            else
+            {
+                var text = Structure(node, style);
+                // Functions and large operators consume following items. End their scope explicitly.
+                if (i + 1 < nodes.Length && node.Name.LocalName is "func" or "nary") text = Braces(text);
+                Append(result, text);
+            }
+        }
+        return result.ToString();
+    }
+
+    private static string Colored(string text, string? color) => color is null ? text : Braces(@"\color[HTML]" + Braces(color) + text);
+
+    private static bool IsBreaker(XElement node) => node.Name == M + "phant" && XNode.DeepEquals(node, ZeroSizePhantom());
+
+    private static string Argument(XElement node, Style style, string name = "e") => Braces(Sequence(Child(node, name), style));
+
+    private static string Optional(string text) => "[" + (text.Contains("]") ? Braces(text) : text) + "]";
+
+    private static string Structure(XElement node, Style style)
+    {
+        switch (node.Name.LocalName)
+        {
+            case "sSub":
+            case "sSup":
+            case "sSubSup":
+                var content = Child(node, "e");
+                var basis = Sequence(content, style);
+                if (basis.Length != 1 && !(basis.StartsWith(@"\", StringComparison.Ordinal)
+                    && basis.Length > 1 && basis.Skip(1).All(LatexLexer.IsLetter) && content.Element(M + "r") is not null))
+                    basis = Braces(basis);
+                return basis + Scripts(node, style);
+            case "sPre":
+                if (Child(node, "e").Element(M + "nary") is { } nary && IsSideset(nary))
+                    return Sideset(nary, node, style);
+                return @"\prescript" + Argument(node, style.Script, "sup") + Argument(node, style.Script, "sub") + Argument(node, style);
+            case "f":
+                return Fraction(node, style);
+            case "rad":
+                var degree = Property(node, "degHide") == "1" ? "" : Optional(Sequence(Child(node, "deg"), style.Script.Script));
+                return @"\sqrt" + degree + Argument(node, style);
+            case "acc":
+                var accent = Property(node, "chr") ?? "\u0302";
+                if (!Accents.TryGetValue(accent, out var command)) throw Unsupported(node);
+                return command + Argument(node, style);
+            case "bar":
+                return (Property(node, "pos") == "top" ? @"\overline" : @"\underline") + Argument(node, style);
+            case "borderBox":
+                var box = (Property(node, "strikeBLTR"), Property(node, "strikeTLBR")) switch
+                {
+                    ("1", "1") => @"\xcancel",
+                    ("1", _) => @"\cancel",
+                    (_, "1") => @"\bcancel",
+                    _ => @"\boxed",
+                };
+                return box + Argument(node, box == @"\boxed" ? new Style(true, style.FullSize) : style);
+            case "phant":
+                var phantom = (Property(node, "show"), Property(node, "zeroWid"), Property(node, "zeroAsc"), Property(node, "zeroDesc")) switch
+                {
+                    ("0", "1", _, _) => @"\vphantom",
+                    ("0", _, "1", _) => @"\hphantom",
+                    ("0", _, _, _) => @"\phantom",
+                    (_, "1", _, _) => @"\mathrlap",
+                    (_, _, "1", "1") => @"\smash",
+                    (_, _, "1", _) => @"\smash[t]",
+                    (_, _, _, "1") => @"\smash[b]",
+                    _ => throw Unsupported(node),
+                };
+                return phantom + Argument(node, style);
+            case "box":
+                return SizeBox(node, style);
+            case "groupChr":
+                return GroupCharacter(node, style);
+            case "limLow":
+            case "limUpp":
+                return (node.Name == M + "limLow" ? @"\underset" : @"\overset") + Argument(node, style.Script, "lim") + Argument(node, style);
+            case "func":
+                return Function(node, style);
+            case "nary":
+                return Operator(node, style);
+            case "d":
+                return Delimiters(node, style);
+            case "m":
+                return Matrix(node, style);
+            case "eqArr":
+                return EquationArray(node, style);
+            default:
+                throw Unsupported(node);
+        }
+    }
+
+    private static string Scripts(XElement node, Style style)
+    {
+        var sub = node.Element(M + "sub") is null || Property(node, "subHide") == "1" ? "" : "_" + Argument(node, style.Script, "sub");
+        var sup = node.Element(M + "sup") is null || Property(node, "supHide") == "1" ? "" : "^" + Argument(node, style.Script, "sup");
+        return sub + sup;
+    }
+
+    private static string Fraction(XElement node, Style style)
+    {
+        var numerator = Child(node, "num");
+        var denominator = Child(node, "den");
+        if (Property(node, "type") == "skw")
+            return @"\sfrac" + Braces(Sequence(numerator, style.Fraction)) + Braces(Sequence(denominator, style.Fraction));
+
+        // In a full-size display context the parser puts each nonempty text-style part
+        // inside a size -1 box. Recreate these with the fraction command itself.
+        var name = Property(node, "type") == "noBar" ? "binom" : "frac";
+        var partStyle = style.Fraction;
+        if (style.FullSize)
+        {
+            static bool Reduced(XElement part) => !part.HasElements ||
+                part.Elements().Count() == 1 && Size(part.Elements().First()) == "-1";
+            if (Reduced(numerator) && Reduced(denominator))
+            {
+                numerator = numerator.Element(M + "box")?.Element(M + "e") ?? numerator;
+                denominator = denominator.Element(M + "box")?.Element(M + "e") ?? denominator;
+                if (style.Display) name = "t" + name;
+                partStyle = style.Script;
+            }
+            else if (!style.Display)
+            {
+                name = "d" + name;
+                partStyle = new Style(false, true);
+            }
+        }
+        return @"\" + name + Braces(Sequence(numerator, partStyle)) + Braces(Sequence(denominator, partStyle));
+    }
+
+    private static string? Size(XElement node) => Value(node.Element(M + "e")?.Element(M + "argPr"), "argSz");
+
+    private static string SizeBox(XElement node, Style style)
+    {
+        var content = Child(node, "e");
+        var (command, target) = SizeSwitch(node, style);
+        if (target.Level == 1 && content.Element(M + "m") is { } matrix && content.Elements().Count() == 2)
+            return Matrix(matrix, style, small: true);
+        return Braces(Join(command, Sequence(content, target)));
+    }
+
+    private static (string Command, Style Target) SizeSwitch(XElement node, Style style)
+    {
+        var level = style.Level - (Size(node) switch
+        {
+            "-2" => -2,
+            "-1" => -1,
+            "1" => 1,
+            _ => throw Unsupported(node),
+        });
+        var command = level switch
+        {
+            0 => @"\textstyle",
+            1 => @"\scriptstyle",
+            2 => @"\scriptscriptstyle",
+            _ => throw Unsupported(node),
+        };
+        return (command, new Style(false, false, level));
+    }
+
+    private static string GroupCharacter(XElement node, Style style)
+    {
+        var name = Property(node, "chr") switch
+        {
+            "⏞" or "⏟" => "brace",
+            "⎴" or "⎵" => "bracket",
+            "⏜" or "⏝" => "paren",
+            "→" => "rightarrow",
+            "←" => "leftarrow",
+            "↔" => "leftrightarrow",
+            _ => throw Unsupported(node),
+        };
+        return (Property(node, "pos") == "top" ? @"\over" : @"\under") + name + Argument(node, style);
+    }
+
+    private static string OperatorName(XElement node) =>
+        Operators.TryGetValue(Property(node, "chr") ?? "∫", out var name) ? name : throw Unsupported(node);
+
+    private static bool IsSideset(XElement node) => Child(node, "e").Elements().Any(IsBreaker);
+
+    private static string Sideset(XElement node, XElement? left, Style style)
+    {
+        var corners = left is null ? "" : Scripts(left, style);
+        if (left is not null && corners == "_{}^{}") corners = "_{}";
+        return @"\sideset" + Braces(corners) + Braces(Scripts(node, style)) + OperatorName(node);
+    }
+
+    private static string Operator(XElement node, Style style)
+    {
+        if (IsSideset(node)) return Sideset(node, null, style);
+        var name = OperatorName(node);
+        var limits = Property(node, "limLoc") == "undOvr";
+        if (limits == name.Contains("int")) name += limits ? @"\limits" : @"\nolimits";
+        var operand = Sequence(Child(node, "e"), style);
+        if (operand.Length > 1 || operand.Length == 1 && !char.IsLetterOrDigit(operand[0])) operand = Braces(operand);
+        return Join(name + Scripts(node, style), operand);
+    }
+
+    private static string Function(XElement node, Style style)
+    {
+        var name = Child(node, "fName");
+        var scripts = "";
+        var limits = false;
+        while (name.Elements().FirstOrDefault() is { } wrapper && wrapper.Name != M + "r")
+        {
+            if (wrapper.Name.LocalName is "limLow" or "limUpp")
+            {
+                limits = true;
+                scripts = (wrapper.Name == M + "limLow" ? "_" : "^") + Argument(wrapper, style.Script, "lim") + scripts;
+            }
+            else if (wrapper.Name.LocalName is "sSub" or "sSup" or "sSubSup") scripts = Scripts(wrapper, style);
+            else throw Unsupported(wrapper);
+            name = Child(wrapper, "e");
+        }
+        var run = name.Element(M + "r");
+        var value = run?.Value ?? "";
+        var standard = LatexSymbols.LimitFunctions.Contains(value);
+        var command = standard || !limits && LatexSymbols.Functions.Contains(value)
+            ? @"\" + value : (limits ? @"\operatorname*" : @"\operatorname") + Braces(value);
+        if (scripts.Length > 0 && (standard || limits) && style.Display != limits)
+            command += limits ? @"\limits" : @"\nolimits";
+        var operand = Sequence(Child(node, "e"), style);
+        var function = command + scripts + Braces(operand);
+        if (run is null) return function;
+        var font = Value(run.Element(M + "rPr"), "sty");
+        if (font is "b" or "bi") function = @"\boldsymbol" + Braces(function);
+        return Colored(function, Color(run));
+    }
+}

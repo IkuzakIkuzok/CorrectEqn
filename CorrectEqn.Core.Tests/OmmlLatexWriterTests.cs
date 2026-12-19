@@ -1,0 +1,293 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
+using Xunit;
+
+namespace CorrectEqn.Core.Tests;
+
+public sealed class OmmlLatexWriterTests
+{
+    private static readonly XNamespace M = OpenXmlNamespaces.Math;
+    private static readonly XNamespace W = OpenXmlNamespaces.WordprocessingML;
+
+    private static XElement Convert(string source, MathMode mode) =>
+        Assert.Single(OmmlConverter.Convert(new LatexInput(source, mode)).Descendants(M + "oMath"));
+
+    // Independent comparison of the converter's output with Word's representation.
+    private static XElement Normalize(XElement source)
+    {
+        var math = new XElement(source);
+        math.DescendantsAndSelf().Attributes(XNamespace.Xml + "space").Remove();
+        math.Descendants(W + "rPr").Elements().Where(element => element.Name != W + "color").Remove();
+        math.Descendants(M + "ctrlPr").Remove();
+        foreach (var (parent, property, value) in new[]
+        {
+            ("radPr", "degHide", "0"), ("naryPr", "subHide", "0"), ("naryPr", "supHide", "0"),
+            ("dPr", "begChr", "("), ("dPr", "endChr", ")"), ("naryPr", "chr", "∫"), ("accPr", "chr", "\u0302"),
+        })
+            math.Descendants(M + parent).Elements(M + property).Where(p => (string?)p.Attribute(M + "val") == value).Remove();
+        foreach (var matrix in math.Descendants(M + "m"))
+        {
+            var groups = matrix.Element(M + "mPr")?.Element(M + "mcs");
+            if (groups is null || groups.Elements(M + "mc").Count() != 1) continue;
+            var properties = groups.Element(M + "mc")!.Element(M + "mcPr")!;
+            if ((int?)properties.Element(M + "count")?.Attribute(M + "val") == matrix.Element(M + "mr")!.Elements().Count()
+                && (string?)properties.Element(M + "mcJc")?.Attribute(M + "val") == "center") groups.Remove();
+        }
+        math.Descendants().Where(p => p.Name.LocalName.EndsWith("Pr", StringComparison.Ordinal) && !p.HasElements).Remove();
+        math.Descendants(M + "r").Where(r => r.Element(M + "t")?.Value == "").Remove();
+        foreach (var parent in math.DescendantsAndSelf().ToList())
+        {
+            XElement? previous = null;
+            foreach (var child in parent.Elements().ToList())
+            {
+                if (child.Name != M + "r") previous = null;
+                else if (previous is null || !XNode.DeepEquals(previous.Element(M + "rPr"), child.Element(M + "rPr"))
+                    || !XNode.DeepEquals(previous.Element(W + "rPr"), child.Element(W + "rPr"))) previous = child;
+                else
+                {
+                    previous.Element(M + "t")!.Value += child.Element(M + "t")!.Value;
+                    child.Remove();
+                }
+            }
+        }
+        return math;
+    }
+
+    private static void RoundTrip(string source, MathMode mode, string? expected = null)
+    {
+        var equation = Convert(source, mode);
+        var normalized = Normalize(equation);
+        foreach (var input in new[] { equation, normalized })
+        {
+            var original = new XElement(input);
+            var latex = OmmlLatexWriter.Write(input, mode);
+            Assert.True(XNode.DeepEquals(original, input), "Write modified its input");
+            if (expected is not null) Assert.Equal(expected, latex);
+            var result = Normalize(Convert(latex, mode));
+            Assert.True(XNode.DeepEquals(normalized, result), $"{mode} {source} → {latex}\n{normalized}\n{result}");
+        }
+    }
+
+    [Theory]
+    [InlineData("x^2", "x^{2}")]
+    [InlineData(@"\frac ab", @"\frac{a}{b}")]
+    [InlineData(@"\alpha x+\beta", @"\alpha x+\beta")]
+    [InlineData(@"\sqrt[3]x", @"\sqrt[3]{x}")]
+    [InlineData(@"\sum_{i=1}^n i", @"\sum_{i=1}^{n}i")]
+    [InlineData(@"\mathrm d x", @"\mathrm{d}x")]
+    [InlineData(@"\hat x", @"\hat{x}")]
+    [InlineData(@"\left(a\right)", @"\left(a\right)")]
+    [InlineData(@"\textcolor{red}{x}+y", @"{\color[HTML]{FF0000}x}+y")]
+    [InlineData(@"\mathbf{ab}\mathbf c+\mathbb R", @"\mathbf{abc}+\mathbb{R}")]
+    [InlineData(@"\le\land\rightarrow", @"\leq\wedge\to")]
+    [InlineData(@"\{\}\#\%\&\_\$", @"\{\}\#\%\&\_\$")]
+    [InlineData(@"\thinspace\medspace\thickspace\quad x", @"\,\:\;\quad x")]
+    [InlineData(@"\widehat\alpha", @"\hat{\alpha}")]
+    [InlineData(@"\text{a b}\text{ c}", @"\text{a b c}")]
+    public void CanonicalSpelling(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    public static TheoryData<string> Commands()
+    {
+        var data = new TheoryData<string>();
+        // Enumerate the vocabulary only. Expectations come from the public converter.
+        foreach (var name in LatexSymbols.Characters.Keys.Concat(LatexSymbols.Nary.Keys)
+            .Concat(LatexSymbols.Functions).Concat(LatexSymbols.LimitFunctions))
+            data.Add(@"\" + name);
+        foreach (var name in LatexSymbols.Accents.Keys.Concat(LatexSymbols.NamedAutoBraces.Keys))
+            data.Add(@"\" + name + "{a}");
+        foreach (var name in LatexSymbols.SizedDelimiterCommands) data.Add(@"\" + name + "(");
+        foreach (var size in LatexSymbols.AutoBraceSizes) data.Add(@"\ab\" + size + "(a)");
+        foreach (var pair in LatexSymbols.AutoBracePairs) data.Add(@"\ab" + pair.Key + " a" + pair.Value);
+        foreach (var name in LatexSymbols.Environments.Except(LatexSymbols.DisplayEnvironments))
+            data.Add(@"\begin{" + name + "}" + (name == "array" ? "{c}" : "") + @"a\end{" + name + "}");
+        return data;
+    }
+
+    [Theory]
+    [MemberData(nameof(Commands))]
+    public void EveryCommand(string source) => RoundTrip(source, MathMode.Inline);
+
+    // Reading and replacing an existing equation in WORD-BEHAVIOR.md, including
+    // the single inline equation Word promotes to display.
+    [Theory]
+    [InlineData("a+b")]
+    [InlineData(@"\alpha+\beta")]
+    [InlineData(@"\color{red}{x}+y")]
+    [InlineData(@"\int_0^1 f(x)\,dx")]
+    [InlineData(@"\overbrace{a+b}^{n}")]
+    [InlineData(@"\lim_{x\to 0} f")]
+    [InlineData(@"\sum_{i=1}^{n} i")]
+    [InlineData(@"\frac{a}{b}")]
+    [InlineData("x_{i}^{2}")]
+    [InlineData(@"\sin x")]
+    [InlineData(@"\operatorname{tr} A")]
+    [InlineData(@"\sqrt[3]{x}")]
+    [InlineData(@"\left(a+b\right)")]
+    [InlineData(@"\begin{pmatrix}a&b\\c&d\end{pmatrix}")]
+    [InlineData(@"\hat{x}")]
+    [InlineData(@"\mathbf{x}")]
+    [InlineData(@"\mathrm{d}")]
+    [InlineData(@"\int x")]
+    public void WordProbe(string source) => BothModes(source);
+
+    private static void BothModes(string source)
+    {
+        RoundTrip(source, MathMode.Inline);
+        RoundTrip(source, MathMode.Display);
+    }
+
+    // Supported LaTeX rows. Aliases, color names, and text bold/italic lose their
+    // spelling or Word-only formatting, but still have to match normalized OMML.
+    [Theory]
+    [InlineData("abc123+-=<>()[a,b].;:!/?'|日本語")]
+    [InlineData(@"\alpha+\Gamma+\varGamma+\vartheta")]
+    [InlineData(@"\pm\otimes\land\wr")]
+    [InlineData(@"\le\ge\neq\approx\subseteq\in")]
+    [InlineData(@"a\xrightarrow[b]{c}d\iff e\xleftarrow[f]{}g")]
+    [InlineData(@"\infty\partial\nabla\prime\ldots\triangle")]
+    [InlineData(@"\beth\Bbbk\blacktriangle\complement")]
+    [InlineData(@"\#\%\&\_\$\{\}\backslash\|")]
+    [InlineData(@"a\,\:\;\!\quad\qquad~\thinspace\medspace\thickspace\negthinspace\negmedspace\negthickspace\nobreakspace\enspace\ b")]
+    [InlineData(@"\!")]
+    [InlineData(@"\frac ab+\tfrac ab+\sfrac ab+\nicefrac ab+\binom nk+\tbinom nk")]
+    [InlineData(@"\boxed{x^2}")]
+    [InlineData(@"\cancel a\bcancel b\xcancel c")]
+    [InlineData(@"\not=\not\in\not\subseteq")]
+    [InlineData(@"\sqrt{x}+\sqrt[3]{x}")]
+    [InlineData(@"x^a+x_b+x_a^b+{}^{14}C+\prescript{a}{b}{c}")]
+    [InlineData(@"\sum\nolimits_{i=1}^n i+\int\limits_a^b f(x)\,dx")]
+    [InlineData(@"\sin(x)+\cos^2 x+\operatorname{tr} A")]
+    [InlineData(@"\lim\limits_{x\to0}x+\max\nolimits_i x_i+\operatorname*{arg max}_{x} f(x)")]
+    [InlineData(@"\left\langle a\middle|b\right\rangle+\left.x\right|+\Bigl[x\Bigr]+\ab<a>+\pab{b}")]
+    [InlineData(@"\left\lfloor x\right\rceil+\left\{a\middle/b\right.")]
+    [InlineData(@"\hat x+\widehat{xy}+\vec v+\mathring A")]
+    [InlineData(@"\overline x+\underline y+\overbracket{x}+\underbracket{y}+\overparen{a}+\underparen{b}")]
+    [InlineData(@"\overbrace{a+b}^n+\underbrace{a+b}_n+\overset a=+\stackrel b=+\underset c=")]
+    [InlineData(@"\overrightarrow{a}\overleftarrow b\overleftrightarrow c\underrightarrow d\underleftarrow e\underleftrightarrow f")]
+    [InlineData(@"a\bmod b+\pmod{n}+\mod{n}+\pod{n}")]
+    [InlineData(@"\phantom x+\hphantom y+\vphantom z+\smash{x}+\smash[t]{y}+\smash[b]{z}+\mathrlap{a}")]
+    [InlineData(@"\ensuremath{x+y}")]
+    [InlineData(@"{\color{red}xy}+{\color[HTML]{0000FF}\mathbf x}+\textcolor[rgb]{0,1,0}{z}")]
+    [InlineData(@"\mathrm{ab}\mathit c\mathbf d\mathsf e\mathtt f\mathbb g\mathcal h\mathfrak i\boldsymbol j\bm k\mathnormal l")]
+    [InlineData(@"\text{two words}\textrm{a}\mbox{ b}\textbf{c}\textit{d}")]
+    [InlineData(@"\begin{matrix}a&b\\c\end{matrix}+\begin{smallmatrix}1&2\\3&4\end{smallmatrix}")]
+    [InlineData(@"\begin{array}[t]{@{}l*{2}{cr}}a&b&c\\d&e\end{array}")]
+    [InlineData(@"\begin{cases}a&x>0\\b&x\le0\end{cases}")]
+    [InlineData(@"\begin{aligned}[b]a&=b&c&=d\\e&=f\end{aligned}")]
+    [InlineData(@"\begin{gathered}x\\y\end{gathered}+\begin{split}a&=b\\c&=d\end{split}")]
+    [InlineData(@"{\displaystyle x}+{\textstyle y}+{\scriptstyle z}+{\scriptscriptstyle w}")]
+    [InlineData(@"\sqrt{x^{\frac{1}{2}}}")]
+    [InlineData(@"\frac{1}{1+\frac{1}{x}}")]
+    [InlineData(@"\frac{\sin^2 x}{\left(1+\sqrt{a}\right)^2}")]
+    [InlineData(@"\textcolor{blue}{\frac{\mathbf{A}}{\hat{x}}}")]
+    [InlineData(@"\begin{pmatrix}\frac ab&\sqrt{x}\\\lim_{x\to 0}f&x_i\end{pmatrix}")]
+    [InlineData(@"\boldsymbol{\mathbb{A}+\mathsf{B}+\mathrm{C}}")]
+    [InlineData(@"\mathrm{\xrightarrow[\mathbb{R}]{x}}")]
+    [InlineData(@"a\,=\color{red}:\!b")]
+    [InlineData(@"a+\,:\!b")]
+    [InlineData(@"x:=-1")]
+    [InlineData(@"a!:=b")]
+    [InlineData(@"a:\scriptstyle \to x")]
+    [InlineData(@"a:\scriptstyle +b")]
+    [InlineData(@"a=\scriptstyle :b")]
+    [InlineData(@"a:\scriptstyle \iff")]
+    [InlineData(@"a\triangle\xrightarrow{x}b")]
+    [InlineData(@"a\mathrm{:}:b")]
+    [InlineData(@"\sum_i{+}+\sum_i{=}+\sum_i{]}")]
+    [InlineData(@"\mathbf{\textcolor{red}{x}y}")]
+    public void SupportedAndNested(string source) => BothModes(source);
+
+    [Theory]
+    [InlineData(@"\dfrac{a}{b}+\cfrac{1}{2}+\dbinom{n}{k}")]
+    [InlineData(@"\sideset{_a^b}{_c^d}\sum_{i=1}^n x_i")]
+    [InlineData(@"\begin{equation*}a=b\end{equation*}")]
+    [InlineData(@"\begin{equation}x\notag\end{equation}")]
+    [InlineData(@"\begin{align}a&=b\nonumber\\c&=d\notag\end{align}")]
+    [InlineData(@"\begin{align*}a&=b\\c&=d\end{align*}")]
+    [InlineData(@"\begin{gather}a\notag\\b\notag\end{gather}")]
+    [InlineData(@"\begin{gather*}a\\b\end{gather*}")]
+    public void DisplayConstructs(string source) => RoundTrip(source, MathMode.Display);
+
+    [Fact]
+    public void TopLevelDisplayArrayUsesAnUnnumberedEnvironment()
+    {
+        const string source = @"\begin{align*}a&=b&c&=d\\x&=y\end{align*}";
+        RoundTrip(source, MathMode.Display, source);
+    }
+
+    [Theory]
+    [InlineData("README.md", "**Ctrl+Tab** moves to the buttons. ",
+        "With the cursor in an equation (or the equation selected), **LaTeX Editor** opens with that equation written as " +
+        "LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. Equations with numbers or labels, with tracked changes, or with " +
+        "parts that cannot be written as LaTeX cannot be edited this way.")]
+    [InlineData("README.ja.md", "**Ctrl+Tab** で移動します。",
+        "数式の中にカーソルを置いて（または数式を選択して）**LaTeX エディタ** を押すと、その数式を LaTeX に戻した状態で" +
+        "エディタが開き、**Ctrl+Enter**（**置き換え**）で置き換えます。番号やラベルの付いた数式、変更履歴のある数式、" +
+        "LaTeX に戻せない部分を含む数式は、この方法では編集できません。")]
+    public void ReadmeDescribesReplacementAfterKeyboardNavigation(string file, string preceding, string description)
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (root is not null && !File.Exists(Path.Combine(root.FullName, "CorrectEqn.slnx"))) root = root.Parent;
+        Assert.NotNull(root);
+        Assert.Contains(preceding + description, string.Join(" ", File.ReadAllLines(Path.Combine(root.FullName, file))));
+    }
+
+    [Fact]
+    public void LayoutBreakersAreRecreatedWithoutWritingPhantoms()
+    {
+        var source = string.Concat(Enumerable.Repeat(@"\sqrt{", 20)) + "x" + new string('}', 20);
+        RoundTrip(source, MathMode.Inline, source);
+    }
+
+    [Fact]
+    public void WordFormattingAndEmptyRunsDoNotChangeTheEquation()
+    {
+        var math = Convert(@"\frac{a}{b}", MathMode.Inline);
+        math.Element(M + "f")!.AddFirst(new XElement(M + "fPr", new XElement(M + "ctrlPr")));
+        math.Add(new XElement(M + "r", new XElement(M + "t", "")));
+        foreach (var run in math.Descendants(M + "r"))
+            run.AddFirst(new XElement(W + "rPr", new XElement(W + "rFonts", new XAttribute(W + "ascii", "Cambria Math"))));
+        Assert.Equal(@"\frac{a}{b}", OmmlLatexWriter.Write(math, MathMode.Inline));
+    }
+
+    [Theory]
+    [InlineData("fldChar")]
+    [InlineData("bookmarkStart")]
+    [InlineData("ins")]
+    public void WordMarkupIsRefused(string name)
+    {
+        var math = new XElement(M + "oMath", new XElement(W + name));
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Inline));
+        Assert.Equal("w:" + name, error.Construct);
+    }
+
+    [Fact]
+    public void UnreadableCharacterIsNamed()
+    {
+        var math = new XElement(M + "oMath", new XElement(M + "r", new XElement(M + "t", "^")));
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Inline));
+        Assert.Equal("U+005E in m:t", error.Construct);
+    }
+
+    [Fact]
+    public void UnsupportedMathElementIsNamed()
+    {
+        // The converter never emits an m:box with an operator emulator property.
+        var math = Convert("!", MathMode.Inline);
+        math.Element(M + "box")!.AddFirst(new XElement(M + "boxPr", new XElement(M + "opEmu")));
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Inline));
+        Assert.Contains("box", error.Construct);
+    }
+
+    [Theory]
+    [InlineData(@"\begin{equation}x\end{equation}")] // A field carries the equation number.
+    [InlineData(@"x\tag{a}\label{eq:a}")] // A bookmark carries the label.
+    [InlineData(@"x\tag*{a}")] // A literal number with maxDist also requires stage 2.
+    public void NumberedEquationsAreOutsideStageOne(string source)
+    {
+        var math = Convert(source, MathMode.Display);
+        Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+    }
+}

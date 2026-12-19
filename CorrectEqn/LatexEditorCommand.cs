@@ -2,8 +2,10 @@
 using CorrectEqn.Core;
 using System;
 using System.Drawing;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 using Word = Microsoft.Office.Interop.Word;
 
 namespace CorrectEqn;
@@ -14,22 +16,63 @@ internal static class LatexEditorCommand
     {
         try
         {
-            var refusal = ConversionTarget.CheckInsertionTarget(application.Selection.Range.Duplicate, LatexOrigin.Editor);
+            var original = application.Selection.Range.Duplicate;
+            var refusal = ConversionTarget.CheckEditorTarget(original.Duplicate, out var equation);
+            string? initialText = null;
+            if (refusal is null && equation is not null)
+                refusal = ReadEquation(equation, out initialText);
             if (refusal is not null)
             {
                 Messages.ShowError(refusal);
                 return;
             }
-            var checkInputs = ReadCheckInputs(application);
-            DebugLog.Write(() => "Editor: opened");
-            using var font = new Font("Consolas", 11);
-            using var window = new EditorWindow(application, font, checkInputs);
-            WordDialog.Show(application, window);
+            var replaced = false;
+            try
+            {
+                equation?.Range.Select();
+                var checkInputs = ReadCheckInputs(application);
+                DebugLog.Write(() => "Editor: opened");
+                using var font = new Font("Consolas", 11);
+                using var window = new EditorWindow(application, font, checkInputs, initialText);
+                replaced = WordDialog.Show(application, window) == DialogResult.OK;
+            }
+            finally
+            {
+                if (equation is not null && !replaced) original.Select();
+            }
         }
         catch (Exception exception)
         {
             DebugLog.Exception(exception);
             Messages.ShowError(Messages.Unexpected(exception));
+        }
+    }
+
+    private static string? ReadEquation(Word.OMath equation, out string? initialText)
+    {
+        initialText = null;
+        var range = equation.Range;
+        var strings = UiStrings.Current;
+        if (range.Fields.Count != 0 || range.Bookmarks.Count != 0) return strings.EditorNumberedEquation;
+        var m = OpenXmlNamespaces.Math;
+        var w = OpenXmlNamespaces.WordprocessingML;
+        var math = XElement.Parse(range.WordOpenXML, LoadOptions.PreserveWhitespace).Descendants(m + "oMath").First();
+        if (math.Descendants(w + "fldChar").Any() || math.Descendants(w + "bookmarkStart").Any())
+            return strings.EditorNumberedEquation;
+        var display = equation.Type == Word.WdOMathType.wdOMathDisplay;
+        if (display && XElement.Parse(range.Paragraphs[1].Range.WordOpenXML).Descendants(m + "oMathPara")
+            .Any(paragraph => paragraph.Elements(m + "oMath").Skip(1).Any()))
+            return strings.EditorMultipleEquations;
+        if (range.Revisions.Count != 0) return strings.EditorTrackedEquation;
+
+        try
+        {
+            initialText = OmmlLatexWriter.Write(math, display ? MathMode.Display : MathMode.Inline);
+            return null;
+        }
+        catch (OmmlNotWritableException exception)
+        {
+            return string.Format(strings.EditorNotWritable, exception.Construct);
         }
     }
 
@@ -54,15 +97,17 @@ internal static class LatexEditorCommand
         private readonly Label status;
         private readonly Timer checkTimer = new() { Interval = 300 };
         private readonly (bool Covers, LatexMacros Macros)? checkInputs;
+        private readonly string? initialText;
         private int revision;
         private bool checking;
         private volatile bool closed;
 
-        internal EditorWindow(Word.Application application, Font editorFont, (bool Covers, LatexMacros Macros)? checkInputs)
+        internal EditorWindow(Word.Application application, Font editorFont, (bool Covers, LatexMacros Macros)? checkInputs, string? initialText)
         {
             this.application = application;
             this.checkInputs = checkInputs;
-            this.Text = UiStrings.Current.EditorWindowTitle;
+            this.initialText = initialText;
+            this.Text = initialText is null ? UiStrings.Current.EditorWindowTitle : UiStrings.Current.EditorEditTitle;
             this.Icon = AppIcon.Icon;
             this.Font = SystemFonts.MessageBoxFont;
             this.AutoScaleMode = AutoScaleMode.Font;
@@ -90,7 +135,12 @@ internal static class LatexEditorCommand
                 this.input.TextChanged += (_, _) => ScheduleCheck();
                 this.checkTimer.Tick += (_, _) => StartCheck();
             }
-            var insert = new Button { Text = UiStrings.Current.EditorInsertButton, AutoSize = true, TabIndex = 0 };
+            var insert = new Button
+            {
+                Text = initialText is null ? UiStrings.Current.EditorInsertButton : UiStrings.Current.EditorReplaceButton,
+                AutoSize = true,
+                TabIndex = 0,
+            };
             insert.Click += (_, _) => Insert();
             var close = new Button
             {
@@ -116,6 +166,11 @@ internal static class LatexEditorCommand
             var row = buttons.GetPreferredSize(Size.Empty);
             this.MinimumSize = SizeFromClientSize(new Size(row.Width + this.Padding.Horizontal,
                 row.Height + this.status.Height + this.Padding.Vertical + 60));
+            if (initialText is not null)
+            {
+                this.input.Text = initialText;
+                this.input.Select(this.input.TextLength, 0);
+            }
             this.ActiveControl = this.input;
         }
 
@@ -226,7 +281,7 @@ internal static class LatexEditorCommand
         private bool AsksBeforeClosing(CloseReason reason) =>
             this.DialogResult != DialogResult.OK &&
             reason is not (CloseReason.WindowsShutDown or CloseReason.TaskManagerClosing) &&
-            !string.IsNullOrWhiteSpace(this.input.Text);
+            (this.initialText is null ? !string.IsNullOrWhiteSpace(this.input.Text) : this.input.Text != this.initialText);
 
         private void Insert()
         {
@@ -236,7 +291,8 @@ internal static class LatexEditorCommand
                 if (string.IsNullOrWhiteSpace(text))
                 {
                     DebugLog.Write(() => "Editor: empty text");
-                    Messages.Show(this, UiStrings.Current.EditorEmpty, Messages.Caption, MessageBoxIcon.Error);
+                    var message = this.initialText is null ? UiStrings.Current.EditorEmpty : UiStrings.Current.EditorEmptyReplacement;
+                    Messages.Show(this, message, Messages.Caption, MessageBoxIcon.Error);
                 }
                 else if (LatexSelectionConverter.InsertFromEditor(this.application, text))
                 {

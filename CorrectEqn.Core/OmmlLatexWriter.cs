@@ -1,0 +1,234 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Xml.Linq;
+using static CorrectEqn.Core.Omml;
+
+namespace CorrectEqn.Core;
+
+public sealed class OmmlNotWritableException : Exception
+{
+    internal OmmlNotWritableException(string construct) : base(construct)
+    {
+        this.Construct = construct;
+    }
+
+    public string Construct { get; }
+}
+
+public static partial class OmmlLatexWriter
+{
+    public static string Write(XElement oMath, MathMode mode)
+    {
+        ArgumentNullException.ThrowIfNull(oMath);
+        if (oMath.Name != M + "oMath") throw Unsupported(oMath);
+        var math = Normalize(oMath);
+        var text = Sequence(math, new Style(mode == MathMode.Display, mode == MathMode.Display));
+        if (text.Length == 0) text = "{}";
+        if (text.EndsWith(@"\ ", StringComparison.Ordinal)) text += "{}";
+
+        // Check the entire tree, including properties and extra children that have no LaTeX
+        // spelling. Never offer a replacement that would silently discard part of an equation.
+        try
+        {
+            var paragraph = OmmlConverter.Convert(new LatexInput(text, mode));
+            var actual = Normalize(paragraph.Descendants(M + "oMath").First());
+            if (!XNode.DeepEquals(math, actual)) throw Unsupported(Difference(math, actual));
+        }
+        catch (LatexConversionException error)
+        {
+            throw new OmmlNotWritableException(error.Detail ?? "m:oMath");
+        }
+        return text;
+    }
+
+    private static XElement Difference(XElement expected, XElement actual)
+    {
+        if (expected.Name != actual.Name) return expected;
+        using var children = actual.Elements().GetEnumerator();
+        foreach (var child in expected.Elements())
+        {
+            if (!children.MoveNext()) return child;
+            if (!XNode.DeepEquals(child, children.Current)) return Difference(child, children.Current);
+        }
+        return expected;
+    }
+
+    private static OmmlNotWritableException Unsupported(XElement node) =>
+        new(node.Name.Namespace == M ? "m:" + node.Name.LocalName
+            : node.Name.Namespace == W ? "w:" + node.Name.LocalName : node.Name.ToString());
+
+    private static XElement Child(XElement node, string name) => node.Element(M + name) ?? throw Unsupported(node);
+
+    private static string? Value(XElement? parent, string name) => (string?)parent?.Element(M + name)?.Attribute(M + "val");
+
+    private static string? Property(XElement node, string name) => Value(node.Element(M + (node.Name.LocalName + "Pr")), name);
+
+    private static XElement Normalize(XElement source)
+    {
+        var math = new XElement(source);
+        math.DescendantsAndSelf().Attributes().Where(a => a.IsNamespaceDeclaration || a.Name == XNamespace.Xml + "space").Remove();
+        math.DescendantNodes().OfType<XText>().Where(t => t.Parent?.Name != M + "t" && string.IsNullOrWhiteSpace(t.Value)).Remove();
+        foreach (var properties in math.Descendants(W + "rPr").ToList())
+        {
+            properties.Elements().Where(e => e.Name != W + "color").Remove();
+            if (!properties.HasElements) properties.Remove();
+        }
+        foreach (var node in math.Descendants().ToList())
+        {
+            if (node.Name.Namespace == W && (node.Name == W + "rPr" || node.Name == W + "color" && node.Parent?.Name == W + "rPr"))
+                continue;
+            if (node.Name.Namespace != M) throw Unsupported(node);
+            if (node.Name == M + "ctrlPr")
+            {
+                node.Remove();
+                continue;
+            }
+            var defaultValue = (node.Parent?.Name.LocalName, node.Name.LocalName) switch
+            {
+                ("radPr", "degHide") or ("naryPr", "subHide" or "supHide") => "0",
+                ("dPr", "begChr") => "(",
+                ("dPr", "endChr") => ")",
+                ("naryPr", "chr") => "∫",
+                ("accPr", "chr") => "\u0302",
+                _ => null,
+            };
+            if (defaultValue is not null && XNode.DeepEquals(node, Val(node.Name.LocalName, defaultValue))) node.Remove();
+        }
+        foreach (var matrix in math.Descendants(M + "m"))
+        {
+            var columns = matrix.Element(M + "mr")?.Elements(M + "e").Count() ?? 0;
+            var groups = matrix.Element(M + "mPr")?.Element(M + "mcs");
+            if (groups is not null && XNode.DeepEquals(groups, E("mcs", E("mc", E("mcPr",
+                Val("count", columns.ToString(System.Globalization.CultureInfo.InvariantCulture)), Val("mcJc", "center"))))))
+                groups.Remove();
+        }
+        math.Descendants().Where(e => e.Name.LocalName.EndsWith("Pr", StringComparison.Ordinal)
+            && !e.HasAttributes && !e.Nodes().Any() && e.Parent?.Name.LocalName + "Pr" == e.Name.LocalName).Remove();
+        XElement? first = null;
+        var merged = new StringBuilder();
+        foreach (var run in math.Descendants(M + "r").ToList())
+        {
+            var text = Child(run, "t");
+            if (run.Elements().Any(e => e != text && e.Name != W + "rPr" && e.Name != M + "rPr") || text.HasElements)
+                throw Unsupported(run);
+            if (text.Value.Length == 0)
+            {
+                run.Remove();
+                continue;
+            }
+            if (first is not null && run.PreviousNode == first
+                && XNode.DeepEquals(first.Element(M + "rPr"), run.Element(M + "rPr"))
+                && XNode.DeepEquals(first.Element(W + "rPr"), run.Element(W + "rPr")))
+            {
+                merged.Append(text.Value);
+                run.Remove();
+            }
+            else
+            {
+                if (first is not null && merged.Length > 0) Child(first, "t").Value += merged.ToString();
+                first = run;
+                merged.Clear();
+            }
+        }
+        if (first is not null && merged.Length > 0) Child(first, "t").Value += merged.ToString();
+        return math;
+    }
+
+    private static Dictionary<string, string> Reverse(IReadOnlyDictionary<string, string> commands) =>
+        commands.GroupBy(pair => pair.Value).ToDictionary(group => group.Key, group => @"\" + group.First().Key);
+
+    private static readonly Dictionary<string, string> Characters = Reverse(LatexSymbols.Characters);
+    private static readonly Dictionary<string, string> Accents = Reverse(LatexSymbols.Accents);
+    private static readonly Dictionary<string, string> Operators = Reverse(LatexSymbols.Nary);
+
+    private static string Braces(string text) => "{" + text + "}";
+
+    // A control word only needs a separator when the next token starts with an ASCII letter.
+    private static void Append(StringBuilder result, string text)
+    {
+        if (result.Length > 0 && text.Length > 0 && LatexLexer.IsLetter(text[0]))
+        {
+            var i = result.Length - 1;
+            while (i >= 0 && LatexLexer.IsLetter(result[i])) i--;
+            if (i >= 0 && i < result.Length - 1 && result[i] == '\\') result.Append(' ');
+        }
+        result.Append(text);
+    }
+
+    private static string Join(string first, string second)
+    {
+        var result = new StringBuilder(first);
+        Append(result, second);
+        return result.ToString();
+    }
+
+    private static string Character(string value, bool upright = false) => value switch
+    {
+        "{" or "}" or "#" or "%" or "&" or "_" or "$" => @"\" + value,
+        "|" => "|",
+        "−" => "-",
+        "″" => "''",
+        " " => @"\ ",
+        "\u2009" => @"\,",
+        "\u205f" => @"\:",
+        "\u2004" => @"\;",
+        "\u2002" => @"\enspace",
+        "\u2003" => @"\quad",
+        "\u00a0" => @"\nobreakspace",
+        _ when Characters.TryGetValue(value, out var command) =>
+            !upright && LatexSymbols.UppercaseGreek.Contains(command.Substring(1)) ? @"\var" + command.Substring(1) : command,
+        _ when value is "-" or "*" or "'" or "~" or "^" || char.IsWhiteSpace(value[0]) =>
+            throw new OmmlNotWritableException($"U+{(int)value[0]:X4} in m:t"),
+        _ => value,
+    };
+
+    private static string? Color(XElement run) => (string?)run.Element(W + "rPr")?.Element(W + "color")?.Attribute(W + "val");
+
+    private static string RunText(XElement run, bool boxed = false, bool includeFont = true)
+    {
+        var properties = run.Element(M + "rPr");
+        var value = Child(run, "t").Value;
+        if (properties?.Element(M + "nor") is not null) return @"\text" + Braces(value);
+        var style = Value(properties, "sty");
+        var script = Value(properties, "scr");
+        var result = new StringBuilder();
+        for (var i = 0; i < value.Length; i++)
+        {
+            var c = value[i].ToString();
+            if (char.IsSurrogatePair(value, i)) c += value[++i];
+            var token = c switch
+            {
+                ":" when boxed => ":",
+                "△" when boxed => @"\triangle",
+                // Keep literal spaces explicit. A group suppresses the parser's automatic punctuation space.
+                "," or ";" => Braces(c),
+                _ => Character(c, style is not null || script is not null),
+            };
+            if (i > 0 && LatexLexer.IsLetter(c[0]) && LatexLexer.IsLetter(value[i - 1])) result.Append(token);
+            else Append(result, token);
+        }
+        return boxed || !includeFont ? result.ToString() : WithFont(result.ToString(), run);
+    }
+
+    private static string WithFont(string text, XElement run)
+    {
+        var properties = run.Element(M + "rPr");
+        var style = Value(properties, "sty");
+        var script = Value(properties, "scr");
+        var font = script switch
+        {
+            "sans-serif" => "mathsf",
+            "monospace" => "mathtt",
+            "double-struck" => "mathbb",
+            "script" => "mathcal",
+            "fraktur" => "mathfrak",
+            null => style switch { "p" => "mathrm", "i" => "mathit", "b" => "mathbf", _ => null },
+            _ => throw Unsupported(run),
+        };
+        if (font is not null) text = @"\" + font + Braces(text);
+        if (style == "bi" || script is not null && style == "b") text = @"\boldsymbol" + Braces(text);
+        return text;
+    }
+}

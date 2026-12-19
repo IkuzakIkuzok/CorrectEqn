@@ -179,10 +179,40 @@ internal static class ConversionTarget
     // Checks that new content can be inserted at the selection, in place of the selected text or at the caret: a
     // paste, or any other way of inserting. Trims an end-of-cell mark off the range, as a conversion does. Returns the
     // message to refuse with, or null; reads only and never changes the document.
-    internal static string CheckInsertionTarget(Word.Range range, LatexOrigin origin)
+    internal static string CheckInsertionTarget(Word.Range range, LatexOrigin origin) =>
+        CheckInsertionTarget(range, origin, false, out _);
+
+    internal static string CheckEditorTarget(Word.Range range, out Word.OMath equation) =>
+        CheckInsertionTarget(range, LatexOrigin.Editor, true, out equation);
+
+    private static string CheckInsertionTarget(Word.Range range, LatexOrigin origin, bool opening, out Word.OMath equation)
     {
+        equation = null;
         var refusal = CheckSelectionStory(range, out var tracking) ?? OriginalViewRefusal(range, tracking);
-        if (refusal is not null || range.Start != range.End) return refusal ?? SelectionRefusal(range);
+        if (refusal is not null) return refusal;
+        if (range.Start != range.End)
+        {
+            if (origin == LatexOrigin.Editor)
+            {
+                // A partial selection can omit its containing equation from Range.OMaths.
+                foreach (Word.OMath candidate in range.Paragraphs[1].Range.OMaths)
+                {
+                    var whole = candidate.Range;
+                    if (opening ? whole.Start <= range.Start && range.End <= whole.End
+                        : whole.Start == range.Start && whole.End == range.End)
+                    {
+                        equation = candidate;
+                        return null;
+                    }
+                }
+            }
+            return SelectionRefusal(range);
+        }
+        if (opening && range.OMaths.Count == 1)
+        {
+            equation = range.OMaths[1];
+            return null;
+        }
         if (!IsBlockedCaret(range)) return null;
         DebugLog.Write(() => "Refused: caret inside equation, field or end-of-row mark");
         return origin == LatexOrigin.Editor ? UiStrings.Current.EditorInsideEquationOrField : UiStrings.Current.PasteInsideEquationOrField;

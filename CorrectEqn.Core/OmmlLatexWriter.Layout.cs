@@ -1,0 +1,229 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Xml.Linq;
+using static CorrectEqn.Core.Omml;
+
+namespace CorrectEqn.Core;
+
+public static partial class OmmlLatexWriter
+{
+    private static bool IsArrow(XElement node) => node.Name == M + "groupChr"
+        && Property(node, "pos") == Property(node, "vertJc") && Property(node, "chr") is "→" or "←";
+
+    private static bool IsRelationPart(XElement node) => node.Name == M + "box" && Size(node) is null
+        || IsArrow(node) || node.Name == M + "limLow" && node.Element(M + "e")?.Elements().Any(IsArrow) == true;
+
+    private static bool SameRelation(XElement first, XElement next)
+    {
+        // Factorials and triangles have their own boxes, independent of relation correction.
+        static bool Independent(XElement node) => node.Name == M + "box" && node.Descendants(M + "r").FirstOrDefault()?.Value is "!" or "△";
+        return IsRelationPart(next) && !Independent(first) && !Independent(next)
+            && XNode.DeepEquals(first.Descendants(M + "r").FirstOrDefault()?.Element(M + "rPr"),
+                next.Descendants(M + "r").FirstOrDefault()?.Element(M + "rPr"));
+    }
+
+    // Group adjacent corrected relations so that the parser regenerates their boxes
+    // without adding another pair of spaces outside them. A boxed sign on either
+    // side must stay in the same group, with its automatic space left to the parser.
+    private static string Relation(XElement[] nodes, ref int index, Style style, bool continued = false)
+    {
+        var group = new StringBuilder();
+        string? color = null;
+        XElement? font = null;
+        do
+        {
+            var node = nodes[index];
+            var firstRun = node.Descendants(M + "r").FirstOrDefault() ?? throw Unsupported(node);
+            font ??= firstRun;
+            if (Color(firstRun) is { } nextColor && nextColor != color)
+            {
+                group.Append(@"\color[HTML]" + Braces(nextColor));
+                color = nextColor;
+            }
+            var binary = false;
+            if (node.Name == M + "box")
+            {
+                var atom = Child(node, "e").Elements().FirstOrDefault() ?? throw Unsupported(node);
+                var run = atom.Name == M + "r" ? atom : Child(Child(atom, "e"), "r");
+                var token = RunText(run, boxed: true);
+                binary = LatexSymbols.ClassOf(token) == LatexSymbols.MathClass.Bin;
+                Append(group, token + Scripts(atom, style));
+            }
+            else
+            {
+                var arrow = node.Name == M + "limLow" ? Child(Child(node, "e"), "groupChr") : node;
+                var content = Child(arrow, "e");
+                var command = Property(arrow, "chr") == "→" ? @"\xrightarrow" : @"\xleftarrow";
+                if (arrow != node)
+                {
+                    var upper = Child(Child(content, "eqArr"), "e");
+                    group.Append(command + Optional(Sequence(Child(node, "lim"), style.Script)) + Braces(Sequence(upper, style.Script)));
+                }
+                else
+                {
+                    var padded = new XElement(content);
+                    var first = Child(Child(padded, "r"), "t");
+                    var last = Child(padded.Elements().Last(), "t");
+                    if (!first.Value.StartsWith("\u2003", StringComparison.Ordinal) || !last.Value.EndsWith("\u2003", StringComparison.Ordinal))
+                        throw Unsupported(arrow);
+                    first.Value = first.Value.Substring(1);
+                    if (last.Value.Length == 0) throw Unsupported(arrow);
+                    last.Value = last.Value.Substring(0, last.Value.Length - 1);
+                    padded.Elements(M + "r").Where(r => r.Value.Length == 0).Remove();
+                    var label = Sequence(padded, style.Script);
+                    group.Append(command + (Property(arrow, "pos") == "top" ? Optional(label) + "{}" : Braces(label)));
+                }
+            }
+            if (index + 2 < nodes.Length && nodes[index + 1].Name == M + "r" && nodes[index + 1].Value.All(char.IsWhiteSpace)
+                && SameRelation(node, nodes[index + 2]))
+            {
+                var space = RunText(nodes[++index]);
+                var next = nodes[index + 1];
+                if (style.Level == 0 && binary && space.EndsWith(@"\;", StringComparison.Ordinal))
+                    space = space.Substring(0, space.Length - 2);
+                else if (style.Level == 0 && next.Name == M + "box" && space.StartsWith(@"\;", StringComparison.Ordinal)
+                    && next.Descendants(M + "r").FirstOrDefault() is { } sign
+                    && LatexSymbols.ClassOf(RunText(sign, boxed: true)) == LatexSymbols.MathClass.Bin)
+                    space = space.Substring(2);
+                group.Append(space);
+            }
+            // A style switch does not end the parser's relation list. A boxed sign or
+            // equals on the other side still needs the colon/arrow in this group.
+            if (index + 1 < nodes.Length && Size(nodes[index + 1]) is not null)
+            {
+                var box = nodes[index + 1];
+                var inner = Child(box, "e").Elements().Skip(1).ToArray();
+                var start = Array.FindIndex(inner, item => item.Name != M + "r" || !item.Value.All(char.IsWhiteSpace));
+                if (start >= 0 && SameRelation(node, inner[start]))
+                {
+                    var (command, target) = SizeSwitch(box, style);
+                    var prefix = Sequence(inner.Take(start), target);
+                    if (style.Level == 0 && prefix.StartsWith(@"\;", StringComparison.Ordinal) && inner[start].Name == M + "box"
+                        && inner[start].Descendants(M + "r").FirstOrDefault() is { } run
+                        && LatexSymbols.ClassOf(RunText(run, boxed: true)) == LatexSymbols.MathClass.Bin)
+                        prefix = prefix.Substring(2);
+                    var next = Relation(inner, ref start, target, continued: true);
+                    group.Append(Join(command, prefix + next));
+                    Append(group, Sequence(inner.Skip(start + 1), target));
+                    index++;
+                    break;
+                }
+            }
+            if (index + 1 == nodes.Length || !SameRelation(node, nodes[index + 1])) break;
+            index++;
+        } while (true);
+        return continued ? group.ToString() : WithFont(Braces(group.ToString()), font);
+    }
+
+    private static string DelimiterToken(string text) => text.Length == 0 ? "." : Character(text);
+
+    private static string Delimiters(XElement node, Style style)
+    {
+        var entries = node.Elements(M + "e").ToArray();
+        if (entries.Length == 1 && entries[0].Element(M + "f") is { } fraction && Property(fraction, "type") == "noBar")
+            return Fraction(fraction, style);
+        var begin = DelimiterToken(Property(node, "begChr") ?? "(");
+        var end = DelimiterToken(Property(node, "endChr") ?? ")");
+        var middle = DelimiterToken(Property(node, "sepChr") ?? "|");
+        var result = new StringBuilder(@"\left" + begin);
+        for (var i = 0; i < entries.Length; i++)
+        {
+            if (i > 0) result.Append(@"\middle" + middle);
+            Append(result, Sequence(entries[i], style));
+        }
+        return result + @"\right" + end;
+    }
+
+    private static string VerticalPosition(XElement node) => Property(node, "baseJc") switch
+    {
+        "top" => "[t]",
+        "bottom" => "[b]",
+        _ => "",
+    };
+
+    private static string Environment(string name, string options, IEnumerable<string> rows)
+    {
+        // Do not let a leading bracket or star become an environment or row-break option.
+        var text = string.Join(@"\\", rows.Select(row => row.Length == 0 || row[0] is '[' or '*' ? "{}" + row : row));
+        return @"\begin" + Braces(name) + options + text + @"\end" + Braces(name);
+    }
+
+    private static string Matrix(XElement node, Style style, bool small = false)
+    {
+        var name = small ? "smallmatrix" : "matrix";
+        var options = VerticalPosition(node);
+        var groups = node.Element(M + "mPr")?.Element(M + "mcs");
+        if (groups is not null || options.Length != 0)
+        {
+            name = "array";
+            // Padding, if present, is already written as EN SPACE runs on the outside.
+            var spec = new StringBuilder("@{}");
+            var width = Child(node, "mr").Elements(M + "e").Count();
+            if (groups is null) spec.Append('c', width);
+            else
+            {
+                foreach (var column in groups.Elements(M + "mc"))
+                {
+                    var alignment = Property(column, "mcJc") switch
+                    {
+                        "left" => 'l',
+                        "right" => 'r',
+                        "center" => 'c',
+                        _ => throw Unsupported(column),
+                    };
+                    if (!int.TryParse(Property(column, "count"), out var count) || count <= 0 || count > width)
+                        throw Unsupported(column);
+                    spec.Append(alignment, count);
+                }
+            }
+            options += Braces(spec.Append("@{}").ToString());
+        }
+        var cellStyle = small ? style.Script : new Style(false, style.FullSize);
+        return Environment(name, options, node.Elements(M + "mr").Select(row =>
+            string.Join("&", row.Elements(M + "e").Select(cell => Sequence(cell, cellStyle)))));
+    }
+
+    private static string EquationArray(XElement node, Style style)
+    {
+        var options = VerticalPosition(node);
+        var name = node.Parent?.Name == M + "oMath" && style.Display && options.Length == 0 ? "align*" : "aligned";
+        var rows = new List<string>();
+        foreach (var row in node.Elements(M + "e"))
+        {
+            // Word merges alignment markers with ordinary text. Each second &
+            // in aligned/align* regenerates the preceding EM SPACE automatically.
+            var cell = new List<XElement>();
+            var text = new StringBuilder();
+            var rowStyle = new Style(true, style.FullSize);
+            var markers = 0;
+            foreach (var item in row.Elements())
+            {
+                if (item.Name != M + "r" || item.Elements().Count() != 1 || !item.Value.Contains('&'))
+                {
+                    cell.Add(item);
+                    continue;
+                }
+                var value = item.Value;
+                var start = 0;
+                for (var i = 0; i < value.Length; i++)
+                {
+                    if (value[i] != '&') continue;
+                    var gap = markers % 2 == 1;
+                    // An unpadded second marker (split or a literal \&) must remain literal.
+                    if (gap && (i == start || value[i - 1] != '\u2003')) continue;
+                    var length = i - start - (gap ? 1 : 0);
+                    if (length != 0) cell.Add(Run(value.Substring(start, length)));
+                    text.Append(Sequence(cell, rowStyle)).Append('&');
+                    cell.Clear();
+                    markers++;
+                    start = i + 1;
+                }
+                if (start < value.Length) cell.Add(Run(value.Substring(start)));
+            }
+            rows.Add(text + Sequence(cell, rowStyle));
+        }
+        return Environment(name, options, rows);
+    }
+}
