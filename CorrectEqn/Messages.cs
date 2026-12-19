@@ -16,6 +16,10 @@ internal static class Messages
     internal static bool Ask(string message) =>
         MessageBox.Show(message, Caption, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
 
+    internal static bool Ask(IWin32Window owner, string message) =>
+        MessageBox.Show(owner, message, Caption, MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+            MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+
     internal static void Show(IWin32Window owner, string message, string caption, MessageBoxIcon icon) =>
         MessageBox.Show(owner, message, caption, MessageBoxButtons.OK, icon);
 

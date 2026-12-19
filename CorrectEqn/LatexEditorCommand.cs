@@ -85,6 +85,29 @@ internal static class LatexEditorCommand
             return true;
         }
 
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            base.OnFormClosing(e);
+            if (e.Cancel || !AsksBeforeClosing(e.CloseReason)) return;
+            try
+            {
+                if (Messages.Ask(this, UiStrings.Current.EditorDiscardQuestion)) return;
+            }
+            catch (Exception exception)
+            {
+                DebugLog.Exception(exception);
+                Messages.Show(this, Messages.Unexpected(exception), Messages.Caption, MessageBoxIcon.Error);
+            }
+            e.Cancel = true;
+            this.input.Focus();
+        }
+
+        // A successful insertion and the end of the session close without asking; any other close would lose the text.
+        private bool AsksBeforeClosing(CloseReason reason) =>
+            this.DialogResult != DialogResult.OK &&
+            reason is not (CloseReason.WindowsShutDown or CloseReason.TaskManagerClosing) &&
+            !string.IsNullOrWhiteSpace(this.input.Text);
+
         private void Insert()
         {
             try

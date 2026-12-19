@@ -40,7 +40,8 @@ with your text. Typing `{` also types the closing `}` (around the selected text,
 brace such as `\{`; typing `}` right before a `}` moves past it, and Backspace between `{` and `}` deletes both.
 Typing the `}` that closes `\begin{…}` also types the matching `\end{…}` after the cursor, unless the text
 already has an `\end` for it.
-**Esc** closes the editor without inserting.
+**Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and
+**No** returns to the text.
 
 After a conversion the caret is placed where you continue writing: right after an inline equation or a reference,
 or at the start of the paragraph after a display equation (an empty paragraph is added when there is none).
