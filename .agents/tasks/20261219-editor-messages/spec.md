@@ -11,7 +11,7 @@
 The LaTeX Editor inserts through the paste code, so some of its messages talk about selecting or pasting
 (「変換する LaTeX が選択されていません。」, 「…貼り付けてください。」). The editor gets its own wording for the four
 messages that assume another command, in its status line and in its insertion messages; **Paste LaTeX** gets its
-own wording for empty LaTeX. Success: no message seen in the editor asks to select or paste, and every other message
+own wording for empty LaTeX and for a display equation in a paragraph with a shape's anchor. Success: no message seen in the editor asks to select or paste, and every other message
 of every command is unchanged.
 
 ## 2. Requirements
@@ -61,7 +61,7 @@ The messages and their wording by origin (Japanese / English). "unchanged" means
 | `LatexErrorKind.Empty` (e.g. `$$$$`, `$ $`) | unchanged: 「変換する LaTeX が選択されていません。」 / "No LaTeX is selected." | new `PasteEmpty`: 「貼り付ける LaTeX がありません。」 / "There is no LaTeX to paste." | existing `EditorEmpty`: 「挿入する LaTeX を入力してください。」 / "Type the LaTeX to insert." |
 | `LatexErrorKind.DisplayRequiresWholeParagraph` | unchanged (`DisplayRequiresWholeParagraph`) | unchanged (`PasteDisplayRequiresWholeParagraph`) | new `EditorDisplayRequiresWholeParagraph`: 「別行立て数式を挿入するには、空の段落にカーソルを置くか段落全体を選択してから、エディタを開いてください。」 / "To insert a display equation, place the cursor in an empty paragraph or select the whole paragraph before opening the editor." |
 | Caret inside an equation, a field or at an end-of-row mark (`CheckInsertionTarget`) | — (not used) | unchanged (`PasteInsideEquationOrField`) | new `EditorInsideEquationOrField`: 「数式やフィールドの中には挿入できません。」 / "Cannot insert inside an equation or a field." |
-| Display math in a paragraph with a shape's anchor | unchanged (`DisplayWithShapeAnchor`) | unchanged | new `EditorDisplayWithShapeAnchor`: 「図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから挿入してください。」 / the English text of `DisplayWithShapeAnchor` |
+| Display math in a paragraph with a shape's anchor | unchanged (`DisplayWithShapeAnchor`) | new `PasteDisplayWithShapeAnchor`: 「図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから貼り付けてください。」 / the English text of `DisplayWithShapeAnchor` | new `EditorDisplayWithShapeAnchor`: 「図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから挿入してください。」 / the English text of `DisplayWithShapeAnchor` |
 
 - The editor's status line formats `LatexErrorText.Message(reading.Error, LatexOrigin.Editor)`.
 - `LatexEditorCommand.Show` calls `CheckInsertionTarget(range, LatexOrigin.Editor)`; the Paste LaTeX button's path
@@ -73,9 +73,9 @@ The messages and their wording by origin (Japanese / English). "unchanged" means
 
 - Add-in only: `LatexOrigin.cs` (new; add `<Compile Include="LatexOrigin.cs" />` to `CorrectEqn/CorrectEqn.csproj`
   next to the other items, legacy format: one-line items, CRLF, BOM, no final newline), `LatexSelectionConverter.cs`,
-  `ConversionTarget.cs`, `LatexErrorText.cs`, `LatexEditorCommand.cs`, `UiStrings.cs` (four new strings in both
-  languages: `PasteEmpty`, `EditorDisplayRequiresWholeParagraph`, `EditorInsideEquationOrField`,
-  `EditorDisplayWithShapeAnchor`).
+  `ConversionTarget.cs`, `LatexErrorText.cs`, `LatexEditorCommand.cs`, `UiStrings.cs` (five new strings in both
+  languages: `PasteEmpty`, `PasteDisplayWithShapeAnchor`, `EditorDisplayRequiresWholeParagraph`,
+  `EditorInsideEquationOrField`, `EditorDisplayWithShapeAnchor`).
 - `docs/DEVELOPMENT.md`: a project-layout row for `CorrectEqn/LatexOrigin.cs` ("Where the LaTeX of an insertion comes
   from: selection, clipboard or editor; chooses the wording of some messages").
 - `tools/Test-PasteLatex.ps1`: the expected message of A29 (paste of three spaces) becomes
@@ -92,13 +92,14 @@ The messages and their wording by origin (Japanese / English). "unchanged" means
 - Design rules (docs/DEVELOPMENT.md):
   - User-facing strings live in the add-in's string table, in Japanese and English, not in Core.
   - Release builds have no `DebugLog` calls (`tools/Test-DebugLog.ps1`).
-- Existing tests whose expectations change: `Test-PasteLatex.ps1` A29 only (above). Its other cases, the other six
+- Existing tests whose expectations change: `Test-PasteLatex.ps1` A29 only (above); its A28 reads the English
+  shape-anchor text, which does not change. Its other cases, the other six
   Word scripts (they read the selection and clipboard messages), and all Core and Update tests pass unchanged.
 
 ## 5. Non-goals
 
-- Rewording **Paste LaTeX**'s Japanese shape-anchor message (「…固定してから変換してください。」), or any other
-  message of the selection or clipboard commands besides `PasteEmpty`.
+- Rewording any other message of the selection or clipboard commands besides `PasteEmpty` and
+  `PasteDisplayWithShapeAnchor`.
 - Messages of the macro file, the Labels window, updates, or the close confirmation.
 
 ## 6. Implementation freedom
@@ -127,6 +128,7 @@ the line between the editor's text box and its buttons.
 | A6 | Open the editor, type `$xyz$`, press Ctrl+Enter (the caret is now right after the equation). Press ← twice, then open the editor | The editor does not open; a message 「数式やフィールドの中には挿入できません。」 appears | R2 | Manual |
 | A7 | Press **挿入 → 図形 → 正方形/長方形** and drag on the page to draw a rectangle. Click the page outside the rectangle, press Ctrl+Home. Open the editor, type `\[a\]`, press Ctrl+Enter | A message 「図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから挿入してください。」 appears and the editor stays open | R2 | Manual |
 | A8 | Open Notepad, type `$$$$`, press Ctrl+A, then Ctrl+C. Click Word's blank document and press **Insert → LaTeX → LaTeX を貼り付け** | An error message appears whose first line is 「貼り付ける LaTeX がありません。」 | R1 | Manual |
+| A9 | Press **挿入 → 図形 → 正方形/長方形** and drag on the page to draw a rectangle. Click the page outside the rectangle, press Ctrl+Home. Open Notepad, type `\[a\]`, press Ctrl+A, then Ctrl+C. Click Word's document outside the rectangle, press Ctrl+Home, and press **Insert → LaTeX → LaTeX を貼り付け** | A message 「図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから貼り付けてください。」 appears | R1 | Manual |
 
 ## 8. Validation
 
@@ -147,7 +149,7 @@ powershell -ExecutionPolicy Bypass -File tools/Test-UnavailableDocuments.ps1 -Co
 ```
 
 Also the Debug build check (`-p:Configuration=Debug`, then `tools/Test-DebugLog.ps1 -Configuration Debug`), then the
-Release build again. The `MSBuild` commands and the Word scripts are run by Claude. A2–A8 are checked by the human
+Release build again. The `MSBuild` commands and the Word scripts are run by Claude. A2–A9 are checked by the human
 with the Release build registered (restart Word after the build).
 
 ## 9. Open questions
