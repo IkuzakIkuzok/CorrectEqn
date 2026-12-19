@@ -14,6 +14,8 @@ Reply to the human in the language they use. Write everything committed to the r
      Codex does not read it, so the spec is the only way these rules reach the implementation.
    - Put every externally observable decision in "3. Design".
    - Write test cases in "7. Acceptance criteria" before implementation.
+   - Write each manual case by the rules in the template's section 7. Before presenting the spec, walk every manual
+     case against the code (focus, tab order, which control receives each key) and against the settings it depends on.
    - Put anything you cannot decide in "9. Open questions".
    - Before presenting the spec, check every acceptance case and every example or statement about existing
      behavior in "3. Design" against the current behavior it relies on:
@@ -102,7 +104,9 @@ Provisional work:    (category 4 only) Which assumptions were made and what proc
 ### Completion report
 
 - Summary of changes (a few lines per file)
-- Validation results (the last commands run and their results; if any acceptance criteria require manual verification, list them with their steps)
+- Validation results (the last commands run and their results; if any acceptance criteria require manual verification, give each one as its own Confirm or Task, as appropriate
+  (Confirm when the expected result is fixed, Task when the tester reports what they observe), with the complete steps
+  of its row (common start included), so that each can be answered and rerun on its own)
 - Decisions made within the granted freedom (summary of `decisions.md`)
 - Number of round trips with Codex and the main reasons for sending work back
 - Concerns / suggested next steps (if any)

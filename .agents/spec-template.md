@@ -74,6 +74,22 @@
 > Define test cases **before implementation**. Codex implements these as tests.
 > Each case must fail if the behavior it covers breaks.
 > For things that are hard to test automatically (GUI, etc.), set Verification to "Manual" and write the steps.
+> Manual cases are run one at a time, in any order, by a tester who reads only that row (and the common start, if
+> the section gives one). Write each so that:
+> - **It starts from scratch.** Say what to close, start and open, and set every state the result depends on (input
+>   mode, view, Track Changes, where the caret is). A case never continues from another case's end: no "then" across
+>   cases, no "as A4, but …", no "the same text".
+> - **Every action has a place.** Name the window or control that receives each key or click (the document, the
+>   editor's text box, a message box's button).
+> - **Actions are exact.** Give the keys in order and the text verbatim. Check counts and focus against the code
+>   (tab order, which control has the keys) before writing them.
+> - **It names the state to reach, not a key, when the means does not matter.** For example "set the input mode to
+>   「あ」 (any way)", not a key whose effect depends on the tester's settings. Name a key only when the key itself is
+>   under test.
+> - **The result can be decided objectively.** Quote the exact text in the UI language, say where it appears, and
+>   say what must be absent. Never write "works", "looks right" or "as before".
+> - **Shared words are defined once.** Words such as "type" (press the keys without clicking first) or "wait" (one
+>   second without input) are defined above the table and used only in that sense.
 
 | ID | Condition / input | Expected result | Requirement | Verification |
 |----|-------------------|-----------------|-------------|--------------|
