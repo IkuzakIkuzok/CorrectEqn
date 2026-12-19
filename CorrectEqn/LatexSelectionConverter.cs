@@ -10,7 +10,7 @@ namespace CorrectEqn;
 
 internal static class LatexSelectionConverter
 {
-    internal static void Convert(Word.Application application) => ConvertOrPaste(application, null);
+    internal static void Convert(Word.Application application) => ConvertOrPaste(application, LatexOrigin.Selection, null);
 
     internal static void PasteClipboard(Word.Application application)
     {
@@ -56,11 +56,14 @@ internal static class LatexSelectionConverter
         }
     }
 
-    internal static bool Paste(Word.Application application, string text) => ConvertOrPaste(application, text);
+    internal static bool Paste(Word.Application application, string text) => ConvertOrPaste(application, LatexOrigin.Clipboard, text);
 
-    private static bool ConvertOrPaste(Word.Application application, string clipboardText)
+    internal static bool InsertFromEditor(Word.Application application, string text) =>
+        ConvertOrPaste(application, LatexOrigin.Editor, text);
+
+    private static bool ConvertOrPaste(Word.Application application, LatexOrigin origin, string pastedText)
     {
-        var paste = clipboardText is not null;
+        var paste = origin != LatexOrigin.Selection;
         var context = "";
         InsertionState insertion = null;
         try
@@ -68,10 +71,10 @@ internal static class LatexSelectionConverter
             var range = application.Selection.Range.Duplicate;
             DebugLog.WriteConversionStart(() => $"{(paste ? "Paste" : "Convert")}: selection {range.Start}-{range.End}, story {range.StoryType}");
             var resolved = paste
-                ? TryResolvePasteTarget(range, out var fromCaret, out var macros)
+                ? TryResolvePasteTarget(range, origin, out var fromCaret, out var macros)
                 : TryResolveConversionTarget(ref range, out fromCaret, out macros);
             if (!resolved) return false;
-            context = paste ? clipboardText : TrackedText.FinalText(range);
+            context = paste ? pastedText : TrackedText.FinalText(range);
             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
             var reading = EquationSource.Read(context, () => ConversionTarget.CoversWholeParagraphs(range), macros);
             if (reading.Kind == EquationReadingKind.Reference)
@@ -104,7 +107,7 @@ internal static class LatexSelectionConverter
                 paragraph = reading.Approximation.Paragraph;
             if (paragraph is null)
             {
-                ReportConversionError(reading.Error, reading.ErrorSource, paste);
+                ReportConversionError(reading.Error, reading.ErrorSource, origin);
                 return false;
             }
             if (IsDisplay(paragraph))
@@ -115,7 +118,7 @@ internal static class LatexSelectionConverter
                 if (paragraphs.ShapeRange.Count != 0)
                 {
                     DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");
-                    Messages.ShowError(UiStrings.Current.DisplayWithShapeAnchor);
+                    Messages.ShowError(ShapeAnchorRefusal(origin));
                     return false;
                 }
             }
@@ -145,7 +148,7 @@ internal static class LatexSelectionConverter
         }
         catch (LatexConversionException exception)
         {
-            ReportConversionError(exception, context, paste);
+            ReportConversionError(exception, context, origin);
         }
         catch (Exception exception)
         {
@@ -161,10 +164,10 @@ internal static class LatexSelectionConverter
 
     // A paste needs a target that can take new content (ConversionTarget.CheckInsertionTarget); the macro file is read
     // after it.
-    private static bool TryResolvePasteTarget(Word.Range range, out bool fromCaret, out LatexMacros macros)
+    private static bool TryResolvePasteTarget(Word.Range range, LatexOrigin origin, out bool fromCaret, out LatexMacros macros)
     {
         macros = null;
-        var refusal = ConversionTarget.CheckInsertionTarget(range);
+        var refusal = ConversionTarget.CheckInsertionTarget(range, origin);
         fromCaret = range.Start == range.End;
         if (refusal is not null)
         {
@@ -218,11 +221,18 @@ internal static class LatexSelectionConverter
         return accepted;
     }
 
-    private static void ReportConversionError(LatexConversionException exception, string context, bool paste)
+    private static string ShapeAnchorRefusal(LatexOrigin origin) => origin switch
+    {
+        LatexOrigin.Clipboard => UiStrings.Current.PasteDisplayWithShapeAnchor,
+        LatexOrigin.Editor => UiStrings.Current.EditorDisplayWithShapeAnchor,
+        _ => UiStrings.Current.DisplayWithShapeAnchor,
+    };
+
+    private static void ReportConversionError(LatexConversionException exception, string context, LatexOrigin origin)
     {
         DebugLog.Exception(exception);
         DebugLog.Write(() => $"Refused: {exception.Kind}");
-        Messages.ShowError(LatexErrorText.Describe(exception, context, paste));
+        Messages.ShowError(LatexErrorText.Describe(exception, context, origin));
     }
 
     private static bool IsDisplay(XElement paragraph)

@@ -233,6 +233,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/InsertionState.cs` | Inserts content, places the caret and rolls back failed insertions |
 | `CorrectEqn/EquationFields.cs` | Identifies and updates equation fields and builds reference codes |
 | `CorrectEqn/LatexErrorText.cs` | Formats conversion errors and asks about approximations |
+| `CorrectEqn/LatexOrigin.cs` | Where the LaTeX of an insertion comes from: selection, clipboard or editor; chooses the wording of some messages |
 | `CorrectEqn/Messages.cs` | Shows message boxes and formats unexpected errors |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |

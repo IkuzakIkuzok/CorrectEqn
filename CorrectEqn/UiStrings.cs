@@ -33,11 +33,16 @@ internal abstract class UiStrings
     internal abstract string ClipboardUnreadable { get; }
     internal abstract string PasteInsideEquationOrField { get; }
     internal abstract string PasteDisplayRequiresWholeParagraph { get; }
+    internal abstract string PasteEmpty { get; }
+    internal abstract string PasteDisplayWithShapeAnchor { get; }
     internal abstract string EditorLabel { get; }
     internal abstract string EditorScreenTip { get; }
     internal abstract string EditorWindowTitle { get; }
     internal abstract string EditorInsertButton { get; }
     internal abstract string EditorEmpty { get; }
+    internal abstract string EditorDisplayRequiresWholeParagraph { get; }
+    internal abstract string EditorInsideEquationOrField { get; }
+    internal abstract string EditorDisplayWithShapeAnchor { get; }
     internal abstract string EditorErrorAt { get; }
     internal abstract string EditorApproximationAt { get; }
     internal abstract string EditorCheckUnavailable { get; }
@@ -163,11 +168,16 @@ internal abstract class UiStrings
         internal override string ClipboardUnreadable => "クリップボードを読み取れませんでした。もう一度試してください。";
         internal override string PasteInsideEquationOrField => "数式やフィールドの中には貼り付けられません。";
         internal override string PasteDisplayRequiresWholeParagraph => "別行立て数式は、空の段落にカーソルを置くか段落全体を選択してから貼り付けてください。";
+        internal override string PasteEmpty => "貼り付ける LaTeX がありません。";
+        internal override string PasteDisplayWithShapeAnchor => "図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから貼り付けてください。";
         internal override string EditorLabel => "LaTeX エディタ";
         internal override string EditorScreenTip => "LaTeX を書いて、カーソル位置に数式として挿入するエディタを開きます";
         internal override string EditorWindowTitle => "LaTeX エディタ";
         internal override string EditorInsertButton => "挿入 (Ctrl+Enter)";
         internal override string EditorEmpty => "挿入する LaTeX を入力してください。";
+        internal override string EditorDisplayRequiresWholeParagraph => "別行立て数式を挿入するには、空の段落にカーソルを置くか段落全体を選択してから、エディタを開いてください。";
+        internal override string EditorInsideEquationOrField => "数式やフィールドの中には挿入できません。";
+        internal override string EditorDisplayWithShapeAnchor => "図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから挿入してください。";
         internal override string EditorErrorAt => "{0} 行 {1} 文字目: {2}";
         internal override string EditorApproximationAt => "{0} 行 {1} 文字目: {2}（挿入時に置き換えを提案します）";
         internal override string EditorCheckUnavailable => "入力中の確認は行えません。挿入するときに確認します。";
@@ -273,11 +283,16 @@ internal abstract class UiStrings
         internal override string ClipboardUnreadable => "Could not read the clipboard. Try again.";
         internal override string PasteInsideEquationOrField => "Cannot paste inside an equation or a field.";
         internal override string PasteDisplayRequiresWholeParagraph => "To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph.";
+        internal override string PasteEmpty => "There is no LaTeX to paste.";
+        internal override string PasteDisplayWithShapeAnchor => this.DisplayWithShapeAnchor;
         internal override string EditorLabel => "LaTeX Editor";
         internal override string EditorScreenTip => "Open an editor to write LaTeX and insert it as an equation at the cursor";
         internal override string EditorWindowTitle => "LaTeX Editor";
         internal override string EditorInsertButton => "Insert (Ctrl+Enter)";
         internal override string EditorEmpty => "Type the LaTeX to insert.";
+        internal override string EditorDisplayRequiresWholeParagraph => "To insert a display equation, place the cursor in an empty paragraph or select the whole paragraph before opening the editor.";
+        internal override string EditorInsideEquationOrField => "Cannot insert inside an equation or a field.";
+        internal override string EditorDisplayWithShapeAnchor => this.DisplayWithShapeAnchor;
         internal override string EditorErrorAt => "Line {0}, character {1}: {2}";
         internal override string EditorApproximationAt => "Line {0}, character {1}: {2} (a replacement is offered when inserting)";
         internal override string EditorCheckUnavailable => "The text cannot be checked while typing; it is checked when inserting.";

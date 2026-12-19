@@ -14,7 +14,7 @@ internal static class LatexEditorCommand
     {
         try
         {
-            var refusal = ConversionTarget.CheckInsertionTarget(application.Selection.Range.Duplicate);
+            var refusal = ConversionTarget.CheckInsertionTarget(application.Selection.Range.Duplicate, LatexOrigin.Editor);
             if (refusal is not null)
             {
                 Messages.ShowError(refusal);
@@ -180,7 +180,7 @@ internal static class LatexEditorCommand
             var (line, column) = EquationSource.LineAndColumn(text, reading.ErrorPosition);
             var format = reading.Kind == EquationReadingKind.Approximable
                 ? UiStrings.Current.EditorApproximationAt : UiStrings.Current.EditorErrorAt;
-            this.status.Text = string.Format(format, line, column, LatexErrorText.Message(reading.Error, paste: true));
+            this.status.Text = string.Format(format, line, column, LatexErrorText.Message(reading.Error, LatexOrigin.Editor));
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
@@ -237,7 +237,7 @@ internal static class LatexEditorCommand
                     DebugLog.Write(() => "Editor: empty text");
                     Messages.Show(this, UiStrings.Current.EditorEmpty, Messages.Caption, MessageBoxIcon.Error);
                 }
-                else if (LatexSelectionConverter.Paste(this.application, text))
+                else if (LatexSelectionConverter.InsertFromEditor(this.application, text))
                 {
                     this.DialogResult = DialogResult.OK;
                     return;

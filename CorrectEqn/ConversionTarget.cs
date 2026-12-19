@@ -179,13 +179,13 @@ internal static class ConversionTarget
     // Checks that new content can be inserted at the selection, in place of the selected text or at the caret: a
     // paste, or any other way of inserting. Trims an end-of-cell mark off the range, as a conversion does. Returns the
     // message to refuse with, or null; reads only and never changes the document.
-    internal static string CheckInsertionTarget(Word.Range range)
+    internal static string CheckInsertionTarget(Word.Range range, LatexOrigin origin)
     {
         var refusal = CheckSelectionStory(range, out var tracking) ?? OriginalViewRefusal(range, tracking);
         if (refusal is not null || range.Start != range.End) return refusal ?? SelectionRefusal(range);
         if (!IsBlockedCaret(range)) return null;
         DebugLog.Write(() => "Refused: caret inside equation, field or end-of-row mark");
-        return UiStrings.Current.PasteInsideEquationOrField;
+        return origin == LatexOrigin.Editor ? UiStrings.Current.EditorInsideEquationOrField : UiStrings.Current.PasteInsideEquationOrField;
     }
 
     // A non-empty selection to convert or replace: plain text, with no tracked revisions the add-in cannot keep.

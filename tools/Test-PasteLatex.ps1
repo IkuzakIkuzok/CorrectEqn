@@ -48,7 +48,7 @@ $cases = [ordered]@{
     A26 = @{ Text = '$y$'; Error = 'The LaTeX has tracked changes, and converting it now would accept them. Turn on Track Changes, or accept or reject the changes first.' }
     A27 = @{ At = 'ab |cd'; Text = '$y$'; Error = 'Track Changes is on and the Original view is shown, where the converted equation would not be visible. Switch to a view that shows the changes (for example Simple Markup) and convert again.' }
     A28 = @{ At = $middle; Text = '\[a\]'; Error = "A display equation cannot be placed in a paragraph that holds a shape's anchor. Anchor the shape to another paragraph first." }
-    A29 = @{ At = 'ab |cd'; Text = '   '; Error = 'No LaTeX is selected. /    ' + $marker }
+    A29 = @{ At = 'ab |cd'; Text = '   '; Error = 'There is no LaTeX to paste. /    ' + $marker }
     A30 = @{ At = $middle; Text = "\begin{align*}`r`na&=1\\`r`nb&=2`r`n\end{align*}"; Display = 1 }
     A31 = @{ Variants = 'A1','A3'; Save = 1 }
     A37 = @{ At = 'ab |cd'; Text = '$y$'; Error = $unavailable; Variants = 'Forms','ReadMode' }

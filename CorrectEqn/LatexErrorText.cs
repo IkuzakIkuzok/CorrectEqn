@@ -25,15 +25,20 @@ internal static class LatexErrorText
         return Messages.Ask(message);
     }
 
-    internal static string Describe(LatexConversionException exception, string source, bool paste) =>
-        Message(exception, paste) + "\n" + ErrorContext(source, exception.Position);
+    internal static string Describe(LatexConversionException exception, string source, LatexOrigin origin) =>
+        Message(exception, origin) + "\n" + ErrorContext(source, exception.Position);
 
-    internal static string Message(LatexConversionException exception, bool paste) =>
+    internal static string Message(LatexConversionException exception, LatexOrigin origin) =>
         exception.Kind switch
         {
             LatexErrorKind.DuplicateLabel => string.Format(UiStrings.Current.DuplicateLabel, exception.Detail),
             LatexErrorKind.LabelTooLong => string.Format(UiStrings.Current.LabelTooLong, exception.Detail),
-            LatexErrorKind.Empty => UiStrings.Current.Empty,
+            LatexErrorKind.Empty => origin switch
+            {
+                LatexOrigin.Clipboard => UiStrings.Current.PasteEmpty,
+                LatexOrigin.Editor => UiStrings.Current.EditorEmpty,
+                _ => UiStrings.Current.Empty,
+            },
             LatexErrorKind.UnsupportedColor => string.Format(UiStrings.Current.UnsupportedColor, exception.Detail),
             LatexErrorKind.UnsupportedCommand => string.Format(UiStrings.Current.UnsupportedCommand, exception.Detail),
             LatexErrorKind.UnsupportedEnvironment => string.Format(UiStrings.Current.UnsupportedEnvironment, exception.Detail),
@@ -44,7 +49,12 @@ internal static class LatexErrorText
             LatexErrorKind.InvalidDelimiter => UiStrings.Current.InvalidDelimiter,
             LatexErrorKind.DoubleScript => UiStrings.Current.DoubleScript,
             LatexErrorKind.MisplacedToken => UiStrings.Current.MisplacedToken,
-            LatexErrorKind.DisplayRequiresWholeParagraph => paste ? UiStrings.Current.PasteDisplayRequiresWholeParagraph : UiStrings.Current.DisplayRequiresWholeParagraph,
+            LatexErrorKind.DisplayRequiresWholeParagraph => origin switch
+            {
+                LatexOrigin.Clipboard => UiStrings.Current.PasteDisplayRequiresWholeParagraph,
+                LatexOrigin.Editor => UiStrings.Current.EditorDisplayRequiresWholeParagraph,
+                _ => UiStrings.Current.DisplayRequiresWholeParagraph,
+            },
             LatexErrorKind.MacroExpansionLimit => UiStrings.Current.MacroExpansionLimit,
             LatexErrorKind.NestingLimit => UiStrings.Current.NestingLimit,
             _ => exception.Message,

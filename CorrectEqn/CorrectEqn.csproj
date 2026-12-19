@@ -228,6 +228,7 @@
     <Compile Include="InsertionState.cs" />
     <Compile Include="EquationFields.cs" />
     <Compile Include="LatexErrorText.cs" />
+    <Compile Include="LatexOrigin.cs" />
     <Compile Include="Messages.cs" />
     <Compile Include="MacroFile.cs" />
     <Compile Include="UiStrings.cs" />
