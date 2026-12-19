@@ -106,6 +106,7 @@ internal static class EquationLabelView
     private static void SetUpDialog(Form dialog, string title, Size clientSize)
     {
         dialog.Text = title;
+        dialog.Icon = AppIcon.Icon;
         dialog.Font = SystemFonts.MessageBoxFont;
         dialog.AutoScaleMode = AutoScaleMode.Font;
         dialog.StartPosition = FormStartPosition.CenterParent;

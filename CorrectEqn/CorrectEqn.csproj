@@ -224,6 +224,8 @@
     <Compile Include="LatexRibbon.cs" />
     <Compile Include="EquationLabelView.cs" />
     <Compile Include="WordDialog.cs" />
+    <Compile Include="AppIcon.cs" />
+    <EmbeddedResource Include="Resources\CorrectEqn.ico" />
     <Compile Include="HelpCommand.cs" />
     <Compile Include="LatexSelectionConverter.cs" />
     <Compile Include="TrackedText.cs" />

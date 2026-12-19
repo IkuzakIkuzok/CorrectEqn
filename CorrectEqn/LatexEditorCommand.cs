@@ -63,6 +63,7 @@ internal static class LatexEditorCommand
             this.application = application;
             this.checkInputs = checkInputs;
             this.Text = UiStrings.Current.EditorWindowTitle;
+            this.Icon = AppIcon.Icon;
             this.Font = SystemFonts.MessageBoxFont;
             this.AutoScaleMode = AutoScaleMode.Font;
             this.StartPosition = FormStartPosition.CenterParent;
