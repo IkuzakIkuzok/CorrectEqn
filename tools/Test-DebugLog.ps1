@@ -50,7 +50,7 @@ public static class DebugLogCallTest
                 {
                     var target = method.Module.ResolveMethod(BitConverter.ToInt32(il, i));
                     // Only calls from the rest of the add-in count: [Conditional] removes call sites, not DebugLog's own bodies.
-                    if (target.DeclaringType.FullName == "CorrectEqn.DebugLog" && type.FullName != "CorrectEqn.DebugLog" &&
+                    if (target.DeclaringType.FullName == "CorrectEqn.Diagnostics.DebugLog" && type.FullName != "CorrectEqn.Diagnostics.DebugLog" &&
                         (target.Name == "Write" || target.Name == "WriteConversionStart" || target.Name == "Exception"))
                     {
                         if (!debug) throw new Exception("Release contains a logging call in " + type.FullName + "." + method.Name);

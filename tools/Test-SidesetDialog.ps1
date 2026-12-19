@@ -16,7 +16,7 @@ $failed = $false
 try {
     Start-ConversionHarness -Configuration $Configuration
     $addin = $script:HarnessConvert.DeclaringType.Assembly
-    $strings = $addin.GetType('CorrectEqn.UiStrings')
+    $strings = $addin.GetType('CorrectEqn.UI.UiStrings')
     $flags = [Reflection.BindingFlags]'NonPublic,Public,Static,Instance'
     $japanese = [Activator]::CreateInstance($strings.GetNestedType('Japanese', $flags), $true)
     $script:HarnessAutomation.UseLanguage('ja')

@@ -218,26 +218,26 @@
     <ProjectReference Include="..\CorrectEqn.Update\CorrectEqn.Update.csproj">
       <Name>CorrectEqn.Update</Name>
     </ProjectReference>
-    <Compile Include="DebugLog.cs" />
-    <Compile Include="UpdateCommand.cs" />
-    <Compile Include="LatexEditorCommand.cs" />
-    <Compile Include="LatexRibbon.cs" />
-    <Compile Include="EquationLabelView.cs" />
-    <Compile Include="WordDialog.cs" />
-    <Compile Include="AppIcon.cs" />
+    <Compile Include="Diagnostics\DebugLog.cs" />
+    <Compile Include="Commands\UpdateCommand.cs" />
+    <Compile Include="Commands\LatexEditorCommand.cs" />
+    <Compile Include="UI\LatexRibbon.cs" />
+    <Compile Include="Numbering\EquationLabelView.cs" />
+    <Compile Include="UI\WordDialog.cs" />
+    <Compile Include="UI\AppIcon.cs" />
     <EmbeddedResource Include="Resources\CorrectEqn.ico" />
-    <Compile Include="HelpCommand.cs" />
-    <Compile Include="LatexSelectionConverter.cs" />
-    <Compile Include="TrackedText.cs" />
-    <Compile Include="ConversionTarget.cs" />
-    <Compile Include="InsertionState.cs" />
-    <Compile Include="EquationFields.cs" />
-    <Compile Include="LatexErrorText.cs" />
-    <Compile Include="LatexOrigin.cs" />
-    <Compile Include="Messages.cs" />
-    <Compile Include="MacroFile.cs" />
-    <Compile Include="UiStrings.cs" />
-    <Compile Include="TestAutomation.cs" />
+    <Compile Include="Commands\HelpCommand.cs" />
+    <Compile Include="Conversion\LatexSelectionConverter.cs" />
+    <Compile Include="Conversion\TrackedText.cs" />
+    <Compile Include="Conversion\ConversionTarget.cs" />
+    <Compile Include="Conversion\InsertionState.cs" />
+    <Compile Include="Numbering\EquationFields.cs" />
+    <Compile Include="Conversion\LatexErrorText.cs" />
+    <Compile Include="Conversion\LatexOrigin.cs" />
+    <Compile Include="UI\Messages.cs" />
+    <Compile Include="Commands\MacroFile.cs" />
+    <Compile Include="UI\UiStrings.cs" />
+    <Compile Include="Diagnostics\TestAutomation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>

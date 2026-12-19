@@ -4,9 +4,10 @@ Converts the same inputs with two builds of CorrectEqn.Core.dll and lists every 
 that a refactoring leaves the conversion output unchanged.
 
 .DESCRIPTION
-The inputs are every string literal in CorrectEqn.Core.Tests/*.cs (regular and verbatim; interpolated strings are
-skipped), the LaTeX column of every tools/render-samples/*.tsv file, and, with -InputList, every line of that file
-(for example the output of tools/New-BracketInputs.ps1). Each input is converted in Display and Inline
+The inputs are every string literal in the .cs files under CorrectEqn.Core.Tests, searched recursively (regular
+and verbatim; interpolated strings and literals with escapes Regex.Unescape cannot read are skipped), the LaTeX
+column of every tools/render-samples/*.tsv file, and, with -InputList, every line of that file (for example the
+output of tools/New-BracketInputs.ps1). Each input is converted in Display and Inline
 mode, both with OmmlConverter.Convert (strict) and with OmmlConverter.ConvertApproximately, with no macros. A result
 is the OMML (unformatted), the approximation list (approximate conversion), or the error kind, position and detail.
 
@@ -40,6 +41,8 @@ $ErrorActionPreference = 'Stop'
 function Convert-Inputs([string]$Dll, [string]$InputPath, [string]$OutPath) {
     Add-Type -AssemblyName System.Xml.Linq
     Add-Type -Path $Dll
+    # LatexMacros moved from CorrectEqn.Core to CorrectEqn.Core.Latex; find it by name so builds of either layout compare.
+    $macros = [Reflection.Assembly]::LoadFrom($Dll).GetTypes() | Where-Object { $_.Name -eq 'LatexMacros' } | Select-Object -First 1
     $inputs = Get-Content -LiteralPath $InputPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $results = foreach ($latex in $inputs) {
         foreach ($mode in 'Display', 'Inline') {
@@ -47,7 +50,7 @@ function Convert-Inputs([string]$Dll, [string]$InputPath, [string]$OutPath) {
             foreach ($approximate in $false, $true) {
                 try {
                     if ($approximate) {
-                        $conversion = [CorrectEqn.Core.OmmlConverter]::ConvertApproximately($input, [CorrectEqn.Core.LatexMacros]::Empty)
+                        $conversion = [CorrectEqn.Core.OmmlConverter]::ConvertApproximately($input, $macros::Empty)
                         $entries = @($conversion.Approximations | ForEach-Object { "$($_.Kind)|$($_.Command)|$($_.Original)|$($_.Replacement)" }) -join "`n"
                         $result = $conversion.Paragraph.ToString([System.Xml.Linq.SaveOptions]::DisableFormatting) + "`napproximations:`n" + $entries
                     }
@@ -80,11 +83,12 @@ $seen = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer
 function Add-Input([string]$Text) { if ($Text.Length -gt 0 -and $seen.Add($Text)) { $inputs.Add($Text) } }
 
 $literal = [regex]'(?<![$\w])(?:@"(?<verbatim>(?:[^"]|"")*)"|"(?<regular>(?:[^"\\\r\n]|\\.)*)")'
-foreach ($file in Get-ChildItem (Join-Path $root 'CorrectEqn.Core.Tests') -Filter *.cs) {
+foreach ($file in Get-ChildItem (Join-Path $root 'CorrectEqn.Core.Tests') -Filter *.cs -Recurse | Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' }) {
     $code = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
     foreach ($match in $literal.Matches($code)) {
         if ($match.Groups['verbatim'].Success) { Add-Input ($match.Groups['verbatim'].Value -replace '""', '"') }
-        else { Add-Input ([regex]::Unescape($match.Groups['regular'].Value)) }
+        # Regex.Unescape cannot read C# escapes such as \U0001D465; such a literal is skipped.
+        else { try { Add-Input ([regex]::Unescape($match.Groups['regular'].Value)) } catch [ArgumentException] { } }
     }
 }
 foreach ($file in Get-ChildItem (Join-Path $root 'tools\render-samples') -Filter *.tsv) {

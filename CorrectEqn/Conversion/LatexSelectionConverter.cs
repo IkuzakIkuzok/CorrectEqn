@@ -1,0 +1,308 @@
+using CorrectEqn.Commands;
+using CorrectEqn.Core;
+using CorrectEqn.Core.Latex;
+using CorrectEqn.Core.Numbering;
+using CorrectEqn.Diagnostics;
+using CorrectEqn.Numbering;
+using CorrectEqn.UI;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Windows.Forms;
+using System.Xml.Linq;
+using Word = Microsoft.Office.Interop.Word;
+
+namespace CorrectEqn.Conversion;
+
+internal static class LatexSelectionConverter
+{
+    internal static void Convert(Word.Application application) => ConvertOrPaste(application, LatexOrigin.Selection, null);
+
+    internal static void PasteClipboard(Word.Application application)
+    {
+        string text;
+        try
+        {
+            text = ReadClipboard();
+        }
+        catch (ExternalException exception)
+        {
+            DebugLog.Exception(exception);
+            DebugLog.Write(() => "Refused: clipboard unreadable");
+            Messages.ShowError(UiStrings.Current.ClipboardUnreadable);
+            return;
+        }
+        catch (Exception exception)
+        {
+            DebugLog.Exception(exception);
+            Messages.ShowError(Messages.Unexpected(exception));
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            DebugLog.Write(() => "Refused: no clipboard text");
+            Messages.ShowError(UiStrings.Current.NoClipboardText);
+            return;
+        }
+        Paste(application, text);
+    }
+
+    private static string ReadClipboard()
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                return Clipboard.ContainsText(TextDataFormat.UnicodeText) ? Clipboard.GetText(TextDataFormat.UnicodeText) : "";
+            }
+            catch (ExternalException) when (attempt < 4)
+            {
+                Thread.Sleep(75);
+            }
+        }
+    }
+
+    internal static bool Paste(Word.Application application, string text) => ConvertOrPaste(application, LatexOrigin.Clipboard, text);
+
+    internal static bool InsertFromEditor(Word.Application application, string text, bool replacing) =>
+        ConvertOrPaste(application, LatexOrigin.Editor, text, replacing);
+
+    private static bool ConvertOrPaste(Word.Application application, LatexOrigin origin, string pastedText, bool replacing = false)
+    {
+        var paste = origin != LatexOrigin.Selection;
+        var context = "";
+        InsertionState insertion = null;
+        try
+        {
+            var range = application.Selection.Range.Duplicate;
+            DebugLog.WriteConversionStart(() => $"{(paste ? "Paste" : "Convert")}: selection {range.Start}-{range.End}, story {range.StoryType}");
+            var resolved = paste
+                ? TryResolvePasteTarget(range, origin, out var fromCaret, out var macros)
+                : TryResolveConversionTarget(ref range, out fromCaret, out macros);
+            if (!resolved) return false;
+            context = paste ? pastedText : TrackedText.FinalText(range);
+            DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
+            var reading = EquationSource.Read(context, () => ConversionTarget.CoversWholeParagraphs(range), macros);
+            // The modal editor selected the whole equation before opening. Read its
+            // bookmarks in document order before insertion replaces the range.
+            var oldLabels = replacing ? range.Bookmarks.Cast<Word.Bookmark>()
+                .Where(bookmark => bookmark.Range.Start >= range.Start && bookmark.Range.End <= range.End)
+                .OrderBy(bookmark => bookmark.Range.Start)
+                .Select(bookmark => EquationLabels.LabelOf(bookmark.Name)).Where(label => label is not null).ToArray()
+                : Array.Empty<string>();
+            var updateOld = replacing && (oldLabels.Length != 0 || range.Fields.Cast<Word.Field>().Any(EquationFields.IsEquationSequence));
+            if (reading.Kind == EquationReadingKind.Reference)
+            {
+                var reference = reading.Reference;
+                if (!EquationLabels.TryGetBookmarkName(reference.Label, out var name))
+                {
+                    DebugLog.Write(() => $"Refused: label too long: {reference.Label}");
+                    Messages.ShowError(string.Format(UiStrings.Current.LabelTooLong, reference.Label));
+                    return false;
+                }
+                if (!range.Document.Bookmarks.Exists(name))
+                {
+                    DebugLog.Write(() => $"Refused: undefined reference: {reference.Label}");
+                    Messages.ShowError(string.Format(UiStrings.Current.ReferenceUndefined, reference.Label));
+                    return false;
+                }
+                if (RemovesReferencedLabel(range.Document, oldLabels, Array.Empty<string>())) return false;
+                insertion = new InsertionState(range);
+                insertion.InsertReference(application, range, name, reference.Style);
+                if (updateOld) EquationFields.UpdateEquationNumbers(insertion.Document);
+                insertion.EndRecord(application);
+                return true;
+            }
+            if (reading.Input is not null)
+            {
+                context = reading.Input.Body;
+                DebugLog.Write(() => $"ReadEquation: mode {reading.Input.Mode}");
+            }
+            var paragraph = reading.Paragraph;
+            if (reading.Kind == EquationReadingKind.Approximable && ConfirmApproximation(reading))
+                paragraph = reading.Approximation.Paragraph;
+            if (paragraph is null)
+            {
+                ReportConversionError(reading.Error, reading.ErrorSource, origin);
+                return false;
+            }
+            if (IsDisplay(paragraph))
+            {
+                var paragraphs = TrackedText.FinalParagraphs(range);
+                if (paste && fromCaret)
+                    range.SetRange(paragraphs.Start, paragraphs.End - 1);
+                if (paragraphs.ShapeRange.Count != 0)
+                {
+                    DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");
+                    Messages.ShowError(ShapeAnchorRefusal(origin));
+                    return false;
+                }
+            }
+            var automatic = EquationFields.HasAutomaticNumber(paragraph);
+            if (range.StoryType != Word.WdStoryType.wdMainTextStory && automatic)
+            {
+                DebugLog.Write(() => "Refused: automatic number outside the main text");
+                Messages.ShowError(UiStrings.Current.AutomaticNumberOutsideMainText);
+                return false;
+            }
+            var labels = EquationLabels.Of(paragraph);
+            foreach (var label in labels)
+            {
+                if (oldLabels.Contains(label)) continue;
+                // EquationLabels.Of returns only labels whose bookmark name LabelOf has checked.
+                if (!EquationLabels.TryGetBookmarkName(label, out var name))
+                    throw new InvalidOperationException($"EquationLabels.Of returned a label without a bookmark name: {label}");
+                if (!range.Document.Bookmarks.Exists(name)) continue;
+                DebugLog.Write(() => $"Refused: label already used: {label}");
+                Messages.ShowError(string.Format(UiStrings.Current.LabelAlreadyUsed, label));
+                return false;
+            }
+            if (RemovesReferencedLabel(range.Document, oldLabels, labels)) return false;
+            var package = FlatOpcPackage.Create(paragraph, range.Paragraphs[1].Range.WordOpenXML);
+            insertion = new InsertionState(range);
+            insertion.Insert(application, range, package, IsDisplay(paragraph));
+            if (automatic || updateOld || replacing && labels.Count != 0)
+                EquationFields.UpdateEquationNumbers(insertion.Document);
+            insertion.PlaceCaretAfterEquation(application, IsDisplay(paragraph));
+            insertion.EndRecord(application);
+            return true;
+        }
+        catch (LatexConversionException exception)
+        {
+            ReportConversionError(exception, context, origin);
+        }
+        catch (Exception exception)
+        {
+            DebugLog.Exception(exception);
+            ReportInsertionFailure(application, insertion, exception);
+        }
+        finally
+        {
+            CloseRecord(application, insertion);
+        }
+        return false;
+    }
+
+    private static bool RemovesReferencedLabel(Word.Document document, string[] oldLabels, IReadOnlyList<string> labels)
+    {
+        if (oldLabels.All(labels.Contains)) return false;
+        var referenced = new HashSet<string>(EquationFields.References(document).Select(reference => reference.Label));
+        foreach (var label in oldLabels)
+        {
+            if (labels.Contains(label) || !referenced.Contains(label)) continue;
+            DebugLog.Write(() => $"Refused: referenced label would be removed: {label}");
+            Messages.ShowError(string.Format(UiStrings.Current.EditorReferencedLabel, label));
+            return true;
+        }
+        return false;
+    }
+
+    // A paste needs a target that can take new content (ConversionTarget.CheckInsertionTarget); the macro file is read
+    // after it.
+    private static bool TryResolvePasteTarget(Word.Range range, LatexOrigin origin, out bool fromCaret, out LatexMacros macros)
+    {
+        macros = null;
+        var refusal = ConversionTarget.CheckInsertionTarget(range, origin);
+        fromCaret = range.Start == range.End;
+        if (refusal is not null)
+        {
+            Messages.ShowError(refusal);
+            return false;
+        }
+        if (MacroFile.TryLoad(out macros)) return true;
+        DebugLog.Write(() => "Refused: macro file not usable");
+        return false;
+    }
+
+    // A conversion needs LaTeX: the selection, or the math around the caret.
+    private static bool TryResolveConversionTarget(ref Word.Range range, out bool fromCaret, out LatexMacros macros)
+    {
+        macros = null;
+        var refusal = ConversionTarget.CheckSelectionStory(range, out var tracking);
+        fromCaret = range.Start == range.End;
+        if (refusal is not null)
+        {
+            Messages.ShowError(refusal);
+            return false;
+        }
+        if (!MacroFile.TryLoad(out macros))
+        {
+            DebugLog.Write(() => "Refused: macro file not usable");
+            return false;
+        }
+        refusal = ConversionTarget.OriginalViewRefusal(range, tracking);
+        if (refusal is null && fromCaret)
+        {
+            range = ConversionTarget.FindMathAtCaret(range);
+            if (range is null)
+            {
+                DebugLog.Write(() => "Refused: no math at the caret");
+                refusal = UiStrings.Current.NoMathAtCursor;
+            }
+            else refusal = ConversionTarget.RevisionRefusal(range);
+        }
+        else
+            refusal ??= ConversionTarget.SelectionRefusal(range);
+        if (refusal is null) return true;
+        Messages.ShowError(refusal);
+        return false;
+    }
+
+    private static bool ConfirmApproximation(EquationReading reading)
+    {
+        DebugLog.Exception(reading.Error);
+        var accepted = LatexErrorText.ConfirmApproximation(reading.Approximation);
+        DebugLog.Write(() => $"ReadEquation: mode {reading.Input.Mode}, approximation offered true, accepted {accepted}");
+        return accepted;
+    }
+
+    private static string ShapeAnchorRefusal(LatexOrigin origin) => origin switch
+    {
+        LatexOrigin.Clipboard => UiStrings.Current.PasteDisplayWithShapeAnchor,
+        LatexOrigin.Editor => UiStrings.Current.EditorDisplayWithShapeAnchor,
+        _ => UiStrings.Current.DisplayWithShapeAnchor,
+    };
+
+    private static void ReportConversionError(LatexConversionException exception, string context, LatexOrigin origin)
+    {
+        DebugLog.Exception(exception);
+        DebugLog.Write(() => $"Refused: {exception.Kind}");
+        Messages.ShowError(LatexErrorText.Describe(exception, context, origin));
+    }
+
+    private static bool IsDisplay(XElement paragraph)
+    {
+        var m = OpenXmlNamespaces.Math;
+        return paragraph.Element(m + "oMathPara") is not null;
+    }
+
+    private static void ReportInsertionFailure(Word.Application application, InsertionState insertion, Exception exception)
+    {
+        var message = Messages.Unexpected(exception);
+        try
+        {
+            insertion?.Rollback(application);
+        }
+        catch (Exception rollbackException)
+        {
+            DebugLog.Exception(rollbackException);
+            message += "\n" + rollbackException.Message;
+        }
+        Messages.ShowError(message);
+    }
+
+    private static void CloseRecord(Word.Application application, InsertionState insertion)
+    {
+        try
+        {
+            insertion?.EndRecord(application);
+        }
+        catch (Exception exception)
+        {
+            DebugLog.Exception(exception);
+            Messages.ShowError(Messages.Unexpected(exception));
+        }
+    }
+}

@@ -1,4 +1,9 @@
-﻿using Microsoft.Office.Tools.Word;
+﻿using CorrectEqn.Commands;
+using CorrectEqn.Conversion;
+using CorrectEqn.Diagnostics;
+using CorrectEqn.Numbering;
+using CorrectEqn.UI;
+using Microsoft.Office.Tools.Word;
 using System;
 using System.Collections.Generic;
 using System.Linq;

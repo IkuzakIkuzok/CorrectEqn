@@ -1,0 +1,182 @@
+using CorrectEqn.Core.Latex;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml.Linq;
+using static CorrectEqn.Core.Omml;
+
+namespace CorrectEqn.Core.Parsing;
+
+internal sealed partial class LatexParser
+{
+    private List<XElement> Environment(int position)
+    {
+        var name = RawGroup(@"\begin");
+        // multline is approximated by gather: its lines are centred, and its one number goes on the last line.
+        var multline = name is "multline" or "multline*";
+        if (multline && approximations is null) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
+        if (!multline && !LatexSymbols.Environments.Contains(name)) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
+        if (this.mode == MathMode.Inline && (multline || LatexSymbols.DisplayEnvironments.Contains(name)))
+            throw Error(LatexErrorKind.MisplacedToken, position);
+        if (multline) this.parserApproximations.Add((position, @"\begin{" + name + "}"));
+        string? baseJc = null;
+        if (name is "aligned" or "gathered" or "array")
+        {
+            var option = RawOptionalArgument(@"\begin")?.Trim();
+            baseJc = option switch
+            {
+                null or "c" => null,
+                "t" => "top",
+                "b" => "bottom",
+                _ => throw Error(LatexErrorKind.UnsupportedEnvironment, position, name + "[" + option + "]"),
+            };
+        }
+        ArraySpecification? columns = null;
+        if (name == "array")
+        {
+            var raw = RawGroup(@"\begin");
+            columns = ArraySpecification.Parse(raw);
+            if (columns is null || (columns.DroppedMarkers.Count > 0 && approximations is null))
+                throw Error(LatexErrorKind.UnsupportedEnvironment, position, "array{" + raw + "}");
+            foreach (var marker in columns.DroppedMarkers)
+                this.parserApproximations.Add((position, marker == '|' ? @"\begin{array}{c|c}" : @"\begin{array}{c@{}c}"));
+        }
+        var savedStyle = this.style;
+        var savedReducedContext = this.reducedContext;
+        var smallScope = name == "smallmatrix" ? StartStyle(MathStyle.S, @"\begin{smallmatrix}", position) : null;
+        if (smallScope is null) this.fixedStyles++;
+        var matrix = name is "cases" or "array" || name.EndsWith("matrix", StringComparison.Ordinal);
+        var equation = name is "equation" or "equation*";
+        var alignment = name is "align" or "align*" or "aligned" or "split";
+        var automatic = name is "equation" or "align" or "gather";
+        var savedRow = this.numberingRow;
+        var ownsRow = equation || multline || name is "align" or "align*" or "gather" or "gather*";
+        // The number commands and the label of every line of multline go to one row, which becomes the last line.
+        var shared = multline ? new Row { Automatic = name == "multline" } : null;
+        var rows = new List<Row>();
+        var matrixRows = new List<XElement>();
+        while (true)
+        {
+            if (name == "array")
+            {
+                ArrayRules();
+                if (Peek() == @"\end" && matrixRows.Count > 0) break;
+            }
+            var row = new Row { Automatic = automatic };
+            if (ownsRow) this.numberingRow = shared ?? row;
+            var cells = new List<XElement>();
+            while (true)
+            {
+                var content = InStyle(matrix ? (name == "smallmatrix" ? MathStyle.S : MathStyle.T) : MathStyle.D,
+                    () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : shared ?? row, alignment, name is "align" or "align*" or "aligned"));
+                if (matrix) cells.Add(E("e", content));
+                else row.Content.AddRange(content);
+                if (!matrix || Peek() != "&") break;
+                if (columns is not null && cells.Count >= columns.Alignments.Count)
+                    throw Error(LatexErrorKind.MisplacedToken);
+                Take();
+            }
+            rows.Add(row);
+            if (matrix) matrixRows.Add(E("mr", cells));
+            if (Peek() == @"\end") break;
+            RowBreak();
+            if (Peek() == @"\end") break;
+        }
+        this.numberingRow = savedRow;
+        if (shared is not null)
+        {
+            shared.Content.AddRange(rows[rows.Count - 1].Content);
+            rows[rows.Count - 1] = shared;
+        }
+        this.style = savedStyle;
+        this.reducedContext = savedReducedContext;
+        Take();
+        if (RawGroup(@"\end") != name) throw Error(LatexErrorKind.UnbalancedGroup);
+        if (matrix)
+        {
+            if (name == "cases") return [Cases(matrixRows)];
+            if (columns is not null) return ArrayMatrix(matrixRows, columns, baseJc);
+            var width = matrixRows.Max(row => row.Elements(M + "e").Count());
+            foreach (var row in matrixRows)
+                while (row.Elements(M + "e").Count() < width) row.Add(E("e"));
+            var result = E("m", matrixRows);
+            if (smallScope is not null)
+            {
+                FinishStyle(smallScope, smallMatrix: true);
+                return smallScope.From == MathStyle.SS ? [result] : StyleBox([result], smallScope);
+            }
+            return name switch
+            {
+                "pmatrix" => [Delimiter("(", ")", result)],
+                "bmatrix" => [Delimiter("[", "]", result)],
+                "Bmatrix" => [Delimiter("{", "}", result)],
+                "vmatrix" => [Delimiter("|", "|", result)],
+                "Vmatrix" => [Delimiter("‖", "‖", result)],
+                _ => [result],
+            };
+        }
+        if (equation && !rows.Any(Numbered)) return rows[0].Content;
+        return [EquationArray(rows, baseJc)];
+    }
+
+    private static List<XElement> ArrayMatrix(List<XElement> rows, ArraySpecification columns, string? baseJc)
+    {
+        foreach (var row in rows)
+        {
+            var missing = columns.Alignments.Count - row.Elements(M + "e").Count();
+            for (var i = 0; i < missing; i++) row.Add(E("e"));
+        }
+        var groups = E("mcs");
+        foreach (var (count, alignment) in columns.ColumnGroups())
+            groups.Add(E("mc", E("mcPr", Val("count", count.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+                Val("mcJc", alignment))));
+        var properties = E("mPr", baseJc is null ? null : Val("baseJc", baseJc), groups);
+        var content = new List<XElement>();
+        if (columns.LeftPadding) content.Add(Run("\u2002")); // EN SPACE
+        content.Add(E("m", properties, rows));
+        if (columns.RightPadding) content.Add(Run("\u2002")); // EN SPACE
+        return content;
+    }
+
+    private void ArrayRules()
+    {
+        while (Peek() is @"\hline" or @"\cline")
+        {
+            var position = this.index;
+            var token = Take();
+            if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
+            if (token == @"\cline") RawGroup(token);
+            this.parserApproximations.Add((position, token));
+        }
+    }
+
+    private void RowBreak()
+    {
+        var position = this.index;
+        Take();
+        if (Peek() == "*") Take();
+        var option = RawOptionalArgument(@"\\");
+        if (option is null) return;
+        if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, @"\\[" + option + "]");
+        this.parserApproximations.Add((position, @"\\"));
+    }
+
+    private static XElement Cases(List<XElement> rows)
+    {
+        var columns = rows.Max(row => row.Elements(M + "e").Count());
+        foreach (var row in rows)
+        {
+            var missing = columns - row.Elements(M + "e").Count();
+            for (var i = 0; i < missing; i++) row.Add(E("e"));
+        }
+        var properties = E("mPr", E("mcs", E("mc", E("mcPr", Val("count", columns.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+            Val("mcJc", "left")))));
+        return Delimiter("{", "", E("m", properties, rows));
+    }
+
+    private bool EnvironmentEntryEnd(bool equation, bool matrix)
+    {
+        var token = Peek();
+        return token == @"\end" || (!equation && token == @"\\") || (matrix && token == "&");
+    }
+}

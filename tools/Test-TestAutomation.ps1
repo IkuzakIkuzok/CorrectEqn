@@ -43,10 +43,10 @@ public static class TestAutomationCheck
         var assembly = Assembly.ReflectionOnlyLoadFrom(path);
         var parts = new Dictionary<string, bool>
         {
-            { "CorrectEqn.TestAutomation", assembly.GetType("CorrectEqn.TestAutomation") != null },
-            { "CorrectEqn.ITestAutomation", assembly.GetType("CorrectEqn.ITestAutomation") != null },
+            { "CorrectEqn.Diagnostics.TestAutomation", assembly.GetType("CorrectEqn.Diagnostics.TestAutomation") != null },
+            { "CorrectEqn.Diagnostics.ITestAutomation", assembly.GetType("CorrectEqn.Diagnostics.ITestAutomation") != null },
             { "CorrectEqn.ThisAddIn.RequestComAddInAutomationService", Declares(assembly, "CorrectEqn.ThisAddIn", "RequestComAddInAutomationService") },
-            { "CorrectEqn.UiStrings.UseForTests", Declares(assembly, "CorrectEqn.UiStrings", "UseForTests") }
+            { "CorrectEqn.UI.UiStrings.UseForTests", Declares(assembly, "CorrectEqn.UI.UiStrings", "UseForTests") }
         };
         return parts.Where(p => p.Value != expectPresent).Select(p => p.Key).ToArray();
     }

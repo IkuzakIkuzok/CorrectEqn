@@ -1,3 +1,5 @@
+using CorrectEqn.Core.Latex;
+using CorrectEqn.Core.Parsing;
 using System;
 using System.Collections.Generic;
 using System.Linq;

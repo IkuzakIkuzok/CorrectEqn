@@ -317,7 +317,7 @@ $failedCases = @()
 Start-ConversionHarness -Configuration $Configuration
 try {
     $addin = [AppDomain]::CurrentDomain.GetAssemblies() | Where-Object { $_.GetName().Name -eq 'CorrectEqn' } | Select-Object -First 1
-    $view = $addin.GetType('CorrectEqn.EquationLabelView')
+    $view = $addin.GetType('CorrectEqn.Numbering.EquationLabelView')
     $ReadRows = $view.GetMethod('ReadRows', $flags)
     $AddLabel = $view.GetMethod('AddLabel', $flags)
     if ($null -eq $ReadRows -or $null -eq $AddLabel) { throw 'EquationLabelView.ReadRows or AddLabel not found in the built add-in.' }

@@ -119,7 +119,7 @@ function Start-ConversionHarness {
     [void][Reflection.Assembly]::LoadFrom((Join-Path $bin 'CorrectEqn.Core.dll'))
     $addinPath = [IO.Path]::GetFullPath((Join-Path $bin 'CorrectEqn.dll'))
     $addin = [Reflection.Assembly]::LoadFrom($addinPath)
-    $script:HarnessConvert = $addin.GetType('CorrectEqn.LatexSelectionConverter').GetMethod('Convert', [Reflection.BindingFlags]'NonPublic,Static')
+    $script:HarnessConvert = $addin.GetType('CorrectEqn.Conversion.LatexSelectionConverter').GetMethod('Convert', [Reflection.BindingFlags]'NonPublic,Static')
     $script:HarnessWord = New-Object -ComObject Word.Application
     try {
         $wordProcesses = @(Get-Process WINWORD -ErrorAction SilentlyContinue)

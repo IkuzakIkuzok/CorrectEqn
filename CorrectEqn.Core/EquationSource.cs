@@ -1,3 +1,5 @@
+using CorrectEqn.Core.Latex;
+using CorrectEqn.Core.Numbering;
 using System;
 using System.Xml.Linq;
 

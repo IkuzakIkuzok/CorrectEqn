@@ -254,46 +254,67 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn.Update.Tests` | xUnit tests for `CorrectEqn.Update` (temporary folders, fake installer). SDK-style, `net472`, nullable enabled. |
 | `CorrectEqn` | VSTO Word add-in (.NET Framework 4.7.2): ribbon button, selection handling, insertion, undo, equation-number update. |
 
+Source files are grouped by area into folders, and a file's namespace is its project's root namespace plus its folder
+path (`.editorconfig`: `dotnet_style_namespace_match_folder`). Put a new file into the folder of its area; start a
+new folder only for an area with at least two files. The entry points and types that every stage uses stay at the
+project root.
+
+| Folder | Area |
+|---|---|
+| `CorrectEqn.Core/` (root) | Entry points and shared types: `LatexInput` (with `MathMode`, `LatexConversionException`), `EquationSource`, `OmmlConverter`, `ApproximateConversion`, `OpenXmlNamespaces` |
+| `CorrectEqn.Core/Latex/` | LaTeX knowledge: lexer, command tables, macros, colors, approximation table, `array` column specifications, locating math in text |
+| `CorrectEqn.Core/Parsing/` | The parser that produces OMML (`LatexParser` and its parts) and its nesting limits |
+| `CorrectEqn.Core/Writing/` | Writing an equation back as LaTeX (`OmmlLatexWriter` and its parts) |
+| `CorrectEqn.Core/Numbering/` | Equation number field codes, labels and references |
+| `CorrectEqn.Core/Editor/` | Editing rules of the LaTeX editor |
+| `CorrectEqn/Conversion/` | Converting and inserting into the document |
+| `CorrectEqn/Commands/` | Ribbon commands other than conversion and labels: editor, help, update, macro file |
+| `CorrectEqn/Numbering/` | Equation fields and the Labels window |
+| `CorrectEqn/UI/` | Ribbon, message boxes, strings, windows over Word, the icon |
+| `CorrectEqn/Diagnostics/` | Debug log and the test automation entry |
+| `CorrectEqn/` (root) | `ThisAddIn` and generated files (`Properties/`, designer files), `Resources/` |
+| `CorrectEqn.Core.Tests/` | Mirrors the Core folders for tests of one component; tests through `OmmlConverter` are under `Conversion/` by topic (`Symbols`, `Spacing`, `Styles`, `Environments`, `Macros`); tests that read the documents are under `Documentation/` |
+
 | File | Role |
 |---|---|
 | `CorrectEqn.Core/LatexInput.cs` | Public types and `LatexInputReader` (delimiters, inline/display decision) |
 | `CorrectEqn.Core/EquationSource.cs` | Reads a text as an insertion does (reference, delimiters, conversion, approximation offer); shared by insertion and the editor's check |
-| `CorrectEqn.Core/LatexMathLocator.cs` | Locates delimited math around a caret, respecting escapes and non-text obstacles |
-| `CorrectEqn.Core/BraceCompletion.cs` | Brace completion rules of the LaTeX editor (escaped braces by backslash parity) |
-| `CorrectEqn.Core/LatexParser.cs` | Recursive-descent parser that produces OMML elements: state, tokens, sequences, primaries and argument readers |
-| `CorrectEqn.Core/LatexParser.Styles.cs` | Parser: style scopes (`\displaystyle` and the others) and their size boxes |
-| `CorrectEqn.Core/LatexParser.Color.cs` | Parser: `\color`, `\textcolor` and color specifications |
-| `CorrectEqn.Core/LatexParser.Numbering.cs` | Parser: equation numbers, `\label` and equation arrays |
-| `CorrectEqn.Core/LatexParser.Constructs.cs` | Parser: text, fractions, phantoms, radicals, arrows, boxes, braces, negation and fonts |
-| `CorrectEqn.Core/LatexParser.Delimiters.cs` | Parser: auto-sized and sized delimiters, `\left` … `\right` |
-| `CorrectEqn.Core/LatexParser.Scripts.cs` | Parser: subscripts and superscripts, `\prescript`, `\sideset` and large operators |
-| `CorrectEqn.Core/LatexParser.Functions.cs` | Parser: function names and the extent of their arguments |
-| `CorrectEqn.Core/LatexParser.Environments.cs` | Parser: `\begin` … `\end` environments, matrices and `cases` |
-| `CorrectEqn.Core/LatexMacros.cs` | Immutable macro definitions, token expansion, and original-position mapping |
-| `CorrectEqn.Core/LatexSymbols.cs` | Lookup tables of supported commands, symbols and environments |
+| `CorrectEqn.Core/Latex/LatexMathLocator.cs` | Locates delimited math around a caret, respecting escapes and non-text obstacles |
+| `CorrectEqn.Core/Editor/BraceCompletion.cs` | Brace completion rules of the LaTeX editor (escaped braces by backslash parity) |
+| `CorrectEqn.Core/Parsing/LatexParser.cs` | Recursive-descent parser that produces OMML elements: state, tokens, sequences, primaries and argument readers |
+| `CorrectEqn.Core/Parsing/LatexParser.Styles.cs` | Parser: style scopes (`\displaystyle` and the others) and their size boxes |
+| `CorrectEqn.Core/Parsing/LatexParser.Color.cs` | Parser: `\color`, `\textcolor` and color specifications |
+| `CorrectEqn.Core/Parsing/LatexParser.Numbering.cs` | Parser: equation numbers, `\label` and equation arrays |
+| `CorrectEqn.Core/Parsing/LatexParser.Constructs.cs` | Parser: text, fractions, phantoms, radicals, arrows, boxes, braces, negation and fonts |
+| `CorrectEqn.Core/Parsing/LatexParser.Delimiters.cs` | Parser: auto-sized and sized delimiters, `\left` … `\right` |
+| `CorrectEqn.Core/Parsing/LatexParser.Scripts.cs` | Parser: subscripts and superscripts, `\prescript`, `\sideset` and large operators |
+| `CorrectEqn.Core/Parsing/LatexParser.Functions.cs` | Parser: function names and the extent of their arguments |
+| `CorrectEqn.Core/Parsing/LatexParser.Environments.cs` | Parser: `\begin` … `\end` environments, matrices and `cases` |
+| `CorrectEqn.Core/Latex/LatexMacros.cs` | Immutable macro definitions, token expansion, and original-position mapping |
+| `CorrectEqn.Core/Latex/LatexSymbols.cs` | Lookup tables of supported commands, symbols and environments |
 | `CorrectEqn.Core/OmmlConverter.cs` | `OmmlConverter`, OMML helpers, `FlatOpcPackage` for `Range.InsertXML` |
-| `CorrectEqn/DebugLog.cs` | Local Debug-only diagnostic log with guarded messages and rotation |
-| `CorrectEqn/UpdateCommand.cs` | Manual update flow, silent startup check, and ribbon update state |
+| `CorrectEqn/Diagnostics/DebugLog.cs` | Local Debug-only diagnostic log with guarded messages and rotation |
+| `CorrectEqn/Commands/UpdateCommand.cs` | Manual update flow, silent startup check, and ribbon update state |
 | `CorrectEqn.Update/ReleaseFeed.cs`, `ReleaseInfo.cs`, `ReleaseClient.cs` | Release metadata and bounded HTTPS requests |
 | `CorrectEqn.Update/Deployment.cs`, `VstoInstaller.cs`, `UpdateException.cs` | Package verification, folder rollback, silent VSTO installation and errors |
 | `CorrectEqn.Update/UpdateSettings.cs`, `UpdateSchedule.cs` | Persistent settings and 24-hour scheduling |
-| `CorrectEqn/LatexRibbon.cs` | Ribbon XML and control callbacks |
-| `CorrectEqn/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
-| `CorrectEqn/WordDialog.cs` | Shows windows over Word and returns the focus to the document when they close |
-| `CorrectEqn/AppIcon.cs` | The add-in's window icon, read from `Resources/CorrectEqn.ico` |
+| `CorrectEqn/UI/LatexRibbon.cs` | Ribbon XML and control callbacks |
+| `CorrectEqn/Numbering/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
+| `CorrectEqn/UI/WordDialog.cs` | Shows windows over Word and returns the focus to the document when they close |
+| `CorrectEqn/UI/AppIcon.cs` | The add-in's window icon, read from `Resources/CorrectEqn.ico` |
 | `CorrectEqn/Resources/CorrectEqn.ico` | Window icon; generated by `tools/New-Icon.ps1` |
-| `CorrectEqn/HelpCommand.cs` | Opens the user guide (`docs/USAGE.md`) on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
-| `CorrectEqn/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
-| `CorrectEqn/LatexEditorCommand.cs` | LaTeX editor window with brace completion; inserts through the paste path |
-| `CorrectEqn/TrackedText.cs` | Reads text and paragraphs without left-out revisions |
-| `CorrectEqn/ConversionTarget.cs` | Finds and checks the conversion target, and checks a target for inserted content |
-| `CorrectEqn/InsertionState.cs` | Inserts content, places the caret and rolls back failed insertions |
-| `CorrectEqn/EquationFields.cs` | Identifies and updates equation fields and builds reference codes |
-| `CorrectEqn/LatexErrorText.cs` | Formats conversion errors and asks about approximations |
-| `CorrectEqn/LatexOrigin.cs` | Where the LaTeX of an insertion comes from: selection, clipboard or editor; chooses the wording of some messages |
-| `CorrectEqn/Messages.cs` | Shows message boxes and formats unexpected errors |
+| `CorrectEqn/Commands/HelpCommand.cs` | Opens the user guide (`docs/USAGE.md`) on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
+| `CorrectEqn/Conversion/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
+| `CorrectEqn/Commands/LatexEditorCommand.cs` | LaTeX editor window with brace completion; inserts through the paste path |
+| `CorrectEqn/Conversion/TrackedText.cs` | Reads text and paragraphs without left-out revisions |
+| `CorrectEqn/Conversion/ConversionTarget.cs` | Finds and checks the conversion target, and checks a target for inserted content |
+| `CorrectEqn/Conversion/InsertionState.cs` | Inserts content, places the caret and rolls back failed insertions |
+| `CorrectEqn/Numbering/EquationFields.cs` | Identifies and updates equation fields and builds reference codes |
+| `CorrectEqn/Conversion/LatexErrorText.cs` | Formats conversion errors and asks about approximations |
+| `CorrectEqn/Conversion/LatexOrigin.cs` | Where the LaTeX of an insertion comes from: selection, clipboard or editor; chooses the wording of some messages |
+| `CorrectEqn/UI/Messages.cs` | Shows message boxes and formats unexpected errors |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
-| `CorrectEqn/TestAutomation.cs` | Automation entry for the Word checks (`TEST_AUTOMATION` builds only). Can run a helper assembly's static method in Word |
+| `CorrectEqn/Diagnostics/TestAutomation.cs` | Automation entry for the Word checks (`TEST_AUTOMATION` builds only). Can run a helper assembly's static method in Word |
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
 | `tools/New-Icon.ps1` | Draws the window icon |
 | `tools/Test-WindowIcon.ps1` | Checks the window icon file and, after the Release build, that the add-in embeds it |

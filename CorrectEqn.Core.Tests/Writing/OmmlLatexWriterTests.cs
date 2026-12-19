@@ -1,0 +1,541 @@
+using CorrectEqn.Core.Latex;
+using CorrectEqn.Core.Numbering;
+using CorrectEqn.Core.Writing;
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
+using Xunit;
+
+namespace CorrectEqn.Core.Tests.Writing;
+
+public sealed class OmmlLatexWriterTests
+{
+    private static readonly XNamespace M = OpenXmlNamespaces.Math;
+    private static readonly XNamespace W = OpenXmlNamespaces.WordprocessingML;
+
+    private static XElement Convert(string source, MathMode mode) =>
+        Assert.Single(OmmlConverter.Convert(new LatexInput(source, mode)).Descendants(M + "oMath"));
+
+    // Independent comparison of the converter's output with Word's representation.
+    private static XElement Normalize(XElement source)
+    {
+        var math = new XElement(source);
+        math.DescendantsAndSelf().Attributes(XNamespace.Xml + "space").Remove();
+        math.Descendants(W + "rPr").Elements().Where(element => element.Name != W + "color").Remove();
+        math.Descendants(M + "ctrlPr").Remove();
+        math.Descendants(W + "bookmarkStart").Attributes(W + "id").Remove();
+        math.Descendants(W + "bookmarkEnd").Attributes(W + "id").Remove();
+        foreach (var instruction in math.Descendants(W + "instrText").ToList()) instruction.Name = M + "t";
+        foreach (var row in math.Descendants(M + "eqArr").Elements(M + "e"))
+        {
+            var inField = false;
+            var result = false;
+            foreach (var run in row.Elements(M + "r").ToList())
+            {
+                var type = (string?)run.Element(W + "fldChar")?.Attribute(W + "fldCharType");
+                if (type == "begin") inField = true;
+                if (!inField) continue;
+                run.Elements(M + "rPr").Remove();
+                if (type == "end") inField = result = false;
+                else if (type == "separate") result = true;
+                else if (result) run.Remove();
+            }
+        }
+        foreach (var (parent, property, value) in new[]
+        {
+            ("radPr", "degHide", "0"), ("naryPr", "subHide", "0"), ("naryPr", "supHide", "0"),
+            ("dPr", "begChr", "("), ("dPr", "endChr", ")"), ("naryPr", "chr", "∫"), ("accPr", "chr", "\u0302"),
+        })
+            math.Descendants(M + parent).Elements(M + property).Where(p => (string?)p.Attribute(M + "val") == value).Remove();
+        foreach (var matrix in math.Descendants(M + "m"))
+        {
+            var groups = matrix.Element(M + "mPr")?.Element(M + "mcs");
+            if (groups is null || groups.Elements(M + "mc").Count() != 1) continue;
+            var properties = groups.Element(M + "mc")!.Element(M + "mcPr")!;
+            if ((int?)properties.Element(M + "count")?.Attribute(M + "val") == matrix.Element(M + "mr")!.Elements().Count()
+                && (string?)properties.Element(M + "mcJc")?.Attribute(M + "val") == "center") groups.Remove();
+        }
+        math.Descendants().Where(p => p.Name.LocalName.EndsWith("Pr", StringComparison.Ordinal) && !p.HasElements).Remove();
+        math.Descendants(M + "r").Where(r => r.Element(M + "t")?.Value == "").Remove();
+        foreach (var parent in math.DescendantsAndSelf().ToList())
+        {
+            XElement? previous = null;
+            foreach (var child in parent.Elements().ToList())
+            {
+                if (child.Name != M + "r" || child.Element(M + "t") is null) previous = null;
+                else if (previous is null || !XNode.DeepEquals(previous.Element(M + "rPr"), child.Element(M + "rPr"))
+                    || !XNode.DeepEquals(previous.Element(W + "rPr"), child.Element(W + "rPr"))) previous = child;
+                else
+                {
+                    previous.Element(M + "t")!.Value += child.Element(M + "t")!.Value;
+                    child.Remove();
+                }
+            }
+        }
+        return math;
+    }
+
+    private static void RoundTrip(string source, MathMode mode, string? expected = null)
+    {
+        var equation = Convert(source, mode);
+        var normalized = Normalize(equation);
+        foreach (var input in new[] { equation, normalized })
+        {
+            var original = new XElement(input);
+            var latex = OmmlLatexWriter.Write(input, mode);
+            Assert.True(XNode.DeepEquals(original, input), "Write modified its input");
+            var lines = latex.Split(["\r\n"], StringSplitOptions.None);
+            Assert.NotEmpty(lines[0]);
+            Assert.NotEmpty(lines[lines.Length - 1]);
+            Assert.All(lines, line => Assert.DoesNotMatch(@"[\r\n]| \z", line));
+            if (expected is not null) Assert.Equal(expected, latex);
+            var result = Normalize(Convert(latex, mode));
+            Assert.True(XNode.DeepEquals(normalized, result), $"{mode} {source} → {latex}\n{normalized}\n{result}");
+        }
+    }
+
+    [Theory]
+    [InlineData("x^2", "x^{2}")]
+    [InlineData(@"\frac ab", @"\frac{a}{b}")]
+    [InlineData(@"\alpha x+\beta", @"\alpha x+\beta")]
+    [InlineData(@"\sqrt[3]x", @"\sqrt[3]{x}")]
+    [InlineData(@"\sum_{i=1}^n i", @"\sum_{i=1}^{n}i")]
+    [InlineData(@"\mathrm d x", @"\mathrm{d}x")]
+    [InlineData(@"\hat x", @"\hat{x}")]
+    [InlineData(@"\left(a\right)", @"\left(a\right)")]
+    [InlineData("f(x,y)", "f(x,y)")]
+    [InlineData(@"\sin^2 x + \cos^2 x = 1", @"\sin^{2}x+\cos^{2}x=1")]
+    [InlineData(@"\int_0^\infty e^{-x^2}\,dx", @"\int_{0}^{\infty}e^{-x^{2}}\,dx")]
+    [InlineData(@"\sum_{k=0}^{n} \binom{n}{k}", @"\sum_{k=0}^{n}\binom{n}{k}")]
+    [InlineData(@"\operatorname{rank} A", @"\operatorname{rank}A")]
+    [InlineData(@"\mathbb{R}^n", @"\mathbb{R}^{n}")]
+    [InlineData("x'' + y'", "x''+y'")]
+    [InlineData(@"\begin{pmatrix}a&b\\c&d\end{pmatrix}",
+        "\\begin{pmatrix}\r\n  a & b\\\\\r\n  c & d\r\n\\end{pmatrix}")]
+    [InlineData(@"\begin{cases}1 & x>0\\0&\text{otherwise}\end{cases}",
+        "\\begin{cases}\r\n  1 & x>0\\\\\r\n  0 & \\text{otherwise}\r\n\\end{cases}")]
+    [InlineData(@"\underbrace{a+b}_{2}", @"\underbrace{a+b}_{2}")]
+    [InlineData(@"\overbrace{a+b}^n", @"\overbrace{a+b}^{n}")]
+    [InlineData(@"\begin{bmatrix}x\end{bmatrix}", @"\begin{bmatrix}x\end{bmatrix}")]
+    [InlineData(@"\begin{bmatrix}x&y\end{bmatrix}",
+        @"\begin{bmatrix}x & y\end{bmatrix}")]
+    [InlineData(@"\begin{Bmatrix}x\end{Bmatrix}", @"\begin{Bmatrix}x\end{Bmatrix}")]
+    [InlineData(@"\begin{Bmatrix}x&y\end{Bmatrix}",
+        @"\begin{Bmatrix}x & y\end{Bmatrix}")]
+    [InlineData(@"\begin{vmatrix}x\end{vmatrix}", @"\begin{vmatrix}x\end{vmatrix}")]
+    [InlineData(@"\begin{vmatrix}x&y\end{vmatrix}",
+        @"\begin{vmatrix}x & y\end{vmatrix}")]
+    [InlineData(@"\begin{Vmatrix}x\end{Vmatrix}", @"\begin{Vmatrix}x\end{Vmatrix}")]
+    [InlineData(@"\begin{Vmatrix}x&y\end{Vmatrix}",
+        @"\begin{Vmatrix}x & y\end{Vmatrix}")]
+    [InlineData(@"\begin{matrix}x\end{matrix}", @"\begin{matrix}x\end{matrix}")]
+    [InlineData(@"\begin{matrix}x&y\end{matrix}",
+        @"\begin{matrix}x & y\end{matrix}")]
+    [InlineData(@"\sin x+\cos y", @"\sin x+\cos y")]
+    [InlineData(@"{\sin x}y+{ab}^2+\int{a+b}", @"{\sin x}y+{ab}^{2}+\int{a+b}")]
+    [InlineData(@"a;b,\,c,x_{i,\,j}", @"a;b,\,c,x_{i,\,j}")]
+    [InlineData(@"a{,}b;c,\,", @"a{,}b;c,\,")]
+    [InlineData(@"x\prime\prime+y\prime\prime^2", @"x{'}'+y'{'}^{2}")]
+    [InlineData(@"\begin{matrix}[x]\\{}[y]\end{matrix}",
+        "\\begin{matrix}\r\n  [x]\\\\\r\n  {}[y]\r\n\\end{matrix}")]
+    [InlineData(@"\begin{aligned}{}[x]&=y\end{aligned}",
+        @"\begin{aligned}{}[x] &= y\end{aligned}")]
+    [InlineData(@"\left\{\begin{array}{@{}lr@{}}a&b\end{array}\right.",
+        @"\left\{\begin{array}{@{}lr@{}}a & b\end{array}\right.")]
+    [InlineData(@"\left(\begin{matrix}x\end{matrix}+y\right)", @"\left(\begin{matrix}x\end{matrix}+y\right)")]
+    [InlineData(@"\underset{n}{\overbrace{x}}", @"\underset{n}{\overbrace{x}}")]
+    [InlineData(@"\textcolor{red}{x}+y", @"{\color[HTML]{FF0000}x}+y")]
+    [InlineData(@"\mathbf{ab}\mathbf c+\mathbb R", @"\mathbf{abc}+\mathbb{R}")]
+    [InlineData(@"\le\land\rightarrow", @"\leq\wedge\to")]
+    [InlineData(@"\{\}\#\%\&\_\$", @"\{\}\#\%\&\_\$")]
+    [InlineData(@"\thinspace\medspace\thickspace\quad x", @"\,\:\;\quad x")]
+    [InlineData(@"\widehat\alpha", @"\hat{\alpha}")]
+    [InlineData(@"\text{a b}\text{ c}", @"\text{a b c}")]
+    [InlineData(@"x=\begin{pmatrix}a&b\\c&d\end{pmatrix}+y",
+        "x=\\begin{pmatrix}\r\n  a & b\\\\\r\n  c & d\r\n\\end{pmatrix}+y")]
+    [InlineData(@"\begin{pmatrix}a&b\end{pmatrix}",
+        @"\begin{pmatrix}a & b\end{pmatrix}")]
+    [InlineData(@"\left(\begin{matrix}x&y\end{matrix}+y\right)",
+        @"\left(\begin{matrix}x & y\end{matrix}+y\right)")]
+    [InlineData(@"\begin{array}[t]{@{}lr@{}}a&b\\c&\end{array}",
+        "\\begin{array}[t]{@{}lr@{}}\r\n  a & b\\\\\r\n  c &\r\n\\end{array}")]
+    [InlineData(@"\begin{matrix}\& &\text{A&B}\\&x\end{matrix}",
+        "\\begin{matrix}\r\n  \\& & \\text{A&B}\\\\\r\n  & x\r\n\\end{matrix}")]
+    [InlineData(@"\begin{matrix}a\\{}\end{matrix}",
+        "\\begin{matrix}\r\n  a\\\\\r\n  {}\r\n\\end{matrix}")]
+    [InlineData(@"\begin{aligned}[b]a&<=b\\c&\leq=1\end{aligned}",
+        "\\begin{aligned}[b]\r\n  a &<= b\\\\\r\n  c &\\leq= 1\r\n\\end{aligned}")]
+    [InlineData(@"\begin{smallmatrix}1&:=b\\2&:=\end{smallmatrix}",
+        "\\begin{smallmatrix}\r\n  1 &:= b\\\\\r\n  2 &:=\r\n\\end{smallmatrix}")]
+    [InlineData(@"\begin{matrix}a&&b\\c&&\end{matrix}",
+        "\\begin{matrix}\r\n  a & & b\\\\\r\n  c & &\r\n\\end{matrix}")]
+    [InlineData(@"\begin{matrix}a\\b\ \end{matrix}",
+        "\\begin{matrix}\r\n  a\\\\\r\n  b\\ {}\r\n\\end{matrix}")]
+    public void CanonicalSpelling(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData("a:=b")]
+    [InlineData("f:=x")]
+    [InlineData("x:y")]
+    [InlineData("a=:b")]
+    [InlineData("a+:=b")]
+    [InlineData(@"\{x:x>0\}")]
+    [InlineData(@"a\xrightarrow{f}b")]
+    [InlineData(@"a\xleftarrow{f}b")]
+    [InlineData("x:=-1")]
+    [InlineData(@"a\;:=\;b")]
+    [InlineData(@"a\,:=\,b")]
+    [InlineData(@"\;:=b")]
+    [InlineData(@"a:=\;")]
+    public void CorrectedRelationSpelling(string source) => RoundTrip(source, MathMode.Inline, source);
+
+    [Fact]
+    public void ColoredRelationRegeneratesColoredSpaces()
+    {
+        var math = Convert(@"\color{red}a:=b", MathMode.Inline);
+        var latex = OmmlLatexWriter.Write(math, MathMode.Inline);
+        Assert.DoesNotContain(@"\;", latex);
+        Assert.DoesNotContain("{:=}", latex);
+        Assert.True(XNode.DeepEquals(Normalize(math), Normalize(Convert(latex, MathMode.Inline))), latex);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("+c:d")]
+    public void MissingRelationSpaceOnlyAffectsThatRelation(string suffix)
+    {
+        var source = "a:=b" + suffix;
+        var math = Convert(source, MathMode.Inline);
+        var space = math.Element(M + "box")!.ElementsAfterSelf(M + "r").First();
+        Assert.Equal("\u2004", space.Element(M + "t")!.Value);
+        space.Remove();
+
+        var latex = OmmlLatexWriter.Write(math, MathMode.Inline);
+        Assert.NotEqual(source, latex);
+        Assert.EndsWith(suffix, latex);
+        Assert.True(XNode.DeepEquals(Normalize(math), Normalize(Convert(latex, MathMode.Inline))), latex);
+    }
+
+    public static TheoryData<string> Commands()
+    {
+        var data = new TheoryData<string>();
+        // Enumerate the vocabulary only. Expectations come from the public converter.
+        foreach (var name in LatexSymbols.Characters.Keys.Concat(LatexSymbols.Nary.Keys)
+            .Concat(LatexSymbols.Functions).Concat(LatexSymbols.LimitFunctions))
+            data.Add(@"\" + name);
+        foreach (var name in LatexSymbols.Accents.Keys.Concat(LatexSymbols.NamedAutoBraces.Keys))
+            data.Add(@"\" + name + "{a}");
+        foreach (var name in LatexSymbols.SizedDelimiterCommands) data.Add(@"\" + name + "(");
+        foreach (var size in LatexSymbols.AutoBraceSizes) data.Add(@"\ab\" + size + "(a)");
+        foreach (var pair in LatexSymbols.AutoBracePairs) data.Add(@"\ab" + pair.Key + " a" + pair.Value);
+        foreach (var name in LatexSymbols.Environments.Except(LatexSymbols.DisplayEnvironments))
+            data.Add(@"\begin{" + name + "}" + (name == "array" ? "{c}" : "") + @"a\end{" + name + "}");
+        return data;
+    }
+
+    [Theory]
+    [MemberData(nameof(Commands))]
+    public void EveryCommand(string source) => RoundTrip(source, MathMode.Inline);
+
+    // Reading and replacing an existing equation in WORD-BEHAVIOR.md, including
+    // the single inline equation Word promotes to display.
+    [Theory]
+    [InlineData("a+b")]
+    [InlineData(@"\alpha+\beta")]
+    [InlineData(@"\color{red}{x}+y")]
+    [InlineData(@"\int_0^1 f(x)\,dx")]
+    [InlineData(@"\overbrace{a+b}^{n}")]
+    [InlineData(@"\lim_{x\to 0} f")]
+    [InlineData(@"\sum_{i=1}^{n} i")]
+    [InlineData(@"\frac{a}{b}")]
+    [InlineData("x_{i}^{2}")]
+    [InlineData(@"\sin x")]
+    [InlineData(@"\operatorname{tr} A")]
+    [InlineData(@"\sqrt[3]{x}")]
+    [InlineData(@"\left(a+b\right)")]
+    [InlineData(@"\begin{pmatrix}a&b\\c&d\end{pmatrix}")]
+    [InlineData(@"\hat{x}")]
+    [InlineData(@"\mathbf{x}")]
+    [InlineData(@"\mathrm{d}")]
+    [InlineData(@"\int x")]
+    public void WordProbe(string source) => BothModes(source);
+
+    private static void BothModes(string source)
+    {
+        RoundTrip(source, MathMode.Inline);
+        RoundTrip(source, MathMode.Display);
+    }
+
+    // Supported LaTeX rows. Aliases, color names, and text bold/italic lose their
+    // spelling or Word-only formatting, but still have to match normalized OMML.
+    [Theory]
+    [InlineData("abc123+-=<>()[a,b].;:!/?'|日本語")]
+    [InlineData(@"\alpha+\Gamma+\varGamma+\vartheta")]
+    [InlineData(@"\pm\otimes\land\wr")]
+    [InlineData(@"\le\ge\neq\approx\subseteq\in")]
+    [InlineData(@"a\xrightarrow[b]{c}d\iff e\xleftarrow[f]{}g")]
+    [InlineData(@"\infty\partial\nabla\prime\ldots\triangle")]
+    [InlineData(@"\beth\Bbbk\blacktriangle\complement")]
+    [InlineData(@"\#\%\&\_\$\{\}\backslash\|")]
+    [InlineData(@"a\,\:\;\!\quad\qquad~\thinspace\medspace\thickspace\negthinspace\negmedspace\negthickspace\nobreakspace\enspace\ b")]
+    [InlineData(@"\!")]
+    [InlineData(@"\frac ab+\tfrac ab+\sfrac ab+\nicefrac ab+\binom nk+\tbinom nk")]
+    [InlineData(@"\boxed{x^2}")]
+    [InlineData(@"\cancel a\bcancel b\xcancel c")]
+    [InlineData(@"\not=\not\in\not\subseteq")]
+    [InlineData(@"\sqrt{x}+\sqrt[3]{x}")]
+    [InlineData(@"x^a+x_b+x_a^b+{}^{14}C+\prescript{a}{b}{c}")]
+    [InlineData(@"\sum\nolimits_{i=1}^n i+\int\limits_a^b f(x)\,dx")]
+    [InlineData(@"\sin(x)+\cos^2 x+\operatorname{tr} A")]
+    [InlineData(@"\lim\limits_{x\to0}x+\max\nolimits_i x_i+\operatorname*{arg max}_{x} f(x)")]
+    [InlineData(@"\left\langle a\middle|b\right\rangle+\left.x\right|+\Bigl[x\Bigr]+\ab<a>+\pab{b}")]
+    [InlineData(@"\left\lfloor x\right\rceil+\left\{a\middle/b\right.")]
+    [InlineData(@"\hat x+\widehat{xy}+\vec v+\mathring A")]
+    [InlineData(@"\overline x+\underline y+\overbracket{x}+\underbracket{y}+\overparen{a}+\underparen{b}")]
+    [InlineData(@"\overbrace{a+b}^n+\underbrace{a+b}_n+\overset a=+\stackrel b=+\underset c=")]
+    [InlineData(@"\overrightarrow{a}\overleftarrow b\overleftrightarrow c\underrightarrow d\underleftarrow e\underleftrightarrow f")]
+    [InlineData(@"a\bmod b+\pmod{n}+\mod{n}+\pod{n}")]
+    [InlineData(@"\phantom x+\hphantom y+\vphantom z+\smash{x}+\smash[t]{y}+\smash[b]{z}+\mathrlap{a}")]
+    [InlineData(@"\ensuremath{x+y}")]
+    [InlineData(@"{\color{red}xy}+{\color[HTML]{0000FF}\mathbf x}+\textcolor[rgb]{0,1,0}{z}")]
+    [InlineData(@"\mathrm{ab}\mathit c\mathbf d\mathsf e\mathtt f\mathbb g\mathcal h\mathfrak i\boldsymbol j\bm k\mathnormal l")]
+    [InlineData(@"\text{two words}\textrm{a}\mbox{ b}\textbf{c}\textit{d}")]
+    [InlineData(@"\begin{matrix}a&b\\c\end{matrix}+\begin{smallmatrix}1&2\\3&4\end{smallmatrix}")]
+    [InlineData(@"\begin{array}[t]{@{}l*{2}{cr}}a&b&c\\d&e\end{array}")]
+    [InlineData(@"\begin{cases}a&x>0\\b&x\le0\end{cases}")]
+    [InlineData(@"\begin{aligned}[b]a&=b&c&=d\\e&=f\end{aligned}")]
+    [InlineData(@"\begin{gathered}x\\y\end{gathered}+\begin{split}a&=b\\c&=d\end{split}")]
+    [InlineData(@"{\displaystyle x}+{\textstyle y}+{\scriptstyle z}+{\scriptscriptstyle w}")]
+    [InlineData(@"\sqrt{x^{\frac{1}{2}}}")]
+    [InlineData(@"\frac{1}{1+\frac{1}{x}}")]
+    [InlineData(@"\frac{\sin^2 x}{\left(1+\sqrt{a}\right)^2}")]
+    [InlineData(@"\textcolor{blue}{\frac{\mathbf{A}}{\hat{x}}}")]
+    [InlineData(@"\begin{pmatrix}\frac ab&\sqrt{x}\\\lim_{x\to 0}f&x_i\end{pmatrix}")]
+    [InlineData(@"\boldsymbol{\mathbb{A}+\mathsf{B}+\mathrm{C}}")]
+    [InlineData(@"\mathrm{\xrightarrow[\mathbb{R}]{x}}")]
+    [InlineData(@"a\,=\color{red}:\!b")]
+    [InlineData(@"a+\,:\!b")]
+    [InlineData(@"x:=-1")]
+    [InlineData(@"a!:=b")]
+    [InlineData(@"a:\scriptstyle \to x")]
+    [InlineData(@"a:\scriptstyle +b")]
+    [InlineData(@"a=\scriptstyle :b")]
+    [InlineData(@"a:\scriptstyle \iff")]
+    [InlineData(@"a\triangle\xrightarrow{x}b")]
+    [InlineData(@"a\mathrm{:}:b")]
+    [InlineData(@"\sum_i{+}+\sum_i{=}+\sum_i{]}")]
+    [InlineData(@"\mathbf{\textcolor{red}{x}y}")]
+    public void SupportedAndNested(string source) => BothModes(source);
+
+    [Theory]
+    [InlineData(@"\dfrac{a}{b}+\cfrac{1}{2}+\dbinom{n}{k}")]
+    [InlineData(@"\sideset{_a^b}{_c^d}\sum_{i=1}^n x_i")]
+    [InlineData(@"\begin{equation*}a=b\end{equation*}")]
+    [InlineData(@"\begin{equation}x\notag\end{equation}")]
+    [InlineData(@"\begin{align}a&=b\nonumber\\c&=d\notag\end{align}")]
+    [InlineData(@"\begin{align*}a&=b\\c&=d\end{align*}")]
+    [InlineData(@"\begin{gather}a\notag\\b\notag\end{gather}")]
+    [InlineData(@"\begin{gather*}a\\b\end{gather*}")]
+    public void DisplayConstructs(string source) => RoundTrip(source, MathMode.Display);
+
+    [Fact]
+    public void TopLevelDisplayArrayUsesAnUnnumberedEnvironment()
+    {
+        const string source = @"\begin{align*}a&=b&c&=d\\x&=y\end{align*}";
+        RoundTrip(source, MathMode.Display, "\\begin{align*}\r\n  a &= b & c &= d\\\\\r\n  x &= y\r\n\\end{align*}");
+    }
+
+    [Theory]
+    [InlineData("docs/USAGE.md", "## Editing an existing equation ",
+        "With the cursor in an equation (or the equation selected), **LaTeX Editor** opens with that equation written as " +
+        "LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. " +
+        "Equation numbers, `\\tag` and `\\label` are written back too, and a " +
+        "replacement keeps references to the labels it keeps; it cannot remove a label that is referenced in the document. " +
+        "Equations with tracked changes, or with parts that cannot be written as LaTeX, cannot be edited this way.")]
+    [InlineData("docs/USAGE.ja.md", "## 既存の数式の編集 ",
+        "数式の中にカーソルを置いて（または数式を選択して）**LaTeX エディタ** を押すと、その数式を LaTeX に戻した状態で" +
+        "エディタが開き、**Ctrl+Enter**（**置き換え**）で置き換えます。" +
+        "式番号、`\\tag`、`\\label`" +
+        " も LaTeX に戻り、置き換えても残したラベルへの参照はそのまま使えます。文書中で参照されている" +
+        "ラベルは、置き換えでなくすことはできません。変更履歴のある数式、" +
+        "LaTeX に戻せない部分を含む数式は、この方法では編集できません。")]
+    public void UserGuideDescribesReplacementUnderItsHeading(string file, string preceding, string description)
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (root is not null && !File.Exists(Path.Combine(root.FullName, "CorrectEqn.slnx"))) root = root.Parent;
+        Assert.NotNull(root);
+        Assert.Contains(preceding + description, string.Join(" ", File.ReadAllLines(Path.Combine(root.FullName, file)).Where(line => line.Length > 0)));
+    }
+
+    [Fact]
+    public void LayoutBreakersAreRecreatedWithoutWritingPhantoms()
+    {
+        var source = string.Concat(Enumerable.Repeat(@"\sqrt{", 20)) + "x" + new string('}', 20);
+        RoundTrip(source, MathMode.Inline, source);
+    }
+
+    [Fact]
+    public void WordFormattingAndEmptyRunsDoNotChangeTheEquation()
+    {
+        var math = Convert(@"\frac{a}{b}", MathMode.Inline);
+        math.Element(M + "f")!.AddFirst(new XElement(M + "fPr", new XElement(M + "ctrlPr")));
+        math.Add(new XElement(M + "r", new XElement(M + "t", "")));
+        foreach (var run in math.Descendants(M + "r"))
+            run.AddFirst(new XElement(W + "rPr", new XElement(W + "rFonts", new XAttribute(W + "ascii", "Cambria Math"))));
+        Assert.Equal(@"\frac{a}{b}", OmmlLatexWriter.Write(math, MathMode.Inline));
+    }
+
+    [Theory]
+    [InlineData("fldChar")]
+    [InlineData("bookmarkStart")]
+    [InlineData("ins")]
+    public void WordMarkupIsRefused(string name)
+    {
+        var math = new XElement(M + "oMath", new XElement(W + name));
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Inline));
+        Assert.Equal("w:" + name, error.Construct);
+    }
+
+    [Fact]
+    public void UnreadableCharacterIsNamed()
+    {
+        var math = new XElement(M + "oMath", new XElement(M + "r", new XElement(M + "t", "^")));
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Inline));
+        Assert.Equal("U+005E in m:t", error.Construct);
+    }
+
+    [Fact]
+    public void UnsupportedMathElementIsNamed()
+    {
+        // The converter never emits an m:box with an operator emulator property.
+        var math = Convert("!", MathMode.Inline);
+        math.Element(M + "box")!.AddFirst(new XElement(M + "boxPr", new XElement(M + "opEmu")));
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Inline));
+        Assert.Contains("box", error.Construct);
+    }
+
+    [Theory]
+    [InlineData(@"\begin{equation}x\end{equation}",
+        "\\begin{equation}\r\n  x\r\n\\end{equation}")]
+    [InlineData(@"x\tag{a}\label{eq:a}")]
+    [InlineData(@"x\tag*{a}")]
+    [InlineData(@"\begin{equation}a=b\label{eq:a}\end{equation}",
+        "\\begin{equation}\r\n  a=b\\label{eq:a}\r\n\\end{equation}")]
+    [InlineData(@"\begin{equation}a=b\end{equation}",
+        "\\begin{equation}\r\n  a=b\r\n\\end{equation}")]
+    [InlineData(@"\begin{align}a&=b\label{eq:a}\\c&=d\nonumber\end{align}",
+        "\\begin{align}\r\n  a &= b\\label{eq:a}\\\\\r\n  c &= d\\notag\r\n\\end{align}")]
+    [InlineData(@"\begin{gather}a\notag\\b\label{eq:b}\end{gather}",
+        "\\begin{gather}\r\n  a\\notag\\\\\r\n  b\\label{eq:b}\r\n\\end{gather}")]
+    [InlineData(@"x\tag*{B}")]
+    [InlineData(@"x\tag{A}\label{eq:x}")]
+    [InlineData(@"\begin{equation*}a\tag{A}\end{equation*}", @"a\tag{A}")]
+    [InlineData(@"\begin{align*}a&=b\tag{1a}\\c&=d\end{align*}",
+        "\\begin{align*}\r\n  a &= b\\tag{1a}\\\\\r\n  c &= d\r\n\\end{align*}")]
+    [InlineData(@"\begin{gather*}a\\b\end{gather*}",
+        "\\begin{gather*}\r\n  a\\\\\r\n  b\r\n\\end{gather*}")]
+    [InlineData(@"x\tag*{(A)}\label{eq:x}")]
+    [InlineData(@"\begin{align}a&=b\end{align}",
+        "\\begin{align}\r\n  a &= b\r\n\\end{align}")]
+    [InlineData(@"\begin{gather}a\tag{A}\label{eq:a}\\b\label{eq:b}\\c\notag\end{gather}",
+        "\\begin{gather}\r\n  a\\tag{A}\\label{eq:a}\\\\\r\n  b\\label{eq:b}\\\\\r\n  c\\notag\r\n\\end{gather}")]
+    [InlineData(@"\begin{gather*}a\tag*{B}\\b\end{gather*}",
+        "\\begin{gather*}\r\n  a\\tag*{B}\\\\\r\n  b\r\n\\end{gather*}")]
+    [InlineData(@"\begin{gather}\begin{matrix}a&b\end{matrix}\\c\end{gather}",
+        "\\begin{gather}\r\n  \\begin{matrix}a & b\\end{matrix}\\\\\r\n  c\r\n\\end{gather}")]
+    [InlineData(@"\begin{align*}a&=b\tag{1}\end{align*}",
+        "\\begin{align*}\r\n  a &= b\\tag{1}\r\n\\end{align*}")]
+    [InlineData(@"\begin{equation}\frac{a}{b}\label{eq:frac}\end{equation}",
+        "\\begin{equation}\r\n  \\frac{a}{b}\\label{eq:frac}\r\n\\end{equation}")]
+    [InlineData(@"\begin{gather}x\label{eq:z}\\y\label{eq:a}\end{gather}",
+        "\\begin{gather}\r\n  x\\label{eq:z}\\\\\r\n  y\\label{eq:a}\r\n\\end{gather}")]
+    [InlineData(@"\begin{equation}x\#y\end{equation}",
+        "\\begin{equation}\r\n  x\\#y\r\n\\end{equation}")]
+    [InlineData(@"x\tag{A&B}\label{eq:t}")]
+    [InlineData(@"\begin{equation}\begin{split}a&=b\\c&=d\end{split}\label{eq:s}\end{equation}",
+        "\\begin{equation}\r\n  \\begin{aligned}\r\n    a &= b\\\\\r\n    c &= d\r\n  \\end{aligned}\\label{eq:s}\r\n\\end{equation}")]
+    [InlineData(@"\begin{align*}a&=b&c&=d\\&\le e\end{align*}",
+        "\\begin{align*}\r\n  a &= b & c &= d\\\\\r\n  &\\leq e\r\n\\end{align*}")]
+    [InlineData(@"\begin{gather*}a\\{}[x]\end{gather*}",
+        "\\begin{gather*}\r\n  a\\\\\r\n  {}[x]\r\n\\end{gather*}")]
+    [InlineData(@"\begin{align*}a\, & -b\\c&\le2\end{align*}",
+        "\\begin{align*}\r\n  a\\, & -b\\\\\r\n  c &\\leq 2\r\n\\end{align*}")]
+    [InlineData(@"\begin{align*}x&=\begin{pmatrix}a&b\\c&d\end{pmatrix}+y\\z&=0\end{align*}",
+        "\\begin{align*}\r\n  x &= \\begin{pmatrix}\r\n    a & b\\\\\r\n    c & d\r\n  \\end{pmatrix}+y\\\\\r\n  z &= 0\r\n\\end{align*}")]
+    [InlineData(@"\begin{align*}a&:=b\end{align*}",
+        "\\begin{align*}\r\n  a &:= b\r\n\\end{align*}")]
+    [InlineData(@"\begin{align*}&:=b\end{align*}",
+        "\\begin{align*}\r\n  &:= b\r\n\\end{align*}")]
+    [InlineData(@"\begin{equation}x_{\begin{smallmatrix}a&b\\c&d\end{smallmatrix}}\end{equation}",
+        "\\begin{equation}\r\n  x_{\\begin{matrix}\r\n    a & b\\\\\r\n    c & d\r\n  \\end{matrix}}\r\n\\end{equation}")]
+    public void DisplayNumbering(string source, string? expected = null) => RoundTrip(source, MathMode.Display, expected ?? source);
+
+    [Fact]
+    public void WordSequenceWithLabelIgnoresTheDisplayedResult()
+    {
+        var math = XElement.Parse($"""
+            <m:oMath xmlns:m="{M}" xmlns:w="{W}">
+              <m:eqArr>
+                <m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr>
+                <m:e>
+                  <m:r><m:t>a=b#(</m:t></m:r>
+                  <w:bookmarkStart w:id="0" w:name="CEq_eq_ca"/>
+                  <m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="begin"/></m:r>
+                  <m:r><m:rPr><m:sty m:val="p"/></m:rPr><m:t>{EquationFieldCodes.Sequence}</m:t></m:r>
+                  <m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="separate"/></m:r>
+                  <m:r><m:rPr><m:sty m:val="p"/></m:rPr><m:t>42</m:t></m:r>
+                  <m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="end"/></m:r>
+                  <w:bookmarkEnd w:id="0"/>
+                  <m:r><m:t>)</m:t></m:r>
+                </m:e>
+              </m:eqArr>
+            </m:oMath>
+            """);
+        Assert.Equal("\\begin{equation}\r\n  a=b\\label{eq:a}\r\n\\end{equation}", OmmlLatexWriter.Write(math, MathMode.Display));
+    }
+
+    [Fact]
+    public void WordTagWithLabelInsideParentheses()
+    {
+        var math = XElement.Parse($"""
+            <m:oMath xmlns:m="{M}" xmlns:w="{W}">
+              <m:eqArr>
+                <m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr>
+                <m:e>
+                  <m:r><m:t>a#(</m:t></m:r>
+                  <w:bookmarkStart w:id="17" w:name="CEq_eq_ct"/>
+                  <m:r><m:t>A</m:t></m:r>
+                  <w:bookmarkEnd w:id="17"/>
+                  <m:r><m:t>)</m:t></m:r>
+                </m:e>
+              </m:eqArr>
+            </m:oMath>
+            """);
+        Assert.Equal(@"a\tag{A}\label{eq:t}", OmmlLatexWriter.Write(math, MathMode.Display));
+    }
+
+    [Theory]
+    [InlineData(@"\begin{equation}x\end{equation}", "w:fldChar")]
+    [InlineData(@"x\tag{A}\label{eq:x}", "w:bookmarkStart")]
+    public void NumberMarkupOutsideTheNumberIsRefused(string source, string construct)
+    {
+        var math = Convert(source, MathMode.Display);
+        var marker = math.Descendants(M + "t").Single(text => text.Value == "#");
+        marker.Value = "+";
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+        Assert.Equal(construct, error.Construct);
+    }
+
+    [Theory]
+    [InlineData("fldChar")]
+    [InlineData("bookmarkStart")]
+    public void ForeignNumberMarkupIsRefused(string construct)
+    {
+        var math = Convert(@"\begin{equation}a=b\label{eq:a}\end{equation}", MathMode.Display);
+        if (construct == "fldChar") math.Descendants(W + "instrText").Single().Value = " PAGE ";
+        else math.Descendants(W + "bookmarkStart").Single().SetAttributeValue(W + "name", "MyMark");
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+        Assert.Equal("w:" + construct, error.Construct);
+    }
+}
