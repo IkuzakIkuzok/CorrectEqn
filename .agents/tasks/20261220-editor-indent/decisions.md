@@ -1,0 +1,3 @@
+- [Codex] The text box handles Tab, Shift+Tab and Enter in ProcessCmdKey; Ctrl+Tab and Ctrl+Shift+Tab are passed on to ProcessDialogKey without Ctrl, so the dialog's own focus traversal moves the focus.
+- [Codex] Brace completion and the indentation keys share one TryApplyEdit (same read-only and MaxLength checks).
+- [Codex] EditorIndent walks lines with one shared helper and recognizes \begin{X} with its argument groups by a regular expression anchored at the caret.
