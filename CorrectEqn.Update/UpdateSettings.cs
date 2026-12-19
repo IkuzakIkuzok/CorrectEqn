@@ -113,6 +113,8 @@ public sealed class UpdateSettings(string filePath)
                 File.Move(temporary, path);
                 return;
             }
+            // Own the replacement's backup name as well, so a failed replace
+            // cannot leave Windows-generated ~RF files behind.
             try { File.Replace(temporary, path, backup); }
             catch
             {

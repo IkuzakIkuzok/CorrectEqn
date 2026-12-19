@@ -1,0 +1,5 @@
+- [Codex] Create and dispose the mutex per operation, computing its name from the resolved path each time (no handle retained between calls).
+- [Codex] Buffer the complete file before deserialization, to tell I/O failures from malformed JSON.
+- [Codex] Centralize locking and failure handling in `WithLock`, with separate reading and saving helpers (clean-up stays within the mutex lifetime).
+- [Codex] Mutex tests use helper threads and events, with a 35-second safeguard so a regression cannot hang the suite.
+- [Claude] Restored the comment explaining why the replace owns its backup name (dropped in the rewrite).
