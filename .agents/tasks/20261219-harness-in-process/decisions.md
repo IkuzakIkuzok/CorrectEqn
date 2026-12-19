@@ -1,0 +1,5 @@
+- [Codex] Pass Word's process id to the watcher thread and keep its own PowerShell process id lookup.
+- [Codex] No explicit COM GUIDs on ITestAutomation / TestAutomation (reached only through the add-in object).
+- [Codex] Copy the reflection-only dependency resolver from Test-DebugLog.ps1 instead of sharing it.
+- [Codex] Derive the published .dll.deploy path from the validated release version.
+- [Codex] Invoke-Paste's THROWN result uses the inner exception's message like Invoke-Conversion (through COM the outer one is PowerShell's wrapper); accepted by Claude, the spec's "as today" was ambiguous here.
