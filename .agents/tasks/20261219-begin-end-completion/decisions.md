@@ -1,0 +1,3 @@
+- [Codex] Recognise the name and count the balance with private helpers that scan by hand (no Regex).
+- [Codex] Group the new tests by outcome: completion, skipping the closing brace, and leaving the key to the text box.
+- [Codex] Add four cases beyond the acceptance table: `\begin{*`, `\begin{é`, a `\begin` after a comment on the same line, and an escaped `\begin` before a real one.
