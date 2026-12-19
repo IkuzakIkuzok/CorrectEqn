@@ -1,0 +1,4 @@
+- [Codex] Find the interop assembly through [Microsoft.Office.Interop.Word.Document].Assembly.Location (already loaded).
+- [Codex] Shared story traversal in VisitStories, so order and indexing stay the same for both readers.
+- [Codex] Run uses direct reflection without caching.
+- [Codex] Validated with temporary in-memory tests only (no committed test files, as the spec requires).
