@@ -86,7 +86,10 @@ the Release build registered.
 
 ## 9. Open questions
 
-- Word's IME state after the editor closes. The editor runs on Word's thread; switching the IME off in the text box
-  may also leave it off in Word after closing (A4 shows it). Options: (a) leave it as it ends up; (b) remember Word's
-  IME open state before opening and restore it after closing (Win32 IMM calls on Word's window, a new behaviour to be
-  specified separately). Recommendation: implement R1–R2 now, check A4, and decide (a) or (b) from its result.
+- Closed on 2026-12-19: (a), leave Word's IME state as it ends up. A4 was checked on the Release build of this
+  branch after merging the window-focus fix (#4), Word restarted with a new blank document:
+  - Word's input mode 「あ」, editor opened (it starts in 「A」) and closed with Esc: the indicator shows 「あ」, and `a`,
+    Enter types 「あ」 in the document. Switching the IME off in the text box does not carry over to Word.
+  - Word's input mode 「A」, the IME switched on in the editor, editor closed: Word shows 「あ」. Only a switch the user
+    makes in the editor carries over.
+  Reason: the editor never changes Word's state on its own; (b) would need Win32 IMM calls as a new behaviour.
