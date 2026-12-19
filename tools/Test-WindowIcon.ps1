@@ -1,7 +1,6 @@
-# Windows PowerShell 5.1. Run after the normal Release build, or use -Case File before building.
-# Use -Case Manual for the human checks in Word (20261220-window-icon, A4-A6).
+# Windows PowerShell 5.1. Checks the window icon file; -Case Manifest needs the normal Release build.
 param(
-    [ValidateSet('File', 'Manifest', 'Manual')]
+    [ValidateSet('File', 'Manifest')]
     [string[]]$Case = @('File', 'Manifest')
 )
 
@@ -14,7 +13,7 @@ function Test-IconFile {
     $bytes = [IO.File]::ReadAllBytes($path)
     $temp = [IO.Path]::GetTempFileName()
     try {
-        powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'New-Icon.ps1') -OutputPath $temp
+        $null = powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'New-Icon.ps1') -OutputPath $temp
         if ($LASTEXITCODE -ne 0) { throw "A1: New-Icon.ps1 exited with $LASTEXITCODE" }
         if (![Linq.Enumerable]::SequenceEqual($bytes, [IO.File]::ReadAllBytes($temp))) {
             throw 'A1: regenerated icon differs from CorrectEqn.ico'
@@ -83,22 +82,5 @@ function Test-IconManifest {
     Write-Output 'PASS A3: embedded icon'
 }
 
-function Confirm-WindowIcon([string]$id, [string]$expected) {
-    Write-Output "Expect $expected with a blue square and white square-root sign at the left of the title bar."
-    if ((Read-Host "$id - do the window and icon match? [y/N]") -ne 'y') { throw "FAIL $id" }
-    Write-Output "PASS $id"
-}
-
 if ($Case -contains 'File') { Test-IconFile }
 if ($Case -contains 'Manifest') { Test-IconManifest }
-if ($Case -contains 'Manual') {
-    Write-Output 'After a normal Release build, start Word from Start and open a blank document.'
-    Write-Output 'Use the LaTeX group on the Insert tab (or the equivalent commands in your language).'
-    Write-Output 'Click LaTeX Editor.'
-    Confirm-WindowIcon A4 'the LaTeX Editor window'
-    Write-Output 'Close the editor. Type \begin{equation} a=b \end{equation} and select the whole paragraph.'
-    Write-Output 'Click LaTeX -> Equation, click inside the converted a=b, then click Labels.'
-    Confirm-WindowIcon A5 'the CorrectEqn window showing "(1)  (no label)"'
-    Write-Output 'Select that row and click Add Label...'
-    Confirm-WindowIcon A6 'the CorrectEqn - Add Label dialog'
-}

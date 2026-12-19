@@ -1,0 +1,4 @@
+- [Codex] New-Icon.ps1 reads pixels with GetPixel and writes DIB frames with a little-endian BinaryWriter.
+- [Codex] AppIcon opens the resource by its full manifest name and disposes the stream after building the icon.
+- [Codex] Added tools/Test-WindowIcon.ps1 with the A1-A3 checks (File and Manifest cases).
+- Kept tools/Test-WindowIcon.ps1 as a reusable check, removed its interactive Manual case (Read-Host prompts that chained A4-A6), silenced New-Icon's path output in it, and listed it in DEVELOPMENT.md.

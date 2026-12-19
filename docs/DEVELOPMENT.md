@@ -260,6 +260,7 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/TestAutomation.cs` | Automation entry for the Word checks (`TEST_AUTOMATION` builds only). Can run a helper assembly's static method in Word |
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
 | `tools/New-Icon.ps1` | Draws the window icon |
+| `tools/Test-WindowIcon.ps1` | Checks the window icon file and, after the Release build, that the add-in embeds it |
 | `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
 | `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
