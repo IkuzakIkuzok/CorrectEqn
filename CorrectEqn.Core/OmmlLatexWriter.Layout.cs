@@ -15,28 +15,61 @@ public static partial class OmmlLatexWriter
     private static bool IsRelationPart(XElement node) => node.Name == M + "box" && Size(node) is null
         || IsArrow(node) || node.Name == M + "limLow" && node.Element(M + "e")?.Elements().Any(IsArrow) == true;
 
-    private static bool SameRelation(XElement first, XElement next)
+    // Factorials and triangles have their own boxes, independent of relation correction.
+    private static bool Independent(XElement node) =>
+        node.Name == M + "box" && node.Descendants(M + "r").FirstOrDefault()?.Value is "!" or "△";
+
+    private static bool SameRelation(XElement first, XElement next) =>
+        IsRelationPart(next) && !Independent(first) && !Independent(next)
+        && XNode.DeepEquals(first.Descendants(M + "r").FirstOrDefault()?.Element(M + "rPr"),
+            next.Descendants(M + "r").FirstOrDefault()?.Element(M + "rPr"));
+
+    private static void AppendRelation(StringBuilder result, XElement[] nodes, ref int index, Style style)
     {
-        // Factorials and triangles have their own boxes, independent of relation correction.
-        static bool Independent(XElement node) => node.Name == M + "box" && node.Descendants(M + "r").FirstOrDefault()?.Value is "!" or "△";
-        return IsRelationPart(next) && !Independent(first) && !Independent(next)
-            && XNode.DeepEquals(first.Descendants(M + "r").FirstOrDefault()?.Element(M + "rPr"),
-                next.Descendants(M + "r").FirstOrDefault()?.Element(M + "rPr"));
+        static string UnstyledText(XElement node) =>
+            node.Name == M + "r" && node.Element(M + "rPr") is null ? Child(node, "t").Value : "";
+
+        var start = index;
+        var first = nodes[start];
+        var font = first.Descendants(M + "r").FirstOrDefault() ?? throw Unsupported(first);
+        var text = Relation(nodes, ref index, style);
+
+        // Normalization may merge an inserted space into the neighboring text.
+        // Try removing just one on each side together with the relation's braces.
+        var corrected = style.Level == 0 && !Independent(first);
+        var left = corrected && start > 0 && UnstyledText(nodes[start - 1]).EndsWith("\u2004", StringComparison.Ordinal);
+        var right = corrected && index + 1 < nodes.Length && UnstyledText(nodes[index + 1]).StartsWith("\u2004", StringComparison.Ordinal);
+        var spelling = style.Groups.Choose(left && right ? Spelling.GroupedWithBothSpaces
+            : left || right ? Spelling.GroupedWithSpace : Spelling.Grouped);
+        if (left && spelling is Spelling.Compact or Spelling.KeepRight)
+        {
+            // The preceding run's \; may be inside an optional color group.
+            var end = result.Length;
+            if (result[end - 1] == '}') end--;
+            result.Remove(end - 2, 2);
+        }
+        if (right && spelling is Spelling.Compact or Spelling.KeepLeft)
+        {
+            var next = new XElement(nodes[index + 1]);
+            var value = Child(next, "t");
+            value.Value = value.Value.Substring(1);
+            nodes[index + 1] = next;
+        }
+        if (spelling is Spelling.Grouped or Spelling.GroupedWithSpace or Spelling.GroupedWithBothSpaces) text = Braces(text);
+        Append(result, WithFont(text, font));
     }
 
     // Group adjacent corrected relations so that the parser regenerates their boxes
     // without adding another pair of spaces outside them. A boxed sign on either
     // side must stay in the same group, with its automatic space left to the parser.
-    private static string Relation(XElement[] nodes, ref int index, Style style, bool continued = false)
+    private static string Relation(XElement[] nodes, ref int index, Style style)
     {
         var group = new StringBuilder();
         string? color = null;
-        XElement? font = null;
         do
         {
             var node = nodes[index];
             var firstRun = node.Descendants(M + "r").FirstOrDefault() ?? throw Unsupported(node);
-            font ??= firstRun;
             if (Color(firstRun) is { } nextColor && nextColor != color)
             {
                 group.Append(@"\color[HTML]" + Braces(nextColor));
@@ -104,7 +137,7 @@ public static partial class OmmlLatexWriter
                         && inner[start].Descendants(M + "r").FirstOrDefault() is { } run
                         && LatexSymbols.ClassOf(RunText(run, target, boxed: true)) == LatexSymbols.MathClass.Bin)
                         prefix = prefix.Substring(2);
-                    var next = Relation(inner, ref start, target, continued: true);
+                    var next = Relation(inner, ref start, target);
                     group.Append(Join(command, prefix + next));
                     Append(group, Sequence(inner.Skip(start + 1), target));
                     index++;
@@ -114,7 +147,7 @@ public static partial class OmmlLatexWriter
             if (index + 1 == nodes.Length || !SameRelation(node, nodes[index + 1])) break;
             index++;
         } while (true);
-        return continued ? group.ToString() : WithFont(style.Groups.Group(group.ToString()), font);
+        return group.ToString();
     }
 
     private static string DelimiterToken(string text) => text.Length == 0 ? "." : Character(text);

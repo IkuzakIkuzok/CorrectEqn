@@ -171,6 +171,49 @@ public sealed class OmmlLatexWriterTests
         "\\begin{matrix}\r\n  a\\\\\r\n  b\\ {}\r\n\\end{matrix}")]
     public void CanonicalSpelling(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
 
+    [Theory]
+    [InlineData("a:=b")]
+    [InlineData("f:=x")]
+    [InlineData("x:y")]
+    [InlineData("a=:b")]
+    [InlineData("a+:=b")]
+    [InlineData(@"\{x:x>0\}")]
+    [InlineData(@"a\xrightarrow{f}b")]
+    [InlineData(@"a\xleftarrow{f}b")]
+    [InlineData("x:=-1")]
+    [InlineData(@"a\;:=\;b")]
+    [InlineData(@"a\,:=\,b")]
+    [InlineData(@"\;:=b")]
+    [InlineData(@"a:=\;")]
+    public void CorrectedRelationSpelling(string source) => RoundTrip(source, MathMode.Inline, source);
+
+    [Fact]
+    public void ColoredRelationRegeneratesColoredSpaces()
+    {
+        var math = Convert(@"\color{red}a:=b", MathMode.Inline);
+        var latex = OmmlLatexWriter.Write(math, MathMode.Inline);
+        Assert.DoesNotContain(@"\;", latex);
+        Assert.DoesNotContain("{:=}", latex);
+        Assert.True(XNode.DeepEquals(Normalize(math), Normalize(Convert(latex, MathMode.Inline))), latex);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("+c:d")]
+    public void MissingRelationSpaceOnlyAffectsThatRelation(string suffix)
+    {
+        var source = "a:=b" + suffix;
+        var math = Convert(source, MathMode.Inline);
+        var space = math.Element(M + "box")!.ElementsAfterSelf(M + "r").First();
+        Assert.Equal("\u2004", space.Element(M + "t")!.Value);
+        space.Remove();
+
+        var latex = OmmlLatexWriter.Write(math, MathMode.Inline);
+        Assert.NotEqual(source, latex);
+        Assert.EndsWith(suffix, latex);
+        Assert.True(XNode.DeepEquals(Normalize(math), Normalize(Convert(latex, MathMode.Inline))), latex);
+    }
+
     public static TheoryData<string> Commands()
     {
         var data = new TheoryData<string>();
@@ -418,7 +461,9 @@ public sealed class OmmlLatexWriterTests
     [InlineData(@"\begin{align*}x&=\begin{pmatrix}a&b\\c&d\end{pmatrix}+y\\z&=0\end{align*}",
         "\\begin{align*}\r\n  x &= \\begin{pmatrix}\r\n    a & b\\\\\r\n    c & d\r\n  \\end{pmatrix}+y\\\\\r\n  z &= 0\r\n\\end{align*}")]
     [InlineData(@"\begin{align*}a&:=b\end{align*}",
-        "\\begin{align*}\r\n  a & \\;{:=}\\;b\r\n\\end{align*}")]
+        "\\begin{align*}\r\n  a &:= b\r\n\\end{align*}")]
+    [InlineData(@"\begin{align*}&:=b\end{align*}",
+        "\\begin{align*}\r\n  &:= b\r\n\\end{align*}")]
     [InlineData(@"\begin{equation}x_{\begin{smallmatrix}a&b\\c&d\end{smallmatrix}}\end{equation}",
         "\\begin{equation}\r\n  x_{\\begin{matrix}\r\n    a & b\\\\\r\n    c & d\r\n  \\end{matrix}}\r\n\\end{equation}")]
     public void DisplayNumbering(string source, string? expected = null) => RoundTrip(source, MathMode.Display, expected ?? source);

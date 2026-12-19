@@ -59,7 +59,7 @@ public static partial class OmmlLatexWriter
             }
             else if (IsRelationPart(node))
             {
-                Append(result, Relation(nodes, ref i, style));
+                AppendRelation(result, nodes, ref i, style);
             }
             else
             {

@@ -72,14 +72,17 @@ public static partial class OmmlLatexWriter
         {
             var original = choices[i];
             if (TrySpelling(i, Spelling.Compact)) continue;
-            // A trailing thin space or one in a script may be explicit.
-            if (original == Spelling.GroupedWithSpace && TrySpelling(i, Spelling.ExplicitSpace)) continue;
+            // Either edge of a relation, or a thin space after punctuation, may be explicit.
+            if (original == Spelling.GroupedWithBothSpaces
+                && (TrySpelling(i, Spelling.KeepLeft) || TrySpelling(i, Spelling.KeepRight))) continue;
+            if (original is Spelling.GroupedWithSpace or Spelling.GroupedWithBothSpaces
+                && TrySpelling(i, Spelling.ExplicitSpace)) continue;
             choices[i] = original;
         }
         return result;
     }
 
-    private enum Spelling { Compact, Grouped, GroupedWithSpace, ExplicitSpace }
+    private enum Spelling { Compact, Grouped, GroupedWithSpace, GroupedWithBothSpaces, ExplicitSpace, KeepLeft, KeepRight }
 
     // Only optional groups participate. Their order follows the OMML traversal,
     // independent of the spelling chosen on any particular pass.
@@ -90,23 +93,23 @@ public static partial class OmmlLatexWriter
 
         internal void Reset() => this.index = 0;
 
-        internal string Group(string text, bool thinSpace = false)
+        internal Spelling Choose(Spelling fallback)
         {
             var position = this.index++;
-            if (position == this.Choices.Count)
-            {
-                // First pass: try the shortest spelling and record its fallback.
-                this.Choices.Add(thinSpace ? Spelling.GroupedWithSpace : Spelling.Grouped);
-                return text;
-            }
-            return this.Choices[position] switch
+            if (position < this.Choices.Count) return this.Choices[position];
+            // First pass: try the shortest spelling and record its fallback.
+            this.Choices.Add(fallback);
+            return Spelling.Compact;
+        }
+
+        internal string Group(string text, bool thinSpace = false) =>
+            Choose(thinSpace ? Spelling.GroupedWithSpace : Spelling.Grouped) switch
             {
                 Spelling.Grouped => Braces(text),
                 Spelling.GroupedWithSpace => Braces(text) + @"\,",
                 Spelling.ExplicitSpace => text + @"\,",
                 _ => text,
             };
-        }
     }
 
     private static XElement Difference(XElement expected, XElement actual)
