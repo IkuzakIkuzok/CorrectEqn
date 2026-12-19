@@ -140,7 +140,7 @@ A7, starting from scratch: close Word. Build the add-in normally (Release, witho
 with a new blank document (Office in Japanese).
 1. The **挿入** tab shows the LaTeX group with all its buttons.
 2. Type `$x^2$`, select it, press **LaTeX → 数式**: it becomes an equation.
-3. With the caret in that equation, press **LaTeX エディタ**: the editor opens with `x^2` and the CorrectEqn icon.
+3. With the caret in that equation, press **LaTeX エディタ**: the editor opens with `x^{2}` (arguments are always braced, spec 20261220-edit-equation) and the CorrectEqn icon.
    Press Esc.
 4. Press **マクロ定義**: Notepad opens `macros.tex`. Close Notepad.
 
