@@ -301,6 +301,27 @@ and `xml:space` left aside); saved as .docx and reopened; edited by `Selection.T
 | `InsertXML` directly over an inline equation's range | The paragraph is split after the new equation (an extra paragraph mark) | Use the add-in's insertion path (`InsertionState`), which removes the extra mark | 2026-12-20, 20261220-edit-equation |
 | The add-in's paste path (`InsertionState.Insert`, `UpdateEquationNumbers`, `PlaceCaretAfterEquation`) with the range set to an equation's whole range (prototype: `CheckInsertionTarget` let such a selection through): inline in the middle, at the start and at the end of a paragraph, after a space next to another equation, with no spaces around (`p[a+b]q`); a lone inline (Type 0) replaced by inline and by display LaTeX; an unnumbered display; a display replaced by inline LaTeX; a numbered `equation` | The equation is replaced in place: spaces and neighbours are kept, the paragraph count is unchanged (display LaTeX over a lone equation adds the empty paragraph a display conversion adds), the caret is after the new equation and typing goes outside it, and one undo restores the old equation. The numbered one shows `(1)` again | Replacing an equation needs no new insertion code | 2026-12-20, 20261220-edit-equation |
 
+## Replacing a numbered or labelled equation
+
+Checked on 2026-12-20 for task `20261220-edit-numbered`, in a separate hidden Word (harness, add-in at a76c41f with
+test automation). Documents of display equations made by the add-in's conversion (`\begin{equation}a=b\label{eq:a}\end{equation}`,
+`\begin{equation}c=d\label{eq:b}\end{equation}`, then `see \eqref{eq:a} and \ref{eq:b}.` converted). Replacement ran the
+add-in's insertion path (`InsertionState.Insert`, `EquationFields.UpdateEquationNumbers`, `PlaceCaretAfterEquation`,
+`EndRecord`) with the range set to the first equation's `OMath.Range`, without the add-in's label check. Read through
+`OMath.Range.WordOpenXML`, `Document.Bookmarks` and `Document.Fields`.
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| `OMath.Range.WordOpenXML` of `\begin{equation}a=b\label{eq:a}\end{equation}` | One `m:eqArr` row: a run `a=b#(` (the `#` and `(` merged into the content's run), `w:bookmarkStart` `CEq_eq_ca` directly in `m:e`, the field as five `m:r` (`w:fldChar` begin, the instruction ` SEQ Equation \* ARABIC ` as an `m:t`, not `w:instrText`, `w:fldChar` separate, the result `1` as an `m:t`, `w:fldChar` end), each with `m:rPr` > `m:sty` p, then `w:bookmarkEnd` and a run `)`. Bookmark ids are renumbered from 0. Unchanged after saving as .docx and reopening | Recognise the number by this shape, not by the converter's `w:instrText`; ignore the field result and the bookmark ids | 2026-12-20, 20261220-edit-numbered |
+| `OMath.Range.WordOpenXML` of `\begin{equation}a\tag{A}\label{eq:t}\end{equation}` and of `x\tag*{B}` | `a#(`, bookmark `CEq_eq_ct` around a run `A`, `)`; `x#B` as one run | A `\tag` number is plain text after `#`, merged with the content | 2026-12-20, 20261220-edit-numbered |
+| `Range.Fields.Count` / `Range.Bookmarks.Count` of the numbered equation's `OMath.Range` | 1 / 1 | — | 2026-12-20, 20261220-edit-numbered |
+| `Range.OMaths.Count` of a collapsed range at each position of the numbered equation's paragraph (0–38, number included) | 1 everywhere, also inside the number | A caret in the number belongs to the equation | 2026-12-20, 20261220-edit-numbered |
+| Replacing with the same label (`\begin{equation}x=y\label{eq:a}\end{equation}`), also after saving and reopening | The old bookmark and field go with the old equation; `CEq_eq_ca` is created again around the new number; the equations show `(1)`, `(2)` and the references `(1)`, `2`. One undo restores the old equation, its bookmark and its field | Keeping a label keeps its references | 2026-12-20, 20261220-edit-numbered |
+| Replacing with two numbered rows, the label on the second (`\begin{gather}p\\q\label{eq:a}\end{gather}`) | Rows `(1)`, `(2)`, the next equation `(3)`; the references show `(2)` and `3` | `UpdateEquationNumbers` renumbers fields and references when the new equation has an automatic number | 2026-12-20, 20261220-edit-numbered |
+| Replacing without the label (`\begin{equation}x\end{equation}`) or with another (`\label{eq:c}`) | `CEq_eq_ca` is gone (`CEq_eq_cc` is added); the reference to `eq:a` shows Word's error text (`エラー! 参照元が見つかりません。` in Japanese Word) | Removing a referenced label breaks its references | 2026-12-20, 20261220-edit-numbered |
+| Replacing `\tag{A}\label{eq:t}` with `\tag{C}\label{eq:t}` | The bookmark now holds `C`, but the reference still shows `A` | `UpdateEquationNumbers` returns early when the new equation has no automatic number, so references are not updated | 2026-12-20, 20261220-edit-numbered |
+| Replacing a numbered equation `(1)` by `\begin{equation*}x\end{equation*}` before another numbered one | The other one still shows `(2)` | Same early return: numbers are not updated when only the old equation had one | 2026-12-20, 20261220-edit-numbered |
+
 ## Array and matrix layout
 
 Findings from the 2026-12-12 Word probe, recorded for task `20261212-array-environment`:
