@@ -4,9 +4,9 @@ Runs the add-in's real conversion code against documents in a separate, hidden W
 
 .DESCRIPTION
 Dot-source this file, then call Start-ConversionHarness, Invoke-Conversion and Stop-ConversionHarness.
-The built add-in (bin\<Configuration>\CorrectEqn.dll) is loaded into this PowerShell process and its
-LatexSelectionConverter.Convert is called with the harness's Word. Message boxes the add-in shows are read and
-answered by a watcher thread (OK, or No for a question), and returned by Invoke-Conversion.
+Build with -p:EnableTestAutomation=true. The harness loads the add-in in PowerShell for reflection and
+checks that Word loaded the same build. Conversions and pastes run inside Word through the automation entry.
+A watcher reads and answers message boxes in both processes (OK, or No for a question).
 Word must not be running: the harness starts its own instance and quits it.
 
 .EXAMPLE
@@ -29,7 +29,7 @@ using System.Threading;
 
 namespace CorrectEqnHarness
 {
-    // Reads and answers the message boxes of this process: OK, or No when the box asks a question.
+    // Reads and answers message boxes in PowerShell and Word: OK, or No when the box asks a question.
     public static class DialogWatcher
     {
         private delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr lParam);
@@ -47,11 +47,11 @@ namespace CorrectEqnHarness
         private static Thread thread;
         private static volatile bool running;
 
-        public static void Start()
+        public static void Start(uint wordPid)
         {
             if (running) return;
             running = true;
-            thread = new Thread(Loop) { IsBackground = true };
+            thread = new Thread(() => Loop(wordPid)) { IsBackground = true };
             thread.Start();
         }
 
@@ -62,7 +62,7 @@ namespace CorrectEqnHarness
             lock (messages) { var result = messages.ToArray(); messages.Clear(); return result; }
         }
 
-        private static void Loop()
+        private static void Loop(uint wordPid)
         {
             var self = (uint)System.Diagnostics.Process.GetCurrentProcess().Id;
             while (running)
@@ -71,7 +71,7 @@ namespace CorrectEqnHarness
                 {
                     uint pid;
                     GetWindowThreadProcessId(hwnd, out pid);
-                    if (pid != self || !IsWindowVisible(hwnd)) return true;
+                    if ((pid != self && pid != wordPid) || !IsWindowVisible(hwnd)) return true;
                     var name = new StringBuilder(64);
                     GetClassName(hwnd, name, 64);
                     if (name.ToString() != "#32770") return true;
@@ -102,10 +102,33 @@ function Start-ConversionHarness {
     $bin = Join-Path (Split-Path -Parent $PSScriptRoot) "CorrectEqn\bin\$Configuration"
     Add-Type -AssemblyName 'Microsoft.Office.Interop.Word'
     [void][Reflection.Assembly]::LoadFrom((Join-Path $bin 'CorrectEqn.Core.dll'))
-    $addin = [Reflection.Assembly]::LoadFrom((Join-Path $bin 'CorrectEqn.dll'))
+    $addinPath = [IO.Path]::GetFullPath((Join-Path $bin 'CorrectEqn.dll'))
+    $addin = [Reflection.Assembly]::LoadFrom($addinPath)
     $script:HarnessConvert = $addin.GetType('CorrectEqn.LatexSelectionConverter').GetMethod('Convert', [Reflection.BindingFlags]'NonPublic,Static')
     $script:HarnessWord = New-Object -ComObject Word.Application
-    [CorrectEqnHarness.DialogWatcher]::Start()
+    try {
+        $wordProcesses = @(Get-Process WINWORD -ErrorAction SilentlyContinue)
+        if ($wordProcesses.Count -ne 1) { throw "Expected one WINWORD process, found $($wordProcesses.Count)." }
+        $script:HarnessAutomation = $script:HarnessWord.COMAddIns.Item('CorrectEqn').Object
+        if ($null -eq $script:HarnessAutomation) {
+            throw 'The registered add-in has no test automation. Build with -p:EnableTestAutomation=true, then run again.'
+        }
+        $wordPath = [IO.Path]::GetFullPath($script:HarnessAutomation.AssemblyPath)
+        if ($wordPath -ine $addinPath) {
+            throw "Word loaded $wordPath, not $addinPath. Build the $Configuration configuration with -p:EnableTestAutomation=true, then run again."
+        }
+        $wordMvid = $script:HarnessAutomation.ModuleVersionId
+        $fileMvid = $addin.ManifestModule.ModuleVersionId.ToString('D')
+        if ($wordMvid -ne $fileMvid) {
+            throw "Word loaded a different build of $addinPath (MVID $wordMvid instead of $fileMvid). Close Word and run again."
+        }
+        $script:HarnessAutomation.UseLanguage('en')
+        [CorrectEqnHarness.DialogWatcher]::Start($wordProcesses[0].Id)
+    }
+    catch {
+        Stop-ConversionHarness
+        throw
+    }
 }
 
 # Selects the range in its own story and runs the add-in's conversion; returns the messages it showed.
@@ -113,7 +136,7 @@ function Invoke-Conversion {
     param([Parameter(Mandatory = $true)]$Range)
     $Range.Select()
     [void][CorrectEqnHarness.DialogWatcher]::Take()
-    try { $script:HarnessConvert.Invoke($null, [object[]]@($script:HarnessWord.psobject.BaseObject)) }
+    try { $script:HarnessAutomation.Convert() }
     catch { return @("THROWN: " + $_.Exception.InnerException.Message) }
     Start-Sleep -Milliseconds 300
     return [CorrectEqnHarness.DialogWatcher]::Take()
@@ -121,18 +144,21 @@ function Invoke-Conversion {
 
 function Invoke-Paste {
     param([Parameter(Mandatory = $true)]$Range, [Parameter(Mandatory = $true)][AllowEmptyString()][string]$Text)
-    $paste = $script:HarnessConvert.DeclaringType.GetMethod('Paste', [Reflection.BindingFlags]'NonPublic,Static')
     $Range.Select()
     [void][CorrectEqnHarness.DialogWatcher]::Take()
     $script:HarnessPasteResult = $null
-    try { $script:HarnessPasteResult = $paste.Invoke($null, [object[]]@($script:HarnessWord.psobject.BaseObject, $Text)) }
-    catch { return @("THROWN: " + $_.Exception.Message) }
+    try { $script:HarnessPasteResult = $script:HarnessAutomation.Paste($Text) }
+    catch { return @("THROWN: " + $_.Exception.InnerException.Message) }
     Start-Sleep -Milliseconds 300
     return [CorrectEqnHarness.DialogWatcher]::Take()
 }
 
 function Stop-ConversionHarness {
     [CorrectEqnHarness.DialogWatcher]::Stop()
+    if ($null -ne $script:HarnessAutomation) {
+        [void][Runtime.InteropServices.Marshal]::ReleaseComObject($script:HarnessAutomation)
+        $script:HarnessAutomation = $null
+    }
     if ($script:HarnessWord) {
         foreach ($document in @($script:HarnessWord.Documents)) { $document.Close([ref]0) }
         $script:HarnessWord.Quit([ref]0)

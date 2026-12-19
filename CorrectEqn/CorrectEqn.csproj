@@ -120,6 +120,9 @@
     <DefineConstants>$(DefineConstants);TRACE</DefineConstants>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(EnableTestAutomation)' == 'true'">
+    <DefineConstants>$(DefineConstants);TEST_AUTOMATION</DefineConstants>
+  </PropertyGroup>
   <!--
     This section specifies references for the project.
   -->
@@ -232,6 +235,7 @@
     <Compile Include="Messages.cs" />
     <Compile Include="MacroFile.cs" />
     <Compile Include="UiStrings.cs" />
+    <Compile Include="TestAutomation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>

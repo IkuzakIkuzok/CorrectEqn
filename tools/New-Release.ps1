@@ -77,8 +77,14 @@ foreach ($folder in @($publish, $stage)) {
 $msbuild = Find-MSBuild
 $project = Join-Path $repository 'CorrectEqn\CorrectEqn.csproj'
 Invoke-Native 'MSBuild publish' {
-    & $msbuild $project -restore -t:Publish -p:Configuration=Release "-p:ApplicationVersion=$release.0" `
+    & $msbuild $project -restore -t:Publish -p:Configuration=Release -p:EnableTestAutomation=false "-p:ApplicationVersion=$release.0" `
         "-p:PublishDir=$publish/" -warnaserror -nologo -v:m
+}
+$versionFolder = 'CorrectEqn_' + ($release.ToString() -replace '\.', '_') + '_0'
+$publishedDll = Join-Path $publish "Application Files\$versionFolder\CorrectEqn.dll.deploy"
+Invoke-Native 'Test automation check' {
+    powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Test-TestAutomation.ps1') `
+        -Configuration Release -Expect Absent -AssemblyPath $publishedDll
 }
 
 # 4. Zip: install.cmd next to the publish output in app\.

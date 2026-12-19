@@ -7,7 +7,15 @@ internal abstract class UiStrings
 {
     private static readonly Lazy<UiStrings> current = new(Create);
 
+#if TEST_AUTOMATION
+    private static UiStrings testStrings;
+
+    internal static void UseForTests(bool japanese) => testStrings = japanese ? new Japanese() : new English();
+
+    internal static UiStrings Current => testStrings ?? current.Value;
+#else
     internal static UiStrings Current => current.Value;
+#endif
 
     private static UiStrings Create()
     {

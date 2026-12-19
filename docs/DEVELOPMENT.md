@@ -47,6 +47,7 @@ Run these before committing; all must pass.
 ```sh
 dotnet format CorrectEqn.slnx --verify-no-changes --severity info
 MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -warnaserror -nologo -v:m
+powershell -ExecutionPolicy Bypass -File tools/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
 dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
 ```
@@ -88,7 +89,17 @@ the discovered count.
 
 ## Story conversion checks
 
-Close Word before running the story checks against a built add-in:
+Close Word and build the add-in with `EnableTestAutomation=true`. This defines `TEST_AUTOMATION` in the add-in
+for either configuration. Check that the build contains the automation entry before running the scripts.
+
+```sh
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -p:EnableTestAutomation=true
+powershell -ExecutionPolicy Bypass -File tools/Test-TestAutomation.ps1 -Configuration Release -Expect Present
+```
+
+Each script starts its own hidden Word through `tools/ConversionHarness.ps1` and runs conversions and pastes
+inside Word through the test automation entry. The harness refuses to start the checks if Word loaded a different
+build. It answers message boxes automatically in both Word and PowerShell. They may flash on screen.
 
 ```sh
 powershell -ExecutionPolicy Bypass -File tools/Test-StoryConversions.ps1 -Configuration Release
@@ -100,8 +111,12 @@ powershell -ExecutionPolicy Bypass -File tools/Test-PasteLatex.ps1 -Configuratio
 powershell -ExecutionPolicy Bypass -File tools/Test-UnavailableDocuments.ps1 -Configuration Release
 ```
 
-The scripts start their own hidden Word using `tools/ConversionHarness.ps1`. Message boxes are answered
-automatically and may flash on screen.
+Word on this PC loads the test build until the next normal build. After the checks, rebuild without the property
+to restore the normal add-in.
+
+```sh
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release
+```
 
 ## Render checks
 
@@ -139,7 +154,8 @@ powershell -ExecutionPolicy Bypass -File tools/New-Release.ps1 -Version 1.2.0
 The script refuses to run when the working tree has uncommitted changes or when a tag `v<version>` at or above the
 requested version exists (ClickOnce upgrades only to a higher version). It runs the tests, publishes the add-in with
 ClickOnce into `artifacts/publish/`, and writes `artifacts/CorrectEqn-<version>.zip` containing `install.cmd` and the
-publish output in `app/`. It does not tag, push or upload; it prints those commands:
+publish output in `app/`. `New-Release.ps1` disables test automation for the build and checks the published
+`CorrectEqn.dll.deploy` for its absence before creating the zip. It does not tag, push or upload; it prints those commands:
 
 ```sh
 git tag v1.2.0
@@ -236,8 +252,10 @@ built add-in's registration), and uninstall the release before building again.
 | `CorrectEqn/LatexOrigin.cs` | Where the LaTeX of an insertion comes from: selection, clipboard or editor; chooses the wording of some messages |
 | `CorrectEqn/Messages.cs` | Shows message boxes and formats unexpected errors |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
+| `CorrectEqn/TestAutomation.cs` | Test-only automation entry for the Word checks (`TEST_AUTOMATION` builds only) |
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
 | `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
+| `tools/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
 | `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
 | `tools/FlatOpc.ps1` | Builds the Flat OPC package that `Range.InsertXML` takes, for the tools scripts |
 | `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |

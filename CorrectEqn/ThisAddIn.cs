@@ -13,6 +13,10 @@ public partial class ThisAddIn
 {
     private readonly UpdateCommand updates = new();
 
+#if TEST_AUTOMATION
+    protected override object RequestComAddInAutomationService() => new TestAutomation(this.Application);
+#endif
+
     protected override Office.IRibbonExtensibility CreateRibbonExtensibilityObject()
     {
         return new LatexRibbon(() => LatexSelectionConverter.Convert(this.Application),

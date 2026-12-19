@@ -1,0 +1,47 @@
+#if TEST_AUTOMATION
+using System;
+using System.Runtime.InteropServices;
+using Word = Microsoft.Office.Interop.Word;
+
+namespace CorrectEqn;
+
+// Test-only entry for tools/ConversionHarness.ps1. Compiled only with -p:EnableTestAutomation=true; never in a release.
+[ComVisible(true)]
+[InterfaceType(ComInterfaceType.InterfaceIsDual)]
+public interface ITestAutomation
+{
+    string AssemblyPath { get; }
+    string ModuleVersionId { get; }
+    void UseLanguage(string language);
+    void Convert();
+    bool Paste(string text);
+}
+
+[ComVisible(true)]
+[ClassInterface(ClassInterfaceType.None)]
+public sealed class TestAutomation : StandardOleMarshalObject, ITestAutomation
+{
+    private readonly Word.Application application;
+
+    internal TestAutomation(Word.Application application)
+    {
+        this.application = application;
+    }
+
+    // VSTO loads a shadow copy. CodeBase identifies the original DLL.
+    public string AssemblyPath => new Uri(typeof(TestAutomation).Assembly.CodeBase).LocalPath;
+
+    public string ModuleVersionId => typeof(TestAutomation).Assembly.ManifestModule.ModuleVersionId.ToString("D");
+
+    public void UseLanguage(string language) => UiStrings.UseForTests(language switch
+    {
+        "en" => false,
+        "ja" => true,
+        _ => throw new ArgumentException("Expected 'en' or 'ja'.", nameof(language)),
+    });
+
+    public void Convert() => LatexSelectionConverter.Convert(this.application);
+
+    public bool Paste(string text) => LatexSelectionConverter.Paste(this.application, text);
+}
+#endif

@@ -3,8 +3,8 @@
 Checks the sideset approximation dialog (M3 of task 20261212-sideset) with the built add-in in hidden Word.
 .DESCRIPTION
 Word must be closed. Prints each dialog; the harness answers No, then dismisses the strict error.
-Exits 1 for a missing expected line or an unexpected dialog. Uses Japanese UI strings explicitly because the
-add-in is loaded outside its VSTO host, where UiStrings cannot obtain Globals.ThisAddIn.Application.
+Exits 1 for a missing expected line or an unexpected dialog. Requests Japanese strings in Word and reads the
+expected strings from the PowerShell copy of the add-in.
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File tools/Test-SidesetDialog.ps1 -Configuration Release
 #>
@@ -19,18 +19,12 @@ try {
     $strings = $addin.GetType('CorrectEqn.UiStrings')
     $flags = [Reflection.BindingFlags]'NonPublic,Public,Static,Instance'
     $japanese = [Activator]::CreateInstance($strings.GetNestedType('Japanese', $flags), $true)
-    $lazy = $strings.GetField('current', $flags).GetValue($null)
-    # Initialize the existing Lazy with the test language before conversion asks for Current.
-    $factoryField = $lazy.GetType().GetField('m_valueFactory', $flags)
-    if ($null -eq $factoryField) { throw 'Expected the .NET Framework Lazy value factory.' }
-    $factoryType = $factoryField.FieldType
-    $factory = { $japanese }.GetNewClosure() -as $factoryType
-    $factoryField.SetValue($lazy, $factory)
+    $script:HarnessAutomation.UseLanguage('ja')
 
     $source = '$\sideset{}{''}\sum_i a$'
     $doc = $script:HarnessWord.Documents.Add()
     $doc.Content.Text = $source
-    # Invoke-Conversion also passes on the converter's null return value; keep only the dialog texts.
+    # Keep only the dialog texts.
     $messages = @(Invoke-Conversion $doc.Range(0, $source.Length) | Where-Object { $_ })
     foreach ($message in $messages) { Write-Output $message }
     $expected = '\sideset ' + [char]0x2192 + ' ' + $strings.GetProperty('ApproximationOperatorSizeNotApplied', $flags).GetValue($japanese)
