@@ -82,6 +82,10 @@ public sealed class OmmlLatexWriterTests
             var original = new XElement(input);
             var latex = OmmlLatexWriter.Write(input, mode);
             Assert.True(XNode.DeepEquals(original, input), "Write modified its input");
+            var lines = latex.Split(["\r\n"], StringSplitOptions.None);
+            Assert.NotEmpty(lines[0]);
+            Assert.NotEmpty(lines[lines.Length - 1]);
+            Assert.All(lines, line => Assert.DoesNotMatch(@"[\r\n]| \z", line));
             if (expected is not null) Assert.Equal(expected, latex);
             var result = Normalize(Convert(latex, mode));
             Assert.True(XNode.DeepEquals(normalized, result), $"{mode} {source} → {latex}\n{normalized}\n{result}");
@@ -104,23 +108,38 @@ public sealed class OmmlLatexWriterTests
     [InlineData(@"\operatorname{rank} A", @"\operatorname{rank}A")]
     [InlineData(@"\mathbb{R}^n", @"\mathbb{R}^{n}")]
     [InlineData("x'' + y'", "x''+y'")]
-    [InlineData(@"\begin{pmatrix}a&b\\c&d\end{pmatrix}", @"\begin{pmatrix}a&b\\c&d\end{pmatrix}")]
-    [InlineData(@"\begin{cases}1 & x>0\\0&\text{otherwise}\end{cases}", @"\begin{cases}1&x>0\\0&\text{otherwise}\end{cases}")]
+    [InlineData(@"\begin{pmatrix}a&b\\c&d\end{pmatrix}",
+        "\\begin{pmatrix}\r\n  a & b\\\\\r\n  c & d\r\n\\end{pmatrix}")]
+    [InlineData(@"\begin{cases}1 & x>0\\0&\text{otherwise}\end{cases}",
+        "\\begin{cases}\r\n  1 & x>0\\\\\r\n  0 & \\text{otherwise}\r\n\\end{cases}")]
     [InlineData(@"\underbrace{a+b}_{2}", @"\underbrace{a+b}_{2}")]
     [InlineData(@"\overbrace{a+b}^n", @"\overbrace{a+b}^{n}")]
     [InlineData(@"\begin{bmatrix}x\end{bmatrix}", @"\begin{bmatrix}x\end{bmatrix}")]
+    [InlineData(@"\begin{bmatrix}x&y\end{bmatrix}",
+        @"\begin{bmatrix}x & y\end{bmatrix}")]
     [InlineData(@"\begin{Bmatrix}x\end{Bmatrix}", @"\begin{Bmatrix}x\end{Bmatrix}")]
+    [InlineData(@"\begin{Bmatrix}x&y\end{Bmatrix}",
+        @"\begin{Bmatrix}x & y\end{Bmatrix}")]
     [InlineData(@"\begin{vmatrix}x\end{vmatrix}", @"\begin{vmatrix}x\end{vmatrix}")]
+    [InlineData(@"\begin{vmatrix}x&y\end{vmatrix}",
+        @"\begin{vmatrix}x & y\end{vmatrix}")]
     [InlineData(@"\begin{Vmatrix}x\end{Vmatrix}", @"\begin{Vmatrix}x\end{Vmatrix}")]
+    [InlineData(@"\begin{Vmatrix}x&y\end{Vmatrix}",
+        @"\begin{Vmatrix}x & y\end{Vmatrix}")]
     [InlineData(@"\begin{matrix}x\end{matrix}", @"\begin{matrix}x\end{matrix}")]
+    [InlineData(@"\begin{matrix}x&y\end{matrix}",
+        @"\begin{matrix}x & y\end{matrix}")]
     [InlineData(@"\sin x+\cos y", @"\sin x+\cos y")]
     [InlineData(@"{\sin x}y+{ab}^2+\int{a+b}", @"{\sin x}y+{ab}^{2}+\int{a+b}")]
     [InlineData(@"a;b,\,c,x_{i,\,j}", @"a;b,\,c,x_{i,\,j}")]
     [InlineData(@"a{,}b;c,\,", @"a{,}b;c,\,")]
     [InlineData(@"x\prime\prime+y\prime\prime^2", @"x{'}'+y'{'}^{2}")]
-    [InlineData(@"\begin{matrix}[x]\\{}[y]\end{matrix}", @"\begin{matrix}[x]\\{}[y]\end{matrix}")]
-    [InlineData(@"\begin{aligned}{}[x]&=y\end{aligned}", @"\begin{aligned}{}[x]&=y\end{aligned}")]
-    [InlineData(@"\left\{\begin{array}{@{}lr@{}}a&b\end{array}\right.", @"\left\{\begin{array}{@{}lr@{}}a&b\end{array}\right.")]
+    [InlineData(@"\begin{matrix}[x]\\{}[y]\end{matrix}",
+        "\\begin{matrix}\r\n  [x]\\\\\r\n  {}[y]\r\n\\end{matrix}")]
+    [InlineData(@"\begin{aligned}{}[x]&=y\end{aligned}",
+        @"\begin{aligned}{}[x] &= y\end{aligned}")]
+    [InlineData(@"\left\{\begin{array}{@{}lr@{}}a&b\end{array}\right.",
+        @"\left\{\begin{array}{@{}lr@{}}a & b\end{array}\right.")]
     [InlineData(@"\left(\begin{matrix}x\end{matrix}+y\right)", @"\left(\begin{matrix}x\end{matrix}+y\right)")]
     [InlineData(@"\underset{n}{\overbrace{x}}", @"\underset{n}{\overbrace{x}}")]
     [InlineData(@"\textcolor{red}{x}+y", @"{\color[HTML]{FF0000}x}+y")]
@@ -130,6 +149,26 @@ public sealed class OmmlLatexWriterTests
     [InlineData(@"\thinspace\medspace\thickspace\quad x", @"\,\:\;\quad x")]
     [InlineData(@"\widehat\alpha", @"\hat{\alpha}")]
     [InlineData(@"\text{a b}\text{ c}", @"\text{a b c}")]
+    [InlineData(@"x=\begin{pmatrix}a&b\\c&d\end{pmatrix}+y",
+        "x=\\begin{pmatrix}\r\n  a & b\\\\\r\n  c & d\r\n\\end{pmatrix}+y")]
+    [InlineData(@"\begin{pmatrix}a&b\end{pmatrix}",
+        @"\begin{pmatrix}a & b\end{pmatrix}")]
+    [InlineData(@"\left(\begin{matrix}x&y\end{matrix}+y\right)",
+        @"\left(\begin{matrix}x & y\end{matrix}+y\right)")]
+    [InlineData(@"\begin{array}[t]{@{}lr@{}}a&b\\c&\end{array}",
+        "\\begin{array}[t]{@{}lr@{}}\r\n  a & b\\\\\r\n  c &\r\n\\end{array}")]
+    [InlineData(@"\begin{matrix}\& &\text{A&B}\\&x\end{matrix}",
+        "\\begin{matrix}\r\n  \\& & \\text{A&B}\\\\\r\n  & x\r\n\\end{matrix}")]
+    [InlineData(@"\begin{matrix}a\\{}\end{matrix}",
+        "\\begin{matrix}\r\n  a\\\\\r\n  {}\r\n\\end{matrix}")]
+    [InlineData(@"\begin{aligned}[b]a&<=b\\c&\leq=1\end{aligned}",
+        "\\begin{aligned}[b]\r\n  a &<= b\\\\\r\n  c &\\leq= 1\r\n\\end{aligned}")]
+    [InlineData(@"\begin{smallmatrix}1&:=b\\2&:=\end{smallmatrix}",
+        "\\begin{smallmatrix}\r\n  1 &:= b\\\\\r\n  2 &:=\r\n\\end{smallmatrix}")]
+    [InlineData(@"\begin{matrix}a&&b\\c&&\end{matrix}",
+        "\\begin{matrix}\r\n  a & & b\\\\\r\n  c & &\r\n\\end{matrix}")]
+    [InlineData(@"\begin{matrix}a\\b\ \end{matrix}",
+        "\\begin{matrix}\r\n  a\\\\\r\n  b\\ {}\r\n\\end{matrix}")]
     public void CanonicalSpelling(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
 
     public static TheoryData<string> Commands()
@@ -258,18 +297,20 @@ public sealed class OmmlLatexWriterTests
     public void TopLevelDisplayArrayUsesAnUnnumberedEnvironment()
     {
         const string source = @"\begin{align*}a&=b&c&=d\\x&=y\end{align*}";
-        RoundTrip(source, MathMode.Display, source);
+        RoundTrip(source, MathMode.Display, "\\begin{align*}\r\n  a &= b & c &= d\\\\\r\n  x &= y\r\n\\end{align*}");
     }
 
     [Theory]
     [InlineData("README.md", "**Ctrl+Tab** moves to the buttons. ",
         "With the cursor in an equation (or the equation selected), **LaTeX Editor** opens with that equation written as " +
-        "LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. Equation numbers, `\\tag` and `\\label` are written back too, and a " +
+        "LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. Environments are written one row per line, indented by two spaces. " +
+        "Equation numbers, `\\tag` and `\\label` are written back too, and a " +
         "replacement keeps references to the labels it keeps; it cannot remove a label that is referenced in the document. " +
         "Equations with tracked changes, or with parts that cannot be written as LaTeX, cannot be edited this way.")]
     [InlineData("README.ja.md", "**Ctrl+Tab** で移動します。",
         "数式の中にカーソルを置いて（または数式を選択して）**LaTeX エディタ** を押すと、その数式を LaTeX に戻した状態で" +
-        "エディタが開き、**Ctrl+Enter**（**置き換え**）で置き換えます。式番号、`\\tag`、`\\label`" +
+        "エディタが開き、**Ctrl+Enter**（**置き換え**）で置き換えます。環境は 1 行に 1 行ずつ、空白 2 つで字下げして書き出します。" +
+        "式番号、`\\tag`、`\\label`" +
         " も LaTeX に戻り、置き換えても残したラベルへの参照はそのまま使えます。文書中で参照されている" +
         "ラベルは、置き換えでなくすことはできません。変更履歴のある数式、" +
         "LaTeX に戻せない部分を含む数式は、この方法では編集できません。")]
@@ -329,28 +370,57 @@ public sealed class OmmlLatexWriterTests
     }
 
     [Theory]
-    [InlineData(@"\begin{equation}x\end{equation}")]
+    [InlineData(@"\begin{equation}x\end{equation}",
+        "\\begin{equation}\r\n  x\r\n\\end{equation}")]
     [InlineData(@"x\tag{a}\label{eq:a}")]
     [InlineData(@"x\tag*{a}")]
-    [InlineData(@"\begin{equation}a=b\label{eq:a}\end{equation}")]
-    [InlineData(@"\begin{equation}a=b\end{equation}")]
-    [InlineData(@"\begin{align}a&=b\label{eq:a}\\c&=d\nonumber\end{align}", @"\begin{align}a&=b\label{eq:a}\\c&=d\notag\end{align}")]
-    [InlineData(@"\begin{gather}a\notag\\b\label{eq:b}\end{gather}")]
+    [InlineData(@"\begin{equation}a=b\label{eq:a}\end{equation}",
+        "\\begin{equation}\r\n  a=b\\label{eq:a}\r\n\\end{equation}")]
+    [InlineData(@"\begin{equation}a=b\end{equation}",
+        "\\begin{equation}\r\n  a=b\r\n\\end{equation}")]
+    [InlineData(@"\begin{align}a&=b\label{eq:a}\\c&=d\nonumber\end{align}",
+        "\\begin{align}\r\n  a &= b\\label{eq:a}\\\\\r\n  c &= d\\notag\r\n\\end{align}")]
+    [InlineData(@"\begin{gather}a\notag\\b\label{eq:b}\end{gather}",
+        "\\begin{gather}\r\n  a\\notag\\\\\r\n  b\\label{eq:b}\r\n\\end{gather}")]
     [InlineData(@"x\tag*{B}")]
     [InlineData(@"x\tag{A}\label{eq:x}")]
     [InlineData(@"\begin{equation*}a\tag{A}\end{equation*}", @"a\tag{A}")]
-    [InlineData(@"\begin{align*}a&=b\tag{1a}\\c&=d\end{align*}")]
-    [InlineData(@"\begin{gather*}a\\b\end{gather*}")]
+    [InlineData(@"\begin{align*}a&=b\tag{1a}\\c&=d\end{align*}",
+        "\\begin{align*}\r\n  a &= b\\tag{1a}\\\\\r\n  c &= d\r\n\\end{align*}")]
+    [InlineData(@"\begin{gather*}a\\b\end{gather*}",
+        "\\begin{gather*}\r\n  a\\\\\r\n  b\r\n\\end{gather*}")]
     [InlineData(@"x\tag*{(A)}\label{eq:x}")]
-    [InlineData(@"\begin{align}a&=b\end{align}")]
-    [InlineData(@"\begin{gather}a\tag{A}\label{eq:a}\\b\label{eq:b}\\c\notag\end{gather}")]
-    [InlineData(@"\begin{gather*}a\tag*{B}\\b\end{gather*}")]
-    [InlineData(@"\begin{gather}\begin{matrix}a&b\end{matrix}\\c\end{gather}")]
-    [InlineData(@"\begin{align*}a&=b\tag{1}\end{align*}")]
-    [InlineData(@"\begin{equation}\frac{a}{b}\label{eq:frac}\end{equation}")]
-    [InlineData(@"\begin{gather}x\label{eq:z}\\y\label{eq:a}\end{gather}")]
-    [InlineData(@"\begin{equation}x\#y\end{equation}")]
+    [InlineData(@"\begin{align}a&=b\end{align}",
+        "\\begin{align}\r\n  a &= b\r\n\\end{align}")]
+    [InlineData(@"\begin{gather}a\tag{A}\label{eq:a}\\b\label{eq:b}\\c\notag\end{gather}",
+        "\\begin{gather}\r\n  a\\tag{A}\\label{eq:a}\\\\\r\n  b\\label{eq:b}\\\\\r\n  c\\notag\r\n\\end{gather}")]
+    [InlineData(@"\begin{gather*}a\tag*{B}\\b\end{gather*}",
+        "\\begin{gather*}\r\n  a\\tag*{B}\\\\\r\n  b\r\n\\end{gather*}")]
+    [InlineData(@"\begin{gather}\begin{matrix}a&b\end{matrix}\\c\end{gather}",
+        "\\begin{gather}\r\n  \\begin{matrix}a & b\\end{matrix}\\\\\r\n  c\r\n\\end{gather}")]
+    [InlineData(@"\begin{align*}a&=b\tag{1}\end{align*}",
+        "\\begin{align*}\r\n  a &= b\\tag{1}\r\n\\end{align*}")]
+    [InlineData(@"\begin{equation}\frac{a}{b}\label{eq:frac}\end{equation}",
+        "\\begin{equation}\r\n  \\frac{a}{b}\\label{eq:frac}\r\n\\end{equation}")]
+    [InlineData(@"\begin{gather}x\label{eq:z}\\y\label{eq:a}\end{gather}",
+        "\\begin{gather}\r\n  x\\label{eq:z}\\\\\r\n  y\\label{eq:a}\r\n\\end{gather}")]
+    [InlineData(@"\begin{equation}x\#y\end{equation}",
+        "\\begin{equation}\r\n  x\\#y\r\n\\end{equation}")]
     [InlineData(@"x\tag{A&B}\label{eq:t}")]
+    [InlineData(@"\begin{equation}\begin{split}a&=b\\c&=d\end{split}\label{eq:s}\end{equation}",
+        "\\begin{equation}\r\n  \\begin{aligned}\r\n    a &= b\\\\\r\n    c &= d\r\n  \\end{aligned}\\label{eq:s}\r\n\\end{equation}")]
+    [InlineData(@"\begin{align*}a&=b&c&=d\\&\le e\end{align*}",
+        "\\begin{align*}\r\n  a &= b & c &= d\\\\\r\n  &\\leq e\r\n\\end{align*}")]
+    [InlineData(@"\begin{gather*}a\\{}[x]\end{gather*}",
+        "\\begin{gather*}\r\n  a\\\\\r\n  {}[x]\r\n\\end{gather*}")]
+    [InlineData(@"\begin{align*}a\, & -b\\c&\le2\end{align*}",
+        "\\begin{align*}\r\n  a\\, & -b\\\\\r\n  c &\\leq 2\r\n\\end{align*}")]
+    [InlineData(@"\begin{align*}x&=\begin{pmatrix}a&b\\c&d\end{pmatrix}+y\\z&=0\end{align*}",
+        "\\begin{align*}\r\n  x &= \\begin{pmatrix}\r\n    a & b\\\\\r\n    c & d\r\n  \\end{pmatrix}+y\\\\\r\n  z &= 0\r\n\\end{align*}")]
+    [InlineData(@"\begin{align*}a&:=b\end{align*}",
+        "\\begin{align*}\r\n  a & \\;{:=}\\;b\r\n\\end{align*}")]
+    [InlineData(@"\begin{equation}x_{\begin{smallmatrix}a&b\\c&d\end{smallmatrix}}\end{equation}",
+        "\\begin{equation}\r\n  x_{\\begin{matrix}\r\n    a & b\\\\\r\n    c & d\r\n  \\end{matrix}}\r\n\\end{equation}")]
     public void DisplayNumbering(string source, string? expected = null) => RoundTrip(source, MathMode.Display, expected ?? source);
 
     [Fact]
@@ -374,7 +444,7 @@ public sealed class OmmlLatexWriterTests
               </m:eqArr>
             </m:oMath>
             """);
-        Assert.Equal(@"\begin{equation}a=b\label{eq:a}\end{equation}", OmmlLatexWriter.Write(math, MathMode.Display));
+        Assert.Equal("\\begin{equation}\r\n  a=b\\label{eq:a}\r\n\\end{equation}", OmmlLatexWriter.Write(math, MathMode.Display));
     }
 
     [Fact]

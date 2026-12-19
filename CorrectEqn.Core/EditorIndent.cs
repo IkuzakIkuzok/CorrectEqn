@@ -6,8 +6,8 @@ namespace CorrectEqn.Core;
 
 public static class EditorIndent
 {
-    private const string Unit = "  ";
-    private const string NewLine = "\r\n";
+    internal const string Unit = "  ";
+    internal const string NewLine = "\r\n";
     private static readonly Regex BeginWithArguments = new(
         @"\\begin\{([A-Za-z]+\*?)\}(?:\{[^{}]*\}|\[[^\[\]]*\])*\z");
 

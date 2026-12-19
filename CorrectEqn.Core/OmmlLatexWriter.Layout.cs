@@ -168,19 +168,57 @@ public static partial class OmmlLatexWriter
         _ => "",
     };
 
-    private static string Environment(string name, string options, IEnumerable<string> rows)
+    private static string Row(IEnumerable<string> cells)
     {
-        // Protect row-break options, an initial aligned option and a final empty row.
+        var result = new StringBuilder();
+        var first = true;
+        foreach (var cell in cells)
+        {
+            if (first)
+            {
+                result.Append(cell);
+                first = false;
+                continue;
+            }
+            if (result.Length > 0) result.Append(' ');
+            result.Append('&');
+
+            // Keep the leading relation tokens attached to the alignment point.
+            // A control word may already have a separator before the next letter.
+            var i = 0;
+            while (i < cell.Length)
+            {
+                var end = cell[i] == '\\' ? LatexLexer.ControlSequenceEnd(cell, i, cell.Length) : i + 1;
+                if (LatexSymbols.ClassOf(cell.Substring(i, end - i)) != LatexSymbols.MathClass.Rel) break;
+                i = end;
+            }
+            result.Append(cell, 0, i);
+            if (i < cell.Length && cell[i] != ' ') result.Append(' ');
+            result.Append(cell, i, cell.Length - i);
+        }
+        return result.ToString();
+    }
+
+    private static string Environment(string name, string options, IEnumerable<string> rows, string? indent)
+    {
         var lines = rows.ToArray();
+        var result = new StringBuilder(@"\begin" + Braces(name) + options);
         for (var i = 0; i < lines.Length; i++)
         {
+            if (i > 0) result.Append(@"\\");
+            if (indent is not null) result.Append(EditorIndent.NewLine).Append(indent).Append(EditorIndent.Unit);
+
+            // Protect row-break options, an initial aligned option and a final empty row.
             var row = lines[i];
             var option = i == 0 && name == "aligned" && options.Length == 0 && row.StartsWith("[", StringComparison.Ordinal);
-            var afterBreak = i > 0 && (row.Length == 0 ? i == lines.Length - 1 : row[0] is '[' or '*');
-            if (option || afterBreak) lines[i] = "{}" + row;
+            var afterBreak = i > 0 && row.Length > 0 && row[0] is '[' or '*';
+            if (option || afterBreak) result.Append("{}");
+            result.Append(row);
+            if (i == lines.Length - 1 && indent is not null && (row.Length == 0 || row.EndsWith(@"\ ", StringComparison.Ordinal)))
+                result.Append("{}");
         }
-        var text = string.Join(@"\\", lines);
-        return @"\begin" + Braces(name) + options + text + @"\end" + Braces(name);
+        if (indent is not null) result.Append(EditorIndent.NewLine).Append(indent);
+        return result + @"\end" + Braces(name);
     }
 
     private static string Matrix(XElement node, Style style, string name = "matrix")
@@ -213,9 +251,12 @@ public static partial class OmmlLatexWriter
             }
             options += Braces(spec.Append("@{}").ToString());
         }
-        var cellStyle = small ? style.Script : new Style(style.Groups, false, style.FullSize);
-        return Environment(name, options, node.Elements(M + "mr").Select(row =>
-            string.Join("&", row.Elements(M + "e").Select(cell => Sequence(cell, cellStyle)))));
+        var rows = node.Elements(M + "mr").ToArray();
+        var indent = rows.Length > 1 ? style.Indent : null;
+        var cellStyle = small ? style.Script : style.WithSize(false, style.FullSize);
+        if (indent is not null) cellStyle = cellStyle.Indented;
+        return Environment(name, options, rows.Select(row =>
+            Row(row.Elements(M + "e").Select(cell => Sequence(cell, cellStyle)))), indent);
     }
 
     private static bool IsAlignmentRun(XElement item) =>
@@ -230,6 +271,9 @@ public static partial class OmmlLatexWriter
         var source = node.Elements(M + "e").ToArray();
         var automatic = numbered && source.Any(row => row.Elements(M + "r").Elements(W + "fldChar").Any());
         var singleTag = numbered && !automatic && source.Length == 1;
+        var indent = display || source.Length > 1 ? style.Indent : null;
+        var rowStyle = style.WithSize(true, style.FullSize);
+        if (indent is not null) rowStyle = rowStyle.Indented;
         var aligned = false;
         var rows = new List<string>();
         foreach (var row in source)
@@ -241,9 +285,7 @@ public static partial class OmmlLatexWriter
             // Word merges alignment markers with ordinary text. Each second &
             // in aligned/align/align* regenerates the preceding EM SPACE automatically.
             var cell = new List<XElement>();
-            var text = new StringBuilder();
-            var rowStyle = new Style(style.Groups, true, style.FullSize);
-            var markers = 0;
+            var cells = new List<string>();
             foreach (var item in content)
             {
                 if (!IsAlignmentRun(item))
@@ -256,24 +298,24 @@ public static partial class OmmlLatexWriter
                 for (var i = 0; i < value.Length; i++)
                 {
                     if (value[i] != '&') continue;
-                    var gap = markers % 2 == 1;
+                    var gap = cells.Count % 2 == 1;
                     // An unpadded second marker (split or a literal \&) must remain literal.
                     if (gap && (i == start || value[i - 1] != '\u2003')) continue;
                     var length = i - start - (gap ? 1 : 0);
                     if (length != 0) cell.Add(Run(value.Substring(start, length)));
-                    text.Append(Sequence(cell, rowStyle)).Append('&');
+                    cells.Add(Sequence(cell, rowStyle));
                     cell.Clear();
-                    markers++;
                     start = i + 1;
                 }
                 if (start < value.Length) cell.Add(Run(value.Substring(start)));
             }
-            aligned |= markers > 0;
-            rows.Add(text + Sequence(cell, rowStyle) + suffix);
+            aligned |= cells.Count > 0;
+            cells.Add(Sequence(cell, rowStyle) + suffix);
+            rows.Add(Row(cells));
         }
-        if (!display) return Environment("aligned", options, rows);
-        if (automatic && !aligned && rows.Count == 1) return Environment("equation", "", rows);
+        if (!display) return Environment("aligned", options, rows, indent);
+        if (automatic && !aligned && rows.Count == 1) return Environment("equation", "", rows, indent);
         var name = aligned ? "align" : "gather";
-        return Environment(automatic ? name : name + "*", "", rows);
+        return Environment(automatic ? name : name + "*", "", rows, indent);
     }
 }

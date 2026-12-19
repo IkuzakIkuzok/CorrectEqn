@@ -9,14 +9,19 @@ namespace CorrectEqn.Core;
 
 public static partial class OmmlLatexWriter
 {
-    private readonly struct Style(Grouping groups, bool display, bool fullSize, int level = 0)
+    private readonly struct Style(Grouping groups, bool display, bool fullSize, int level = 0, string indent = "")
     {
         internal Grouping Groups { get; } = groups;
         internal bool Display { get; } = display;
         internal bool FullSize { get; } = fullSize;
         internal int Level { get; } = level;
-        internal Style Script => new(this.Groups, false, false, Math.Min(2, this.Level + 1));
-        internal Style Fraction => this.Display ? new(this.Groups, false, this.FullSize) : this.Script;
+        internal string Indent { get; } = indent;
+        internal Style Script => WithSize(false, false, Math.Min(2, this.Level + 1));
+        internal Style Fraction => this.Display ? WithSize(false, this.FullSize) : this.Script;
+        internal Style Indented => new(this.Groups, this.Display, this.FullSize, this.Level, this.Indent + EditorIndent.Unit);
+
+        internal Style WithSize(bool display, bool fullSize, int level = 0) =>
+            new(this.Groups, display, fullSize, level, this.Indent);
     }
 
     private static string Sequence(XElement parent, Style style) => Sequence(parent.Elements(), style);
@@ -109,7 +114,7 @@ public static partial class OmmlLatexWriter
                     (_, "1") => @"\bcancel",
                     _ => @"\boxed",
                 };
-                return box + Argument(node, box == @"\boxed" ? new Style(style.Groups, true, style.FullSize) : style);
+                return box + Argument(node, box == @"\boxed" ? style.WithSize(true, style.FullSize) : style);
             case "phant":
                 var phantom = (Property(node, "show"), Property(node, "zeroWid"), Property(node, "zeroAsc"), Property(node, "zeroDesc")) switch
                 {
@@ -182,7 +187,7 @@ public static partial class OmmlLatexWriter
             else if (!style.Display)
             {
                 name = "d" + name;
-                partStyle = new Style(style.Groups, false, true);
+                partStyle = style.WithSize(false, true);
             }
         }
         return @"\" + name + Braces(Sequence(numerator, partStyle)) + Braces(Sequence(denominator, partStyle));
@@ -215,7 +220,7 @@ public static partial class OmmlLatexWriter
             2 => @"\scriptscriptstyle",
             _ => throw Unsupported(node),
         };
-        return (command, new Style(style.Groups, false, false, level));
+        return (command, style.WithSize(false, false, level));
     }
 
     private static string GroupCharacter(XElement node, Style style)
