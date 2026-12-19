@@ -1,6 +1,6 @@
 # Ask before the LaTeX Editor closes with text in it
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261219-editor-close-confirm
 - Branch: agents/editor-close-confirm
 
@@ -125,7 +125,7 @@ buttons 「はい」 and 「いいえ」.
 | A5 | Type `x`, press Alt+F4 | The box is shown | R1 | Manual |
 | A6 | Type `x`, press Esc, then press Enter | The box closes and the editor stays open; then type `y`: the editor's text is `xy` | R3 | Manual |
 | A7 | Type `abc`, press Shift+Left twice, press Esc, click 「いいえ」, then type `z` | The editor's text is `az` | R3 | Manual |
-| A8 | Type `x`, press Esc, click 「はい」, then type `a` | The editor closes; the document's paragraph is `a` | R2 | Manual |
+| A8 | Before pressing **Insert → LaTeX → LaTeX エディタ**, click the document and set Word's input mode to 「A」 (IME off). Then open the editor, type `x`, press Esc, click 「はい」, then type `a` | The editor closes; the document's paragraph is `a` | R2 | Manual |
 | A9 | Press Esc without typing | The editor closes and no box is shown | R4 | Manual |
 | A10 | Type Space, Enter, Space, press Esc | The editor closes and no box is shown | R4 | Manual |
 | A11 | Type `$y$`, press Ctrl+Enter | The editor closes, no box is shown, and the document has an inline equation `y` | R4 | Manual |
