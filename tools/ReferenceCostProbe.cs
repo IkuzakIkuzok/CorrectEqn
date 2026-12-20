@@ -70,7 +70,7 @@ namespace CorrectEqnProbe
             {
                 if (parts[c].Length == 0) continue;
                 var body = c == 0 ? parts[c].ToString() : "<w:p>" + parts[c] + "</w:p>";
-                End(containers[c]()).InsertXML(Package(body));
+                Inside(containers[c]()).InsertXML(Package(body));
             }
             string form = null;
             foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
@@ -113,6 +113,89 @@ namespace CorrectEqnProbe
             var found = Find(document, Code(bookmark), ref fields);
             foreach (var field in found) results.Add("'" + field.Result.Text + "'");
             return ms + "|" + found.Count + "|" + string.Join(",", results);
+        }
+
+        // Adds count footnotes ("Footnote i ") anchored at the end of the main text.
+        public static void Footnotes(object documentObject, int count)
+        {
+            var document = (Word.Document)documentObject;
+            for (int i = 1; i <= count; i++)
+            {
+                var anchor = End(document.StoryRanges[Word.WdStoryType.wdMainTextStory]);
+                anchor.InsertAfter("Note " + i + ". ");
+                anchor.Collapse(Word.WdCollapseDirection.wdCollapseEnd);
+                document.Footnotes.Add(anchor, Type.Missing, "Footnote " + i + " ");
+            }
+        }
+
+        // Adds, at the end of every footnote, perNote references alternating between target and other: "xml" with one
+        // InsertXML per footnote, "add" with Fields.Add, then the exact code and Field.Update() as the add-in does.
+        public static string FootnoteReferences(object documentObject, string source, int perNote, string target, string other)
+        {
+            var document = (Word.Document)documentObject;
+            var watch = Stopwatch.StartNew();
+            for (int n = 1; n <= document.Footnotes.Count; n++)
+            {
+                if (source == "xml")
+                {
+                    var body = new System.Text.StringBuilder("<w:p>");
+                    for (int i = 0; i < perNote; i++)
+                        body.Append("<w:r><w:t xml:space=\"preserve\"> see </w:t></w:r>")
+                            .Append(FieldXml(i % 2 == 0 ? Code(target) : Code(other), i % 2 == 0 ? "1" : "2"));
+                    Inside(document.Footnotes[n].Range).InsertXML(Package(body.Append("</w:p>").ToString()));
+                    continue;
+                }
+                for (int i = 0; i < perNote; i++)
+                {
+                    var at = End(document.Footnotes[n].Range);
+                    at.InsertAfter(" see ");
+                    at.Collapse(Word.WdCollapseDirection.wdCollapseEnd);
+                    var code = i % 2 == 0 ? Code(target) : Code(other);
+                    var field = document.Fields.Add(at, Word.WdFieldType.wdFieldEmpty, code.Trim(), false);
+                    field.Code.Text = code;
+                    field.Update();
+                }
+            }
+            return Ms(watch);
+        }
+
+        // Where fields that refer to name are, by footnote: "n#j" for the j-th field (from 1) of footnote n, and
+        // "story t" for fields outside footnotes.
+        public static string FieldsReferring(object documentObject, string name)
+        {
+            var document = (Word.Document)documentObject;
+            var places = new List<string>();
+            for (int n = 1; n <= document.Footnotes.Count; n++)
+            {
+                int j = 0;
+                foreach (Word.Field field in document.Footnotes[n].Range.Fields)
+                {
+                    j++;
+                    if (field.Code.Text.Contains(name)) places.Add(n + "#" + j);
+                }
+            }
+            foreach (Word.Range first in document.StoryRanges)
+                for (var story = first; story != null; story = story.NextStoryRange)
+                {
+                    if (story.StoryType == Word.WdStoryType.wdFootnotesStory) continue;
+                    foreach (Word.Field field in story.Fields)
+                        if (field.Code.Text.Contains(name)) places.Add("story " + (int)story.StoryType);
+                }
+            return string.Join(" ", places.ToArray());
+        }
+
+        // Every field code of every footnote, as "n#j=code".
+        public static string FootnoteCodes(object documentObject)
+        {
+            var document = (Word.Document)documentObject;
+            var codes = new List<string>();
+            for (int n = 1; n <= document.Footnotes.Count; n++)
+            {
+                int j = 0;
+                foreach (Word.Field field in document.Footnotes[n].Range.Fields)
+                    codes.Add(n + "#" + (++j) + "=" + field.Type + ":'" + field.Code.Text + "'");
+            }
+            return string.Join("\n", codes.ToArray());
         }
 
         // The scan References() does: every story and its linked stories, every field, its code compared.
@@ -247,6 +330,16 @@ namespace CorrectEqnProbe
             int end = range.End;
             if (end > range.Start && range.Characters.Last.Text == "\r") end--;
             range.SetRange(end, end);
+            return range;
+        }
+
+        // A collapsed range at the end of a container's text that InsertXML keeps inside it. The end of a footnote's
+        // or comment's range is also where the next one starts (and after the last one, outside every note), so
+        // InsertXML there puts the content into the next note or outside them; one character earlier stays inside.
+        private static Word.Range Inside(Word.Range container)
+        {
+            var range = End(container);
+            if (range.End == container.End && range.Start > container.Start) range.SetRange(range.Start - 1, range.Start - 1);
             return range;
         }
 
