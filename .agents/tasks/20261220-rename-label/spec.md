@@ -105,6 +105,9 @@ The fields found in step 7 are the ones rewritten (the document is not scanned t
 - Buttons, in this order: Copy \eqref, Copy \ref, Add Label..., `RenameLabelButton`, Close. `RenameLabelButton` is
   enabled only for a row with a label. Enter / double-click are unchanged (copy `\eqref` for a row with a label, open
   the add dialog for a row without one).
+- **Rename Label...** with `Document.TrackRevisions` true does not open the dialog: it shows `RenameWhileTracking`
+  (`MessageBox`, error icon, title `RenameLabelTitle`, owned by the window), and the window stays open. `RenameLabel`
+  keeps its own check (3.2 step 6). Changed with the human's approval (2026-12-20, after M1-M6 passed).
 - Rename dialog (modal, owned by the window): title `RenameLabelTitle`; the prompt `RenameLabelPrompt` with the row's
   `Number` and label, on two lines; a text box holding the current label, all of it selected and focused; OK and
   Cancel (Enter / Esc). OK calls `RenameLabel` with the wait cursor shown over the dialog. On a message: show it
@@ -223,7 +226,7 @@ are typed as the first and second paragraphs (Enter between them).
 | M3 | Type `\begin{equation}a=b\label{eq:a}\end{equation}` as paragraph 1 and `\begin{equation}c=d\label{eq:b}\end{equation}` as paragraph 2; convert `\begin{equation}a=b\label{eq:a}\end{equation}`; convert `\begin{equation}c=d\label{eq:b}\end{equation}`; open the Labels window; click **ラベルを変更...**; type `eq:b`; press Enter; click **OK** in the message box; click **キャンセル** in the dialog | After Enter a message box titled 「CorrectEqn - ラベルの変更」 reads 「ラベルは既に使われています: eq:b」. After OK the dialog is still open with `eq:b` selected. After キャンセル the list shows `(1)  eq:a` | R3 | Manual |
 | M4 | Type `\begin{equation}a=b\label{eq:a}\end{equation}` as paragraph 1 and `see \eqref{eq:a}.` as paragraph 2; convert `\begin{equation}a=b\label{eq:a}\end{equation}`; turn **校閲 → 変更履歴の記録** on; convert `\eqref{eq:a}`; turn **校閲 → 変更履歴の記録** off; open the Labels window; click **ラベルを変更...**; type `eq:new`; press Enter | A message box titled 「CorrectEqn - ラベルの変更」 reads 「数式またはその参照に変更履歴があるため、ラベル eq:a を変更できません。」 | R3 | Manual |
 | M5 | Type `\begin{equation}a=b\label{eq:a}\end{equation}` as paragraph 1 and `see ` as paragraph 2; convert `\begin{equation}a=b\label{eq:a}\end{equation}`; at the end of paragraph 2, insert a cross-reference to the bookmark `CEq_eq_ca` as its bookmark text with Word's **参考資料 → 相互参照** dialog (any way), and close that dialog; open the Labels window; click **ラベルを変更...**; type `eq:new`; press Enter | A message box titled 「CorrectEqn - ラベルの変更」 reads 「CorrectEqn の参照ではないフィールドがブックマーク CEq_eq_ca を使っているため、ラベル eq:a を変更できません。」 | R3 | Manual |
-| M6 | Type `\begin{equation}a=b\label{eq:a}\end{equation}` as paragraph 1; convert it; turn **校閲 → 変更履歴の記録** on; open the Labels window; click **ラベルを変更...**; type `eq:new`; press Enter | A message box titled 「CorrectEqn - ラベルの変更」 reads 「変更履歴の記録中は、ラベルを変更できません。」 | R3 | Manual |
+| M6 | Type `\begin{equation}a=b\label{eq:a}\end{equation}` as paragraph 1; convert it; turn **校閲 → 変更履歴の記録** on; open the Labels window; click **ラベルを変更...** | No rename dialog opens; a message box titled 「CorrectEqn - ラベルの変更」 reads 「変更履歴の記録中は、ラベルを変更できません。」. After its **OK**, the Labels window is still open | R3 | Manual |
 
 ## 8. Validation
 

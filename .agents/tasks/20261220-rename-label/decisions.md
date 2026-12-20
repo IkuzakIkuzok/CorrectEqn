@@ -5,3 +5,4 @@
 - [Codex] Retained existing exception logging without adding diagnostic calls.
 - [Claude] References are recognized by an ordinal match of the whole code with ReferenceCode(old), as 3.1 states; a case-variant code is an other field.
 - [Claude] USAGE.ja.md uses full-width parentheses in the added paragraph, as the rest of the file does (the spec text had half-width ones).
+- [Claude] The pre-dialog tracking refusal reads TrackRevisions through the row's document; a COM failure there shows the unexpected-error message instead of the dialog.

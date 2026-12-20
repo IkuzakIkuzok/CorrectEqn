@@ -291,6 +291,7 @@ internal static class EquationLabelView
             void EditLabel(object? sender, EventArgs e)
             {
                 if (this.list.SelectedItem is not NumberedRow row) return;
+                if (row.Label is not null && IsTracking(row)) return;
                 using var dialog = new LabelDialog(application, row);
                 if (dialog.ShowDialog(this) != DialogResult.OK) return;
                 var index = this.list.SelectedIndex;
@@ -322,6 +323,24 @@ internal static class EquationLabelView
             layout.Controls.Add(buttons, 0, 1);
             this.Controls.Add(layout);
             this.ActiveControl = this.list;
+        }
+
+        // Refuses a rename before its dialog opens; RenameLabel checks again.
+        private bool IsTracking(NumberedRow row)
+        {
+            string message;
+            try
+            {
+                if (!row.NumberRange.Document.TrackRevisions) return false;
+                message = UiStrings.Current.RenameWhileTracking;
+            }
+            catch (Exception exception)
+            {
+                DebugLog.Exception(exception);
+                message = Messages.Unexpected(exception);
+            }
+            Messages.Show(this, message, UiStrings.Current.RenameLabelTitle, MessageBoxIcon.Error);
+            return true;
         }
 
         private void Copy(EquationReferenceStyle style)
