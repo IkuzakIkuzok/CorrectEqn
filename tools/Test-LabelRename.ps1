@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-Checks renaming a label from the Labels window (spec 20261220-rename-label, section 7, A2-A11) with the built add-in
+Checks renaming a label from the Labels window (spec 20261220-rename-label, section 7, A2-A11, and
+spec 20261220-anchor-label-rows, A10 in the case Anchor) with the built add-in
 in a hidden Word.
 
 .DESCRIPTION
@@ -265,6 +266,33 @@ function New-ReferenceDocument([scriptblock]$beforeReference = {}, [scriptblock]
     return $doc
 }
 
+# Spec 20261220-anchor-label-rows A10: a document with eq:a as paragraph 2 and \eqref{eq:a} in paragraph 3, both
+# converted, then a text box reading "box" anchored in the equation's paragraph (issue #6).
+function New-AnchorDocument {
+    $doc = New-Document @('intro', $labelA, 'see \eqref{eq:a}')
+    Convert-Paragraph $doc.Paragraphs.Item(2).Range
+    Convert-Text $doc.Paragraphs.Item(3).Range '\eqref{eq:a}'
+    $shape = $doc.Shapes.AddTextbox(1, 100, 300, 200, 50, $doc.Paragraphs.Item(2).Range)
+    $shape.TextFrame.TextRange.Text = 'box'
+    $types = (@($doc.Paragraphs.Item(2).Range.OMaths.Item(1).Functions) | ForEach-Object { $_.Type }) -join ','
+    if ($types -ne '20,6') { throw "Setup: the equation's functions are $types, expected 20,6." }
+    Show-Setup $doc
+    return $doc
+}
+
+# The text box stays: one shape, its text "box", its anchor in paragraph 2.
+function Test-BoxStays($doc, [string]$what) {
+    Test-Equal $doc.Shapes.Count 1 "${what}: shapes"
+    if ($doc.Shapes.Count -ne 1) { return }
+    $shape = $doc.Shapes.Item(1)
+    Test-Equal ($shape.TextFrame.TextRange.Text -replace "`r$", '') 'box' "${what}: text box text"
+    $paragraph = $doc.Paragraphs.Item(2).Range
+    $anchor = $shape.Anchor
+    if ($anchor.Start -lt $paragraph.Start -or $anchor.End -gt $paragraph.End) {
+        $script:failures += "${what}: anchor at $($anchor.Start)-$($anchor.End), outside paragraph 2 at $($paragraph.Start)-$($paragraph.End)"
+    }
+}
+
 # Renames eq:a to eq:c and expects the message, with the document unchanged.
 function Test-Refused($doc, [string]$expected, [string]$label = 'eq:c') {
     # Read once first: the text of a field whose code was set with Track Changes on (W5) changes from its result to
@@ -463,6 +491,49 @@ $cases = [ordered]@{
             Test-Snapshot (Get-Snapshot $doc) $expected "after renaming $($rename.Old)"
         }
         Test-Equal (Format-StoryText $doc.Paragraphs.Item(3).Range.Text) "see ($(Get-Italic 'A')), (1), (2) and ($(Get-Italic 'B')) here$([char]0x00B6)" 'references after'
+        return $doc
+    }
+    # Spec 20261220-anchor-label-rows A10: renaming the label of an anchored equation; undo; reopen.
+    Anchor = {
+        $doc = New-AnchorDocument
+        $before = Get-Snapshot $doc
+        $range = $doc.Bookmarks.Item($oldName).Range
+        $oldRange = "$($range.Start)-$($range.End)"
+        $row = Get-RowWithLabel $doc.Paragraphs.Item(2).Range 'eq:a'
+        Test-Equal (Rename-Label $row 'eq:c') $null 'RenameLabel result'
+        Test-Snapshot (Get-Snapshot $doc) (Get-RenamedSnapshot $before $oldName $newName) 'after the rename'
+        Test-Equal $doc.Bookmarks.Exists($oldName) $false "bookmark $oldName exists"
+        if ($doc.Bookmarks.Exists($newName)) {
+            $range = $doc.Bookmarks.Item($newName).Range
+            Test-Equal "$($range.Start)-$($range.End)" $oldRange "range of $newName"
+        }
+        else { $script:failures += "bookmark $newName missing" }
+        Test-Equal (Get-Fields $doc (Get-ReferenceCode $newName)).Count 1 'references with the new code'
+        $shown = "see (1)$([char]0x00B6)"
+        Test-Equal (Format-StoryText $doc.Paragraphs.Item(3).Range.Text) $shown 'reference after the rename'
+        Test-Equal (@((Get-Rows $doc.Paragraphs.Item(2).Range) | ForEach-Object { $_.Label }) -join ',') 'eq:c' 'labels after the rename'
+        Test-BoxStays $doc 'after the rename'
+        Update-AllFields $doc
+        Test-Equal (Format-StoryText $doc.Paragraphs.Item(3).Range.Text) $shown 'reference after updating the fields'
+        Test-BoxStays $doc 'after updating the fields'
+        $reopened = Save-AndReopen $doc
+        try {
+            Test-Equal $reopened.Bookmarks.Exists($newName) $true "after reopening: bookmark $newName exists"
+            Test-Equal (Get-Fields $reopened (Get-ReferenceCode $newName)).Count 1 'after reopening: references with the new code'
+            Test-Equal (Format-StoryText $reopened.Paragraphs.Item(3).Range.Text) $shown 'after reopening: reference'
+            Test-Equal (@((Get-Rows $reopened.Paragraphs.Item(2).Range) | ForEach-Object { $_.Label }) -join ',') 'eq:c' 'after reopening: labels'
+            Test-BoxStays $reopened 'after reopening'
+        }
+        finally { $reopened.Close([ref]0) }
+        $doc.Close([ref]0)
+
+        $doc = New-AnchorDocument
+        $before = Get-Snapshot $doc
+        $row = Get-RowWithLabel $doc.Paragraphs.Item(2).Range 'eq:a'
+        Test-Equal (Rename-Label $row 'eq:c') $null 'RenameLabel result (undo document)'
+        $null = $doc.Undo(1)
+        Test-Snapshot (Get-Snapshot $doc) $before 'after one undo'
+        Test-BoxStays $doc 'after one undo'
         return $doc
     }
 }

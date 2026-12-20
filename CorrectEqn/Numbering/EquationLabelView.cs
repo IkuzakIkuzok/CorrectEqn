@@ -28,9 +28,8 @@ internal static class EquationLabelView
         var rows = new List<NumberedRow>();
         foreach (Word.OMath equation in range.OMaths)
         {
-            if (equation.Functions.Count != 1) continue;
-            var function = equation.Functions[1];
-            if (function.Type != Word.WdOMathFunctionType.wdOMathFunctionEqArray) continue;
+            var function = FindEquationArray(equation);
+            if (function is null) continue;
             // OMathArgs has no enumerator in the interop assembly.
             var arguments = function.EqArray.E;
             var equationRange = equation.Range;
@@ -40,6 +39,27 @@ internal static class EquationLabelView
             }
         }
         return rows.OrderBy(row => row.NumberRange.Start).ToList().AsReadOnly();
+    }
+
+    private static Word.OMathFunction? FindEquationArray(Word.OMath equation)
+    {
+        Word.OMathFunction? array = null;
+        foreach (Word.OMathFunction function in equation.Functions)
+        {
+            var type = function.Type;
+            if (type == Word.WdOMathFunctionType.wdOMathFunctionText && ContainsOnlyShapeAnchors(function.Range)) continue;
+            if (type != Word.WdOMathFunctionType.wdOMathFunctionEqArray || array is not null) return null;
+            array = function;
+        }
+        return array;
+    }
+
+    private static bool ContainsOnlyShapeAnchors(Word.Range range)
+    {
+        if (range.Text is not null) return false;
+        // Each shape anchor occupies one document position.
+        var length = range.End - range.Start;
+        return length > 0 && range.ShapeRange.Count == length;
     }
 
     private static NumberedRow? ReadRow(Word.OMath row, Word.Range equationRange)

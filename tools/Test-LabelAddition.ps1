@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
-Checks adding a label to a converted numbered equation (spec 20261212-label-addition, section 7, A2-A11) with the
-built add-in in a hidden Word.
+Checks adding a label to a converted numbered equation (spec 20261212-label-addition, section 7, A2-A11, and
+spec 20261220-anchor-label-rows, A1-A7 and A9 in the case Anchors) with the built add-in in a hidden Word.
 
 .DESCRIPTION
 Builds documents, converts LaTeX with the add-in's real code (tools/ConversionHarness.ps1), and calls the add-in's
@@ -104,6 +104,46 @@ function Save-AndReopen($doc) {
 
 function Test-Equal($actual, $expected, [string]$what) {
     if ("$actual" -ne "$expected") { $script:failures += "${what}: [$actual], expected [$expected]" }
+}
+
+# The top-level functions of the equation: "type start-end text" each, the text null shown as <null>.
+function Get-Functions($equation) {
+    $parts = @()
+    foreach ($function in $equation.Functions) {
+        $text = $function.Range.Text
+        if ($null -eq $text) { $text = '<null>' }
+        $parts += "$($function.Type) $($function.Range.Start)-$($function.Range.End) [$text]"
+    }
+    return ($parts -join ' | ')
+}
+
+function Get-FunctionTypes($equation) { return ((@($equation.Functions) | ForEach-Object { $_.Type }) -join ',') }
+
+# The rows as "number label start-end", positions relative to the start of the equation's equation array.
+function Format-Rows($rows, $equation) {
+    $array = @($equation.Functions | Where-Object { $_.Type -eq 6 })
+    $origin = if ($array.Count -eq 1) { $array[0].Range.Start } else { 0 }
+    $label = { param($row) if ($null -eq $row.Label) { '-' } else { $row.Label } }
+    return ((@($rows) | ForEach-Object { "$($_.Number) $(& $label $_) $($_.Start - $origin)-$($_.End - $origin)" }) -join ', ')
+}
+
+# Adds a text box reading "box" to the shapes collection, anchored at the range.
+function Add-Box($shapes, $anchor) {
+    $shape = $shapes.AddTextbox(1, 100, 300, 200, 50, $anchor)
+    $shape.TextFrame.TextRange.Text = 'box'
+    return $shape
+}
+
+# Spec 20261220-anchor-label-rows: the text box stays (count, text, anchor in the paragraph).
+function Test-BoxStays($shapes, [int]$count, $paragraph, [string]$what) {
+    Test-Equal $shapes.Count $count "${what}: shapes"
+    foreach ($shape in $shapes) {
+        Test-Equal ($shape.TextFrame.TextRange.Text -replace "`r$", '') 'box' "${what}: text box text"
+        $anchor = $shape.Anchor
+        if ($anchor.Start -lt $paragraph.Start -or $anchor.End -gt $paragraph.End) {
+            $script:failures += "${what}: anchor at $($anchor.Start)-$($anchor.End), outside the paragraph $($paragraph.Start)-$($paragraph.End)"
+        }
+    }
 }
 
 $equation = '\begin{equation} y \end{equation}'
@@ -307,6 +347,106 @@ $cases = [ordered]@{
         $starts = @($rows | ForEach-Object { $_.Start })
         Test-Equal ($starts -join ',') (($starts | Sort-Object) -join ',') 'document order'
         return $doc
+    }
+    # Spec 20261220-anchor-label-rows A1-A7, A9: a shape anchored in the equation's paragraph (issue #6).
+    Anchors = {
+        $layouts = @(
+            @{ Id = 'A1'; Latex = '\begin{equation}x\label{eq:a}\end{equation}'; Anchors = @('Paragraph'); Types = '20,6'; Rows = '1 eq:a' },
+            @{ Id = 'A2'; Latex = '\[ x \tag{A} \]'; Anchors = @('Paragraph'); Types = '20,6'; Rows = "$(Get-Italic 'A') -" },
+            @{ Id = 'A3'; Latex = '\begin{align}a\label{x}\\b\end{align}'; Anchors = @('Paragraph'); Types = '20,6'; Rows = '1 x, 2 -' },
+            @{ Id = 'A4'; Latex = '\begin{equation}x\label{eq:a}\end{equation}'; Anchors = @('Start', 'End'); Types = '20,6,20'; Rows = '1 eq:a' },
+            @{ Id = 'A5'; Latex = '\begin{equation}x\label{eq:a}\end{equation}'; Anchors = @('Start', 'Start'); Types = '20,6'; Rows = '1 eq:a' })
+        foreach ($layout in $layouts) {
+            $id = $layout.Id
+            $doc = New-Document @('intro', $layout.Latex, 'end')
+            try {
+                Convert-Paragraph $doc.Paragraphs.Item(2).Range
+                $equation = $doc.Paragraphs.Item(2).Range.OMaths.Item(1)
+                Test-Equal (Get-FunctionTypes $equation) '6' "${id}: setup: functions before the anchor"
+                $before = Format-Rows (Get-Rows $doc.Content) $equation
+                foreach ($where in $layout.Anchors) {
+                    $math = $doc.Paragraphs.Item(2).Range.OMaths.Item(1).Range
+                    $anchor = $math.Duplicate
+                    switch ($where) {
+                        'Paragraph' { $anchor = $doc.Paragraphs.Item(2).Range }
+                        'Start' { $anchor.SetRange($math.Start, $math.Start) }
+                        'End' { $anchor.SetRange($math.End, $math.End) }
+                    }
+                    $null = Add-Box $doc.Shapes $anchor
+                }
+                $equation = $doc.Paragraphs.Item(2).Range.OMaths.Item(1)
+                Test-Equal (Get-FunctionTypes $equation) $layout.Types "${id}: setup: functions after the anchor ($(Get-Functions $equation))"
+                if ($id -eq 'A5') { Test-Equal ($equation.Functions.Item(1).Range.End - $equation.Functions.Item(1).Range.Start) 2 "${id}: setup: positions of the anchors' function" }
+                $rows = Get-Rows $doc.Content
+                Test-Equal ((@($rows) | ForEach-Object { "$($_.Number) $(if ($null -eq $_.Label) { '-' } else { $_.Label })" }) -join ', ') $layout.Rows "${id}: rows of the document"
+                Test-Equal (Format-Rows $rows $equation) $before "${id}: the same rows"
+                Test-Equal (Format-Rows (Get-Rows $equation.Range) $equation) $before "${id}: the same rows on the equation's range"
+                foreach ($row in $rows) {
+                    $range = Get-RowValue $row.Row 'EquationRange'
+                    Test-Equal "$($range.Start)-$($range.End)" "$($equation.Range.Start)-$($equation.Range.End)" "${id}: equation range"
+                }
+            }
+            catch { $script:failures += "${id}: HARNESS ERROR: $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))" }
+            finally { $doc.Close([ref]0) }
+        }
+
+        # A6: a label added to an anchored equation.
+        $doc = New-Document @('intro', '\begin{equation}x\end{equation}', 'end')
+        try {
+            Convert-Paragraph $doc.Paragraphs.Item(2).Range
+            $null = Add-Box $doc.Shapes $doc.Paragraphs.Item(2).Range
+            $equation = $doc.Paragraphs.Item(2).Range.OMaths.Item(1)
+            Test-Equal (Get-FunctionTypes $equation) '20,6' 'A6: setup: functions'
+            $rows = Get-Rows $doc.Content
+            Test-Equal $rows.Count 1 'A6: rows'
+            if ($rows.Count -eq 1) {
+                Test-Equal (Add-Label $rows[0] 'eq:n') $null 'A6: AddLabel result'
+                $bookmark = Get-Bookmark $doc 'CEq_eq_cn'
+                $field = $doc.Paragraphs.Item(2).Range.Fields.Item(1)
+                if ($null -eq $bookmark) { $script:failures += 'A6: bookmark CEq_eq_cn missing' }
+                else { Test-Equal "$($bookmark.Range.Start)-$($bookmark.Range.End)" (Get-FieldExtent $field) 'A6: bookmark range' }
+                $doc.Paragraphs.Item(3).Range.InsertBefore('\eqref{eq:n} ')
+                Convert-Text $doc.Paragraphs.Item(3).Range '\eqref{eq:n}'
+                Test-Equal (Format-StoryText $doc.Paragraphs.Item(3).Range.Text) "(1) end$mark" 'A6: reference'
+                Test-BoxStays $doc.Shapes 1 $doc.Paragraphs.Item(2).Range 'A6'
+                Test-Equal ((Get-Rows $doc.Content) | ForEach-Object { $_.Label }) 'eq:n' 'A6: label after'
+            }
+        }
+        catch { $script:failures += "A6: HARNESS ERROR: $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))" }
+        finally { $doc.Close([ref]0) }
+
+        # A7: a letter typed into the math zone is part of the equation: not listed.
+        $doc = New-Document @('intro', '\begin{equation}x\label{eq:a}\end{equation}', 'end')
+        try {
+            Convert-Paragraph $doc.Paragraphs.Item(2).Range
+            $math = $doc.Paragraphs.Item(2).Range.OMaths.Item(1).Range
+            $start = $math.Duplicate
+            $start.SetRange($math.Start, $math.Start)
+            $start.InsertBefore('q')
+            $equation = $doc.Paragraphs.Item(2).Range.OMaths.Item(1)
+            Test-Equal (Get-FunctionTypes $equation) '20,6' "A7: setup: functions ($(Get-Functions $equation))"
+            # Word makes the letter math italic (U+1D45E).
+            Test-Equal $equation.Functions.Item(1).Range.Text ([char]::ConvertFromUtf32(0x1D45E)) 'A7: setup: text of the first function'
+            Test-Equal (Get-Rows $doc.Content).Count 0 'A7: rows'
+        }
+        catch { $script:failures += "A7: HARNESS ERROR: $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))" }
+        finally { $doc.Close([ref]0) }
+
+        # A9: the same in the primary header.
+        $doc = New-Document @('Body text.')
+        try {
+            $header = $doc.Sections.Item(1).Headers.Item(1)
+            $header.Range.Text = "intro`r\[ x \tag{H} \]`rend"
+            Convert-Paragraph $header.Range.Paragraphs.Item(2).Range
+            $null = Add-Box $header.Shapes $header.Range.Paragraphs.Item(2).Range
+            $equation = $header.Range.Paragraphs.Item(2).Range.OMaths.Item(1)
+            Test-Equal (Get-FunctionTypes $equation) '20,6' "A9: setup: functions ($(Get-Functions $equation))"
+            $rows = Get-Rows $header.Range
+            Test-Equal ((@($rows) | ForEach-Object { "$($_.Number) $(if ($null -eq $_.Label) { '-' } else { $_.Label })" }) -join ', ') "$(Get-Italic 'H') -" 'A9: rows'
+        }
+        catch { $script:failures += "A9: HARNESS ERROR: $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))" }
+        finally { $doc.Close([ref]0) }
+        return $null
     }
 }
 
