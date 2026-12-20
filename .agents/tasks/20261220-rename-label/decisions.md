@@ -1,0 +1,7 @@
+- [Codex] Shared the add and rename dialog class to preserve consistent behavior.
+- [Codex] Widened the Labels window and sized the rename dialog to its prompt for readability.
+- [Codex] Shared story traversal and exact reference recognition with `EquationFields`.
+- [Codex] Retained each row’s enclosing equation range and compared per-story revision positions against target ranges to avoid expensive per-field revision queries.
+- [Codex] Retained existing exception logging without adding diagnostic calls.
+- [Claude] References are recognized by an ordinal match of the whole code with ReferenceCode(old), as 3.1 states; a case-variant code is an other field.
+- [Claude] USAGE.ja.md uses full-width parentheses in the added paragraph, as the rest of the file does (the spec text had half-width ones).

@@ -183,13 +183,14 @@ internal static class EquationLabelView
     {
         var trackedChanges = false;
         var otherFields = false;
+        var targetCode = EquationFields.ReferenceCode(oldName);
         foreach (var story in EquationFields.Stories(document))
         {
             var firstTarget = targets.Count;
             foreach (Word.Field field in story.Fields)
             {
                 var code = field.Code.Text ?? "";
-                if (field.Type == Word.WdFieldType.wdFieldRef && EquationFields.ReferenceLabel(code) == row.Label)
+                if (field.Type == Word.WdFieldType.wdFieldRef && code == targetCode)
                     targets.Add(field);
                 else if (EquationFieldCodes.MentionsBookmark(code, oldName))
                     otherFields = true;

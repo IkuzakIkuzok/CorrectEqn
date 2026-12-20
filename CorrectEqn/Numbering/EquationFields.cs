@@ -51,7 +51,7 @@ internal static class EquationFields
 
     internal static string ReferenceCode(string bookmarkName) => ReferenceCodeStart + bookmarkName + ReferenceCodeEnd;
 
-    internal static string ReferenceLabel(string code)
+    private static string ReferenceLabel(string code)
     {
         if (code.Length <= ReferenceCodeStart.Length + ReferenceCodeEnd.Length
             || !code.StartsWith(ReferenceCodeStart, StringComparison.Ordinal)
