@@ -170,6 +170,38 @@ Checked through the object model (`Bookmarks`, `Fields`, `Range.InsertXML`) in a
 | `Range.Font = …` on a collapsed range | Fails with E_INVALIDARG ("value does not fall within the expected range") | Keep formatting by replacing text with a placeholder character instead of copying fonts | 2026-12-11, 20261211-equation-references |
 | `Fields.Add(range, wdFieldEmpty, "REF x \h", false)` | Code becomes ` REF x \h ` (Word adds one space on each side) | Pass the code without the outer spaces | 2026-12-11, 20261211-equation-references |
 
+## Renaming the references to a label
+
+Measured with `tools/Measure-ReferenceUpdate.ps1` (Release, hidden Word, 2026-12-20, task 20261220-reference-cost).
+The timed code runs inside Word through the test automation entry. Each document holds two numbered equations
+(`eq:target`, `eq:other`) and N references to each, so 2N+2 fields: all in the main text (one per paragraph), or
+spread over the main text, ten footnotes, ten comments, the primary header and a text box. The rename adds the new
+bookmark on the old one's range, scans every story (`StoryRanges` and `NextStoryRange`, every field's `Code.Text`),
+rewrites the matching codes, updates them, deletes the old bookmark, all in one `UndoRecord` custom record.
+"Each" calls `Field.Update()` after each rewrite; "story" rewrites all codes and then calls `Fields.Update()` once per
+story that holds one. Times are milliseconds or seconds of the whole rename unless noted.
+
+| Layout | N | Scan | Each: rewrite + update | Story: rewrite, then `Fields.Update` | Tracked (as each) | Undo (each) |
+|---|---|---|---|---|---|---|
+| main | 100 | 27 ms | 1.8 s (18 ms a field) | 0.2 s + 0.5 s | 2.0 s | 11 ms |
+| main | 1000 | 1.4 s | 111 s (111 ms a field) | 31 s + 80 s | 97 s | 85 ms |
+| main | 3000 | 12 s | 528 s (176 ms a field) | not measured | not measured | 0.2 s |
+| spread | 100 | 21 ms | 4.8 s | 0.2 s + 0.8 s (5 stories) | 18 s | 0.13 s |
+| spread | 1000 | 0.65 s | 62 s | 6.0 s + 23.5 s (5 stories) | 1762 s (29 min) | 0.48 s |
+
+Building the documents (not part of a rename: `Fields.Add` and `Field.Update` per reference, at the end of a story)
+took 7 s for N = 100, 286 s for 1000 and 1939 s for 3000 in the main text.
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| Enumerating `Range.Fields` of a story and reading each `Code.Text` | Time grows faster than the number of fields in the story (main text: 27 ms for 202 fields, 1.4 s for 2002, 12 s for 6002); the same fields spread over several stories scan faster (0.65 s for 2002) | A full scan is cheap below about a thousand fields; it is the per-field rewrite that dominates | 2026-12-20, 20261220-reference-cost |
+| `Field.Code.Text = …` then `Field.Update()` for each of N REF fields in one story | The cost per field grows with N (18 ms at 100, 111 ms at 1000, 176 ms at 3000) | Renaming a label with a thousand references takes minutes | 2026-12-20, 20261220-reference-cost |
+| Rewriting all codes first, then `Fields.Update()` once per story | Faster than updating each field in the spread layout (30 s against 62 s for 1000); about the same in the main text (111 s against 111 s), since it also updates every other field of the story | Prefer it when the references are spread; it updates unrelated fields too | 2026-12-20, 20261220-reference-cost |
+| `Field.Code.Text = …` with Track Changes on (main text) | The code keeps the old text as a tracked deletion: `Code.Text` reads `" REF CEq_new \h \* CHARFORMAT  REF CEq_old \h \* CHARFORMAT "`, the result reads both results (`11`), and each field gets several revisions (60 revisions for 10 fields) | With Track Changes on, a rewritten reference no longer matches CorrectEqn's exact field form until the revisions are accepted: refuse, or write fields another way, when tracking | 2026-12-20, 20261220-reference-cost |
+| The same in the spread layout | Only some of the rewritten references read as the new form afterwards (42 of 100, 435 of 1000); the rename of 1000 took 29 minutes | As above; the tracked path is also by far the slowest | 2026-12-20, 20261220-reference-cost |
+| `Document.Undo(1)` after a rename in one `UndoRecord` custom record | Restores the old codes, results and bookmark in one step, within 2 s in every case measured | One undo step for a rename is practical | 2026-12-20, 20261220-reference-cost |
+| `Bookmarks.Add(newName, oldBookmark.Range)`, then deleting the old bookmark | Both take about 1 ms; the new bookmark holds the same text (`1`) | Renaming the bookmark itself costs nothing | 2026-12-20, 20261220-reference-cost |
+
 ## Shapes and their anchors
 
 Checked through the object model in a separate Word instance, with a text box (`wp:anchor` in `mc:AlternateContent`,

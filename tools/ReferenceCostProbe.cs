@@ -141,6 +141,13 @@ namespace CorrectEqnProbe
                 string resultAfter = renamed.Count > 0 ? renamed[0].Result.Text : "";
                 phases.Add(string.Format(CultureInfo.InvariantCulture, "check={0}/{1} result '{2}'->'{3}' bookmark '{4}'->'{5}'",
                     renamed.Count, found.Count, resultBefore, resultAfter, before, document.Bookmarks[to].Range.Text));
+                if (found.Count > 0 && renamed.Count == 0)
+                {
+                    // Report what a rewritten field reads as, e.g. with tracked changes in its code.
+                    var first = found[0];
+                    phases.Add(string.Format(CultureInfo.InvariantCulture, "firstCode='{0}' firstResult='{1}' revisions={2}",
+                        first.Code.Text, first.Result.Text, document.Revisions.Count));
+                }
             }
             finally
             {
