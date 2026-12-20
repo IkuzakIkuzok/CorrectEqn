@@ -267,8 +267,12 @@ function New-ReferenceDocument([scriptblock]$beforeReference = {}, [scriptblock]
 
 # Renames eq:a to eq:c and expects the message, with the document unchanged.
 function Test-Refused($doc, [string]$expected, [string]$label = 'eq:c') {
+    # Read once first: the text of a field whose code was set with Track Changes on (W5) changes from its result to
+    # its codes when the document is first read after that (2026-12-20), without the add-in.
+    $null = Get-Snapshot $doc
     Show-Setup $doc
     $before = Get-Snapshot $doc
+    if ((Get-Snapshot $doc) -ne $before) { throw 'Setup: two snapshots in a row differ.' }
     $row = Get-RowWithLabel $doc.Paragraphs.Item(1).Range 'eq:a'
     Test-Equal (Rename-Label $row $label) $expected "RenameLabel [$label]"
     Test-Snapshot (Get-Snapshot $doc) $before "unchanged after [$label]"
