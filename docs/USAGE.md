@@ -61,7 +61,9 @@ To write LaTeX with help for braces, press **Insert → LaTeX → LaTeX Editor**
 **Ctrl+Enter** (or **Insert**). It is inserted as **Paste LaTeX** inserts the clipboard's text: at the cursor or in
 place of the selected text, with the same rules and checks. When it cannot be inserted, the editor stays open
 with your text. Typing `{` also types the closing `}` (around the selected text, if any), except for an escaped
-brace such as `\{`; typing `}` right before a `}` moves past it, and Backspace between `{` and `}` deletes both.
+brace such as `\{`; typing `(` or `[` with text selected puts it between `(` and `)` or `[` and `]` (without a
+selection, only the character is typed, and an escaped `\(` or `\[` does not wrap); typing `}` right before a `}`
+moves past it, and Backspace between `{` and `}` deletes both.
 Typing the `}` that closes `\begin{…}` also types the matching `\end{…}` after the cursor, unless the text
 already has an `\end` for it.
 **Tab** inserts two spaces at the cursor, or indents every selected line by two spaces, and **Shift+Tab** removes one

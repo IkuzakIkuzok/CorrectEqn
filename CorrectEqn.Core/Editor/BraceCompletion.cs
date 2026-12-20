@@ -30,9 +30,16 @@ public static class BraceCompletion
         if (selectionLength < 0 || selectionLength > text.Length - selectionStart)
             throw new ArgumentOutOfRangeException(nameof(selectionLength));
 
-        if (key == '{' && !IsEscaped(text, selectionStart))
+        var closing = key switch
         {
-            var replacement = "{" + text.Substring(selectionStart, selectionLength) + "}";
+            '{' => "}",
+            '(' when selectionLength > 0 => ")",
+            '[' when selectionLength > 0 => "]",
+            _ => null
+        };
+        if (closing != null && !IsEscaped(text, selectionStart))
+        {
+            var replacement = key + text.Substring(selectionStart, selectionLength) + closing;
             return new BraceEdit(selectionStart, selectionLength, replacement, selectionStart + 1, selectionLength);
         }
         if (selectionLength != 0) return null;

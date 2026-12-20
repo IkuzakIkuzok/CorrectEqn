@@ -350,7 +350,7 @@ internal static class LatexEditorCommand
         protected override void OnKeyPress(KeyPressEventArgs e)
         {
             base.OnKeyPress(e);
-            if (e.Handled || this.ReadOnly || e.KeyChar is not ('{' or '}' or '\b')) return;
+            if (e.Handled || this.ReadOnly || e.KeyChar is not ('{' or '}' or '(' or '[' or '\b')) return;
             e.Handled = TryApplyEdit(BraceCompletion.Apply(this.Text, this.SelectionStart, this.SelectionLength, e.KeyChar));
         }
 
