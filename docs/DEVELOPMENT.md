@@ -144,6 +144,7 @@ that does not expect them fails.
 powershell -ExecutionPolicy Bypass -File tools/Test-StoryConversions.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-TrackedRevisions.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-LabelAddition.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/Test-LabelRename.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-SidesetDialog.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-CaretShapeAnchors.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-PasteLatex.ps1 -Configuration Release
@@ -327,6 +328,7 @@ project root.
 | `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
 | `tools/Test-TrackedRevisions.ps1` | Checks conversions with tracked changes across markup views (see Story conversion checks) |
 | `tools/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |
+| `tools/Test-LabelRename.ps1` | Checks renaming labels from the Labels window (see Story conversion checks) |
 | `tools/Test-SidesetDialog.ps1` | Checks the sideset approximation dialog (see Story conversion checks) |
 | `tools/Test-PasteLatex.ps1` | Checks pasting LaTeX at the cursor or over a selection (see Story conversion checks) |
 | `tools/Test-CaretShapeAnchors.ps1` | Checks conversions next to text box anchors (see Story conversion checks) |
