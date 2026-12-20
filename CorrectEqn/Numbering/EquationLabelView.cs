@@ -12,11 +12,12 @@ using Word = Microsoft.Office.Interop.Word;
 
 namespace CorrectEqn.Numbering;
 
-internal sealed class NumberedRow(string number, string? label, Word.Range numberRange)
+internal sealed class NumberedRow(string number, string? label, Word.Range numberRange, Word.Range equationRange)
 {
     internal string Number { get; } = number;
     internal string? Label { get; } = label;
     internal Word.Range NumberRange { get; } = numberRange;
+    internal Word.Range EquationRange { get; } = equationRange;
     public override string ToString() => $"({this.Number})  {this.Label ?? UiStrings.Current.NoLabel}";
 }
 
@@ -32,15 +33,16 @@ internal static class EquationLabelView
             if (function.Type != Word.WdOMathFunctionType.wdOMathFunctionEqArray) continue;
             // OMathArgs has no enumerator in the interop assembly.
             var arguments = function.EqArray.E;
+            var equationRange = equation.Range;
             for (var index = 1; index <= arguments.Count; index++)
             {
-                if (ReadRow(arguments.Item(index)) is { } row) rows.Add(row);
+                if (ReadRow(arguments.Item(index), equationRange) is { } row) rows.Add(row);
             }
         }
         return rows.OrderBy(row => row.NumberRange.Start).ToList().AsReadOnly();
     }
 
-    private static NumberedRow? ReadRow(Word.OMath row)
+    private static NumberedRow? ReadRow(Word.OMath row, Word.Range equationRange)
     {
         var rowRange = row.Range;
         var number = RangeAfterLastHash(rowRange);
@@ -48,7 +50,7 @@ internal static class EquationLabelView
         if (OverlapsMathObject(row, number)) return null;
         if (!TryNarrowNumber(number)) return null;
         var label = FindLabel(rowRange);
-        return new NumberedRow(number.Text, label, number);
+        return new NumberedRow(number.Text, label, number, equationRange);
     }
 
     private static Word.Range? RangeAfterLastHash(Word.Range rowRange)
@@ -142,6 +144,88 @@ internal static class EquationLabelView
         return null;
     }
 
+    internal static string? RenameLabel(Word.Application application, NumberedRow row, string label)
+    {
+        if (string.Equals(label, row.Label, StringComparison.Ordinal)) return null;
+        var strings = UiStrings.Current;
+        if (label.Length == 0) return strings.EmptyLabel;
+        if (!EquationLabels.IsReferable(label)) return string.Format(strings.LabelNotReferable, label);
+        if (!EquationLabels.TryGetBookmarkName(label, out var name)) return string.Format(strings.LabelTooLong, label);
+        var document = row.NumberRange.Document;
+        var bookmarks = document.Bookmarks;
+        if (bookmarks.Exists(name)) return string.Format(strings.LabelAlreadyUsed, label);
+        if (document.TrackRevisions) return strings.RenameWhileTracking;
+
+        // ReadRows obtained the label from a valid bookmark name.
+        EquationLabels.TryGetBookmarkName(row.Label!, out var oldName);
+        var targets = new List<Word.Field>();
+        var refusal = FindRenameTargets(document, row, oldName!, targets);
+        if (refusal is not null) return refusal;
+
+        var code = EquationFields.ReferenceCode(name);
+        var undo = application.UndoRecord;
+        undo.StartCustomRecord(strings.RenameUndoEntry);
+        try
+        {
+            bookmarks.Add(name, bookmarks[oldName].Range);
+            // The result already shows the right number. Updating the field here is expensive.
+            foreach (var field in targets) field.Code.Text = code;
+            bookmarks[oldName].Delete();
+        }
+        finally
+        {
+            undo.EndCustomRecord();
+        }
+        return null;
+    }
+
+    private static string? FindRenameTargets(Word.Document document, NumberedRow row, string oldName, List<Word.Field> targets)
+    {
+        var trackedChanges = false;
+        var otherFields = false;
+        foreach (var story in EquationFields.Stories(document))
+        {
+            var firstTarget = targets.Count;
+            foreach (Word.Field field in story.Fields)
+            {
+                var code = field.Code.Text ?? "";
+                if (field.Type == Word.WdFieldType.wdFieldRef && EquationFields.ReferenceLabel(code) == row.Label)
+                    targets.Add(field);
+                else if (EquationFieldCodes.MentionsBookmark(code, oldName))
+                    otherFields = true;
+            }
+
+            trackedChanges |= HasTrackedChanges(story, row.EquationRange, targets, firstTarget);
+        }
+        if (trackedChanges) return string.Format(UiStrings.Current.RenameTrackedChanges, row.Label);
+        return otherFields ? string.Format(UiStrings.Current.RenameOtherFields, row.Label, oldName) : null;
+    }
+
+    private static bool HasTrackedChanges(Word.Range story, Word.Range equation, List<Word.Field> targets, int firstTarget)
+    {
+        var containsEquation = equation.InStory(story);
+        if (!containsEquation && firstTarget == targets.Count) return false;
+        var revisions = story.Revisions;
+        if (revisions.Count == 0) return false;
+
+        // Positions are local to a story. Reading Revisions on every field range is prohibitively slow.
+        var spans = new List<(int Start, int End)>();
+        foreach (Word.Revision revision in revisions)
+        {
+            var range = revision.Range;
+            spans.Add((range.Start, range.End));
+        }
+        bool Overlaps(int start, int end) => spans.Any(span => span.Start < end && span.End > start);
+
+        if (containsEquation && Overlaps(equation.Start, equation.End)) return true;
+        for (var i = firstTarget; i < targets.Count; i++)
+        {
+            var field = targets[i];
+            if (Overlaps(field.Code.Start - 1, field.Result.End + 1)) return true;
+        }
+        return false;
+    }
+
     internal static void Show(Word.Application application)
     {
         try
@@ -180,7 +264,7 @@ internal static class EquationLabelView
 
         internal LabelsWindow(Word.Application application, IEnumerable<NumberedRow> rows)
         {
-            SetUpDialog(this, UiStrings.Current.LabelsWindowTitle, new Size(540, 220));
+            SetUpDialog(this, UiStrings.Current.LabelsWindowTitle, new Size(600, 220));
 
             this.list = new ListBox
             {
@@ -197,24 +281,28 @@ internal static class EquationLabelView
             var copyEqref = new Button { Text = UiStrings.Current.CopyEqref, AutoSize = true };
             var copyRef = new Button { Text = UiStrings.Current.CopyRef, AutoSize = true };
             var add = new Button { Text = UiStrings.Current.AddLabelButton, AutoSize = true };
+            var rename = new Button { Text = UiStrings.Current.RenameLabelButton, AutoSize = true };
             var close = new Button { Text = UiStrings.Current.Close, AutoSize = true, DialogResult = DialogResult.Cancel };
             copyEqref.Click += (_, _) => Copy(EquationReferenceStyle.Parenthesized);
             copyRef.Click += (_, _) => Copy(EquationReferenceStyle.Number);
-            add.Click += (_, _) =>
+            add.Click += EditLabel;
+            rename.Click += EditLabel;
+            void EditLabel(object? sender, EventArgs e)
             {
-                if (this.list.SelectedItem is not NumberedRow row || row.Label is not null) return;
-                using var dialog = new AddLabelDialog(application, row);
+                if (this.list.SelectedItem is not NumberedRow row) return;
+                using var dialog = new LabelDialog(application, row);
                 if (dialog.ShowDialog(this) != DialogResult.OK) return;
                 var index = this.list.SelectedIndex;
-                this.list.Items[index] = new NumberedRow(row.Number, dialog.Label, row.NumberRange);
+                this.list.Items[index] = new NumberedRow(row.Number, dialog.Label, row.NumberRange, row.EquationRange);
                 this.list.SelectedIndex = index;
                 UpdateButtons();
-            };
+                if (row.Label is not null) this.list.Focus();
+            }
             this.list.SelectedIndexChanged += (_, _) => UpdateButtons();
             void UpdateButtons()
             {
                 var row = this.list.SelectedItem as NumberedRow;
-                copyEqref.Enabled = copyRef.Enabled = row?.Label is not null;
+                copyEqref.Enabled = copyRef.Enabled = rename.Enabled = row?.Label is not null;
                 add.Enabled = row is not null && row.Label is null;
                 this.AcceptButton = add.Enabled ? add : copyEqref;
             }
@@ -222,7 +310,7 @@ internal static class EquationLabelView
             this.CancelButton = close;
 
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = false };
-            buttons.Controls.AddRange([copyEqref, copyRef, add, close]);
+            buttons.Controls.AddRange([copyEqref, copyRef, add, rename, close]);
             var layout = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill, Padding = new Padding(10), ColumnCount = 1, RowCount = 2,
@@ -252,14 +340,21 @@ internal static class EquationLabelView
         }
     }
 
-    private sealed class AddLabelDialog : Form
+    private sealed class LabelDialog : Form
     {
         private readonly TextBox entry = new() { Dock = DockStyle.Fill };
         internal string Label => this.entry.Text;
 
-        internal AddLabelDialog(Word.Application application, NumberedRow row)
+        internal LabelDialog(Word.Application application, NumberedRow row)
         {
-            SetUpDialog(this, UiStrings.Current.AddLabelTitle, new Size(360, 135)); // two prompt lines
+            var strings = UiStrings.Current;
+            var rename = row.Label is not null;
+            var title = rename ? strings.RenameLabelTitle : strings.AddLabelTitle;
+            var promptText = rename ? string.Format(strings.RenameLabelPrompt, row.Number, row.Label)
+                : string.Format(strings.AddLabelPrompt, row.Number);
+            var width = rename ? Math.Max(360, TextRenderer.MeasureText(promptText, SystemFonts.MessageBoxFont,
+                Size.Empty, TextFormatFlags.NoPrefix).Width + 32) : 360;
+            SetUpDialog(this, title, new Size(width, 135)); // two prompt lines
             var ok = new Button { Text = UiStrings.Current.Ok, AutoSize = true };
             var cancel = new Button { Text = UiStrings.Current.Cancel, AutoSize = true, DialogResult = DialogResult.Cancel };
             ok.Click += (_, _) =>
@@ -267,7 +362,7 @@ internal static class EquationLabelView
                 string? message;
                 try
                 {
-                    message = AddLabel(application, row, this.Label);
+                    message = rename ? RenameWithWaitCursor(application, row) : AddLabel(application, row, this.Label);
                 }
                 catch (Exception exception)
                 {
@@ -293,7 +388,7 @@ internal static class EquationLabelView
             // while the native edit control falls back to a font that has them, as the window's list box does.
             var prompt = new TextBox
             {
-                Text = string.Format(UiStrings.Current.AddLabelPrompt, row.Number).Replace("\n", Environment.NewLine),
+                Text = promptText.Replace("\n", Environment.NewLine),
                 Multiline = true, ReadOnly = true, BorderStyle = BorderStyle.None, TabStop = false,
                 BackColor = this.BackColor, Dock = DockStyle.Fill, Height = (this.Font.Height * 2) + 4,
             };
@@ -302,6 +397,27 @@ internal static class EquationLabelView
             layout.Controls.Add(buttons, 0, 2);
             this.Controls.Add(layout);
             this.ActiveControl = this.entry;
+            if (rename)
+            {
+                this.entry.Text = row.Label;
+                this.entry.SelectAll();
+            }
+        }
+
+        private string? RenameWithWaitCursor(Word.Application application, NumberedRow row)
+        {
+            var cursor = Cursor.Current;
+            try
+            {
+                this.UseWaitCursor = true;
+                Cursor.Current = Cursors.WaitCursor;
+                return RenameLabel(application, row, this.Label);
+            }
+            finally
+            {
+                this.UseWaitCursor = false;
+                Cursor.Current = cursor;
+            }
         }
     }
 }

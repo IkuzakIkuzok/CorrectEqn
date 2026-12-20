@@ -30,15 +30,17 @@ internal static class EquationFields
 
     internal static IEnumerable<(Word.Field Field, string Label)> References(Word.Document document)
     {
+        foreach (var story in Stories(document))
+            foreach (Word.Field field in story.Fields)
+                if (field.Type == Word.WdFieldType.wdFieldRef && ReferenceLabel(field.Code.Text) is { } label)
+                    yield return (field, label);
+    }
+
+    internal static IEnumerable<Word.Range> Stories(Word.Document document)
+    {
         foreach (Word.Range first in document.StoryRanges)
-        {
             for (var story = first; story is not null; story = story.NextStoryRange)
-            {
-                foreach (Word.Field field in story.Fields)
-                    if (field.Type == Word.WdFieldType.wdFieldRef && ReferenceLabel(field.Code.Text) is { } label)
-                        yield return (field, label);
-            }
-        }
+                yield return story;
     }
 
     internal static bool IsEquationSequence(Word.Field field) =>
@@ -49,7 +51,7 @@ internal static class EquationFields
 
     internal static string ReferenceCode(string bookmarkName) => ReferenceCodeStart + bookmarkName + ReferenceCodeEnd;
 
-    private static string ReferenceLabel(string code)
+    internal static string ReferenceLabel(string code)
     {
         if (code.Length <= ReferenceCodeStart.Length + ReferenceCodeEnd.Length
             || !code.StartsWith(ReferenceCodeStart, StringComparison.Ordinal)

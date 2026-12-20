@@ -74,6 +74,13 @@ internal abstract class UiStrings
     internal abstract string AddLabelButton { get; }
     internal abstract string AddLabelTitle { get; }
     internal abstract string AddLabelPrompt { get; }
+    internal abstract string RenameLabelButton { get; }
+    internal abstract string RenameLabelTitle { get; }
+    internal abstract string RenameLabelPrompt { get; }
+    internal abstract string RenameUndoEntry { get; }
+    internal abstract string RenameWhileTracking { get; }
+    internal abstract string RenameTrackedChanges { get; }
+    internal abstract string RenameOtherFields { get; }
     internal abstract string Ok { get; }
     internal abstract string Cancel { get; }
     internal abstract string LabelUndoEntry { get; }
@@ -152,6 +159,13 @@ internal abstract class UiStrings
         internal override string AddLabelButton => "ラベルを付ける...";
         internal override string AddLabelTitle => "CorrectEqn - ラベルの追加";
         internal override string AddLabelPrompt => "式({0})にラベルを付けます。\nラベル:";
+        internal override string RenameLabelButton => "ラベルを変更...";
+        internal override string RenameLabelTitle => "CorrectEqn - ラベルの変更";
+        internal override string RenameLabelPrompt => "式({0})のラベル {1} を変更します。\n新しいラベル:";
+        internal override string RenameUndoEntry => "ラベルを変更";
+        internal override string RenameWhileTracking => "変更履歴の記録中は、ラベルを変更できません。";
+        internal override string RenameTrackedChanges => "数式またはその参照に変更履歴があるため、ラベル {0} を変更できません。";
+        internal override string RenameOtherFields => "CorrectEqn の参照ではないフィールドがブックマーク {1} を使っているため、ラベル {0} を変更できません。";
         internal override string Ok => "OK";
         internal override string Cancel => "キャンセル";
         internal override string LabelUndoEntry => "ラベルを付ける";
@@ -208,7 +222,7 @@ internal abstract class UiStrings
         internal override string MacrosLabel => "マクロ定義";
         internal override string MacrosScreenTip => "よく使うコマンドを定義するファイルを開きます";
         internal override string LabelsLabel => "ラベル";
-        internal override string LabelsScreenTip => "カーソル位置の数式のラベルを表示し、ラベルのない番号にラベルを付けます";
+        internal override string LabelsScreenTip => "カーソル位置の数式のラベルを表示し、ラベルを付けたり変更したりします";
         internal override string LabelsWindowTitle => "CorrectEqn";
         internal override string NoEquationAtCursor => "カーソル位置または選択範囲に数式がありません。";
         internal override string NoNumberedEquation => "番号の付いた数式がありません。ラベルは式番号に付けます。";
@@ -274,6 +288,13 @@ internal abstract class UiStrings
         internal override string AddLabelButton => "Add Label...";
         internal override string AddLabelTitle => "CorrectEqn - Add Label";
         internal override string AddLabelPrompt => "Add a label to equation ({0}).\nLabel:";
+        internal override string RenameLabelButton => "Rename Label...";
+        internal override string RenameLabelTitle => "CorrectEqn - Rename Label";
+        internal override string RenameLabelPrompt => "Rename the label {1} of equation ({0}).\nNew label:";
+        internal override string RenameUndoEntry => "Rename Label";
+        internal override string RenameWhileTracking => "Labels cannot be renamed while changes are being tracked.";
+        internal override string RenameTrackedChanges => "Cannot rename the label {0}: the equation or a reference to it has tracked changes.";
+        internal override string RenameOtherFields => "Cannot rename the label {0}: a field that is not a CorrectEqn reference uses the bookmark {1}.";
         internal override string Ok => "OK";
         internal override string Cancel => "Cancel";
         internal override string LabelUndoEntry => "Add Label";
@@ -330,7 +351,7 @@ internal abstract class UiStrings
         internal override string MacrosLabel => "Macros";
         internal override string MacrosScreenTip => "Open the file that defines your frequently used commands";
         internal override string LabelsLabel => "Labels";
-        internal override string LabelsScreenTip => "Shows the labels of the equation at the cursor and adds labels to unlabeled numbers";
+        internal override string LabelsScreenTip => "Shows the labels of the equation at the cursor, and adds or renames labels";
         internal override string LabelsWindowTitle => "CorrectEqn";
         internal override string NoEquationAtCursor => "No equation was found at the cursor or in the selection.";
         internal override string NoNumberedEquation => "The equations have no numbers. Labels are attached to equation numbers.";

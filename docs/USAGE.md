@@ -101,9 +101,17 @@ Place the cursor in a converted equation, or select several equations, and press
 to see each numbered row and its decoded label, such as `(2)  eq:energy`, in document order.
 Rows without a label appear as `(2)  (no label)`. Select one and press **Add Label...** (also Enter or
 double-click) to add a label, using the same rules as `\label`; one undo removes it.
+
+Select a row with a label and press **Rename Label...** to rename the label. The new name follows the same rules
+as `\label`. Every reference in the document (main text, footnotes, endnotes, comments, text boxes, headers and
+footers) is rewritten to the new name, and the numbers shown do not change. One undo reverts the rename. A label
+cannot be renamed while changes are being tracked, when the equation or a reference to it has tracked changes,
+or when a field that is not a CorrectEqn reference (such as one inserted with Word's Cross-reference) uses its
+bookmark. In documents with many references, renaming can take tens of seconds.
+
 Select a labeled row and press **Copy \eqref** (also Enter or double-click) or **Copy \ref** to copy the reference
 and close the window. **Close** or Esc copies nothing.
-Only **Add Label...** changes the document; the selection never changes.
+Only **Add Label...** and **Rename Label...** change the document; the selection never changes.
 A number in parentheses is labeled inside the parentheses, as for `\tag{…}`. For an equation converted
 with `\tag*{(A)}`, `\ref` to the added label therefore shows `A`.
 
