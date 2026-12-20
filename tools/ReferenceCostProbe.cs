@@ -198,6 +198,71 @@ namespace CorrectEqnProbe
             return string.Join("\n", codes.ToArray());
         }
 
+        // Times two ways to find tracked changes over the references to bookmark: one Revisions.Count per story
+        // ("stories"), and one per reference over the field from its begin to its end character ("fields").
+        // Returns "stories=ms (revisions) fields=ms (fields with revisions) of n".
+        public static string RevisionCheck(object documentObject, string bookmark)
+        {
+            var document = (Word.Document)documentObject;
+            var watch = Stopwatch.StartNew();
+            int revisions = 0;
+            foreach (Word.Range first in document.StoryRanges)
+                for (var story = first; story != null; story = story.NextStoryRange)
+                    revisions += story.Revisions.Count;
+            var storiesMs = Ms(watch);
+            int fields = 0;
+            var found = Find(document, Code(bookmark), ref fields);
+            watch = Stopwatch.StartNew();
+            int withRevisions = 0;
+            foreach (var field in found)
+            {
+                var extent = field.Code.Duplicate;
+                extent.SetRange(field.Code.Start - 1, field.Result.End + 1);
+                if (extent.Revisions.Count > 0) withRevisions++;
+            }
+            return string.Format(CultureInfo.InvariantCulture, "stories={0} ms ({1}) fields={2} ms ({3}) of {4}",
+                storiesMs, revisions, Ms(watch), withRevisions, found.Count);
+        }
+
+        // With Track Changes on, types a word at the start of each of the first count paragraphs of the main text, then
+        // times finding the references to bookmark that overlap a revision by comparing positions: the revisions of each
+        // story that holds a reference, then each reference's begin and end. "ms (fields with revisions) of n".
+        public static string RevisionOverlap(object documentObject, string bookmark, int count)
+        {
+            var document = (Word.Document)documentObject;
+            document.TrackRevisions = true;
+            for (int i = 1; i <= count; i++)
+            {
+                var at = document.Paragraphs[2 + 2 * i].Range;
+                at.Collapse(Word.WdCollapseDirection.wdCollapseStart);
+                at.InsertAfter("edit ");
+            }
+            document.TrackRevisions = false;
+            var watch = Stopwatch.StartNew();
+            int withRevisions = 0, total = 0;
+            foreach (Word.Range first in document.StoryRanges)
+                for (var story = first; story != null; story = story.NextStoryRange)
+                {
+                    var spans = new List<int[]>();
+                    foreach (Word.Revision revision in story.Revisions)
+                    {
+                        var range = revision.Range;
+                        spans.Add(new[] { range.Start, range.End });
+                    }
+                    foreach (Word.Field field in story.Fields)
+                    {
+                        if (field.Code.Text != Code(bookmark)) continue;
+                        total++;
+                        if (spans.Count == 0) continue;
+                        int start = field.Code.Start - 1, end = field.Result.End + 1;
+                        foreach (var span in spans)
+                            if (span[0] < end && span[1] > start) { withRevisions++; break; }
+                    }
+                }
+            return string.Format(CultureInfo.InvariantCulture, "{0} ms ({1}) of {2}, {3} revisions in the document",
+                Ms(watch), withRevisions, total, document.Revisions.Count);
+        }
+
         // The scan References() does: every story and its linked stories, every field, its code compared.
         public static string Scan(object documentObject, string bookmark)
         {

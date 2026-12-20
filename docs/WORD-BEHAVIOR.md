@@ -249,6 +249,22 @@ same document after undoing the first.
 | Renaming in a document saved and reopened, against the same document right after `InsertXML` | About the same times in the main text (6.6 s against 6.4 s for 1000, 76 s against 77 s for 3000); the spread case varies between runs (8 s to 36 s for 1000) | Reopening does not make the rename faster or slower; the 111 s of the first run came from documents built field by field in the same session | 2026-12-20, 20261220-reference-cost |
 | Rewriting `Code.Text` in one story as the story holds more fields | 0.8 ms per reference for 100 in the main text, 3.5 ms for 1000, 18 ms for 3000; the scan grows the same way (28 ms, 1.5 s, 12 s) | Both the scan and the rewrite grow faster than the number of fields; thousands of references in one story take a minute or more even without updates | 2026-12-20, 20261220-reference-cost |
 
+### References and equations with tracked changes
+
+`tools/Probe-ReferenceRevisions.ps1` (task 20261220-rename-label) renames eq:target with Track Changes off, as the
+rename would (new bookmark on the old one's range, codes rewritten, old bookmark deleted, one custom undo record), in
+a document whose one reference or equation carries tracked changes; each outcome on a fresh copy, F9 after each.
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| Rewriting `Code.Text` of a reference converted with Track Changes on (not accepted; an insertion and a formatting change "font: +body font, check spelling" over the field) | The code changes and the insertion stays; the formatting change is gone. Accept all: the renamed reference shows `1`. Reject all: the reference goes and the LaTeX `\ref{eq:target}` comes back, with the old label. Saving and reopening keeps the rename; one undo brings back the old code and both revisions | Insertions survive a rewrite; tracked formatting on the code does not | 2026-12-20, 20261220-rename-label |
+| Rewriting `Code.Text` of a reference deleted with Track Changes on | The deletion stays over the field. Accept all removes the reference; reject all restores it with the new code, showing `1` | Deletions survive a rewrite | 2026-12-20, 20261220-rename-label |
+| Rewriting `Code.Text` of a reference made bold with Track Changes on | The tracked bold over the field stays, but the document loses two of its five revisions (those over the code). After reject all the reference is still bold (`CHARFORMAT` takes the untracked bold of the new code) | A rename turns tracked formatting of a reference's code into untracked formatting | 2026-12-20, 20261220-rename-label |
+| A reference whose code was set again with Track Changes on | `Code.Text` reads both codes joined (`" REF CEq_eq_ctarget \h \* CHARFORMAT  REF CEq_eq_ctarget \h \* CHARFORMAT "`), so the exact-code scan does not find it; after the rename it shows 「エラー! 参照元が見つかりません。」, also after accept or reject all | Such a field refers to the bookmark without the exact code: it has to be found by name | 2026-12-20, 20261220-rename-label |
+| Renaming the label of an equation converted with Track Changes on (the reference has no revisions) | The new bookmark is in place and the reference shows `1`; accept all keeps both. Reject all removes the equation and the bookmark, restores `\begin{equation}x\label{eq:target}\end{equation}` with the old label, and the reference shows the error (as it would without the rename) | Renaming works on a tracked equation; rejecting it afterwards gives back the old name | 2026-12-20, 20261220-rename-label |
+| Finding which of 1000 references overlap a revision, no revision in the document | `Revisions.Count` once per story: 88 ms (main) and 768 ms (spread). Once per reference over its extent (`Code.Start - 1` to `Result.End + 1`): 21 s and 43 s | Never ask each field's range for its revisions | 2026-12-20, 20261220-rename-label |
+| The same with ten typed revisions in the main text, by comparing each story's revision positions with each reference's begin and end | 1.7 s (main) and 1.3 s (spread), the scan for the references included | Comparing positions costs about as much as the scan | 2026-12-20, 20261220-rename-label |
+
 ## Shapes and their anchors
 
 Checked through the object model in a separate Word instance, with a text box (`wp:anchor` in `mc:AlternateContent`,

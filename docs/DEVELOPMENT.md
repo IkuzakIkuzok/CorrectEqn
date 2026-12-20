@@ -338,6 +338,7 @@ project root.
 | `tools/Measure-BookmarkNames.ps1` | Times and counts allocations of bookmark-name encoding and decoding for a Core DLL (`-Dll`; run in a fresh process per DLL) |
 | `tools/Measure-ReferenceUpdate.ps1`, `tools/ReferenceCostProbe.cs` | Times scanning, rewriting and updating the references to a label and renaming its bookmark, inside a hidden Word (`EnableTestAutomation` build; Word closed) |
 | `tools/Test-FootnoteReferenceUndo.ps1` | Checks that one undo restores a label rename in footnotes, for references added three ways, fresh and reopened (`EnableTestAutomation` build; Word closed) |
+| `tools/Probe-ReferenceRevisions.ps1` | Shows what renaming a label does to references and equations with tracked changes, and times finding them (`EnableTestAutomation` build; Word closed) |
 | `tools/Compare-ConversionOutputs.ps1` | Converts every test input with two Core DLLs and lists the differences (`-Baseline`, `-Candidate`, `-InputList`) |
 | `tools/New-BracketInputs.ps1` | Writes random and deep bracket inputs for `Compare-ConversionOutputs.ps1 -InputList` |
 | `tools/install.cmd` | Installer shipped in the release zip |
