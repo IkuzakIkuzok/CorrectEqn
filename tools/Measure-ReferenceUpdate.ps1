@@ -4,17 +4,19 @@
 # entry (tools/ReferenceCostProbe.cs), as the add-in's own code would.
 #
 # Each try builds a fresh document with two numbered equations (labels eq:target and eq:other) and -Count references
-# to each, either all in the main text (Layout main) or spread over the main text, ten footnotes, ten comments, the
+# to each (written as WordprocessingML with their results and inserted with InsertXML), either all in the main text (Layout main) or spread over the main text, ten footnotes, ten comments, the
 # primary header and a text box (Layout spread). It then renames eq:target with one of the variants:
 #   each     every rewritten field is updated on its own
 #   story    the codes are rewritten, then Fields.Update runs once per story that holds one
 #   tracked  as each, with Track Changes on
-# and undoes the rename in one step. One line per phase goes to the log as soon as it ends.
+#   none     the codes are rewritten without updating any field (the number a reference shows does not change)
+# and undoes the rename in one step. For none it then renames again and updates every field of every story, to
+# check that the references still show their number. One line per phase goes to the log as soon as it ends.
 param(
     [ValidateSet('Debug', 'Release')][string]$Configuration = 'Release',
     [int[]]$Count = @(0, 100, 1000, 3000),
     [ValidateSet('main', 'spread')][string[]]$Layout = @('main', 'spread'),
-    [ValidateSet('each', 'story', 'tracked')][string[]]$Variant = @('each', 'story', 'tracked'),
+    [ValidateSet('each', 'story', 'tracked', 'none')][string[]]$Variant = @('each', 'story', 'tracked', 'none'),
     [string]$Log,
     # Larger counts of a layout and variant are skipped once one of its phases takes longer than this.
     [double]$StopAfterSeconds = 120
@@ -72,13 +74,20 @@ try {
                     Write-Line "$label scan $($parts[0]) ms, found $($parts[1]) of $($parts[2]) fields"
                     if ([double]$parts[0] / 1000 -gt $StopAfterSeconds) { $slow = $true }
 
-                    $mode = if ($variantName -eq 'story') { 'story' } else { 'each' }
+                    $mode = if ($variantName -eq 'story' -or $variantName -eq 'none') { $variantName } else { 'each' }
                     $result = Invoke-Probe 'Rename' @($doc, $target, $renamed, $mode, ($variantName -eq 'tracked'))
                     Write-Line "$label rename $result"
                     if ($result -match 'total=(\d+)' -and [double]$Matches[1] / 1000 -gt $StopAfterSeconds) { $slow = $true }
 
-                    $parts = (Invoke-Probe 'Undo' @($doc, $target)) -split '\|'
-                    Write-Line "$label undo $($parts[0]) ms, references back $($parts[1]), old bookmark $($parts[2])"
+                    $parts = (Invoke-Probe 'Undo' @($doc, $target, $renamed)) -split '\|'
+                    $left = if ($parts[3]) { ", still renamed in story types $($parts[3])" } else { '' }
+                    Write-Line "$label undo $($parts[0]) ms, references back $($parts[1]), old bookmark $($parts[2])$left"
+                    if ($variantName -eq 'none') {
+                        $result = Invoke-Probe 'Rename' @($doc, $target, $renamed, 'none', $false)
+                        Write-Line "$label rename again $result"
+                        $parts = (Invoke-Probe 'UpdateAndCheck' @($doc, $renamed)) -split '\|'
+                        Write-Line "$label full update $($parts[0]) ms, $($parts[1]) references show $($parts[2])"
+                    }
                 }
                 catch {
                     $exception = if ($_.Exception.InnerException) { $_.Exception.InnerException } else { $_.Exception }

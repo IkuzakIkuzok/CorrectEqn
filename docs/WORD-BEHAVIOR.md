@@ -202,6 +202,28 @@ took 7 s for N = 100, 286 s for 1000 and 1939 s for 3000 in the main text.
 | `Document.Undo(1)` after a rename in one `UndoRecord` custom record | Restores the old codes, results and bookmark in one step, within 2 s in every case measured | One undo step for a rename is practical | 2026-12-20, 20261220-reference-cost |
 | `Bookmarks.Add(newName, oldBookmark.Range)`, then deleting the old bookmark | Both take about 1 ms; the new bookmark holds the same text (`1`) | Renaming the bookmark itself costs nothing | 2026-12-20, 20261220-reference-cost |
 
+### Rewriting the codes without updating the fields
+
+A second run (same day) built the documents differently: the references are written as WordprocessingML with their
+results in place and inserted with one `InsertXML` per story (0.15 s for 202 fields, 2.7 s for 6002, against 7 s
+and 32 minutes with `Fields.Add`). "None" sets `Code.Text` only and updates no field; the label's number does not
+change, so the shown results stay right.
+
+| Layout | N | Scan | None: rewrite only | None: whole rename | Each, same kind of document | Full update afterwards (all stories) |
+|---|---|---|---|---|---|---|
+| main | 100 | 28 ms | 0.08 s | 0.16 s | 1.4 s | 0.6 s |
+| main | 1000 | 1.6 s | 4.0 s | 7.1 s | 25 s | 28 s |
+| main | 3000 | 12 s | 53 s | 77 s | not measured | 180 s |
+| spread | 100 | 74 ms | 0.9 s | 1.0 s | 4.9 s | 1.5 s |
+| spread | 1000 | 0.7 s | 3.9 s | 5.3 s | not measured | 68 s |
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| `Field.Code.Text = …` on a REF field without `Field.Update()`, to a bookmark that shows the same text | The result keeps the shown number; a later update of every field shows the same number | Renaming a label needs no field update | 2026-12-20, 20261220-reference-cost |
+| The same rename (each) in documents built with `InsertXML` and with `Fields.Add` plus `Field.Update()` one by one in the same session | 25 s against 111 s for 1000 references in the main text; about the same for 100 (1.4 s against 1.8 s) | The cost depends on the document's state, not only on the number of fields; measure on documents that were saved and reopened before deciding limits | 2026-12-20, 20261220-reference-cost |
+| Scanning the same document twice | 12 s the first time and 30 s the second time for 6002 fields in the main text | Times of one try vary; take them as orders of magnitude | 2026-12-20, 20261220-reference-cost |
+| `Document.Undo(1)` after a rename, with the references inserted by `InsertXML` into footnotes | Some references keep the new code, all of them in footnotes (5 of 100 references, 44 of 1000); in the main text, comments, the header and the text box all come back. Not seen with references added by `Fields.Add` | Not yet explained; check undo of footnote references in documents the add-in wrote before relying on one undo step | 2026-12-20, 20261220-reference-cost |
+
 ## Shapes and their anchors
 
 Checked through the object model in a separate Word instance, with a text box (`wp:anchor` in `mc:AlternateContent`,

@@ -55,25 +55,64 @@ namespace CorrectEqnProbe
                 containers.Add(() => document.Shapes.Range(boxName).TextFrame.TextRange);
             }
 
-            string form = null;
+            // The references are written as WordprocessingML with their results already in place and inserted with one
+            // InsertXML per container: adding and updating them one by one through Fields takes minutes for thousands.
+            var parts = new List<System.Text.StringBuilder>();
+            for (int c = 0; c < containers.Count; c++) parts.Add(new System.Text.StringBuilder());
             for (int i = 0; i < 2 * count; i++)
             {
-                var container = containers[i % containers.Count]();
-                var at = End(container);
-                bool main = container.StoryType == Word.WdStoryType.wdMainTextStory;
-                at.InsertAfter(main ? "See " : " see ");
-                at.Collapse(Word.WdCollapseDirection.wdCollapseEnd);
-                var field = document.Fields.Add(at, Word.WdFieldType.wdFieldEmpty, (i % 2 == 0 ? Code(target) : Code(other)).Trim(), false);
-                field.Code.Text = i % 2 == 0 ? Code(target) : Code(other);
-                field.Update();
-                if (main)
-                {
-                    var after = End(document.StoryRanges[Word.WdStoryType.wdMainTextStory]);
-                    after.InsertParagraphAfter();
-                }
-                if (form == null) form = field.Code.Text + "=" + field.Result.Text;
+                var field = FieldXml(i % 2 == 0 ? Code(target) : Code(other), i % 2 == 0 ? "1" : "2");
+                int c = i % containers.Count;
+                if (c == 0) parts[0].Append("<w:p><w:r><w:t xml:space=\"preserve\">See </w:t></w:r>").Append(field).Append("</w:p>");
+                else parts[c].Append("<w:r><w:t xml:space=\"preserve\"> see </w:t></w:r>").Append(field);
             }
+            for (int c = 0; c < containers.Count; c++)
+            {
+                if (parts[c].Length == 0) continue;
+                var body = c == 0 ? parts[c].ToString() : "<w:p>" + parts[c] + "</w:p>";
+                End(containers[c]()).InsertXML(Package(body));
+            }
+            string form = null;
+            foreach (Word.Field field in document.StoryRanges[Word.WdStoryType.wdMainTextStory].Fields)
+                if (field.Type == Word.WdFieldType.wdFieldRef) { form = field.Code.Text + "=" + field.Result.Text; break; }
             return Ms(watch) + "|" + (form ?? "");
+        }
+
+        private static string FieldXml(string code, string result)
+        {
+            return "<w:r><w:fldChar w:fldCharType=\"begin\"/></w:r><w:r><w:instrText xml:space=\"preserve\">" + code
+                + "</w:instrText></w:r><w:r><w:fldChar w:fldCharType=\"separate\"/></w:r><w:r><w:t>" + result
+                + "</w:t></w:r><w:r><w:fldChar w:fldCharType=\"end\"/></w:r>";
+        }
+
+        // The Flat OPC package Range.InsertXML takes (as tools/FlatOpc.ps1 builds it).
+        private static string Package(string body)
+        {
+            return "<?xml version=\"1.0\" standalone=\"yes\"?><pkg:package xmlns:pkg=\"http://schemas.microsoft.com/office/2006/xmlPackage\">"
+                + "<pkg:part pkg:name=\"/_rels/.rels\" pkg:contentType=\"application/vnd.openxmlformats-package.relationships+xml\"><pkg:xmlData>"
+                + "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" "
+                + "Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/>"
+                + "</Relationships></pkg:xmlData></pkg:part><pkg:part pkg:name=\"/word/document.xml\" "
+                + "pkg:contentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"><pkg:xmlData>"
+                + "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body>"
+                + body + "</w:body></w:document></pkg:xmlData></pkg:part></pkg:package>";
+        }
+
+        // Updates every field of every story, then reports how many fields refer to bookmark and which results
+        // they show: "ms|count|results".
+        public static string UpdateAndCheck(object documentObject, string bookmark)
+        {
+            var document = (Word.Document)documentObject;
+            var watch = Stopwatch.StartNew();
+            foreach (Word.Range first in document.StoryRanges)
+                for (var story = first; story != null; story = story.NextStoryRange)
+                    story.Fields.Update();
+            var ms = Ms(watch);
+            int fields = 0;
+            var results = new SortedSet<string>(StringComparer.Ordinal);
+            var found = Find(document, Code(bookmark), ref fields);
+            foreach (var field in found) results.Add("'" + field.Result.Text + "'");
+            return ms + "|" + found.Count + "|" + string.Join(",", results);
         }
 
         // The scan References() does: every story and its linked stories, every field, its code compared.
@@ -87,7 +126,8 @@ namespace CorrectEqnProbe
         }
 
         // Renames bookmark from to "to" and rewrites the references. mode: "each" updates every rewritten field,
-        // "story" sets the codes and then calls Fields.Update once per story that holds one. tracked turns Track
+        // "story" sets the codes and then calls Fields.Update once per story that holds one, "none" only sets the
+        // codes. tracked turns Track
         // Changes on first. Everything is one custom undo record. Returns the phase times and a result check.
         public static string Rename(object documentObject, string from, string to, string mode, bool tracked)
         {
@@ -120,7 +160,7 @@ namespace CorrectEqnProbe
                     var field = found[i];
                     field.Code.Text = Code(to);
                     if (mode == "each") field.Update();
-                    else touched.Add(storyOf[i]);
+                    else if (mode == "story") touched.Add(storyOf[i]);
                     if (i == 0) phases.Add("rewrite1=" + Ms(watch));
                     if (i == 9) phases.Add("rewrite10=" + Ms(watch));
                 }
@@ -138,8 +178,10 @@ namespace CorrectEqnProbe
 
                 int after = 0;
                 var renamed = Find(document, Code(to), ref after);
-                string resultAfter = renamed.Count > 0 ? renamed[0].Result.Text : "";
-                phases.Add(string.Format(CultureInfo.InvariantCulture, "check={0}/{1} result '{2}'->'{3}' bookmark '{4}'->'{5}'",
+                var shown = new SortedSet<string>(StringComparer.Ordinal);
+                foreach (var field in renamed) shown.Add("'" + field.Result.Text + "'");
+                string resultAfter = string.Join(",", shown);
+                phases.Add(string.Format(CultureInfo.InvariantCulture, "check={0}/{1} result '{2}'->{3} bookmark '{4}'->'{5}'",
                     renamed.Count, found.Count, resultBefore, resultAfter, before, document.Bookmarks[to].Range.Text));
                 if (found.Count > 0 && renamed.Count == 0)
                 {
@@ -157,8 +199,9 @@ namespace CorrectEqnProbe
             return string.Join(" ", phases.ToArray());
         }
 
-        // Undoes the custom record and checks that the old bookmark and references are back.
-        public static string Undo(object documentObject, string from)
+        // Undoes the custom record and checks that the old bookmark and references are back; also lists the story
+        // types (WdStoryType) of fields that still refer to the new name.
+        public static string Undo(object documentObject, string from, string to)
         {
             var document = (Word.Document)documentObject;
             var watch = Stopwatch.StartNew();
@@ -166,7 +209,12 @@ namespace CorrectEqnProbe
             var ms = Ms(watch);
             int fields = 0;
             var back = Find(document, Code(from), ref fields);
-            return ms + "|" + back.Count + "|" + document.Bookmarks.Exists(from);
+            var left = new List<string>();
+            foreach (Word.Range first in document.StoryRanges)
+                for (var story = first; story != null; story = story.NextStoryRange)
+                    foreach (Word.Field field in story.Fields)
+                        if (field.Code.Text.Contains(to)) left.Add(((int)story.StoryType).ToString(CultureInfo.InvariantCulture));
+            return ms + "|" + back.Count + "|" + document.Bookmarks.Exists(from) + "|" + string.Join(",", left.ToArray());
         }
 
         private static List<Word.Field> Find(Word.Document document, string code, ref int fields)
