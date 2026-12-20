@@ -225,6 +225,30 @@ change, so the shown results stay right.
 | `Range.InsertXML` at the end of a footnote's `Range` (`Footnotes[n].Range.End`) | The content goes to the start of the next footnote, and for the last footnote into the footnote story outside every footnote; such references are not restored by undo and are gone after saving and reopening | Insert at least one character inside the note. The spread rows above (InsertXML documents) had about 5 % of the references misplaced this way | 2026-12-20, 20261220-reference-cost |
 | `Document.Undo(1)` after a rename in one `UndoRecord` custom record, references in ten footnotes (30 to the label): added by `InsertXML` inside the notes, by `Fields.Add` as the add-in does, or by converting `\ref{…}` with the add-in; each with the document fresh or saved and reopened; codes rewritten with or without `Field.Update()` | Every reference and the old bookmark come back in all twelve cases (`tools/Test-FootnoteReferenceUndo.ps1`) | One undo step restores a rename in footnotes | 2026-12-20, 20261220-reference-cost |
 
+### Fresh and reopened documents
+
+A third run (same day, `-State fresh,reopened`, references inserted inside their notes) built each document, then
+either renamed at once or saved it as .docx, closed it, opened it again and renamed. "Again" is a second rename of the
+same document after undoing the first.
+
+| Layout | N | State | Scan | None: whole rename | None: again | Each: whole rename | Full update afterwards |
+|---|---|---|---|---|---|---|---|
+| main | 100 | fresh | 28 ms | 0.14 s | 0.19 s | 1.4 s | 0.5 s |
+| main | 100 | reopened | 59 ms | 0.19 s | 0.19 s | 1.4 s | 0.6 s |
+| main | 1000 | fresh | 1.5 s | 6.4 s | 7.3 s | 26 s | 28 s |
+| main | 1000 | reopened | 1.5 s | 6.6 s | 21 s | 30 s | 61 s |
+| main | 3000 | fresh | 12 s | 77 s | 62 s | 195 s | 182 s |
+| main | 3000 | reopened | 12 s | 76 s | 45 s | 191 s | 187 s |
+| spread | 100 | fresh | 23 ms | 0.24 s | 0.29 s | 4.4 s | 1.1 s |
+| spread | 100 | reopened | 85 ms | 0.28 s | 0.32 s | 4.4 s | 1.0 s |
+| spread | 1000 | fresh | 0.7 s | 21 s | 36 s | 60 s | 74 s |
+| spread | 1000 | reopened | 0.7 s | 7.9 s | 22 s | 69 s | 72 s |
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| Renaming in a document saved and reopened, against the same document right after `InsertXML` | About the same times in the main text (6.6 s against 6.4 s for 1000, 76 s against 77 s for 3000); the spread case varies between runs (8 s to 36 s for 1000) | Reopening does not make the rename faster or slower; the 111 s of the first run came from documents built field by field in the same session | 2026-12-20, 20261220-reference-cost |
+| Rewriting `Code.Text` in one story as the story holds more fields | 0.8 ms per reference for 100 in the main text, 3.5 ms for 1000, 18 ms for 3000; the scan grows the same way (28 ms, 1.5 s, 12 s) | Both the scan and the rewrite grow faster than the number of fields; thousands of references in one story take a minute or more even without updates | 2026-12-20, 20261220-reference-cost |
+
 ## Shapes and their anchors
 
 Checked through the object model in a separate Word instance, with a text box (`wp:anchor` in `mc:AlternateContent`,
