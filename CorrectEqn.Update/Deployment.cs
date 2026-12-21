@@ -3,15 +3,28 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
 
 namespace CorrectEqn.Update;
 
-public sealed class Deployment(string appDirectory)
+public sealed class Deployment
 {
+    private readonly Action<int> sleep;
+    private readonly Action<string, string> moveDirectory;
+
+    public Deployment(string appDirectory) : this(appDirectory, Thread.Sleep, Directory.Move) { }
+
+    internal Deployment(string appDirectory, Action<int> sleep, Action<string, string> moveDirectory)
+    {
+        this.AppDirectory = Path.GetFullPath(appDirectory);
+        this.sleep = sleep;
+        this.moveDirectory = moveDirectory;
+    }
+
     public static Deployment Default { get; } = new(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CorrectEqn", "app"));
-    public string AppDirectory { get; } = Path.GetFullPath(appDirectory);
+    public string AppDirectory { get; }
     public bool IsInstalledFrom(string? manifestValue)
     {
         try
@@ -48,8 +61,8 @@ public sealed class Deployment(string appDirectory)
         var replaced = false;
         try
         {
-            DeleteDirectory(staging);
-            DeleteDirectory(backup);
+            Retry(() => DeleteDirectory(staging));
+            Retry(() => DeleteDirectory(backup));
             using (var hash = SHA256.Create())
             {
                 if (sha256 != null && !string.Equals(BitConverter.ToString(hash.ComputeHash(package)).Replace("-", ""), sha256, StringComparison.OrdinalIgnoreCase))
@@ -82,10 +95,10 @@ public sealed class Deployment(string appDirectory)
                 throw new UpdateException("The package deployment manifest is missing or has the wrong version.");
             if (Directory.Exists(this.AppDirectory))
             {
-                Directory.Move(this.AppDirectory, backup);
+                Retry(() => this.moveDirectory(this.AppDirectory, backup));
                 backedUp = true;
             }
-            Directory.Move(staging, this.AppDirectory);
+            Retry(() => this.moveDirectory(staging, this.AppDirectory));
             replaced = true;
             var code = runInstaller(Path.Combine(this.AppDirectory, "CorrectEqn.vsto"));
             if (code != 0) throw new UpdateException($"VSTOInstaller exited with code {code}.");
@@ -94,8 +107,8 @@ public sealed class Deployment(string appDirectory)
         {
             try
             {
-                if (replaced) DeleteDirectory(this.AppDirectory);
-                if (backedUp) Directory.Move(backup, this.AppDirectory);
+                if (replaced) Retry(() => DeleteDirectory(this.AppDirectory));
+                if (backedUp) Retry(() => this.moveDirectory(backup, this.AppDirectory));
             }
             catch (Exception rollback) { throw new UpdateException("The update failed and the installation folder could not be restored.", new AggregateException(ex, rollback)); }
             if (ex is UpdateException) throw;
@@ -103,6 +116,24 @@ public sealed class Deployment(string appDirectory)
         }
         finally { TryDeleteDirectory(staging); }
         TryDeleteDirectory(backup);
+    }
+
+    private void Retry(Action operation)
+    {
+        const int accessDenied = unchecked((int)0x80070005);
+        const int sharingViolation = unchecked((int)0x80070020);
+        for (var retries = 0; ; retries++)
+        {
+            try
+            {
+                operation();
+                return;
+            }
+            catch (IOException ex) when (retries < 20 && ex.HResult is accessDenied or sharingViolation)
+            {
+                this.sleep(100);
+            }
+        }
     }
 
     private static void DeleteDirectory(string path)

@@ -228,6 +228,8 @@ How the updater works: the ribbon checks the latest GitHub release, and an optio
 runs at most once in 24 hours. Only accepting the update downloads a package. It verifies the digest (when supplied),
 zip paths, layout and manifest version, replaces `%LOCALAPPDATA%\CorrectEqn\app`, then runs
 `VSTOInstaller.exe /Silent /Install "<folder>\CorrectEqn.vsto"`. An installer failure restores the old folder.
+Folder renames and deletions in the replacement and the rollback are retried up to 20 times, 100 ms apart,
+after an access-denied or sharing-violation error, as antivirus scanners cause by reading files just written.
 The running session keeps its version; the next Word start uses the update. Settings and the last check result live
 in `%LOCALAPPDATA%\CorrectEqn\update.json`.
 
