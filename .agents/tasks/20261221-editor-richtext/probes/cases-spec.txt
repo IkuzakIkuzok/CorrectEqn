@@ -1,0 +1,16 @@
+E1	t:x+y|sel:0,3|t:(|u|r
+E2	t:a+b+c|sel:2,1|t:[|u|r
+E3	t:x+y|sel:0,3|t:{|u|r
+E4	t:\frac|t:{|u|r
+E5	t:a{|t:<BS>|u|r
+E6	t:\begin{cases|t:}|u|r
+E7	t:  a|k:Enter|u|r
+E8	t:\begin{cases}|k:Enter|u|r
+E9	t:ab|k:Tab|u|r
+E10	set:a\nb|sel:0,3|k:Tab|u|r
+E11	set:  a|end|k:ShiftTab|u|r
+E12	set:\frac{a}{b}|end|u
+E13	t:ab|k:Enter|t:cd|u|u|u|r|r|r
+E14	t:ab|k:Enter|t:cd|u|u|kz|kz
+E15	set:x\n\begin{cases}\end{cases}\ny|sel:15,0|k:Enter|t:z
+E16	t:ab|k:Enter|t:cd|u|t:X|r

@@ -1,0 +1,32 @@
+diff --git a/CorrectEqn/Commands/LatexEditorCommand.cs b/CorrectEqn/Commands/LatexEditorCommand.cs
+index cc4cae4..90a1280 100644
+--- a/CorrectEqn/Commands/LatexEditorCommand.cs
++++ b/CorrectEqn/Commands/LatexEditorCommand.cs
+@@ -329,15 +329,15 @@ internal static class LatexEditorCommand
+         }
+     }
+ 
+-    private sealed class LatexTextBox : TextBox
++    private sealed class LatexTextBox : RichTextBox
+     {
+         internal LatexTextBox()
+         {
+             this.Multiline = true;
+-            this.AcceptsReturn = true;
+             this.AcceptsTab = false;
+             this.WordWrap = false;
+-            this.ScrollBars = ScrollBars.Both;
++            this.ScrollBars = RichTextBoxScrollBars.Both;
++            this.DetectUrls = false;
+             this.ImeMode = ImeMode.Off;
+         }
+ 
+@@ -378,7 +378,7 @@ internal static class LatexEditorCommand
+             if (this.MaxLength > 0 && this.TextLength - edit.ReplaceLength + edit.Replacement.Length > this.MaxLength) return false;
+             Select(edit.ReplaceStart, edit.ReplaceLength);
+             if (edit.ReplaceLength != 0 || edit.Replacement.Length != 0)
+-                Paste(edit.Replacement);
++                this.SelectedText = edit.Replacement;
+             Select(edit.SelectionStart, edit.SelectionLength);
+             return true;
+         }

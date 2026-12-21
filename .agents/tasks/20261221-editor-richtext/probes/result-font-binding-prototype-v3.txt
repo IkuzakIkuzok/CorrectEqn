@@ -1,0 +1,18 @@
+SetDefault -> 1
+fresh, typed:                 a:Calibri  b:Calibri  あ:游ゴシック  \:Calibri  c:Calibri
+after Enter-like CR, typed:   a:Calibri  b:Calibri  あ:游ゴシック  \:Calibri  x:Calibri
+select all, BS, typed:        d:Calibri  あ:游ゴシック  e:Calibri
+Text='', typed:               f:Calibri  g:Calibri
+Text set:                     p:Consolas  あ:游ゴシック  \:Consolas  q:Consolas
+SelectedText with newline:    p:Consolas  あ:游ゴシック  \:Consolas  q:Consolas  r:Consolas  
+:Consolas  s:Consolas
+--- language options
+default                  0x82->0x82  typed: a:Calibri  b:Calibri  あ:游ゴシック  \:Calibri  c:Calibri  漢:游ゴシック  d:Calibri   | Text: p:Consolas  あ:游ゴシック  \:Consolas  q:Consolas
+clear DUALFONT           0x82->0x2  typed: a:游ゴシック  b:游ゴシック  あ:游ゴシック  \:游ゴシック  c:游ゴシック  漢:游ゴシック  d:游ゴシック   | Text: p:Consolas  あ:游ゴシック  \:Consolas  q:Consolas
+clear AUTOFONT           0x82->0x80  typed: a:Consolas  b:Consolas  あ:Consolas  \:Consolas  c:Consolas  漢:Consolas  d:Consolas   | Text: p:Consolas  あ:Consolas  \:Consolas  q:Consolas
+clear AUTOKEYBOARD       0x82->0x82  typed: a:Calibri  b:Calibri  あ:游ゴシック  \:Calibri  c:Calibri  漢:游ゴシック  d:Calibri   | Text: p:Consolas  あ:游ゴシック  \:Consolas  q:Consolas
+clear AUTOFONT|DUALFONT  0x82->0x0  typed: a:Consolas  b:Consolas  あ:Consolas  \:Consolas  c:Consolas  漢:Consolas  d:Consolas   | Text: p:Consolas  あ:Consolas  \:Consolas  q:Consolas
+--- charset
+Font gdiCharSet 0    typed: a:Consolas  b:Consolas  あ:游ゴシック  \:Consolas  c:Consolas  漢:游ゴシック  d:Consolas   | after select all+BS: x:Consolas  あ:游ゴシック  y:Consolas   | Text: p:Consolas  あ:游ゴシック  \:Consolas  q:Consolas
+Font gdiCharSet 1    typed: a:Calibri  b:Calibri  あ:游ゴシック  \:Calibri  c:Calibri  漢:游ゴシック  d:Calibri   | after select all+BS: x:Calibri  あ:游ゴシック  y:Calibri   | Text: p:Consolas  あ:游ゴシック  \:Consolas  q:Consolas
+Font gdiCharSet 128  typed: a:Calibri  b:Calibri  あ:游ゴシック  \:Calibri  c:Calibri  漢:游ゴシック  d:Calibri   | after select all+BS: x:Calibri  あ:游ゴシック  y:Calibri   | Text: p:Consolas  あ:Consolas  \:Consolas  q:Consolas

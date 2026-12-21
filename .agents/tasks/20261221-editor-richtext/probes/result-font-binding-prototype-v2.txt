@@ -1,0 +1,18 @@
+SetDefault -> 1
+fresh, typed:                 a:Arial  b:Arial  ‚ :Arial  \:Arial  c:Arial
+after Enter-like CR, typed:   a:Arial  b:Arial  ‚ :Arial  \:Arial  x:Arial
+select all, BS, typed:        d:Arial  ‚ :Arial  e:Arial
+Text='', typed:               f:Arial  g:Arial
+Text set:                     p:Arial  ‚ :‚l‚r ‚oƒSƒVƒbƒN  \:‚l‚r ‚oƒSƒVƒbƒN  q:‚l‚r ‚oƒSƒVƒbƒN
+SelectedText with newline:    p:Arial  ‚ :‚l‚r ‚oƒSƒVƒbƒN  \:‚l‚r ‚oƒSƒVƒbƒN  q:‚l‚r ‚oƒSƒVƒbƒN  r:‚l‚r ‚oƒSƒVƒbƒN  
+:‚l‚r ‚oƒSƒVƒbƒN  s:‚l‚r ‚oƒSƒVƒbƒN
+--- language options
+default                  0x82->0x82  typed: a:Consolas  b:Consolas  ‚ :Consolas  \:Consolas  c:Consolas  Š¿:Consolas  d:Consolas   | Text: p:Consolas  ‚ :‚l‚r ‚oƒSƒVƒbƒN  \:‚l‚r ‚oƒSƒVƒbƒN  q:‚l‚r ‚oƒSƒVƒbƒN
+clear DUALFONT           0x82->0x2  typed: a:Consolas  b:Consolas  ‚ :Consolas  \:Consolas  c:Consolas  Š¿:Consolas  d:Consolas   | Text: p:Consolas  ‚ :‚l‚r ‚oƒSƒVƒbƒN  \:‚l‚r ‚oƒSƒVƒbƒN  q:‚l‚r ‚oƒSƒVƒbƒN
+clear AUTOFONT           0x82->0x80  typed: a:Consolas  b:Consolas  ‚ :Consolas  \:Consolas  c:Consolas  Š¿:Consolas  d:Consolas   | Text: p:Consolas  ‚ :Consolas  \:Consolas  q:Consolas
+clear AUTOKEYBOARD       0x82->0x82  typed: a:Consolas  b:Consolas  ‚ :Consolas  \:Consolas  c:Consolas  Š¿:Consolas  d:Consolas   | Text: p:Consolas  ‚ :‚l‚r ‚oƒSƒVƒbƒN  \:‚l‚r ‚oƒSƒVƒbƒN  q:‚l‚r ‚oƒSƒVƒbƒN
+clear AUTOFONT|DUALFONT  0x82->0x0  typed: a:Consolas  b:Consolas  ‚ :Consolas  \:Consolas  c:Consolas  Š¿:Consolas  d:Consolas   | Text: p:Consolas  ‚ :Consolas  \:Consolas  q:Consolas
+--- charset
+Font gdiCharSet 0    typed: a:Consolas  b:Consolas  ‚ :Consolas  \:Consolas  c:Consolas  Š¿:Consolas  d:Consolas   | after select all+BS: x:Consolas  ‚ :Consolas  y:Consolas   | Text: p:Consolas  ‚ :‚l‚r ‚oƒSƒVƒbƒN  \:‚l‚r ‚oƒSƒVƒbƒN  q:‚l‚r ‚oƒSƒVƒbƒN
+Font gdiCharSet 1    typed: a:Consolas  b:Consolas  ‚ :Consolas  \:Consolas  c:Consolas  Š¿:Consolas  d:Consolas   | after select all+BS: x:Consolas  ‚ :Consolas  y:Consolas   | Text: p:Consolas  ‚ :‚l‚r ‚oƒSƒVƒbƒN  \:‚l‚r ‚oƒSƒVƒbƒN  q:‚l‚r ‚oƒSƒVƒbƒN
+Font gdiCharSet 128  typed: a:Consolas  b:Consolas  ‚ :Consolas  \:Consolas  c:Consolas  Š¿:Consolas  d:Consolas   | after select all+BS: x:Consolas  ‚ :Consolas  y:Consolas   | Text: p:Consolas  ‚ :‚l‚r ‚oƒSƒVƒbƒN  \:‚l‚r ‚oƒSƒVƒbƒN  q:‚l‚r ‚oƒSƒVƒbƒN

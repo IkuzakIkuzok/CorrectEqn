@@ -1,0 +1,164 @@
+diff --git a/CorrectEqn.Core/Editor/EditorIndent.cs b/CorrectEqn.Core/Editor/EditorIndent.cs
+index 9816200..ee426b5 100644
+--- a/CorrectEqn.Core/Editor/EditorIndent.cs
++++ b/CorrectEqn.Core/Editor/EditorIndent.cs
+@@ -7,7 +7,7 @@ namespace CorrectEqn.Core.Editor;
+ public static class EditorIndent
+ {
+     internal const string Unit = "  ";
+-    internal const string NewLine = "\r\n";
++    internal const string NewLine = "\n";
+     private static readonly Regex BeginWithArguments = new(
+         @"\\begin\{([A-Za-z]+\*?)\}(?:\{[^{}]*\}|\[[^\[\]]*\])*\z");
+ 
+diff --git a/CorrectEqn/Commands/LatexEditorCommand.cs b/CorrectEqn/Commands/LatexEditorCommand.cs
+index cc4cae4..51bc94b 100644
+--- a/CorrectEqn/Commands/LatexEditorCommand.cs
++++ b/CorrectEqn/Commands/LatexEditorCommand.cs
+@@ -329,25 +329,61 @@ internal static class LatexEditorCommand
+         }
+     }
+ 
+-    private sealed class LatexTextBox : TextBox
++    private sealed class LatexTextBox : RichTextBox
+     {
++        // Prototype only: lets the test window log every key ProcessCmdKey sees and what happened to it.
++        internal static Action<string>? KeyProbe;
++
+         internal LatexTextBox()
+         {
+             this.Multiline = true;
+-            this.AcceptsReturn = true;
+             this.AcceptsTab = false;
+             this.WordWrap = false;
+-            this.ScrollBars = ScrollBars.Both;
++            this.ScrollBars = RichTextBoxScrollBars.Both;
++            this.DetectUrls = false;
+             this.ImeMode = ImeMode.Off;
++            var menu = new ContextMenuStrip();
++            menu.Items.Add("元に戻す", null, (_, _) => Undo());
++            menu.Items.Add("やり直し", null, (_, _) => Redo());
++            menu.Items.Add(new ToolStripSeparator());
++            menu.Items.Add("切り取り", null, (_, _) => Cut());
++            menu.Items.Add("コピー", null, (_, _) => Copy());
++            menu.Items.Add("貼り付け", null, (_, _) => PastePlainText());
++            menu.Items.Add("削除", null, (_, _) => this.SelectedText = "");
++            menu.Items.Add(new ToolStripSeparator());
++            menu.Items.Add("すべて選択", null, (_, _) => SelectAll());
++            menu.Opening += (_, _) =>
++            {
++                menu.Items[0].Enabled = this.CanUndo;
++                menu.Items[1].Enabled = this.CanRedo;
++                menu.Items[3].Enabled = menu.Items[4].Enabled = menu.Items[6].Enabled = this.SelectionLength > 0;
++                menu.Items[5].Enabled = Clipboard.ContainsText();
++            };
++            this.ContextMenuStrip = menu;
+         }
+ 
+         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+         {
++            var result = ProcessKey(ref msg, keyData, out var action);
++            KeyProbe?.Invoke($"{keyData} (vk 0x{(int)msg.WParam:X2}): {action}");
++            return result;
++        }
++
++        private bool ProcessKey(ref Message msg, Keys keyData, out string action)
++        {
++            action = "handled";
+             switch (keyData)
+             {
+                 case Keys.Control | Keys.A:
+                     SelectAll();
+                     return true;
++                case Keys.Control | Keys.V:
++                case Keys.Shift | Keys.Insert:
++                    PastePlainText();
++                    return true;
++                case Keys.Control | Keys.Shift | Keys.Z:
++                    Redo();
++                    return true;
+                 case Keys.Control | Keys.Tab:
+                 case Keys.Control | Keys.Shift | Keys.Tab:
+                     return base.ProcessDialogKey(keyData & ~Keys.Control);
+@@ -360,9 +396,43 @@ internal static class LatexEditorCommand
+                 case Keys.Enter:
+                     TryApplyEdit(EditorIndent.Enter(this.Text, this.SelectionStart, this.SelectionLength));
+                     return true;
+-                default:
+-                    return base.ProcessCmdKey(ref msg, keyData);
+             }
++            if (base.ProcessCmdKey(ref msg, keyData))
++            {
++                action = "handled by the window";
++                return true;
++            }
++            if (IsBlockedShortcut(keyData))
++            {
++                action = "BLOCKED";
++                return true;
++            }
++            action = "passed";
++            return false;
++        }
++
++        // Ctrl (+Shift) with a letter, digit or punctuation key, except the editing shortcuts. Ctrl+Alt is AltGr on
++        // some layouts and types characters, so it is never blocked.
++        private static bool IsBlockedShortcut(Keys keyData)
++        {
++            if ((keyData & Keys.Control) == 0 || (keyData & Keys.Alt) != 0) return false;
++            var key = keyData & Keys.KeyCode;
++            var printable = key is >= Keys.A and <= Keys.Z or >= Keys.D0 and <= Keys.D9 or >= Keys.NumPad0 and <= Keys.Divide
++                or >= Keys.OemSemicolon and <= Keys.Oemtilde or >= Keys.OemOpenBrackets and <= Keys.OemBackslash;
++            if (!printable) return false;
++            var shift = (keyData & Keys.Shift) != 0;
++            return !(key switch
++            {
++                Keys.C or Keys.X or Keys.V or Keys.Y or Keys.A => !shift,
++                Keys.Z => true,
++                _ => false,
++            });
++        }
++
++        private void PastePlainText()
++        {
++            if (this.ReadOnly || !Clipboard.ContainsText()) return;
++            this.SelectedText = Clipboard.GetText(TextDataFormat.UnicodeText).Replace("\r\n", "\n");
+         }
+ 
+         protected override void OnKeyPress(KeyPressEventArgs e)
+@@ -378,7 +448,7 @@ internal static class LatexEditorCommand
+             if (this.MaxLength > 0 && this.TextLength - edit.ReplaceLength + edit.Replacement.Length > this.MaxLength) return false;
+             Select(edit.ReplaceStart, edit.ReplaceLength);
+             if (edit.ReplaceLength != 0 || edit.Replacement.Length != 0)
+-                Paste(edit.Replacement);
++                this.SelectedText = edit.Replacement;
+             Select(edit.SelectionStart, edit.SelectionLength);
+             return true;
+         }
+diff --git a/docs/USAGE.ja.md b/docs/USAGE.ja.md
+index 44e5efd..3b7c326 100644
+--- a/docs/USAGE.ja.md
++++ b/docs/USAGE.ja.md
+@@ -46,7 +46,7 @@
+ 
+ ## LaTeX エディタ
+ 
+-波括弧の入力を補助するエディタで LaTeX を書くこともできます。**挿入 → LaTeX → LaTeX エディタ** を押し、LaTeX を書いて **Ctrl+Enter**（または **挿入**）を押すと、「LaTeX を貼り付け」と同じ規則と確認で、カーソル位置に（文字列を選択している場合は選択範囲と置き換えて）挿入します。挿入できない場合は、書いた内容を残したままエディタが開いています。`{` を入力すると閉じる `}` も入ります（文字列を選択している場合はそれを囲みます）。ただし `\{` のようにエスケープした `{` では、`{` だけが入ります。文字列を選択して `(` または `[` を入力すると、選択した文字列を `( )` または `[ ]` で囲みます（選択していない場合や、`\(`・`\[` のようにエスケープした場合は、その文字だけが入ります）。`}` の直前で `}` を入力するとその `}` の後ろへ移動し、`{` と `}` の間で Backspace を押すと両方を消します。`\begin{…}` を閉じる `}` を入力すると、対応する `\end{…}` もカーソルの後ろに入ります（その `\end` がすでにある場合は入りません）。**Tab** でカーソル位置に空白を 2 つ入れ（文字列を選択している場合は選択した各行を空白 2 つ分字下げし）、**Shift+Tab** で 1 段戻します。**Enter** は現在の行の字下げを引き継ぎます。`\begin{…}` と対応する `\end{…}` の間で押すと、`\end{…}` を次の行に移し、間に字下げした行を入れます。ボタンへは **Ctrl+Tab** で移動します。**Ctrl+Z** で直前の変更（入力したものも、これらの補助によるものも）を元に戻し、もう一度押すとやり直します。入力中は、テキストの下の行に最初の変換エラーとその位置（行と文字）が表示されます。未定義のラベルなど文書に関わる確認は、挿入するときに行います。**Esc** を押すと、挿入せずに閉じます。空白以外の文字が入力されている場合は閉じる前に確認し、**いいえ** を選ぶと入力に戻ります。
++波括弧の入力を補助するエディタで LaTeX を書くこともできます。**挿入 → LaTeX → LaTeX エディタ** を押し、LaTeX を書いて **Ctrl+Enter**（または **挿入**）を押すと、「LaTeX を貼り付け」と同じ規則と確認で、カーソル位置に（文字列を選択している場合は選択範囲と置き換えて）挿入します。挿入できない場合は、書いた内容を残したままエディタが開いています。`{` を入力すると閉じる `}` も入ります（文字列を選択している場合はそれを囲みます）。ただし `\{` のようにエスケープした `{` では、`{` だけが入ります。文字列を選択して `(` または `[` を入力すると、選択した文字列を `( )` または `[ ]` で囲みます（選択していない場合や、`\(`・`\[` のようにエスケープした場合は、その文字だけが入ります）。`}` の直前で `}` を入力するとその `}` の後ろへ移動し、`{` と `}` の間で Backspace を押すと両方を消します。`\begin{…}` を閉じる `}` を入力すると、対応する `\end{…}` もカーソルの後ろに入ります（その `\end` がすでにある場合は入りません）。**Tab** でカーソル位置に空白を 2 つ入れ（文字列を選択している場合は選択した各行を空白 2 つ分字下げし）、**Shift+Tab** で 1 段戻します。**Enter** は現在の行の字下げを引き継ぎます。`\begin{…}` と対応する `\end{…}` の間で押すと、`\end{…}` を次の行に移し、間に字下げした行を入れます。ボタンへは **Ctrl+Tab** で移動します。**Ctrl+Z** で変更（入力したものも、これらの補助によるものも）を 1 つずつ元に戻し、**Ctrl+Y** または **Ctrl+Shift+Z** でやり直します。貼り付けでは、書式を除いた文字列だけが入ります。入力中は、テキストの下の行に最初の変換エラーとその位置（行と文字）が表示されます。未定義のラベルなど文書に関わる確認は、挿入するときに行います。**Esc** を押すと、挿入せずに閉じます。空白以外の文字が入力されている場合は閉じる前に確認し、**いいえ** を選ぶと入力に戻ります。
+ 
+ ## 既存の数式の編集
+ 
+diff --git a/docs/USAGE.md b/docs/USAGE.md
+index 30331b6..84a5533 100644
+--- a/docs/USAGE.md
++++ b/docs/USAGE.md
+@@ -69,7 +69,8 @@ already has an `\end` for it.
+ **Tab** inserts two spaces at the cursor, or indents every selected line by two spaces, and **Shift+Tab** removes one
+ level. **Enter** keeps the current line's indentation; between `\begin{…}` and its `\end{…}` it puts the
+ `\end{…}` on its own line, with an indented line in between. **Ctrl+Tab** moves to the buttons.
+-**Ctrl+Z** undoes the last change, whether typed or made by these aids; pressing it again redoes it.
++**Ctrl+Z** undoes changes one at a time, whether typed or made by these aids, and **Ctrl+Y** or **Ctrl+Shift+Z**
++redoes them. Pasting inserts the text without its formatting.
+ While you type, the line under the text shows the first conversion error and where it is (line and character);
+ the document-dependent checks, such as undefined labels, are made when inserting.
+ **Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and

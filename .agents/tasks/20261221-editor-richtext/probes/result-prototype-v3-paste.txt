@@ -1,0 +1,12 @@
+U21 after paste        [abc] 3,0 canUndo True fonts 1 colortbl False bold False pict False
+U21 after undo         [x] 0,1 canUndo False fonts 1 colortbl False bold False pict False
+U22 after bitmap       [x] 0,1 canUndo False fonts 1 colortbl False bold False pict False
+U22 after null         [x] 0,1 canUndo False fonts 1 colortbl False bold False pict False
+U23 after paste        [a\nb] 3,0 canUndo True fonts 1 colortbl False bold False pict False
+U23 after undo         [] 0,0 canUndo False fonts 1 colortbl False bold False pict False
+--- Rtf of U21 for reference
+{\rtf1\ansi\ansicpg932\deff0\nouicompat\deflang1033\deflangfe1041{\fonttbl{\f0\fnil\fcharset0 Consolas;}}
+{\*\generator Riched20 10.0.26100}\viewkind4\uc1 
+\pard\f0\fs23\lang1041 abc\par
+}
+

@@ -1,0 +1,36 @@
+E1	t:x+y|sel:0,3|t:(|u|u|u
+E2	t:a+b+c|sel:2,1|t:[|u|u
+E3	t:x+y|sel:0,3|t:{|u|u
+E4	t:\frac|t:{|u|u
+E5	t:a{|t:<BS>|u|u
+E6	t:\begin{cases|t:}|u|u
+E7	t:  a|k:Enter|u|u
+E8	t:\begin{cases}|k:Enter|u|u
+E9	t:ab|k:Tab|u|u
+E10	set:a\nb|sel:0,3|k:Tab|u|u
+E11	set:  a|end|k:ShiftTab|u|u
+E12	set:\frac{a}{b}|end|u
+N1	set:a\nb|end|t:{|t:x
+N2	set:  a\n  b|end|k:Enter|t:c
+N3	set:\begin{cases}\n  x\n\end{cases}|sel:16,0|k:Enter|t:y
+N4	set:a\nb|sel:0,3|t:(
+N5	set:a\nb\nc|sel:0,5|k:Tab|k:ShiftTab
+N6	t:a|k:Enter|k:Enter|t:x
+N7	set:a\n|end|t:{|t:<BS>
+N8	set:x\n|end|t:\begin{cases|t:}
+N9	set:x\n|end|t:\begin{cases}|k:Enter|t:y
+N10	set:x\ny|sel:1,1|t:{
+N11	set:a\n  b|end|k:ShiftTab
+N12	t:ab|k:Enter|t:cd|u|u|u|u
+M1	set:a\nb\nc|sel:2,0|k:Enter|t:y
+M2	set:  a\n  b\nc|sel:5,0|k:Enter|t:y
+M3	set:x\n\begin{cases}\end{cases}\ny|sel:15,0|k:Enter|t:z
+M4	set:x\ny\n|sel:4,0|t:\begin{cases|t:}|t:z
+M5	set:p\nx\ny\nq|sel:2,3|t:(
+M6	set:p\nx\ny\nq|sel:2,3|t:{
+M7	set:p\nx\ny\nq|sel:2,3|k:Tab|t:z
+M8	set:p\n  x\n  y\nq|sel:2,7|k:ShiftTab
+M9	set:a\nb|sel:2,0|t:{|t:<BS>|t:z
+M10	set:a\n\frac{x}\nb|sel:9,0|t:}|t:z
+M11	set:a\nb\nc|sel:2,0|k:Tab|t:z
+M12	set:a\n  b\nc|sel:5,0|k:ShiftTab|t:z

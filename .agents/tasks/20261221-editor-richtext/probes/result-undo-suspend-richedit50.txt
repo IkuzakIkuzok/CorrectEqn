@@ -1,0 +1,8 @@
+class: WindowsForms10.RICHEDIT50W.app.0.239814f_r8_ad1
+before fix: a:Consolas  b:Consolas  漢:游ゴシック  \:Consolas  f:Consolas  r:Consolas
+suspend -> 0
+resume -> 0
+after fix: a:Consolas  b:Consolas  漢:游ゴシック  \:Consolas  f:Consolas  r:Consolas
+after one undo: [ab] a:Consolas  b:Consolas
+after two undos: []
+after two redos: [ab漢\fr] a:Consolas  b:Consolas  漢:游ゴシック  \:Consolas  f:Consolas  r:Consolas
