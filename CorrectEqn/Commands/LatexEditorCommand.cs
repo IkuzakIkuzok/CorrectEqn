@@ -7,8 +7,10 @@ using CorrectEqn.Core.Writing;
 using CorrectEqn.Diagnostics;
 using CorrectEqn.UI;
 using System;
+using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -38,7 +40,7 @@ internal static class LatexEditorCommand
                 equation?.Range.Select();
                 var checkInputs = ReadCheckInputs(application);
                 DebugLog.Write(() => "Editor: opened");
-                using var font = new Font("Consolas", 11);
+                using var font = new Font("Consolas", 11, FontStyle.Regular, GraphicsUnit.Point, 0);
                 using var window = new EditorWindow(application, font, checkInputs, initialText);
                 replaced = WordDialog.Show(application, window) == DialogResult.OK;
             }
@@ -153,6 +155,7 @@ internal static class LatexEditorCommand
             else
             {
                 this.input.TextChanged += (_, _) => ScheduleCheck();
+                this.input.CompositionEnded += ScheduleCheck;
                 this.checkTimer.Tick += (_, _) => StartCheck();
             }
             var insert = new Button
@@ -205,7 +208,7 @@ internal static class LatexEditorCommand
         private void StartCheck()
         {
             this.checkTimer.Stop();
-            if (this.closed || this.checking || this.checkInputs is not { } inputs) return;
+            if (this.closed || this.checking || this.input.IsComposing || this.checkInputs is not { } inputs) return;
             var text = this.input.Text;
             if (string.IsNullOrWhiteSpace(text))
             {
@@ -329,16 +332,128 @@ internal static class LatexEditorCommand
         }
     }
 
-    private sealed class LatexTextBox : TextBox
+    private sealed class LatexTextBox : RichTextBox
     {
+        private const int WM_IME_STARTCOMPOSITION = 0x010D;
+        private const int WM_IME_ENDCOMPOSITION = 0x010E;
+        private const uint NI_COMPOSITIONSTR = 0x0015;
+        private const uint CPS_COMPLETE = 0x0001;
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern IntPtr LoadLibrary(string name);
+
+        [DllImport("imm32.dll")]
+        private static extern IntPtr ImmGetContext(IntPtr window);
+
+        [DllImport("imm32.dll")]
+        private static extern bool ImmNotifyIME(IntPtr context, uint action, uint index, uint value);
+
+        [DllImport("imm32.dll")]
+        private static extern bool ImmReleaseContext(IntPtr window, IntPtr context);
+
+        // RichEdit 4.1 keeps ASCII in Consolas even immediately after Japanese text.
+        private static readonly Lazy<string> richEditClass = new(() =>
+        {
+            if (LoadLibrary("msftedit.dll") == IntPtr.Zero) throw new Win32Exception();
+            return "RICHEDIT50W";
+        });
+
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                var parameters = base.CreateParams;
+                parameters.ClassName = richEditClass.Value;
+                return parameters;
+            }
+        }
+
+        internal bool IsComposing { get; private set; }
+        internal event Action? CompositionEnded;
+
         internal LatexTextBox()
         {
             this.Multiline = true;
-            this.AcceptsReturn = true;
             this.AcceptsTab = false;
             this.WordWrap = false;
-            this.ScrollBars = ScrollBars.Both;
+            this.ScrollBars = RichTextBoxScrollBars.Both;
+            this.DetectUrls = false;
             this.ImeMode = ImeMode.Off;
+            this.ContextMenuStrip = CreateEditorMenu(UiStrings.Current);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) this.ContextMenuStrip?.Dispose();
+            base.Dispose(disposing);
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            // Reading even the selection during composition commits the IME's unfinished text.
+            if (m.Msg == WM_IME_STARTCOMPOSITION) this.IsComposing = true;
+            base.WndProc(ref m);
+            if (m.Msg == WM_IME_ENDCOMPOSITION)
+            {
+                this.IsComposing = false;
+                CompositionEnded?.Invoke();
+            }
+        }
+
+        private void CompleteComposition()
+        {
+            var window = this.Handle;
+            var context = ImmGetContext(window);
+            if (context == IntPtr.Zero) return;
+            try
+            {
+                ImmNotifyIME(context, NI_COMPOSITIONSTR, CPS_COMPLETE, 0);
+            }
+            finally
+            {
+                ImmReleaseContext(window, context);
+            }
+        }
+
+        private ContextMenuStrip CreateEditorMenu(UiStrings strings)
+        {
+            var menu = new ContextMenuStrip();
+            ToolStripItem AddEdit(string label, Action edit) => menu.Items.Add(label, null, (_, _) =>
+            {
+                if (!this.ReadOnly) edit();
+            });
+
+            var undo = AddEdit(strings.EditorMenuUndo, Undo);
+            var redo = AddEdit(strings.EditorMenuRedo, Redo);
+            menu.Items.Add(new ToolStripSeparator());
+            var cut = AddEdit(strings.EditorMenuCut, Cut);
+            var copy = menu.Items.Add(strings.EditorMenuCopy, null, (_, _) => Copy());
+            var paste = AddEdit(strings.EditorMenuPaste, PasteFromClipboard);
+            var delete = AddEdit(strings.EditorMenuDelete, () => this.SelectedText = "");
+            menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add(strings.EditorMenuSelectAll, null, (_, _) => SelectAll());
+            menu.Opening += (_, e) =>
+            {
+                if (this.IsComposing) CompleteComposition();
+                if (this.IsComposing)
+                {
+                    e.Cancel = true;
+                    return;
+                }
+                undo.Enabled = this.CanUndo;
+                redo.Enabled = this.CanRedo;
+                cut.Enabled = copy.Enabled = delete.Enabled = this.SelectionLength > 0;
+                try
+                {
+                    paste.Enabled = Clipboard.ContainsText();
+                }
+                catch (ExternalException exception)
+                {
+                    DebugLog.Exception(exception);
+                    paste.Enabled = false;
+                }
+            };
+            return menu;
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -360,8 +475,46 @@ internal static class LatexEditorCommand
                 case Keys.Enter:
                     TryApplyEdit(EditorIndent.Enter(this.Text, this.SelectionStart, this.SelectionLength));
                     return true;
-                default:
-                    return base.ProcessCmdKey(ref msg, keyData);
+                case Keys.Control | Keys.V:
+                case Keys.Shift | Keys.Insert:
+                    PasteFromClipboard();
+                    return true;
+                case Keys.Control | Keys.Shift | Keys.Z:
+                    Redo();
+                    return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData) || IsBlockedShortcut(keyData);
+        }
+
+        private static bool IsBlockedShortcut(Keys keyData)
+        {
+            // AltGr sends Ctrl+Alt on layouts that use it to type characters.
+            if ((keyData & (Keys.Control | Keys.Alt)) != Keys.Control) return false;
+            var key = keyData & Keys.KeyCode;
+            if (key == Keys.Z || ((keyData & Keys.Shift) == 0 && key is Keys.A or Keys.C or Keys.X or Keys.V or Keys.Y))
+                return false;
+            return key is >= Keys.A and <= Keys.Z or >= Keys.D0 and <= Keys.D9 or >= Keys.NumPad0 and <= Keys.Divide
+                or >= Keys.OemSemicolon and <= Keys.Oemtilde or >= Keys.OemOpenBrackets and <= Keys.OemBackslash;
+        }
+
+        private void PasteFromClipboard()
+        {
+            try
+            {
+                PastePlain(Clipboard.GetDataObject());
+            }
+            catch (ExternalException exception)
+            {
+                DebugLog.Exception(exception);
+            }
+        }
+
+        internal void PastePlain(IDataObject? data)
+        {
+            if (this.ReadOnly || data is null) return;
+            if (data.GetDataPresent(DataFormats.UnicodeText, true) && data.GetData(DataFormats.UnicodeText, true) is string text)
+            {
+                this.SelectedText = text;
             }
         }
 
@@ -378,7 +531,7 @@ internal static class LatexEditorCommand
             if (this.MaxLength > 0 && this.TextLength - edit.ReplaceLength + edit.Replacement.Length > this.MaxLength) return false;
             Select(edit.ReplaceStart, edit.ReplaceLength);
             if (edit.ReplaceLength != 0 || edit.Replacement.Length != 0)
-                Paste(edit.Replacement);
+                this.SelectedText = edit.Replacement;
             Select(edit.SelectionStart, edit.SelectionLength);
             return true;
         }

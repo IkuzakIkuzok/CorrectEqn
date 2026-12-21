@@ -60,7 +60,7 @@ Run these before committing; all must pass.
 dotnet format CorrectEqn.slnx --verify-no-changes --severity info
 MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -warnaserror -nologo -v:m
 powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
-powershell -ExecutionPolicy Bypass -File tools/checks/Test-EditorUndo.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-EditorTextBox.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/harness/Test-ConversionHarness.ps1
 dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
@@ -355,7 +355,7 @@ means updating those paths and the scripts that call it.
 | `tools/checks/Test-CommitMsgHook.ps1` | Checks that `.githooks/commit-msg` rejects issue-closing keywords and that `core.hooksPath` is set (see Git hooks) |
 | `tools/checks/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/checks/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
-| `tools/checks/Test-EditorUndo.ps1` | Checks that the LaTeX editor's own edits can be undone, in a hidden text box of the built add-in |
+| `tools/checks/Test-EditorTextBox.ps1` | Checks the LaTeX editor's text box (edits, undo and redo, blocked shortcuts) in a hidden control of the built add-in |
 | `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
 | `tools/harness/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
 | `tools/harness/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |
@@ -403,6 +403,10 @@ means updating those paths and the scripts that call it.
   Core depends only on the BCL; tests use xUnit only.
 - Code and comments are in English. User-facing strings live in the add-in's string table, in Japanese and English,
   not in Core.
+- The LaTeX editor's text box is a `RichTextBox` holding a RichEdit 4.1 control, with Consolas created with
+  ANSI_CHARSET so that ASCII stays in Consolas next to Japanese: while an IME composition is open, nothing reads its
+  text, selection or formatting, because such a read commits the composition. Work done while the user types (the
+  live check, and any later highlighting) waits until the composition ends.
 - In lookup tables, write characters that cannot be told apart by eye (combining marks, look-alikes of other entries
   or of ASCII) as `\uXXXX` escapes with the Unicode name in a trailing comment.
 - Do not edit generated files: `ThisAddIn.Designer.cs`, `ThisAddIn.Designer.xml`, `Properties/*`, and the signing

@@ -52,26 +52,26 @@ public sealed class EditorIndentTests
     }
 
     [Theory]
-    [InlineData("  ab|", "  ab\r\n  |")]
-    [InlineData("  a|b", "  a\r\n  |b")]
-    [InlineData(" | a", " \r\n | a")]
-    [InlineData("ab|", "ab\r\n|")]
-    [InlineData("  a|b\r\n  c|d", "  a\r\n  |d")]
-    [InlineData("  a|", "  a\r\n  |")]
-    [InlineData("x\n\t a|b", "x\n\t a\r\n\t |b")]
-    [InlineData("|", "\r\n|")]
+    [InlineData("  ab|", "  ab\n  |")]
+    [InlineData("  a|b", "  a\n  |b")]
+    [InlineData(" | a", " \n | a")]
+    [InlineData("ab|", "ab\n|")]
+    [InlineData("  a|b\r\n  c|d", "  a\n  |d")]
+    [InlineData("  a|", "  a\n  |")]
+    [InlineData("x\n\t a|b", "x\n\t a\n\t |b")]
+    [InlineData("|", "\n|")]
     public void Enter(string input, string expected) => AssertEdit(EditorIndent.Enter, input, expected);
 
     [Theory]
-    [InlineData(@"\begin{align}|\end{align}", "\\begin{align}\r\n  |\r\n\\end{align}")]
-    [InlineData(@"  \begin{pmatrix}|\end{pmatrix}", "  \\begin{pmatrix}\r\n    |\r\n  \\end{pmatrix}")]
-    [InlineData(@"\begin{array}{cc}|\end{array}", "\\begin{array}{cc}\r\n  |\r\n\\end{array}")]
-    [InlineData(@"\begin{array}[t]{cc}|\end{array}", "\\begin{array}[t]{cc}\r\n  |\r\n\\end{array}")]
-    [InlineData(@"\begin{align*}|\end{align*}", "\\begin{align*}\r\n  |\r\n\\end{align*}")]
-    [InlineData(@"\begin{align}|x|\end{align}", "\\begin{align}\r\n  |\r\n\\end{align}")]
-    [InlineData("%\n\t\\begin{X}|a\r\nb|\\end{X}+y", "%\n\t\\begin{X}\r\n\t  |\r\n\t\\end{X}+y")]
-    [InlineData(@"\% \begin{X}[{a}]{[b]}|\end{X}", "\\% \\begin{X}[{a}]{[b]}\r\n  |\r\n\\end{X}")]
-    [InlineData(@"\\\begin{X}|\end{X}", @"\\\begin{X}" + "\r\n  |\r\n" + @"\end{X}")]
+    [InlineData(@"\begin{align}|\end{align}", "\\begin{align}\n  |\n\\end{align}")]
+    [InlineData(@"  \begin{pmatrix}|\end{pmatrix}", "  \\begin{pmatrix}\n    |\n  \\end{pmatrix}")]
+    [InlineData(@"\begin{array}{cc}|\end{array}", "\\begin{array}{cc}\n  |\n\\end{array}")]
+    [InlineData(@"\begin{array}[t]{cc}|\end{array}", "\\begin{array}[t]{cc}\n  |\n\\end{array}")]
+    [InlineData(@"\begin{align*}|\end{align*}", "\\begin{align*}\n  |\n\\end{align*}")]
+    [InlineData(@"\begin{align}|x|\end{align}", "\\begin{align}\n  |\n\\end{align}")]
+    [InlineData("%\n\t\\begin{X}|a\r\nb|\\end{X}+y", "%\n\t\\begin{X}\n\t  |\n\t\\end{X}+y")]
+    [InlineData(@"\% \begin{X}[{a}]{[b]}|\end{X}", "\\% \\begin{X}[{a}]{[b]}\n  |\n\\end{X}")]
+    [InlineData(@"\\\begin{X}|\end{X}", @"\\\begin{X}" + "\n  |\n" + @"\end{X}")]
     public void EnterSplitsEnvironment(string input, string expected) => AssertEdit(EditorIndent.Enter, input, expected);
 
     [Theory]
@@ -90,7 +90,7 @@ public sealed class EditorIndentTests
     [InlineData(@"\begin{X}[[a]]|\end{X}")]
     [InlineData("\\begin{X}{a\nb}|\\end{X}")]
     public void EnterFallsBackToOneLineBreak(string input) =>
-        AssertEdit(EditorIndent.Enter, input, input.Replace("|", "\r\n|"));
+        AssertEdit(EditorIndent.Enter, input, input.Replace("|", "\n|"));
 
     [Fact]
     public void EnterAfterEndCompletionPlacesTypedTextInTheBody()
@@ -98,7 +98,7 @@ public sealed class EditorIndentTests
         const string text = @"\begin{align}";
         var (completed, start, length) = Apply(text, BraceCompletion.Apply(text, text.Length - 1, 0, '}'));
         var (body, caret, selected) = Apply(completed, EditorIndent.Enter(completed, start, length));
-        Assert.Equal("\\begin{align}\r\n  x=1\r\n\\end{align}", body.Remove(caret, selected).Insert(caret, "x=1"));
+        Assert.Equal("\\begin{align}\n  x=1\n\\end{align}", body.Remove(caret, selected).Insert(caret, "x=1"));
     }
 
     [Fact]

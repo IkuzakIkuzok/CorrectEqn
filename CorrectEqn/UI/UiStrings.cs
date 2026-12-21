@@ -64,6 +64,13 @@ internal abstract class UiStrings
     internal abstract string EditorApproximationAt { get; }
     internal abstract string EditorCheckUnavailable { get; }
     internal abstract string EditorDiscardQuestion { get; }
+    internal abstract string EditorMenuUndo { get; }
+    internal abstract string EditorMenuRedo { get; }
+    internal abstract string EditorMenuCut { get; }
+    internal abstract string EditorMenuCopy { get; }
+    internal abstract string EditorMenuPaste { get; }
+    internal abstract string EditorMenuDelete { get; }
+    internal abstract string EditorMenuSelectAll { get; }
     internal abstract string MacrosLabel { get; }
     internal abstract string MacrosScreenTip { get; }
     internal abstract string LabelsLabel { get; }
@@ -221,6 +228,13 @@ internal abstract class UiStrings
         internal override string EditorApproximationAt => "{0} 行 {1} 文字目: {2}（挿入時に置き換えを提案します）";
         internal override string EditorCheckUnavailable => "入力中の確認は行えません。挿入するときに確認します。";
         internal override string EditorDiscardQuestion => "入力した内容は失われます。エディタを閉じますか？";
+        internal override string EditorMenuUndo => "元に戻す";
+        internal override string EditorMenuRedo => "やり直し";
+        internal override string EditorMenuCut => "切り取り";
+        internal override string EditorMenuCopy => "コピー";
+        internal override string EditorMenuPaste => "貼り付け";
+        internal override string EditorMenuDelete => "削除";
+        internal override string EditorMenuSelectAll => "すべて選択";
         internal override string MacrosLabel => "マクロ定義";
         internal override string MacrosScreenTip => "よく使うコマンドを定義するファイルを開きます";
         internal override string LabelsLabel => "ラベル";
@@ -351,6 +365,13 @@ internal abstract class UiStrings
         internal override string EditorApproximationAt => "Line {0}, character {1}: {2} (a replacement is offered when inserting)";
         internal override string EditorCheckUnavailable => "The text cannot be checked while typing; it is checked when inserting.";
         internal override string EditorDiscardQuestion => "The text you typed will be lost. Close the editor?";
+        internal override string EditorMenuUndo => "Undo";
+        internal override string EditorMenuRedo => "Redo";
+        internal override string EditorMenuCut => "Cut";
+        internal override string EditorMenuCopy => "Copy";
+        internal override string EditorMenuPaste => "Paste";
+        internal override string EditorMenuDelete => "Delete";
+        internal override string EditorMenuSelectAll => "Select All";
         internal override string MacrosLabel => "Macros";
         internal override string MacrosScreenTip => "Open the file that defines your frequently used commands";
         internal override string LabelsLabel => "Labels";
