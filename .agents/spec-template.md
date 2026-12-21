@@ -73,6 +73,8 @@
 
 > Define test cases **before implementation**. Codex implements these as tests.
 > Each case must fail if the behavior it covers breaks.
+> Every expected value (text, selection, output, counts) is copied from a run or probe of the current build or of a
+> prototype, and the run is named; never derived from the input keys or from memory.
 > For things that are hard to test automatically (GUI, etc.), set Verification to "Manual" and write the steps.
 > Manual cases are run one at a time, in any order, by a tester who reads only that row (and the common start, if
 > the section gives one). Write each so that:

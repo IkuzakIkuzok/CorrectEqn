@@ -60,6 +60,7 @@ Run these before committing; all must pass.
 dotnet format CorrectEqn.slnx --verify-no-changes --severity info
 MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -warnaserror -nologo -v:m
 powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-EditorUndo.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/harness/Test-ConversionHarness.ps1
 dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
@@ -354,6 +355,7 @@ means updating those paths and the scripts that call it.
 | `tools/checks/Test-CommitMsgHook.ps1` | Checks that `.githooks/commit-msg` rejects issue-closing keywords and that `core.hooksPath` is set (see Git hooks) |
 | `tools/checks/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/checks/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
+| `tools/checks/Test-EditorUndo.ps1` | Checks that the LaTeX editor's own edits can be undone, in a hidden text box of the built add-in |
 | `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
 | `tools/harness/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
 | `tools/harness/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |

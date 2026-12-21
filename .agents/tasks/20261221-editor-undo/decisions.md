@@ -1,0 +1,2 @@
+- [Codex] Inline C# helper in Test-EditorUndo.ps1 for the hidden text box, key dispatch and assertions.
+- [Codex] A fresh text box per case; failure values quoted with escaped line endings.
