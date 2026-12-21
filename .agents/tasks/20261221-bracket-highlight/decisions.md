@@ -1,0 +1,6 @@
+- [Codex] Used ordered bracket elements and independent nesting counters to implement caret precedence and brace-group boundaries.
+- [Codex] Kept TOM interop in `BracketHighlighter.cs` to localize the formatting implementation.
+- [Codex] Shared formatting safeguards between synchronous clearing and posted refreshes, with handle-version tracking to invalidate stale callbacks.
+- [Codex] Used independent TOM declarations and a clipboard capture helper in the check script to verify observable behavior without writing to the clipboard.
+- [Claude] Kept Codex's catch of every exception in the highlighter (the spec named COMException): a formatting failure must never break editing, and it is logged.
+- [Claude] Strengthened H16: after the redo brings back the old highlight, pump and expect no background, so that removing the refresh's whole-text clear fails a check (H5 as specified could not detect it; verified by a mutation).
