@@ -118,6 +118,8 @@ Provisional work:    (category 4 only) Which assumptions were made and what proc
 - Codex must not perform Git write operations (stated in AGENTS.md).
 - Claude commits on the work branch. Keep Codex's implementation and Claude's fixes in **separate commits** so it is clear who changed what.
 - Do not push, merge, or rewrite history (rebase, amend, force push). The human does these.
+- Commit messages never carry issue-closing keywords (`Fixes #N` etc.); refer to the issue ("Issue #N", "Part of #N").
+  Issues are closed by the PR description: give its closing line in the completion report.
 
 ## 7. Task files
 
