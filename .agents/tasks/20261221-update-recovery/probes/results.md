@@ -1,0 +1,44 @@
+﻿- 2026-12-21 19:46:58 Published 1.17.101 to <repository>\artifacts\update-recovery\1.17.101; manifest version 1.17.101.0; update element: <vstav3:update enabled="true" />
+- 2026-12-21 19:47:02 Published 1.17.102 to <repository>\artifacts\update-recovery\1.17.102; manifest version 1.17.102.0; update element: <vstav3:update enabled="true" />
+- 2026-12-21 19:47:06 Published 1.17.103 to <repository>\artifacts\update-recovery\1.17.103; manifest version 1.17.103.0; update element: <vstav3:update enabled="true" />
+- 2026-12-21 19:48:14 [before] Apps: (none) | Word Manifest: (none) | Folders: (none)
+- 2026-12-21 19:48:28 app set to 1.17.101
+- 2026-12-21 19:48:34 setup.exe of 1.17.101: exit code 0
+- 2026-12-21 19:48:39 [installed-101] Apps: CorrectEqn 1.17.101.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.101.0
+- 2026-12-21 19:49:13 [step 4] Human: Word started without dialogs; update check said 1.17.101 is the latest in use
+- 2026-12-21 19:49:30 app set to 1.17.102
+- 2026-12-21 19:49:32 VSTOInstaller /Silent /Install 1.17.102.0: exit code 0
+- 2026-12-21 19:49:33 [silent-102] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.102.0
+- 2026-12-21 19:49:55 app removed
+- 2026-12-21 19:49:56 [6a-before] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: (none)
+- 2026-12-21 19:52:19 [6a] Human: no app folder; Word started without dialogs; LaTeX tab present; update check said 1.17.102 is the latest in use
+- 2026-12-21 19:52:19 [6a-after] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: (none)
+- 2026-12-21 19:52:43 app set to 1.17.101
+- 2026-12-21 19:52:44 [6b-before] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.101.0
+- 2026-12-21 19:53:29 [6b] Human: app holds 1.17.101 while 1.17.102 was installed; Word started without dialogs; LaTeX tab present; update check said 1.17.101 is the latest in use
+- 2026-12-21 19:53:30 [6b-after] Apps: CorrectEqn 1.17.101.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.101.0
+- 2026-12-21 19:54:00 app set to 1.17.102
+- 2026-12-21 19:54:01 VSTOInstaller /Silent /Install 1.17.102.0: exit code 0
+- 2026-12-21 19:54:02 [reinstalled-102] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.102.0
+- 2026-12-21 19:54:02 app set to 1.17.103
+- 2026-12-21 19:54:02 [6c-before] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.103.0
+- 2026-12-21 19:55:47 [6c] Human: app holds 1.17.103 while 1.17.102 was installed; at Word start an installer-like progress window appeared, ran and closed by itself; LaTeX tab present; update check said 1.17.103 is the latest in use
+- 2026-12-21 19:55:48 [6c-after] Apps: CorrectEqn 1.17.103.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.103.0
+- 2026-12-21 19:56:35 app set to 1.17.102
+- 2026-12-21 19:56:36 VSTOInstaller /Silent /Install 1.17.102.0: exit code 0
+- 2026-12-21 19:56:37 [reinstalled-102b] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.102.0
+- 2026-12-21 19:56:37 app set to 1.17.102 without Application Files
+- 2026-12-21 19:56:38 [6d-before] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.102.0 (no Application Files)
+- 2026-12-21 19:57:22 [6d] Human: app holds 1.17.102 without Application Files while 1.17.102 was installed; Word started without dialogs; LaTeX tab present; update check said 1.17.102 is the latest in use
+- 2026-12-21 19:57:23 [6d-after] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.102.0 (no Application Files)
+- 2026-12-21 19:57:52 app set to 1.17.103 without Application Files
+- 2026-12-21 19:57:53 [6e-before] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.103.0 (no Application Files)
+- 2026-12-21 19:58:45 [6e] Human: app holds 1.17.103 without Application Files while 1.17.102 was installed; Word started without dialogs; LaTeX tab present; update check said 1.17.102 is the latest in use
+- 2026-12-21 19:58:46 [6e-after] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.103.0 (no Application Files)
+- 2026-12-21 20:03:15 Uninstalling: c:\Program Files\Common Files\Microsoft Shared\VSTO\10.0\VSTOInstaller.exe /Uninstall file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto
+- 2026-12-21 20:03:16 Uninstall exit code 1
+- 2026-12-21 20:03:16 [uninstalled] Apps: CorrectEqn 1.17.102.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: (none)
+- 2026-12-21 20:03:28 app set to 1.17.102
+- 2026-12-21 20:05:02 Uninstalling: c:\Program Files\Common Files\Microsoft Shared\VSTO\10.0\VSTOInstaller.exe /Uninstall file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto
+- 2026-12-21 20:05:05 Uninstall exit code 0
+- 2026-12-21 20:05:23 [uninstalled-2] Apps: (none) | Word Manifest: (none) | Folders: (none)
