@@ -158,7 +158,7 @@ characters) and press **挿入 → LaTeX → LaTeX → 数式**. "Post a comment
 | ID | Condition / input | Expected result | Requirement | Verification |
 |----|-------------------|-----------------|-------------|--------------|
 | M1 | Type `see $a=b$ here`. Convert `$a=b$`. Post a comment on the `=` of the equation. Click after the `b` of the equation and press **挿入 → LaTeX → LaTeX エディタ** | A message box reads 「コメントが付いた数式は、エディタで編集できません。」; no editor opens | R1 | Manual |
-| M2 | Type `see $a=b$ here`. Convert `$a=b$`. Post a comment on the whole line `see a=b here` (select from before `see` to after `here`, the equation included). Click after the `b` of the equation and press **挿入 → LaTeX → LaTeX エディタ**; in the editor's text box, change the text to `$a=bc$` (any way) and press Ctrl+Enter | The editor opens with `$a=b$`. After Ctrl+Enter the line reads `see a=bc here` with the equation; the comment `note` still highlights the whole line, from `see` to `here` | R2 | Manual |
+| M2 | Type `see $a=b$ here`. Convert `$a=b$`. Post a comment on the whole line `see a=b here` (select from before `see` to after `here`, the equation included). Click after the `b` of the equation and press **挿入 → LaTeX → LaTeX エディタ**; in the editor's text box, change the text to `a=bc` (any way) and press Ctrl+Enter | The editor opens with `a=b` (no `$`: 20261220-edit-equation writes no delimiters). After Ctrl+Enter the line reads `see a=bc here` with the equation; the comment `note` still highlights the whole line, from `see` to `here` | R2 | Manual |
 
 ## 8. Validation
 
