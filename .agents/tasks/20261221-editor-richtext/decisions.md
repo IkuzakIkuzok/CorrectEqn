@@ -4,3 +4,5 @@
 - [Codex] Renamed the script through the filesystem (preserves the Git index as required by AGENTS.md).
 - [Codex] Used a private `immComposing` flag alongside the RichEdit query to preserve both composition detection paths.
 - [Codex] Restarted the existing timer directly during composition to avoid incrementing the text revision unnecessarily.
+- [Codex] Incremented the nesting depth before querying the IME because `SendMessage` itself reenters `WndProc`.
+- [Codex] Extracted `QueryImeComposition()` to share the native query between the entry sample and `IsComposing`.
