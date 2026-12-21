@@ -1,0 +1,238 @@
+#nullable enable
+using CorrectEqn.Conversion;
+using CorrectEqn.Core;
+using CorrectEqn.Core.Latex;
+using CorrectEqn.Diagnostics;
+using CorrectEqn.UI;
+using System;
+using System.Drawing;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Word = Microsoft.Office.Interop.Word;
+
+namespace CorrectEqn.Editor;
+
+internal sealed class EditorWindow : Form
+{
+    private readonly Word.Application application;
+    private readonly LatexTextBox input;
+    private readonly Label status;
+    private readonly Timer checkTimer = new() { Interval = 300 };
+    private readonly (bool Covers, LatexMacros Macros)? checkInputs;
+    private readonly string? initialText;
+    private int revision;
+    private bool checking;
+    private volatile bool closed;
+
+    internal EditorWindow(Word.Application application, Font editorFont, (bool Covers, LatexMacros Macros)? checkInputs, string? initialText)
+    {
+        this.application = application;
+        this.checkInputs = checkInputs;
+        this.initialText = initialText;
+        this.Text = initialText is null ? UiStrings.Current.EditorWindowTitle : UiStrings.Current.EditorEditTitle;
+        this.Icon = AppIcon.Icon;
+        this.Font = SystemFonts.MessageBoxFont;
+        this.AutoScaleMode = AutoScaleMode.Font;
+        this.StartPosition = FormStartPosition.CenterParent;
+        this.ShowInTaskbar = false;
+        this.MinimizeBox = false;
+        this.MaximizeBox = false;
+        this.FormBorderStyle = FormBorderStyle.Sizable;
+        this.ClientSize = new Size(560, 260);
+        this.Padding = new Padding(8);
+
+        this.input = new LatexTextBox { Font = editorFont, Dock = DockStyle.Fill, TabIndex = 0 };
+        this.status = new Label
+        {
+            Dock = DockStyle.Bottom,
+            Height = this.Font.Height + 6,
+            TextAlign = ContentAlignment.MiddleLeft,
+            AutoEllipsis = true,
+            UseMnemonic = false,
+        };
+        if (checkInputs is null)
+            this.status.Text = UiStrings.Current.EditorCheckUnavailable;
+        else
+        {
+            this.input.TextChanged += (_, _) => ScheduleCheck();
+            this.checkTimer.Tick += (_, _) => StartCheck();
+        }
+        var insert = new Button
+        {
+            Text = initialText is null ? UiStrings.Current.EditorInsertButton : UiStrings.Current.EditorReplaceButton,
+            AutoSize = true,
+            TabIndex = 0,
+        };
+        insert.Click += (_, _) => Insert();
+        var close = new Button
+        {
+            Text = UiStrings.Current.Close,
+            AutoSize = true,
+            DialogResult = DialogResult.Cancel,
+            TabIndex = 1,
+        };
+        this.CancelButton = close;
+        var buttons = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Bottom,
+            AutoSize = true,
+            FlowDirection = FlowDirection.RightToLeft,
+            WrapContents = false,
+            TabIndex = 1,
+        };
+        buttons.Controls.Add(close);
+        buttons.Controls.Add(insert);
+        this.Controls.Add(this.input);
+        this.Controls.Add(this.status);
+        this.Controls.Add(buttons);
+        var row = buttons.GetPreferredSize(Size.Empty);
+        this.MinimumSize = SizeFromClientSize(new Size(row.Width + this.Padding.Horizontal,
+            row.Height + this.status.Height + this.Padding.Vertical + 60));
+        if (initialText is not null)
+        {
+            this.input.Text = initialText;
+            this.input.Select(this.input.TextLength, 0);
+        }
+        this.ActiveControl = this.input;
+    }
+
+    private void ScheduleCheck()
+    {
+        if (this.closed) return;
+        this.revision++;
+        this.checkTimer.Stop();
+        this.checkTimer.Start();
+    }
+
+    private void StartCheck()
+    {
+        this.checkTimer.Stop();
+        if (this.closed || this.checking || this.checkInputs is not { } inputs) return;
+        if (this.input.IsComposing)
+        {
+            // Word sends no notification when composition ends.
+            this.checkTimer.Start();
+            return;
+        }
+        var text = this.input.Text;
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            this.status.Text = "";
+            return;
+        }
+        var version = this.revision;
+        this.checking = true;
+        _ = Task.Run(() =>
+        {
+            EquationReading? reading = null;
+            Exception? failure = null;
+            try
+            {
+                reading = EquationSource.Read(text, () => inputs.Covers, inputs.Macros);
+            }
+            catch (Exception exception)
+            {
+                failure = exception;
+            }
+            if (this.closed) return;
+            try
+            {
+                BeginInvoke(new Action(() => FinishCheck(version, text, reading, failure)));
+            }
+            catch (InvalidOperationException) when (this.closed)
+            {
+                // The window closed between the flag check and BeginInvoke.
+            }
+        });
+    }
+
+    private void FinishCheck(int version, string text, EquationReading? reading, Exception? failure)
+    {
+        if (this.closed) return;
+        this.checking = false;
+        if (failure is not null) DebugLog.Exception(failure);
+        if (version != this.revision)
+        {
+            ScheduleCheck();
+            return;
+        }
+        if (reading?.Error is null)
+        {
+            this.status.Text = "";
+            return;
+        }
+        var (line, column) = EquationSource.LineAndColumn(text, reading.ErrorPosition);
+        var format = reading.Kind == EquationReadingKind.Approximable
+            ? UiStrings.Current.EditorApproximationAt : UiStrings.Current.EditorErrorAt;
+        this.status.Text = string.Format(format, line, column, LatexErrorText.Message(reading.Error, LatexOrigin.Editor));
+    }
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        this.closed = true;
+        this.checkTimer.Stop();
+        base.OnFormClosed(e);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        this.closed = true;
+        if (disposing) this.checkTimer.Dispose();
+        base.Dispose(disposing);
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData != (Keys.Control | Keys.Enter)) return base.ProcessCmdKey(ref msg, keyData);
+        Insert();
+        return true;
+    }
+
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        base.OnFormClosing(e);
+        if (e.Cancel || !AsksBeforeClosing(e.CloseReason)) return;
+        try
+        {
+            if (Messages.Ask(this, UiStrings.Current.EditorDiscardQuestion)) return;
+        }
+        catch (Exception exception)
+        {
+            DebugLog.Exception(exception);
+            Messages.Show(this, Messages.Unexpected(exception), Messages.Caption, MessageBoxIcon.Error);
+        }
+        e.Cancel = true;
+        this.input.Focus();
+    }
+
+    // A successful insertion and the end of the session close without asking; any other close would lose the text.
+    private bool AsksBeforeClosing(CloseReason reason) =>
+        this.DialogResult != DialogResult.OK &&
+        reason is not (CloseReason.WindowsShutDown or CloseReason.TaskManagerClosing) &&
+        (this.initialText is null ? !string.IsNullOrWhiteSpace(this.input.Text) : this.input.Text != this.initialText);
+
+    private void Insert()
+    {
+        try
+        {
+            var text = this.input.Text;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                DebugLog.Write(() => "Editor: empty text");
+                var message = this.initialText is null ? UiStrings.Current.EditorEmpty : UiStrings.Current.EditorEmptyReplacement;
+                Messages.Show(this, message, Messages.Caption, MessageBoxIcon.Error);
+            }
+            else if (LatexSelectionConverter.InsertFromEditor(this.application, text, this.initialText is not null))
+            {
+                this.DialogResult = DialogResult.OK;
+                return;
+            }
+            this.input.Focus();
+        }
+        catch (Exception exception)
+        {
+            DebugLog.Exception(exception);
+            Messages.Show(this, Messages.Unexpected(exception), Messages.Caption, MessageBoxIcon.Error);
+        }
+    }
+}

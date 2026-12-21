@@ -1,0 +1,149 @@
+#nullable enable
+using CorrectEqn.Core.Editor;
+using CorrectEqn.Diagnostics;
+using CorrectEqn.UI;
+using System;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+
+namespace CorrectEqn.Editor;
+
+internal sealed class LatexTextBox : RichTextBox
+{
+    private const int EM_GETIMECOMPMODE = 0x047A;
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr LoadLibrary(string name);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
+
+    // RichEdit 4.1 keeps ASCII in Consolas even immediately after Japanese text.
+    private static readonly Lazy<string> richEditClass = new(() =>
+    {
+        if (LoadLibrary("msftedit.dll") == IntPtr.Zero) throw new Win32Exception();
+        return "RICHEDIT50W";
+    });
+
+    protected override CreateParams CreateParams
+    {
+        get
+        {
+            var parameters = base.CreateParams;
+            parameters.ClassName = richEditClass.Value;
+            return parameters;
+        }
+    }
+
+    private readonly ImeCompositionState composition;
+
+    internal bool IsComposing => this.composition.IsComposing;
+
+    // Word uses TSF, which does not send the WM_IME composition messages.
+    private bool QueryImeComposition() =>
+        SendMessage(this.Handle, EM_GETIMECOMPMODE, IntPtr.Zero, IntPtr.Zero) != IntPtr.Zero;
+
+    internal LatexTextBox()
+    {
+        this.composition = new ImeCompositionState(() => this.IsHandleCreated && QueryImeComposition());
+        this.Multiline = true;
+        this.AcceptsTab = false;
+        this.WordWrap = false;
+        this.ScrollBars = RichTextBoxScrollBars.Both;
+        this.DetectUrls = false;
+        this.ImeMode = ImeMode.Off;
+        this.ContextMenuStrip = EditorContextMenu.Create(this, UiStrings.Current);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) this.ContextMenuStrip?.Dispose();
+        base.Dispose(disposing);
+    }
+
+    protected override void WndProc(ref Message m)
+    {
+        this.composition.Enter(m.Msg);
+        try
+        {
+            base.WndProc(ref m);
+            this.composition.Handled(m.Msg);
+        }
+        finally
+        {
+            this.composition.Exit();
+        }
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        // A cancelled menu would leave F10 to put the window into its menu mode.
+        if ((keyData is (Keys.Shift | Keys.F10) or Keys.Apps) && this.IsComposing) return true;
+        switch (keyData)
+        {
+            case Keys.Control | Keys.A:
+                SelectAll();
+                return true;
+            case Keys.Control | Keys.Tab:
+            case Keys.Control | Keys.Shift | Keys.Tab:
+                return base.ProcessDialogKey(keyData & ~Keys.Control);
+            case Keys.Tab:
+                TryApplyEdit(EditorIndent.Tab(this.Text, this.SelectionStart, this.SelectionLength));
+                return true;
+            case Keys.Shift | Keys.Tab:
+                TryApplyEdit(EditorIndent.ShiftTab(this.Text, this.SelectionStart, this.SelectionLength));
+                return true;
+            case Keys.Enter:
+                TryApplyEdit(EditorIndent.Enter(this.Text, this.SelectionStart, this.SelectionLength));
+                return true;
+            case Keys.Control | Keys.V:
+            case Keys.Shift | Keys.Insert:
+                PasteFromClipboard();
+                return true;
+            case Keys.Control | Keys.Shift | Keys.Z:
+                Redo();
+                return true;
+        }
+        return base.ProcessCmdKey(ref msg, keyData) || EditorShortcuts.IsBlocked(keyData);
+    }
+
+    internal void PasteFromClipboard()
+    {
+        try
+        {
+            PastePlain(Clipboard.GetDataObject());
+        }
+        catch (ExternalException exception)
+        {
+            DebugLog.Exception(exception);
+        }
+    }
+
+    internal void PastePlain(IDataObject? data)
+    {
+        if (this.ReadOnly || data is null) return;
+        if (data.GetDataPresent(DataFormats.UnicodeText, true) && data.GetData(DataFormats.UnicodeText, true) is string text)
+        {
+            this.SelectedText = text;
+        }
+    }
+
+    protected override void OnKeyPress(KeyPressEventArgs e)
+    {
+        base.OnKeyPress(e);
+        if (e.Handled || this.ReadOnly || e.KeyChar is not ('{' or '}' or '(' or '[' or '\b')) return;
+        e.Handled = TryApplyEdit(BraceCompletion.Apply(this.Text, this.SelectionStart, this.SelectionLength, e.KeyChar));
+    }
+
+    private bool TryApplyEdit(BraceEdit? edit)
+    {
+        if (this.ReadOnly || edit is null) return false;
+        if (this.MaxLength > 0 && this.TextLength - edit.ReplaceLength + edit.Replacement.Length > this.MaxLength) return false;
+        Select(edit.ReplaceStart, edit.ReplaceLength);
+        if (edit.ReplaceLength != 0 || edit.Replacement.Length != 0)
+            this.SelectedText = edit.Replacement;
+        Select(edit.SelectionStart, edit.SelectionLength);
+        return true;
+    }
+}

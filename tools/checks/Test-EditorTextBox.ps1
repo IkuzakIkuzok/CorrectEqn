@@ -35,7 +35,7 @@ public sealed class EditorTextBoxCheck
 
     public EditorTextBoxCheck(string path)
     {
-        editorType = Assembly.LoadFrom(path).GetType("CorrectEqn.Commands.LatexEditorCommand+LatexTextBox", true);
+        editorType = Assembly.LoadFrom(path).GetType("CorrectEqn.Editor.LatexTextBox", true);
         const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
         processCmdKey = editorType.GetMethod("ProcessCmdKey", flags);
         pastePlain = editorType.GetMethod("PastePlain", flags);

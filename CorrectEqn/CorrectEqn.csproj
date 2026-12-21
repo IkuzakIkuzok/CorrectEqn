@@ -221,6 +221,11 @@
     <Compile Include="Diagnostics\DebugLog.cs" />
     <Compile Include="Commands\UpdateCommand.cs" />
     <Compile Include="Commands\LatexEditorCommand.cs" />
+    <Compile Include="Editor\EditorWindow.cs" />
+    <Compile Include="Editor\LatexTextBox.cs" />
+    <Compile Include="Editor\ImeCompositionState.cs" />
+    <Compile Include="Editor\EditorShortcuts.cs" />
+    <Compile Include="Editor\EditorContextMenu.cs" />
     <Compile Include="UI\LatexRibbon.cs" />
     <Compile Include="Numbering\EquationLabelView.cs" />
     <Compile Include="UI\WordDialog.cs" />
