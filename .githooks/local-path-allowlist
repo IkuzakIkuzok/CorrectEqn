@@ -1,0 +1,29 @@
+# Strings that look like absolute local paths but may stay (see docs/DEVELOPMENT.md, Git hooks).
+# Tool installation paths named in specs and docs
+C:/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/MSBuild.exe
+c:\Program Files\Common Files\Microsoft Shared\VSTO\10.0\VSTOInstaller.exe
+# Fictitious installation paths in the update tests and specs
+C:\Users\A B\AppData\Local\CorrectEqn\app
+C:/Users/A%20B/AppData/Local/CorrectEqn/app
+c:/users/a%20b/appdata/local/correcteqn/app
+C:/Users/A B/AppData/Local/CorrectEqn/app
+C:/Users/<user>/AppData/Local/CorrectEqn/app
+C:/repo/CorrectEqn/bin/Release/CorrectEqn.vsto
+C:/evil.txt
+# LaTeX: a one-letter variable, a colon and a command
+t:\begin
+t:\frac
+a:\iff
+a:\scriptstyle
+a:\middle
+x:\pm
+x:\implies
+# LaTeX: a row break (\\) followed by commands, read as a UNC path
+\\\hline\cline
+\\\hline\end
+\\Ln\end
+\\Ln-1\notag
+# The same, JSON-escaped in a test log
+\\le0\\end
+\\le2\\end
+\\notag\\end

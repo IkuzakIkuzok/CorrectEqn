@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-Checks .githooks/commit-msg: messages with GitHub issue-closing keywords are rejected, others pass.
+Checks .githooks/commit-msg: messages with GitHub issue-closing keywords or absolute local paths are rejected,
+others pass.
 
 .DESCRIPTION
 Runs the hook with Git for Windows' sh on sample messages written to temporary files, as git does before a commit,
@@ -23,6 +24,8 @@ if (-not $sh) { throw "sh.exe of Git for Windows not found above $git." }
 
 $nl = "`n"
 $scissors = '# ------------------------ >8 ------------------------'
+# Built at run time: written out, the path would itself be rejected by pre-commit.
+$localPath = 'C' + ':\work'
 $rejected = @(
     "Fixes #6",
     "Fix the parser${nl}${nl}fixes #12",
@@ -33,7 +36,9 @@ $rejected = @(
     "Fixed IkuzakIkuzok/CorrectEqn#9",
     "Closes https://github.com/IkuzakIkuzok/CorrectEqn/issues/8",
     "Subject${nl}${nl}Body text.${nl}FIXES #2",
-    "Subject`r`n`r`nFixes #6`r`n"
+    "Subject`r`n`r`nFixes #6`r`n",
+    "Moved files from $localPath",
+    "Subject${nl}${nl}Fixes #6, see $localPath\x"
 )
 $accepted = @(
     "Part of #8",

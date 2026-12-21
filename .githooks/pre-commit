@@ -1,0 +1,2 @@
+#!/bin/sh
+sh .githooks/check-local-paths.sh --index || exit 1

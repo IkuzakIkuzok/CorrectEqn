@@ -18,6 +18,15 @@ git config core.hooksPath .githooks
 an issue URL, …): issues are closed by the pull request's description, so refer to them in commits as `Issue #N` or
 `Part of #N`. `tools/checks/Test-CommitMsgHook.ps1` checks the hook and the setting.
 
+`.githooks/pre-commit` rejects a commit when any tracked file in the index (outside `.githooks/`) contains an absolute
+local path, and `.githooks/commit-msg` rejects such a path in the commit message too; both use
+`.githooks/check-local-paths.sh`. It finds drive-letter paths (a letter, a colon and a slash or backslash, also
+JSON-escaped), the current user's home folder in Windows, Git Bash and Unix spellings, and UNC paths. Write paths
+relative to the repository, or with placeholders such as `<repository>` and `%LOCALAPPDATA%`. A string that must stay
+can be listed in `.githooks/local-path-allowlist` (one fixed string per line, `#` for comments); it must cover the
+whole path, and other paths on the same line are still reported. If the check itself cannot run, the commit is
+rejected. Run its self-test with Git for Windows' sh: `sh .githooks/test-local-paths.sh`.
+
 ## Building
 
 - The add-in manifest must be signed. Create a certificate in the CorrectEqn project's **Properties → Signing**
@@ -363,7 +372,7 @@ means updating those paths and the scripts that call it.
 | `tools/release/New-Icon.ps1` | Draws the window icon |
 | `tools/release/install.cmd` | Installer shipped in the release zip |
 | `tools/checks/Test-WindowIcon.ps1` | Checks the window icon file and, after the Release build, that the add-in embeds it |
-| `tools/checks/Test-CommitMsgHook.ps1` | Checks that `.githooks/commit-msg` rejects issue-closing keywords and that `core.hooksPath` is set (see Git hooks) |
+| `tools/checks/Test-CommitMsgHook.ps1` | Checks that `.githooks/commit-msg` rejects issue-closing keywords and local paths, and that `core.hooksPath` is set (see Git hooks) |
 | `tools/checks/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/checks/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
 | `tools/checks/Test-EditorTextBox.ps1` | Checks the LaTeX editor's text box (edits, undo and redo, blocked shortcuts) in a hidden control of the built add-in |
