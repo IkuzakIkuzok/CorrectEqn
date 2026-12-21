@@ -6,6 +6,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using Xunit;
 
 namespace CorrectEqn.Update.Tests;
@@ -49,16 +50,73 @@ public sealed class DeploymentTests : IDisposable
         File.WriteAllText(Path.Combine(this.App, "CorrectEqn.vsto"), Manifest("1.7.0.0"));
     }
 
-    private Dictionary<string, byte[]> Snapshot() => Directory.GetFiles(this.App, "*", SearchOption.AllDirectories)
-        .ToDictionary(path => path.Substring(this.App.Length + 1).Replace('\\', '/'), File.ReadAllBytes);
+    private Dictionary<string, byte[]> Snapshot() => Snapshot(this.App);
+
+    private static Dictionary<string, byte[]> Snapshot(string directory) => Directory.GetFiles(directory, "*", SearchOption.AllDirectories)
+        .ToDictionary(path => path.Substring(directory.Length + 1).Replace('\\', '/'), File.ReadAllBytes);
+
+    private static FileStream Hold(string path) => new(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+
+    private sealed class ObservedOperations(Func<string, string?, bool> isTarget, Action<string, string>? move = null)
+    {
+        // A null destination identifies a deletion. Match at the time of the attempt, before the phase can change.
+        private readonly List<(string Source, string? Destination, bool Target, Exception? Error)> attempts = [];
+        public List<int> Delays { get; } = [];
+        public Exception?[] TargetErrors => [.. this.attempts.Where(a => a.Target).Select(a => a.Error)];
+
+        public void Move(string source, string destination) =>
+            Observe(source, destination, () => (move ?? Directory.Move)(source, destination));
+
+        public void Delete(string path) => Observe(path, null, () => Directory.Delete(path, true));
+
+        private void Observe(string source, string? destination, Action operation)
+        {
+            var target = isTarget(source, destination);
+            try { operation(); }
+            catch (Exception ex)
+            {
+                this.attempts.Add((source, destination, target, ex));
+                throw;
+            }
+            this.attempts.Add((source, destination, target, null));
+        }
+
+        public Action<int> ReleasingSleep(Action release) => ms =>
+        {
+            this.Delays.Add(ms);
+            if (this.attempts.LastOrDefault() is { Target: true, Error: not null }) release();
+            Thread.Sleep(ms);
+        };
+
+        public void AssertRetriedAfterFailure()
+        {
+            var errors = this.TargetErrors;
+            Assert.True(errors.Length >= 2);
+            var first = Assert.IsType<IOException>(errors.First(), exactMatch: false);
+            Assert.Contains(first.HResult, new[] { unchecked((int)0x80070005), unchecked((int)0x80070020) });
+            Assert.Null(errors.Last());
+            Assert.All(this.Delays, ms => Assert.Equal(100, ms));
+        }
+
+        public void AssertRetriesExhausted()
+        {
+            var errors = this.TargetErrors;
+            Assert.Equal(21, errors.Length);
+            Assert.All(errors, error => Assert.NotNull(error));
+        }
+    }
 
     private void AssertFiles(Dictionary<string, byte[]> expected)
     {
-        var actual = Snapshot();
-        Assert.Equal(expected.Keys.OrderBy(x => x), actual.Keys.OrderBy(x => x));
-        foreach (var pair in expected) Assert.Equal(pair.Value, actual[pair.Key]);
+        AssertSnapshot(expected, Snapshot());
         Assert.False(Directory.Exists(this.App + ".new"));
         Assert.False(Directory.Exists(this.App + ".old"));
+    }
+
+    private static void AssertSnapshot(Dictionary<string, byte[]> expected, Dictionary<string, byte[]> actual)
+    {
+        Assert.Equal(expected.Keys.OrderBy(x => x), actual.Keys.OrderBy(x => x));
+        foreach (var pair in expected) Assert.Equal(pair.Value, actual[pair.Key]);
     }
 
     [Theory]
@@ -161,6 +219,181 @@ public sealed class DeploymentTests : IDisposable
             return -300;
         }));
         Assert.Equal(1, calls);
+        AssertFiles(original);
+    }
+
+    [Fact]
+    public void HeldStagedFileDelaysReplacementUntilReleased()
+    {
+        CreateOld();
+        FileStream? held = null;
+        void Move(string source, string destination)
+        {
+            if (source == this.App + ".new") held ??= Hold(Path.Combine(source, "setup.exe"));
+            Directory.Move(source, destination);
+        }
+
+        var operations = new ObservedOperations((source, destination) => source == this.App + ".new" && destination == this.App, Move);
+        try { AssertInstallAfterRelease(operations, () => held?.Dispose()); }
+        finally { held?.Dispose(); }
+    }
+
+    [Fact]
+    public void HeldLeftoverBackupIsDeletedBeforeDigestValidation()
+    {
+        CreateOld();
+        var original = Snapshot();
+        var backup = Directory.CreateDirectory(this.App + ".old");
+        var path = Path.Combine(backup.FullName, "leftover");
+        File.WriteAllText(path, "discard");
+        var operations = new ObservedOperations((source, destination) => source == backup.FullName && destination is null);
+        var held = Hold(path);
+        try
+        {
+            var deployment = new Deployment(this.App, operations.ReleasingSleep(held.Dispose), operations.Move, operations.Delete);
+            var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), new string('0', 64), Expected, _ => 0));
+            Assert.Equal("The package SHA-256 digest does not match the release.", error.Message);
+            operations.AssertRetriedAfterFailure();
+        }
+        finally { held.Dispose(); }
+        AssertFiles(original);
+    }
+
+    [Theory]
+    [InlineData("app.new", "leftover", null)]
+    [InlineData("app", "old.txt", "app.old")]
+    public void HeldExistingFileDelaysInstallationUntilReleased(string folder, string file, string? destinationFolder)
+    {
+        CreateOld();
+        var directory = Path.Combine(this.root, folder);
+        var path = Path.Combine(directory, file);
+        if (file == "leftover")
+        {
+            Directory.CreateDirectory(directory);
+            File.WriteAllText(path, "discard");
+        }
+        var target = destinationFolder is null ? null : Path.Combine(this.root, destinationFolder);
+        var operations = new ObservedOperations((source, destination) => source == directory && destination == target);
+        var held = Hold(path);
+        try { AssertInstallAfterRelease(operations, held.Dispose); }
+        finally { held.Dispose(); }
+    }
+
+    private void AssertInstallAfterRelease(ObservedOperations operations, Action release)
+    {
+        var contents = Contents();
+        var calls = 0;
+        var deployment = new Deployment(this.App, operations.ReleasingSleep(release), operations.Move, operations.Delete);
+        deployment.Install(Package(contents), null, Expected, _ => { calls++; return 0; });
+        operations.AssertRetriedAfterFailure();
+        Assert.Equal(1, calls);
+        AssertFiles(contents.Where(p => p.Key.StartsWith("app/", StringComparison.Ordinal)).ToDictionary(p => p.Key.Substring(4), p => p.Value));
+    }
+
+    [Theory]
+    [InlineData("app", "setup.exe", null)]
+    [InlineData("app.old", "old.txt", "app")]
+    public void HeldFileDelaysRollbackUntilReleased(string folder, string file, string? destinationFolder)
+    {
+        CreateOld();
+        var original = Snapshot();
+        var directory = Path.Combine(this.root, folder);
+        var target = destinationFolder is null ? null : Path.Combine(this.root, destinationFolder);
+        var calls = 0;
+        FileStream? held = null;
+        var operations = new ObservedOperations((source, destination) => calls > 0 && source == directory && destination == target);
+        var deployment = new Deployment(this.App, operations.ReleasingSleep(() => held?.Dispose()), operations.Move, operations.Delete);
+        try
+        {
+            var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ =>
+            {
+                calls++;
+                held ??= Hold(Path.Combine(directory, file));
+                return -300;
+            }));
+            Assert.Equal("VSTOInstaller exited with code -300.", error.Message);
+            operations.AssertRetriedAfterFailure();
+            Assert.Equal(1, calls);
+        }
+        finally { held?.Dispose(); }
+        AssertFiles(original);
+    }
+
+    [Fact]
+    public void PersistentHoldOnOriginalStopsInstallationAfterTwentyRetries()
+    {
+        CreateOld();
+        var original = Snapshot();
+        var operations = new ObservedOperations((source, destination) => source == this.App && destination == this.App + ".old");
+        var calls = 0;
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete);
+        var held = Hold(Path.Combine(this.App, "old.txt"));
+        try
+        {
+            var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ => { calls++; return 0; }));
+            Assert.Equal("Could not install the update package.", error.Message);
+            Assert.IsType<IOException>(error.InnerException);
+            operations.AssertRetriesExhausted();
+            Assert.Equal(0, calls);
+        }
+        finally { held.Dispose(); }
+        AssertFiles(original);
+    }
+
+    [Fact]
+    public void PersistentHoldOnBackupLeavesOriginalFilesInBackupAfterTwentyRetries()
+    {
+        CreateOld();
+        var original = Snapshot();
+        var backup = this.App + ".old";
+        var operations = new ObservedOperations((source, destination) => source == backup && destination == this.App);
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete);
+        FileStream? held = null;
+        try
+        {
+            var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ =>
+            {
+                held ??= Hold(Path.Combine(backup, "old.txt"));
+                return -300;
+            }));
+            Assert.Equal("The update failed and the installation folder could not be restored.", error.Message);
+            Assert.IsType<AggregateException>(error.InnerException);
+            operations.AssertRetriesExhausted();
+            Assert.False(Directory.Exists(this.App));
+            Assert.False(Directory.Exists(this.App + ".new"));
+        }
+        finally { held?.Dispose(); }
+        AssertSnapshot(original, Snapshot(backup));
+    }
+
+    [Theory]
+    [InlineData("exists")]
+    [InlineData("missing")]
+    [InlineData("unauthorized")]
+    public void NonTransientBackupFailureIsNotRetried(string failure)
+    {
+        CreateOld();
+        var original = Snapshot();
+        Exception cause = failure switch
+        {
+            "exists" => new IOException("exists", unchecked((int)0x800700B7)),
+            "missing" => new DirectoryNotFoundException(),
+            "unauthorized" => new UnauthorizedAccessException(),
+            _ => throw new ArgumentOutOfRangeException(nameof(failure))
+        };
+        var calls = 0;
+        bool IsBackup(string source, string? destination) => source == this.App && destination == this.App + ".old";
+        var operations = new ObservedOperations(IsBackup, (source, destination) =>
+        {
+            if (IsBackup(source, destination)) throw cause;
+            Directory.Move(source, destination);
+        });
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete);
+        var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ => { calls++; return 0; }));
+        Assert.Equal("Could not install the update package.", error.Message);
+        Assert.Same(cause, error.InnerException);
+        Assert.Same(cause, Assert.Single(operations.TargetErrors));
+        Assert.Equal(0, calls);
         AssertFiles(original);
     }
 

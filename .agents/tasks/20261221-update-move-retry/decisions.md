@@ -1,0 +1,8 @@
+- [Codex] Used a bounded loop with an exception filter to preserve the final exception unchanged.
+- [Codex] Shared file-holding and snapshot helpers across tests to verify real filesystem behavior and original file contents.
+- [Codex] Used actual 100 ms waits in releasing delegates to allow independent transient holds to clear.
+- [Codex] Recorded pre-rollback and rollback waits separately while retaining the specified total assertions.
+- [Codex] Added an isolated test for deleting a held leftover `app.old` directory.
+- [Codex] Used a shared `ObservedOperations` helper to record attempts and identify targets consistently.
+- [Codex] Retained the leftover-backup test to cover deletion before digest validation.
+- [Codex] Preserved real 100 ms waits in targeted-release tests to accommodate incidental filesystem contention.
