@@ -367,9 +367,14 @@ internal static class LatexEditorCommand
         }
 
         private bool immComposing;
+        private int wndProcDepth;
+        private bool composingAtEntry;
+
+        internal bool IsComposing => this.IsHandleCreated &&
+            (this.immComposing || (this.wndProcDepth > 0 && this.composingAtEntry) || QueryImeComposition());
 
         // Word uses TSF, which does not send the WM_IME composition messages.
-        internal bool IsComposing => this.immComposing ||
+        private bool QueryImeComposition() =>
             SendMessage(this.Handle, EM_GETIMECOMPMODE, IntPtr.Zero, IntPtr.Zero) != IntPtr.Zero;
 
         internal LatexTextBox()
@@ -391,9 +396,23 @@ internal static class LatexEditorCommand
 
         protected override void WndProc(ref Message m)
         {
-            if (m.Msg == WM_IME_STARTCOMPOSITION) this.immComposing = true;
-            base.WndProc(ref m);
-            if (m.Msg == WM_IME_ENDCOMPOSITION) this.immComposing = false;
+            // SendMessage itself reenters WndProc.
+            this.wndProcDepth++;
+            try
+            {
+                // Word can briefly report no composition while handling a key.
+                if (this.wndProcDepth == 1)
+                    this.composingAtEntry = this.IsHandleCreated && QueryImeComposition();
+
+                if (m.Msg == WM_IME_STARTCOMPOSITION) this.immComposing = true;
+                base.WndProc(ref m);
+                if (m.Msg == WM_IME_ENDCOMPOSITION) this.immComposing = false;
+            }
+            finally
+            {
+                this.wndProcDepth--;
+                if (this.wndProcDepth == 0) this.composingAtEntry = false;
+            }
         }
 
         private ContextMenuStrip CreateEditorMenu(UiStrings strings)
