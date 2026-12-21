@@ -69,6 +69,7 @@ already has an `\end` for it.
 **Tab** inserts two spaces at the cursor, or indents every selected line by two spaces, and **Shift+Tab** removes one
 level. **Enter** keeps the current line's indentation; between `\begin{…}` and its `\end{…}` it puts the
 `\end{…}` on its own line, with an indented line in between. **Ctrl+Tab** moves to the buttons.
+**Ctrl+Z** undoes the last change, whether typed or made by these aids; pressing it again redoes it.
 While you type, the line under the text shows the first conversion error and where it is (line and character);
 the document-dependent checks, such as undefined labels, are made when inserting.
 **Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and

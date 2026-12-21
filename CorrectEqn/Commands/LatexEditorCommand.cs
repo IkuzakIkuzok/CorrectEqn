@@ -378,7 +378,7 @@ internal static class LatexEditorCommand
             if (this.MaxLength > 0 && this.TextLength - edit.ReplaceLength + edit.Replacement.Length > this.MaxLength) return false;
             Select(edit.ReplaceStart, edit.ReplaceLength);
             if (edit.ReplaceLength != 0 || edit.Replacement.Length != 0)
-                this.SelectedText = edit.Replacement;
+                Paste(edit.Replacement);
             Select(edit.SelectionStart, edit.SelectionLength);
             return true;
         }
