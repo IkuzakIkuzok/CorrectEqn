@@ -2,3 +2,5 @@
 - [Codex] Built the context menu in `LatexTextBox` using `UiStrings.Current` (keeps menu behavior and ownership together).
 - [Codex] Used inline C# for the PowerShell check script (preserves the existing reflection and native-message testing mechanism).
 - [Codex] Renamed the script through the filesystem (preserves the Git index as required by AGENTS.md).
+- [Codex] Used a private `immComposing` flag alongside the RichEdit query to preserve both composition detection paths.
+- [Codex] Restarted the existing timer directly during composition to avoid incrementing the text revision unnecessarily.
