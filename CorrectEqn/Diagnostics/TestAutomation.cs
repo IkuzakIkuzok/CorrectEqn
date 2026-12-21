@@ -8,7 +8,7 @@ using Word = Microsoft.Office.Interop.Word;
 
 namespace CorrectEqn.Diagnostics;
 
-// Test-only entry for tools/ConversionHarness.ps1. Compiled only with -p:EnableTestAutomation=true; never in a release.
+// Test-only entry for tools/harness/ConversionHarness.ps1. Compiled only with -p:EnableTestAutomation=true; never in a release.
 [ComVisible(true)]
 [InterfaceType(ComInterfaceType.InterfaceIsDual)]
 public interface ITestAutomation

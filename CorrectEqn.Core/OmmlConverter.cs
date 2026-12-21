@@ -56,7 +56,7 @@ internal static class Omml
     internal static XElement Run(string text) => E("r", E("t", new XAttribute(XNamespace.Xml + "space", "preserve"), text));
     // Also the layout-chain breaker of OmmlNesting.BreakLayoutChains. Word's layout time was measured to depend
     // critically on how m:phant is handled (docs/WORD-BEHAVIOR.md, "Nesting depth"), and only these properties and
-    // this placement were measured: after changing either, measure the chains again (tools/Measure-EquationLayout.ps1).
+    // this placement were measured: after changing either, measure the chains again (tools/render/Measure-EquationLayout.ps1).
     internal static XElement ZeroSizePhantom() => E("phant",
         E("phantPr", Val("show", "0"), Val("zeroWid", "1"), Val("zeroAsc", "1"), Val("zeroDesc", "1")), E("e"));
     internal static XElement Delimiter(string begin, string end, object content) => E("d",

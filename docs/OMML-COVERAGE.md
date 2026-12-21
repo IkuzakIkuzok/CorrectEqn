@@ -8,12 +8,12 @@ for it.
 
 - **Generated today**: the element and property names emitted by `CorrectEqn.Core/Parsing/LatexParser.cs` and
   `OmmlConverter.cs`, checked against the support tables of the LaTeX reference.
-- **Not generated**: hand-written OMML cases. `tools/Invoke-OmmlProbe.ps1` inserts each case into a separate hidden
+- **Not generated**: hand-written OMML cases. `tools/render/Invoke-OmmlProbe.ps1` inserts each case into a separate hidden
   Word with `Range.InsertXML` and then:
   - renders each case to PNG contact sheets;
   - checks which properties survive insertion;
   - saves the document as .docx, reopens it, and checks again.
-  The cases are in `tools/omml-probe-cases.py`; the case ids below refer to them.
+  The cases are in `tools/render/omml-probe-cases.py`; the case ids below refer to them.
 
 ## Categories
 
@@ -200,7 +200,7 @@ Rules for all tasks:
   - strict conversion rejects the input;
   - approximate conversion drops or replaces that part and lists the substitution in its dialog.
   - Nothing is silently ignored.
-- Probe new OMML shapes in Word (`tools/Invoke-OmmlProbe.ps1`) before presenting the spec.
+- Probe new OMML shapes in Word (`tools/render/Invoke-OmmlProbe.ps1`) before presenting the spec.
 
 Left out:
 - `\big` as a non-growing `d`: no visible benefit.

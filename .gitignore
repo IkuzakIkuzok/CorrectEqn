@@ -12,5 +12,5 @@ TestResults/
 .agents/tasks/*/review.md
 .agents/tasks/*/codex-notes.md
 
-# Release output (tools/New-Release.ps1)
+# Release output (tools/release/New-Release.ps1)
 artifacts/

@@ -137,7 +137,7 @@ What follows the box and what does not:
     denominator of a stacked fraction and in scripts it draws the inline form (text-size symbol, limits at the side)
     whatever the `limLoc`, as LaTeX does in text style. Under `−1` in display math the limits stay above and below;
     `+1` around an `m:nary` in a display fraction's numerator still gives the inline form (2026-12-13, probe cases
-    `NF*` of `tools/Invoke-OmmlProbe.ps1`).
+    `NF*` of `tools/render/Invoke-OmmlProbe.ps1`).
 - Word does not distinguish display and inline math for superscript position or radical spacing either: `x^2` and
   `\sqrt{x}` look the same in both.
 
@@ -172,7 +172,7 @@ Checked through the object model (`Bookmarks`, `Fields`, `Range.InsertXML`) in a
 
 ## Renaming the references to a label
 
-Measured with `tools/Measure-ReferenceUpdate.ps1` (Release, hidden Word, 2026-12-20, task 20261220-reference-cost).
+Measured with `tools/probes/Measure-ReferenceUpdate.ps1` (Release, hidden Word, 2026-12-20, task 20261220-reference-cost).
 The timed code runs inside Word through the test automation entry. Each document holds two numbered equations
 (`eq:target`, `eq:other`) and N references to each, so 2N+2 fields: all in the main text (one per paragraph), or
 spread over the main text, ten footnotes, ten comments, the primary header and a text box. The rename adds the new
@@ -223,7 +223,7 @@ change, so the shown results stay right.
 | The same rename (each) in documents built with `InsertXML` and with `Fields.Add` plus `Field.Update()` one by one in the same session | 25 s against 111 s for 1000 references in the main text; about the same for 100 (1.4 s against 1.8 s) | The cost depends on the document's state, not only on the number of fields; measure on documents that were saved and reopened before deciding limits | 2026-12-20, 20261220-reference-cost |
 | Scanning the same document twice | 12 s the first time and 30 s the second time for 6002 fields in the main text | Times of one try vary; take them as orders of magnitude | 2026-12-20, 20261220-reference-cost |
 | `Range.InsertXML` at the end of a footnote's `Range` (`Footnotes[n].Range.End`) | The content goes to the start of the next footnote, and for the last footnote into the footnote story outside every footnote; such references are not restored by undo and are gone after saving and reopening | Insert at least one character inside the note. The spread rows above (InsertXML documents) had about 5 % of the references misplaced this way | 2026-12-20, 20261220-reference-cost |
-| `Document.Undo(1)` after a rename in one `UndoRecord` custom record, references in ten footnotes (30 to the label): added by `InsertXML` inside the notes, by `Fields.Add` as the add-in does, or by converting `\ref{…}` with the add-in; each with the document fresh or saved and reopened; codes rewritten with or without `Field.Update()` | Every reference and the old bookmark come back in all twelve cases (`tools/Test-FootnoteReferenceUndo.ps1`) | One undo step restores a rename in footnotes | 2026-12-20, 20261220-reference-cost |
+| `Document.Undo(1)` after a rename in one `UndoRecord` custom record, references in ten footnotes (30 to the label): added by `InsertXML` inside the notes, by `Fields.Add` as the add-in does, or by converting `\ref{…}` with the add-in; each with the document fresh or saved and reopened; codes rewritten with or without `Field.Update()` | Every reference and the old bookmark come back in all twelve cases (`tools/probes/Test-FootnoteReferenceUndo.ps1`) | One undo step restores a rename in footnotes | 2026-12-20, 20261220-reference-cost |
 
 ### Fresh and reopened documents
 
@@ -251,7 +251,7 @@ same document after undoing the first.
 
 ### References and equations with tracked changes
 
-`tools/Probe-ReferenceRevisions.ps1` (task 20261220-rename-label) renames eq:target with Track Changes off, as the
+`tools/probes/Probe-ReferenceRevisions.ps1` (task 20261220-rename-label) renames eq:target with Track Changes off, as the
 rename would (new bookmark on the old one's range, codes rewritten, old bookmark deleted, one custom undo record), in
 a document whose one reference or equation carries tracked changes; each outcome on a fresh copy, F9 after each.
 
@@ -290,7 +290,7 @@ VML fallback) placed by Word and by `Shapes.AddTextbox`, and a picture added wit
 
 ## Stories other than the main text
 
-Checked through the object model with `tools/Test-StoryConversions.ps1` and one-off probes in a separate Word instance.
+Checked through the object model with `tools/word-checks/Test-StoryConversions.ps1` and one-off probes in a separate Word instance.
 
 | Construct or operation | What Word does | Consequence | Checked |
 |---|---|---|---|
@@ -304,7 +304,7 @@ Checked through the object model with `tools/Test-StoryConversions.ps1` and one-
 | Reading `Document.TrackRevisions` while a modern comment card is selected (the human's Word, 2026-12-18; `Type.InvokeMember` from PowerShell, and the add-in's own conversion) | A new comment being written, input empty or with text typed, also after a click on the ribbon (the add-in's conversion): `COMException` 0x800A11FD (Word error 4605), "ウィンドウでコメント カードが選択されています、TrackRevisions メソッドまたはプロパティは使用できません。" ("the TrackRevisions method or property is not available because a comment card is selected in the window"). With the caret in the main text, and after the new comment was cancelled and the main text clicked: `False`, no error. The read leaves the card open | A collapsed main-text selection with this error is a comment card, not the main text. Error 4605 is Word's generic "method or property is not available" number, also used for other causes, so the number alone does not name the comment card. The add-in's conversion reads it before any other check that could tell, so it showed "An unexpected error occurred" with Word's message instead of refusing the comment | 2026-12-18, 20261218-paste-latex |
 | `Document.TrackRevisions` and `Document.ShowRevisions` read with PowerShell's property syntax while a posted comment's card is clicked, edited (pen button) or replied to (selection in `wdCommentsStory`), and while a new comment is being written | Both return `$null` (PowerShell hides an error from a property get); the same reads give `False` and `True` with the caret in the main text or a main-text selection. `Revisions.Count`, `Comments.Count`, `Bookmarks.Count`, `View.RevisionsFilter`, `View.Type` and the selection range's `Text`, `Revisions`, `OMaths`, `Fields`, `Paragraphs(1)`, `Information(wdWithInTable)` and `WordOpenXML` are read without error in all of these | Probably the same error as in the previous row for posted comments too (not checked by number); those cases are refused earlier by the comment-story check | 2026-12-18, 20261218-paste-latex |
 | The reads of the previous row, once a second, while a new comment is being written (empty) | The new comment's card disappeared from the screen during the samples; Word still held the unposted comment (closing Word asked about a comment not yet posted). Reading only `Selection` (story, start, end, text), `Document.Comments` and the main text around the caret did not close it, nor did `TrackRevisions` alone | One of the other reads closes an unposted comment's card, which one was not narrowed down: check that the comment-card case is decided before any of them | 2026-12-18, 20261218-paste-latex |
-| `Document.TrackRevisions` read in other states (separate hidden Word, `Type.InvokeMember`; then the add-in's conversion of a selected `$x$` through `tools/ConversionHarness.ps1`, build of e8ce5a6) | `COMException` 0x800A11FD (Word error 4605) also with restricted editing set to filling in forms (`Protect(wdAllowOnlyFormFields)`: "文書が保護されているため、…"), in Read Mode (`View.ReadingLayout`: "閲覧ではこのコマンドを使用できないため、…") and for a document opened read-only (it opens in Read Mode). No error with restricted editing set to tracked changes, comments or no changes (read only), in the Original view, or with Track Changes on. The add-in's conversion in the forms and Read Mode documents shows "An unexpected error occurred during conversion." with Word's message and changes nothing. With restricted editing set to comments it shows the same error with "この選択範囲は保護されているため、編集できません。" ("this selection is protected"), raised later than this read. Mark as Final was not checked (it showed a dialog that hidden Word could not answer) | Error 4605 at this read means a comment card, a forms-protected document or Read Mode, so a refusal on it must not name only comments | 2026-12-18, 20261218-comment-card-refusal |
+| `Document.TrackRevisions` read in other states (separate hidden Word, `Type.InvokeMember`; then the add-in's conversion of a selected `$x$` through `tools/harness/ConversionHarness.ps1`, build of e8ce5a6) | `COMException` 0x800A11FD (Word error 4605) also with restricted editing set to filling in forms (`Protect(wdAllowOnlyFormFields)`: "文書が保護されているため、…"), in Read Mode (`View.ReadingLayout`: "閲覧ではこのコマンドを使用できないため、…") and for a document opened read-only (it opens in Read Mode). No error with restricted editing set to tracked changes, comments or no changes (read only), in the Original view, or with Track Changes on. The add-in's conversion in the forms and Read Mode documents shows "An unexpected error occurred during conversion." with Word's message and changes nothing. With restricted editing set to comments it shows the same error with "この選択範囲は保護されているため、編集できません。" ("this selection is protected"), raised later than this read. Mark as Final was not checked (it showed a dialog that hidden Word could not answer) | Error 4605 at this read means a comment card, a forms-protected document or Read Mode, so a refusal on it must not name only comments | 2026-12-18, 20261218-comment-card-refusal |
 | `InsertParagraphAfter` on the last paragraph of a comment followed by another comment (also on a range of just its paragraph mark) | Nothing is added, no error | `InsertBefore("\r")` at the paragraph's `End - 1` (or `Selection.TypeParagraph`) adds the paragraph; the display equation stays display | 2026-12-12, 20261212-story-support |
 | `SEQ` fields in footnotes, endnotes, comments, text boxes | Counted per story, independently of the main text (`(1)` again) | Automatic numbers are refused outside the main text | 2026-12-12, 20261212-story-support |
 | `SEQ` fields in headers and footers | Result "エラー! メイン文書しかありません。" (main document only) | Same | 2026-12-12, 20261212-story-support |
@@ -312,7 +312,7 @@ Checked through the object model with `tools/Test-StoryConversions.ps1` and one-
 
 ## Tracked revisions
 
-Checked through the object model with `tools/Test-TrackedRevisions.ps1` in a separate Word instance (GitHub issue #1),
+Checked through the object model with `tools/word-checks/Test-TrackedRevisions.ps1` in a separate Word instance (GitHub issue #1),
 in All Markup, Simple Markup, No Markup and Original. "Before" is the add-in at 3253cdd.
 
 | Construct or operation | What Word does | Consequence | Checked |
@@ -369,7 +369,7 @@ hold for any insertion at a caret.
 ## Focus after a modal window
 
 Checked on 2026-12-19 for task `20261219-window-focus` (issue #4), in the human's visible Word with the add-in built
-from main at 904154a, Microsoft IME and ATOK. `tools/Watch-WordFocus.ps1` logged the focus of Word's UI thread
+from main at 904154a, Microsoft IME and ATOK. `tools/probes/Watch-WordFocus.ps1` logged the focus of Word's UI thread
 (`GetGUIThreadInfo`) while the human opened the LaTeX Editor and closed it, and applied one object-model call from
 outside the process right after the editor closed (10–40 ms later). The Labels window opens the same way and showed
 the same symptom (keys typed after Esc reach nothing); it was not logged.

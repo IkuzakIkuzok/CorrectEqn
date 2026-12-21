@@ -16,7 +16,7 @@ git config core.hooksPath .githooks
 
 `.githooks/commit-msg` rejects commit messages with GitHub issue-closing keywords (`Fixes #N`, `closes: owner/repo#N`,
 an issue URL, …): issues are closed by the pull request's description, so refer to them in commits as `Issue #N` or
-`Part of #N`. `tools/Test-CommitMsgHook.ps1` checks the hook and the setting.
+`Part of #N`. `tools/checks/Test-CommitMsgHook.ps1` checks the hook and the setting.
 
 ## Building
 
@@ -41,8 +41,8 @@ A Debug build registers `bin\Debug\CorrectEqn.vsto`; build Release again to swit
 Release builds never log. After changing logging calls, check both builds:
 
 ```sh
-powershell -ExecutionPolicy Bypass -File tools/Test-DebugLog.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/Test-DebugLog.ps1 -Configuration Debug
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-DebugLog.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-DebugLog.ps1 -Configuration Debug
 ```
 
 The script reads the IL of `bin\<Configuration>\CorrectEqn.dll`: Release must contain no call to `DebugLog`, and Debug
@@ -59,8 +59,8 @@ Run these before committing; all must pass.
 ```sh
 dotnet format CorrectEqn.slnx --verify-no-changes --severity info
 MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -warnaserror -nologo -v:m
-powershell -ExecutionPolicy Bypass -File tools/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
-powershell -ExecutionPolicy Bypass -File tools/Test-ConversionHarness.ps1
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
+powershell -ExecutionPolicy Bypass -File tools/harness/Test-ConversionHarness.ps1
 dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
 ```
@@ -143,25 +143,25 @@ for either configuration. Check that the build contains the automation entry bef
 
 ```sh
 MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -p:EnableTestAutomation=true
-powershell -ExecutionPolicy Bypass -File tools/Test-TestAutomation.ps1 -Configuration Release -Expect Present
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Present
 ```
 
-Each script starts its own hidden Word through `tools/ConversionHarness.ps1` and runs conversions and pastes
+Each script starts its own hidden Word through `tools/harness/ConversionHarness.ps1` and runs conversions and pastes
 inside Word through the test automation entry. The harness refuses to start the checks if Word loaded a different
 build. It answers message boxes automatically in both Word and PowerShell. They may flash on screen.
 The harness reports messages shown outside a conversion or paste with the next call as `STRAY: …`, so a check
 that does not expect them fails.
 
 ```sh
-powershell -ExecutionPolicy Bypass -File tools/Test-StoryConversions.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/Test-TrackedRevisions.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/Test-LabelAddition.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/Test-LabelRename.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/Test-SidesetDialog.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/Test-CaretShapeAnchors.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/Test-PasteLatex.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/Test-UnavailableDocuments.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/Test-EditorComments.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-StoryConversions.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-TrackedRevisions.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-LabelAddition.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-LabelRename.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-SidesetDialog.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-CaretShapeAnchors.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PasteLatex.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-UnavailableDocuments.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorComments.ps1 -Configuration Release
 ```
 
 Word on this PC loads the test build until the next normal build. After the checks, rebuild without the property
@@ -177,18 +177,18 @@ To look at how converted equations render (the "render check" criteria of task s
 tab-separated file (id, `Inline` or `Display`, LaTeX) and run, with Word closed:
 
 ```sh
-powershell -ExecutionPolicy Bypass -File tools/Invoke-ConversionRender.ps1 -Samples tools/render-samples/style-switches.tsv
+powershell -ExecutionPolicy Bypass -File tools/render/Invoke-ConversionRender.ps1 -Samples tools/render/samples/style-switches.tsv
 ```
 
 It converts each sample with the built `CorrectEqn.Core.dll` and writes contact sheets (`sheet<n>.png`) to
 `%TEMP%\CorrectEqn-conversion-render`. Inline samples are set between text so that Word renders them as inline math.
-Sample files used by earlier tasks are kept in `tools/render-samples/`.
+Sample files used by earlier tasks are kept in `tools/render/samples/`.
 
 To time how long Word takes to insert, lay out and render converted equations (for example deeply nested
 ones), run, with Word closed:
 
 ```sh
-powershell -ExecutionPolicy Bypass -File tools/Measure-EquationLayout.ps1 -Samples tools/render-samples/layout-chains.tsv
+powershell -ExecutionPolicy Bypass -File tools/render/Measure-EquationLayout.ps1 -Samples tools/render/samples/layout-chains.tsv
 ```
 
 It reads the same sample files, takes the `CorrectEqn.Core.dll` to use with `-Dll` (the built Release by default), and
@@ -201,7 +201,7 @@ rendering.
 Users install from a zip on GitHub Releases (see the README). To make one:
 
 ```sh
-powershell -ExecutionPolicy Bypass -File tools/New-Release.ps1 -Version 1.2.0
+powershell -ExecutionPolicy Bypass -File tools/release/New-Release.ps1 -Version 1.2.0
 ```
 
 The script refuses to run when the working tree has uncommitted changes or when a tag `v<version>` at or above the
@@ -217,7 +217,7 @@ gh release create v1.2.0 artifacts/CorrectEqn-1.2.0.zip
 ```
 
 How the installer works: ClickOnce upgrades an add-in only from the location it was first installed from.
-`install.cmd` (source: `tools/install.cmd`) therefore copies `app/` to `%LOCALAPPDATA%\CorrectEqn\app` and runs
+`install.cmd` (source: `tools/release/install.cmd`) therefore copies `app/` to `%LOCALAPPDATA%\CorrectEqn\app` and runs
 `setup.exe` from there, so every release is installed from the same place wherever the zip was extracted.
 It also removes the mark of the web (`Zone.Identifier`) from that copy: Office treats a marked add-in as coming
 from the internet zone and refuses a self-signed one without even asking (`robocopy` copies the mark along).
@@ -316,7 +316,7 @@ project root.
 | `CorrectEqn/Numbering/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
 | `CorrectEqn/UI/WordDialog.cs` | Shows windows over Word and returns the focus to the document when they close |
 | `CorrectEqn/UI/AppIcon.cs` | The add-in's window icon, read from `Resources/CorrectEqn.ico` |
-| `CorrectEqn/Resources/CorrectEqn.ico` | Window icon; generated by `tools/New-Icon.ps1` |
+| `CorrectEqn/Resources/CorrectEqn.ico` | Window icon; generated by `tools/release/New-Icon.ps1` |
 | `CorrectEqn/Commands/HelpCommand.cs` | Opens the user guide (`docs/USAGE.md`) on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
 | `CorrectEqn/Conversion/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
 | `CorrectEqn/Commands/LatexEditorCommand.cs` | LaTeX editor window with brace completion; inserts through the paste path |
@@ -329,36 +329,56 @@ project root.
 | `CorrectEqn/UI/Messages.cs` | Shows message boxes and formats unexpected errors |
 | `CorrectEqn/ThisAddIn.cs` | Add-in entry point; returns the ribbon |
 | `CorrectEqn/Diagnostics/TestAutomation.cs` | Automation entry for the Word checks (`TEST_AUTOMATION` builds only). Can run a helper assembly's static method in Word |
-| `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
-| `tools/New-Icon.ps1` | Draws the window icon |
-| `tools/Test-WindowIcon.ps1` | Checks the window icon file and, after the Release build, that the add-in embeds it |
-| `tools/Test-CommitMsgHook.ps1` | Checks that `.githooks/commit-msg` rejects issue-closing keywords and that `core.hooksPath` is set (see Git hooks) |
-| `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
-| `tools/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
-| `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
-| `tools/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
-| `tools/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |
-| `tools/FlatOpc.ps1` | Builds the Flat OPC package that `Range.InsertXML` takes, for the tools scripts |
-| `tools/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
-| `tools/Test-TrackedRevisions.ps1` | Checks conversions with tracked changes across markup views (see Story conversion checks) |
-| `tools/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |
-| `tools/Test-LabelRename.ps1` | Checks renaming labels from the Labels window (see Story conversion checks) |
-| `tools/Test-SidesetDialog.ps1` | Checks the sideset approximation dialog (see Story conversion checks) |
-| `tools/Test-PasteLatex.ps1` | Checks pasting LaTeX at the cursor or over a selection (see Story conversion checks) |
-| `tools/Test-CaretShapeAnchors.ps1` | Checks conversions next to text box anchors (see Story conversion checks) |
-| `tools/Test-UnavailableDocuments.ps1` | Checks that conversion is refused in Read Mode and in documents restricted to filling in forms (see Story conversion checks) |
-| `tools/Test-EditorComments.ps1` | Checks that the LaTeX editor refuses an equation a posted comment would lose, and keeps comments that enclose or touch it (see Story conversion checks) |
-| `tools/Invoke-OmmlProbe.ps1`, `tools/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |
-| `tools/Invoke-ConversionRender.ps1`, `tools/render-samples/` | Converts LaTeX samples and renders them in a hidden Word (see Render checks) |
-| `tools/Measure-EquationLayout.ps1` | Times insertion, layout and rendering of converted samples in a hidden Word (see Render checks) |
-| `tools/Measure-RevisionCost.ps1` | Times one conversion in documents with many tracked deletions in a hidden Word (`-Count 0,1000`; Word closed) |
-| `tools/Measure-BookmarkNames.ps1` | Times and counts allocations of bookmark-name encoding and decoding for a Core DLL (`-Dll`; run in a fresh process per DLL) |
-| `tools/Measure-ReferenceUpdate.ps1`, `tools/ReferenceCostProbe.cs` | Times scanning, rewriting and updating the references to a label and renaming its bookmark, inside a hidden Word (`EnableTestAutomation` build; Word closed) |
-| `tools/Test-FootnoteReferenceUndo.ps1` | Checks that one undo restores a label rename in footnotes, for references added three ways, fresh and reopened (`EnableTestAutomation` build; Word closed) |
-| `tools/Probe-ReferenceRevisions.ps1` | Shows what renaming a label does to references and equations with tracked changes, and times finding them (`EnableTestAutomation` build; Word closed) |
-| `tools/Compare-ConversionOutputs.ps1` | Converts every test input with two Core DLLs and lists the differences (`-Baseline`, `-Candidate`, `-InputList`) |
-| `tools/New-BracketInputs.ps1` | Writes random and deep bracket inputs for `Compare-ConversionOutputs.ps1 -InputList` |
-| `tools/install.cmd` | Installer shipped in the release zip |
+
+Scripts used outside the build are under `tools/`, one folder per purpose. Put a new script into the folder of its
+purpose. Scripts find the repository and each other relative to their own folder (`$PSScriptRoot`), so moving one
+means updating those paths and the scripts that call it.
+
+| Folder | Purpose |
+|---|---|
+| `tools/release/` | Building the release zip and the files it ships |
+| `tools/checks/` | Checks of the repository and of built assemblies that need no Word |
+| `tools/harness/` | Shared code for scripts that drive a hidden Word; the other Word scripts dot-source it |
+| `tools/word-checks/` | The Word checks run after an `EnableTestAutomation` build (see Story conversion checks) |
+| `tools/render/` | Rendering converted samples and hand-written OMML in a hidden Word, and their sample files |
+| `tools/probes/` | One-off measurements and probes of Word behaviour, kept for rerunning |
+| `tools/compare/` | Comparing outputs of two builds, or the content of documents before and after a split |
+| `tools/demo/` | Recording the README demo GIF (see `tools/demo/README.md`) |
+
+| File | Role |
+|---|---|
+| `tools/release/New-Release.ps1` | Builds the release zip (see Releasing) |
+| `tools/release/New-Icon.ps1` | Draws the window icon |
+| `tools/release/install.cmd` | Installer shipped in the release zip |
+| `tools/checks/Test-WindowIcon.ps1` | Checks the window icon file and, after the Release build, that the add-in embeds it |
+| `tools/checks/Test-CommitMsgHook.ps1` | Checks that `.githooks/commit-msg` rejects issue-closing keywords and that `core.hooksPath` is set (see Git hooks) |
+| `tools/checks/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
+| `tools/checks/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
+| `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
+| `tools/harness/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
+| `tools/harness/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |
+| `tools/harness/FlatOpc.ps1` | Builds the Flat OPC package that `Range.InsertXML` takes, for the tools scripts |
+| `tools/word-checks/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
+| `tools/word-checks/Test-TrackedRevisions.ps1` | Checks conversions with tracked changes across markup views (see Story conversion checks) |
+| `tools/word-checks/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |
+| `tools/word-checks/Test-LabelRename.ps1` | Checks renaming labels from the Labels window (see Story conversion checks) |
+| `tools/word-checks/Test-SidesetDialog.ps1` | Checks the sideset approximation dialog (see Story conversion checks) |
+| `tools/word-checks/Test-PasteLatex.ps1` | Checks pasting LaTeX at the cursor or over a selection (see Story conversion checks) |
+| `tools/word-checks/Test-CaretShapeAnchors.ps1` | Checks conversions next to text box anchors (see Story conversion checks) |
+| `tools/word-checks/Test-UnavailableDocuments.ps1` | Checks that conversion is refused in Read Mode and in documents restricted to filling in forms (see Story conversion checks) |
+| `tools/word-checks/Test-EditorComments.ps1` | Checks that the LaTeX editor refuses an equation a posted comment would lose, and keeps comments that enclose or touch it (see Story conversion checks) |
+| `tools/render/Invoke-OmmlProbe.ps1`, `tools/render/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |
+| `tools/render/Invoke-ConversionRender.ps1`, `tools/render/samples/` | Converts LaTeX samples and renders them in a hidden Word (see Render checks) |
+| `tools/render/Measure-EquationLayout.ps1` | Times insertion, layout and rendering of converted samples in a hidden Word (see Render checks) |
+| `tools/probes/Measure-RevisionCost.ps1` | Times one conversion in documents with many tracked deletions in a hidden Word (`-Count 0,1000`; Word closed) |
+| `tools/probes/Measure-BookmarkNames.ps1` | Times and counts allocations of bookmark-name encoding and decoding for a Core DLL (`-Dll`; run in a fresh process per DLL) |
+| `tools/probes/Measure-ReferenceUpdate.ps1`, `tools/probes/ReferenceCostProbe.cs` | Times scanning, rewriting and updating the references to a label and renaming its bookmark, inside a hidden Word (`EnableTestAutomation` build; Word closed) |
+| `tools/probes/Test-FootnoteReferenceUndo.ps1` | Checks that one undo restores a label rename in footnotes, for references added three ways, fresh and reopened (`EnableTestAutomation` build; Word closed) |
+| `tools/probes/Probe-ReferenceRevisions.ps1` | Shows what renaming a label does to references and equations with tracked changes, and times finding them (`EnableTestAutomation` build; Word closed) |
+| `tools/probes/Watch-WordFocus.ps1` | Logs where Word's keyboard focus is while a CorrectEqn window opens and closes, in the running Word (`-Seconds`, `-Candidate`) |
+| `tools/compare/Compare-ConversionOutputs.ps1` | Converts every test input with two Core DLLs and lists the differences (`-Baseline`, `-Candidate`, `-InputList`) |
+| `tools/compare/New-BracketInputs.ps1` | Writes random and deep bracket inputs for `Compare-ConversionOutputs.ps1 -InputList` |
+| `tools/compare/compare-doc-content.py` | Lists content of an old Markdown document that is missing from the documents it was split into |
 
 ## Design rules
 
