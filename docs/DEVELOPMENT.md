@@ -21,11 +21,12 @@ an issue URL, …): issues are closed by the pull request's description, so refe
 `.githooks/pre-commit` rejects a commit when any tracked file in the index (outside `.githooks/`) contains an absolute
 local path, and `.githooks/commit-msg` rejects such a path in the commit message too; both use
 `.githooks/check-local-paths.sh`. It finds drive-letter paths (a letter, a colon and a slash or backslash, also
-JSON-escaped), the current user's home folder in Windows, Git Bash and Unix spellings, and UNC paths. Write paths
-relative to the repository, or with placeholders such as `<repository>` and `%LOCALAPPDATA%`. A string that must stay
-can be listed in `.githooks/local-path-allowlist` (one fixed string per line, `#` for comments); it must cover the
-whole path, and other paths on the same line are still reported. If the check itself cannot run, the commit is
-rejected. Run its self-test with Git for Windows' sh: `sh .githooks/test-local-paths.sh`.
+JSON-escaped), the current user's home folder in Windows, Git Bash and Unix spellings, and UNC paths (exactly two
+leading backslashes, or four when JSON-escaped, so that a LaTeX row break followed by a command such as `\\\hline` is
+not one). Write paths relative to the repository, or with placeholders such as `<repository>` and `%LOCALAPPDATA%`. A
+string that must stay can be listed in `.githooks/local-path-allowlist` (one fixed string per line, `#` for comments);
+it must cover the whole path, and other paths on the same line are still reported. If the check itself cannot run, the
+commit is rejected. Run its self-test with Git for Windows' sh: `sh .githooks/test-local-paths.sh`.
 
 ## Building
 

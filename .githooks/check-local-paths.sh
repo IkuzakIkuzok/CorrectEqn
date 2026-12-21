@@ -29,7 +29,8 @@ user_re=$(printf '%s' "$user" | sed 's/[][\.*^$+?(){}|/]/\\&/g') || abort "canno
 # 3. UNC paths:            \\server\share, \\\\server\\share (JSON); server and share need 2+ chars
 pattern='(^|[^A-Za-z])[A-Za-z]:[\/]'
 pattern="$pattern"'|(Users|home)[\/]+'"$user_re"'([^A-Za-z0-9_.-]|$)'
-pattern="$pattern"'|(^|[^\])\\\\+[A-Za-z0-9][A-Za-z0-9_.-]+\\+[A-Za-z0-9$][A-Za-z0-9_.$-]+'
+pattern="$pattern"'|(^|[^\])\\\\[A-Za-z0-9][A-Za-z0-9_.-]+\\[A-Za-z0-9$][A-Za-z0-9_.$-]+'
+pattern="$pattern"'|(^|[^\])\\\\\\\\[A-Za-z0-9][A-Za-z0-9_.-]+\\\\[A-Za-z0-9$][A-Za-z0-9_.$-]+'
 
 # Step 1: collect candidate lines into $tmp/matches.
 if [ "${1:-}" = "--index" ]; then

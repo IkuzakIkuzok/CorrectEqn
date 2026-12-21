@@ -19,11 +19,6 @@ a:\middle
 x:\pm
 x:\implies
 # LaTeX: a row break (\\) followed by commands, read as a UNC path
-\\\hline\cline
-\\\hline\end
 \\Ln\end
 \\Ln-1\notag
 # The same, JSON-escaped in a test log
-\\le0\\end
-\\le2\\end
-\\notag\\end
