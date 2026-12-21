@@ -156,7 +156,7 @@ for a conversion, one undo restores the paragraph's text with no equation and ke
 | A5 | DisplayCaretText, SelectionOutside, SelectionInside, NoAnchor, DisplayNoAnchor | as in the 3.2 table (unchanged from today) | R4 | Word script |
 | A6 | `tools/Test-StoryConversions.ps1`, `tools/Test-LabelAddition.ps1`, `tools/Test-SidesetDialog.ps1` | no FAIL line (unchanged) | R4 | Word script |
 | A7 | Build, format, Core and Update tests, `tools/Test-DebugLog.ps1` | pass; no existing test changes | R4 | Automated |
-| A8 | Word UI, the reported document `R:\word-is-nice.docx` (a copy), cursor in `$E=mc^2$`, convert; then Ctrl+Z | `$E=mc^2$` becomes an inline equation, the text box stays in place; undo restores the text | R1, R2 | Manual (human) |
+| A8 | Word UI, the reported document `word-is-nice.docx` (a copy), cursor in `$E=mc^2$`, convert; then Ctrl+Z | `$E=mc^2$` becomes an inline equation, the text box stays in place; undo restores the text | R1, R2 | Manual (human) |
 
 ## 8. Validation
 

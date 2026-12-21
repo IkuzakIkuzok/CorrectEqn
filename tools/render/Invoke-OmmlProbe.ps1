@@ -15,7 +15,7 @@ PDF export, so check them by eye in a visible Word.
 
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File tools/render/Invoke-OmmlProbe.ps1
-powershell -ExecutionPolicy Bypass -File tools/render/Invoke-OmmlProbe.ps1 -OutDir R:\omml -ShowXml BRK2,PRE
+powershell -ExecutionPolicy Bypass -File tools/render/Invoke-OmmlProbe.ps1 -OutDir artifacts\omml -ShowXml BRK2,PRE
 #>
 param(
     [string]$OutDir = (Join-Path $env:TEMP 'CorrectEqn-omml-probe'),

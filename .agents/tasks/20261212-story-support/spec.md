@@ -212,7 +212,7 @@ result.
 | A15 | Notes, at the note's end: `see $\foo$` (error) and `see $a\shortmid b$` with the approximation declined | Message (and question) as in the main text; every story unchanged, no temporary paragraph | R7 | Automated (script) |
 | A16 | Comment, Comment2: every case | The R8 message; nothing changes | R8 | Automated (script) |
 | A17 | A failure after the temporary paragraph was added (cannot be forced from outside) | Code review: the temporary paragraph is added inside the custom undo record; every later failure reaches the rollback, whose change check sees the paragraph | R7 | Review (Claude) |
-| M1 | `R:\word-is-incredible.docx`: convert the inline equation in the footnote | No paragraph break after the equation; typed text continues after it | R2 | Manual |
+| M1 | `word-is-incredible.docx`: convert the inline equation in the footnote | No paragraph break after the equation; typed text continues after it | R2 | Manual |
 | M2 | In Word's UI: two text boxes; convert in the second (A3, A5) | As A3, A5 | R1, R2 | Manual |
 | M3 | In Word's UI: two sections with a different header in section 2 (double-click into it); convert A1 and `\eqref{eq:m}` there | As A1, A9; section 1's header unchanged | R1, R2 | Manual |
 | M4 | A footnote with `\begin{equation}…\end{equation}` in its second paragraph | The R3 message; the footnote unchanged | R3 | Manual |
