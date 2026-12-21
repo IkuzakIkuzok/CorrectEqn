@@ -352,14 +352,22 @@ public sealed class OmmlLatexWriterTests
         "LaTeX, and **Ctrl+Enter** (**Replace**) replaces it. " +
         "Equation numbers, `\\tag` and `\\label` are written back too, and a " +
         "replacement keeps references to the labels it keeps; it cannot remove a label that is referenced in the document. " +
-        "Equations with tracked changes, or with parts that cannot be written as LaTeX, cannot be edited this way.")]
+        "Equations with tracked changes, with parts that cannot be written as LaTeX, or with a comment cannot be edited " +
+        "this way. An equation has a comment when a comment's range overlaps it without also covering text on both sides of " +
+        "it; a comment on a whole sentence that contains the equation is kept by the replacement and does not count. " +
+        "If a comment on an equation is still being written (not yet posted), editing the equation in the editor can lose " +
+        "the comment's range: discard the draft comment, edit the equation, then add the comment again.")]
     [InlineData("docs/USAGE.ja.md", "## 既存の数式の編集 ",
         "数式の中にカーソルを置いて（または数式を選択して）**LaTeX エディタ** を押すと、その数式を LaTeX に戻した状態で" +
         "エディタが開き、**Ctrl+Enter**（**置き換え**）で置き換えます。" +
         "式番号、`\\tag`、`\\label`" +
         " も LaTeX に戻り、置き換えても残したラベルへの参照はそのまま使えます。文書中で参照されている" +
         "ラベルは、置き換えでなくすことはできません。変更履歴のある数式、" +
-        "LaTeX に戻せない部分を含む数式は、この方法では編集できません。")]
+        "LaTeX に戻せない部分を含む数式、コメントが付いた数式は、この方法では編集できません。" +
+        "コメントが付いた数式とは、コメントの範囲が数式と重なり、数式の前後の文字をどちらも含んではいないものです" +
+        "（数式を含む文全体に付いたコメントは置き換えても残るため、対象外です）。" +
+        "投稿前のコメントがある数式をエディタで編集すると、コメントの対象範囲が失われることがあります。" +
+        "エディタで数式を編集する場合は、書きかけのコメントを取り消し、数式の編集後にコメントを付け直してください。")]
     public void UserGuideDescribesReplacementUnderItsHeading(string file, string preceding, string description)
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
