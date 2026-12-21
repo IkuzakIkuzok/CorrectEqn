@@ -317,6 +317,7 @@ project root.
 | `CorrectEqn.Core/Latex/LatexMathLocator.cs` | Locates delimited math around a caret, respecting escapes and non-text obstacles |
 | `CorrectEqn.Core/Editor/BraceCompletion.cs` | Brace completion rules of the LaTeX editor (escaped braces by backslash parity) |
 | `CorrectEqn.Core/Editor/BracketMatch.cs` | Which brackets and `\left`/`\right` spans belong together in the editor |
+| `CorrectEqn.Core/Editor/EditorAppearanceSettings.cs` | Reads the items of the editor's editor.json |
 | `CorrectEqn.Core/Parsing/LatexParser.cs` | Recursive-descent parser that produces OMML elements: state, tokens, sequences, primaries and argument readers |
 | `CorrectEqn.Core/Parsing/LatexParser.Styles.cs` | Parser: style scopes (`\displaystyle` and the others) and their size boxes |
 | `CorrectEqn.Core/Parsing/LatexParser.Color.cs` | Parser: `\color`, `\textcolor` and color specifications |
@@ -348,6 +349,7 @@ project root.
 | `CorrectEqn/Editor/EditorShortcuts.cs` | Ctrl shortcuts the text box blocks |
 | `CorrectEqn/Editor/EditorContextMenu.cs` | The text box's context menu |
 | `CorrectEqn/Editor/BracketHighlighter.cs` | Background highlight of the matching brackets, through TOM |
+| `CorrectEqn/Editor/EditorAppearance.cs` | The editor's font and colours: loads editor.json and resolves the font and its charset |
 | `CorrectEqn/Conversion/TrackedText.cs` | Reads text and paragraphs without left-out revisions |
 | `CorrectEqn/Conversion/ConversionTarget.cs` | Finds and checks the conversion target, and checks a target for inserted content |
 | `CorrectEqn/Conversion/InsertionState.cs` | Inserts content, places the caret and rolls back failed insertions |
@@ -383,7 +385,7 @@ means updating those paths and the scripts that call it.
 | `tools/checks/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/checks/Test-InstallerRunning.ps1` | Checks that the updater detects a running process named VSTOInstaller |
 | `tools/checks/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
-| `tools/checks/Test-EditorTextBox.ps1` | Checks the LaTeX editor's text box (edits, undo and redo, blocked shortcuts, bracket highlight, plain copy) in a hidden control of the built add-in |
+| `tools/checks/Test-EditorTextBox.ps1` | Checks the LaTeX editor's text box (edits, undo and redo, blocked shortcuts, bracket highlight, plain copy, fonts and colours) in a hidden control of the built add-in |
 | `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
 | `tools/harness/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
 | `tools/harness/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |
@@ -431,8 +433,11 @@ means updating those paths and the scripts that call it.
   Core depends only on the BCL; tests use xUnit only.
 - Code and comments are in English. User-facing strings live in the add-in's string table, in Japanese and English,
   not in Core.
-- The LaTeX editor's text box is a `RichTextBox` holding a RichEdit 4.1 control, with Consolas created with
-  ANSI_CHARSET so that ASCII stays in Consolas next to Japanese. While an IME composition is open
+- The LaTeX editor's text box is a `RichTextBox` holding a RichEdit 4.1 control. Its font and colours come from
+  `EditorAppearance` (`editor.json`): the font is set before the handle exists and the colours after, the text colour
+  through `EM_SETCHARFORMAT`, never the `ForeColor` property (which loses the font); a font of an East Asian charset is
+  created with that charset and `IMF_AUTOFONT` cleared, any other font with `ANSI_CHARSET` and the default language
+  options, so that ASCII stays in the chosen font next to Japanese (see WORD-BEHAVIOR.md). While an IME composition is open
   (`WM_IME_STARTCOMPOSITION` outside Word, `EM_GETIMECOMPMODE` other than `ICM_NOTOPEN` inside Word, where the IME uses
   TSF), nothing reads its text, selection or formatting: outside Word such a read commits the composition, inside Word
   it raises `TextChanged`. Work done while the user types (the live check, and any later highlighting) waits until the

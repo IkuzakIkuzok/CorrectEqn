@@ -63,6 +63,8 @@ internal abstract class UiStrings
     internal abstract string EditorErrorAt { get; }
     internal abstract string EditorApproximationAt { get; }
     internal abstract string EditorCheckUnavailable { get; }
+    internal abstract string EditorAppearanceIgnored { get; }
+    internal abstract string EditorAppearanceUnreadable { get; }
     internal abstract string EditorDiscardQuestion { get; }
     internal abstract string EditorMenuUndo { get; }
     internal abstract string EditorMenuRedo { get; }
@@ -227,6 +229,8 @@ internal abstract class UiStrings
         internal override string EditorErrorAt => "{0} 行 {1} 文字目: {2}";
         internal override string EditorApproximationAt => "{0} 行 {1} 文字目: {2}（挿入時に置き換えを提案します）";
         internal override string EditorCheckUnavailable => "入力中の確認は行えません。挿入するときに確認します。";
+        internal override string EditorAppearanceIgnored => "editor.json の次の項目は使用しませんでした: {0}";
+        internal override string EditorAppearanceUnreadable => "editor.json を読み込めなかったため、既定の設定を使います。";
         internal override string EditorDiscardQuestion => "入力した内容は失われます。エディタを閉じますか？";
         internal override string EditorMenuUndo => "元に戻す";
         internal override string EditorMenuRedo => "やり直し";
@@ -364,6 +368,8 @@ internal abstract class UiStrings
         internal override string EditorErrorAt => "Line {0}, character {1}: {2}";
         internal override string EditorApproximationAt => "Line {0}, character {1}: {2} (a replacement is offered when inserting)";
         internal override string EditorCheckUnavailable => "The text cannot be checked while typing; it is checked when inserting.";
+        internal override string EditorAppearanceIgnored => "These items of editor.json were not used: {0}";
+        internal override string EditorAppearanceUnreadable => "editor.json could not be read; the default settings are used.";
         internal override string EditorDiscardQuestion => "The text you typed will be lost. Close the editor?";
         internal override string EditorMenuUndo => "Undo";
         internal override string EditorMenuRedo => "Redo";

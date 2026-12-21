@@ -20,11 +20,12 @@ internal sealed class EditorWindow : Form
     private readonly Timer checkTimer = new() { Interval = 300 };
     private readonly (bool Covers, LatexMacros Macros)? checkInputs;
     private readonly string? initialText;
+    private string? appearanceNotice;
     private int revision;
     private bool checking;
     private volatile bool closed;
 
-    internal EditorWindow(Word.Application application, Font editorFont, (bool Covers, LatexMacros Macros)? checkInputs, string? initialText)
+    internal EditorWindow(Word.Application application, EditorAppearance appearance, (bool Covers, LatexMacros Macros)? checkInputs, string? initialText)
     {
         this.application = application;
         this.checkInputs = checkInputs;
@@ -41,7 +42,7 @@ internal sealed class EditorWindow : Form
         this.ClientSize = new Size(560, 260);
         this.Padding = new Padding(8);
 
-        this.input = new LatexTextBox { Font = editorFont, Dock = DockStyle.Fill, TabIndex = 0 };
+        this.input = new LatexTextBox(appearance) { Dock = DockStyle.Fill, TabIndex = 0 };
         this.status = new Label
         {
             Dock = DockStyle.Bottom,
@@ -94,6 +95,19 @@ internal sealed class EditorWindow : Form
             this.input.Select(this.input.TextLength, 0);
         }
         this.ActiveControl = this.input;
+        if (appearance.Notice is { } notice)
+        {
+            this.appearanceNotice = notice;
+            this.status.Text = notice;
+            this.input.TextChanged += DismissNotice;
+        }
+    }
+
+    private void DismissNotice(object? sender, EventArgs e)
+    {
+        this.input.TextChanged -= DismissNotice;
+        this.appearanceNotice = null;
+        this.status.Text = this.checkInputs is null ? UiStrings.Current.EditorCheckUnavailable : "";
     }
 
     private void ScheduleCheck()
@@ -117,7 +131,7 @@ internal sealed class EditorWindow : Form
         var text = this.input.Text;
         if (string.IsNullOrWhiteSpace(text))
         {
-            this.status.Text = "";
+            this.status.Text = this.appearanceNotice ?? "";
             return;
         }
         var version = this.revision;
@@ -158,9 +172,11 @@ internal sealed class EditorWindow : Form
         }
         if (reading?.Error is null)
         {
-            this.status.Text = "";
+            this.status.Text = this.appearanceNotice ?? "";
             return;
         }
+        this.input.TextChanged -= DismissNotice;
+        this.appearanceNotice = null;
         var (line, column) = EquationSource.LineAndColumn(text, reading.ErrorPosition);
         var format = reading.Kind == EquationReadingKind.Approximable
             ? UiStrings.Current.EditorApproximationAt : UiStrings.Current.EditorErrorAt;

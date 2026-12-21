@@ -8,7 +8,6 @@ using CorrectEqn.Diagnostics;
 using CorrectEqn.Editor;
 using CorrectEqn.UI;
 using System;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -38,8 +37,8 @@ internal static class LatexEditorCommand
                 equation?.Range.Select();
                 var checkInputs = ReadCheckInputs(application);
                 DebugLog.Write(() => "Editor: opened");
-                using var font = new Font("Consolas", 11, FontStyle.Regular, GraphicsUnit.Point, 0);
-                using var window = new EditorWindow(application, font, checkInputs, initialText);
+                var appearance = EditorAppearance.Load();
+                using var window = new EditorWindow(application, appearance, checkInputs, initialText);
                 replaced = WordDialog.Show(application, window) == DialogResult.OK;
             }
             finally

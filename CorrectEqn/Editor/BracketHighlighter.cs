@@ -2,6 +2,7 @@
 using CorrectEqn.Core.Editor;
 using CorrectEqn.Diagnostics;
 using System;
+using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
@@ -16,18 +17,19 @@ internal sealed class BracketHighlighter : IDisposable
     private const int tomSuspend = -9999995;
     private const int tomResume = -9999994;
     private const int tomAutoColor = -9999997;
-    private const int Highlight = 0x8CE3FF; // #FFE38C as a COLORREF
 
     private readonly LatexTextBox box;
+    private readonly int highlight;
     private readonly Timer retry = new() { Interval = 100 };
     private BracketPair? highlighted;
     private bool busy;
     private bool pending;
     private int handleVersion;
 
-    internal BracketHighlighter(LatexTextBox box)
+    internal BracketHighlighter(LatexTextBox box, Color bracketBackground)
     {
         this.box = box;
+        this.highlight = ColorTranslator.ToWin32(bracketBackground);
         box.TextChanged += RequestRefresh;
         box.SelectionChanged += SelectionChanged;
         box.HandleDestroyed += HandleDestroyed;
@@ -141,7 +143,7 @@ internal sealed class BracketHighlighter : IDisposable
         if (refresh && !SystemInformation.HighContrast &&
             BracketMatch.Find(this.box.Text, this.box.SelectionStart) is { } pair)
         {
-            SetBackground(pair, Highlight);
+            SetBackground(pair, this.highlight);
             this.highlighted = pair;
         }
         document.Selection.Font.BackColor = tomAutoColor;

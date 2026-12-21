@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System.Runtime.Serialization" />
     <InternalsVisibleTo Include="CorrectEqn.Core.Tests" />
   </ItemGroup>
   <ItemGroup>

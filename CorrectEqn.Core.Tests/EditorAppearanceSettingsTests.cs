@@ -1,0 +1,125 @@
+using CorrectEqn.Core.Editor;
+using System;
+using Xunit;
+
+namespace CorrectEqn.Core.Tests;
+
+public sealed class EditorAppearanceSettingsTests
+{
+    private static void Check(EditorAppearanceSettings settings, string? family = null, double? size = null,
+        int? background = null, int? foreground = null, int? bracketBackground = null, bool unreadable = false,
+        params string[] ignored)
+    {
+        Assert.Equal(family, settings.FontFamily);
+        Assert.Equal(size, settings.FontSize);
+        Assert.Equal(background, settings.Background);
+        Assert.Equal(foreground, settings.Foreground);
+        Assert.Equal(bracketBackground, settings.BracketBackground);
+        Assert.Equal(unreadable, settings.Unreadable);
+        Assert.Equal(ignored, settings.IgnoredItems);
+    }
+
+    [Fact]
+    public void ReadsAllItems()
+    {
+        const string text = """
+            {"fontFamily": "BIZ UDGothic", "fontSize": 14, "background": "#1E1E1E", "foreground": "#D4D4D4", "bracketBackground": "#264F78"}
+            """;
+        Check(EditorAppearanceSettings.Parse(text), "BIZ UDGothic", 14, 0x1E1E1E, 0xD4D4D4, 0x264F78);
+    }
+
+    [Fact]
+    public void EmptyHasNoItems() => Check(EditorAppearanceSettings.Empty);
+
+    [Theory]
+    [InlineData("{}")]
+    [InlineData("[]")]
+    [InlineData("""{"fontFamily": null, "fontSize": null}""")]
+    [InlineData("""{"background": null, "foreground": null, "bracketBackground": null}""")]
+    public void OmitsMissingAndNullItems(string text) => Check(EditorAppearanceSettings.Parse(text));
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("{")]
+    [InlineData("\"x\"")]
+    [InlineData("{'a': 1}")]
+    [InlineData("""{"a": 1} x""")]
+    [InlineData("""{"fontFamily": "A", "fontFamily": "B"}""")]
+    public void ReportsUnreadableText(string text) => Check(EditorAppearanceSettings.Parse(text), unreadable: true);
+
+    [Theory]
+    [InlineData("""{"a": 1,}""")]
+    [InlineData(""" {"a": 1} """)]
+    public void AcceptsTrailingCommaAndSurroundingWhitespace(string text) =>
+        Check(EditorAppearanceSettings.Parse(text), ignored: ["a"]);
+
+    [Fact]
+    public void SkipsLeadingByteOrderMark() =>
+        Check(EditorAppearanceSettings.Parse("\uFEFF{\"fontSize\": 12}"), size: 12);
+
+    [Fact]
+    public void TrimsFamilyName() =>
+        Check(EditorAppearanceSettings.Parse("""{"fontFamily": "  Consolas  "}"""), family: "Consolas");
+
+    [Theory]
+    [InlineData("""{"fontFamily": "   "}""")]
+    [InlineData("""{"fontFamily": 1}""")]
+    public void RejectsInvalidFamily(string text) => Check(EditorAppearanceSettings.Parse(text), ignored: ["fontFamily"]);
+
+    [Theory]
+    [InlineData("6", 6)]
+    [InlineData("72", 72)]
+    [InlineData("9.5", 9.5)]
+    [InlineData("1e1", 10)]
+    public void ReadsPointSize(string number, double size) =>
+        Check(EditorAppearanceSettings.Parse($$"""{"fontSize": {{number}}}"""), size: size);
+
+    [Theory]
+    [InlineData("5.9")]
+    [InlineData("72.5")]
+    [InlineData("0")]
+    [InlineData("-1")]
+    [InlineData("12345678901")]
+    [InlineData("\"11\"")]
+    [InlineData("true")]
+    [InlineData("[1]")]
+    [InlineData("{}")]
+    public void RejectsInvalidSize(string value) =>
+        Check(EditorAppearanceSettings.Parse($$"""{"fontSize": {{value}}}"""), ignored: ["fontSize"]);
+
+    [Theory]
+    [InlineData("#1e1e1e", 0x1E1E1E)]
+    [InlineData("#ABCDEF", 0xABCDEF)]
+    public void ReadsHexColors(string color, int rgb) =>
+        Check(EditorAppearanceSettings.Parse($$"""{"background": "{{color}}"}"""), background: rgb);
+
+    [Theory]
+    [InlineData("\"red\"")]
+    [InlineData("\"#FFF\"")]
+    [InlineData("\"FFE38C\"")]
+    [InlineData("\"#1E1E1E \"")]
+    [InlineData("\"#GGGGGG\"")]
+    [InlineData("\"#1E1E1E1E\"")]
+    [InlineData("1973790")]
+    public void RejectsInvalidColors(string value) =>
+        Check(EditorAppearanceSettings.Parse($$"""{"background": {{value}}}"""), ignored: ["background"]);
+
+    [Fact]
+    public void MatchesKeysCaseSensitively() =>
+        Check(EditorAppearanceSettings.Parse("""{"FontSize": 11, "fontSize": 12, "color": "#000000"}"""),
+            size: 12, ignored: ["FontSize", "color"]);
+
+    [Fact]
+    public void KeepsValidItemsAlongsideInvalidOnes() =>
+        Check(EditorAppearanceSettings.Parse("""{"fontSize": 99, "foreground": "#010203"}"""),
+            foreground: 0x010203, ignored: ["fontSize"]);
+
+    [Fact]
+    public void ReportsUnknownAndInvalidKeysInOrdinalOrder() =>
+        Check(EditorAppearanceSettings.Parse("""{"zeta": 1, "background": "x", "Alpha": 2, "fontSize": "1"}"""),
+            ignored: ["Alpha", "background", "fontSize", "zeta"]);
+
+    [Fact]
+    public void RejectsNullText() =>
+        Assert.Throws<ArgumentNullException>("text", () => EditorAppearanceSettings.Parse(null!));
+}

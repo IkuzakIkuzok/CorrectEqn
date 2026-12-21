@@ -78,6 +78,29 @@ the document-dependent checks, such as undefined labels, are made when inserting
 **Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and
 **No** returns to the text.
 
+You can change the editor's font and colours in `%APPDATA%\CorrectEqn\editor.json`, a file you create yourself
+(for example in Notepad, saved as UTF-8). It is read each time the editor opens. For example:
+
+```json
+{
+  "fontFamily": "Consolas",
+  "fontSize": 11,
+  "background": "#1E1E1E",
+  "foreground": "#D4D4D4",
+  "bracketBackground": "#264F78"
+}
+```
+
+`fontFamily` is the name of an installed font, `fontSize` its size in points (6 to 72), and `background`,
+`foreground` and `bracketBackground`, written as `#RRGGBB`, are the colours of the background, the text and the
+highlighted brackets. Each item can be left out; an item left out or not valid uses its default (Consolas, 11, the
+Windows colours, and pale yellow for the brackets). When the editor opens, the line under the text names the items
+that were not used (an unknown name, such as a wrong letter case, or a value that is not valid), or says that the
+file could not be read; the line returns to its usual use when you change the text, or when it shows an error in
+the LaTeX.
+With a high-contrast theme the colours are not used. Characters not included in the chosen font may be shown in a substitute font; their shapes and spacing may then
+not look as intended.
+
 ## Editing an existing equation
 
 With the cursor in an equation (or the equation selected), **LaTeX Editor** opens with that equation written as

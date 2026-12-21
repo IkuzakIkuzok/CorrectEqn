@@ -4,6 +4,7 @@ using CorrectEqn.Diagnostics;
 using CorrectEqn.UI;
 using System;
 using System.ComponentModel;
+using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
@@ -12,6 +13,29 @@ namespace CorrectEqn.Editor;
 internal sealed class LatexTextBox : RichTextBox
 {
     private const int EM_GETIMECOMPMODE = 0x047A;
+    private const int EM_GETLANGOPTIONS = 0x0400 + 121;
+    private const int EM_SETLANGOPTIONS = 0x0400 + 120;
+    private const int IMF_AUTOFONT = 0x2;
+    private const int EM_SETCHARFORMAT = 0x0444;
+    private const int SCF_DEFAULT = 0;
+    private const int SCF_ALL = 4;
+    private const int CFM_COLOR = 0x40000000;
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct CHARFORMAT2W
+    {
+        public int cbSize, dwMask, dwEffects, yHeight, yOffset, crTextColor;
+        public byte bCharSet, bPitchAndFamily;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+        public string szFaceName;
+        public short wWeight, sSpacing;
+        public int crBackColor, lcid, dwReserved;
+        public short sStyle, wKerning;
+        public byte bUnderlineType, bAnimation, bRevAuthor, bUnderlineColor;
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, ref CHARFORMAT2W format);
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern IntPtr LoadLibrary(string name);
@@ -36,6 +60,8 @@ internal sealed class LatexTextBox : RichTextBox
         }
     }
 
+    private readonly EditorAppearance appearance;
+    private readonly Font editorFont;
     private readonly ImeCompositionState composition;
     private readonly BracketHighlighter highlighter;
 
@@ -46,9 +72,14 @@ internal sealed class LatexTextBox : RichTextBox
     private bool QueryImeComposition() =>
         SendMessage(this.Handle, EM_GETIMECOMPMODE, IntPtr.Zero, IntPtr.Zero) != IntPtr.Zero;
 
-    internal LatexTextBox()
+    internal LatexTextBox() : this(EditorAppearance.Default) { }
+
+    internal LatexTextBox(EditorAppearance appearance)
     {
+        this.appearance = appearance;
         this.composition = new ImeCompositionState(() => this.IsHandleCreated && QueryImeComposition());
+        this.editorFont = appearance.CreateFont();
+        this.Font = this.editorFont;
         this.Multiline = true;
         this.AcceptsTab = false;
         this.WordWrap = false;
@@ -56,7 +87,32 @@ internal sealed class LatexTextBox : RichTextBox
         this.DetectUrls = false;
         this.ImeMode = ImeMode.Off;
         this.ContextMenuStrip = EditorContextMenu.Create(this, UiStrings.Current);
-        this.highlighter = new BracketHighlighter(this);
+        this.highlighter = new BracketHighlighter(this, appearance.BracketBackground);
+    }
+
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        if (this.appearance.CharSet != 0)
+        {
+            var options = (int)SendMessage(this.Handle, EM_GETLANGOPTIONS, IntPtr.Zero, IntPtr.Zero);
+            SendMessage(this.Handle, EM_SETLANGOPTIONS, IntPtr.Zero, (IntPtr)(options & ~IMF_AUTOFONT));
+        }
+        if (SystemInformation.HighContrast) return;
+        if (this.appearance.Background is { } background) this.BackColor = background;
+        if (this.appearance.Foreground is { } foreground)
+        {
+            // Setting ForeColor can lose the font when RichEdit creates or recreates the handle.
+            var format = new CHARFORMAT2W
+            {
+                cbSize = Marshal.SizeOf<CHARFORMAT2W>(),
+                dwMask = CFM_COLOR,
+                crTextColor = ColorTranslator.ToWin32(foreground),
+                szFaceName = "",
+            };
+            SendMessage(this.Handle, EM_SETCHARFORMAT, (IntPtr)SCF_ALL, ref format);
+            SendMessage(this.Handle, EM_SETCHARFORMAT, (IntPtr)SCF_DEFAULT, ref format);
+        }
     }
 
     protected override void Dispose(bool disposing)
@@ -65,6 +121,7 @@ internal sealed class LatexTextBox : RichTextBox
         {
             this.highlighter.Dispose();
             this.ContextMenuStrip?.Dispose();
+            this.editorFont.Dispose();
         }
         base.Dispose(disposing);
     }
