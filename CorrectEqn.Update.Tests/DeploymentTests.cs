@@ -15,6 +15,8 @@ public sealed class DeploymentTests : IDisposable
 {
     private readonly string root = Path.Combine(Path.GetTempPath(), "CorrectEqn.Tests", Guid.NewGuid().ToString("N"));
     private string App => Path.Combine(this.root, "app");
+    private string Backup => this.App + ".old";
+    private readonly List<int> recoveryDelays = [];
     private static readonly Version Expected = new(1, 8, 0);
 
     public DeploymentTests() { Directory.CreateDirectory(this.root); }
@@ -45,9 +47,100 @@ public sealed class DeploymentTests : IDisposable
 
     private void CreateOld()
     {
-        Directory.CreateDirectory(this.App);
+        WriteFolder(this.App, "1.7.0");
         File.WriteAllText(Path.Combine(this.App, "old.txt"), "old bytes");
-        File.WriteAllText(Path.Combine(this.App, "CorrectEqn.vsto"), Manifest("1.7.0.0"));
+    }
+
+    private const string AssemblyStart = """
+        <asmv1:assembly xmlns:asmv1="urn:schemas-microsoft-com:asm.v1" xmlns="urn:schemas-microsoft-com:asm.v2"
+            xmlns:dsig="http://www.w3.org/2000/09/xmldsig#">
+        """;
+    private const string Identity = "urn:schemas-microsoft-com:HashTransforms.Identity";
+    private static string ApplicationFiles(string version) => $@"Application Files\CorrectEqn_{version.Replace('.', '_')}_0";
+    private static string Dll(string folder, string version) => Path.Combine(folder, ApplicationFiles(version), "CorrectEqn.dll.deploy");
+    private static string Codebase(string version) => Path.Combine(ApplicationFiles(version), "CorrectEqn.dll.manifest");
+
+    private static string Hash(string path, bool sha512 = false)
+    {
+        using HashAlgorithm algorithm = sha512 ? SHA512.Create() : SHA256.Create();
+        var method = sha512 ? "http://www.w3.org/2001/04/xmlenc#sha512" : "http://www.w3.org/2000/09/xmldsig#sha256";
+        var digest = Convert.ToBase64String(algorithm.ComputeHash(File.ReadAllBytes(path)));
+        return $"""
+            <hash>
+              <dsig:Transforms><dsig:Transform Algorithm="{Identity}" /></dsig:Transforms>
+              <dsig:DigestMethod Algorithm="{method}" />
+              <dsig:DigestValue>{digest}</dsig:DigestValue>
+            </hash>
+            """;
+    }
+
+    private static void WriteApplication(string folder, string version, bool sha512 = false)
+    {
+        var dll = Dll(folder, version);
+        var dependency = File.Exists(dll) ? $"""
+            <dependency>
+              <dependentAssembly dependencyType="install" codebase="CorrectEqn.dll" size="{new FileInfo(dll).Length}">
+                {Hash(dll, sha512)}
+              </dependentAssembly>
+            </dependency>
+            """ : "";
+        File.WriteAllText(Path.Combine(folder, Codebase(version)), $"""
+            {AssemblyStart}
+              {dependency}
+              <dependency><dependentAssembly dependencyType="preRequisite" /></dependency>
+            </asmv1:assembly>
+            """);
+    }
+
+    private static void WriteDeployment(string folder, string version, bool sha512 = false)
+    {
+        var manifest = Path.Combine(folder, Codebase(version));
+        File.WriteAllText(Path.Combine(folder, "CorrectEqn.vsto"), $"""
+            {AssemblyStart}
+              <asmv1:assemblyIdentity name="CorrectEqn.vsto" version="{version}.0" />
+              <deployment mapFileExtensions="true" />
+              <dependency>
+                <dependentAssembly dependencyType="install" codebase="{Codebase(version)}" size="{new FileInfo(manifest).Length}">
+                  {Hash(manifest, sha512)}
+                </dependentAssembly>
+              </dependency>
+            </asmv1:assembly>
+            """);
+    }
+
+    private static void WriteFolder(string folder, string version)
+    {
+        Directory.CreateDirectory(Path.Combine(folder, ApplicationFiles(version)));
+        File.WriteAllText(Dll(folder, version), "dll " + version);
+        WriteApplication(folder, version);
+        WriteDeployment(folder, version);
+        File.WriteAllText(Path.Combine(folder, "marker.txt"), version);
+    }
+
+    private static void ReplaceText(string path, string before, string after)
+    {
+        var text = File.ReadAllText(path);
+        Assert.Contains(before, text);
+        File.WriteAllText(path, text.Replace(before, after));
+    }
+
+    private byte[] CompletePackage(out Dictionary<string, byte[]> files)
+    {
+        var folder = Path.Combine(this.root, "package");
+        WriteFolder(folder, "1.8.0");
+        File.WriteAllText(Path.Combine(folder, "marker.txt"), "package");
+        files = Snapshot(folder);
+        return Package(files.ToDictionary(pair => "app/" + pair.Key, pair => pair.Value));
+    }
+
+    private Deployment RecoveryDeployment(Func<Version?> installedVersion, Action<string, string>? move = null, Action<string>? delete = null)
+    {
+        void Sleep(int ms)
+        {
+            this.recoveryDelays.Add(ms);
+            Thread.Sleep(ms);
+        }
+        return new Deployment(this.App, Sleep, move ?? Directory.Move, delete ?? (path => Directory.Delete(path, true)), installedVersion);
     }
 
     private Dictionary<string, byte[]> Snapshot() => Snapshot(this.App);
@@ -144,6 +237,259 @@ public sealed class DeploymentTests : IDisposable
         Assert.Equal(Expected, deployment.StagedVersion());
     }
 
+    [Fact]
+    public void CompleteFolderHasTheStagedVersion()
+    {
+        WriteFolder(this.App, "1.7.0");
+        Assert.Equal(new Version(1, 7, 0), Deployment.CompleteVersion(this.App));
+    }
+
+    [Theory]
+    [InlineData("missing dll")]
+    [InlineData("changed byte")]
+    [InlineData("extra byte")]
+    public void DllChangesRequireUpdatedManifests(string change)
+    {
+        WriteFolder(this.App, "1.7.0");
+        var dll = Dll(this.App, "1.7.0");
+        switch (change)
+        {
+            case "missing dll": File.Delete(dll); break;
+            case "changed byte": File.WriteAllText(dll, "dll 1.7.1"); break;
+            case "extra byte": File.AppendAllText(dll, "!"); break;
+        }
+        Assert.Null(Deployment.CompleteVersion(this.App));
+        WriteApplication(this.App, "1.7.0");
+        WriteDeployment(this.App, "1.7.0");
+        Assert.Equal(new Version(1, 7, 0), Deployment.CompleteVersion(this.App));
+    }
+
+    [Fact]
+    public void SameLengthApplicationManifestChangeRequiresUpdatedDigest()
+    {
+        WriteFolder(this.App, "1.7.0");
+        ReplaceText(Path.Combine(this.App, Codebase("1.7.0")), "preRequisite", "preRequisitf");
+        Assert.Null(Deployment.CompleteVersion(this.App));
+        WriteDeployment(this.App, "1.7.0");
+        Assert.Equal(new Version(1, 7, 0), Deployment.CompleteVersion(this.App));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void BothManifestsAreRequired(bool deployment)
+    {
+        WriteFolder(this.App, "1.7.0");
+        File.Delete(Path.Combine(this.App, deployment ? "CorrectEqn.vsto" : Codebase("1.7.0")));
+        Assert.Null(Deployment.CompleteVersion(this.App));
+    }
+
+    [Fact]
+    public void UnmappedFilesMustUseTheirOriginalNames()
+    {
+        WriteFolder(this.App, "1.7.0");
+        ReplaceText(Path.Combine(this.App, "CorrectEqn.vsto"), "mapFileExtensions=\"true\"", "");
+        Assert.Null(Deployment.CompleteVersion(this.App));
+        var dll = Dll(this.App, "1.7.0");
+        File.Move(dll, Path.ChangeExtension(dll, null));
+        Assert.Equal(new Version(1, 7, 0), Deployment.CompleteVersion(this.App));
+    }
+
+    [Fact]
+    public void MatchingSha512DigestsAreRejected()
+    {
+        WriteFolder(this.App, "1.7.0");
+        WriteApplication(this.App, "1.7.0", sha512: true);
+        WriteDeployment(this.App, "1.7.0", sha512: true);
+        Assert.Null(Deployment.CompleteVersion(this.App));
+    }
+
+    [Fact]
+    public void ApplicationManifestMustBeInsideTheDeploymentFolder()
+    {
+        WriteFolder(this.App, "1.7.0");
+        var deployment = Path.Combine(this.App, "CorrectEqn.vsto");
+        var codebase = Codebase("1.7.0");
+        var manifest = Path.Combine(this.App, codebase);
+        const string outside = @"..\outside.dll";
+        File.Copy(manifest, Path.Combine(this.App, outside));
+        File.Copy(Dll(this.App, "1.7.0"), Path.Combine(this.root, "CorrectEqn.dll.deploy"));
+        ReplaceText(deployment, codebase, outside);
+        Assert.Null(Deployment.CompleteVersion(this.App));
+        var inside = Path.Combine(ApplicationFiles("1.7.0"), "inside.manifest");
+        File.Copy(manifest, Path.Combine(this.App, inside));
+        ReplaceText(deployment, outside, inside);
+        Assert.Equal(new Version(1, 7, 0), Deployment.CompleteVersion(this.App));
+    }
+
+    [Fact]
+    public void UnsupportedHashTransformIsRejected()
+    {
+        WriteFolder(this.App, "1.7.0");
+        ReplaceText(Path.Combine(this.App, "CorrectEqn.vsto"), Identity, "urn:schemas-microsoft-com:HashTransforms.ManifestInvariant");
+        Assert.Null(Deployment.CompleteVersion(this.App));
+    }
+
+    [Fact]
+    public void FileEntriesWithoutTransformsStillRequireMatchingSizeAndDigest()
+    {
+        WriteFolder(this.App, "1.7.0");
+        var application = Path.Combine(this.App, Codebase("1.7.0"));
+        var file = Path.Combine(this.App, ApplicationFiles("1.7.0"), "extra.deploy");
+        File.WriteAllText(file, "abc");
+        var hash = Hash(file).Replace($"<dsig:Transforms><dsig:Transform Algorithm=\"{Identity}\" /></dsig:Transforms>", "");
+        ReplaceText(application, "</asmv1:assembly>", $"""<file name="extra" size="3">{hash}</file></asmv1:assembly>""");
+        WriteDeployment(this.App, "1.7.0");
+        Assert.Equal(new Version(1, 7, 0), Deployment.CompleteVersion(this.App));
+        File.WriteAllText(file, "abd");
+        Assert.Null(Deployment.CompleteVersion(this.App));
+        File.WriteAllText(file, "abc");
+        ReplaceText(application, "size=\"3\"", "size=\"4\"");
+        WriteDeployment(this.App, "1.7.0");
+        Assert.Null(Deployment.CompleteVersion(this.App));
+    }
+
+    [Theory]
+    [InlineData("missing")]
+    [InlineData("damaged")]
+    [InlineData("uninstalled")]
+    public void RecoveredInstallationIsAvailableForRollback(string appState)
+    {
+        if (appState != "missing") WriteFolder(this.App, "1.8.0");
+        if (appState == "damaged") File.Delete(Dll(this.App, "1.8.0"));
+        WriteFolder(this.Backup, "1.7.0");
+        var original = Snapshot(this.Backup);
+        var package = CompletePackage(out var files);
+        var deployment = RecoveryDeployment(() => new Version(1, 7, 0));
+        var calls = 0;
+        var error = Assert.Throws<UpdateException>(() => deployment.Install(package, null, Expected, _ =>
+        {
+            calls++;
+            AssertSnapshot(files, Snapshot());
+            AssertSnapshot(original, Snapshot(this.Backup));
+            return -300;
+        }));
+        Assert.Equal("VSTOInstaller exited with code -300.", error.Message);
+        Assert.Equal(1, calls);
+        AssertFiles(original);
+    }
+
+    [Fact]
+    public void InstalledAppReplacesLeftoverBackupDuringUpdate()
+    {
+        WriteFolder(this.App, "1.8.0");
+        WriteFolder(this.Backup, "1.7.0");
+        var original = Snapshot();
+        var package = CompletePackage(out var files);
+        var calls = 0;
+        RecoveryDeployment(() => Expected).Install(package, null, Expected, _ =>
+        {
+            calls++;
+            AssertSnapshot(original, Snapshot(this.Backup));
+            AssertSnapshot(files, Snapshot());
+            return 0;
+        });
+        Assert.Equal(1, calls);
+        AssertFiles(files);
+    }
+
+    private UpdateException AssertStoppedBeforeInstall(Deployment deployment)
+    {
+        var package = CompletePackage(out _);
+        var original = Directory.Exists(this.App) ? Snapshot() : null;
+        var backup = Snapshot(this.Backup);
+        var calls = 0;
+        var error = Assert.Throws<UpdateException>(() => deployment.Install(package, null, Expected, _ => { calls++; return 0; }));
+        Assert.Equal(0, calls);
+        AssertSnapshot(backup, Snapshot(this.Backup));
+        if (original == null) Assert.False(Directory.Exists(this.App));
+        else AssertSnapshot(original, Snapshot());
+        Assert.False(Directory.Exists(this.App + ".new"));
+        return error;
+    }
+
+    [Theory]
+    [InlineData(null, "1.7.0", null, false)]
+    [InlineData(null, "1.7.0", null, true)]
+    [InlineData("1.6.0", "1.6.0", "1.7.0", false)]
+    [InlineData("1.7.0", null, null, false)]
+    public void UnconfirmedInstallationKeepsAllFolders(string? app, string? backup, string? installed, bool throws)
+    {
+        if (app != null) WriteFolder(this.App, app);
+        if (backup != null) WriteFolder(this.Backup, backup);
+        else
+        {
+            Directory.CreateDirectory(this.Backup);
+            File.WriteAllText(Path.Combine(this.Backup, "marker.txt"), "junk");
+        }
+        Version? ReadInstalled()
+        {
+            if (throws) throw new InvalidOperationException();
+            return installed == null ? null : new Version(installed);
+        }
+        var error = AssertStoppedBeforeInstall(RecoveryDeployment(ReadInstalled));
+        Assert.Equal($"An earlier update did not finish, and the installed version could not be confirmed, so the update was stopped and the folder {this.Backup} was kept. Reinstall CorrectEqn with install.cmd from the release zip, then update again.", error.Message);
+    }
+
+    [Fact]
+    public void DamagedCopiesOfInstalledVersionLeaveEvenStagingUntouched()
+    {
+        WriteFolder(this.App, "1.7.0");
+        WriteFolder(this.Backup, "1.7.0");
+        File.Delete(Dll(this.App, "1.7.0"));
+        File.WriteAllText(Dll(this.Backup, "1.7.0"), "dll 1.7.1");
+        var staging = Directory.CreateDirectory(this.App + ".new");
+        File.WriteAllText(Path.Combine(staging.FullName, "leftover"), "keep");
+        var package = CompletePackage(out _);
+        var before = Snapshot(this.root);
+        var calls = 0;
+        var deployment = RecoveryDeployment(() => new Version(1, 7, 0));
+        Assert.Throws<UpdateException>(() => deployment.Install(package, null, Expected, _ => { calls++; return 0; }));
+        Assert.Equal(0, calls);
+        AssertSnapshot(before, Snapshot(this.root));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FailedRecoveryStopsBeforeExtraction(bool failDelete)
+    {
+        WriteFolder(this.Backup, "1.7.0");
+        if (failDelete)
+        {
+            WriteFolder(this.App, "1.8.0");
+            File.Delete(Dll(this.App, "1.8.0"));
+        }
+        Exception cause = failDelete ? new UnauthorizedAccessException() : new IOException("exists", unchecked((int)0x800700B7));
+        void Move(string source, string destination)
+        {
+            if (!failDelete && source == this.Backup && destination == this.App) throw cause;
+            Directory.Move(source, destination);
+        }
+        void Delete(string path)
+        {
+            if (failDelete && path == this.App) throw cause;
+            Directory.Delete(path, true);
+        }
+        var error = AssertStoppedBeforeInstall(RecoveryDeployment(() => new Version(1, 7, 0), Move, Delete));
+        Assert.Equal("The previous installation folder could not be restored.", error.Message);
+        Assert.Same(cause, error.InnerException);
+        Assert.Empty(this.recoveryDelays);
+    }
+
+    [Fact]
+    public void MissingBackupSkipsInstalledVersionLookup()
+    {
+        var package = CompletePackage(out var files);
+        var reads = 0;
+        var calls = 0;
+        var deployment = RecoveryDeployment(() => { reads++; return null; });
+        deployment.Install(package, null, Expected, _ => { calls++; return 0; });
+        Assert.Equal(0, reads);
+        Assert.Equal(1, calls);
+        AssertFiles(files);
+    }
+
     [Theory]
     [InlineData(false, false, false)]
     [InlineData(true, false, false)]
@@ -152,7 +498,8 @@ public sealed class DeploymentTests : IDisposable
     public void ValidPackageReplacesOnlyAppAndCallsInstallerAfterReplacement(bool digest, bool uppercase, bool missing)
     {
         if (!missing) CreateOld();
-        foreach (var suffix in new[] { ".new", ".old" })
+        string[] leftovers = missing ? [".new"] : [".new", ".old"];
+        foreach (var suffix in leftovers)
         {
             Directory.CreateDirectory(this.App + suffix);
             File.WriteAllText(Path.Combine(this.App + suffix, "leftover"), "discard");
@@ -163,7 +510,8 @@ public sealed class DeploymentTests : IDisposable
         var hash = BitConverter.ToString(sha.ComputeHash(package)).Replace("-", "");
         if (!uppercase) hash = hash.ToLowerInvariant();
         var called = 0;
-        new Deployment(this.App).Install(package, digest ? hash : null, Expected, path =>
+        var deployment = new Deployment(this.App, Thread.Sleep, Directory.Move, path => Directory.Delete(path, true), () => new Version(1, 7, 0));
+        deployment.Install(package, digest ? hash : null, Expected, path =>
         {
             called++;
             Assert.Equal(Path.Combine(this.App, "CorrectEqn.vsto"), path);
@@ -250,7 +598,7 @@ public sealed class DeploymentTests : IDisposable
         var held = Hold(path);
         try
         {
-            var deployment = new Deployment(this.App, operations.ReleasingSleep(held.Dispose), operations.Move, operations.Delete);
+            var deployment = new Deployment(this.App, operations.ReleasingSleep(held.Dispose), operations.Move, operations.Delete, () => new Version(1, 7, 0));
             var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), new string('0', 64), Expected, _ => 0));
             Assert.Equal("The package SHA-256 digest does not match the release.", error.Message);
             operations.AssertRetriedAfterFailure();
@@ -283,7 +631,7 @@ public sealed class DeploymentTests : IDisposable
     {
         var contents = Contents();
         var calls = 0;
-        var deployment = new Deployment(this.App, operations.ReleasingSleep(release), operations.Move, operations.Delete);
+        var deployment = new Deployment(this.App, operations.ReleasingSleep(release), operations.Move, operations.Delete, () => null);
         deployment.Install(Package(contents), null, Expected, _ => { calls++; return 0; });
         operations.AssertRetriedAfterFailure();
         Assert.Equal(1, calls);
@@ -302,7 +650,7 @@ public sealed class DeploymentTests : IDisposable
         var calls = 0;
         FileStream? held = null;
         var operations = new ObservedOperations((source, destination) => calls > 0 && source == directory && destination == target);
-        var deployment = new Deployment(this.App, operations.ReleasingSleep(() => held?.Dispose()), operations.Move, operations.Delete);
+        var deployment = new Deployment(this.App, operations.ReleasingSleep(() => held?.Dispose()), operations.Move, operations.Delete, () => null);
         try
         {
             var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ =>
@@ -326,7 +674,7 @@ public sealed class DeploymentTests : IDisposable
         var original = Snapshot();
         var operations = new ObservedOperations((source, destination) => source == this.App && destination == this.App + ".old");
         var calls = 0;
-        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete);
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete, () => null);
         var held = Hold(Path.Combine(this.App, "old.txt"));
         try
         {
@@ -347,7 +695,7 @@ public sealed class DeploymentTests : IDisposable
         var original = Snapshot();
         var backup = this.App + ".old";
         var operations = new ObservedOperations((source, destination) => source == backup && destination == this.App);
-        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete);
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete, () => null);
         FileStream? held = null;
         try
         {
@@ -388,7 +736,7 @@ public sealed class DeploymentTests : IDisposable
             if (IsBackup(source, destination)) throw cause;
             Directory.Move(source, destination);
         });
-        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete);
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete, () => null);
         var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ => { calls++; return 0; }));
         Assert.Equal("Could not install the update package.", error.Message);
         Assert.Same(cause, error.InnerException);

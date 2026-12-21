@@ -11,20 +11,26 @@ namespace CorrectEqn.Update;
 
 public sealed class Deployment
 {
+    private static readonly XNamespace Asm = "urn:schemas-microsoft-com:asm.v2";
+    private static readonly XNamespace Dsig = "http://www.w3.org/2000/09/xmldsig#";
     private readonly Action<int> sleep;
     private readonly Action<string, string> moveDirectory;
     private readonly Action<string> deleteDirectory;
+    private readonly Func<Version?> installedVersion;
 
     public Deployment(string appDirectory)
-        : this(appDirectory, Thread.Sleep, Directory.Move, path => Directory.Delete(path, true)) { }
+        : this(appDirectory, Thread.Sleep, Directory.Move, path => Directory.Delete(path, true),
+            () => InstalledVersion.Read(Path.GetFullPath(appDirectory)))
+    { }
 
     internal Deployment(string appDirectory, Action<int> sleep, Action<string, string> moveDirectory,
-        Action<string> deleteDirectory)
+        Action<string> deleteDirectory, Func<Version?> installedVersion)
     {
         this.AppDirectory = Path.GetFullPath(appDirectory);
         this.sleep = sleep;
         this.moveDirectory = moveDirectory;
         this.deleteDirectory = deleteDirectory;
+        this.installedVersion = installedVersion;
     }
 
     public static Deployment Default { get; } = new(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CorrectEqn", "app"));
@@ -42,16 +48,87 @@ public sealed class Deployment
 
     public Version? StagedVersion() => ReadVersion(Path.Combine(this.AppDirectory, "CorrectEqn.vsto"));
 
+    private static XElement ReadManifest(string path)
+    {
+        using var reader = XmlReader.Create(path, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null });
+        return XDocument.Load(reader).Root!;
+    }
+
+    private static Version? ReadVersion(XElement manifest)
+    {
+        var identity = manifest.Element(XName.Get("assemblyIdentity", "urn:schemas-microsoft-com:asm.v1"));
+        return Version.TryParse((string?)identity?.Attribute("version"), out var version) && version.Build >= 0
+            ? ReleaseFeed.ParseVersion(version.ToString(3)) : null;
+    }
+
     private static Version? ReadVersion(string path)
+    {
+        try { return ReadVersion(ReadManifest(path)); }
+        catch (Exception) { return null; }
+    }
+
+    internal static Version? CompleteVersion(string folder)
     {
         try
         {
-            using var reader = XmlReader.Create(path, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null });
-            var identity = XDocument.Load(reader).Root?.Element(XName.Get("assemblyIdentity", "urn:schemas-microsoft-com:asm.v1"));
-            return Version.TryParse((string?)identity?.Attribute("version"), out var version) && version.Build >= 0
-                ? ReleaseFeed.ParseVersion(version.ToString(3)) : null;
+            var root = Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            var manifest = ReadManifest(Path.Combine(root, "CorrectEqn.vsto"));
+            var version = ReadVersion(manifest);
+            if (version == null) return null;
+
+            var install = manifest.Descendants(Asm + "dependentAssembly")
+                .Single(e => (string?)e.Attribute("dependencyType") == "install" && e.Attribute("codebase") != null);
+            var applicationPath = CheckedPath(install, root, root, "");
+            if (applicationPath == null) return null;
+
+            var application = ReadManifest(applicationPath);
+            var directory = Path.GetDirectoryName(applicationPath)!;
+            var suffix = (string?)manifest.Element(Asm + "deployment")?.Attribute("mapFileExtensions") == "true" ? ".deploy" : "";
+            var assemblies = application.Descendants(Asm + "dependentAssembly").Where(e => e.Attribute("codebase") != null);
+            foreach (var entry in assemblies.Concat(application.Descendants(Asm + "file")))
+            {
+                if (CheckedPath(entry, directory, root, suffix) == null) return null;
+            }
+            return version;
         }
         catch (Exception) { return null; }
+    }
+
+    private static string? CheckedPath(XElement entry, string directory, string root, string suffix)
+    {
+        var name = (string?)entry.Attribute(entry.Name == Asm + "file" ? "name" : "codebase");
+        if (string.IsNullOrEmpty(name)) return null;
+        var path = Path.GetFullPath(Path.Combine(directory, name + suffix));
+        if (!path.StartsWith(root, StringComparison.OrdinalIgnoreCase)) return null;
+
+        var hash = entry.Elements(Asm + "hash").Single();
+        var transforms = hash.Elements(Dsig + "Transforms").SingleOrDefault();
+        if (transforms != null && (string?)transforms.Elements(Dsig + "Transform").Single().Attribute("Algorithm") !=
+            "urn:schemas-microsoft-com:HashTransforms.Identity") return null;
+        if ((string?)hash.Elements(Dsig + "DigestMethod").Single().Attribute("Algorithm") !=
+            "http://www.w3.org/2000/09/xmldsig#sha256") return null;
+
+        using var file = File.OpenRead(path);
+        if (file.Length != (long?)entry.Attribute("size")) return null;
+        using var sha = SHA256.Create();
+        return Convert.ToBase64String(sha.ComputeHash(file)) == hash.Elements(Dsig + "DigestValue").Single().Value ? path : null;
+    }
+
+    private void Recover(string backup)
+    {
+        Version? installed;
+        try { installed = this.installedVersion(); }
+        catch (Exception) { installed = null; }
+        if (installed != null && CompleteVersion(this.AppDirectory) == installed) return;
+        if (installed == null || CompleteVersion(backup) != installed)
+            throw new UpdateException($"An earlier update did not finish, and the installed version could not be confirmed, so the update was stopped and the folder {backup} was kept. Reinstall CorrectEqn with install.cmd from the release zip, then update again.");
+
+        try
+        {
+            Retry(() => DeleteDirectory(this.AppDirectory));
+            Retry(() => this.moveDirectory(backup, this.AppDirectory));
+        }
+        catch (Exception ex) { throw new UpdateException("The previous installation folder could not be restored.", ex); }
     }
 
     public void Install(byte[] package, string? sha256, Version expectedVersion, Func<string, int> runInstaller)
@@ -61,6 +138,7 @@ public sealed class Deployment
         if (runInstaller == null) throw new ArgumentNullException(nameof(runInstaller));
         var staging = this.AppDirectory + ".new";
         var backup = this.AppDirectory + ".old";
+        if (Directory.Exists(backup)) Recover(backup);
         var backedUp = false;
         var replaced = false;
         try
