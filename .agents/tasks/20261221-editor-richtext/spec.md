@@ -75,7 +75,8 @@ gives the same result and the same error line and column as for `\r\n` (probes/n
 
 **Keys.** `LatexTextBox.ProcessCmdKey`, in this order:
 
-1. As today: **Ctrl+A** select all; **Ctrl+Tab** / **Ctrl+Shift+Tab** move the focus; **Tab**, **Shift+Tab**,
+1. New, first: while `IsComposing`, **Shift+F10** and the Application key return true (see Context menu).
+   As today: **Ctrl+A** select all; **Ctrl+Tab** / **Ctrl+Shift+Tab** move the focus; **Tab**, **Shift+Tab**,
    **Enter** through `EditorIndent`.
 2. New: **Ctrl+V** and **Shift+Insert** paste plain text (below); **Ctrl+Shift+Z** calls `Redo()`. Each returns
    true.
@@ -110,6 +111,10 @@ A right-click or the menu key (**Shift+F10**, the Application key) while a compo
 `Opening` is cancelled when `IsComposing` is true, before anything is read, and the composition stays as it is. The
 user commits or cancels it first (Enter, Esc), then opens the menu. In Word the IME does not commit a composition on a
 right-click (probes/manual-results.md, "IME inside Word"); the editor does not end a composition itself.
+While a composition is open, `ProcessCmdKey` also takes **Shift+F10** and the Application key (`Keys.Apps`) and
+returns true without any action, so they neither request the menu nor, once the menu is cancelled, leave F10 to put
+the window into its menu mode (pointer switching to an arrow, Space opening the window's system menu; observed in A16
+before this rule).
 
 **IME composition.** `LatexTextBox.IsComposing` is true when either signal says a composition is open:
 
@@ -280,7 +285,7 @@ editor's text box shows. "Wait" means two seconds without input.
 | A13 | docs/USAGE.md, docs/USAGE.ja.md, docs/DEVELOPMENT.md, `UiStrings` | The text of 3.3 | R6, R8 | Review (Claude) |
 | A14 | Type `a`; set the input mode to 「あ」 (any way), type `kanji`, press **Space**, **Enter**; set the input mode off (any way); type `\frac{x}{y}` | 「漢字」 is drawn without overlapping characters; `\` is shown as a backslash, not `¥`; `a` and `\frac{x}{y}` are in the same fixed-width font | R9 | Manual |
 | A15 | Start: close every Word window, start Word, open a new blank document, type `$\text{漢字}\alpha$`, select the whole line (any way), press **挿入 → LaTeX → LaTeX → 数式**, click inside the equation, press **挿入 → LaTeX → LaTeX エディタ**. Press **Esc** | The editor shows `\text{漢字}\alpha` with `\alpha` in the same fixed-width font as `\text` and `\` shown as a backslash; after **Esc** it closes without asking | R7, R9 | Manual |
-| A16 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`; right-click on 「かんじ」 three times; press **Shift+F10** five times, waiting a second after each. Press **Enter**; right-click the editor's text box | After every right-click and every **Shift+F10**: no menu, 「かんじ」 still uncommitted (underlined). After **Enter** and the last right-click: the menu opens; the editor's text is the committed conversion | R5, R6 | Manual |
+| A16 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`; right-click on 「かんじ」 three times; press **Shift+F10** five times, waiting a second after each; press **Space**. Press **Enter**; right-click the editor's text box | After every right-click and every **Shift+F10**: no menu, 「かんじ」 still uncommitted (underlined), the mouse pointer over the text box stays the text cursor. Then pressing **Space** converts 「かんじ」 (no window menu opens). After **Enter** and the last right-click: the menu opens; the editor's text is the committed conversion | R5, R6 | Manual |
 | A17 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`, press **Space**, **Enter**. Type `test`, press **Space** twice; wait 10 seconds. Press **Esc** until no uncommitted text is left. Set the input mode off (any way); type `\foo`; wait | During the 10 seconds and after: the editor responds (the candidate list can be moved with the arrow keys). After the last wait the line under the text box shows a message that starts with `1 行` | R5 | Manual |
 
 ## 8. Validation
