@@ -78,3 +78,24 @@ Test window logging `WM_RBUTTONDOWN`, `WM_CONTEXTMENU` and the menu keys before 
 the log showed `composing=True`, the composition was committed and the menu opened. Notepad: the composition is
 committed and the menu opens. (The prototype's `Opening` read `SelectionLength`, so which of the IME or that read
 committed it was not separated; the spec commits explicitly.)
+
+## IME inside Word (2026-12-21, implementation e444cc2 built as Debug with temporary logging, Microsoft IME)
+
+The first Word check of the implementation hung: after `kanji` was committed, converting `test` left 「てｓｔ」
+uncommitted and Word stopped responding for over 60 s (ended from Task Manager). The debug log showed:
+
+- No `WM_IME_STARTCOMPOSITION` / `WM_IME_ENDCOMPOSITION` reached the text box inside Word (only 0x0281, 0x0282 and
+  key messages), so `IsComposing` stayed false.
+- The live check read `Text` 6849 times, about every 6 ms: each read raised `TextChanged`, and `FinishCheck` restarted
+  the check at once because the revision had changed.
+
+Probes with the live check off (log every 500 ms; switched by %LOCALAPPDATA%\CorrectEqn\probe-mode.txt):
+
+| Probe | Result |
+|-------|--------|
+| Queries only: `kanji`, Space, Enter, `test`, Space ×2, Esc… | `ImmGetCompositionString(GCS_COMPSTR)` 0 and `EM_GETIMECOMPTEXT` 0 throughout. `EM_GETIMECOMPMODE` 5 (ICM_CTF) exactly while a composition was open, 0 otherwise. `EM_GETEDITSTYLE` 0 (SES_USECTF not set, yet TSF is used). `TextChanged` only at the commit and at the clear. No visible effect |
+| Reading `Text` every 500 ms | The composition is not committed or broken (human: no problem). While it is open, every read raises `TextChanged` twice; after it ends, reads raise nothing |
+| Right-click on an open composition, and Shift+F10 | The menu opens; the composition stays uncommitted. The first Esc clears the composition, the second closes the menu. The menu's reads raised `TextChanged` |
+
+The stand-alone test window (PowerShell) uses the IMM32 path, where the composition messages arrive and a read commits
+the composition; the editor inside Word uses TSF. Checks of IME behaviour have to be made inside Word.

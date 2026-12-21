@@ -24,10 +24,11 @@ the editor does today. Prototypes and checks are in probes/ (manual-results.md s
   objects.
 - R4: Shortcuts that change formatting do nothing; standard editing and navigation keys, window keys
   (**Ctrl+Enter**, **Ctrl+Tab**, **Esc**), AltGr characters and every IME key keep working.
-- R5: An IME composition is never committed or broken by the editor: nothing reads the text box while a composition
-  is open, and the live error check runs after it ends. The one exception is opening the context menu, which commits
-  the composition first, as Notepad does (3.2).
-- R6: Right-clicking the text box shows a menu with Undo, Redo, Cut, Copy, Paste, Delete and Select All.
+- R5: An IME composition is never committed or broken by the editor, inside Word too: nothing reads the text box while
+  a composition is open, the live error check runs after it ends, and the editor keeps responding however long a
+  composition stays open.
+- R6: Right-clicking the text box shows a menu with Undo, Redo, Cut, Copy, Paste, Delete and Select All (not while a
+  composition is open).
 - R7: Opening an existing equation and closing the editor without a change does not ask whether to discard, also
   for an equation written over several lines.
 - R8: The user guide describes undo, redo and plain paste; docs/DEVELOPMENT.md records the composition rule.
@@ -105,19 +106,34 @@ Delete if `SelectionLength > 0`, Paste if `Clipboard.ContainsText()`, Select All
 the control's methods; Paste is the plain paste above; Delete sets `SelectedText = ""` (undoable). All are ignored
 for a read-only control except Copy and Select All.
 
-A right-click or the menu key while a composition is open reaches the control with the composition still open
-(probes/manual-results.md, Context menu). Before the menu reads any state, `Opening` therefore commits an open
-composition explicitly: `ImmGetContext` / `ImmNotifyIME(NI_COMPOSITIONSTR, CPS_COMPLETE)` / `ImmReleaseContext` on the
-control's handle (private `DllImport`s of `imm32.dll` in `LatexTextBox`). The menu then opens with the committed text,
-as Notepad does (it also commits and shows its menu). This is the only place where the editor ends a composition.
+A right-click or the menu key (**Shift+F10**, the Application key) while a composition is open does not open the menu:
+`Opening` is cancelled when `IsComposing` is true, before anything is read, and the composition stays as it is. The
+user commits or cancels it first (Enter, Esc), then opens the menu. In Word the IME does not commit a composition on a
+right-click (probes/manual-results.md, "IME inside Word"); the editor does not end a composition itself.
 
-**IME composition.** `LatexTextBox` tracks an open composition in `WndProc`: `WM_IME_STARTCOMPOSITION` (0x010D) sets
-it open before the base call, `WM_IME_ENDCOMPOSITION` (0x010E) sets it closed after the base call and then notifies
-the window. While it is open, no code reads `Text`, `TextLength`, `SelectionStart`, `SelectionLength`, `Rtf` or any
-other content of the control: in a `RichTextBox` such a read commits the composition (probes/manual-results.md, "What breaks
-an IME composition"). `EditorWindow.StartCheck` returns without reading when a composition is open; when one ends, the window calls
-`ScheduleCheck()`, so the check runs 300 ms later. Key handlers need no check: keys the IME processes reach
-`ProcessCmdKey` as `ProcessKey` (observed with Microsoft IME and ATOK), which matches none of the editor's keys.
+**IME composition.** `LatexTextBox.IsComposing` is true when either signal says a composition is open:
+
+- the control has received `WM_IME_STARTCOMPOSITION` (0x010D) and not yet `WM_IME_ENDCOMPOSITION` (0x010E), tracked in
+  `WndProc` (set before the base call, cleared after it): the IMM32 path, seen in a stand-alone window;
+- `EM_GETIMECOMPMODE` (0x047A) returns a value other than `ICM_NOTOPEN` (0): the TSF path, which is the one inside
+  Word. There no `WM_IME_STARTCOMPOSITION` / `WM_IME_ENDCOMPOSITION` arrives; the query returns `ICM_CTF` (5) exactly
+  while a composition is open and 0 otherwise, and asking it does not disturb the composition.
+
+While a composition is open, no code reads `Text`, `TextLength`, `SelectionStart`, `SelectionLength`, `Rtf` or any
+other content of the control. On the IMM32 path such a read commits the composition; inside Word it does not, but
+every read raises `TextChanged` (twice) while the composition is open (probes/manual-results.md, "What breaks an IME
+composition" and "IME inside Word").
+
+The live check:
+
+- `StartCheck`: if `IsComposing`, it reads nothing and restarts the 300 ms timer, so the check is tried again until
+  the composition has ended (the end itself raises no event inside Word). There is no separate composition-end event.
+- `FinishCheck`: when the text changed while the check ran (`version != revision`), it calls `ScheduleCheck()` (a new
+  check 300 ms later), never `StartCheck()` directly. A check therefore never starts sooner than 300 ms after the
+  last `TextChanged`, whatever raises it.
+
+Key handlers need no check: keys the IME processes reach `ProcessCmdKey` as `ProcessKey` (observed with Microsoft IME
+and ATOK), which matches none of the editor's keys.
 
 **Undo.** The control's own undo: multi-level, limit left at the control's default (100 actions). Observed with the
 prototype (probes/result-prototype-v3-spec-cases.txt): typing runs are one step each, each editor aid is one step, a
@@ -129,8 +145,8 @@ Exceptions, null, thread safety: unchanged.
 
 - `CorrectEqn.Core/Editor/EditorIndent.cs`: `NewLine = "\n"`. Nothing else in Core changes.
 - `CorrectEqn/Commands/LatexEditorCommand.cs`: `LatexTextBox` as in 3.2 (the `LoadLibrary` declaration is a private
-  `DllImport` in it); the editor font as in 3.2; `EditorWindow.StartCheck` skips while a composition is open, and the
-  composition end schedules a check.
+  `DllImport` in it, as is the `SendMessage` used for `EM_GETIMECOMPMODE`; no `imm32.dll` import); the editor font as
+  in 3.2; `EditorWindow.StartCheck` and `FinishCheck` as in 3.2.
 - `CorrectEqn/UI/UiStrings.cs`: new abstract strings and their Japanese / English values: `EditorMenuUndo` 元に戻す /
   Undo, `EditorMenuRedo` やり直し / Redo, `EditorMenuCut` 切り取り / Cut, `EditorMenuCopy` コピー / Copy,
   `EditorMenuPaste` 貼り付け / Paste, `EditorMenuDelete` 削除 / Delete, `EditorMenuSelectAll` すべて選択 / Select All.
@@ -143,9 +159,12 @@ Exceptions, null, thread safety: unchanged.
     undo and redo, blocked shortcuts) in a hidden control of the built add-in".
   - Design rules, a new bullet after the one on user-facing strings: "The LaTeX editor's text box is a
     `RichTextBox` holding a RichEdit 4.1 control, with Consolas created with ANSI_CHARSET so that ASCII stays in
-    Consolas next to Japanese: while an IME composition is open, nothing reads its text, selection or
-    formatting, because such a read commits the composition. Work done while the user types (the live check, and any later highlighting) waits
-    until the composition ends."
+    Consolas next to Japanese. While an IME composition is open (`WM_IME_STARTCOMPOSITION` outside Word,
+    `EM_GETIMECOMPMODE` other than `ICM_NOTOPEN` inside Word, where the IME uses TSF), nothing reads its text,
+    selection or formatting: outside Word such a read commits the composition, inside Word it raises `TextChanged`.
+    Work done while the user types (the live check, and any later highlighting) waits until the composition ends and
+    never reruns itself from `TextChanged` sooner than its delay. Check IME behaviour inside Word, not in a test
+    window: the IME path differs."
 - User guide, the LaTeX editor paragraph (replacing the sentence added for Issue #10):
   - docs/USAGE.md: "**Ctrl+Z** undoes changes one at a time, whether typed or made by these aids, and **Ctrl+Y** or
     **Ctrl+Shift+Z** redoes them. Pasting inserts the text without its formatting." (two lines, wrapped after
@@ -245,8 +264,8 @@ editor's text box shows. "Wait" means two seconds without input.
 | A5 | Start: close every Word window, start Word, open a new blank document, type `abc`, select it, make it bold and red (any way), press **Ctrl+C**, press **挿入 → LaTeX → LaTeX エディタ**. Press **Ctrl+V**; press **Shift+Insert**; right-click the editor's text box and choose **貼り付け** | The editor's text is `abcabcabc`, all in the same fixed-width font as text typed in the editor, black, not bold, same size | R3, R6 | Manual |
 | A5b | Start: close every Word window, start Word, open a new blank document, insert any picture (**挿入 → 画像**), click the picture, press **Ctrl+C**, click below the picture, press **挿入 → LaTeX → LaTeX エディタ**. Type `x`; press **Ctrl+V**; press **Shift+Insert** | The editor's text stays `x`; no picture appears | R3 | Manual |
 | A6 | Type `x+y`, press **Ctrl+A**, then **Ctrl+E**, **Ctrl+R**, **Ctrl+2**, **Ctrl+I**, **Ctrl+Shift+>** | The editor's text stays `x+y`, left-aligned, single-spaced, upright, same size | R4 | Manual |
-| A7 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`; wait. Press **Space**, then **Enter**. Type `test`; press **Space** twice (a candidate list opens); press **Esc**, and once more while 「てすと」 or a candidate is still shown | After the wait, 「かんじ」 is shown, all of it uncommitted (underlined). After **Enter**, the first conversion candidate is committed, with no new line. After the **Esc** presses, the candidate list and the uncommitted text are gone, and the editor is still open with no question shown | R5 | Manual |
-| A8 | Set the IME to ATOK and the input mode to 「あ」 (any way). Type `kanji`; wait. Press **Space**, then **Enter**. Type `test`; press **Space** twice (a candidate list opens); press **Esc**, and once more while 「てすと」 or a candidate is still shown | After the wait, 「かんじ」 is shown, all of it uncommitted (underlined). After **Enter**, the first conversion candidate is committed, with no new line. After the **Esc** presses, the candidate list and the uncommitted text are gone, and the editor is still open with no question shown | R5 | Manual |
+| A7 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`; wait. Press **Space**, then **Enter**. Type `test`; press **Space** twice; wait. Press **Esc** once at a time, waiting a second after each, and stop as soon as no uncommitted text is shown | After the first wait, 「かんじ」 is shown, all of it uncommitted (underlined). After **Enter**, the first conversion candidate is committed, with no new line. After the second wait the conversion of `test` is still shown, uncommitted, and the editor responds. Each **Esc** steps the conversion back as in Notepad until no uncommitted text is left; the editor stays open, with no question shown | R5 | Manual |
+| A8 | Set the IME to ATOK and the input mode to 「あ」 (any way). Type `kanji`; wait. Press **Space**, then **Enter**. Type `test`; press **Space** twice; wait. Press **Esc** once at a time, waiting a second after each, and stop as soon as no uncommitted text is shown | After the first wait, 「かんじ」 is shown, all of it uncommitted (underlined). After **Enter**, the first conversion candidate is committed, with no new line. After the second wait the conversion of `test` is still shown, uncommitted, and the editor responds. Each **Esc** steps the conversion back as in Notepad until no uncommitted text is left; the editor stays open, with no question shown | R5 | Manual |
 | A9 | Set the input mode to 「あ」 (any way), type `kanji`, press **Space**, **Enter**; set the input mode off (any way); type `\foo`; wait | The line under the text box shows a message that starts with `1 行` | R5 | Manual |
 | A10 | Type `alpha beta`; select `beta` (any way); right-click the editor's text box. Choose **切り取り**; right-click, **元に戻す**; right-click, **やり直し**; right-click, **貼り付け** | The menu lists 元に戻す, やり直し, 切り取り, コピー, 貼り付け, 削除, すべて選択. After 切り取り: `alpha `; after 元に戻す: `alpha beta`; after やり直し: `alpha `; after 貼り付け: `alpha beta` | R6 | Manual |
 | A11 | Type `x`, press **Ctrl+Tab**, press **Space** | The editor closes and an inline equation `x` is inserted in the document | R4 | Manual |
@@ -254,7 +273,8 @@ editor's text box shows. "Wait" means two seconds without input.
 | A13 | docs/USAGE.md, docs/USAGE.ja.md, docs/DEVELOPMENT.md, `UiStrings` | The text of 3.3 | R6, R8 | Review (Claude) |
 | A14 | Type `a`; set the input mode to 「あ」 (any way), type `kanji`, press **Space**, **Enter**; set the input mode off (any way); type `\frac{x}{y}` | 「漢字」 is drawn without overlapping characters; `\` is shown as a backslash, not `¥`; `a` and `\frac{x}{y}` are in the same fixed-width font | R9 | Manual |
 | A15 | Start: close every Word window, start Word, open a new blank document, type `$\text{漢字}\alpha$`, select the whole line (any way), press **挿入 → LaTeX → LaTeX → 数式**, click inside the equation, press **挿入 → LaTeX → LaTeX エディタ**. Press **Esc** | The editor shows `\text{漢字}\alpha` with `\alpha` in the same fixed-width font as `\text` and `\` shown as a backslash; after **Esc** it closes without asking | R7, R9 | Manual |
-| A16 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`; right-click on 「かんじ」 | The menu opens; the editor's text is 「かんじ」, committed (not underlined), with no other characters | R5, R6 | Manual |
+| A16 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`; right-click on 「かんじ」; press **Shift+F10**. Press **Enter**; right-click the editor's text box | After the right-click and after **Shift+F10**: no menu, 「かんじ」 still uncommitted (underlined). After **Enter** and the last right-click: the menu opens; the editor's text is the committed conversion | R5, R6 | Manual |
+| A17 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`, press **Space**, **Enter**. Type `test`, press **Space** twice; wait 10 seconds. Press **Esc** until no uncommitted text is left. Set the input mode off (any way); type `\foo`; wait | During the 10 seconds and after: the editor responds (the candidate list can be moved with the arrow keys). After the last wait the line under the text box shows a message that starts with `1 行` | R5 | Manual |
 
 ## 8. Validation
 
@@ -269,9 +289,11 @@ dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
 ```
 
 Codex cannot run MSBuild, so it cannot run `Test-EditorTextBox.ps1` against a new build; Claude runs it.
-A4–A12, A5b and A14–A16 are checked by the human in Word.
+A4–A12, A5b and A14–A17 are checked by the human in Word.
 
 ## 9. Open questions
 
-None. Resolved by the human on 2026-12-21: **Ctrl+Shift+Z** also redoes; the context menu has the seven items of
-3.2; drag and drop stays off.
+Resolved by the human on 2026-12-21: **Ctrl+Shift+Z** also redoes; the context menu has the seven items of 3.2; drag
+and drop stays off.
+
+Q4 resolved by the human on 2026-12-21: while a composition is open the context menu does not open (3.2).
