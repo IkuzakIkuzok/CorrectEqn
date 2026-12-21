@@ -57,12 +57,54 @@ public sealed class DeploymentTests : IDisposable
 
     private static FileStream Hold(string path) => new(path, FileMode.Open, FileAccess.Read, FileShare.Read);
 
-    private static Action<int> ReleasingSleep(List<int> delays, Action release) => ms =>
+    private sealed class ObservedOperations(Func<string, string?, bool> isTarget, Action<string, string>? move = null)
     {
-        delays.Add(ms);
-        release();
-        Thread.Sleep(ms);
-    };
+        // A null destination identifies a deletion. Match at the time of the attempt, before the phase can change.
+        private readonly List<(string Source, string? Destination, bool Target, Exception? Error)> attempts = [];
+        public List<int> Delays { get; } = [];
+        public Exception?[] TargetErrors => [.. this.attempts.Where(a => a.Target).Select(a => a.Error)];
+
+        public void Move(string source, string destination) =>
+            Observe(source, destination, () => (move ?? Directory.Move)(source, destination));
+
+        public void Delete(string path) => Observe(path, null, () => Directory.Delete(path, true));
+
+        private void Observe(string source, string? destination, Action operation)
+        {
+            var target = isTarget(source, destination);
+            try { operation(); }
+            catch (Exception ex)
+            {
+                this.attempts.Add((source, destination, target, ex));
+                throw;
+            }
+            this.attempts.Add((source, destination, target, null));
+        }
+
+        public Action<int> ReleasingSleep(Action release) => ms =>
+        {
+            this.Delays.Add(ms);
+            if (this.attempts.LastOrDefault() is { Target: true, Error: not null }) release();
+            Thread.Sleep(ms);
+        };
+
+        public void AssertRetriedAfterFailure()
+        {
+            var errors = this.TargetErrors;
+            Assert.True(errors.Length >= 2);
+            var first = Assert.IsType<IOException>(errors.First(), exactMatch: false);
+            Assert.Contains(first.HResult, new[] { unchecked((int)0x80070005), unchecked((int)0x80070020) });
+            Assert.Null(errors.Last());
+            Assert.All(this.Delays, ms => Assert.Equal(100, ms));
+        }
+
+        public void AssertRetriesExhausted()
+        {
+            var errors = this.TargetErrors;
+            Assert.Equal(21, errors.Length);
+            Assert.All(errors, error => Assert.NotNull(error));
+        }
+    }
 
     private void AssertFiles(Dictionary<string, byte[]> expected)
     {
@@ -191,7 +233,8 @@ public sealed class DeploymentTests : IDisposable
             Directory.Move(source, destination);
         }
 
-        try { AssertInstallAfterRelease(() => held?.Dispose(), Move); }
+        var operations = new ObservedOperations((source, destination) => source == this.App + ".new" && destination == this.App, Move);
+        try { AssertInstallAfterRelease(operations, () => held?.Dispose()); }
         finally { held?.Dispose(); }
     }
 
@@ -203,23 +246,23 @@ public sealed class DeploymentTests : IDisposable
         var backup = Directory.CreateDirectory(this.App + ".old");
         var path = Path.Combine(backup.FullName, "leftover");
         File.WriteAllText(path, "discard");
-        var delays = new List<int>();
+        var operations = new ObservedOperations((source, destination) => source == backup.FullName && destination is null);
         var held = Hold(path);
         try
         {
-            var deployment = new Deployment(this.App, ReleasingSleep(delays, held.Dispose), Directory.Move);
+            var deployment = new Deployment(this.App, operations.ReleasingSleep(held.Dispose), operations.Move, operations.Delete);
             var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), new string('0', 64), Expected, _ => 0));
             Assert.Equal("The package SHA-256 digest does not match the release.", error.Message);
-            Assert.Equal([100], delays);
+            operations.AssertRetriedAfterFailure();
         }
         finally { held.Dispose(); }
         AssertFiles(original);
     }
 
     [Theory]
-    [InlineData("app.new", "leftover")]
-    [InlineData("app", "old.txt")]
-    public void HeldExistingFileDelaysInstallationUntilReleased(string folder, string file)
+    [InlineData("app.new", "leftover", null)]
+    [InlineData("app", "old.txt", "app.old")]
+    public void HeldExistingFileDelaysInstallationUntilReleased(string folder, string file, string? destinationFolder)
     {
         CreateOld();
         var directory = Path.Combine(this.root, folder);
@@ -229,47 +272,47 @@ public sealed class DeploymentTests : IDisposable
             Directory.CreateDirectory(directory);
             File.WriteAllText(path, "discard");
         }
+        var target = destinationFolder is null ? null : Path.Combine(this.root, destinationFolder);
+        var operations = new ObservedOperations((source, destination) => source == directory && destination == target);
         var held = Hold(path);
-        try { AssertInstallAfterRelease(held.Dispose, Directory.Move); }
+        try { AssertInstallAfterRelease(operations, held.Dispose); }
         finally { held.Dispose(); }
     }
 
-    private void AssertInstallAfterRelease(Action release, Action<string, string> move)
+    private void AssertInstallAfterRelease(ObservedOperations operations, Action release)
     {
         var contents = Contents();
-        var delays = new List<int>();
         var calls = 0;
-        var deployment = new Deployment(this.App, ReleasingSleep(delays, release), move);
+        var deployment = new Deployment(this.App, operations.ReleasingSleep(release), operations.Move, operations.Delete);
         deployment.Install(Package(contents), null, Expected, _ => { calls++; return 0; });
-        Assert.Equal([100], delays);
+        operations.AssertRetriedAfterFailure();
         Assert.Equal(1, calls);
         AssertFiles(contents.Where(p => p.Key.StartsWith("app/", StringComparison.Ordinal)).ToDictionary(p => p.Key.Substring(4), p => p.Value));
     }
 
     [Theory]
-    [InlineData("app", "setup.exe")]
-    [InlineData("app.old", "old.txt")]
-    public void HeldFileDelaysRollbackUntilReleased(string folder, string file)
+    [InlineData("app", "setup.exe", null)]
+    [InlineData("app.old", "old.txt", "app")]
+    public void HeldFileDelaysRollbackUntilReleased(string folder, string file, string? destinationFolder)
     {
         CreateOld();
         var original = Snapshot();
-        var delays = new List<int>();
-        var beforeRollback = 0;
+        var directory = Path.Combine(this.root, folder);
+        var target = destinationFolder is null ? null : Path.Combine(this.root, destinationFolder);
         var calls = 0;
         FileStream? held = null;
-        var deployment = new Deployment(this.App, ReleasingSleep(delays, () => held?.Dispose()), Directory.Move);
+        var operations = new ObservedOperations((source, destination) => calls > 0 && source == directory && destination == target);
+        var deployment = new Deployment(this.App, operations.ReleasingSleep(() => held?.Dispose()), operations.Move, operations.Delete);
         try
         {
             var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ =>
             {
                 calls++;
-                held = Hold(Path.Combine(this.root, folder, file));
-                beforeRollback = delays.Count;
+                held ??= Hold(Path.Combine(directory, file));
                 return -300;
             }));
             Assert.Equal("VSTOInstaller exited with code -300.", error.Message);
-            Assert.Equal([100], delays.Skip(beforeRollback));
-            Assert.Equal(0, beforeRollback);
+            operations.AssertRetriedAfterFailure();
             Assert.Equal(1, calls);
         }
         finally { held?.Dispose(); }
@@ -281,16 +324,16 @@ public sealed class DeploymentTests : IDisposable
     {
         CreateOld();
         var original = Snapshot();
-        var delays = new List<int>();
+        var operations = new ObservedOperations((source, destination) => source == this.App && destination == this.App + ".old");
         var calls = 0;
-        var deployment = new Deployment(this.App, delays.Add, Directory.Move);
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete);
         var held = Hold(Path.Combine(this.App, "old.txt"));
         try
         {
             var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ => { calls++; return 0; }));
             Assert.Equal("Could not install the update package.", error.Message);
             Assert.IsType<IOException>(error.InnerException);
-            Assert.Equal(Enumerable.Repeat(100, 20), delays);
+            operations.AssertRetriesExhausted();
             Assert.Equal(0, calls);
         }
         finally { held.Dispose(); }
@@ -303,22 +346,19 @@ public sealed class DeploymentTests : IDisposable
         CreateOld();
         var original = Snapshot();
         var backup = this.App + ".old";
-        var delays = new List<int>();
-        var beforeRollback = 0;
-        var deployment = new Deployment(this.App, delays.Add, Directory.Move);
+        var operations = new ObservedOperations((source, destination) => source == backup && destination == this.App);
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete);
         FileStream? held = null;
         try
         {
             var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ =>
             {
-                held = Hold(Path.Combine(backup, "old.txt"));
-                beforeRollback = delays.Count;
+                held ??= Hold(Path.Combine(backup, "old.txt"));
                 return -300;
             }));
             Assert.Equal("The update failed and the installation folder could not be restored.", error.Message);
             Assert.IsType<AggregateException>(error.InnerException);
-            Assert.Equal(Enumerable.Repeat(100, 20), delays.Skip(beforeRollback));
-            Assert.Equal(0, beforeRollback);
+            operations.AssertRetriesExhausted();
             Assert.False(Directory.Exists(this.App));
             Assert.False(Directory.Exists(this.App + ".new"));
         }
@@ -341,17 +381,18 @@ public sealed class DeploymentTests : IDisposable
             "unauthorized" => new UnauthorizedAccessException(),
             _ => throw new ArgumentOutOfRangeException(nameof(failure))
         };
-        var delays = new List<int>();
         var calls = 0;
-        var deployment = new Deployment(this.App, delays.Add, (source, destination) =>
+        bool IsBackup(string source, string? destination) => source == this.App && destination == this.App + ".old";
+        var operations = new ObservedOperations(IsBackup, (source, destination) =>
         {
-            if (source == this.App && destination == this.App + ".old") throw cause;
+            if (IsBackup(source, destination)) throw cause;
             Directory.Move(source, destination);
         });
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete);
         var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ => { calls++; return 0; }));
         Assert.Equal("Could not install the update package.", error.Message);
         Assert.Same(cause, error.InnerException);
-        Assert.Empty(delays);
+        Assert.Same(cause, Assert.Single(operations.TargetErrors));
         Assert.Equal(0, calls);
         AssertFiles(original);
     }

@@ -13,14 +13,18 @@ public sealed class Deployment
 {
     private readonly Action<int> sleep;
     private readonly Action<string, string> moveDirectory;
+    private readonly Action<string> deleteDirectory;
 
-    public Deployment(string appDirectory) : this(appDirectory, Thread.Sleep, Directory.Move) { }
+    public Deployment(string appDirectory)
+        : this(appDirectory, Thread.Sleep, Directory.Move, path => Directory.Delete(path, true)) { }
 
-    internal Deployment(string appDirectory, Action<int> sleep, Action<string, string> moveDirectory)
+    internal Deployment(string appDirectory, Action<int> sleep, Action<string, string> moveDirectory,
+        Action<string> deleteDirectory)
     {
         this.AppDirectory = Path.GetFullPath(appDirectory);
         this.sleep = sleep;
         this.moveDirectory = moveDirectory;
+        this.deleteDirectory = deleteDirectory;
     }
 
     public static Deployment Default { get; } = new(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CorrectEqn", "app"));
@@ -136,12 +140,12 @@ public sealed class Deployment
         }
     }
 
-    private static void DeleteDirectory(string path)
+    private void DeleteDirectory(string path)
     {
-        if (Directory.Exists(path)) Directory.Delete(path, true);
+        if (Directory.Exists(path)) this.deleteDirectory(path);
     }
 
-    private static void TryDeleteDirectory(string path)
+    private void TryDeleteDirectory(string path)
     {
         try { DeleteDirectory(path); }
         catch (Exception) { }
