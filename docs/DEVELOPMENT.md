@@ -230,6 +230,9 @@ zip paths, layout and manifest version, replaces `%LOCALAPPDATA%\CorrectEqn\app`
 `VSTOInstaller.exe /Silent /Install "<folder>\CorrectEqn.vsto"`. An installer failure restores the old folder.
 Folder renames and deletions in the replacement and the rollback are retried up to 20 times, 100 ms apart,
 after an access-denied or sharing-violation error, as antivirus scanners cause by reading files just written.
+A leftover `app.old` is deleted only when the Windows Apps entry of this installation names a version that
+`app` holds completely (every file both manifests list, at its size and SHA-256); when `app.old` is that
+version instead, it is moved back to `app` first; otherwise the update stops and keeps both folders.
 The running session keeps its version; the next Word start uses the update. Settings and the last check result live
 in `%LOCALAPPDATA%\CorrectEqn\update.json`.
 
@@ -314,7 +317,7 @@ project root.
 | `CorrectEqn/Diagnostics/DebugLog.cs` | Local Debug-only diagnostic log with guarded messages and rotation |
 | `CorrectEqn/Commands/UpdateCommand.cs` | Manual update flow, silent startup check, and ribbon update state |
 | `CorrectEqn.Update/ReleaseFeed.cs`, `ReleaseInfo.cs`, `ReleaseClient.cs` | Release metadata and bounded HTTPS requests |
-| `CorrectEqn.Update/Deployment.cs`, `VstoInstaller.cs`, `UpdateException.cs` | Package verification, folder rollback, silent VSTO installation and errors |
+| `CorrectEqn.Update/Deployment.cs`, `InstalledVersion.cs`, `VstoInstaller.cs`, `UpdateException.cs` | Package verification, folder rollback, silent VSTO installation and errors |
 | `CorrectEqn.Update/UpdateSettings.cs`, `UpdateSchedule.cs` | Persistent settings and 24-hour scheduling |
 | `CorrectEqn/UI/LatexRibbon.cs` | Ribbon XML and control callbacks |
 | `CorrectEqn/Numbering/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
