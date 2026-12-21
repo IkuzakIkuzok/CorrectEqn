@@ -71,6 +71,8 @@ level. **Enter** keeps the current line's indentation; between `\begin{…}` and
 `\end{…}` on its own line, with an indented line in between. **Ctrl+Tab** moves to the buttons.
 **Ctrl+Z** undoes changes one at a time, whether typed or made by these aids, and **Ctrl+Y** or **Ctrl+Shift+Z**
 redoes them. Pasting inserts the text without its formatting.
+When the cursor is next to a bracket, the bracket and its partner are highlighted; `\left…` and `\right…` are
+matched with each other, as a whole. Copying and cutting also take the text only.
 While you type, the line under the text shows the first conversion error and where it is (line and character);
 the document-dependent checks, such as undefined labels, are made when inserting.
 **Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and

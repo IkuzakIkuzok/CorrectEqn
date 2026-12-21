@@ -20,8 +20,8 @@ internal static class EditorContextMenu
         var undo = AddEdit(strings.EditorMenuUndo, box.Undo);
         var redo = AddEdit(strings.EditorMenuRedo, box.Redo);
         menu.Items.Add(new ToolStripSeparator());
-        var cut = AddEdit(strings.EditorMenuCut, box.Cut);
-        var copy = menu.Items.Add(strings.EditorMenuCopy, null, (_, _) => box.Copy());
+        var cut = menu.Items.Add(strings.EditorMenuCut, null, (_, _) => box.CutPlain());
+        var copy = menu.Items.Add(strings.EditorMenuCopy, null, (_, _) => box.CopyPlain());
         var paste = AddEdit(strings.EditorMenuPaste, box.PasteFromClipboard);
         var delete = AddEdit(strings.EditorMenuDelete, () => box.SelectedText = "");
         menu.Items.Add(new ToolStripSeparator());

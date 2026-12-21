@@ -37,8 +37,10 @@ internal sealed class LatexTextBox : RichTextBox
     }
 
     private readonly ImeCompositionState composition;
+    private readonly BracketHighlighter highlighter;
 
     internal bool IsComposing => this.composition.IsComposing;
+    internal Action<IDataObject> SetClipboard { get; set; } = data => Clipboard.SetDataObject(data, true);
 
     // Word uses TSF, which does not send the WM_IME composition messages.
     private bool QueryImeComposition() =>
@@ -54,11 +56,16 @@ internal sealed class LatexTextBox : RichTextBox
         this.DetectUrls = false;
         this.ImeMode = ImeMode.Off;
         this.ContextMenuStrip = EditorContextMenu.Create(this, UiStrings.Current);
+        this.highlighter = new BracketHighlighter(this);
     }
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) this.ContextMenuStrip?.Dispose();
+        if (disposing)
+        {
+            this.highlighter.Dispose();
+            this.ContextMenuStrip?.Dispose();
+        }
         base.Dispose(disposing);
     }
 
@@ -97,6 +104,14 @@ internal sealed class LatexTextBox : RichTextBox
             case Keys.Enter:
                 TryApplyEdit(EditorIndent.Enter(this.Text, this.SelectionStart, this.SelectionLength));
                 return true;
+            case Keys.Control | Keys.C:
+            case Keys.Control | Keys.Insert:
+                CopyPlain();
+                return true;
+            case Keys.Control | Keys.X:
+            case Keys.Shift | Keys.Delete:
+                CutPlain();
+                return true;
             case Keys.Control | Keys.V:
             case Keys.Shift | Keys.Insert:
                 PasteFromClipboard();
@@ -106,6 +121,28 @@ internal sealed class LatexTextBox : RichTextBox
                 return true;
         }
         return base.ProcessCmdKey(ref msg, keyData) || EditorShortcuts.IsBlocked(keyData);
+    }
+
+    internal void CopyPlain() => CopySelection(cut: false);
+
+    internal void CutPlain() => CopySelection(cut: true);
+
+    private void CopySelection(bool cut)
+    {
+        if (this.IsComposing || (cut && this.ReadOnly) || this.SelectionLength == 0) return;
+        var text = this.SelectedText.Replace("\n", "\r\n");
+        var data = new DataObject();
+        data.SetData(DataFormats.UnicodeText, false, text);
+        try
+        {
+            this.SetClipboard(data);
+        }
+        catch (ExternalException exception)
+        {
+            DebugLog.Exception(exception);
+            return;
+        }
+        if (cut) this.SelectedText = "";
     }
 
     internal void PasteFromClipboard()
