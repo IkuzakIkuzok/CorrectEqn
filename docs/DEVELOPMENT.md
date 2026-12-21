@@ -404,9 +404,12 @@ means updating those paths and the scripts that call it.
 - Code and comments are in English. User-facing strings live in the add-in's string table, in Japanese and English,
   not in Core.
 - The LaTeX editor's text box is a `RichTextBox` holding a RichEdit 4.1 control, with Consolas created with
-  ANSI_CHARSET so that ASCII stays in Consolas next to Japanese: while an IME composition is open, nothing reads its
-  text, selection or formatting, because such a read commits the composition. Work done while the user types (the
-  live check, and any later highlighting) waits until the composition ends.
+  ANSI_CHARSET so that ASCII stays in Consolas next to Japanese. While an IME composition is open
+  (`WM_IME_STARTCOMPOSITION` outside Word, `EM_GETIMECOMPMODE` other than `ICM_NOTOPEN` inside Word, where the IME uses
+  TSF), nothing reads its text, selection or formatting: outside Word such a read commits the composition, inside Word
+  it raises `TextChanged`. Work done while the user types (the live check, and any later highlighting) waits until the
+  composition ends and never reruns itself from `TextChanged` sooner than its delay. Check IME behaviour inside Word,
+  not in a test window: the IME path differs.
 - In lookup tables, write characters that cannot be told apart by eye (combining marks, look-alikes of other entries
   or of ASCII) as `\uXXXX` escapes with the Unicode name in a trailing comment.
 - Do not edit generated files: `ThisAddIn.Designer.cs`, `ThisAddIn.Designer.xml`, `Properties/*`, and the signing

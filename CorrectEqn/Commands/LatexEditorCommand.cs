@@ -155,7 +155,6 @@ internal static class LatexEditorCommand
             else
             {
                 this.input.TextChanged += (_, _) => ScheduleCheck();
-                this.input.CompositionEnded += ScheduleCheck;
                 this.checkTimer.Tick += (_, _) => StartCheck();
             }
             var insert = new Button
@@ -208,7 +207,13 @@ internal static class LatexEditorCommand
         private void StartCheck()
         {
             this.checkTimer.Stop();
-            if (this.closed || this.checking || this.input.IsComposing || this.checkInputs is not { } inputs) return;
+            if (this.closed || this.checking || this.checkInputs is not { } inputs) return;
+            if (this.input.IsComposing)
+            {
+                // Word sends no notification when composition ends.
+                this.checkTimer.Start();
+                return;
+            }
             var text = this.input.Text;
             if (string.IsNullOrWhiteSpace(text))
             {
@@ -248,7 +253,7 @@ internal static class LatexEditorCommand
             if (failure is not null) DebugLog.Exception(failure);
             if (version != this.revision)
             {
-                StartCheck();
+                ScheduleCheck();
                 return;
             }
             if (reading?.Error is null)
@@ -336,20 +341,13 @@ internal static class LatexEditorCommand
     {
         private const int WM_IME_STARTCOMPOSITION = 0x010D;
         private const int WM_IME_ENDCOMPOSITION = 0x010E;
-        private const uint NI_COMPOSITIONSTR = 0x0015;
-        private const uint CPS_COMPLETE = 0x0001;
+        private const int EM_GETIMECOMPMODE = 0x047A;
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern IntPtr LoadLibrary(string name);
 
-        [DllImport("imm32.dll")]
-        private static extern IntPtr ImmGetContext(IntPtr window);
-
-        [DllImport("imm32.dll")]
-        private static extern bool ImmNotifyIME(IntPtr context, uint action, uint index, uint value);
-
-        [DllImport("imm32.dll")]
-        private static extern bool ImmReleaseContext(IntPtr window, IntPtr context);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
 
         // RichEdit 4.1 keeps ASCII in Consolas even immediately after Japanese text.
         private static readonly Lazy<string> richEditClass = new(() =>
@@ -368,8 +366,11 @@ internal static class LatexEditorCommand
             }
         }
 
-        internal bool IsComposing { get; private set; }
-        internal event Action? CompositionEnded;
+        private bool immComposing;
+
+        // Word uses TSF, which does not send the WM_IME composition messages.
+        internal bool IsComposing => this.immComposing ||
+            SendMessage(this.Handle, EM_GETIMECOMPMODE, IntPtr.Zero, IntPtr.Zero) != IntPtr.Zero;
 
         internal LatexTextBox()
         {
@@ -390,29 +391,9 @@ internal static class LatexEditorCommand
 
         protected override void WndProc(ref Message m)
         {
-            // Reading even the selection during composition commits the IME's unfinished text.
-            if (m.Msg == WM_IME_STARTCOMPOSITION) this.IsComposing = true;
+            if (m.Msg == WM_IME_STARTCOMPOSITION) this.immComposing = true;
             base.WndProc(ref m);
-            if (m.Msg == WM_IME_ENDCOMPOSITION)
-            {
-                this.IsComposing = false;
-                CompositionEnded?.Invoke();
-            }
-        }
-
-        private void CompleteComposition()
-        {
-            var window = this.Handle;
-            var context = ImmGetContext(window);
-            if (context == IntPtr.Zero) return;
-            try
-            {
-                ImmNotifyIME(context, NI_COMPOSITIONSTR, CPS_COMPLETE, 0);
-            }
-            finally
-            {
-                ImmReleaseContext(window, context);
-            }
+            if (m.Msg == WM_IME_ENDCOMPOSITION) this.immComposing = false;
         }
 
         private ContextMenuStrip CreateEditorMenu(UiStrings strings)
@@ -434,7 +415,6 @@ internal static class LatexEditorCommand
             menu.Items.Add(strings.EditorMenuSelectAll, null, (_, _) => SelectAll());
             menu.Opening += (_, e) =>
             {
-                if (this.IsComposing) CompleteComposition();
                 if (this.IsComposing)
                 {
                     e.Cancel = true;
