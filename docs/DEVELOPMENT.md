@@ -237,12 +237,16 @@ Keep `install.cmd` ASCII-only: `cmd.exe` misreads batch files with multi-byte te
 How the updater works: the ribbon checks the latest GitHub release, and an optional background check at Word start
 runs at most once in 24 hours. Only accepting the update downloads a package. It verifies the digest (when supplied),
 zip paths, layout and manifest version, replaces `%LOCALAPPDATA%\CorrectEqn\app`, then runs
-`VSTOInstaller.exe /Silent /Install "<folder>\CorrectEqn.vsto"`. An installer failure restores the old folder.
+`VSTOInstaller.exe /Silent /Install "<folder>\CorrectEqn.vsto"`. An installer failure restores the old folder only
+when the Windows Apps entry then names another known version; when it names the new version, the update counts as
+installed; when it cannot be read, or the installer's exit cannot be confirmed (it may still install from `app`),
+the new folder and any backup are kept.
 Folder renames and deletions in the replacement and the rollback are retried up to 20 times, 100 ms apart,
 after an access-denied or sharing-violation error, as antivirus scanners cause by reading files just written.
 A leftover `app.old` is deleted only when the Windows Apps entry of this installation names a version that
 `app` holds completely (every file both manifests list, at its size and SHA-256); when `app.old` is that
 version instead, it is moved back to `app` first; otherwise the update stops and keeps both folders.
+While any VSTOInstaller process runs, an update stops before changing any folder.
 The running session keeps its version; the next Word start uses the update. Settings and the last check result live
 in `%LOCALAPPDATA%\CorrectEqn\update.json`.
 
@@ -327,7 +331,7 @@ project root.
 | `CorrectEqn/Diagnostics/DebugLog.cs` | Local Debug-only diagnostic log with guarded messages and rotation |
 | `CorrectEqn/Commands/UpdateCommand.cs` | Manual update flow, silent startup check, and ribbon update state |
 | `CorrectEqn.Update/ReleaseFeed.cs`, `ReleaseInfo.cs`, `ReleaseClient.cs` | Release metadata and bounded HTTPS requests |
-| `CorrectEqn.Update/Deployment.cs`, `InstalledVersion.cs`, `VstoInstaller.cs`, `UpdateException.cs` | Package verification, folder rollback, silent VSTO installation and errors |
+| `CorrectEqn.Update/Deployment.cs`, `InstalledVersion.cs`, `VstoInstaller.cs`, `UpdateException.cs`, `InstallerUnconfirmedException.cs` | Package verification, folder rollback, silent VSTO installation and errors |
 | `CorrectEqn.Update/UpdateSettings.cs`, `UpdateSchedule.cs` | Persistent settings and 24-hour scheduling |
 | `CorrectEqn/UI/LatexRibbon.cs` | Ribbon XML and control callbacks |
 | `CorrectEqn/Numbering/EquationLabelView.cs` | Read-only equation label command and modal reference-copy window |
@@ -375,6 +379,7 @@ means updating those paths and the scripts that call it.
 | `tools/checks/Test-WindowIcon.ps1` | Checks the window icon file and, after the Release build, that the add-in embeds it |
 | `tools/checks/Test-CommitMsgHook.ps1` | Checks that `.githooks/commit-msg` rejects issue-closing keywords and local paths, and that `core.hooksPath` is set (see Git hooks) |
 | `tools/checks/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
+| `tools/checks/Test-InstallerRunning.ps1` | Checks that the updater detects a running process named VSTOInstaller |
 | `tools/checks/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
 | `tools/checks/Test-EditorTextBox.ps1` | Checks the LaTeX editor's text box (edits, undo and redo, blocked shortcuts) in a hidden control of the built add-in |
 | `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |

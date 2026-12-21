@@ -1,0 +1,3 @@
+- [Codex] Used exception filters to preserve folders for unconfirmed outcomes (unknown installed version, unconfirmed installer exit) while retaining the existing rollback logic.
+- [Codex] Added test helpers that record callback order and compare folder snapshots byte-for-byte, covering both call counts and file preservation.
+- [Codex] Included a generic installer-exception case alongside A9 to verify R5's wrapping behavior.

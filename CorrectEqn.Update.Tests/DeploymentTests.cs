@@ -17,6 +17,7 @@ public sealed class DeploymentTests : IDisposable
     private string App => Path.Combine(this.root, "app");
     private string Backup => this.App + ".old";
     private readonly List<int> recoveryDelays = [];
+    private readonly List<string> installerCalls = [];
     private static readonly Version Expected = new(1, 8, 0);
 
     public DeploymentTests() { Directory.CreateDirectory(this.root); }
@@ -140,7 +141,7 @@ public sealed class DeploymentTests : IDisposable
             this.recoveryDelays.Add(ms);
             Thread.Sleep(ms);
         }
-        return new Deployment(this.App, Sleep, move ?? Directory.Move, delete ?? (path => Directory.Delete(path, true)), installedVersion);
+        return new Deployment(this.App, Sleep, move ?? Directory.Move, delete ?? (path => Directory.Delete(path, true)), installedVersion, () => false);
     }
 
     private Dictionary<string, byte[]> Snapshot() => Snapshot(this.App);
@@ -510,7 +511,7 @@ public sealed class DeploymentTests : IDisposable
         var hash = BitConverter.ToString(sha.ComputeHash(package)).Replace("-", "");
         if (!uppercase) hash = hash.ToLowerInvariant();
         var called = 0;
-        var deployment = new Deployment(this.App, Thread.Sleep, Directory.Move, path => Directory.Delete(path, true), () => new Version(1, 7, 0));
+        var deployment = new Deployment(this.App, Thread.Sleep, Directory.Move, path => Directory.Delete(path, true), () => new Version(1, 7, 0), () => false);
         deployment.Install(package, digest ? hash : null, Expected, path =>
         {
             called++;
@@ -560,7 +561,8 @@ public sealed class DeploymentTests : IDisposable
         CreateOld();
         var original = Snapshot();
         var calls = 0;
-        Assert.Throws<UpdateException>(() => new Deployment(this.App).Install(Package(Contents()), null, Expected, _ =>
+        var deployment = new Deployment(this.App, Thread.Sleep, Directory.Move, path => Directory.Delete(path, true), () => new Version(1, 7, 0), () => false);
+        Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ =>
         {
             calls++;
             if (throws) throw new UpdateException("installer failure");
@@ -568,6 +570,185 @@ public sealed class DeploymentTests : IDisposable
         }));
         Assert.Equal(1, calls);
         AssertFiles(original);
+    }
+
+    private void InstallPackage(byte[] package, Func<int> runInstaller, Func<Version?> installedVersion, Func<bool>? installerRunning = null)
+    {
+        var deployment = new Deployment(this.App, Thread.Sleep, Directory.Move, path => Directory.Delete(path, true),
+            () => { this.installerCalls.Add("version"); return installedVersion(); },
+            () => { this.installerCalls.Add("running"); return installerRunning?.Invoke() ?? false; });
+        deployment.Install(package, null, Expected, _ => { this.installerCalls.Add("install"); return runInstaller(); });
+    }
+
+    private void AssertFolders(Dictionary<string, byte[]> app, Dictionary<string, byte[]>? backup)
+    {
+        if (backup == null)
+        {
+            AssertFiles(app);
+            return;
+        }
+        AssertSnapshot(app, Snapshot());
+        AssertSnapshot(backup, Snapshot(this.Backup));
+        Assert.False(Directory.Exists(this.App + ".new"));
+    }
+
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void RunningOrUndetectableInstallerStopsUpdateBeforeRecovery(bool throws, bool hasBackup)
+    {
+        CreateOld();
+        var original = Snapshot();
+        if (hasBackup)
+        {
+            Directory.CreateDirectory(this.Backup);
+            File.WriteAllText(Path.Combine(this.Backup, "marker.txt"), "junk");
+        }
+        var backup = hasBackup ? Snapshot(this.Backup) : null;
+        var package = CompletePackage(out _);
+        var error = Assert.Throws<UpdateException>(() => InstallPackage(package, () => 0,
+            () => new Version(1, 7, 0), () => throws ? throw new InvalidOperationException() : true));
+
+        Assert.Equal("VSTOInstaller is running, so the update was stopped and nothing was changed. Update again after it has finished; if it does not finish, restart Windows first.", error.Message);
+        Assert.Equal(["running"], this.installerCalls);
+        AssertFolders(original, backup);
+    }
+
+    [Fact]
+    public void NonzeroExitWithExpectedVersionCountsAsSuccess()
+    {
+        CreateOld();
+        var package = CompletePackage(out var files);
+        InstallPackage(package, () => -300, () => new Version(1, 8, 0));
+
+        Assert.Equal(["running", "install", "version"], this.installerCalls);
+        AssertFiles(files);
+    }
+
+    [Fact]
+    public void NonzeroExitWithDifferentVersionRestoresOldFolder()
+    {
+        CreateOld();
+        var original = Snapshot();
+        var package = CompletePackage(out _);
+        var error = Assert.Throws<UpdateException>(() => InstallPackage(package, () => -300, () => new Version(1, 7, 0)));
+
+        Assert.Equal("VSTOInstaller exited with code -300.", error.Message);
+        Assert.Null(error.InnerException);
+        Assert.Equal(["running", "install", "version"], this.installerCalls);
+        AssertFiles(original);
+    }
+
+    [Fact]
+    public void ZeroExitSkipsInstalledVersionCheck()
+    {
+        CreateOld();
+        var package = CompletePackage(out var files);
+        InstallPackage(package, () => 0, () => new Version(1, 7, 0));
+
+        Assert.Equal(["running", "install"], this.installerCalls);
+        AssertFiles(files);
+    }
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    [InlineData(false, false)]
+    public void NonzeroExitWithUnknownVersionKeepsPackageAndAnyBackup(bool hasApp, bool throws)
+    {
+        if (hasApp) CreateOld();
+        var original = hasApp ? Snapshot() : null;
+        var package = CompletePackage(out var files);
+        var error = Assert.Throws<UpdateException>(() => InstallPackage(package, () => -300,
+            () => throws ? throw new InvalidOperationException() : null));
+
+        Assert.Equal("VSTOInstaller exited with code -300, and the installed version could not be confirmed, so the new installation folder and any backup were kept. If the next update stops too, reinstall CorrectEqn with install.cmd from the release zip.", error.Message);
+        Assert.Null(error.InnerException);
+        Assert.Equal(["running", "install", "version"], this.installerCalls);
+        AssertFolders(files, original);
+    }
+
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    public void UnconfirmedExitKeepsPackageAndAnyBackup(bool hasApp, bool timeout)
+    {
+        if (hasApp) CreateOld();
+        var original = hasApp ? Snapshot() : null;
+        var package = CompletePackage(out var files);
+        var cause = timeout ? new InstallerUnconfirmedException() : new InstallerUnconfirmedException(new InvalidOperationException());
+        var error = Assert.Throws<UpdateException>(() => InstallPackage(package, () => throw cause, () => Expected));
+
+        Assert.Equal($"{cause.Message} The new installation folder and any backup were kept; the next update after VSTOInstaller has finished keeps the folder of the installed version.", error.Message);
+        Assert.Same(cause, error.InnerException);
+        Assert.Equal(["running", "install"], this.installerCalls);
+        AssertFolders(files, original);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void InstallerExceptionRestoresOldFolderWithoutCheckingVersion(bool updateException)
+    {
+        CreateOld();
+        var original = Snapshot();
+        var package = CompletePackage(out _);
+        Exception cause = updateException ? new UpdateException("installer failure") : new InvalidOperationException();
+        var error = Assert.Throws<UpdateException>(() => InstallPackage(package, () => throw cause, () => Expected));
+
+        if (updateException) Assert.Same(cause, error);
+        else
+        {
+            Assert.Equal("Could not install the update package.", error.Message);
+            Assert.Same(cause, error.InnerException);
+        }
+        Assert.Equal(["running", "install"], this.installerCalls);
+        AssertFiles(original);
+    }
+
+    [Fact]
+    public void UnconfirmedExitDistinguishesTimeoutFromException()
+    {
+        Assert.Equal("VSTOInstaller did not exit within 120 seconds.", new InstallerUnconfirmedException().Message);
+        var cause = new InvalidOperationException();
+        var error = new InstallerUnconfirmedException(cause);
+        Assert.Equal("Could not confirm that VSTOInstaller exited.", error.Message);
+        Assert.Same(cause, error.InnerException);
+    }
+
+    [Fact]
+    public void InstallerWaitReturnsExitCodeAfterOneWait()
+    {
+        var waits = new List<int>();
+        var code = VstoInstaller.WaitForInstaller(ms => { waits.Add(ms); return true; }, () => -300);
+        Assert.Equal(-300, code);
+        Assert.Equal([120000], waits);
+    }
+
+    [Fact]
+    public void InstallerTimeoutSkipsExitCode()
+    {
+        var reads = 0;
+        var error = Assert.Throws<InstallerUnconfirmedException>(() =>
+            VstoInstaller.WaitForInstaller(_ => false, () => { reads++; return 0; }));
+        Assert.Equal("VSTOInstaller did not exit within 120 seconds.", error.Message);
+        Assert.Equal(0, reads);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void InstallerWaitPreservesWaitOrExitCodeException(bool waitThrows)
+    {
+        var cause = new InvalidOperationException();
+        var reads = 0;
+        var error = Assert.Throws<InstallerUnconfirmedException>(() => VstoInstaller.WaitForInstaller(
+            _ => waitThrows ? throw cause : true, () => { reads++; throw cause; }));
+        Assert.Same(cause, error.InnerException);
+        Assert.Equal(waitThrows ? 0 : 1, reads);
     }
 
     [Fact]
@@ -598,7 +779,7 @@ public sealed class DeploymentTests : IDisposable
         var held = Hold(path);
         try
         {
-            var deployment = new Deployment(this.App, operations.ReleasingSleep(held.Dispose), operations.Move, operations.Delete, () => new Version(1, 7, 0));
+            var deployment = new Deployment(this.App, operations.ReleasingSleep(held.Dispose), operations.Move, operations.Delete, () => new Version(1, 7, 0), () => false);
             var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), new string('0', 64), Expected, _ => 0));
             Assert.Equal("The package SHA-256 digest does not match the release.", error.Message);
             operations.AssertRetriedAfterFailure();
@@ -631,7 +812,7 @@ public sealed class DeploymentTests : IDisposable
     {
         var contents = Contents();
         var calls = 0;
-        var deployment = new Deployment(this.App, operations.ReleasingSleep(release), operations.Move, operations.Delete, () => null);
+        var deployment = new Deployment(this.App, operations.ReleasingSleep(release), operations.Move, operations.Delete, () => null, () => false);
         deployment.Install(Package(contents), null, Expected, _ => { calls++; return 0; });
         operations.AssertRetriedAfterFailure();
         Assert.Equal(1, calls);
@@ -650,7 +831,7 @@ public sealed class DeploymentTests : IDisposable
         var calls = 0;
         FileStream? held = null;
         var operations = new ObservedOperations((source, destination) => calls > 0 && source == directory && destination == target);
-        var deployment = new Deployment(this.App, operations.ReleasingSleep(() => held?.Dispose()), operations.Move, operations.Delete, () => null);
+        var deployment = new Deployment(this.App, operations.ReleasingSleep(() => held?.Dispose()), operations.Move, operations.Delete, () => new Version(1, 7, 0), () => false);
         try
         {
             var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ =>
@@ -674,7 +855,7 @@ public sealed class DeploymentTests : IDisposable
         var original = Snapshot();
         var operations = new ObservedOperations((source, destination) => source == this.App && destination == this.App + ".old");
         var calls = 0;
-        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete, () => null);
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete, () => null, () => false);
         var held = Hold(Path.Combine(this.App, "old.txt"));
         try
         {
@@ -695,7 +876,7 @@ public sealed class DeploymentTests : IDisposable
         var original = Snapshot();
         var backup = this.App + ".old";
         var operations = new ObservedOperations((source, destination) => source == backup && destination == this.App);
-        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete, () => null);
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete, () => new Version(1, 7, 0), () => false);
         FileStream? held = null;
         try
         {
@@ -736,7 +917,7 @@ public sealed class DeploymentTests : IDisposable
             if (IsBackup(source, destination)) throw cause;
             Directory.Move(source, destination);
         });
-        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete, () => null);
+        var deployment = new Deployment(this.App, operations.Delays.Add, operations.Move, operations.Delete, () => null, () => false);
         var error = Assert.Throws<UpdateException>(() => deployment.Install(Package(Contents()), null, Expected, _ => { calls++; return 0; }));
         Assert.Equal("Could not install the update package.", error.Message);
         Assert.Same(cause, error.InnerException);

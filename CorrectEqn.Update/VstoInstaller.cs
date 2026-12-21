@@ -7,6 +7,13 @@ namespace CorrectEqn.Update;
 
 public static class VstoInstaller
 {
+    public static bool IsRunning()
+    {
+        var processes = Process.GetProcessesByName("VSTOInstaller");
+        foreach (var process in processes) process.Dispose();
+        return processes.Length > 0;
+    }
+
     public static int InstallSilently(string vstoPath)
     {
         try
@@ -18,10 +25,20 @@ public static class VstoInstaller
             {
                 UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden
             }) ?? throw new UpdateException("VSTOInstaller could not start.");
-            if (!process.WaitForExit(120000)) throw new UpdateException("VSTOInstaller did not exit within 120 seconds.");
-            return process.ExitCode;
+            return WaitForInstaller(process.WaitForExit, () => process.ExitCode);
         }
+        catch (InstallerUnconfirmedException) { throw; }
         catch (UpdateException) { throw; }
         catch (Exception ex) { throw new UpdateException("Could not run VSTOInstaller.", ex); }
+    }
+
+    internal static int WaitForInstaller(Func<int, bool> waitForExit, Func<int> exitCode)
+    {
+        try
+        {
+            if (waitForExit(120000)) return exitCode();
+        }
+        catch (Exception ex) { throw new InstallerUnconfirmedException(ex); }
+        throw new InstallerUnconfirmedException();
     }
 }

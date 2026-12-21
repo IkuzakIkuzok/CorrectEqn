@@ -17,20 +17,22 @@ public sealed class Deployment
     private readonly Action<string, string> moveDirectory;
     private readonly Action<string> deleteDirectory;
     private readonly Func<Version?> installedVersion;
+    private readonly Func<bool> installerRunning;
 
     public Deployment(string appDirectory)
         : this(appDirectory, Thread.Sleep, Directory.Move, path => Directory.Delete(path, true),
-            () => InstalledVersion.Read(Path.GetFullPath(appDirectory)))
+            () => InstalledVersion.Read(Path.GetFullPath(appDirectory)), VstoInstaller.IsRunning)
     { }
 
     internal Deployment(string appDirectory, Action<int> sleep, Action<string, string> moveDirectory,
-        Action<string> deleteDirectory, Func<Version?> installedVersion)
+        Action<string> deleteDirectory, Func<Version?> installedVersion, Func<bool> installerRunning)
     {
         this.AppDirectory = Path.GetFullPath(appDirectory);
         this.sleep = sleep;
         this.moveDirectory = moveDirectory;
         this.deleteDirectory = deleteDirectory;
         this.installedVersion = installedVersion;
+        this.installerRunning = installerRunning;
     }
 
     public static Deployment Default { get; } = new(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CorrectEqn", "app"));
@@ -136,11 +138,18 @@ public sealed class Deployment
         if (package == null) throw new ArgumentNullException(nameof(package));
         if (expectedVersion == null) throw new ArgumentNullException(nameof(expectedVersion));
         if (runInstaller == null) throw new ArgumentNullException(nameof(runInstaller));
+        bool running;
+        try { running = this.installerRunning(); }
+        catch (Exception) { running = true; }
+        if (running)
+            throw new UpdateException("VSTOInstaller is running, so the update was stopped and nothing was changed. Update again after it has finished; if it does not finish, restart Windows first.");
+
         var staging = this.AppDirectory + ".new";
         var backup = this.AppDirectory + ".old";
         if (Directory.Exists(backup)) Recover(backup);
         var backedUp = false;
         var replaced = false;
+        var versionUnknown = false;
         try
         {
             Retry(() => DeleteDirectory(staging));
@@ -183,9 +192,24 @@ public sealed class Deployment
             Retry(() => this.moveDirectory(staging, this.AppDirectory));
             replaced = true;
             var code = runInstaller(Path.Combine(this.AppDirectory, "CorrectEqn.vsto"));
-            if (code != 0) throw new UpdateException($"VSTOInstaller exited with code {code}.");
+            if (code != 0)
+            {
+                Version? installed;
+                try { installed = this.installedVersion(); }
+                catch (Exception) { installed = null; }
+                if (installed == null)
+                {
+                    versionUnknown = true;
+                    throw new UpdateException($"VSTOInstaller exited with code {code}, and the installed version could not be confirmed, so the new installation folder and any backup were kept. If the next update stops too, reinstall CorrectEqn with install.cmd from the release zip.");
+                }
+                if (installed != expectedVersion) throw new UpdateException($"VSTOInstaller exited with code {code}.");
+            }
         }
-        catch (Exception ex)
+        catch (InstallerUnconfirmedException ex) when (replaced)
+        {
+            throw new UpdateException($"{ex.Message} The new installation folder and any backup were kept; the next update after VSTOInstaller has finished keeps the folder of the installed version.", ex);
+        }
+        catch (Exception ex) when (!versionUnknown)
         {
             try
             {
