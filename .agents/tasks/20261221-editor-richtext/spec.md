@@ -116,8 +116,15 @@ right-click (probes/manual-results.md, "IME inside Word"); the editor does not e
 - the control has received `WM_IME_STARTCOMPOSITION` (0x010D) and not yet `WM_IME_ENDCOMPOSITION` (0x010E), tracked in
   `WndProc` (set before the base call, cleared after it): the IMM32 path, seen in a stand-alone window;
 - `EM_GETIMECOMPMODE` (0x047A) returns a value other than `ICM_NOTOPEN` (0): the TSF path, which is the one inside
-  Word. There no `WM_IME_STARTCOMPOSITION` / `WM_IME_ENDCOMPOSITION` arrives; the query returns `ICM_CTF` (5) exactly
-  while a composition is open and 0 otherwise, and asking it does not disturb the composition.
+  Word. There no `WM_IME_STARTCOMPOSITION` / `WM_IME_ENDCOMPOSITION` arrives; the query returns `ICM_CTF` (5) while a
+  composition is open and 0 otherwise, and asking it does not disturb the composition;
+- the control is handling a message (in `WndProc`, including everything raised from inside it, such as
+  `WM_CONTEXTMENU` and `Opening` raised while handling **Shift+F10**) and `EM_GETIMECOMPMODE` was not 0 when the
+  outermost of the nested `WndProc` calls began. Inside Word the query briefly returns 0 while a key is handled during
+  a composition (**Shift+F10**, **Alt**, sometimes a typed key) and 5 again right after; a value read at the top
+  level (the timer of the live check, between messages) was never 0 during a composition (probes/manual-results.md,
+  "Composition state inside Word"). `WndProc` therefore samples the query once when it is entered at depth 0, keeps a
+  nesting depth, and clears the sample when the outermost call returns.
 
 While a composition is open, no code reads `Text`, `TextLength`, `SelectionStart`, `SelectionLength`, `Rtf` or any
 other content of the control. On the IMM32 path such a read commits the composition; inside Word it does not, but
@@ -273,7 +280,7 @@ editor's text box shows. "Wait" means two seconds without input.
 | A13 | docs/USAGE.md, docs/USAGE.ja.md, docs/DEVELOPMENT.md, `UiStrings` | The text of 3.3 | R6, R8 | Review (Claude) |
 | A14 | Type `a`; set the input mode to 「あ」 (any way), type `kanji`, press **Space**, **Enter**; set the input mode off (any way); type `\frac{x}{y}` | 「漢字」 is drawn without overlapping characters; `\` is shown as a backslash, not `¥`; `a` and `\frac{x}{y}` are in the same fixed-width font | R9 | Manual |
 | A15 | Start: close every Word window, start Word, open a new blank document, type `$\text{漢字}\alpha$`, select the whole line (any way), press **挿入 → LaTeX → LaTeX → 数式**, click inside the equation, press **挿入 → LaTeX → LaTeX エディタ**. Press **Esc** | The editor shows `\text{漢字}\alpha` with `\alpha` in the same fixed-width font as `\text` and `\` shown as a backslash; after **Esc** it closes without asking | R7, R9 | Manual |
-| A16 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`; right-click on 「かんじ」; press **Shift+F10**. Press **Enter**; right-click the editor's text box | After the right-click and after **Shift+F10**: no menu, 「かんじ」 still uncommitted (underlined). After **Enter** and the last right-click: the menu opens; the editor's text is the committed conversion | R5, R6 | Manual |
+| A16 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`; right-click on 「かんじ」 three times; press **Shift+F10** five times, waiting a second after each. Press **Enter**; right-click the editor's text box | After every right-click and every **Shift+F10**: no menu, 「かんじ」 still uncommitted (underlined). After **Enter** and the last right-click: the menu opens; the editor's text is the committed conversion | R5, R6 | Manual |
 | A17 | Set the IME to Microsoft IME and the input mode to 「あ」 (any way). Type `kanji`, press **Space**, **Enter**. Type `test`, press **Space** twice; wait 10 seconds. Press **Esc** until no uncommitted text is left. Set the input mode off (any way); type `\foo`; wait | During the 10 seconds and after: the editor responds (the candidate list can be moved with the arrow keys). After the last wait the line under the text box shows a message that starts with `1 行` | R5 | Manual |
 
 ## 8. Validation

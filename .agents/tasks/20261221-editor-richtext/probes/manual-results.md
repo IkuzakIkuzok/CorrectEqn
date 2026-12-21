@@ -99,3 +99,21 @@ Probes with the live check off (log every 500 ms; switched by %LOCALAPPDATA%\Cor
 
 The stand-alone test window (PowerShell) uses the IMM32 path, where the composition messages arrive and a read commits
 the composition; the editor inside Word uses TSF. Checks of IME behaviour have to be made inside Word.
+
+## Composition state inside Word (2026-12-21, implementation f3ece8e built as Debug with temporary logging, Microsoft IME)
+
+A16 failed: with `kanji` uncommitted, the third **Shift+F10** opened the menu (right-clicks did not). The log of
+`EM_GETIMECOMPMODE` before and after each message, every 500 ms, at each `TextChanged`, in `Opening` and in the live
+check showed:
+
+- Shift+F10 (probe 4): the first `Opening` saw 5 and was cancelled. A later `WM_SYSKEYDOWN` (F10) went from 5 to 0
+  while it was handled; inside it `TextChanged` (0), `Opening` (0, menu shown) and then `TextChanged` (5) followed.
+  The composition stayed uncommitted throughout.
+- Probe 5, each step on a fresh `kanji`: (a) F7, F8, F10, F6; (b) Space ×2, ↓ ×2, ↑; (c) Shift+→, Shift+←;
+  (d) Ctrl+Backspace; (e) a click on the title bar: the composition stayed uncommitted, and the 500 ms ticks and the
+  live check saw 5 from the first key to the commit. (f) Alt+Tab committed the composition; the Alt key produced the
+  same 0, 5, 0 sequence of `TextChanged` inside its handling. Once, while typing, a `TextChanged` inside a key's
+  handling saw 0 with 5 again at the next tick.
+- The live check (timer, between messages) never read the text during a composition; each read came after a commit.
+
+So the query is reliable between messages and can read 0 inside the handling of a key during a composition.
