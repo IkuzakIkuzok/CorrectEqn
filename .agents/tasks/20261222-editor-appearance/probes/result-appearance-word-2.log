@@ -1,0 +1,21 @@
+# 2026-12-22T01:21:05 AppearanceProbe in Word
+01:21:05.872 B styled: language options 0x82 -> 0x80
+01:21:05.874 C styled: language options 0x82 -> 0x80
+01:21:05.874 shown
+01:22:26.465 B TextChanged [x] BIZ UDゴシック fg #D4D4D4 bg auto
+01:22:28.155 B TextChanged [x(] BIZ UDゴシック fg #D4D4D4 bg auto
+01:22:28.300 B TextChanged [x(a] BIZ UDゴシック fg #D4D4D4 bg auto
+01:22:28.683 B TextChanged [x(a)] BIZ UDゴシック fg #D4D4D4 bg auto
+01:22:39.835 B TextChanged [x(a)仮名] BIZ UDゴシック fg #D4D4D4 bg auto
+01:22:50.540 B TextChanged [x(a)仮名漢字] BIZ UDゴシック fg #D4D4D4 bg auto
+01:22:53.699 B TextChanged [x(a)仮名漢字b] BIZ UDゴシック fg #D4D4D4 bg auto
+01:23:00.418 B TextChanged [x(a)仮名漢字b한글] BIZ UDゴシック fg #D4D4D4 bg auto
+01:23:11.541 C TextChanged [x] Malgun Gothic fg #D4D4D4 bg auto
+01:23:12.527 C TextChanged [x(] Malgun Gothic fg #D4D4D4 bg auto
+01:23:12.759 C TextChanged [x(a] Malgun Gothic fg #D4D4D4 bg auto
+01:23:13.097 C TextChanged [x(a)] Malgun Gothic fg #D4D4D4 bg auto
+01:23:22.975 C TextChanged [x(a)仮名] Malgun Gothic fg #D4D4D4 bg auto
+01:23:26.664 C TextChanged [x(a)仮名漢字] Malgun Gothic fg #D4D4D4 bg auto
+01:23:29.498 C TextChanged [x(a)仮名漢字b] Malgun Gothic fg #D4D4D4 bg auto
+01:23:30.575 C TextChanged [x(a)仮名漢字b한글] Malgun Gothic fg #D4D4D4 bg auto
+01:24:17.365 closed

@@ -1,0 +1,24 @@
+﻿Consolas charset 0, options 0x82 cleared 0x0: g=Consolas 漢=游ゴシック h=Consolas
+Consolas charset 0, options 0x82 cleared 0x80: g=Consolas 漢=游ゴシック h=游ゴシック
+Consolas charset 0, options 0x82 cleared 0x2: g=Consolas 漢=Consolas h=Consolas
+Consolas charset 0, options 0x82 cleared 0x82: g=Consolas 漢=Consolas h=Consolas
+BIZ UDゴシック charset 128, options 0x82 cleared 0x0: g=Calibri 漢=游ゴシック h=Calibri
+BIZ UDゴシック charset 128, options 0x82 cleared 0x80: g=BIZ UDゴシック 漢=BIZ UDゴシック h=BIZ UDゴシック
+BIZ UDゴシック charset 128, options 0x82 cleared 0x2: g=BIZ UDゴシック 漢=BIZ UDゴシック h=BIZ UDゴシック
+BIZ UDゴシック charset 128, options 0x82 cleared 0x82: g=BIZ UDゴシック 漢=BIZ UDゴシック h=BIZ UDゴシック
+BIZ UDゴシック charset 0, options 0x82 cleared 0x0: g=Calibri 漢=游ゴシック h=Calibri
+BIZ UDゴシック charset 0, options 0x82 cleared 0x80: g=BIZ UDゴシック 漢=BIZ UDゴシック h=BIZ UDゴシック
+BIZ UDゴシック charset 0, options 0x82 cleared 0x2: g=BIZ UDゴシック 漢=BIZ UDゴシック h=BIZ UDゴシック
+BIZ UDゴシック charset 0, options 0x82 cleared 0x82: g=BIZ UDゴシック 漢=BIZ UDゴシック h=BIZ UDゴシック
+ＭＳ ゴシック charset 128, options 0x82 cleared 0x0: g=Calibri 漢=游ゴシック h=Calibri
+ＭＳ ゴシック charset 128, options 0x82 cleared 0x80: g=ＭＳ ゴシック 漢=ＭＳ ゴシック h=ＭＳ ゴシック
+ＭＳ ゴシック charset 128, options 0x82 cleared 0x2: g=ＭＳ ゴシック 漢=ＭＳ ゴシック h=ＭＳ ゴシック
+ＭＳ ゴシック charset 128, options 0x82 cleared 0x82: g=ＭＳ ゴシック 漢=ＭＳ ゴシック h=ＭＳ ゴシック
+源ノ角ゴシック Code JP R charset 128, options 0x82 cleared 0x0: g=Calibri 漢=游ゴシック h=Calibri
+源ノ角ゴシック Code JP R charset 128, options 0x82 cleared 0x80: g=源ノ角ゴシック Code JP R 漢=源ノ角ゴシック Code JP R h=源ノ角ゴシック Code JP R
+源ノ角ゴシック Code JP R charset 128, options 0x82 cleared 0x2: g=源ノ角ゴシック Code JP R 漢=源ノ角ゴシック Code JP R h=源ノ角ゴシック Code JP R
+源ノ角ゴシック Code JP R charset 128, options 0x82 cleared 0x82: g=源ノ角ゴシック Code JP R 漢=源ノ角ゴシック Code JP R h=源ノ角ゴシック Code JP R
+Cascadia Mono charset 1, options 0x82 cleared 0x0: g=Calibri 漢=游ゴシック h=Calibri
+Cascadia Mono charset 1, options 0x82 cleared 0x80: g=游ゴシック 漢=游ゴシック h=游ゴシック
+Cascadia Mono charset 1, options 0x82 cleared 0x2: g=Cascadia Mono 漢=Cascadia Mono h=Cascadia Mono
+Cascadia Mono charset 1, options 0x82 cleared 0x82: g=Cascadia Mono 漢=Cascadia Mono h=Cascadia Mono

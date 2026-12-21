@@ -1,0 +1,217 @@
+﻿# 2026-12-22T01:08:20 appearance-mechanics; BackColor #1E1E1E, ForeColor #D4D4D4
+=== Consolas, charset 0 -> Font.Name [Consolas] ===
+0a with the handle, before the colours: SelectionFont [Consolas]
+0b after the colours: SelectionFont [Consolas]
+1 typed a漢b(c: [a] Consolas fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Consolas fg #D4D4D4 bg auto | insertion Consolas fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Consolas fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Consolas fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Consolas fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Consolas fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Consolas fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Consolas fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Consolas fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Consolas fg #D4D4D4 bg #FFE38C | [q] Consolas fg #D4D4D4 bg auto | [)] Consolas fg #D4D4D4 bg #FFE38C | insertion Consolas fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#000000 1:#000000 2:#000000 empty:#000000
+8 cleared to auto: [(q)] Consolas fg #D4D4D4 bg auto | insertion Consolas fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== Consolas, charset 1 -> Font.Name [Consolas] ===
+0a with the handle, before the colours: SelectionFont [Consolas]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== Consolas, charset 128 -> Font.Name [Consolas] ===
+0a with the handle, before the colours: SelectionFont [Consolas]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== Cascadia Mono, charset 0 -> Font.Name [Cascadia Mono] ===
+0a with the handle, before the colours: SelectionFont [Cascadia Mono]
+0b after the colours: SelectionFont [Cascadia Mono]
+1 typed a漢b(c: [a] Cascadia Mono fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Cascadia Mono fg #D4D4D4 bg auto | insertion Cascadia Mono fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Cascadia Mono fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Cascadia Mono fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Cascadia Mono fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Cascadia Mono fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Cascadia Mono fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Cascadia Mono fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Cascadia Mono fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Cascadia Mono fg #D4D4D4 bg #FFE38C | [q] Cascadia Mono fg #D4D4D4 bg auto | [)] Cascadia Mono fg #D4D4D4 bg #FFE38C | insertion Cascadia Mono fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#FFFF00 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Cascadia Mono fg #D4D4D4 bg auto | insertion Cascadia Mono fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== Cascadia Mono, charset 1 -> Font.Name [Cascadia Mono] ===
+0a with the handle, before the colours: SelectionFont [Cascadia Mono]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== Cascadia Mono, charset 128 -> Font.Name [Cascadia Mono] ===
+0a with the handle, before the colours: SelectionFont [Cascadia Mono]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#000000 1:#000000 2:#000000 empty:#000000
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== BIZ UDゴシック, charset 0 -> Font.Name [BIZ UDゴシック] ===
+0a with the handle, before the colours: SelectionFont [BIZ UDゴシック]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#000000 1:#000000 2:#000000 empty:#000000
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== BIZ UDゴシック, charset 1 -> Font.Name [BIZ UDゴシック] ===
+0a with the handle, before the colours: SelectionFont [BIZ UDゴシック]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== BIZ UDゴシック, charset 128 -> Font.Name [BIZ UDゴシック] ===
+0a with the handle, before the colours: SelectionFont [BIZ UDゴシック]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== ＭＳ ゴシック, charset 0 -> Font.Name [ＭＳ ゴシック] ===
+0a with the handle, before the colours: SelectionFont [ＭＳ ゴシック]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== ＭＳ ゴシック, charset 1 -> Font.Name [ＭＳ ゴシック] ===
+0a with the handle, before the colours: SelectionFont [ＭＳ ゴシック]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== ＭＳ ゴシック, charset 128 -> Font.Name [ＭＳ ゴシック] ===
+0a with the handle, before the colours: SelectionFont [ＭＳ ゴシック]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== 源ノ角ゴシック Code JP R, charset 0 -> Font.Name [源ノ角ゴシック Code JP R] ===
+0a with the handle, before the colours: SelectionFont [源ノ角ゴシック Code JP R]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#1E1E1E 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== 源ノ角ゴシック Code JP R, charset 1 -> Font.Name [源ノ角ゴシック Code JP R] ===
+0a with the handle, before the colours: SelectionFont [源ノ角ゴシック Code JP R]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#1E1E1E 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== 源ノ角ゴシック Code JP R, charset 128 -> Font.Name [源ノ角ゴシック Code JP R] ===
+0a with the handle, before the colours: SelectionFont [源ノ角ゴシック Code JP R]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#1E1E1E 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== NoSuchFont, charset 0 -> Font.Name [Microsoft Sans Serif] ===
+0a with the handle, before the colours: SelectionFont [Microsoft Sans Serif]
+0b after the colours: SelectionFont [Microsoft Sans Serif]
+1 typed a漢b(c: [a] Microsoft Sans Serif fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Microsoft Sans Serif fg #D4D4D4 bg auto | insertion Microsoft Sans Serif fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Microsoft Sans Serif fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Microsoft Sans Serif fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Microsoft Sans Serif fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Microsoft Sans Serif fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Microsoft Sans Serif fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Microsoft Sans Serif fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Microsoft Sans Serif fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Microsoft Sans Serif fg #D4D4D4 bg #FFE38C | [q] Microsoft Sans Serif fg #D4D4D4 bg auto | [)] Microsoft Sans Serif fg #D4D4D4 bg #FFE38C | insertion Microsoft Sans Serif fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Microsoft Sans Serif fg #D4D4D4 bg auto | insertion Microsoft Sans Serif fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== NoSuchFont, charset 1 -> Font.Name [Microsoft Sans Serif] ===
+0a with the handle, before the colours: SelectionFont [Microsoft Sans Serif]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+=== NoSuchFont, charset 128 -> Font.Name [Microsoft Sans Serif] ===
+0a with the handle, before the colours: SelectionFont [Microsoft Sans Serif]
+0b after the colours: SelectionFont [Calibri]
+1 typed a漢b(c: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(c] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto
+2 inserted x字y as PastePlain does: [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | insertion 游ゴシック fg #D4D4D4 bg auto
+3 typed { (completion): [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+4 two undos, two redos: [a漢b(cx字y{}] [a] Calibri fg #D4D4D4 bg auto | [漢] 游ゴシック fg #D4D4D4 bg auto | [b(cx] Calibri fg #D4D4D4 bg auto | [字y] 游ゴシック fg #D4D4D4 bg auto | [{}] 游ゴシック fg #D4D4D4 bg #FFE38C | insertion 游ゴシック fg #D4D4D4 bg auto
+5 select all, Delete: [] insertion Calibri fg #D4D4D4 bg auto
+6 typed (q) into the empty box: [(] Calibri fg #D4D4D4 bg #FFE38C | [q] Calibri fg #D4D4D4 bg auto | [)] Calibri fg #D4D4D4 bg #FFE38C | insertion Calibri fg #D4D4D4 bg auto
+7 highlighted ( and ): pixels 0:#696969 1:#1E1E1E 2:#FFFF00 empty:#1E1E1E
+8 cleared to auto: [(q)] Calibri fg #D4D4D4 bg auto | insertion Calibri fg #D4D4D4 bg auto; pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E
+9 all selected: pixels 0:#1E1E1E 1:#1E1E1E 2:#1E1E1E empty:#1E1E1E

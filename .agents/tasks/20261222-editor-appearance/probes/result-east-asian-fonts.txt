@@ -1,0 +1,24 @@
+﻿Consolas: charsets [0,161,162,186,238,204,163] -> 0, dual-font on: [ab] Consolas | [漢か] 游ゴシック | [c] Consolas | [한] Malgun Gothic | [d] Consolas | [中] 游ゴシック | [ef] Consolas | [字g] 游ゴシック
+Consolas: charsets [0,161,162,186,238,204,163] -> 0, dual-font off: [ab] Consolas | [漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+Cascadia Mono: charsets [0,161,162,186,238,204,163,177,178] -> 0, dual-font on: [ab] Cascadia Mono | [漢か] 游ゴシック | [c] Cascadia Mono | [한] Malgun Gothic | [d] Cascadia Mono | [中] 游ゴシック | [ef] Cascadia Mono | [字g] 游ゴシック
+Cascadia Mono: charsets [0,161,162,186,238,204,163,177,178] -> 0, dual-font off: [ab] Cascadia Mono | [漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+Courier New: charsets [0,177,178,161,162,186,238,204,163] -> 0, dual-font on: [ab] Courier New | [漢か] 游ゴシック | [c] Courier New | [한] Malgun Gothic | [d] Courier New | [中] 游ゴシック | [ef] Courier New | [字g] 游ゴシック
+Courier New: charsets [0,177,178,161,162,186,238,204,163] -> 0, dual-font off: [ab] Courier New | [漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+BIZ UDゴシック: charsets [128,0] -> 128, dual-font on: [ab] Calibri | [漢か] 游ゴシック | [c] Calibri | [한] Malgun Gothic | [d] Calibri | [中] 游ゴシック | [ef] Calibri | [字g] 游ゴシック
+BIZ UDゴシック: charsets [128,0] -> 128, dual-font off: [ab漢かc] BIZ UDゴシック | [한] Malgun Gothic | [d中ef字g] BIZ UDゴシック
+游ゴシック: charsets [128,0,161,162,186,238,204] -> 128, dual-font on: [ab] Calibri | [漢か] 游ゴシック | [c] Calibri | [한] Malgun Gothic | [d] Calibri | [中] 游ゴシック | [ef] Calibri | [字g] 游ゴシック
+游ゴシック: charsets [128,0,161,162,186,238,204] -> 128, dual-font off: [ab漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+ＭＳ ゴシック: charsets [128,0,161,162,186,238,204] -> 128, dual-font on: [ab] Calibri | [漢か] 游ゴシック | [c] Calibri | [한] Malgun Gothic | [d] Calibri | [中] 游ゴシック | [ef] Calibri | [字g] 游ゴシック
+ＭＳ ゴシック: charsets [128,0,161,162,186,238,204] -> 128, dual-font off: [ab漢かc] ＭＳ ゴシック | [한] Malgun Gothic | [d中ef字g] ＭＳ ゴシック
+Malgun Gothic: charsets [0,129] -> 129, dual-font on: [ab] Calibri | [漢か] 游ゴシック | [c] Calibri | [한] Malgun Gothic | [d] Calibri | [中] 游ゴシック | [ef] Calibri | [字g] 游ゴシック
+Malgun Gothic: charsets [0,129] -> 129, dual-font off: [ab漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+Microsoft YaHei: charsets [0,134,161,162,238,204] -> 134, dual-font on: [ab] Calibri | [漢か] 游ゴシック | [c] Calibri | [한] Malgun Gothic | [d] Calibri | [中] 游ゴシック | [ef] Calibri | [字g] 游ゴシック
+Microsoft YaHei: charsets [0,134,161,162,238,204] -> 134, dual-font off: [ab漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+SimSun: charsets [0,134] -> 134, dual-font on: [ab] Calibri | [漢か] 游ゴシック | [c] Calibri | [한] Malgun Gothic | [d] Calibri | [中] 游ゴシック | [ef] Calibri | [字g] 游ゴシック
+SimSun: charsets [0,134] -> 134, dual-font off: [ab漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+NSimSun: charsets [0,134] -> 134, dual-font on: [ab] Calibri | [漢か] 游ゴシック | [c] Calibri | [한] Malgun Gothic | [d] Calibri | [中] 游ゴシック | [ef] Calibri | [字g] 游ゴシック
+NSimSun: charsets [0,134] -> 134, dual-font off: [ab漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+Microsoft JhengHei: charsets [0,136,161] -> 136, dual-font on: [ab] Calibri | [漢か] 游ゴシック | [c] Calibri | [한] Malgun Gothic | [d] Calibri | [中] 游ゴシック | [ef] Calibri | [字g] 游ゴシック
+Microsoft JhengHei: charsets [0,136,161] -> 136, dual-font off: [ab漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+MingLiU-ExtB: charsets [0,136] -> 136, dual-font on: [ab] Calibri | [漢か] 游ゴシック | [c] Calibri | [한] Malgun Gothic | [d] Calibri | [中] 游ゴシック | [ef] Calibri | [字g] 游ゴシック
+MingLiU-ExtB: charsets [0,136] -> 136, dual-font off: [ab漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック

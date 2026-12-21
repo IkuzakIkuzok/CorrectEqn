@@ -1,0 +1,11 @@
+﻿Malgun Gothic: charset 129, cleared 0x80: [ab漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+Malgun Gothic: charset 129, cleared 0x2: [ab漢かc한d中ef字g] Malgun Gothic
+Malgun Gothic: charset 129, cleared 0x82: [ab漢かc한d中ef字g] Malgun Gothic
+Malgun Gothic: charset 128, cleared 0x80: [ab漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+Malgun Gothic: charset 0, cleared 0x80: [ab] Malgun Gothic | [漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+Malgun Gothic: charset 0, cleared 0x2: [ab漢かc한d中ef字g] Malgun Gothic
+Microsoft YaHei: charset 134, cleared 0x2: [ab漢かc한d中ef字g] Microsoft YaHei
+Microsoft YaHei: charset 128, cleared 0x80: [ab漢かc] 游ゴシック | [한] Malgun Gothic | [d中ef字g] 游ゴシック
+Microsoft YaHei: charset 0, cleared 0x2: [ab漢かc한d中ef字g] Microsoft YaHei
+BIZ UDゴシック: charset 128, cleared 0x2: [ab漢かc한d中ef字g] BIZ UDゴシック
+Consolas: charset 0, cleared 0x2: [ab漢かc한d中ef字g] Consolas
