@@ -149,6 +149,7 @@ powershell -ExecutionPolicy Bypass -File tools/Test-SidesetDialog.ps1 -Configura
 powershell -ExecutionPolicy Bypass -File tools/Test-CaretShapeAnchors.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-PasteLatex.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/Test-UnavailableDocuments.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/Test-EditorComments.ps1 -Configuration Release
 ```
 
 Word on this PC loads the test build until the next normal build. After the checks, rebuild without the property
@@ -333,6 +334,7 @@ project root.
 | `tools/Test-PasteLatex.ps1` | Checks pasting LaTeX at the cursor or over a selection (see Story conversion checks) |
 | `tools/Test-CaretShapeAnchors.ps1` | Checks conversions next to text box anchors (see Story conversion checks) |
 | `tools/Test-UnavailableDocuments.ps1` | Checks that conversion is refused in Read Mode and in documents restricted to filling in forms (see Story conversion checks) |
+| `tools/Test-EditorComments.ps1` | Checks that the LaTeX editor refuses an equation a posted comment would lose, and keeps comments that enclose or touch it (see Story conversion checks) |
 | `tools/Invoke-OmmlProbe.ps1`, `tools/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |
 | `tools/Invoke-ConversionRender.ps1`, `tools/render-samples/` | Converts LaTeX samples and renders them in a hidden Word (see Render checks) |
 | `tools/Measure-EquationLayout.ps1` | Times insertion, layout and rendering of converted samples in a hidden Word (see Render checks) |
