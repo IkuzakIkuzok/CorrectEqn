@@ -30,20 +30,27 @@ fails as today, after a bounded wait.
 
 No public change: `Deployment(string appDirectory)`, `AppDirectory`, `IsInstalledFrom`, `StagedVersion`, `Install`
 and `UpdateException` keep their signatures and behaviour apart from 3.2. The primary constructor becomes an ordinary
-class body, so that the tests can replace the wait and the rename:
+class body, so that the tests can replace the wait, the rename and the deletion and observe each attempt:
 
 ```csharp
 public sealed class Deployment
 {
-    public Deployment(string appDirectory) : this(appDirectory, Thread.Sleep, Directory.Move) { }
+    public Deployment(string appDirectory)
+        : this(appDirectory, Thread.Sleep, Directory.Move, path => Directory.Delete(path, true)) { }
 
-    // For the tests: sleep receives the delay in milliseconds; moveDirectory replaces every Directory.Move in Install.
-    internal Deployment(string appDirectory, Action<int> sleep, Action<string, string> moveDirectory);
+    // For the tests: sleep receives the delay in milliseconds; moveDirectory replaces every Directory.Move in Install;
+    // deleteDirectory replaces every Directory.Delete(path, true), including the one behind the final cleanup.
+    internal Deployment(string appDirectory, Action<int> sleep, Action<string, string> moveDirectory,
+        Action<string> deleteDirectory);
 
     public string AppDirectory { get; }   // Path.GetFullPath(appDirectory), as today
 
     // Runs the operation; after a transient failure, calls sleep(100) and runs it again, at most 20 times.
     private void Retry(Action operation);
+
+    // As today (Directory.Exists check, then the delete), but instance methods that call deleteDirectory.
+    private void DeleteDirectory(string path);
+    private void TryDeleteDirectory(string path);
 }
 ```
 
@@ -69,7 +76,7 @@ own `<ItemGroup>` (as `CorrectEqn.Core.csproj` does). The assembly is not strong
   2. the move `this.AppDirectory` → `backup`;
   3. the move `staging` → `this.AppDirectory`;
   4. in the rollback, `DeleteDirectory(this.AppDirectory)` and the move `backup` → `this.AppDirectory`.
-  All three moves go through `moveDirectory`. `backedUp` and `replaced` are set only after the wrapped move returns.
+  All three moves go through `moveDirectory`, and every deletion through `deleteDirectory`. `backedUp` and `replaced` are set only after the wrapped move returns.
 - **Not retried**: the final best-effort `TryDeleteDirectory(staging)` / `TryDeleteDirectory(backup)`, extraction,
   digest, manifest and installer calls.
 - Messages and exception types are unchanged: a lasting failure of step 2 gives
@@ -120,34 +127,41 @@ own `<ItemGroup>` (as `CorrectEqn.Core.csproj` does). The assembly is not strong
 
 ## 7. Acceptance criteria
 
-Words used below (all tests construct `new Deployment(this.App, sleep, move)`):
+Words used below (all tests construct `new Deployment(this.App, sleep, move, delete)`):
 
 - **hold** a file: open it with `new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read)`; the test
   closes every held stream before it ends, in `finally`.
-- **releasing sleep**: a `sleep` delegate that counts its calls and closes the held stream (if any) on each call.
-  **Counting sleep**: counts its calls and closes nothing.
-- **real move**: `move` is `Directory.Move`, except where a row says otherwise.
+- **observed** operations: `move` and `delete` record each attempt (the operation, its paths, and the exception it
+  threw, if any), then call the real `Directory.Move` / `Directory.Delete(path, true)` and rethrow what it throws,
+  except where a row says otherwise. The **target** is the one operation a row names, identified by its paths.
+- **targeted sleep**: a `sleep` delegate that records its argument and closes the held stream only when the most
+  recent observed attempt was an attempt of the target and it failed. A sleep after any other failure closes nothing.
+- **retried after a real failure** (the result for A1–A5): the first attempt of the target threw an `IOException`
+  whose `HResult` is `unchecked((int)0x80070005)` or `unchecked((int)0x80070020)`; the target was attempted at least
+  twice; its last attempt threw nothing. The target cannot succeed while the file is held, and only a targeted sleep
+  closes it, so this holds only if `Install` retried that operation.
+- No row checks the total number of sleeps or of attempts of other operations: under load, an antivirus scanner can
+  make any other operation fail once and be retried.
 - "original files": `Snapshot()` of `app` after `CreateOld()`; "package files": the `app/` entries of `Contents()`.
   `AssertFiles` (existing) also checks that `app.new` and `app.old` are absent.
 
-Rows A1–A5 hold a real file, so each failure is the error Windows itself returns. Expected values are from the
-prototype run of 2026-12-21 (Claude, reverted). The same rows run against today's `Install` (retry count 0) all
-failed: A1–A3 gave `Could not install the update package.` without calling the installer; A4–A5 gave
-`The update failed and the installation folder could not be restored.`.
+Rows A1–A7 hold a real file, so each failure of the target is the error Windows itself returns. A prototype of this
+scheme (Claude, 2026-12-21, reverted) gave the results below, and with the retry count set to 0, every row A1–A5
+failed.
 
 | ID | Condition / input | Expected result | Requirement | Verification |
 |----|-------------------|-----------------|-------------|--------------|
-| A1 | `CreateOld()`; create `app.new/leftover` and hold it; releasing sleep; installer returns 0 | No exception; sleep called once; installer called once; `AssertFiles(package files)` | R1 (step 1) | Automated |
-| A2 | `CreateOld()`; hold `app/old.txt`; releasing sleep; installer returns 0 | As A1 | R1 (step 2) | Automated |
-| A3 | `CreateOld()`; `move` holds `app.new/setup.exe` the first time it is called with source `app.new`, then calls `Directory.Move`; releasing sleep; installer returns 0 | As A1 | R1 (step 3, the rename that failed in #12) | Automated |
-| A4 | `CreateOld()`; releasing sleep; installer holds `app/setup.exe` (a package file) and returns -300 | `UpdateException` with message `VSTOInstaller exited with code -300.`; sleep called once; installer called once; `AssertFiles(original files)` | R1 (step 4, delete) | Automated |
-| A5 | `CreateOld()`; releasing sleep; installer holds `app.old/old.txt` and returns -300 | As A4 | R1 (step 4, move) | Automated |
-| A6 | `CreateOld()`; hold `app/old.txt`; counting sleep; installer counts calls and returns 0 | `UpdateException` with message `Could not install the update package.` and an `IOException` as `InnerException`; sleep called 20 times, each with 100; installer not called; after the stream is closed, `AssertFiles(original files)` | R1, R3 | Automated |
-| A7 | `CreateOld()`; counting sleep; installer holds `app.old/old.txt` and returns -300 | `UpdateException` with message `The update failed and the installation folder could not be restored.` and an `AggregateException` as `InnerException`; sleep called 20 times; `app` and `app.new` do not exist; after the stream is closed, `app.old` holds exactly the original files | R3 | Automated |
-| A8 | `CreateOld()`; counting sleep; `move` throws, for source `app` and destination `app.old`, each of: `new IOException("exists", unchecked((int)0x800700B7))`, `new DirectoryNotFoundException()`, `new UnauthorizedAccessException()` (one test case each) | `UpdateException` with message `Could not install the update package.` and that exception as `InnerException`; sleep never called; installer not called; `AssertFiles(original files)` | R2 | Automated |
+| A1 | `CreateOld()`; create `app.new/leftover` and hold it; target: the delete of `app.new`; targeted sleep; installer returns 0 | No exception; the target was retried after a real failure; installer called once; `AssertFiles(package files)` | R1 (step 1) | Automated |
+| A2 | `CreateOld()`; hold `app/old.txt`; target: the move `app` → `app.old`; targeted sleep; installer returns 0 | As A1 | R1 (step 2) | Automated |
+| A3 | `CreateOld()`; `move` holds `app.new/setup.exe` just before the first attempt with source `app.new`; target: the move `app.new` → `app`; targeted sleep; installer returns 0 | As A1 | R1 (step 3, the rename that failed in #12) | Automated |
+| A4 | `CreateOld()`; installer holds `app/setup.exe` (a package file) and returns -300; target: the delete of `app` after the installer returned; targeted sleep | `UpdateException` with message `VSTOInstaller exited with code -300.`; the target was retried after a real failure; installer called once; `AssertFiles(original files)` | R1 (step 4, delete) | Automated |
+| A5 | `CreateOld()`; installer holds `app.old/old.txt` and returns -300; target: the move `app.old` → `app`; targeted sleep | As A4 | R1 (step 4, move) | Automated |
+| A6 | `CreateOld()`; hold `app/old.txt` until `Install` returns; target: the move `app` → `app.old`; `sleep` records only; installer counts calls and returns 0 | `UpdateException` with message `Could not install the update package.` and an `IOException` as `InnerException`; the target was attempted exactly 21 times and every attempt threw; installer not called; after the stream is closed, `AssertFiles(original files)` | R1, R3 | Automated |
+| A7 | `CreateOld()`; installer holds `app.old/old.txt` until `Install` returns, and returns -300; target: the move `app.old` → `app`; `sleep` records only | `UpdateException` with message `The update failed and the installation folder could not be restored.` and an `AggregateException` as `InnerException`; the target was attempted exactly 21 times and every attempt threw; `app` and `app.new` do not exist; after the stream is closed, `app.old` holds exactly the original files | R3 | Automated |
+| A8 | `CreateOld()`; `sleep` records only; `move` throws, for source `app` and destination `app.old`, each of: `new IOException("exists", unchecked((int)0x800700B7))`, `new DirectoryNotFoundException()`, `new UnauthorizedAccessException()` (one test case each) | `UpdateException` with message `Could not install the update package.` and that exception as `InnerException`; that move was attempted exactly once; installer not called; `AssertFiles(original files)` | R2 | Automated |
 | A9 | All existing Update tests | Pass unchanged (77 before this task) | R2 | Automated |
 | A10 | Four `dotnet test CorrectEqn.Update.Tests` processes at once, eight times (the reproduction in issue #12), judged by each process's exit code | 0 of 32 processes fail (main 9398d0e: 2 of 32 failed; prototype: 0 of 32) | R1 | Automated (Claude, script below) |
-| A11 | `Deployment.cs` | Exactly the calls of 3.2 are wrapped; the filter is the one of 3.2; the final cleanup is unchanged; the public constructor passes `Thread.Sleep` and `Directory.Move` | R1, R2 | Review (Claude) |
+| A11 | `Deployment.cs` | Exactly the calls of 3.2 are wrapped; the filter is the one of 3.2; the final cleanup is unchanged; the public constructor passes `Thread.Sleep`, `Directory.Move` and `Directory.Delete(path, true)` | R1, R2 | Review (Claude) |
 | A12 | docs/DEVELOPMENT.md, csproj | The sentence and the item of 3.1 and 3.3 | R4 | Review (Claude) |
 
 A10 script (Git Bash, from the repository root, after the Release build):
