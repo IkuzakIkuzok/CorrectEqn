@@ -1,0 +1,84 @@
+﻿=== TomSuspend ===
+1a typed '(a)': text [(a)] caret 3 canUndo True
+1b one undo: text [] canRedo True
+1c one redo: text [(a)] canRedo False
+1d undo again: text [] canRedo True
+1e Home, typed b: text [b(a)]
+1f one undo: text [(a)] canRedo True
+1g highlight char 0 while redo pending: TextChanged +1, SelectionChanged +0; canRedo True; backs (:Y a:auto ):auto
+1h redo after highlight: text [b(a)] backs b:auto (:Y a:auto ):auto
+1h' undo, clear highlight: text [(a)] backs (:auto a:auto ):auto
+1g2 highlight char 2: TextChanged +1, SelectionChanged +0; text [(a)] caret 0,0
+1h2 clear both: TextChanged +2, SelectionChanged +0; backs (:auto a:auto ):auto
+1i highlight char 0, then one undo: text [] backs  canRedo True
+1j redo: text [(a)] backs (:Y a:auto ):auto
+2a '(a)' with both brackets highlighted, caret at end: selection back auto
+2b typed x at end (no caret move since the highlight): (:Y a:auto ):Y x:auto
+2c Left x2 (key) -> caret 2: selection back auto
+2d typed y after ')': (:Y a:auto y:auto ):Y x:auto
+2e Home, Right (key) -> caret 1: selection back Y
+2f after resetting the insertion format: selection back auto; canUndo True
+2g typed z after '(': (:Y z:auto a:auto y:auto ):Y x:auto
+2h Select(1,0) after '(' -> selection back Y
+2i reset, typed w: (:Y w:auto z:auto a:auto y:auto ):Y x:auto
+2j selected highlighted '(' : SelectedRtf has \highlight: True; \cb: False
+2k typed Q over the selected '(': Q:Y w:auto z:auto a:auto y:auto ):Y x:auto
+2l highlighted ')' selected, highlight cleared, typed R over it: Q:Y w:auto z:auto a:auto y:auto ):Y R:auto
+3a mask 0x4BF000F, highlight with ENM_CHANGE removed: TextChanged +0, SelectionChanged +0; backs (:Y a:auto ):auto
+3b typing afterwards: TextChanged +1, SelectionChanged +1
+=== Tom ===
+1a typed '(a)': text [(a)] caret 3 canUndo True
+1b one undo: text [] canRedo True
+1c one redo: text [(a)] canRedo False
+1d undo again: text [] canRedo True
+1e Home, typed b: text [b(a)]
+1f one undo: text [(a)] canRedo True
+1g highlight char 0 while redo pending: TextChanged +1, SelectionChanged +0; canRedo False; backs (:Y a:auto ):auto
+1h redo after highlight: text [(a)] backs (:Y a:auto ):auto
+1h' undo, clear highlight: text [(a)] backs (:auto a:auto ):auto
+1g2 highlight char 2: TextChanged +1, SelectionChanged +0; text [(a)] caret 0,0
+1h2 clear both: TextChanged +2, SelectionChanged +0; backs (:auto a:auto ):auto
+1i highlight char 0, then one undo: text [(a)] backs (:auto a:auto ):auto canRedo True
+1j redo: text [(a)] backs (:Y a:auto ):auto
+2a '(a)' with both brackets highlighted, caret at end: selection back auto
+2b typed x at end (no caret move since the highlight): (:Y a:auto ):Y x:auto
+2c Left x2 (key) -> caret 2: selection back auto
+2d typed y after ')': (:Y a:auto y:auto ):Y x:auto
+2e Home, Right (key) -> caret 1: selection back Y
+2f after resetting the insertion format: selection back auto; canUndo True
+2g typed z after '(': (:Y z:auto a:auto y:auto ):Y x:auto
+2h Select(1,0) after '(' -> selection back Y
+2i reset, typed w: (:Y w:auto z:auto a:auto y:auto ):Y x:auto
+2j selected highlighted '(' : SelectedRtf has \highlight: True; \cb: False
+2k typed Q over the selected '(': Q:Y w:auto z:auto a:auto y:auto ):Y x:auto
+2l highlighted ')' selected, highlight cleared, typed R over it: Q:Y w:auto z:auto a:auto y:auto ):Y R:auto
+3a mask 0x4BF000F, highlight with ENM_CHANGE removed: TextChanged +0, SelectionChanged +0; backs (:Y a:auto ):auto
+3b typing afterwards: TextChanged +1, SelectionChanged +1
+=== Selection ===
+1a typed '(a)': text [(a)] caret 3 canUndo True
+1b one undo: text [] canRedo True
+1c one redo: text [(a)] canRedo False
+1d undo again: text [] canRedo True
+1e Home, typed b: text [b(a)]
+1f one undo: text [(a)] canRedo True
+1g highlight char 0 while redo pending: TextChanged +1, SelectionChanged +2; canRedo True; backs (:Y a:auto ):auto
+1h redo after highlight: text [b(a)] backs b:auto (:Y a:auto ):auto
+1h' undo, clear highlight: text [(a)] backs (:FFFFFF a:auto ):auto
+1g2 highlight char 2: TextChanged +1, SelectionChanged +2; text [(a)] caret 0,0
+1h2 clear both: TextChanged +2, SelectionChanged +4; backs (:FFFFFF a:auto ):FFFFFF
+1i highlight char 0, then one undo: text [] backs  canRedo True
+1j redo: text [(a)] backs (:Y a:auto ):FFFFFF
+2a '(a)' with both brackets highlighted, caret at end: selection back Y
+2b typed x at end (no caret move since the highlight): (:Y a:auto ):Y x:Y
+2c Left x2 (key) -> caret 2: selection back auto
+2d typed y after ')': (:Y a:auto y:auto ):Y x:Y
+2e Home, Right (key) -> caret 1: selection back Y
+2f after resetting the insertion format: selection back auto; canUndo True
+2g typed z after '(': (:Y z:auto a:auto y:auto ):Y x:Y
+2h Select(1,0) after '(' -> selection back Y
+2i reset, typed w: (:Y w:auto z:auto a:auto y:auto ):Y x:Y
+2j selected highlighted '(' : SelectedRtf has \highlight: True; \cb: False
+2k typed Q over the selected '(': Q:Y w:auto z:auto a:auto y:auto ):Y x:Y
+2l highlighted ')' selected, highlight cleared, typed R over it: Q:Y w:auto z:auto a:auto y:auto ):Y R:FFFFFF
+3a mask 0x4BF000F, highlight with ENM_CHANGE removed: TextChanged +0, SelectionChanged +2; backs (:Y a:auto ):auto
+3b typing afterwards: TextChanged +1, SelectionChanged +1
