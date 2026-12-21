@@ -674,6 +674,10 @@ public sealed class EditorTextBoxCheck
             State(b, "redo", "(a)", 3);
             TypeText(b, "v");
             CheckTypedCharacter(b, 'v', 3);
+            // The redo brought back the old highlight; only the refresh's whole-text clear removes it.
+            Pump();
+            State(b, "after refresh", "(a)v", 4);
+            Backgrounds(b);
         });
     }
 
