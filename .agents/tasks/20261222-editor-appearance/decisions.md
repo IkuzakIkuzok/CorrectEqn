@@ -1,0 +1,6 @@
+- [Codex] Used immutable settings with independently validated values and ordinally sorted ignored keys (preserves valid settings).
+- [Codex] Kept GDI font enumeration in `EditorAppearance` and RichEdit message declarations in `LatexTextBox` (keeps native operations with their consumers).
+- [Codex] Used `DebugLog` for file failures, font-resolution failures and ignored settings (preserves Release logging behavior).
+- [Codex] Used temporary files with cleanup in `finally` and localized expected font names in the checks (supports both English and Japanese Windows environments).
+- [Claude] Accepted that an unknown key whose value is `null` is not reported (the parser skips every `null` value before looking at the key); the spec's `null` rule covers the five keys only.
+- [Claude] Accepted choosing the numerically smallest East Asian charset the font lists: 128 < 129 < 134 < 136 is the spec's order.
