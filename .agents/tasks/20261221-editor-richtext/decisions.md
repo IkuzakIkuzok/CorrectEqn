@@ -1,0 +1,4 @@
+- [Codex] Exposed IME state through `IsComposing` and `CompositionEnded` (keeps live-check scheduling in `EditorWindow`).
+- [Codex] Built the context menu in `LatexTextBox` using `UiStrings.Current` (keeps menu behavior and ownership together).
+- [Codex] Used inline C# for the PowerShell check script (preserves the existing reflection and native-message testing mechanism).
+- [Codex] Renamed the script through the filesystem (preserves the Git index as required by AGENTS.md).
