@@ -1,0 +1,76 @@
+diff --git a/CorrectEqn/CorrectEqn.csproj b/CorrectEqn/CorrectEqn.csproj
+index 37a5f48..9893e44 100644
+--- a/CorrectEqn/CorrectEqn.csproj
++++ b/CorrectEqn/CorrectEqn.csproj
+@@ -230,6 +230,7 @@
+     <Compile Include="Editor\ImeCompositionState.cs" />
+     <Compile Include="Editor\EditorShortcuts.cs" />
+     <Compile Include="Editor\EditorContextMenu.cs" />
++    <Compile Include="Editor\BracketHighlighter.cs" />
+     <Compile Include="UI\LatexRibbon.cs" />
+     <Compile Include="Numbering\EquationLabelView.cs" />
+     <Compile Include="UI\WordDialog.cs" />
+diff --git a/CorrectEqn/Editor/LatexTextBox.cs b/CorrectEqn/Editor/LatexTextBox.cs
+index 98d374a..6d074e1 100644
+--- a/CorrectEqn/Editor/LatexTextBox.cs
++++ b/CorrectEqn/Editor/LatexTextBox.cs
+@@ -1,4 +1,4 @@
+-#nullable enable
++﻿#nullable enable
+ using CorrectEqn.Core.Editor;
+ using CorrectEqn.Diagnostics;
+ using CorrectEqn.UI;
+@@ -37,6 +37,8 @@ internal sealed class LatexTextBox : RichTextBox
+     }
+ 
+     private readonly ImeCompositionState composition;
++    private readonly BracketHighlighter highlighter;
++    internal void RefreshHighlight() => this.highlighter.Refresh();
+ 
+     internal bool IsComposing => this.composition.IsComposing;
+ 
+@@ -54,6 +56,7 @@ internal sealed class LatexTextBox : RichTextBox
+         this.DetectUrls = false;
+         this.ImeMode = ImeMode.Off;
+         this.ContextMenuStrip = EditorContextMenu.Create(this, UiStrings.Current);
++        this.highlighter = new BracketHighlighter(this);
+     }
+ 
+     protected override void Dispose(bool disposing)
+@@ -101,6 +104,14 @@ internal sealed class LatexTextBox : RichTextBox
+             case Keys.Shift | Keys.Insert:
+                 PasteFromClipboard();
+                 return true;
++            case Keys.Control | Keys.C:
++            case Keys.Control | Keys.Insert:
++                CopyPlain();
++                return true;
++            case Keys.Control | Keys.X:
++            case Keys.Shift | Keys.Delete:
++                CutPlain();
++                return true;
+             case Keys.Control | Keys.Shift | Keys.Z:
+                 Redo();
+                 return true;
+@@ -108,6 +119,21 @@ internal sealed class LatexTextBox : RichTextBox
+         return base.ProcessCmdKey(ref msg, keyData) || EditorShortcuts.IsBlocked(keyData);
+     }
+ 
++    internal void CopyPlain()
++    {
++        if (this.SelectionLength == 0) return;
++        try { Clipboard.SetDataObject(new DataObject(DataFormats.UnicodeText, this.SelectedText), true); }
++        catch (ExternalException exception) { DebugLog.Exception(exception); }
++    }
++
++    internal void CutPlain()
++    {
++        if (this.ReadOnly || this.SelectionLength == 0) return;
++        try { Clipboard.SetDataObject(new DataObject(DataFormats.UnicodeText, this.SelectedText), true); }
++        catch (ExternalException exception) { DebugLog.Exception(exception); return; }
++        this.SelectedText = "";
++    }
++
+     internal void PasteFromClipboard()
+     {
+         try

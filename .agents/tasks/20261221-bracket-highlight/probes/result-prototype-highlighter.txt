@@ -1,0 +1,9 @@
+P1 caret 8: \frac[{]a[}]{b} TextChanged +0 SelectionChanged +0 canUndo True
+P2 typed x at 8 without refresh: \frac[{]a[}]x{b}
+P3 caret 0 refresh clears: \frac{a}x{b}
+P4 multiline '{a\n}' caret 0: [{]a¶[}] len 4
+P5 'x\n\left(a\n\right)' caret 2: x¶[\][l][e][f][t][(]a¶[\][r][i][g][h][t][)]
+P6 selection 1,1: (a)
+P7 redo pending, refresh: [(]a[)] canRedo True
+P8 redo: [b(a)] b[(]a[)]
+P9 caret after '(' refreshed, typed z: [(]za[)]

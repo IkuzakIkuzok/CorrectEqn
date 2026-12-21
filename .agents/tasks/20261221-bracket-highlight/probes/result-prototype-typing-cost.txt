@@ -1,0 +1,10 @@
+== (1) typing right after a caret move, before the posted refresh runs
+SyncReset=False : after pump [(]a[)] ; Home, Right, y without pump: [(][y]a[)] ; Select(1,0), z without pump: (za) ; Select(0,1), w without pump: wa) ; undo, redo, v without pump: [(]a[)][v]
+   after pump: (ya)
+SyncReset=True : after pump [(]a[)] ; Home, Right, y without pump: (ya) ; Select(1,0), z without pump: (za) ; Select(0,1), w without pump: wa) ; undo, redo, v without pump: [(]a[)]v
+   after pump: (ya)
+== (3) cost
+   926 chars: Find    0.18 ms, refresh    0.36 ms, keystroke+pump    1.39 ms (plain RichTextBox   0.84 ms)
+  4626 chars: Find    0.08 ms, refresh    0.43 ms, keystroke+pump    1.45 ms (plain RichTextBox   1.65 ms)
+ 18501 chars: Find    0.63 ms, refresh    1.92 ms, keystroke+pump    2.99 ms (plain RichTextBox   0.79 ms)
+ 92501 chars: Find    2.86 ms, refresh   10.20 ms, keystroke+pump    9.70 ms (plain RichTextBox   0.73 ms)

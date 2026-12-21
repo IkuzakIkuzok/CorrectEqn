@@ -1,0 +1,60 @@
+\frac{a}{b} @5 -> 5+1 7+1
+\frac{a}{b} @6 -> 5+1 7+1
+\frac{a}{b} @7 -> 5+1 7+1
+\frac{a}{b} @8 -> 5+1 7+1
+\frac{a}{b} @11 -> 8+1 10+1
+\frac{a}{b} @4 -> none
+(a)(b) @3 -> 0+1 2+1
+(a)(b) @0 -> 0+1 2+1
+(a)(b) @1 -> 0+1 2+1
+(a)(b) @2 -> 0+1 2+1
+((a)) @1 -> 0+1 4+1
+((a)) @5 -> 0+1 4+1
+[0,1) @0 -> none
+[0,1) @5 -> none
+(a[b)c] @0 -> 0+1 4+1
+(a[b)c] @3 -> 2+1 6+1
+{(}a) @1 -> 0+1 2+1
+(a{)}b) @0 -> 0+1 6+1
+(a{)}b) @7 -> 0+1 6+1
+{a(b}c) @2 -> none
+\{a\} @0 -> none
+\{a\} @2 -> none
+\\(a) @2 -> 2+1 4+1
+\\(a) @5 -> 2+1 4+1
+a%(b\n(c) @2 -> none
+a%(b\n(c) @5 -> 5+1 7+1
+a%(b\n(c) @8 -> 5+1 7+1
+\%(a) @2 -> 2+1 4+1
+\left(a\right) @0 -> 0+6 7+7
+\left(a\right) @3 -> 0+6 7+7
+\left(a\right) @6 -> 0+6 7+7
+\left(a\right) @7 -> 0+6 7+7
+\left(a\right) @14 -> 0+6 7+7
+\left(a\right) @9 -> 0+6 7+7
+\left( a \right] @0 -> 0+6 9+7
+\left.a\right| @0 -> 0+6 7+7
+\left\{a\right\} @0 -> 0+7 8+8
+\left\langle a\right\rangle @0 -> 0+12 14+13
+\left\| a \right\| @16 -> 0+7 10+8
+\left(a\middle|b\right) @0 -> 0+6 16+7
+\left(a\middle(b\right) @14 -> none
+\left(\left[a\right]\right) @0 -> 0+6 20+7
+\left(\left[a\right]\right) @6 -> 0+6 20+7
+\left(a) @0 -> none
+\left(a) @8 -> none
+(\right) @0 -> none
+\left{a} @5 -> 5+1 7+1
+\left{a} @0 -> none
+\leftarrow(a) @10 -> 10+1 12+1
+\left (a\right ) @0 -> 0+7 8+8
+\left%c\n(a\right) @0 -> 0+9 10+7
+\right)( @7 -> none
+\bigl(a\bigr) @5 -> 5+1 12+1
+\bigl(a\bigr) @13 -> 5+1 12+1
+{a\n} @0 -> 0+1 3+1
+{a\n} @4 -> 0+1 3+1
+ @0 -> none
+a @1 -> none
+\left(\frac{a}{b}\right) @0 -> 0+6 17+7
+{\left(a}\right) @1 -> 0+1 8+1

@@ -1,0 +1,247 @@
+using CorrectEqn.Core.Latex;
+using System;
+using System.Collections.Generic;
+
+namespace CorrectEqn.Core.Editor;
+
+// PROTOTYPE for the spec of 20261221-bracket-highlight (to be reverted).
+public sealed class BracketPair
+{
+    internal BracketPair(int openStart, int openLength, int closeStart, int closeLength)
+    {
+        OpenStart = openStart; OpenLength = openLength; CloseStart = closeStart; CloseLength = closeLength;
+    }
+    public int OpenStart { get; }
+    public int OpenLength { get; }
+    public int CloseStart { get; }
+    public int CloseLength { get; }
+    public override string ToString() => $"{OpenStart}+{OpenLength} {CloseStart}+{CloseLength}";
+}
+
+public static class BracketMatch
+{
+    private enum Kind { Brace, Paren, Square, LeftRight }
+
+    private readonly struct Item(int start, int end, Kind kind, bool opening)
+    {
+        public int Start { get; } = start;
+        public int End { get; } = end;
+        public Kind Kind { get; } = kind;
+        public bool Opening { get; } = opening;
+    }
+
+    public static BracketPair? Find(string text, int caret)
+    {
+        if (text == null) throw new ArgumentNullException(nameof(text));
+        if (caret < 0 || caret > text.Length) throw new ArgumentOutOfRangeException(nameof(caret));
+        var items = Scan(text);
+        var index = Pick(items, caret);
+        if (index < 0) return null;
+        var partner = Partner(items, index);
+        if (partner < 0) return null;
+        var (open, close) = items[index].Opening ? (items[index], items[partner]) : (items[partner], items[index]);
+        return new BracketPair(open.Start, open.End - open.Start, close.Start, close.End - close.Start);
+    }
+
+    private static List<Item> Scan(string text)
+    {
+        var items = new List<Item>();
+        var i = 0;
+        while (i < text.Length)
+        {
+            var c = text[i];
+            if (c == '%') { i = LatexLexer.CommentEnd(text, i, text.Length); continue; }
+            if (c == '\\')
+            {
+                var end = LatexLexer.ControlSequenceEnd(text, i, text.Length);
+                var name = text.Substring(i + 1, end - i - 1);
+                if (name is "left" or "right" or "middle")
+                {
+                    var delimiterEnd = DelimiterEnd(text, end);
+                    if (delimiterEnd >= 0)
+                    {
+                        if (name != "middle") items.Add(new Item(i, delimiterEnd, Kind.LeftRight, name == "left"));
+                        i = delimiterEnd;
+                        continue;
+                    }
+                }
+                i = end;
+                continue;
+            }
+            switch (c)
+            {
+                case '{': items.Add(new Item(i, i + 1, Kind.Brace, true)); break;
+                case '}': items.Add(new Item(i, i + 1, Kind.Brace, false)); break;
+                case '(': items.Add(new Item(i, i + 1, Kind.Paren, true)); break;
+                case ')': items.Add(new Item(i, i + 1, Kind.Paren, false)); break;
+                case '[': items.Add(new Item(i, i + 1, Kind.Square, true)); break;
+                case ']': items.Add(new Item(i, i + 1, Kind.Square, false)); break;
+            }
+            i++;
+        }
+        return items;
+    }
+
+    // As LatexParser.ReadDelimiter: after trivia, ".", a simple delimiter, or a delimiter command; -1 otherwise.
+    private static int DelimiterEnd(string text, int start)
+    {
+        var at = LatexLexer.SkipTrivia(text, start, text.Length);
+        if (at >= text.Length) return -1;
+        var c = text[at];
+        if (c == '.' || LatexSymbols.SimpleDelimiters.Contains(c)) return at + 1;
+        if (c != '\\') return -1;
+        var end = LatexLexer.ControlSequenceEnd(text, at, text.Length);
+        return LatexSymbols.Delimiters.Contains(text.Substring(at + 1, end - at - 1)) ? end : -1;
+    }
+
+    private static int Pick(List<Item> items, int caret)
+    {
+        for (var i = 0; i < items.Count; i++) if (items[i].End == caret) return i;
+        for (var i = 0; i < items.Count; i++) if (items[i].Start < caret && caret < items[i].End) return i;
+        for (var i = 0; i < items.Count; i++) if (items[i].Start == caret) return i;
+        return -1;
+    }
+
+    private static int Partner(List<Item> items, int index)
+    {
+        var item = items[index];
+        var step = item.Opening ? 1 : -1;
+        var depth = 0;
+        for (var i = index; i >= 0 && i < items.Count; i += step)
+        {
+            var other = items[i];
+            if (item.Kind != Kind.Brace && other.Kind == Kind.Brace)
+            {
+                if (other.Opening == item.Opening)
+                {
+                    i = Partner(items, i);
+                    if (i < 0) return -1;
+                    continue;
+                }
+                return -1;
+            }
+            if (other.Kind != item.Kind) continue;
+            depth += other.Opening == item.Opening ? 1 : -1;
+            if (depth == 0) return i;
+        }
+        return -1;
+    }
+}
+#nullable enable
+// PROTOTYPE (to be reverted).
+using CorrectEqn.Core.Editor;
+using CorrectEqn.Diagnostics;
+using System;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+
+namespace CorrectEqn.Editor;
+
+internal sealed class BracketHighlighter
+{
+    [ComImport, Guid("8CC497C3-A1DF-11CE-8098-00AA0047BE5D"), InterfaceType(ComInterfaceType.InterfaceIsDual)]
+    internal interface ITextFont
+    {
+        ITextFont Duplicate { get; set; }
+        int CanChange();
+        int IsEqual(ITextFont font);
+        void Reset(int value);
+        int Style { get; set; }
+        int AllCaps { get; set; }
+        int Animation { get; set; }
+        int BackColor { get; set; }
+    }
+
+    [ComImport, Guid("8CC497C2-A1DF-11CE-8098-00AA0047BE5D"), InterfaceType(ComInterfaceType.InterfaceIsDual)]
+    internal interface ITextRange
+    {
+        string Text { get; set; }
+        int Char { get; set; }
+        ITextRange Duplicate { get; }
+        ITextRange FormattedText { get; set; }
+        int Start { get; set; }
+        int End { get; set; }
+        ITextFont Font { get; set; }
+    }
+
+    [ComImport, Guid("8CC497C0-A1DF-11CE-8098-00AA0047BE5D"), InterfaceType(ComInterfaceType.InterfaceIsDual)]
+    internal interface ITextDocument
+    {
+        string Name { get; }
+        ITextRange Selection { get; }
+        int StoryCount { get; }
+        object StoryRanges { get; }
+        int Saved { get; set; }
+        float DefaultTabStop { get; set; }
+        void New();
+        void Open(ref object v, int f, int cp);
+        void Save(ref object v, int f, int cp);
+        int Freeze();
+        int Unfreeze();
+        void BeginEditCollection();
+        void EndEditCollection();
+        int Undo(int count);
+        int Redo(int count);
+        ITextRange Range(int start, int end);
+    }
+
+    private const int EM_GETOLEINTERFACE = 0x0400 + 60, EM_GETEVENTMASK = 0x0400 + 59, EM_SETEVENTMASK = 0x0400 + 69;
+    private const int tomSuspend = -9999995, tomResume = -9999994, tomAutoColor = -9999997;
+    internal const int Color = 0x8CE3FF;
+
+    [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, IntPtr l);
+    [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, out IntPtr l);
+
+    private readonly LatexTextBox box;
+    private readonly Timer retry = new() { Interval = 100 };
+    private bool pending, busy;
+
+    internal BracketHighlighter(LatexTextBox box)
+    {
+        this.box = box;
+        this.retry.Tick += (_, _) => { this.retry.Stop(); Request(); };
+        box.TextChanged += (_, _) => Request();
+        box.SelectionChanged += (_, _) => Request();
+        box.Disposed += (_, _) => this.retry.Dispose();
+    }
+
+    private void Request()
+    {
+        if (this.busy || this.pending || !this.box.IsHandleCreated) return;
+        this.pending = true;
+        this.box.BeginInvoke(new Action(() => { this.pending = false; Refresh(); }));
+    }
+
+    internal void Refresh()
+    {
+        if (this.busy || this.box.IsDisposed || !this.box.IsHandleCreated) return;
+        if (this.box.IsComposing) { this.retry.Stop(); this.retry.Start(); return; }
+        this.busy = true;
+        var mask = SendMessage(this.box.Handle, EM_GETEVENTMASK, IntPtr.Zero, IntPtr.Zero);
+        SendMessage(this.box.Handle, EM_SETEVENTMASK, IntPtr.Zero, (IntPtr)((int)mask & ~1));
+        ITextDocument? document = null;
+        try
+        {
+            SendMessage(this.box.Handle, EM_GETOLEINTERFACE, IntPtr.Zero, out var pointer);
+            document = (ITextDocument)Marshal.GetObjectForIUnknown(pointer);
+            Marshal.Release(pointer);
+            document.Undo(tomSuspend);
+            var text = this.box.Text;
+            if (text.Length > 0) document.Range(0, text.Length).Font.BackColor = tomAutoColor;
+            if (this.box.SelectionLength == 0 && !SystemInformation.HighContrast &&
+                BracketMatch.Find(text, this.box.SelectionStart) is { } pair)
+            {
+                document.Range(pair.OpenStart, pair.OpenStart + pair.OpenLength).Font.BackColor = Color;
+                document.Range(pair.CloseStart, pair.CloseStart + pair.CloseLength).Font.BackColor = Color;
+                document.Selection.Font.BackColor = tomAutoColor;
+            }
+        }
+        catch (COMException exception) { DebugLog.Exception(exception); }
+        finally
+        {
+            document?.Undo(tomResume);
+            SendMessage(this.box.Handle, EM_SETEVENTMASK, IntPtr.Zero, mask);
+            this.busy = false;
+        }
+    }
+}
