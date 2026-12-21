@@ -457,6 +457,8 @@ internal static class LatexEditorCommand
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
+            // A cancelled menu would leave F10 to put the window into its menu mode.
+            if ((keyData is (Keys.Shift | Keys.F10) or Keys.Apps) && this.IsComposing) return true;
             switch (keyData)
             {
                 case Keys.Control | Keys.A:
