@@ -80,7 +80,11 @@ With the cursor in an equation (or the equation selected), **LaTeX Editor** open
 LaTeX, and **Ctrl+Enter** (**Replace**) replaces it.
 Equation numbers, `\tag` and `\label` are written back too, and a replacement keeps references to the labels it keeps;
 it cannot remove a label that is referenced in the document.
-Equations with tracked changes, or with parts that cannot be written as LaTeX, cannot be edited this way.
+Equations with tracked changes, with parts that cannot be written as LaTeX, or with a comment cannot be edited
+this way. An equation has a comment when a comment's range overlaps it without also covering text on both sides of
+it; a comment on a whole sentence that contains the equation is kept by the replacement and does not count.
+If a comment on an equation is still being written (not yet posted), editing the equation in the editor can lose
+the comment's range: discard the draft comment, edit the equation, then add the comment again.
 
 ## Equation numbers
 

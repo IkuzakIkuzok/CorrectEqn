@@ -54,6 +54,7 @@ internal abstract class UiStrings
     internal abstract string EditorReferencedLabel { get; }
     internal abstract string EditorMultipleEquations { get; }
     internal abstract string EditorTrackedEquation { get; }
+    internal abstract string EditorCommentedEquation { get; }
     internal abstract string EditorNotWritable { get; }
     internal abstract string EditorEmpty { get; }
     internal abstract string EditorDisplayRequiresWholeParagraph { get; }
@@ -210,6 +211,7 @@ internal abstract class UiStrings
         internal override string EditorReferencedLabel => "参照されているラベル {0} がなくなるため、置き換えられません。";
         internal override string EditorMultipleEquations => "複数の数式からなる段落は、エディタで編集できません。";
         internal override string EditorTrackedEquation => "変更履歴のある数式は、エディタで編集できません。";
+        internal override string EditorCommentedEquation => "コメントが付いた数式は、エディタで編集できません。";
         internal override string EditorNotWritable => "この数式は LaTeX に戻せません（{0}）。";
         internal override string EditorEmpty => "挿入する LaTeX を入力してください。";
         internal override string EditorDisplayRequiresWholeParagraph => "別行立て数式を挿入するには、空の段落にカーソルを置くか段落全体を選択してから、エディタを開いてください。";
@@ -339,6 +341,7 @@ internal abstract class UiStrings
         internal override string EditorReferencedLabel => "Cannot replace: the label {0} is referenced in the document.";
         internal override string EditorMultipleEquations => "A paragraph of several equations cannot be edited in the editor.";
         internal override string EditorTrackedEquation => "Equations with tracked changes cannot be edited in the editor.";
+        internal override string EditorCommentedEquation => "Equations with comments cannot be edited in the editor.";
         internal override string EditorNotWritable => "This equation cannot be written as LaTeX ({0}).";
         internal override string EditorEmpty => "Type the LaTeX to insert.";
         internal override string EditorDisplayRequiresWholeParagraph => "To insert a display equation, place the cursor in an empty paragraph or select the whole paragraph before opening the editor.";

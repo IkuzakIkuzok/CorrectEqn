@@ -66,6 +66,7 @@ internal static class LatexEditorCommand
             .Any(paragraph => paragraph.Elements(m + "oMath").Skip(1).Any()))
             return strings.EditorMultipleEquations;
         if (range.Revisions.Count != 0) return strings.EditorTrackedEquation;
+        if (WouldCutComment(range)) return strings.EditorCommentedEquation;
 
         try
         {
@@ -76,6 +77,23 @@ internal static class LatexEditorCommand
         {
             return string.Format(strings.EditorNotWritable, exception.Construct);
         }
+    }
+
+    private static bool WouldCutComment(Word.Range range)
+    {
+        if (range.StoryType != Word.WdStoryType.wdMainTextStory) return false;
+
+        // Range.Comments finds reference marks and can miss scopes that cross the equation's end.
+        var comments = range.Document.Comments;
+        if (comments.Count == 0) return false;
+        var equationStart = range.Start;
+        var equationEnd = range.End;
+        foreach (Word.Comment comment in comments)
+        {
+            var scope = comment.Scope;
+            if (CommentScope.IsCutByReplacing(scope.Start, scope.End, equationStart, equationEnd)) return true;
+        }
+        return false;
     }
 
     private static (bool Covers, LatexMacros Macros)? ReadCheckInputs(Word.Application application)
