@@ -117,7 +117,9 @@ New user-facing string `UiStrings.EditorCommentedEquation`:
   - Debug log: guarded `DebugLog` calls only, if any (`tools/Test-DebugLog.ps1`).
 - Conventions: follow `.editorconfig`; `dotnet format` reports no changes; keep each file's encoding and line endings.
 - Do not edit `tools/` or `docs/WORD-BEHAVIOR.md` (Claude maintains them; the Word check is written by Claude).
-- Existing tests whose expectations change: none. All existing tests and checks pass unchanged.
+- Existing tests whose expectations change: `OmmlLatexWriterTests.UserGuideDescribesReplacementUnderItsHeading`, both
+  rows: their last sentence becomes the new text of 3.3 (approved by the human, 2026-12-21, after the run of the full
+  suite found it). All other tests and checks pass unchanged.
 
 ## 5. Non-goals
 
