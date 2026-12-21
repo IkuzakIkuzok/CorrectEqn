@@ -6,6 +6,18 @@
 - Visual Studio 2026 with the *Office/SharePoint development* workload (VSTO tooling, MSBuild).
 - .NET SDK for `dotnet format` and `dotnet test`.
 
+## Git hooks
+
+Enable the repository's hooks once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+`.githooks/commit-msg` rejects commit messages with GitHub issue-closing keywords (`Fixes #N`, `closes: owner/repo#N`,
+an issue URL, …): issues are closed by the pull request's description, so refer to them in commits as `Issue #N` or
+`Part of #N`. `tools/Test-CommitMsgHook.ps1` checks the hook and the setting.
+
 ## Building
 
 - The add-in manifest must be signed. Create a certificate in the CorrectEqn project's **Properties → Signing**
@@ -320,6 +332,7 @@ project root.
 | `tools/New-Release.ps1` | Builds the release zip (see Releasing) |
 | `tools/New-Icon.ps1` | Draws the window icon |
 | `tools/Test-WindowIcon.ps1` | Checks the window icon file and, after the Release build, that the add-in embeds it |
+| `tools/Test-CommitMsgHook.ps1` | Checks that `.githooks/commit-msg` rejects issue-closing keywords and that `core.hooksPath` is set (see Git hooks) |
 | `tools/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
 | `tools/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
