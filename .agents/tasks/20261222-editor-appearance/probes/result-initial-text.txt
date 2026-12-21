@@ -1,0 +1,12 @@
+﻿Consolas charset 0, options 0x82 -> 0x82, refont False: [x^{2} + \text{] Consolas/ffd4d4d4 | [漢字] 游ゴシック/ffd4d4d4 | [}a
+\alpha ] Consolas/ffd4d4d4 | [か] 游ゴシック/ffd4d4d4 | [byz] Consolas/ffd4d4d4; canUndo after typing True
+Consolas charset 0, options 0x82 -> 0x82, refont True: [x^{2} + \text{] Consolas/ffd4d4d4 | [漢字] 游ゴシック/ffd4d4d4 | [}a
+\alpha ] Consolas/ffd4d4d4 | [か] 游ゴシック/ffd4d4d4 | [byz] Consolas/ffd4d4d4; canUndo after typing True
+BIZ UDゴシック charset 128, options 0x82 -> 0x80, refont False: [x^{2} + \text{漢字}a
+\alpha かbyz] BIZ UDゴシック/ffd4d4d4; canUndo after typing True
+BIZ UDゴシック charset 128, options 0x82 -> 0x80, refont True: [x^{2} + \text{漢字}a
+\alpha かbyz] BIZ UDゴシック/ffd4d4d4; canUndo after typing True
+Malgun Gothic charset 129, options 0x82 -> 0x80, refont False: [x^{2} + \text{漢字}a
+\alpha かbyz] Malgun Gothic/ffd4d4d4; canUndo after typing True
+Malgun Gothic charset 129, options 0x82 -> 0x80, refont True: [x^{2} + \text{漢字}a
+\alpha かbyz] Malgun Gothic/ffd4d4d4; canUndo after typing True

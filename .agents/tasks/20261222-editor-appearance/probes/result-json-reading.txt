@@ -1,0 +1,42 @@
+﻿[{"fontSize": 11}]: fontSize=Int32:11
+[{"fontSize": 11}] BOM: throws SerializationException
+[{"fontSize": 11.5}]: fontSize=Decimal:11.5
+[{"fontSize": 11.5}] BOM: throws SerializationException
+[{"fontSize": 1e1}]: fontSize=Decimal:10
+[{"fontSize": 1e1}] BOM: throws SerializationException
+[{"fontSize": 12345678901}]: fontSize=Int64:12345678901
+[{"fontSize": 12345678901}] BOM: throws SerializationException
+[{"fontSize": "11"}]: fontSize=String:11
+[{"fontSize": "11"}] BOM: throws SerializationException
+[{"fontSize": null}]: fontSize=null
+[{"fontSize": null}] BOM: throws SerializationException
+[{"fontSize": true}]: fontSize=Boolean:True
+[{"fontSize": true}] BOM: throws SerializationException
+[{"fontFamily": "Consolas", "fontFamily": "Meiryo"}]: throws ArgumentException
+[{"fontFamily": "Consolas", "fontFamily": "Meiryo"}] BOM: throws SerializationException
+[{"background": {"r": 1}}]: background=Object:System.Object
+[{"background": {"r": 1}}] BOM: throws SerializationException
+[{"background": [1, 2]}]: background=Object[]:1 2
+[{"background": [1, 2]}] BOM: throws SerializationException
+[{}]: 
+[{}] BOM: throws SerializationException
+[[]]: 
+[[]] BOM: throws SerializationException
+["x"]: throws SerializationException
+["x"] BOM: throws SerializationException
+[]: throws SerializationException
+[] BOM: throws SerializationException
+[{]: throws SerializationException
+[{] BOM: throws SerializationException
+[{"a": 1,}]: a=Int32:1
+[{"a": 1,}] BOM: throws SerializationException
+[{'a': 1}]: throws SerializationException
+[{'a': 1}] BOM: throws SerializationException
+[{"a": 1} x]: throws SerializationException
+[{"a": 1} x] BOM: throws SerializationException
+[ {"a": 1} ]: a=Int32:1
+[ {"a": 1} ] BOM: throws SerializationException
+[{"fontFamily": "\u6E38\u30B4\u30B7\u30C3\u30AF"}]: fontFamily=String:游ゴシック
+[{"fontFamily": "\u6E38\u30B4\u30B7\u30C3\u30AF"}] BOM: throws SerializationException
+[{"FontSize": 11}]: FontSize=Int32:11
+[{"FontSize": 11}] BOM: throws SerializationException
