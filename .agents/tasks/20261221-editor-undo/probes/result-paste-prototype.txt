@@ -1,0 +1,80 @@
+S1 wrap (
+  before [x+y] sel=0,3 canUndo=True
+  edit   [(x+y)] sel=1,3 canUndo=True
+  undo1  [x+y] sel=0,3 canUndo=True
+  undo2  [(x+y)] sel=0,5 canUndo=True
+S1b wrap [ part
+  before [a+b+c] sel=2,1 canUndo=True
+  edit   [a+[b]+c] sel=3,1 canUndo=True
+  undo1  [a+b+c] sel=2,1 canUndo=True
+  undo2  [a+[b]+c] sel=2,3 canUndo=True
+S1c wrap {
+  before [x+y] sel=0,3 canUndo=True
+  edit   [{x+y}] sel=1,3 canUndo=True
+  undo1  [x+y] sel=0,3 canUndo=True
+  undo2  [{x+y}] sel=0,5 canUndo=True
+S2 brace {
+  before [\frac] sel=5,0 canUndo=True
+  edit   [\frac{}] sel=6,0 canUndo=True
+  undo1  [\frac] sel=5,0 canUndo=True
+  undo2  [\frac{}] sel=5,2 canUndo=True
+S3 brace { then a
+  before [\frac] sel=5,0 canUndo=True
+  edit   [\frac{a}] sel=7,0 canUndo=True
+  undo1  [\frac{}] sel=6,0 canUndo=True
+  undo2  [\frac{a}] sel=6,1 canUndo=True
+S4 backspace pair
+  before [a{}] sel=2,0 canUndo=True
+  edit   [a] sel=1,0 canUndo=True
+  undo1  [a{}] sel=1,2 canUndo=True
+  undo2  [a] sel=1,0 canUndo=True
+S5 enter
+  before [  a] sel=3,0 canUndo=True
+  edit   [  a\n  ] sel=7,0 canUndo=True
+  undo1  [  a] sel=3,0 canUndo=True
+  undo2  [  a\n  ] sel=3,4 canUndo=True
+S5b enter env
+  before [\begin{cases}\end{cases}] sel=13,0 canUndo=True
+  edit   [\begin{cases}\n  \n\end{cases}] sel=17,0 canUndo=True
+  undo1  [\begin{cases}\end{cases}] sel=13,0 canUndo=True
+  undo2  [\begin{cases}\n  \n\end{cases}] sel=13,6 canUndo=True
+S6 tab caret
+  before [ab] sel=2,0 canUndo=True
+  edit   [ab  ] sel=4,0 canUndo=True
+  undo1  [ab] sel=2,0 canUndo=True
+  undo2  [ab  ] sel=2,2 canUndo=True
+S6b tab lines
+  before [a\nb] sel=0,4 canUndo=False
+  edit   [  a\n  b] sel=0,8 canUndo=True
+  undo1  [a\nb] sel=0,4 canUndo=True
+  undo2  [  a\n  b] sel=0,8 canUndo=True
+S6c shift+tab
+  before [  a] sel=3,0 canUndo=False
+  edit   [a] sel=1,0 canUndo=True
+  undo1  [  a] sel=0,2 canUndo=True
+  undo2  [a] sel=0,0 canUndo=True
+S8 env }
+  before [\begin{cases}] sel=12,0 canUndo=True
+  edit   [\begin{cases}\end{cases}] sel=13,0 canUndo=True
+  undo1  [\begin{cases}] sel=12,1 canUndo=True
+  undo2  [\begin{cases}\end{cases}] sel=12,12 canUndo=True
+S9 } skip
+  before [\frac{a}] sel=7,0 canUndo=True
+  edit   [\frac{a}] sel=8,0 canUndo=True
+  undo1  [\frac{}] sel=6,0 canUndo=True
+  undo2  [\frac{a}] sel=6,1 canUndo=True
+S10 typing after edit
+  before [x] sel=1,0 canUndo=True
+  edit   [x  yz] sel=5,0 canUndo=True
+  undo1  [x] sel=1,0 canUndo=True
+  undo2  [x  yz] sel=1,4 canUndo=True
+S11 initial text
+  before [\frac{a}{b}] sel=11,0 canUndo=False
+  edit   [\frac{a}{b}] sel=11,0 canUndo=False
+  undo1  [\frac{a}{b}] sel=11,0 canUndo=False
+  undo2  [\frac{a}{b}] sel=11,0 canUndo=False
+S12 plain typing
+  before [] sel=0,0 canUndo=False
+  edit   [abc] sel=3,0 canUndo=True
+  undo1  [] sel=0,0 canUndo=True
+  undo2  [abc] sel=0,3 canUndo=True
