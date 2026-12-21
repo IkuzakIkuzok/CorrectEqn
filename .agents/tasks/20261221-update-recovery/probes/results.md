@@ -42,3 +42,12 @@
 - 2026-12-21 20:05:02 Uninstalling: c:\Program Files\Common Files\Microsoft Shared\VSTO\10.0\VSTOInstaller.exe /Uninstall file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto
 - 2026-12-21 20:05:05 Uninstall exit code 0
 - 2026-12-21 20:05:23 [uninstalled-2] Apps: (none) | Word Manifest: (none) | Folders: (none)
+- 2026-12-21 20:46:18 A19 before install: InstalledVersion.Read = null; CompleteVersion(app) = null
+- 2026-12-21 20:46:51 app set to 1.17.101
+- 2026-12-21 20:46:57 setup.exe of 1.17.101: exit code 0
+- 2026-12-21 20:47:02 [A19 installed] Apps: CorrectEqn 1.17.101.0 [1F1D54C7063EB4098A6B5A382114C977913355FE7D07FCF4EF7F0DFFFCA5FECD] | Word Manifest: file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto | Folders: app=1.17.101.0
+- 2026-12-21 20:47:02 A19 installed: InstalledVersion.Read = 1.17.101; CompleteVersion(app) = 1.17.101
+- 2026-12-21 20:47:16 Uninstalling: c:\Program Files\Common Files\Microsoft Shared\VSTO\10.0\VSTOInstaller.exe /Uninstall file:///%LOCALAPPDATA%/CorrectEqn/app/CorrectEqn.vsto
+- 2026-12-21 20:47:19 Uninstall exit code 0
+- 2026-12-21 20:47:26 A19 uninstalled: InstalledVersion.Read = null; CompleteVersion(app) = null
+- 2026-12-21 20:47:29 [restored] Apps: (none) | Word Manifest: file:///<repository>/CorrectEqn/bin/Release/CorrectEqn.vsto|vstolocal | Folders: (none)

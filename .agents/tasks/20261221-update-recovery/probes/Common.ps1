@@ -10,7 +10,7 @@ $Log = Join-Path $PSScriptRoot 'results.md'
 # The log is committed: it names the user's folders by %LOCALAPPDATA% and the repository by <repository>.
 function Hide-LocalPath([string]$text) {
     $local = $env:LOCALAPPDATA
-    foreach ($pair in @(@($Repository, '<repository>'), @($local, '%LOCALAPPDATA%'), @($local.Replace('\', '/'), '%LOCALAPPDATA%'))) {
+    foreach ($pair in @(@($Repository, '<repository>'), @($Repository.Replace('\', '/'), '<repository>'), @($local, '%LOCALAPPDATA%'), @($local.Replace('\', '/'), '%LOCALAPPDATA%'))) {
         $text = $text.Replace($pair[0], $pair[1])
     }
     return $text

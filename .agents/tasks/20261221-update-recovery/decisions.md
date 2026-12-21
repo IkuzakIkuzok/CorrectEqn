@@ -1,0 +1,4 @@
+- [Codex] Shared the manifest reader and version parser between StagedVersion and CompleteVersion.
+- [Codex] The check runs before the existing try block, so a refusal or a failed restore leaves every folder as it was.
+- [Codex] Tests use generated manifests with real digests and byte-for-byte snapshots; extra cases for size-only changes, `file` entries without transforms, and an untouched `app.new` on refusal.
+- [Claude] Kept Codex's `InstalledVersion.Read` returning null when a subkey cannot be opened: the update then refuses, which errs on the safe side.
