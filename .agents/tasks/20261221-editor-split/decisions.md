@@ -1,0 +1,3 @@
+- [Codex] Preserved the original member order where possible (simplifies review).
+- [Codex] Named the private IME state field `composition` and the delegate field `query` (matches the spec's terminology).
+- [Claude] `IsHandleCreated` now guards only the query, not the flag and the sample (as 3.1 places it); both are set only inside `WndProc`, which runs with a handle, so the result is the same while the window is open.
