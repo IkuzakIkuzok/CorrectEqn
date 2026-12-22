@@ -200,7 +200,8 @@ internal static class LatexSelectionConverter
         return false;
     }
 
-    // Check the target before loading clipboard paste macros or using the editor's definitions.
+    // A paste needs a target that can take new content (ConversionTarget.CheckInsertionTarget). The macros come after
+    // it: the editor session's, or else the macro file.
     private static bool TryResolvePasteTarget(Word.Range range, LatexOrigin origin, EditorConditions conditions,
         out bool fromCaret, out LatexMacros macros)
     {
