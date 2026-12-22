@@ -320,6 +320,7 @@ project root.
 | `CorrectEqn.Core/Latex/LatexMathLocator.cs` | Locates delimited math around a caret, respecting escapes and non-text obstacles |
 | `CorrectEqn.Core/Editor/BraceCompletion.cs` | Brace completion rules of the LaTeX editor (escaped braces by backslash parity) |
 | `CorrectEqn.Core/Editor/BracketMatch.cs` | Which brackets and `\left`/`\right` spans belong together in the editor |
+| `CorrectEqn.Core/Editor/LatexHighlight.cs` | Which ranges of the editor's text are commands, environment names, syntax symbols and comments, for the editor's colours |
 | `CorrectEqn.Core/Editor/EditorAppearanceSettings.cs` | Reads the items of the editor's editor.json |
 | `CorrectEqn.Core/Parsing/LatexParser.cs` | Recursive-descent parser that produces OMML elements: state, tokens, sequences, primaries and argument readers |
 | `CorrectEqn.Core/Parsing/LatexParser.Styles.cs` | Parser: style scopes (`\displaystyle` and the others) and their size boxes |
@@ -351,7 +352,7 @@ project root.
 | `CorrectEqn/Editor/ImeCompositionState.cs` | Whether an IME composition is open in the text box, inside Word (TSF) and outside |
 | `CorrectEqn/Editor/EditorShortcuts.cs` | Ctrl shortcuts the text box blocks |
 | `CorrectEqn/Editor/EditorContextMenu.cs` | The text box's context menu |
-| `CorrectEqn/Editor/BracketHighlighter.cs` | Background highlight of the matching brackets, through TOM |
+| `CorrectEqn/Editor/EditorHighlighter.cs` | The editor's text colours by kind and the background highlight of the matching brackets, through TOM |
 | `CorrectEqn/Editor/EditorAppearance.cs` | The editor's font and colours: loads editor.json and resolves the font and its charset |
 | `CorrectEqn/Conversion/TrackedText.cs` | Reads text and paragraphs without left-out revisions |
 | `CorrectEqn/Conversion/ConversionTarget.cs` | Finds and checks the conversion target, and checks a target for inserted content |
@@ -389,7 +390,7 @@ means updating those paths and the scripts that call it.
 | `tools/checks/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/checks/Test-InstallerRunning.ps1` | Checks that the updater detects a running process named VSTOInstaller |
 | `tools/checks/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
-| `tools/checks/Test-EditorTextBox.ps1` | Checks the LaTeX editor's text box (edits, undo and redo, blocked shortcuts, bracket highlight, plain copy, fonts and colours) in a hidden control of the built add-in |
+| `tools/checks/Test-EditorTextBox.ps1` | Checks the LaTeX editor's text box (edits, undo and redo, blocked shortcuts, bracket highlight, syntax colours, plain copy, fonts and colours) in a hidden control of the built add-in |
 | `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
 | `tools/harness/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
 | `tools/harness/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |
@@ -450,9 +451,12 @@ means updating those paths and the scripts that call it.
   it raises `TextChanged`. Work done while the user types (the live check, and any later highlighting) waits until the
   composition ends and never reruns itself from `TextChanged` sooner than its delay. Check IME behaviour inside Word,
   not in a test window: the IME path differs.
-  Formatting in the text box (the bracket highlight) changes only TOM ranges, never the selection, between
+  Formatting in the text box (the bracket highlight and the syntax colours) changes only TOM ranges, never the selection, between
   `ITextDocument.Undo(tomSuspend)` and `Undo(tomResume)` and with `ENM_CHANGE` masked; each refresh clears the whole
   text first, since undo and redo bring back old formats, and resets the format of the next typed character.
+  The default text colour is the configured foreground, or `tomAutoColor` only when none is set. Every TOM object is
+  released right after use: RichEdit keeps every live range up to date, and unreleased ranges make each refresh slower
+  than the last.
   Copy and cut put Unicode text only on the clipboard.
 - A LaTeX editor session reads its conversion conditions once, when the editor opens: the macros and whether the
   selection covers whole paragraphs (`EditorConditions`). Opening an existing equation (`ReadEquation`), the live

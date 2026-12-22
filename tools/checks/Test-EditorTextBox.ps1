@@ -686,6 +686,174 @@ public sealed class EditorTextBoxCheck
         });
     }
 
+    // Read the colours without moving the caret or leaving live ranges behind during the timing check.
+    private static int Foreground(ITextDocument document, int index)
+    {
+        var range = document.Range(index, index + 1);
+        try
+        {
+            var font = range.Font;
+            try { return font.ForeColor; }
+            finally { Marshal.ReleaseComObject(font); }
+        }
+        finally { Marshal.ReleaseComObject(range); }
+    }
+
+    private static void Foregrounds(RichTextBox box, string expected, int? start = null,
+        int normal = -9999997, int command = 0xFF0000, int environment = 0x997F26,
+        int syntax = 0xDB00AF, int comment = 0x008000)
+    {
+        if (!start.HasValue) Expect(box.TextLength == expected.Length, "unexpected text length: " + box.TextLength);
+        var colors = new Dictionary<char, int>
+        {
+            { 'D', normal }, { 'C', command }, { 'E', environment }, { 'S', syntax }, { 'M', comment }
+        };
+        var document = Document(box);
+        try
+        {
+            for (int i = 0; i < expected.Length; i++)
+            {
+                int index = start.GetValueOrDefault() + i;
+                int actual = Foreground(document, index);
+                Expect(actual == colors[expected[i]],
+                    "expected " + expected[i] + " at " + index + ", got " + actual.ToString("X"));
+            }
+        }
+        finally { Marshal.ReleaseComObject(document); }
+    }
+
+    private static void CheckRepeatedEdits(RichTextBox box)
+    {
+        const string line = @"\frac{a_1}{b^2} & x % c";
+        const string colors = "CCCCCDDSDDDDSDDDSDDDMMM";
+        var lines = new string[400];
+        for (int i = 0; i < lines.Length; i++) lines[i] = line;
+        box.Text = string.Join("\n", lines);
+        Pump();
+        for (int step = 1; step <= 20; step++)
+        {
+            bool remove = step % 2 == 1;
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            box.Select(0, 1);
+            TypeText(box, remove ? "x" : @"\");
+            Pump();
+            watch.Stop();
+            Expect(watch.Elapsed.TotalMilliseconds < 200, "edit " + step + " took " + watch.Elapsed.TotalMilliseconds + " ms");
+            Foregrounds(box, remove ? "DDDDDDDSDDDDSDDDSDDDMMM" : colors, 0);
+            Foregrounds(box, colors, box.Text.LastIndexOf('\n') + 1);
+        }
+    }
+
+    private void CheckSyntaxColors()
+    {
+        const string text = @"\begin{align*} a_1 & b^2 \\ $x$ \% % c";
+        const string colors = "CCCCCCDEEEEEEDDDSDDSDDSDDCCDSDSDCCDMMM";
+        Check("S1", b =>
+        {
+            b.Text = text;
+            Pump();
+            Foregrounds(b, colors);
+        });
+        CheckAppearance("S2", () =>
+        {
+            var appearance = Load(@"{""foreground"": ""#D4D4D4"", ""background"": ""#1E1E1E"",
+                ""commandForeground"": ""#569CD6"", ""environmentForeground"": ""#4EC9B0"",
+                ""syntaxForeground"": ""#C586C0"", ""commentForeground"": ""#6A9955""}");
+            using (var b = NewBox(appearance))
+            {
+                b.Text = text;
+                Pump();
+                Foregrounds(b, colors, normal: 0xD4D4D4, command: 0xD69C56, environment: 0xB0C94E,
+                    syntax: 0xC086C5, comment: 0x55996A);
+            }
+        });
+        CheckAppearance("S3", () =>
+        {
+            using (var b = NewBox(Load(@"{""foreground"": ""#D4D4D4""}")))
+            {
+                b.Text = @"\a x";
+                Pump();
+                Foregrounds(b, "CCDD", normal: 0xD4D4D4);
+            }
+        });
+        Check("S4", b =>
+        {
+            TypeText(b, @"\alpha x");
+            Pump();
+            b.Select(6, 0);
+            Pump();
+            TypeText(b, "y");
+            Expect(b.Text == @"\alphay x", "unexpected text: " + b.Text);
+            Foregrounds(b, "CCCCCCDDD");
+            Pump();
+            Foregrounds(b, "CCCCCCCDD");
+        });
+        Check("S5", b =>
+        {
+            TypeText(b, @"\a b");
+            Pump();
+            EditMessage(b, EM_UNDO);
+            Pump();
+            Expect(b.Text == "", "one undo left: " + b.Text);
+            Expect(EditMessage(b, EM_CANREDO), "lost redo");
+            EditMessage(b, EM_REDO);
+            Pump();
+            Expect(b.Text == @"\a b", "unexpected redo: " + b.Text);
+            Foregrounds(b, "CCDD");
+        });
+        Check("S6", b =>
+        {
+            TypeText(b, @"\a");
+            Pump();
+            int changes = 0, selections = 0;
+            b.TextChanged += (sender, e) => changes++;
+            b.SelectionChanged += (sender, e) => selections++;
+            b.Text = @"\b $";
+            changes = selections = 0;
+            Pump();
+            Expect(changes == 0 && selections == 0, "TextChanged: " + changes + ", SelectionChanged: " + selections);
+            Foregrounds(b, "CCDS");
+        });
+        Check("S7", b =>
+        {
+            HighlightFraction(b);
+            Foregrounds(b, "CCCCCDDDDDD");
+        });
+        Check("S8", CheckRepeatedEdits);
+        Check("S9", b =>
+        {
+            b.Text = text;
+            Pump();
+            b.Select(0, 6);
+            TypeText(b, "r");
+            Pump();
+            Expect(b.Text == @"r{align*} a_1 & b^2 \\ $x$ \% % c", "unexpected replacement: " + b.Text);
+            Foregrounds(b, "DDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMM");
+        });
+        Check("S10", b =>
+        {
+            TypeText(b, @"\a b");
+            Pump();
+            EditMessage(b, EM_UNDO);
+            EditMessage(b, EM_REDO);
+            Pump();
+            Expect(b.Text == @"\a b", "unexpected redo: " + b.Text);
+            Foregrounds(b, "CCDD");
+        });
+        Check("S11", b =>
+        {
+            TypeText(b, @"\ab");
+            Pump();
+            b.Select(1, 2);
+            b.SelectedText = "";
+            b.SelectedText = "ab";
+            Expect(b.Text == @"\ab", "unexpected replacement: " + b.Text);
+            Foregrounds(b, "CDD");
+            Pump();
+            Foregrounds(b, "CCC");
+        });
+    }
+
     private const int EM_GETLANGOPTIONS = 0x0400 + 121;
     private const int IMF_AUTOFONT = 0x2;
     private const string Biz = "BIZ UD\u30B4\u30B7\u30C3\u30AF";
@@ -816,6 +984,14 @@ public sealed class EditorTextBoxCheck
         Expect(Property<Color?>(appearance, "Foreground") == null, "unexpected foreground");
         Expect(Property<Color>(appearance, "BracketBackground").ToArgb() == Color.FromArgb(255, 227, 140).ToArgb(),
             "expected #FFE38C");
+        Expect(Property<Color>(appearance, "CommandForeground").ToArgb() == Color.FromArgb(0, 0, 255).ToArgb(),
+            "expected #0000FF");
+        Expect(Property<Color>(appearance, "EnvironmentForeground").ToArgb() == Color.FromArgb(38, 127, 153).ToArgb(),
+            "expected #267F99");
+        Expect(Property<Color>(appearance, "SyntaxForeground").ToArgb() == Color.FromArgb(175, 0, 219).ToArgb(),
+            "expected #AF00DB");
+        Expect(Property<Color>(appearance, "CommentForeground").ToArgb() == Color.FromArgb(0, 128, 0).ToArgb(),
+            "expected #008000");
     }
 
     private static void Ignored(object appearance, params string[] keys)
@@ -872,6 +1048,13 @@ public sealed class EditorTextBoxCheck
             Expect(Property<Color?>(appearance, "Foreground").Value.ToArgb() == Color.FromArgb(1, 2, 3).ToArgb(),
                 "expected #010203");
             Ignored(appearance, "fontFamily");
+        });
+        CheckAppearance("E14", () =>
+        {
+            var appearance = Load(@"{""commandForeground"": ""blue"", ""environmentForeground"": ""#FFF"",
+                ""syntaxForeground"": 1, ""commentForeground"": ""#GGGGGG""}");
+            DefaultValues(appearance);
+            Ignored(appearance, "commandForeground", "commentForeground", "environmentForeground", "syntaxForeground");
         });
     }
 
@@ -1025,6 +1208,7 @@ public sealed class EditorTextBoxCheck
         CheckCopyAndCut();
         CheckBeforeRefresh();
         CheckFontsAndColors();
+        CheckSyntaxColors();
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);
         return failed == 0 ? 0 : 1;

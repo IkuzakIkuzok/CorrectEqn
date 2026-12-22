@@ -63,7 +63,7 @@ internal sealed class LatexTextBox : RichTextBox
     private readonly EditorAppearance appearance;
     private readonly Font editorFont;
     private readonly ImeCompositionState composition;
-    private readonly BracketHighlighter highlighter;
+    private readonly EditorHighlighter highlighter;
 
     internal bool IsComposing => this.composition.IsComposing;
     internal Action<IDataObject> SetClipboard { get; set; } = data => Clipboard.SetDataObject(data, true);
@@ -87,7 +87,7 @@ internal sealed class LatexTextBox : RichTextBox
         this.DetectUrls = false;
         this.ImeMode = ImeMode.Off;
         this.ContextMenuStrip = EditorContextMenu.Create(this, UiStrings.Current);
-        this.highlighter = new BracketHighlighter(this, appearance.BracketBackground);
+        this.highlighter = new EditorHighlighter(this, appearance);
     }
 
     protected override void OnHandleCreated(EventArgs e)

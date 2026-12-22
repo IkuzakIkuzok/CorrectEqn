@@ -25,6 +25,10 @@ internal sealed class EditorAppearance
     internal Color? Background { get; }
     internal Color? Foreground { get; }
     internal Color BracketBackground { get; }
+    internal Color CommandForeground { get; }
+    internal Color EnvironmentForeground { get; }
+    internal Color SyntaxForeground { get; }
+    internal Color CommentForeground { get; }
     internal bool Unreadable { get; }
     internal IReadOnlyList<string> IgnoredItems { get; }
     internal string? Notice => this.Unreadable ? UiStrings.Current.EditorAppearanceUnreadable
@@ -77,6 +81,10 @@ internal sealed class EditorAppearance
         this.Background = ToColor(settings.Background);
         this.Foreground = ToColor(settings.Foreground);
         this.BracketBackground = ToColor(settings.BracketBackground) ?? Color.FromArgb(0xFF, 0xE3, 0x8C);
+        this.CommandForeground = ToColor(settings.CommandForeground) ?? Color.FromArgb(0x00, 0x00, 0xFF);
+        this.EnvironmentForeground = ToColor(settings.EnvironmentForeground) ?? Color.FromArgb(0x26, 0x7F, 0x99);
+        this.SyntaxForeground = ToColor(settings.SyntaxForeground) ?? Color.FromArgb(0xAF, 0x00, 0xDB);
+        this.CommentForeground = ToColor(settings.CommentForeground) ?? Color.FromArgb(0x00, 0x80, 0x00);
     }
 
     internal Font CreateFont() => new(this.FontFamily, this.FontSize, FontStyle.Regular, GraphicsUnit.Point, this.CharSet);

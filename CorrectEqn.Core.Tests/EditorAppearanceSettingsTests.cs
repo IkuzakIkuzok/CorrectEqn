@@ -29,6 +29,49 @@ public sealed class EditorAppearanceSettingsTests
     }
 
     [Fact]
+    public void ReadsHighlightColors()
+    {
+        var settings = EditorAppearanceSettings.Parse("""
+            {"commandForeground": "#569CD6", "environmentForeground": "#4EC9B0",
+             "syntaxForeground": "#C586C0", "commentForeground": "#6A9955"}
+            """);
+        Check(settings);
+        Assert.Equal(0x569CD6, settings.CommandForeground);
+        Assert.Equal(0x4EC9B0, settings.EnvironmentForeground);
+        Assert.Equal(0xC586C0, settings.SyntaxForeground);
+        Assert.Equal(0x6A9955, settings.CommentForeground);
+    }
+
+    [Fact]
+    public void ReportsInvalidHighlightColorsInOrdinalOrder()
+    {
+        var settings = EditorAppearanceSettings.Parse("""
+            {"commandForeground": "blue", "environmentForeground": "#FFF",
+             "syntaxForeground": 1, "commentForeground": "#GGGGGG"}
+            """);
+        Check(settings, ignored: ["commandForeground", "commentForeground", "environmentForeground", "syntaxForeground"]);
+        CheckUnsetHighlightColors(settings);
+    }
+
+    [Fact]
+    public void OmitsNullHighlightColors()
+    {
+        var settings = EditorAppearanceSettings.Parse("""
+            {"commandForeground": null, "environmentForeground": null, "syntaxForeground": null, "commentForeground": null}
+            """);
+        Check(settings);
+        CheckUnsetHighlightColors(settings);
+    }
+
+    private static void CheckUnsetHighlightColors(EditorAppearanceSettings settings)
+    {
+        Assert.Null(settings.CommandForeground);
+        Assert.Null(settings.EnvironmentForeground);
+        Assert.Null(settings.SyntaxForeground);
+        Assert.Null(settings.CommentForeground);
+    }
+
+    [Fact]
     public void EmptyHasNoItems() => Check(EditorAppearanceSettings.Empty);
 
     [Theory]

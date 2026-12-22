@@ -72,7 +72,9 @@ level. **Enter** keeps the current line's indentation; between `\begin{…}` and
 **Ctrl+Z** undoes changes one at a time, whether typed or made by these aids, and **Ctrl+Y** or **Ctrl+Shift+Z**
 redoes them. Pasting inserts the text without its formatting.
 When the cursor is next to a bracket, the bracket and its partner are highlighted; `\left…` and `\right…` are
-matched with each other, as a whole. Copying and cutting also take the text only.
+matched with each other, as a whole.
+Commands, environment names (in `\begin{…}` and `\end{…}`), the symbols `&`, `^`, `_` and `$`, and comments are
+shown in their own colours. Copying and cutting also take the text only.
 While you type, the line under the text shows the first conversion error and where it is (line and character);
 the document-dependent checks, such as undefined labels, are made when inserting.
 **Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and
@@ -87,14 +89,20 @@ You can change the editor's font and colours in `%APPDATA%\CorrectEqn\editor.jso
   "fontSize": 11,
   "background": "#1E1E1E",
   "foreground": "#D4D4D4",
-  "bracketBackground": "#264F78"
+  "bracketBackground": "#264F78",
+  "commandForeground": "#569CD6",
+  "environmentForeground": "#4EC9B0",
+  "syntaxForeground": "#C586C0",
+  "commentForeground": "#6A9955"
 }
 ```
 
 `fontFamily` is the name of an installed font, `fontSize` its size in points (6 to 72), and `background`,
-`foreground` and `bracketBackground`, written as `#RRGGBB`, are the colours of the background, the text and the
-highlighted brackets. Each item can be left out; an item left out or not valid uses its default (Consolas, 11, the
-Windows colours, and pale yellow for the brackets). When the editor opens, the line under the text names the items
+`foreground`, `bracketBackground`, `commandForeground`, `environmentForeground`, `syntaxForeground` and
+`commentForeground`, written as `#RRGGBB`, are the colours of the background, the text, the highlighted brackets,
+commands, environment names, the symbols and comments. Each item can be left out; an item left out or not valid
+uses its default (Consolas, 11, the Windows colours, pale yellow for the brackets, and blue, teal, purple and green
+for commands, environment names, the symbols and comments). When the editor opens, the line under the text names the items
 that were not used (an unknown name, such as a wrong letter case, or a value that is not valid), or says that the
 file could not be read; the line returns to its usual use when you change the text, or when it shows an error in
 the LaTeX.

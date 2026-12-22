@@ -16,6 +16,10 @@ public sealed class EditorAppearanceSettings
     public int? Background { get; }
     public int? Foreground { get; }
     public int? BracketBackground { get; }
+    public int? CommandForeground { get; }
+    public int? EnvironmentForeground { get; }
+    public int? SyntaxForeground { get; }
+    public int? CommentForeground { get; }
     public bool Unreadable { get; }
     public IReadOnlyList<string> IgnoredItems { get; }
 
@@ -65,6 +69,18 @@ public sealed class EditorAppearanceSettings
                     break;
                 case "bracketBackground" when ReadColor(item.Value) is { } bracketBackground:
                     this.BracketBackground = bracketBackground;
+                    break;
+                case "commandForeground" when ReadColor(item.Value) is { } command:
+                    this.CommandForeground = command;
+                    break;
+                case "environmentForeground" when ReadColor(item.Value) is { } environment:
+                    this.EnvironmentForeground = environment;
+                    break;
+                case "syntaxForeground" when ReadColor(item.Value) is { } syntax:
+                    this.SyntaxForeground = syntax;
+                    break;
+                case "commentForeground" when ReadColor(item.Value) is { } comment:
+                    this.CommentForeground = comment;
                     break;
                 default:
                     ignored.Add(item.Key);

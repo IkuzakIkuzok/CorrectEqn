@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace CorrectEqn.Editor;
 
-internal sealed class BracketHighlighter : IDisposable
+internal sealed class EditorHighlighter : IDisposable
 {
     private const int EM_GETEVENTMASK = 0x0400 + 59;
     private const int EM_GETOLEINTERFACE = 0x0400 + 60;
@@ -19,18 +19,24 @@ internal sealed class BracketHighlighter : IDisposable
     private const int tomAutoColor = -9999997;
 
     private readonly LatexTextBox box;
+    private readonly EditorAppearance appearance;
+    private readonly int defaultForeground;
     private readonly int highlight;
     private readonly Timer retry = new() { Interval = 100 };
     private BracketPair? highlighted;
     private bool busy;
     private bool pending;
+    private bool needsRecolor;
     private int handleVersion;
 
-    internal BracketHighlighter(LatexTextBox box, Color bracketBackground)
+    internal EditorHighlighter(LatexTextBox box, EditorAppearance appearance)
     {
         this.box = box;
-        this.highlight = ColorTranslator.ToWin32(bracketBackground);
-        box.TextChanged += RequestRefresh;
+        this.appearance = appearance;
+        this.defaultForeground = appearance.Foreground is { } color ? ColorTranslator.ToWin32(color) : tomAutoColor;
+        this.highlight = ColorTranslator.ToWin32(appearance.BracketBackground);
+        box.TextChanged += RequestRecolor;
+        box.HandleCreated += RequestRecolor;
         box.SelectionChanged += SelectionChanged;
         box.HandleDestroyed += HandleDestroyed;
         this.retry.Tick += RequestRefresh;
@@ -38,7 +44,8 @@ internal sealed class BracketHighlighter : IDisposable
 
     public void Dispose()
     {
-        this.box.TextChanged -= RequestRefresh;
+        this.box.TextChanged -= RequestRecolor;
+        this.box.HandleCreated -= RequestRecolor;
         this.box.SelectionChanged -= SelectionChanged;
         this.box.HandleDestroyed -= HandleDestroyed;
         this.handleVersion++;
@@ -51,6 +58,13 @@ internal sealed class BracketHighlighter : IDisposable
         this.pending = false;
         this.highlighted = null;
         this.retry.Stop();
+    }
+
+    private void RequestRecolor(object? sender, EventArgs e)
+    {
+        // Replacing text with the same characters can still change their formatting.
+        this.needsRecolor = true;
+        RequestRefresh(sender, e);
     }
 
     private void SelectionChanged(object? sender, EventArgs e)
@@ -95,24 +109,14 @@ internal sealed class BracketHighlighter : IDisposable
             }
 
             var handle = this.box.Handle;
-            var document = GetDocument(handle);
-            var mask = SendMessage(handle, EM_GETEVENTMASK, IntPtr.Zero, IntPtr.Zero);
-            SendMessage(handle, EM_SETEVENTMASK, IntPtr.Zero, (IntPtr)(mask.ToInt64() & ~ENM_CHANGE));
+            var document = GetOleInterface(handle);
             try
             {
-                document.Undo(tomSuspend);
-                try
-                {
-                    UpdateBackground(document, refresh);
-                }
-                finally
-                {
-                    document.Undo(tomResume);
-                }
+                ApplyFormatting(handle, (ITextDocument)document, refresh);
             }
             finally
             {
-                SendMessage(handle, EM_SETEVENTMASK, IntPtr.Zero, mask);
+                Marshal.ReleaseComObject(document);
             }
         }
         catch (Exception exception)
@@ -126,13 +130,43 @@ internal sealed class BracketHighlighter : IDisposable
         }
     }
 
-    private void UpdateBackground(ITextDocument document, bool refresh)
+    private void ApplyFormatting(IntPtr handle, ITextDocument document, bool refresh)
+    {
+        var mask = SendMessage(handle, EM_GETEVENTMASK, IntPtr.Zero, IntPtr.Zero);
+        SendMessage(handle, EM_SETEVENTMASK, IntPtr.Zero, (IntPtr)(mask.ToInt64() & ~ENM_CHANGE));
+        try
+        {
+            document.Undo(tomSuspend);
+            try
+            {
+                UpdateColors(document, refresh);
+            }
+            finally
+            {
+                document.Undo(tomResume);
+            }
+        }
+        finally
+        {
+            SendMessage(handle, EM_SETEVENTMASK, IntPtr.Zero, mask);
+        }
+    }
+
+    private void UpdateColors(ITextDocument document, bool refresh)
     {
         var length = this.box.TextLength;
+        var highContrast = SystemInformation.HighContrast;
+        string? text = null;
         if (refresh)
         {
+            if (this.needsRecolor && !highContrast)
+            {
+                text = this.box.Text;
+                Recolor(document, text);
+                this.needsRecolor = false;
+            }
             // Undo and redo can restore old backgrounds anywhere in the text.
-            document.Range(0, length).Font.BackColor = tomAutoColor;
+            SetColors(document.Range(0, length), background: tomAutoColor);
         }
         else if (this.highlighted is { } previous)
         {
@@ -140,30 +174,78 @@ internal sealed class BracketHighlighter : IDisposable
         }
         this.highlighted = null;
         if (this.box.SelectionLength != 0) return;
-        if (refresh && !SystemInformation.HighContrast &&
-            BracketMatch.Find(this.box.Text, this.box.SelectionStart) is { } pair)
+        if (refresh && !highContrast &&
+            BracketMatch.Find(text ?? this.box.Text, this.box.SelectionStart) is { } pair)
         {
             SetBackground(pair, this.highlight);
             this.highlighted = pair;
         }
-        document.Selection.Font.BackColor = tomAutoColor;
+        SetColors(document.Selection, foreground: highContrast ? null : this.defaultForeground, background: tomAutoColor);
 
         void SetBackground(BracketPair brackets, int color)
         {
             var openEnd = brackets.OpenStart + brackets.OpenLength;
             var closeEnd = brackets.CloseStart + brackets.CloseLength;
-            if (openEnd <= length) document.Range(brackets.OpenStart, openEnd).Font.BackColor = color;
-            if (closeEnd <= length) document.Range(brackets.CloseStart, closeEnd).Font.BackColor = color;
+            if (openEnd <= length) SetColors(document.Range(brackets.OpenStart, openEnd), background: color);
+            if (closeEnd <= length) SetColors(document.Range(brackets.CloseStart, closeEnd), background: color);
         }
     }
 
-    private static ITextDocument GetDocument(IntPtr handle)
+    private void Recolor(ITextDocument document, string text)
+    {
+        document.Freeze();
+        try
+        {
+            SetColors(document.Range(0, text.Length), foreground: this.defaultForeground);
+            foreach (var span in LatexHighlight.Scan(text))
+            {
+                var color = span.Kind switch
+                {
+                    HighlightKind.Command => this.appearance.CommandForeground,
+                    HighlightKind.Environment => this.appearance.EnvironmentForeground,
+                    HighlightKind.Syntax => this.appearance.SyntaxForeground,
+                    HighlightKind.Comment => this.appearance.CommentForeground,
+                    _ => throw new InvalidOperationException(),
+                };
+                var foreground = ColorTranslator.ToWin32(color);
+                SetColors(document.Range(span.Start, span.Start + span.Length), foreground: foreground);
+            }
+        }
+        finally
+        {
+            document.Unfreeze();
+        }
+    }
+
+    // Take ownership of the range (including the insertion point). RichEdit updates every live range on edits.
+    private static void SetColors(ITextRange range, int? foreground = null, int? background = null)
+    {
+        try
+        {
+            var font = range.Font;
+            try
+            {
+                if (foreground is { } fore) font.ForeColor = fore;
+                if (background is { } back) font.BackColor = back;
+            }
+            finally
+            {
+                Marshal.ReleaseComObject(font);
+            }
+        }
+        finally
+        {
+            Marshal.ReleaseComObject(range);
+        }
+    }
+
+    private static object GetOleInterface(IntPtr handle)
     {
         SendMessage(handle, EM_GETOLEINTERFACE, IntPtr.Zero, out var pointer);
         if (pointer == IntPtr.Zero) throw new COMException("RichEdit did not return its OLE interface.");
         try
         {
-            return (ITextDocument)Marshal.GetObjectForIUnknown(pointer);
+            return Marshal.GetObjectForIUnknown(pointer);
         }
         finally
         {
@@ -222,5 +304,8 @@ internal sealed class BracketHighlighter : IDisposable
         int AllCaps { get; set; }
         int Animation { get; set; }
         int BackColor { get; set; }
+        int Bold { get; set; }
+        int Emboss { get; set; }
+        int ForeColor { get; set; }
     }
 }

@@ -230,7 +230,7 @@
     <Compile Include="Editor\ImeCompositionState.cs" />
     <Compile Include="Editor\EditorShortcuts.cs" />
     <Compile Include="Editor\EditorContextMenu.cs" />
-    <Compile Include="Editor\BracketHighlighter.cs" />
+    <Compile Include="Editor\EditorHighlighter.cs" />
     <Compile Include="Editor\EditorAppearance.cs" />
     <Compile Include="UI\LatexRibbon.cs" />
     <Compile Include="Numbering\EquationLabelView.cs" />
