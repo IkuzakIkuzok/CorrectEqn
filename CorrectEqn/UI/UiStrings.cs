@@ -222,7 +222,7 @@ internal abstract class UiStrings
         internal override string EditorTrackedEquation => "変更履歴のある数式は、エディタで編集できません。";
         internal override string EditorCommentedEquation => "コメントが付いた数式は、エディタで編集できません。";
         internal override string EditorNotWritable => "この数式は LaTeX に戻せません（{0}）。";
-        internal override string EditorMacroNotWritable => "マクロ定義ファイルの定義では、この数式を LaTeX に戻せません（{0}）。";
+        internal override string EditorMacroNotWritable => "マクロの再定義により、この数式を LaTeX から元の数式に戻せないため、編集できません。macros.tex の定義を確認してください。";
         internal override string EditorEmpty => "挿入する LaTeX を入力してください。";
         internal override string EditorDisplayRequiresWholeParagraph => "別行立て数式を挿入するには、空の段落にカーソルを置くか段落全体を選択してから、エディタを開いてください。";
         internal override string EditorInsideEquationOrField => "数式やフィールドの中には挿入できません。";
@@ -361,7 +361,7 @@ internal abstract class UiStrings
         internal override string EditorTrackedEquation => "Equations with tracked changes cannot be edited in the editor.";
         internal override string EditorCommentedEquation => "Equations with comments cannot be edited in the editor.";
         internal override string EditorNotWritable => "This equation cannot be written as LaTeX ({0}).";
-        internal override string EditorMacroNotWritable => "With the definitions in the macro file, this equation cannot be written as LaTeX ({0}).";
+        internal override string EditorMacroNotWritable => "This equation cannot be edited: with the macros redefined in macros.tex, its LaTeX does not give back the original equation. Check the definitions in macros.tex.";
         internal override string EditorEmpty => "Type the LaTeX to insert.";
         internal override string EditorDisplayRequiresWholeParagraph => "To insert a display equation, place the cursor in an empty paragraph or select the whole paragraph before opening the editor.";
         internal override string EditorInsideEquationOrField => "Cannot insert inside an equation or a field.";

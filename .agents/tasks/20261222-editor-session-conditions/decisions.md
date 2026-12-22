@@ -4,3 +4,4 @@
 - [Codex] Kept the existing debug logging; shared Word-check operations are private PowerShell helpers.
 - [Codex] Updated the guide-paragraph expectations in `OmmlLatexWriterTests` (the test asserts the whole "Editing an existing equation" paragraph that 3.3 changes); the spec's list of changed tests missed it.
 - [Claude] Reworded the comment on `TryResolvePasteTarget` to say where the macros come from.
+- [Claude] After the manual checks, the human revised `EditorMacroNotWritable`: no construct in the message; the construct goes to the debug log (checked in a Debug build: "Refused: not writable with the macro file's definitions (m:acc)" for W1, none for W3).

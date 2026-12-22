@@ -1,6 +1,6 @@
 # Fix the conversion conditions of an editor session (issue #18)
 
-- Status: Approved
+- Status: Approved (revised 2026-12-22 after the manual checks: `EditorMacroNotWritable` wording, approved by the human)
 - Task ID: 20261222-editor-session-conditions
 - Branch: agents/editor-session-conditions
 
@@ -55,7 +55,9 @@ Success means two things:
 - **R4 (opening an existing equation):** The equation is written as LaTeX in the session's default mode, and the
   writer's check converts the text back with the session's macros. If that check fails, the editor does not open:
   - If the equation can be written without macros (with `LatexMacros.Empty`, in the same mode), the add-in shows the
-    new message `EditorMacroNotWritable` with the construct of the failed check with macros.
+    new message `EditorMacroNotWritable`. It names no construct: with macros that depend on each other, the
+    redefinition at fault cannot be told reliably. The construct of the failed check with macros goes to the debug
+    log only.
   - Otherwise it shows `EditorNotWritable` with the construct of the attempt without macros, as today.
 - **R5 (the live check always runs):** Every open editor has conditions, so the "check unavailable" status
   (`EditorCheckUnavailable`) no longer exists.
@@ -143,7 +145,9 @@ internal abstract string EditorMacroNotWritable { get; } // new
   - Write with `OmmlLatexWriter.Write(math, conditions.DefaultMode, conditions.Macros)`. The mode is no longer taken
     from `equation.Type`.
   - On `OmmlNotWritableException` from that call, try `OmmlLatexWriter.Write(math, conditions.DefaultMode)`:
-    - if this succeeds, return `string.Format(EditorMacroNotWritable, <construct of the first exception>)`;
+    - if this succeeds, write `Refused: not writable with the macro file's definitions (<construct of the first
+      exception>)` to the debug log (`DebugLog.Write`) and return `EditorMacroNotWritable` as it is (no
+      `string.Format`);
     - if it throws, return `string.Format(EditorNotWritable, <construct of the second exception>)`.
   - When `conditions.Macros` is `LatexMacros.Empty`, the second attempt may be skipped and the first exception's
     construct used with `EditorNotWritable`. The result is the same.
@@ -175,7 +179,7 @@ internal abstract string EditorMacroNotWritable { get; } // new
 
 | Member | JA | EN |
 |---|---|---|
-| `EditorMacroNotWritable` | 「マクロ定義ファイルの定義では、この数式を LaTeX に戻せません（{0}）。」 | "With the definitions in the macro file, this equation cannot be written as LaTeX ({0})." |
+| `EditorMacroNotWritable` | 「マクロの再定義により、この数式を LaTeX から元の数式に戻せないため、編集できません。macros.tex の定義を確認してください。」 | "This equation cannot be edited: with the macros redefined in macros.tex, its LaTeX does not give back the original equation. Check the definitions in macros.tex." |
 
 - Exceptions: `OmmlLatexWriter.Write(…, null)` and `new EditorConditions(…, null)` throw `ArgumentNullException`.
 - Thread safety: `EditorConditions` is immutable. `LatexMacros` is already used from the live check's worker thread.
@@ -333,7 +337,7 @@ expected value is the result of `Write(math, mode, LatexMacros.Parse(macros))`.
 
 | ID | Setup | Expected | Req. |
 |----|-------|----------|------|
-| W1 | `see  here` / `end`; insert `$\vec{a}+b$` at 4 with (false, ""); conditions (covers, `\vec`-macros) | `ReadEquation` returns "With the definitions in the macro file, this equation cannot be written as LaTeX (m:acc)." | R4 |
+| W1 | `see  here` / `end`; insert `$\vec{a}+b$` at 4 with (false, ""); conditions (covers, `\vec`-macros) | `ReadEquation` returns "This equation cannot be edited: with the macros redefined in macros.tex, its LaTeX does not give back the original equation. Check the definitions in macros.tex." | R4 |
 | W2 | As W1's document; conditions (covers, "") | `ReadEquation` returns null, text `\vec{a}+b` | R4 |
 | W3 | As W1's document, then `Bookmarks.Add` on the equation's `b` (the math italic b, U+1D44F); conditions (covers, `\vec`-macros) | `ReadEquation` returns "This equation cannot be written as LaTeX (w:bookmarkStart)." | R4 |
 | W4a | `see  here` / `end`; insert `$\lim_{n\to\infty}a_n$` at 4 with (false, ""); conditions (covers, ""); replace unedited | Before: `OMath.Type` 1, paragraph 1's `WordOpenXML` without `m:oMathPara`. `ReadEquation` returns null, text `\lim_{n\to\infty}a_{n}`; `InsertFromEditor` true, no messages. After: `OMath.Type` 1, no `m:oMathPara`, the document's text (`Content.Text`) equals the text before, math equals math before | R3, R4 |
@@ -374,14 +378,14 @@ expected value is the result of `Write(math, mode, LatexMacros.Parse(macros))`.
 |----|-------------------|-----------------|------|--------------|
 | M1 | File text `\newcommand{\x}`. Open the editor | A message box whose first line is 「マクロ定義ファイルの 1 行目に誤りがあります。」 appears. After its **OK**, no LaTeX editor window is open, and Word's document is unchanged (empty) | R1 | Manual |
 | M2 | File text `\renewcommand{\vec}[1]{\mathbf{#1}}`. Open the editor. Click Notepad's window, select all its text (**Ctrl+A**), press **Delete**, save (**Ctrl+S**). Click inside the editor's text box, type `\vec{a}` and press **Ctrl+Enter**. Then, without clicking in the document, open the editor again, type `\vec{a}` and press **Ctrl+Enter** | After the first **Ctrl+Enter**: the editor closes and the document holds one equation, a bold upright a with no arrow above it. After the second: the editor closes and the document holds two equations, the first unchanged and the second an italic a with an arrow above it | R2 | Manual |
-| M3 | No file. Open the editor, type `\vec{a}+b`, press **Ctrl+Enter**. In Notepad (start it from the Start menu), paste `\renewcommand{\vec}[1]{\mathbf{#1}}`, save it as `%APPDATA%\CorrectEqn\macros.tex` with the encoding "UTF-8". In Word, click inside the inserted equation and open the editor | A message box shows 「マクロ定義ファイルの定義では、この数式を LaTeX に戻せません（m:acc）。」. After its **OK**, no LaTeX editor window is open, and the equation still shows an arrow over a | R4 | Manual |
+| M3 | No file. Open the editor, type `\vec{a}+b`, press **Ctrl+Enter**. In Notepad (start it from the Start menu), paste `\renewcommand{\vec}[1]{\mathbf{#1}}`, save it as `%APPDATA%\CorrectEqn\macros.tex` with the encoding "UTF-8". In Word, click inside the inserted equation and open the editor | A message box shows 「マクロの再定義により、この数式を LaTeX から元の数式に戻せないため、編集できません。macros.tex の定義を確認してください。」 (no construct name such as `m:acc`). After its **OK**, no LaTeX editor window is open, and the equation still shows an arrow over a | R4 | Manual |
 
 Review cases (Claude):
 
 | ID | Check | Req. |
 |----|-------|------|
 | A1 | `docs/USAGE.md`, `docs/USAGE.ja.md` and `docs/DEVELOPMENT.md` match 3.3 in meaning, and each language reads on its own | R6 |
-| A2 | Code: `Show`'s order as in 3.2; no `MacroFile` call and no coverage computation remain on the editor's insertion path; `EditorCheckUnavailable` and every `checkInputs is null` path are gone; `Convert` / `Paste` are unchanged | R1, R2, R5 |
+| A2 | Code: `Show`'s order as in 3.2; `EditorMacroNotWritable` is returned without `string.Format` and the construct is written with `DebugLog.Write`; no `MacroFile` call and no coverage computation remain on the editor's insertion path; `EditorCheckUnavailable` and every `checkInputs is null` path are gone; `Convert` / `Paste` are unchanged | R1, R2, R5 |
 
 ## 8. Validation
 

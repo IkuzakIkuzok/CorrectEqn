@@ -92,7 +92,8 @@ internal static class LatexEditorCommand
             {
                 return string.Format(strings.EditorNotWritable, withoutMacros.Construct);
             }
-            return string.Format(strings.EditorMacroNotWritable, exception.Construct);
+            DebugLog.Write(() => $"Refused: not writable with the macro file's definitions ({exception.Construct})");
+            return strings.EditorMacroNotWritable;
         }
     }
 

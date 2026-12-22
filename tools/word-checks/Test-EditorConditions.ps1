@@ -125,7 +125,7 @@ $cases = [ordered]@{
         $doc.Content.Text = "see  here`rend"
         $equation = Insert-Text $doc 4 '$\vec{a}+b$' $false
         $opening = Read-Equation $equation $vecMacros
-        Test-Equal $opening.Refusal 'With the definitions in the macro file, this equation cannot be written as LaTeX (m:acc).' 'ReadEquation'
+        Test-Equal $opening.Refusal 'This equation cannot be edited: with the macros redefined in macros.tex, its LaTeX does not give back the original equation. Check the definitions in macros.tex.' 'ReadEquation'
     }
     W2 = {
         $doc.Content.Text = "see  here`rend"
