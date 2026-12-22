@@ -1,0 +1,20 @@
+﻿=== appearance windows ===
+1 typed and pumped: [\begin{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [CCCCCCDEEEEEEDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+2 caret after '\begin' (Select + pump), typed q before the refresh: [\beginq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [CCCCCCDDEEEEEEDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+3 pumped: [\beginq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [CCCCCCCDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+4 '\begin' selected and typed over by r before the refresh: [rq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [CCDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+5 pumped: [rq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [DDDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+6 undo, pumped: text [\beginq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [\beginq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [CCCCCCCDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+7 redo, pumped: text [rq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [rq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [DDDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+8 2404 chars: typed y at the start and pumped, ms 4.6, 3.4, 3.2, 3.1, 3.9
+8 9604 chars: typed y at the start and pumped, ms 13.8, 13.0, 12.6, 16.6, 13.3
+=== appearance dark ===
+1 typed and pumped: [\begin{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [CCCCCCDEEEEEEDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+2 caret after '\begin' (Select + pump), typed q before the refresh: [\beginq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [CCCCCCDDEEEEEEDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+3 pumped: [\beginq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [CCCCCCCDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+4 '\begin' selected and typed over by r before the refresh: [rq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [CCDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+5 pumped: [rq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [DDDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+6 undo, pumped: text [\beginq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [\beginq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [CCCCCCCDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+7 redo, pumped: text [rq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [rq{align*} a_1 & b^2 \\ $x$ \% % c\end{align*}] [DDDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMMMMMMMMMMMMMM]
+8 2404 chars: typed y at the start and pumped, ms 5.6, 5.5, 4.8, 5.4, 5.7
+8 9604 chars: typed y at the start and pumped, ms 13.9, 12.8, 14.6, 12.8, 13.2

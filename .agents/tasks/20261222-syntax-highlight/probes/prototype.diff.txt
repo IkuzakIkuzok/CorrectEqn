@@ -1,0 +1,176 @@
+diff --git a/CorrectEqn/Editor/BracketHighlighter.cs b/CorrectEqn/Editor/BracketHighlighter.cs
+index 2348b00..ff677d7 100644
+--- a/CorrectEqn/Editor/BracketHighlighter.cs
++++ b/CorrectEqn/Editor/BracketHighlighter.cs
+@@ -25,12 +25,17 @@ internal sealed class BracketHighlighter : IDisposable
+     private bool busy;
+     private bool pending;
+     private int handleVersion;
++    // PROTOTYPE (20261222-syntax-highlight)
++    private readonly int defaultFore;
++    private readonly int[] kindColors = { 0xFF0000, 0x997F26, 0xDB00AF, 0x008000 };
++    private bool dirty = true;
+ 
+-    internal BracketHighlighter(LatexTextBox box, Color bracketBackground)
++    internal BracketHighlighter(LatexTextBox box, Color bracketBackground, Color? foreground = null)
+     {
+         this.box = box;
+         this.highlight = ColorTranslator.ToWin32(bracketBackground);
+-        box.TextChanged += RequestRefresh;
++        this.defaultFore = foreground is { } f ? ColorTranslator.ToWin32(f) : tomAutoColor;
++        box.TextChanged += (s, e) => { this.dirty = true; RequestRefresh(s, e); };
+         box.SelectionChanged += SelectionChanged;
+         box.HandleDestroyed += HandleDestroyed;
+         this.retry.Tick += RequestRefresh;
+@@ -38,7 +43,6 @@ internal sealed class BracketHighlighter : IDisposable
+ 
+     public void Dispose()
+     {
+-        this.box.TextChanged -= RequestRefresh;
+         this.box.SelectionChanged -= SelectionChanged;
+         this.box.HandleDestroyed -= HandleDestroyed;
+         this.handleVersion++;
+@@ -129,6 +133,18 @@ internal sealed class BracketHighlighter : IDisposable
+     private void UpdateBackground(ITextDocument document, bool refresh)
+     {
+         var length = this.box.TextLength;
++        if (refresh && this.dirty && !SystemInformation.HighContrast)
++        {
++            document.Freeze();
++            try
++            {
++                SetFore(0, length, this.defaultFore);
++                foreach (var span in LatexHighlight.Scan(this.box.Text))
++                    SetFore(span.Start, span.Start + span.Length, this.kindColors[(int)span.Kind]);
++            }
++            finally { document.Unfreeze(); }
++            this.dirty = false;
++        }
+         if (refresh)
+         {
+             // Undo and redo can restore old backgrounds anywhere in the text.
+@@ -140,6 +156,7 @@ internal sealed class BracketHighlighter : IDisposable
+         }
+         this.highlighted = null;
+         if (this.box.SelectionLength != 0) return;
++        if (!SystemInformation.HighContrast) { var sel = document.Selection; var sf = sel.Font; sf.ForeColor = this.defaultFore; Marshal.ReleaseComObject(sf); Marshal.ReleaseComObject(sel); }
+         if (refresh && !SystemInformation.HighContrast &&
+             BracketMatch.Find(this.box.Text, this.box.SelectionStart) is { } pair)
+         {
+@@ -148,6 +165,15 @@ internal sealed class BracketHighlighter : IDisposable
+         }
+         document.Selection.Font.BackColor = tomAutoColor;
+ 
++        void SetFore(int start, int end, int color)
++        {
++            var range = document.Range(start, end);
++            var font = range.Font;
++            font.ForeColor = color;
++            Marshal.ReleaseComObject(font);
++            Marshal.ReleaseComObject(range);
++        }
++
+         void SetBackground(BracketPair brackets, int color)
+         {
+             var openEnd = brackets.OpenStart + brackets.OpenLength;
+@@ -222,5 +248,8 @@ internal sealed class BracketHighlighter : IDisposable
+         int AllCaps { get; set; }
+         int Animation { get; set; }
+         int BackColor { get; set; }
++        int Bold { get; set; }
++        int Emboss { get; set; }
++        int ForeColor { get; set; }
+     }
+ }
+diff --git a/CorrectEqn/Editor/LatexTextBox.cs b/CorrectEqn/Editor/LatexTextBox.cs
+index c02613e..8b7e540 100644
+--- a/CorrectEqn/Editor/LatexTextBox.cs
++++ b/CorrectEqn/Editor/LatexTextBox.cs
+@@ -87,7 +87,7 @@ internal sealed class LatexTextBox : RichTextBox
+         this.DetectUrls = false;
+         this.ImeMode = ImeMode.Off;
+         this.ContextMenuStrip = EditorContextMenu.Create(this, UiStrings.Current);
+-        this.highlighter = new BracketHighlighter(this, appearance.BracketBackground);
++        this.highlighter = new BracketHighlighter(this, appearance.BracketBackground, appearance.Foreground);
+     }
+ 
+     protected override void OnHandleCreated(EventArgs e)
+diff --git a/CorrectEqn.Core/Editor/LatexHighlight.cs b/CorrectEqn.Core/Editor/LatexHighlight.cs
+new file mode 100644
+index 0000000..2e5af25
+--- /dev/null
++++ b/CorrectEqn.Core/Editor/LatexHighlight.cs
+@@ -0,0 +1,73 @@
++// PROTOTYPE (20261222-syntax-highlight); not committed.
++using System;
++using System.Collections.Generic;
++
++namespace CorrectEqn.Core.Editor;
++
++public enum HighlightKind { Command, Environment, Syntax, Comment }
++
++public sealed class HighlightSpan
++{
++    internal HighlightSpan(int start, int length, HighlightKind kind)
++    {
++        this.Start = start;
++        this.Length = length;
++        this.Kind = kind;
++    }
++
++    public int Start { get; }
++    public int Length { get; }
++    public HighlightKind Kind { get; }
++}
++
++public static class LatexHighlight
++{
++    public static IReadOnlyList<HighlightSpan> Scan(string text)
++    {
++        ArgumentNullException.ThrowIfNull(text);
++        var spans = new List<HighlightSpan>();
++        var i = 0;
++        while (i < text.Length)
++        {
++            var c = text[i];
++            if (c == '%')
++            {
++                var end = i;
++                while (end < text.Length && text[end] is not ('\n' or '\r')) end++;
++                spans.Add(new HighlightSpan(i, end - i, HighlightKind.Comment));
++                i = end;
++            }
++            else if (c == '\\')
++            {
++                var end = i + 1;
++                if (end < text.Length && IsLetter(text[end]))
++                    while (end < text.Length && IsLetter(text[end])) end++;
++                else if (end < text.Length && text[end] is not ('\n' or '\r'))
++                    end += char.IsHighSurrogate(text[end]) && end + 1 < text.Length && char.IsLowSurrogate(text[end + 1]) ? 2 : 1;
++                spans.Add(new HighlightSpan(i, end - i, HighlightKind.Command));
++                var name = text.Substring(i + 1, end - i - 1);
++                i = end;
++                if (name is "begin" or "end")
++                {
++                    var open = i;
++                    while (open < text.Length && text[open] is ' ' or '\t') open++;
++                    if (open < text.Length && text[open] == '{')
++                    {
++                        var nameEnd = open + 1;
++                        while (nameEnd < text.Length && (IsLetter(text[nameEnd]) || text[nameEnd] == '*')) nameEnd++;
++                        if (nameEnd > open + 1) spans.Add(new HighlightSpan(open + 1, nameEnd - open - 1, HighlightKind.Environment));
++                        i = nameEnd;
++                    }
++                }
++            }
++            else
++            {
++                if (c is '&' or '^' or '_' or '$') spans.Add(new HighlightSpan(i, 1, HighlightKind.Syntax));
++                i++;
++            }
++        }
++        return spans;
++    }
++
++    private static bool IsLetter(char value) => value is >= 'a' and <= 'z' or >= 'A' and <= 'Z';
++}

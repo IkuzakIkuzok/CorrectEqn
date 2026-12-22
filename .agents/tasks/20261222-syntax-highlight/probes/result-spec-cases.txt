@@ -1,0 +1,38 @@
+﻿L1 [\alpha2]: C 0+6
+L2 [\$\&\_\^\%\\]: C 0+2, C 2+2, C 4+2, C 6+2, C 8+2, C 10+2
+L3 [a^b_c&d$e$]: S 1+1, S 3+1, S 5+1, S 7+1, S 9+1
+L4 [% x \alpha $]: M 0+12
+L5 [a%b
+c^]: M 1+2, S 5+1
+L6 [%ab^]: M 0+2, S 4+1
+L7 [\begin{align*}x\end{align*}]: C 0+6, E 7+6, C 15+4, E 20+6
+L8 [\begin {pmatrix}]: C 0+6, E 8+7
+L9 [\begin{ali]: C 0+6, E 7+3
+L10a [\begin{]: C 0+6
+L10b [\begin]: C 0+6
+L10c [\begin{1}]: C 0+6
+L11 [\begin
+{a}]: C 0+6
+L12 [\beginx{a}]: C 0+7
+L13 [\end{x y}]: C 0+4, E 5+1
+L14a [\]: C 0+1
+L14b [a\]: C 1+1
+L14c [\
+x]: C 0+1
+L15 [\𝑥]: C 0+3
+L16 [\ x]: C 0+2
+L17 [$$]: S 0+1, S 1+1
+L18a [{}[]()#~]: 
+L18b []: 
+L19 [\begin{align*} a_1 & b^2 \\ $x$ \% % c]: C 0+6, E 7+6, S 16+1, S 19+1, S 22+1, C 25+2, S 28+1, S 30+1, C 32+2, M 35+3
+S8 line colours: C 0+5, S 7+1, S 12+1, S 16+1, M 20+3
+S1 [\begin{align*} a_1 & b^2 \\ $x$ \% % c] [CCCCCCDEEEEEEDDDSDDSDDSDDCCDSDSDCCDMMM]
+S4 caret at 6 (Select, pump), y before pump: [\alphay x] [CCCCCCDDD]
+S4 after pump: [\alphay x] [CCCCCCCDD]
+S5 one undo: text [] [] [] canRedo True
+S5 redo: text [\a b] [\a b] [CCDD]
+S5 two more undos: text []
+S6 assignment: TextChanged 1, SelectionChanged 1
+S6 pump: TextChanged 0, SelectionChanged 0; [\b $] [CCDS]
+S8 ms 16 11 12 12 12 12 12 12 12 12 12 12 12 12 13 12 12 12 12 13; last line CCCCCDDSDDDDSDDDSDDDMMM
+S9 [r{align*} a_1 & b^2 \\ $x$ \% % c] [DDDDDDDDDDDSDDSDDSDDCCDSDSDCCDMMM]

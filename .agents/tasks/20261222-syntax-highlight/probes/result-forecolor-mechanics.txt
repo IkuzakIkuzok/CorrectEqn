@@ -1,0 +1,62 @@
+﻿=== appearance windows ===
+1a typed '\a x': \:auto/auto a:auto/auto  :auto/auto x:auto/auto; drawn colour of 'x' 000000
+1b '\a' set blue: \:B/auto a:B/auto  :auto/auto x:auto/auto; drawn '\' 3A00FF
+1c '\a' set tomAutoColor: \:auto/auto a:auto/auto  :auto/auto x:auto/auto; drawn 'a' 000000
+1d '\a' set the default (FF676983): \:auto/auto a:auto/auto  :auto/auto x:auto/auto; drawn 'a' 000000
+2a typed '\a', one undo: text [] canRedo True
+2b colour set while redo pending: TextChanged +0, SelectionChanged +0; canRedo True
+2c redo: text [\a] \:auto/auto a:auto/auto
+2d coloured '\a', typed b (inherits?), undo, reset all, redo: \:auto/auto a:auto/auto b:auto/auto
+3a '\a' blue, caret at end without a move: selection fore auto
+3b typed x: \:B/auto a:B/auto x:auto/auto
+3c Left (key): selection fore B
+3d typed y: \:B/auto a:B/auto y:B/auto x:auto/auto
+3e Left, insertion format set to the default: selection fore auto; canUndo True
+3f typed z: \:B/auto a:B/auto z:auto/auto y:B/auto x:auto/auto
+4a '{' background yellow, then all reset to the default and '\a' blue: \:B/auto a:B/auto {:auto/Y b:auto/auto }:auto/auto
+5a recolour with ENM_CHANGE masked: TextChanged +0, SelectionChanged +0
+5b recolour unmasked: TextChanged +2, SelectionChanged +0
+6 239 chars, 50 tokens: recolour ms 0.4, 0.5, 0.6, 0.7, 0.7
+6 2399 chars, 500 tokens: recolour ms 6.1, 22.4, 39.8, 57.8, 75.1
+7 suspend whole: ms 6.2, 23.9, 39.7, 57.3, 74.3, 91.4, 107.7, 125.0, 141.4, 159.5; after typing x 174.6; after one undo text ends with x: False; canUndo False
+7 suspend whole release: ms 3.1, 3.1, 3.5, 2.9, 2.8, 3.1, 3.0, 2.9, 2.9, 2.8; after typing x 3.0; after one undo text ends with x: False; canUndo False
+7 suspend tokens release: ms 5.7, 7.5, 6.0, 6.5, 6.0, 6.0, 5.9, 7.0, 6.5, 6.0; after typing x 9.9; after one undo text ends with x: False; canUndo False
+7 suspend freeze whole release: ms 137.7, 3.9, 2.0, 2.0, 2.0, 2.0, 2.1, 2.0, 2.0, 2.0; after typing x 2.0; after one undo text ends with x: False; canUndo False
+7 whole: ms 5.8, 22.1, 39.3, 56.1, 73.3, 89.9, 109.6, 124.7, 142.6, 157.3; after typing x 176.5; after one undo text ends with x: True; canUndo True
+6 9599 chars, 2000 tokens: recolour ms 112.4, 759.8, 1,441.8, 2,156.8, 2,910.3
+7 suspend whole: ms 70.8, 859.1, 1,490.8, 2,446.7, 3,118.9, 3,913.8, 4,643.7, 5,199.2, 6,476.7, 7,202.7; after typing x 7,761.3; after one undo text ends with x: False; canUndo False
+7 suspend whole release: ms 1,188.7, 21.0, 16.8, 15.9, 15.9, 15.9, 16.1, 16.4, 15.8, 15.7; after typing x 15.7; after one undo text ends with x: False; canUndo False
+7 suspend tokens release: ms 35.1, 39.9, 39.9, 42.6, 40.8, 52.8, 40.0, 40.2, 39.5, 40.5; after typing x 39.7; after one undo text ends with x: False; canUndo False
+7 suspend freeze whole release: ms 8.6, 9.1, 9.2, 9.1, 9.2, 9.5, 9.4, 9.1, 9.2, 9.2; after typing x 9.1; after one undo text ends with x: False; canUndo False
+7 whole: ms 69.1, 753.6, 1,440.2, 2,175.2, 2,883.6, 3,585.4, 4,399.4, 5,073.9, 5,982.0, 7,128.4; after typing x 7,396.5; after one undo text ends with x: True; canUndo True
+=== appearance dark ===
+1a typed '\a x': \:D4D4D4/auto a:D4D4D4/auto  :D4D4D4/auto x:D4D4D4/auto; drawn colour of 'x' D4D4D4
+1b '\a' set blue: \:B/auto a:B/auto  :D4D4D4/auto x:D4D4D4/auto; drawn '\' 1106FF
+1c '\a' set tomAutoColor: \:auto/auto a:auto/auto  :D4D4D4/auto x:D4D4D4/auto; drawn 'a' 696969
+1d '\a' set the default (D4D4D4): \:D4D4D4/auto a:D4D4D4/auto  :D4D4D4/auto x:D4D4D4/auto; drawn 'a' D4D4D4
+2a typed '\a', one undo: text [] canRedo True
+2b colour set while redo pending: TextChanged +0, SelectionChanged +0; canRedo True
+2c redo: text [\a] \:D4D4D4/auto a:D4D4D4/auto
+2d coloured '\a', typed b (inherits?), undo, reset all, redo: \:D4D4D4/auto a:D4D4D4/auto b:D4D4D4/auto
+3a '\a' blue, caret at end without a move: selection fore D4D4D4
+3b typed x: \:B/auto a:B/auto x:D4D4D4/auto
+3c Left (key): selection fore B
+3d typed y: \:B/auto a:B/auto y:B/auto x:D4D4D4/auto
+3e Left, insertion format set to the default: selection fore D4D4D4; canUndo True
+3f typed z: \:B/auto a:B/auto z:D4D4D4/auto y:B/auto x:D4D4D4/auto
+4a '{' background yellow, then all reset to the default and '\a' blue: \:B/auto a:B/auto {:D4D4D4/Y b:D4D4D4/auto }:D4D4D4/auto
+5a recolour with ENM_CHANGE masked: TextChanged +0, SelectionChanged +0
+5b recolour unmasked: TextChanged +2, SelectionChanged +0
+6 239 chars, 50 tokens: recolour ms 1.0, 0.5, 0.8, 0.7, 0.7
+6 2399 chars, 500 tokens: recolour ms 2,076.8, 22.7, 39.5, 58.0, 73.8
+7 suspend whole: ms 5.5, 21.9, 39.9, 56.9, 74.0, 91.1, 108.4, 127.1, 142.9, 160.1; after typing x 174.7; after one undo text ends with x: False; canUndo False
+7 suspend whole release: ms 2.6, 2.7, 2.7, 2.7, 3.5, 2.7, 2.8, 2.7, 2.7, 2.8; after typing x 2.8; after one undo text ends with x: False; canUndo False
+7 suspend tokens release: ms 5.4, 5.6, 5.6, 5.7, 5.6, 5.7, 6.4, 5.9, 6.5, 5.8; after typing x 5.8; after one undo text ends with x: False; canUndo False
+7 suspend freeze whole release: ms 2.8, 2.8, 19.5, 8.8, 5.9, 4.4, 3.7, 3.5, 3.1, 2.7; after typing x 2.7; after one undo text ends with x: False; canUndo False
+7 whole: ms 6.3, 22.5, 39.5, 58.6, 73.5, 91.1, 108.1, 132.7, 156.4, 155.3; after typing x 171.9; after one undo text ends with x: True; canUndo True
+6 9599 chars, 2000 tokens: recolour ms 95.2, 761.8, 1,445.7, 2,149.5, 2,920.5
+7 suspend whole: ms 68.6, 756.9, 1,449.0, 2,245.6, 2,955.5, 3,690.8, 285.4, 748.5, 1,425.2, 2,169.8; after typing x 2,902.7; after one undo text ends with x: False; canUndo False
+7 suspend whole release: ms 16.0, 15.8, 15.7, 15.7, 15.7, 15.9, 15.9, 16.1, 16.1, 16.3; after typing x 16.1; after one undo text ends with x: False; canUndo False
+7 suspend tokens release: ms 65.0, 40.4, 39.6, 40.4, 40.6, 42.5, 41.0, 39.9, 40.2, 40.2; after typing x 40.1; after one undo text ends with x: False; canUndo False
+7 suspend freeze whole release: ms 9.0, 9.4, 9.7, 9.5, 9.4, 9.4, 9.4, 9.5, 9.4, 9.4; after typing x 9.5; after one undo text ends with x: False; canUndo False
+7 whole: ms 69.6, 758.6, 1,479.8, 2,214.3, 2,983.6, 3,836.6, 4,532.4, 5,164.4, 6,163.5, 6,744.2; after typing x 1,895.9; after one undo text ends with x: True; canUndo True
