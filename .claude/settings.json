@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(/.githooks/**)",
+      "Edit(/.claude/settings.json)"
+    ]
+  }
+}

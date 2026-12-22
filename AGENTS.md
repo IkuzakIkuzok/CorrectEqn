@@ -20,6 +20,13 @@ Implementation requests are given as `.agents/tasks/<Task ID>/spec.md`.
 
 - Do not perform Git write operations: no commit, push, branch creation or switching, stash, reset, etc. Leave changes in the working tree only (Claude does the commits).
 
+## Safety checks
+
+- `.githooks/` (including hook scripts and `local-path-allowlist`) and `.claude/settings.json` are human-owned. Do not modify them without explicit human approval of the specific change, recorded in the spec.
+- An existing similar entry is **not** precedent or approval. Each exception requires separate approval.
+- Do not disable, weaken, or bypass safety checks (hooks, analyzer settings and `-warnaserror`, tests), including through shell commands or configuration changes.
+- If a check flags a suspected false positive, prefer correcting the content without changing its meaning. If an exception is necessary, leave the safety checks unchanged and report the exact string, its location, and why it is a false positive under "Concerns". Report any affected work under "Held off".
+
 ## When unsure
 
 - If an externally observable decision not covered by the spec is needed (public API, exceptions, null handling, thread safety, etc.), **do not make it yourself**. Hold off on implementing the parts that depend on it and proceed only with the unaffected parts. Report what you held off on and what decision is needed under "Held off".
