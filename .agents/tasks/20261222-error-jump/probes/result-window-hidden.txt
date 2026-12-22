@@ -1,0 +1,10 @@
+﻿created: window handle True, input True, status True, visible False
+[\frac{a}{b] length 10: status after 894 ms [Line 1, character 11: Unbalanced brackets ({ } / \begin…\end / \left…\right).]; ErrorPosition 10
+[x^] length 2: status after 910 ms [Line 1, character 3: Missing argument: ^]; ErrorPosition 2
+[a/\alpah b] length 10: status after 833 ms [Line 2, character 1: Unsupported command: \alpah]; ErrorPosition 2
+[\unknowncmd] length 11: status after 881 ms [Line 1, character 1: Unsupported command: \unknowncmd]; ErrorPosition 0
+[a/\color{blah}{x}] length 17: status after 824 ms [Line 2, character 1: Unsupported color specification: {blah} (a replacement is offered when inserting)]; ErrorPosition 2
+[x^2] length 3: status after 5013 ms []; ErrorPosition 0
+notice: [These items of editor.json were not used: x]
+mouse messages to the status label: Click raised 0 time(s)
+OnClick by reflection: Click raised 1 time(s) in all
