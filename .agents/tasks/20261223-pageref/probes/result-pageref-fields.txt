@@ -1,0 +1,39 @@
+﻿   4.3s equation converted: messages []; bookmarks CEq_eq_ca
+   4.3s bookmark on page 2 (wdActiveEndPageNumber)
+   4.5s main text: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold -1, result OMaths 0
+   4.7s main text with Track Changes on: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold 0, result OMaths 0; revisions in paragraph 1: type 1 [2]
+   5.1s footnote: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold 0, result OMaths 0
+   5.2s comment: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold 0, result OMaths 0
+   5.4s header: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold 0, result OMaths 0
+   5.6s text box: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold 0, result OMaths 0
+   5.7s page break before the equation: bookmark on page 3; results before update:
+   5.7s   story 1: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold -1, result OMaths 0
+   5.7s   story 1: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold 0, result OMaths 0
+   5.8s   story 2: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold 0, result OMaths 0
+   5.8s   story 4: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold 0, result OMaths 0
+   5.8s   story 5: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [2], bold 0, result OMaths 0
+   5.8s   story 7: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [3], bold 0, result OMaths 0
+   6.3s after Field.Update on each:
+   6.3s   story 1: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [3], bold -1, result OMaths 0
+   6.3s   story 1: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [3], bold 0, result OMaths 0
+   6.4s   story 2: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [3], bold 0, result OMaths 0
+   6.4s   story 4: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [3], bold 0, result OMaths 0
+   6.4s   story 5: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [3], bold 0, result OMaths 0
+   6.4s   story 7: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [3], bold 0, result OMaths 0
+   6.8s lower-case roman page numbers, after update:
+   6.8s   story 1: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold -1, result OMaths 0
+   6.8s   story 1: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold 0, result OMaths 0
+   6.8s   story 2: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold 0, result OMaths 0
+   6.9s   story 4: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold 0, result OMaths 0
+   6.9s   story 5: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold 0, result OMaths 0
+   7.0s   story 7: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold 0, result OMaths 0
+   7.3s reopened:
+   7.3s   story 1: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold -1, result OMaths 0
+   7.3s   story 1: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold 0, result OMaths 0
+   7.3s   story 2: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold 0, result OMaths 0
+   7.4s   story 4: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold 0, result OMaths 0
+   7.4s   story 5: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold 0, result OMaths 0
+   7.4s   story 7: type 37, code [ PAGEREF CEq_eq_ca \h \* CHARFORMAT ], result [iii], bold 0, result OMaths 0
+   7.6s typed z right after the main-text field end: paragraph [see iiizhereiii¶], field result [iii], fields in paragraph 2
+  16.6s PAGEREF: 200 fields updated one by one in 4,540 ms; first result [1]
+  26.2s REF: 200 fields updated one by one in 4,681 ms; first result [1]
