@@ -121,7 +121,14 @@ Provisional work:    (category 4 only) Which assumptions were made and what proc
 - Commit messages never carry issue-closing keywords (`Fixes #N` etc.); refer to the issue ("Issue #N", "Part of #N").
   Issues are closed by the PR description: give its closing line in the completion report.
 
-## 7. Task files
+## 7. Safety checks
+
+- `.githooks/` (hook scripts and `local-path-allowlist`) and `.claude/settings.json` are owned by the human. Never add, remove, or change entries or checks on your own initiative.
+- An existing entry that looks similar is **not** precedent or approval. Each exception needs its own approval.
+- Do not disable, weaken, or bypass safety checks (hooks, analyzer settings and `-warnaserror`, tests), including through shell commands or configuration changes.
+- When a check flags something you believe is a false positive, stop and use `Propose:` with the exact string to allow, where it occurs, and why it is a false positive. Prefer fixing the content (relative path, placeholder) over adding an exception.
+
+## 8. Task files
 
 Stored in `.agents/tasks/<Task ID>/`.
 
@@ -134,7 +141,7 @@ All files here are written by Claude only.
 
 `review.md` and `codex-notes.md` are working logs and are excluded by `.gitignore`.
 
-## 8. Retrospectives and template improvements
+## 9. Retrospectives and template improvements
 
 - When a task is done, if a problem could have been prevented by the spec, append one line to `.agents/lessons.md` (date, Task ID, description).
 - **Never change the templates automatically.** Once 2–3 issues of the same kind accumulate, draft a generalized wording and propose to the human that it be added to `spec-template.md` / `CLAUDE.md` / `AGENTS.md`.
