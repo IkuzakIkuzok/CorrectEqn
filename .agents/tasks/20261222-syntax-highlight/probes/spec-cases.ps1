@@ -1,6 +1,7 @@
 # Probe (no Word; build with the uncommitted prototype, probes/prototype.diff.txt, with CR as a line end too): the
 # spec's scan inputs (L cases) and the text-box steps of S4, S5, S6, S8 and S9, printed so the spec's expected values
-# can be read from them.
+# can be read from them. result-spec-cases-faulty.txt holds the S8 and S11 lines of three faulty variants of the
+# prototype.
 param([string]$Dll = (Join-Path $PSScriptRoot '..\..\..\..\CorrectEqn\bin\Release\CorrectEqn.dll'),
     [string]$ResultFile = 'result-spec-cases.txt')
 $ErrorActionPreference = 'Stop'
@@ -61,14 +62,38 @@ Note "S6 assignment: TextChanged $script:changes, SelectionChanged $script:selec
 $script:changes = 0; $script:selections = 0; Pump
 Note "S6 pump: TextChanged $script:changes, SelectionChanged $script:selections; $([TomProbe]::Colors($box, $names))"; $box.Dispose()
 
-$box = New-Box; $box.Text = (@(1..400 | ForEach-Object { "${bs}frac{a_1}{b^2} & x % c" }) -join "`n"); Pump
-$times = foreach ($n in 1..20) {
-    $box.Select(0, 0); $watch = [Diagnostics.Stopwatch]::StartNew(); [TomProbe]::Type($box, 'y'); Pump; $watch.Elapsed.TotalMilliseconds
+function Line-Colors($box, [int]$start, [int]$end) {
+    $doc = [TomProbe]::Doc($box)
+    $s = -join @(for ($i = $start; $i -lt $end; $i++) { $r = $doc.Range($i, $i + 1); $f = $r.Font; $names[$f.ForeColor]; [void][Runtime.InteropServices.Marshal]::ReleaseComObject($f); [void][Runtime.InteropServices.Marshal]::ReleaseComObject($r) })
+    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($doc); return $s
 }
-$lastStart = $box.Text.LastIndexOf("`n") + 1
-$doc = [TomProbe]::Doc($box)
-$last = -join @(for ($i = $lastStart; $i -lt $box.TextLength; $i++) { $names[$doc.Range($i, $i + 1).Font.ForeColor] })
-Note ("S8 ms {0}; last line {1}" -f (($times | ForEach-Object { '{0:N0}' -f $_ }) -join ' '), $last); $box.Dispose()
+$line = "${bs}frac{a_1}{b^2} & x % c"
+$box = New-Box; $box.Text = (@(1..400 | ForEach-Object { $line }) -join "`n"); Pump
+$times = @(); $wrong = @()
+foreach ($n in 1..20) {
+    $remove = $n % 2 -eq 1
+    $watch = [Diagnostics.Stopwatch]::StartNew()
+    $box.Select(0, 1); [TomProbe]::Type($box, $(if ($remove) { 'x' } else { $bs }))
+    Pump
+    $times += $watch.Elapsed.TotalMilliseconds
+    $first = Line-Colors $box 0 ($box.Text.IndexOf("`n"))
+    $lastStart = $box.Text.LastIndexOf("`n") + 1
+    $last = Line-Colors $box $lastStart $box.TextLength
+    $expected = if ($remove) { 'DDDDDDDSDDDDSDDDSDDDMMM' } else { 'CCCCCDDSDDDDSDDDSDDDMMM' }
+    if ($first -ne $expected -or $last -ne 'CCCCCDDSDDDDSDDDSDDDMMM') { $wrong += "$n first $first last $last" }
+}
+Note ("S8 ms {0}; wrong: {1}" -f (($times | ForEach-Object { '{0:N0}' -f $_ }) -join ' '), ($(if ($wrong) { $wrong -join '; ' } else { 'none' })))
+$box.Dispose()
+
+$box = New-Box; [TomProbe]::Type($box, "${bs}a b"); Pump
+[TomProbe]::Undo($box); [TomProbe]::Redo($box)
+Note "S10 undo+redo before pump: text [$($box.Text)] $([TomProbe]::Colors($box, $names))"
+Pump; Note "S10 after pump: $([TomProbe]::Colors($box, $names))"; $box.Dispose()
+
+$box = New-Box; [TomProbe]::Type($box, "${bs}ab"); Pump
+$box.Select(1, 2); $box.SelectedText = ''; $box.SelectedText = 'ab'
+Note "S11 'ab' removed and put back before pump: text [$($box.Text)] $([TomProbe]::Colors($box, $names))"
+Pump; Note "S11 after pump: $([TomProbe]::Colors($box, $names))"; $box.Dispose()
 
 $box = New-Box; $box.Text = $inputs.L19; Pump; $box.Select(0, 6); [TomProbe]::Type($box, 'r'); Pump
 Note "S9 $([TomProbe]::Colors($box, $names))"; $box.Dispose()

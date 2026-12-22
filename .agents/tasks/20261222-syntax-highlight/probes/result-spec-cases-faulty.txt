@@ -1,0 +1,13 @@
+S8 and S11 lines of spec-cases.ps1 run against three faulty variants of the prototype (2026-12-22, copied from the
+console; the runs failed to write their own result files):
+
+== string: recolour only when the text differs from the last recoloured text
+S8 ms 15 16 13 12 12 13 13 35 13 12 12 11 12 12 12 12 12 22 12 12; wrong: none
+S11 'ab' removed and put back before pump: text [\ab] [\ab] [CDD]
+S11 after pump: [\ab] [CDD]
+== once: recolour only on the first refresh
+S8 ms 4 5 2 2 2 2 2 2 2 2 2 2 2 2 3 2 2 2 2 2; wrong: 1 first CCCCCDDSDDDDSDDDSDDDMMM …; 3 first CCCCCDDSDDDDSDDDSDDDMMM …; 5 …; 7 … (every odd step)
+S11 after pump: [\ab] [CDD]
+== norelease: ranges and fonts of the recolouring left to the garbage collector
+S8 ms 781 69 761 1,451 68 762 1,442 2,150 2,841 3,567 547 757 1,444 2,141 2,847 3,565 116 755 1,451 2,154; wrong: none
+S11 after pump: [\ab] [CCC]
