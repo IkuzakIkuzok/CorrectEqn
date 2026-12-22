@@ -152,7 +152,7 @@ No other public API changes. `EquationReading` with `Kind == Reference` carries 
   - In PowerShell checks and C# tests, write LaTeX with backslashes in verbatim strings (`@"…"`, single-quoted
     PowerShell strings): the pre-commit hook reads a doubled backslash before a word as a UNC path.
   - Tracked files contain no absolute local paths.
-- Existing tests whose expectations change: none. `EquationFieldCodesTests` already uses
+- Existing tests whose expectations change: `EquationReferenceTests.FormatRejectsUndefinedStyle` (`CorrectEqn.Core.Tests/Numbering/EquationReferenceTests.cs`) uses `2` as an undefined style, which becomes `Page`; replace `[InlineData(2)]` with `[InlineData(int.MaxValue)]` (keep `[InlineData(-1)]`), so that later additions to the enum do not make the value defined. Otherwise none. `EquationFieldCodesTests` already uses
   ` PAGEREF CEq_eq_ca \h ` only for `MentionsBookmark`, which is unchanged; `Test-LabelRename.ps1` A10 variant
   `pageref` (` PAGEREF <old> \h `, not the exact form) must still be refused. All other tests pass unchanged.
 
