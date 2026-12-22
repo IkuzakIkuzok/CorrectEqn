@@ -1,0 +1,15 @@
+﻿[f] converter | last m:t [f] | after InsertXML [see_<U+D835><U+DC53><P>_here<P>] | equations 1
+[f'] converter | last m:t [<U+2032>] | after InsertXML [see_<U+D835><U+DC53><U+2032><P>_here<P>] | equations 1
+[f'] U+0027 | last m:t ['] | after InsertXML [see_<U+D835><U+DC53><U+2032><P>_here<P>] | equations 1
+[f'] U+2019 | last m:t [<U+2019>] | after InsertXML [see_<U+D835><U+DC53><U+2019><P>_here<P>] | equations 1
+[f'] empty run after | last m:t [<U+2032>] | after InsertXML [see_<U+D835><U+DC53><U+2032><P>_here<P>] | equations 1
+[f''] converter | last m:t [<U+2033>] | after InsertXML [see_<U+D835><U+DC53><U+2033><P>_here<P>] | equations 1
+[f''] U+0027 | last m:t ['] | after InsertXML [see_<U+D835><U+DC53><U+2032><P>_here<P>] | equations 1
+[f''] U+2019 | last m:t [<U+2019>] | after InsertXML [see_<U+D835><U+DC53><U+2019><P>_here<P>] | equations 1
+[f''] empty run after | last m:t [<U+2033>] | after InsertXML [see_<U+D835><U+DC53><U+2033><P>_here<P>] | equations 1
+[f'b] converter | last m:t [b] | after InsertXML [see_<U+D835><U+DC53><U+2032><U+D835><U+DC4F><P>_here<P>] | equations 1
+[f^{\prime}] converter | last m:t [<U+2032>] | after InsertXML [see_<P><U+D835><U+DC53><P><U+2032><P><P>_here<P>] | equations 1
+[f^{\prime}] U+0027 | last m:t ['] | after InsertXML [see_<P><U+D835><U+DC53><P><U+2032><P><P>_here<P>] | equations 1
+[f^{\prime}] U+2019 | last m:t [<U+2019>] | after InsertXML [see_<P><U+D835><U+DC53><P><U+2019><P><P>_here<P>] | equations 1
+[f^{\prime}] empty run after | last m:t [<U+2032>] | after InsertXML [see_<P><U+D835><U+DC53><P><U+2032><P><P>_here<P>] | equations 1
+[f-] converter | last m:t [<U+2212>] | after InsertXML [see_<U+D835><U+DC53><U+2212><P>_here<P>] | equations 1

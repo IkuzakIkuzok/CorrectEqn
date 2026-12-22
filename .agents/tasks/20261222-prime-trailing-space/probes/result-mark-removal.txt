@@ -1,0 +1,15 @@
+﻿Options.SmartCutPaste True
+[f] Delete | see_<U+D835><U+DC53>_here<P>
+[f] Text | see_<U+D835><U+DC53>_here<P>
+[f'] Delete | see_<U+D835><U+DC53><U+2032>here<P>
+[f'] Text | see_<U+D835><U+DC53><U+2032>_here<P>
+[f''] Delete | see_<U+D835><U+DC53><U+2033>here<P>
+[f''] Text | see_<U+D835><U+DC53><U+2033>_here<P>
+[f'b] Delete | see_<U+D835><U+DC53><U+2032><U+D835><U+DC4F>_here<P>
+[f'b] Text | see_<U+D835><U+DC53><U+2032><U+D835><U+DC4F>_here<P>
+[f-] Delete | see_<U+D835><U+DC53><U+2212>_here<P>
+[f-] Text | see_<U+D835><U+DC53><U+2212>_here<P>
+[f,] Delete | see_<U+D835><U+DC53>,_here<P>
+[f,] Text | see_<U+D835><U+DC53>,_here<P>
+[f)] Delete | see_<U+D835><U+DC53>)_here<P>
+[f)] Text | see_<U+D835><U+DC53>)_here<P>

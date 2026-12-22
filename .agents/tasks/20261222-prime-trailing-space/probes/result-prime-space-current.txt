@@ -1,0 +1,36 @@
+﻿[f'] main | result [] | after [see_<U+D835><U+DC53><U+2032>here<P>end<P>] | revisions 0 | after one Undo [see_$f'$_here<P>end<P>] | Undo restores True
+[f'] main tracked | result [] | after [see_<U+D835><U+DC53><U+2032>$f'$_here<P>end<P>] | revisions 2 | after one Undo [see_$f'$_here<P>end<P>] | Undo restores True
+[f'] editor | result [True] | after [see_<U+D835><U+DC53><U+2032>here<P>end<P>] | revisions 0 | after one Undo [see__here<P>end<P>] | Undo restores True
+[f'] footnote | result [] | after [see_<U+D835><U+DC53><U+2032>here] | revisions 0 | after one Undo [see_$f'$_here] | Undo restores True
+[f'] comment | ERROR 指定されたコレクションのメンバーは存在しません。
+[f'] cell | result [] | after [see_<U+D835><U+DC53><U+2032>here<P>] | revisions 0 | after one Undo [see_$f'$_here<P>] | Undo restores True
+[f''] main | result [] | after [see_<U+D835><U+DC53><U+2033>here<P>end<P>] | revisions 0 | after one Undo [see_$f''$_here<P>end<P>] | Undo restores True
+[f''] main tracked | result [] | after [see_<U+D835><U+DC53><U+2033>$f''$_here<P>end<P>] | revisions 2 | after one Undo [see_$f''$_here<P>end<P>] | Undo restores True
+[f''] editor | result [True] | after [see_<U+D835><U+DC53><U+2033>here<P>end<P>] | revisions 0 | after one Undo [see__here<P>end<P>] | Undo restores True
+[f''] footnote | result [] | after [see_<U+D835><U+DC53><U+2033>here] | revisions 0 | after one Undo [see_$f''$_here] | Undo restores True
+[f''] comment | ERROR 指定されたコレクションのメンバーは存在しません。
+[f''] cell | result [] | after [see_<U+D835><U+DC53><U+2033>here<P>] | revisions 0 | after one Undo [see_$f''$_here<P>] | Undo restores True
+[x^{-1}+f'] main | result [] | after [see_<P><U+D835><U+DC65><P><U+2212>1<P>+<U+D835><U+DC53><U+2032>here<P>end<P>] | revisions 0 | after one Undo [see_$x^{-1}+f'$_here<P>end<P>] | Undo restores True
+[x^{-1}+f'] main tracked | result [] | after [see_<P><U+D835><U+DC65><P><U+2212>1<P>+<U+D835><U+DC53><U+2032>$x^{-1}+f'$_here<P>end<P>] | revisions 2 | after one Undo [see_$x^{-1}+f'$_here<P>end<P>] | Undo restores True
+[x^{-1}+f'] editor | result [True] | after [see_<P><U+D835><U+DC65><P><U+2212>1<P>+<U+D835><U+DC53><U+2032>here<P>end<P>] | revisions 0 | after one Undo [see__here<P>end<P>] | Undo restores True
+[x^{-1}+f'] footnote | result [] | after [see_<P><U+D835><U+DC65><P><U+2212>1<P>+<U+D835><U+DC53><U+2032>here] | revisions 0 | after one Undo [see_$x^{-1}+f'$_here] | Undo restores True
+[x^{-1}+f'] comment | ERROR 指定されたコレクションのメンバーは存在しません。
+[x^{-1}+f'] cell | result [] | after [see_<P><U+D835><U+DC65><P><U+2212>1<P>+<U+D835><U+DC53><U+2032>here<P>] | revisions 0 | after one Undo [see_$x^{-1}+f'$_here<P>] | Undo restores True
+[f] main | result [] | after [see_<U+D835><U+DC53>_here<P>end<P>] | revisions 0 | after one Undo [see_$f$_here<P>end<P>] | Undo restores True
+[f] main tracked | result [] | after [see_<U+D835><U+DC53>$f$_here<P>end<P>] | revisions 2 | after one Undo [see_$f$_here<P>end<P>] | Undo restores True
+[f] editor | result [True] | after [see_<U+D835><U+DC53>_here<P>end<P>] | revisions 0 | after one Undo [see__here<P>end<P>] | Undo restores True
+[f] footnote | result [] | after [see_<U+D835><U+DC53>_here] | revisions 0 | after one Undo [see_$f$_here] | Undo restores True
+[f] comment | ERROR 指定されたコレクションのメンバーは存在しません。
+[f] cell | result [] | after [see_<U+D835><U+DC53>_here<P>] | revisions 0 | after one Undo [see_$f$_here<P>] | Undo restores True
+[f,] main | result [] | after [see_<U+D835><U+DC53>,_here<P>end<P>] | revisions 0 | after one Undo [see_$f,$_here<P>end<P>] | Undo restores True
+[f,] main tracked | result [] | after [see_<U+D835><U+DC53>,$f,$_here<P>end<P>] | revisions 2 | after one Undo [see_$f,$_here<P>end<P>] | Undo restores True
+[f,] editor | result [True] | after [see_<U+D835><U+DC53>,_here<P>end<P>] | revisions 0 | after one Undo [see__here<P>end<P>] | Undo restores True
+[f,] footnote | result [] | after [see_<U+D835><U+DC53>,_here] | revisions 0 | after one Undo [see_$f,$_here] | Undo restores True
+[f,] comment | ERROR 指定されたコレクションのメンバーは存在しません。
+[f,] cell | result [] | after [see_<U+D835><U+DC53>,_here<P>] | revisions 0 | after one Undo [see_$f,$_here<P>] | Undo restores True
+[f'b] main | result [] | after [see_<U+D835><U+DC53><U+2032><U+D835><U+DC4F>_here<P>end<P>] | revisions 0 | after one Undo [see_$f'b$_here<P>end<P>] | Undo restores True
+[f'b] main tracked | result [] | after [see_<U+D835><U+DC53><U+2032><U+D835><U+DC4F>$f'b$_here<P>end<P>] | revisions 2 | after one Undo [see_$f'b$_here<P>end<P>] | Undo restores True
+[f'b] editor | result [True] | after [see_<U+D835><U+DC53><U+2032><U+D835><U+DC4F>_here<P>end<P>] | revisions 0 | after one Undo [see__here<P>end<P>] | Undo restores True
+[f'b] footnote | result [] | after [see_<U+D835><U+DC53><U+2032><U+D835><U+DC4F>_here] | revisions 0 | after one Undo [see_$f'b$_here] | Undo restores True
+[f'b] comment | ERROR 指定されたコレクションのメンバーは存在しません。
+[f'b] cell | result [] | after [see_<U+D835><U+DC53><U+2032><U+D835><U+DC4F>_here<P>] | revisions 0 | after one Undo [see_$f'b$_here<P>] | Undo restores True
