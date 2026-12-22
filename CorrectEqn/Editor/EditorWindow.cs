@@ -21,6 +21,7 @@ internal sealed class EditorWindow : Form
     private readonly string? initialText;
     private string? appearanceNotice;
     private int revision;
+    private (int Revision, int Position)? displayedError;
     private bool checking;
     private volatile bool closed;
 
@@ -50,6 +51,7 @@ internal sealed class EditorWindow : Form
             AutoEllipsis = true,
             UseMnemonic = false,
         };
+        this.status.Click += (_, _) => TryJumpToError();
         this.input.TextChanged += (_, _) => ScheduleCheck();
         this.checkTimer.Tick += (_, _) => StartCheck();
         var insert = new Button
@@ -108,6 +110,7 @@ internal sealed class EditorWindow : Form
     {
         if (this.closed) return;
         this.revision++;
+        this.status.Cursor = Cursors.Default;
         this.checkTimer.Stop();
         this.checkTimer.Start();
     }
@@ -174,7 +177,19 @@ internal sealed class EditorWindow : Form
         var (line, column) = EquationSource.LineAndColumn(text, reading.ErrorPosition);
         var format = reading.Kind == EquationReadingKind.Approximable
             ? UiStrings.Current.EditorApproximationAt : UiStrings.Current.EditorErrorAt;
+        this.displayedError = (version, reading.ErrorPosition);
         this.status.Text = string.Format(format, line, column, LatexErrorText.Message(reading.Error, LatexOrigin.Editor));
+        this.status.Cursor = Cursors.Hand;
+    }
+
+    private bool TryJumpToError()
+    {
+        if (this.input.IsComposing) return false;
+        if (this.displayedError is not { } error || error.Revision != this.revision) return false;
+        this.input.Select(error.Position, 0);
+        this.input.ScrollToCaret();
+        this.input.Focus();
+        return true;
     }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
@@ -193,6 +208,7 @@ internal sealed class EditorWindow : Form
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
+        if (keyData == Keys.F8 && TryJumpToError()) return true;
         if (keyData != (Keys.Control | Keys.Enter)) return base.ProcessCmdKey(ref msg, keyData);
         Insert();
         return true;

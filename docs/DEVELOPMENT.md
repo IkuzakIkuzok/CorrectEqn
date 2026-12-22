@@ -71,6 +71,7 @@ dotnet format CorrectEqn.slnx --verify-no-changes --severity info
 MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -warnaserror -nologo -v:m
 powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
 powershell -ExecutionPolicy Bypass -File tools/checks/Test-EditorTextBox.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-EditorWindow.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/harness/Test-ConversionHarness.ps1
 dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
@@ -347,7 +348,7 @@ project root.
 | `CorrectEqn/Commands/HelpCommand.cs` | Opens the user guide (`docs/USAGE.md`) on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
 | `CorrectEqn/Conversion/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
 | `CorrectEqn/Commands/LatexEditorCommand.cs` | LaTeX editor command: checks the target, reads an edited equation and opens the editor window |
-| `CorrectEqn/Editor/EditorWindow.cs` | LaTeX editor window: buttons, live error check, closing and insertion |
+| `CorrectEqn/Editor/EditorWindow.cs` | LaTeX editor window: buttons, live error check and the move to the error, closing and insertion |
 | `CorrectEqn/Editor/LatexTextBox.cs` | The editor's RichEdit 4.1 text box: keys, brace and indent edits, plain paste |
 | `CorrectEqn/Editor/ImeCompositionState.cs` | Whether an IME composition is open in the text box, inside Word (TSF) and outside |
 | `CorrectEqn/Editor/EditorShortcuts.cs` | Ctrl shortcuts the text box blocks |
@@ -391,6 +392,7 @@ means updating those paths and the scripts that call it.
 | `tools/checks/Test-InstallerRunning.ps1` | Checks that the updater detects a running process named VSTOInstaller |
 | `tools/checks/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
 | `tools/checks/Test-EditorTextBox.ps1` | Checks the LaTeX editor's text box (edits, undo and redo, blocked shortcuts, bracket highlight, syntax colours, plain copy, fonts and colours) in a hidden control of the built add-in |
+| `tools/checks/Test-EditorWindow.ps1` | Checks the LaTeX editor window's move to the error (status line click and F8) in a hidden window of the built add-in |
 | `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
 | `tools/harness/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
 | `tools/harness/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |

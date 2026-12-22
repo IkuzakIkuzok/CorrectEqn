@@ -77,6 +77,8 @@ Commands, environment names (in `\begin{…}` and `\end{…}`), the symbols `&`,
 shown in their own colours. Copying and cutting also take the text only.
 While you type, the line under the text shows the first conversion error and where it is (line and character);
 the document-dependent checks, such as undefined labels, are made when inserting.
+Click that line, or press **F8**, to move the cursor to the error; this does nothing while the line still shows
+the error of text you have changed since.
 **Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and
 **No** returns to the text.
 
