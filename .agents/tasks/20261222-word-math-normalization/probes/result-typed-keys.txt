@@ -1,0 +1,3 @@
+﻿none | equations 1 | type 0 | paragraphs 1 | r t[a U+002D b U+002A c] r t[U+0027]
+space | equations 1 | type 0 | paragraphs 1 | r t[a U+002D b U+002A c] r t[U+0027]
+enter | equations 1 | type 0 | paragraphs 2 | r t[a U+002D b U+002A c] r t[U+0027]

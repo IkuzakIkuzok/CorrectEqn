@@ -1,0 +1,24 @@
+﻿editor [a] | result True | messages [] | paragraph [see_<U+D835><U+DC4E>_here] | m:t [a]
+conversion [a] | result  | messages [] | paragraph [see_<U+D835><U+DC4E>_here] | m:t [a]
+editor [a'] | result True | messages [] | paragraph [see_<U+D835><U+DC4E><U+2032>here] | m:t [a']
+conversion [a'] | result  | messages [] | paragraph [see_<U+D835><U+DC4E><U+2032>here] | m:t [a']
+editor [f'] | result True | messages [] | paragraph [see_<U+D835><U+DC53><U+2032>here] | m:t [f']
+conversion [f'] | result  | messages [] | paragraph [see_<U+D835><U+DC53><U+2032>here] | m:t [f']
+editor [a''] | result True | messages [] | paragraph [see_<U+D835><U+DC4E><U+2033>here] | m:t [a<U+2033>]
+conversion [a''] | result  | messages [] | paragraph [see_<U+D835><U+DC4E><U+2033>here] | m:t [a<U+2033>]
+editor [a'''] | result True | messages [] | paragraph [see_<U+D835><U+DC4E><U+2033><U+2032>here] | m:t [a<U+2033>']
+conversion [a'''] | result  | messages [] | paragraph [see_<U+D835><U+DC4E><U+2033><U+2032>here] | m:t [a<U+2033>']
+editor [a'b] | result True | messages [] | paragraph [see_<U+D835><U+DC4E><U+2032><U+D835><U+DC4F>_here] | m:t [a'b]
+conversion [a'b] | result  | messages [] | paragraph [see_<U+D835><U+DC4E><U+2032><U+D835><U+DC4F>_here] | m:t [a'b]
+editor [a^{\prime}] | result True | messages [] | paragraph [see_<U+D835><U+DC4E><U+2032>_here] | m:t [a|']
+conversion [a^{\prime}] | result  | messages [] | paragraph [see_<U+D835><U+DC4E><U+2032>_here] | m:t [a|']
+editor [x^{-1}+a*b+f'] | result True | messages [] | paragraph [see_<U+D835><U+DC65><U+2212>1+<U+D835><U+DC4E><U+2217><U+D835><U+DC4F>+<U+D835><U+DC53><U+2032>here] | m:t [x|-1|+a*b+f']
+conversion [x^{-1}+a*b+f'] | result  | messages [] | paragraph [see_<U+D835><U+DC65><U+2212>1+<U+D835><U+DC4E><U+2217><U+D835><U+DC4F>+<U+D835><U+DC53><U+2032>here] | m:t [x|-1|+a*b+f']
+editor [a-] | result True | messages [] | paragraph [see_<U+D835><U+DC4E><U+2212>_here] | m:t [a-]
+conversion [a-] | result  | messages [] | paragraph [see_<U+D835><U+DC4E><U+2212>_here] | m:t [a-]
+editor [a*] | result True | messages [] | paragraph [see_<U+D835><U+DC4E><U+2217>_here] | m:t [a*]
+conversion [a*] | result  | messages [] | paragraph [see_<U+D835><U+DC4E><U+2217>_here] | m:t [a*]
+editor [a,] | result True | messages [] | paragraph [see_<U+D835><U+DC4E>,_here] | m:t [a,]
+conversion [a,] | result  | messages [] | paragraph [see_<U+D835><U+DC4E>,_here] | m:t [a,]
+editor [f^{2}] | result True | messages [] | paragraph [see_<U+D835><U+DC53>2_here] | m:t [f|2]
+conversion [f^{2}] | result  | messages [] | paragraph [see_<U+D835><U+DC53>2_here] | m:t [f|2]

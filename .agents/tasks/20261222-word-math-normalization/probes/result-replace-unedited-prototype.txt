@@ -1,0 +1,14 @@
+﻿R1 | Inline [a-b] | text [a-b] | replaced True messages [] | type 1->1 | oMathPara False->False | Content.Text same True | m:oMath kept True | 2 s
+R2 | Inline [x^{-1}] | text [x^{-1}] | replaced True messages [] | type 1->1 | oMathPara False->False | Content.Text same True | m:oMath kept True | 1 s
+R3 | Inline [a*b] | text [a*b] | replaced True messages [] | type 1->1 | oMathPara False->False | Content.Text same True | m:oMath kept True | 1 s
+R4 | Inline [f'] | text [f'] | replaced True messages [] | type 1->1 | oMathPara False->False | Content.Text same True | m:oMath kept True | 1 s
+R5 | Inline [f'''] | text [f'''] | replaced True messages [] | type 1->1 | oMathPara False->False | Content.Text same True | m:oMath kept True | 1 s
+R6 | Inline [\mathrm{a-b}] | text [\mathrm{a-b}] | replaced True messages [] | type 1->1 | oMathPara False->False | Content.Text same True | m:oMath kept True | 1 s
+R7 | Inline [\text{e-mail}] | text [\text{e-mail}] | replaced True messages [] | type 1->1 | oMathPara False->False | Content.Text same True | m:oMath kept True | 1 s
+R8 | Inline [\operatorname{a-b}x] | text [\operatorname{a-b}x] | replaced True messages [] | type 1->1 | oMathPara False->False | Content.Text same True | m:oMath kept True | 1 s
+R9 | Inline [a\xrightarrow{f}b] | text [a\xrightarrow{f}b] | replaced True messages [] | type 1->1 | oMathPara False->False | Content.Text same True | m:oMath kept True | 1 s
+R10 | Display [\underline{\underline{x}_2}_2] | text [\underline{\underline{x}_{2}}_{2}] | replaced True messages [] | type 0->0 | oMathPara True->True | Content.Text same True | m:oMath kept True | 2 s
+R11 | Display [\sum_{i}(-1)^i a_i] | text [\sum_{i}(-1)^{i}a_{i}] | replaced True messages [] | type 0->0 | oMathPara True->True | Content.Text same True | m:oMath kept True | 2 s
+R12 | Display [x^{-1}+a*b+f'] | text [x^{-1}+a*b+f'] | replaced True messages [] | type 0->0 | oMathPara True->True | Content.Text same True | m:oMath kept True | 2 s
+W-build-up | Word [a-b*c'] | text [a-b*c^{'}] | replaced True messages [] | type 0->0 | oMathPara True->True | Content.Text same True | m:oMath kept False | #10 before [i ''] after [e] | 1 s
+W-build-up-2 | Word [x^-1+a*b+f'] | text [x^{-1}+a*b+f^{'}] | replaced True messages [] | type 0->0 | oMathPara True->True | Content.Text same True | m:oMath kept False | #6 before [i ''] after [e] | 1 s

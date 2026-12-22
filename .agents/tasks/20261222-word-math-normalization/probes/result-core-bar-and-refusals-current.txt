@@ -1,0 +1,6 @@
+﻿\underline{x} without m:barPr NOT WRITABLE (m:e)
+\overline{x} without m:barPr NOT WRITABLE (m:e)
+math run [a~b] NOT WRITABLE (U+007E in m:t)
+math run [a^b] NOT WRITABLE (U+005E in m:t)
+m:nor run [a~b] [\text{a~b}]
+m:nor run [a^b] [\text{a^b}]

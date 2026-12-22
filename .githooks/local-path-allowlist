@@ -18,6 +18,8 @@ a:\scriptstyle
 a:\middle
 x:\pm
 x:\implies
+a:\;
+x:\;
 # LaTeX: a row break (\\) followed by commands, read as a UNC path
 \\Ln\end
 \\Ln-1\notag

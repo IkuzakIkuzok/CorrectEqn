@@ -1,0 +1,133 @@
+<#
+.SYNOPSIS
+Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R12).
+
+.DESCRIPTION
+Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
+before and after replacing the text returned by ReadEquation. Close Word first. Message boxes are answered
+automatically. Failures print FAIL lines and set exit code 1.
+
+.EXAMPLE
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorReadBack.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorReadBack.ps1 -Case R1,R10
+#>
+param(
+    [ValidateSet('Debug', 'Release')][string]$Configuration = 'Release',
+    [string[]]$Case = @()
+)
+
+. (Join-Path $PSScriptRoot '..\harness\ConversionHarness.ps1')
+Add-Type -AssemblyName System.Xml.Linq
+$flags = [Reflection.BindingFlags]'NonPublic,Public,Static,Instance'
+$m = [Xml.Linq.XNamespace]::Get('http://schemas.openxmlformats.org/officeDocument/2006/math')
+
+function Test-Equal($actual, $expected, [string]$what) {
+    if (-not [object]::Equals($actual, $expected)) { $script:failures += "$($what): [$actual], expected [$expected]" }
+}
+
+function New-Conditions([bool]$covers) {
+    return $script:conditionsConstructor.Invoke(@($covers, [CorrectEqn.Core.Latex.LatexMacros]::Empty))
+}
+
+function Invoke-EditorInsertion([string]$text, [bool]$replacing, $conditions) {
+    $stray = @([CorrectEqnHarness.DialogWatcher]::Take())
+    if ($stray) { $script:failures += "messages before insertion: $($stray -join ' | ')" }
+    $arguments = [object[]]@($script:HarnessWord.psobject.BaseObject, $text, $replacing, $conditions)
+    $result = $script:InsertFromEditor.Invoke($null, $arguments)
+    if (-not [CorrectEqnHarness.DialogWatcher]::WaitForSweep(5000)) { throw 'The dialog watcher did not complete a sweep.' }
+    return @{ Result = $result; Messages = @([CorrectEqnHarness.DialogWatcher]::Take()) }
+}
+
+function Get-EquationState($doc) {
+    if ($doc.OMaths.Count -ne 1) { throw "Expected one equation, found $($doc.OMaths.Count)" }
+    $equation = $doc.OMaths.Item(1)
+    $math = @([Xml.Linq.XElement]::Parse($equation.Range.WordOpenXML).Descendants($m + 'oMath'))[0]
+    if ($null -eq $math) { throw 'Missing m:oMath' }
+    $paragraph = [Xml.Linq.XElement]::Parse($doc.Paragraphs.Item(1).Range.WordOpenXML)
+    return @{
+        Type = [int]$equation.Type
+        MathPara = @($paragraph.Descendants($m + 'oMathPara')).Count -gt 0
+        Text = $doc.Content.Text
+        Math = $math
+    }
+}
+
+function Test-ReadBack($doc, [string]$source, [string]$expected = $source, [switch]$Display) {
+    if ($Display) {
+        $doc.Content.Text = "`rend"
+        $doc.Range(0, 0).Select()
+        $delimiter = '$$'
+    }
+    else {
+        $doc.Content.Text = "see  here`rend"
+        $doc.Range(4, 4).Select()
+        $delimiter = '$'
+    }
+    $insertion = Invoke-EditorInsertion ($delimiter + $source + $delimiter) $false (New-Conditions $Display.IsPresent)
+    if ($insertion.Result -ne $true -or $insertion.Messages) {
+        throw "Setup: inserting [$source] returned $($insertion.Result), messages [$($insertion.Messages -join ' | ')]"
+    }
+
+    $before = Get-EquationState $doc
+    $equation = $doc.OMaths.Item(1)
+    $equation.Range.Select()
+    $covers = $script:CoversWholeParagraphs.Invoke($null, @($script:HarnessWord.Selection.Range.Duplicate))
+    $conditions = New-Conditions $covers
+    $arguments = [object[]]@($equation, $conditions, $null)
+    $refusal = $script:ReadEquation.Invoke($null, $arguments)
+    Test-Equal $refusal $null 'ReadEquation refusal'
+    Test-Equal $arguments[2] $expected 'initial text'
+    if ($null -ne $refusal -or $null -eq $arguments[2]) { return }
+
+    $equation.Range.Select()
+    $replacement = Invoke-EditorInsertion $arguments[2] $true $conditions
+    Test-Equal $replacement.Result $true 'InsertFromEditor result'
+    if ($replacement.Messages) { $script:failures += "replacement messages: $($replacement.Messages -join ' | ')" }
+    $after = Get-EquationState $doc
+    Test-Equal $after.Type $before.Type 'OMath.Type'
+    Test-Equal $after.MathPara $before.MathPara 'm:oMathPara'
+    Test-Equal $after.Text $before.Text 'document text'
+    Test-Equal ([Xml.Linq.XNode]::DeepEquals($before.Math, $after.Math)) $true 'unchanged m:oMath'
+}
+
+$cases = [ordered]@{
+    R1 = { Test-ReadBack $doc 'a-b' }
+    R2 = { Test-ReadBack $doc 'x^{-1}' }
+    R3 = { Test-ReadBack $doc 'a*b' }
+    R4 = { Test-ReadBack $doc "f'" }
+    R5 = { Test-ReadBack $doc "f'''" }
+    R6 = { Test-ReadBack $doc '\mathrm{a-b}' }
+    R7 = { Test-ReadBack $doc '\text{e-mail}' }
+    R8 = { Test-ReadBack $doc '\operatorname{a-b}x' }
+    R9 = { Test-ReadBack $doc 'a\xrightarrow{f}b' }
+    R10 = { Test-ReadBack $doc '\underline{\underline{x}_2}_2' '\underline{\underline{x}_{2}}_{2}' -Display }
+    R11 = { Test-ReadBack $doc '\sum_{i}(-1)^i a_i' '\sum_{i}(-1)^{i}a_{i}' -Display }
+    R12 = { Test-ReadBack $doc "x^{-1}+a*b+f'" -Display }
+}
+
+# powershell -File passes "-Case R1,R2" as one string.
+$Case = @($Case | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
+if (-not $Case) { $Case = @($cases.Keys) }
+foreach ($name in $Case) { if (-not $cases.Contains($name)) { throw "Unknown case: $name. Cases: $($cases.Keys -join ', ')" } }
+$failedCases = @()
+Start-ConversionHarness -Configuration $Configuration
+try {
+    $addin = [AppDomain]::CurrentDomain.GetAssemblies() | Where-Object { $_.GetName().Name -eq 'CorrectEqn' } | Select-Object -First 1
+    $conditionsConstructor = $addin.GetType('CorrectEqn.Conversion.EditorConditions').GetConstructors($flags)[0]
+    $CoversWholeParagraphs = $addin.GetType('CorrectEqn.Conversion.ConversionTarget').GetMethod('CoversWholeParagraphs', $flags)
+    $ReadEquation = $addin.GetType('CorrectEqn.Commands.LatexEditorCommand').GetMethod('ReadEquation', $flags)
+    $InsertFromEditor = $addin.GetType('CorrectEqn.Conversion.LatexSelectionConverter').GetMethod('InsertFromEditor', $flags)
+    foreach ($name in $Case) {
+        Write-Output "== $name"
+        $script:failures = @()
+        $doc = $script:HarnessWord.Documents.Add()
+        try { & $cases[$name] }
+        catch { $script:failures += "HARNESS ERROR: $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))" }
+        finally { $doc.Close([ref]0) }
+        foreach ($failure in $script:failures) { Write-Output "  FAIL: $failure" }
+        if ($script:failures) { $failedCases += $name }
+    }
+}
+finally { Stop-ConversionHarness }
+Write-Output "== $($Case.Count) cases, $($failedCases.Count) failed$(if ($failedCases) { ': ' + ($failedCases -join ', ') })"
+if ($failedCases) { exit 1 }

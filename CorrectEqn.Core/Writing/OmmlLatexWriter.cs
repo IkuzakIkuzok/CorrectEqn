@@ -165,6 +165,16 @@ public static partial class OmmlLatexWriter
                 node.Remove();
                 continue;
             }
+            // Word omits defaults that determine which bar or group command to write.
+            if (node.Name == M + "bar" && node.Element(M + "barPr") is null)
+                node.AddFirst(E("barPr", Val("pos", "bot")));
+            if (node.Name == M + "barPr" && node.Element(M + "pos") is null)
+                node.AddFirst(Val("pos", "bot"));
+            if (node.Name == M + "groupChrPr")
+            {
+                if (node.Element(M + "vertJc") is null) node.Add(Val("vertJc", "top"));
+                if (node.Element(M + "pos") is null) Child(node, "vertJc").AddBeforeSelf(Val("pos", "bot"));
+            }
             var defaultValue = (node.Parent?.Name.LocalName, node.Name.LocalName) switch
             {
                 ("radPr", "degHide") or ("naryPr", "subHide" or "supHide") => "0",
@@ -198,6 +208,13 @@ public static partial class OmmlLatexWriter
             {
                 run.Remove();
                 continue;
+            }
+            if (run.Element(M + "rPr")?.Element(M + "nor") is null && !run.Ancestors(M + "fName").Any())
+            {
+                text.Value = text.Value
+                    .Replace('-', '\u2212') // MINUS SIGN
+                    .Replace('*', '\u2217') // ASTERISK OPERATOR
+                    .Replace('\'', '\u2032'); // PRIME
             }
             if (first is not null && run.PreviousNode == first
                 && XNode.DeepEquals(first.Element(M + "rPr"), run.Element(M + "rPr"))
@@ -249,9 +266,10 @@ public static partial class OmmlLatexWriter
     {
         "{" or "}" or "#" or "%" or "&" or "_" or "$" => @"\" + value,
         "|" => "|",
-        "−" => "-",
-        "′" => "'",
-        "″" => "''",
+        "\u2212" => "-", // MINUS SIGN
+        "\u2217" => "*", // ASTERISK OPERATOR
+        "\u2032" => "'", // PRIME
+        "\u2033" => "''", // DOUBLE PRIME
         " " => @"\ ",
         "\u2009" => @"\,",
         "\u205f" => @"\:",
@@ -286,7 +304,7 @@ public static partial class OmmlLatexWriter
                 ":" when boxed => ":",
                 "△" when boxed => @"\triangle",
                 "," or ";" => styleContext.Groups.Group(c, thinSpace),
-                "′" when i + 1 < value.Length && value[i + 1] is '′' or '″' => styleContext.Groups.Group("'"),
+                "\u2032" when i + 1 < value.Length && value[i + 1] is '\u2032' or '\u2033' => styleContext.Groups.Group("'"), // PRIME, DOUBLE PRIME
                 _ => Character(c, style is not null || script is not null),
             };
             if (i > 0 && LatexLexer.IsLetter(c[0]) && LatexLexer.IsLetter(value[i - 1])) result.Append(token);
