@@ -652,4 +652,4 @@ text \operatorname{a-b}x | Inline | [\operatorname{a-b}x] | text [] | structure 
 text f^{\prime} | Inline | [f^{\prime}] | text [U+2032->U+0027] | structure [m:ctrlPr 0->1, m:sSupPr 0->1, rFonts 0->3, rPr 0->3] | written from Word [f^{'}] | from converter [f^{'}]
 text f'' | Inline | [f''] | text [] | structure [m:r 2->1, m:t 2->1, rFonts 0->1, rPr 0->1] | written from Word [f''] | from converter [f'']
 text f''' | Inline | [f'''] | text [U+2032->U+0027] | structure [m:r 3->1, m:t 3->1, rFonts 0->1, rPr 0->1] | written from Word [f'''] | from converter [f''']
-== 657 cases: 3 same, 654 differ (0 refused by the writer when read back), 0 failed
+== planned 657, processed 657 (3 same, 654 differ), insertion failed 0, read failed 0, errors 0, refused from Word 0, refused from converter 0, skipped 0
