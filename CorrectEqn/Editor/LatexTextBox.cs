@@ -13,6 +13,9 @@ namespace CorrectEqn.Editor;
 internal sealed class LatexTextBox : RichTextBox
 {
     private const int EM_GETIMECOMPMODE = 0x047A;
+    private const int EM_SETOPTIONS = 0x0400 + 77;
+    private const int ECOOP_AND = 3;
+    private const int ECO_AUTOWORDSELECTION = 1;
     private const int EM_GETLANGOPTIONS = 0x0400 + 121;
     private const int EM_SETLANGOPTIONS = 0x0400 + 120;
     private const int IMF_AUTOFONT = 0x2;
@@ -93,6 +96,8 @@ internal sealed class LatexTextBox : RichTextBox
     protected override void OnHandleCreated(EventArgs e)
     {
         base.OnHandleCreated(e);
+        // WinForms toggles automatic word selection on with ECOOP_XOR when it creates the handle.
+        SendMessage(this.Handle, EM_SETOPTIONS, (IntPtr)ECOOP_AND, (IntPtr)(~ECO_AUTOWORDSELECTION));
         if (this.appearance.CharSet != 0)
         {
             var options = (int)SendMessage(this.Handle, EM_GETLANGOPTIONS, IntPtr.Zero, IntPtr.Zero);

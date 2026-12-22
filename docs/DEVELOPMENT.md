@@ -447,7 +447,10 @@ means updating those paths and the scripts that call it.
   `EditorAppearance` (`editor.json`): the font is set before the handle exists and the colours after, the text colour
   through `EM_SETCHARFORMAT`, never the `ForeColor` property (which loses the font); a font of an East Asian charset is
   created with that charset and `IMF_AUTOFONT` cleared, any other font with `ANSI_CHARSET` and the default language
-  options, so that ASCII stays in the chosen font next to Japanese (see WORD-BEHAVIOR.md). While an IME composition is open
+  options, so that ASCII stays in the chosen font next to Japanese (see WORD-BEHAVIOR.md).
+  The text box clears `ECO_AUTOWORDSELECTION` with `EM_SETOPTIONS` and `ECOOP_AND` after every handle creation and never
+  uses `RichTextBox.AutoWordSelection`: WinForms changes the option with `ECOOP_XOR`, which toggles it, and turns it on
+  when it creates the handle. While an IME composition is open
   (`WM_IME_STARTCOMPOSITION` outside Word, `EM_GETIMECOMPMODE` other than `ICM_NOTOPEN` inside Word, where the IME uses
   TSF), nothing reads its text, selection or formatting: outside Word such a read commits the composition, inside Word
   it raises `TextChanged`. Work done while the user types (the live check, and any later highlighting) waits until the
