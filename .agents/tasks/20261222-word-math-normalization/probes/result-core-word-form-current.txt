@@ -1,0 +1,28 @@
+Inline [a-b] converter [a-b] | Word form NOT WRITABLE (U+002D in m:t)
+Inline [-1] converter [-1] | Word form NOT WRITABLE (U+002D in m:t)
+Inline [x^{-1}] converter [x^{-1}] | Word form NOT WRITABLE (U+002D in m:t)
+Inline [a*b] converter [a\ast b] | Word form NOT WRITABLE (U+002A in m:t)
+Inline [a\ast b] converter [a\ast b] | Word form NOT WRITABLE (U+002A in m:t)
+Inline [f'] converter [f'] | Word form NOT WRITABLE (U+0027 in m:t)
+Inline [f'''] converter [f'''] | Word form NOT WRITABLE (U+0027 in m:t)
+Inline [f^{\prime}] converter [f^{'}] | Word form NOT WRITABLE (U+0027 in m:t)
+Inline [\mathrm{a-b}] converter [\mathrm{a-b}] | Word form NOT WRITABLE (U+002D in m:t)
+Inline [\text{e-mail}] converter [\text{e-mail}] | Word form [\text{e-mail}]
+Inline [\text{a*b}] converter [\text{a*b}] | Word form [\text{a*b}]
+Inline [\text{it's}] converter [\text{it's}] | Word form [\text{it's}]
+Inline [\operatorname{a-b}x] converter [\operatorname{a-b}x] | Word form [\operatorname{a-b}x]
+Inline [a\xrightarrow{f}b] converter [a\xrightarrow{f}b] | Word form NOT WRITABLE (m:vertJc)
+Inline [a\xleftarrow{f}b] converter [a\xleftarrow{f}b] | Word form NOT WRITABLE (m:vertJc)
+Inline [\underline{x}] converter [\underline{x}] | Word form NOT WRITABLE (m:e)
+Inline [\overline{x}] converter [\overline{x}] | Word form [\overline{x}]
+Display [\underline{\underline{x}_2}_2] converter [\underline{\underline{x}_{2}}_{2}] | Word form NOT WRITABLE (m:e)
+Inline [\overrightarrow{ab}] converter [\overrightarrow{ab}] | Word form [\overrightarrow{ab}]
+Inline [\underrightarrow{ab}] converter [\underrightarrow{ab}] | Word form NOT WRITABLE (m:groupChr)
+Inline [\overbrace{a+b}^{n}] converter [\overbrace{a+b}^{n}] | Word form [\overbrace{a+b}^{n}]
+Inline [\underbrace{a+b}_{n}] converter [\underbrace{a+b}_{n}] | Word form NOT WRITABLE (m:groupChrPr)
+Display [x^{-1}+a*b+f'] converter [x^{-1}+a\ast b+f'] | Word form NOT WRITABLE (U+002D in m:t)
+Inline [x^{-1}+a*b+f'] converter [x^{-1}+a\ast b+f'] | Word form NOT WRITABLE (U+002D in m:t)
+Display [\sum_{i}(-1)^i a_i] converter [\sum_{i}(-1)^{i}a_{i}] | Word form NOT WRITABLE (U+002D in m:t)
+Display [a-b] converter [a-b] | Word form NOT WRITABLE (U+002D in m:t)
+Inline [a^b] converter [a^{b}] | Word form [a^{b}]
+Inline [a~b] converter [a\nobreakspace b] | Word form [a\nobreakspace b]

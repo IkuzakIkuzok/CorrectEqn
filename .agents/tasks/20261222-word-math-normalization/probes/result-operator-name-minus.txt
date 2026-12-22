@@ -1,0 +1,1 @@
+﻿fName text [a-b] written [\operatorname{a-b}x]; with U+2212 in the name: [\operatorname{a<U+2212>b}x]

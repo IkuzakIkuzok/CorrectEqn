@@ -1,0 +1,2 @@
+﻿build-up | type 0 | m:t [a U+002D b U+002A] [c] [U+0027] | refusal [] | text [a-b*c^{'}] | replaced True, messages [], m:oMath kept False
+typed | type 0 | m:t [a U+002D b U+002A] [c] [U+0027] | refusal [] | text [a-b*c^{'}] | replaced True, messages [], m:oMath kept False
