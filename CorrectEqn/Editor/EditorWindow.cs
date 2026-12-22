@@ -1,7 +1,6 @@
 #nullable enable
 using CorrectEqn.Conversion;
 using CorrectEqn.Core;
-using CorrectEqn.Core.Latex;
 using CorrectEqn.Diagnostics;
 using CorrectEqn.UI;
 using System;
@@ -18,17 +17,17 @@ internal sealed class EditorWindow : Form
     private readonly LatexTextBox input;
     private readonly Label status;
     private readonly Timer checkTimer = new() { Interval = 300 };
-    private readonly (bool Covers, LatexMacros Macros)? checkInputs;
+    private readonly EditorConditions conditions;
     private readonly string? initialText;
     private string? appearanceNotice;
     private int revision;
     private bool checking;
     private volatile bool closed;
 
-    internal EditorWindow(Word.Application application, EditorAppearance appearance, (bool Covers, LatexMacros Macros)? checkInputs, string? initialText)
+    internal EditorWindow(Word.Application application, EditorAppearance appearance, EditorConditions conditions, string? initialText)
     {
         this.application = application;
-        this.checkInputs = checkInputs;
+        this.conditions = conditions;
         this.initialText = initialText;
         this.Text = initialText is null ? UiStrings.Current.EditorWindowTitle : UiStrings.Current.EditorEditTitle;
         this.Icon = AppIcon.Icon;
@@ -51,13 +50,8 @@ internal sealed class EditorWindow : Form
             AutoEllipsis = true,
             UseMnemonic = false,
         };
-        if (checkInputs is null)
-            this.status.Text = UiStrings.Current.EditorCheckUnavailable;
-        else
-        {
-            this.input.TextChanged += (_, _) => ScheduleCheck();
-            this.checkTimer.Tick += (_, _) => StartCheck();
-        }
+        this.input.TextChanged += (_, _) => ScheduleCheck();
+        this.checkTimer.Tick += (_, _) => StartCheck();
         var insert = new Button
         {
             Text = initialText is null ? UiStrings.Current.EditorInsertButton : UiStrings.Current.EditorReplaceButton,
@@ -107,7 +101,7 @@ internal sealed class EditorWindow : Form
     {
         this.input.TextChanged -= DismissNotice;
         this.appearanceNotice = null;
-        this.status.Text = this.checkInputs is null ? UiStrings.Current.EditorCheckUnavailable : "";
+        this.status.Text = "";
     }
 
     private void ScheduleCheck()
@@ -121,7 +115,7 @@ internal sealed class EditorWindow : Form
     private void StartCheck()
     {
         this.checkTimer.Stop();
-        if (this.closed || this.checking || this.checkInputs is not { } inputs) return;
+        if (this.closed || this.checking) return;
         if (this.input.IsComposing)
         {
             // Word sends no notification when composition ends.
@@ -142,7 +136,7 @@ internal sealed class EditorWindow : Form
             Exception? failure = null;
             try
             {
-                reading = EquationSource.Read(text, () => inputs.Covers, inputs.Macros);
+                reading = EquationSource.Read(text, () => this.conditions.CoversWholeParagraphs, this.conditions.Macros);
             }
             catch (Exception exception)
             {
@@ -238,7 +232,7 @@ internal sealed class EditorWindow : Form
                 var message = this.initialText is null ? UiStrings.Current.EditorEmpty : UiStrings.Current.EditorEmptyReplacement;
                 Messages.Show(this, message, Messages.Caption, MessageBoxIcon.Error);
             }
-            else if (LatexSelectionConverter.InsertFromEditor(this.application, text, this.initialText is not null))
+            else if (LatexSelectionConverter.InsertFromEditor(this.application, text, this.initialText is not null, this.conditions))
             {
                 this.DialogResult = DialogResult.OK;
                 return;

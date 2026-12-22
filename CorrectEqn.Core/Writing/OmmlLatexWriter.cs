@@ -20,9 +20,12 @@ public sealed class OmmlNotWritableException : Exception
 
 public static partial class OmmlLatexWriter
 {
-    public static string Write(XElement oMath, MathMode mode)
+    public static string Write(XElement oMath, MathMode mode) => Write(oMath, mode, LatexMacros.Empty);
+
+    public static string Write(XElement oMath, MathMode mode, LatexMacros macros)
     {
         ArgumentNullException.ThrowIfNull(oMath);
+        ArgumentNullException.ThrowIfNull(macros);
         if (oMath.Name != M + "oMath") throw Unsupported(oMath);
         var math = Normalize(oMath, mode);
         var groups = new Grouping();
@@ -40,7 +43,7 @@ public static partial class OmmlLatexWriter
         {
             try
             {
-                var paragraph = OmmlConverter.Convert(new LatexInput(text, mode));
+                var paragraph = OmmlConverter.Convert(new LatexInput(text, mode), macros);
                 var actual = Normalize(paragraph.Descendants(M + "oMath").First(), mode);
                 if (XNode.DeepEquals(math, actual)) return true;
                 if (required) throw Unsupported(Difference(math, actual));
