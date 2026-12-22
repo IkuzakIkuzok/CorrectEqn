@@ -143,8 +143,9 @@ $cases = [ordered]@{
         $before = Get-Snapshot $doc
         $count = $doc.Revisions.Count
         Convert-PageReference $doc -Track
-        Test-Equal $doc.Revisions.Count ($count + 1) 'revision count'
-        Test-Equal $doc.Revisions.Item($count + 1).Type 1 'insertion revision'
+        Test-Equal $doc.Revisions.Count ($count + 2) 'revision count'
+        $added = @(foreach ($revision in $doc.Revisions) { "$($revision.Type) [$($revision.Range.Text)]" }) | Select-Object -Skip $count
+        Test-Equal ($added -join ', ') '1 [2], 2 [\pageref{eq:a}]' 'added revisions (insertion, deletion)'
         $null = $doc.Undo(1)
         Test-Equal (Get-Snapshot $doc) $before 'after one undo with tracking'
     }
