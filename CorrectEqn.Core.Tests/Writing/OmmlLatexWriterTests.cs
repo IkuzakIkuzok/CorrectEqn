@@ -301,6 +301,96 @@ public sealed class OmmlLatexWriterTests
     [InlineData(@"\int x")]
     public void WordProbe(string source) => BothModes(source);
 
+    // Reproduce the changes WordOpenXML makes to the converter's math runs and properties.
+    private static XElement WordForm(XElement equation)
+    {
+        var math = new XElement(equation);
+        foreach (var text in math.Descendants(M + "r").Elements(M + "t"))
+        {
+            if (text.Parent!.Element(M + "rPr")?.Element(M + "nor") is not null || text.Ancestors(M + "fName").Any())
+                continue;
+            text.Value = text.Value
+                .Replace('\u2212', '-') // MINUS SIGN
+                .Replace('\u2217', '*') // ASTERISK OPERATOR
+                .Replace('\u2032', '\''); // PRIME
+        }
+        foreach (var (parent, property, value) in new[]
+        {
+            ("barPr", "pos", "bot"), ("groupChrPr", "pos", "bot"), ("groupChrPr", "vertJc", "top"),
+        })
+            math.Descendants(M + parent).Elements(M + property).Where(p => (string?)p.Attribute(M + "val") == value).Remove();
+        return math;
+    }
+
+    [Theory]
+    [InlineData(MathMode.Inline, "a-b")]
+    [InlineData(MathMode.Inline, "-1")]
+    [InlineData(MathMode.Inline, "x^{-1}")]
+    [InlineData(MathMode.Inline, "f'")]
+    [InlineData(MathMode.Inline, "f'''")]
+    [InlineData(MathMode.Inline, @"f^{\prime}", "f^{'}")]
+    [InlineData(MathMode.Inline, @"\mathrm{a-b}")]
+    [InlineData(MathMode.Inline, "x^{-1}+a*b+f'")]
+    [InlineData(MathMode.Display, "a-b")]
+    [InlineData(MathMode.Display, "x^{-1}+a*b+f'")]
+    [InlineData(MathMode.Display, @"\sum_{i}(-1)^i a_i", @"\sum_{i}(-1)^{i}a_{i}")]
+    [InlineData(MathMode.Inline, "a*b")]
+    [InlineData(MathMode.Inline, @"a\ast b", "a*b")]
+    [InlineData(MathMode.Inline, @"a\xrightarrow{f}b")]
+    [InlineData(MathMode.Inline, @"a\xleftarrow{f}b")]
+    [InlineData(MathMode.Inline, @"\underline{x}")]
+    [InlineData(MathMode.Inline, @"\overline{x}")]
+    [InlineData(MathMode.Inline, @"\overrightarrow{ab}")]
+    [InlineData(MathMode.Inline, @"\underrightarrow{ab}")]
+    [InlineData(MathMode.Inline, @"\overbrace{a+b}^{n}")]
+    [InlineData(MathMode.Inline, @"\underbrace{a+b}_{n}")]
+    [InlineData(MathMode.Display, @"\underline{\underline{x}_2}_2", @"\underline{\underline{x}_{2}}_{2}")]
+    [InlineData(MathMode.Inline, @"\text{e-mail}")]
+    [InlineData(MathMode.Inline, @"\text{a*b}")]
+    [InlineData(MathMode.Inline, @"\text{it's}")]
+    [InlineData(MathMode.Inline, @"\operatorname{a-b}x")]
+    public void WordAndConverterFormsHaveSameSpelling(MathMode mode, string source, string? expected = null)
+    {
+        var equation = Convert(source, mode);
+        var word = WordForm(equation);
+        Assert.Equal(expected ?? source, OmmlLatexWriter.Write(word, mode));
+        Assert.Equal(expected ?? source, OmmlLatexWriter.Write(equation, mode));
+    }
+
+    [Theory]
+    [InlineData(@"\underline{x}")]
+    [InlineData(@"\overline{x}")]
+    public void MissingBarPropertiesMeanUnderline(string source)
+    {
+        var equation = Convert(source, MathMode.Inline);
+        equation.Descendants(M + "barPr").Remove();
+        Assert.Equal(@"\underline{x}", OmmlLatexWriter.Write(equation, MathMode.Inline));
+    }
+
+    [Fact]
+    public void OperatorNamePreservesMinusSign()
+    {
+        var equation = Convert(@"\operatorname{a-b}x", MathMode.Inline);
+        var name = equation.Descendants(M + "fName").Descendants(M + "t").Single();
+        name.Value = name.Value.Replace('-', '\u2212'); // MINUS SIGN
+        Assert.Equal("\\operatorname{a\u2212b}x", OmmlLatexWriter.Write(equation, MathMode.Inline)); // MINUS SIGN
+    }
+
+    [Theory]
+    [InlineData("a~b", "U+007E in m:t", @"\text{a~b}")]
+    [InlineData("a^b", "U+005E in m:t", @"\text{a^b}")]
+    public void UnsupportedMathCharactersRemainLiteralInText(string value, string construct, string expected)
+    {
+        var math = Convert("x", MathMode.Inline);
+        math.Descendants(M + "t").Single().Value = value;
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Inline));
+        Assert.Equal(construct, error.Construct);
+
+        var text = Convert(@"\text{x}", MathMode.Inline);
+        text.Descendants(M + "t").Single().Value = value;
+        Assert.Equal(expected, OmmlLatexWriter.Write(text, MathMode.Inline));
+    }
+
     private static void BothModes(string source)
     {
         RoundTrip(source, MathMode.Inline);
