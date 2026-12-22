@@ -19,7 +19,7 @@ can open and edit it later with Word's own equation editor.
 - Write LaTeX in the **LaTeX Editor**, with brace and environment completion, indentation keys and live error display.
 - Edit an existing equation as LaTeX in the editor and replace it.
 - Number equations automatically or with `\tag`, label them with `\label`, and insert references with `\ref` /
-  `\eqref`; the **Labels** window lists the labels.
+  `\eqref` / `\pageref`; the **Labels** window lists the labels.
 - Define your own macros in a file that every conversion reads.
 - Convert LaTeX that Word cannot reproduce exactly by approximation, after listing what changes.
 - Record conversions as tracked changes when Track Changes is on.

@@ -154,6 +154,7 @@ function Get-RenamedSnapshot([string]$snapshot, [string]$old, [string]$new) {
 }
 
 function Get-ReferenceCode([string]$name) { " REF $name \h \* CHARFORMAT " }
+function Get-PageReferenceCode([string]$name) { ' PAGEREF ' + $name + ' \h \* CHARFORMAT ' }
 
 function Update-AllFields($doc) { foreach ($story in (Get-Stories $doc)) { $null = $story.Fields.Update() } }
 
@@ -266,6 +267,18 @@ function New-ReferenceDocument([scriptblock]$beforeReference = {}, [scriptblock]
     return $doc
 }
 
+function New-PageReferenceDocument {
+    $doc = New-ReferenceDocument
+    $doc.Paragraphs.Item(3).Range.InsertBefore('see \pageref{eq:a} and ')
+    Convert-Text $doc.Paragraphs.Item(3).Range '\pageref{eq:a}'
+    $fields = $doc.Paragraphs.Item(3).Range.Fields
+    if ($fields.Count -ne 1 -or $fields.Item(1).Type -ne 37 -or
+        $fields.Item(1).Code.Text -cne (Get-PageReferenceCode $oldName) -or $fields.Item(1).Result.Text -ne '1') {
+        throw 'Setup: expected one PAGEREF field to eq:a showing 1.'
+    }
+    return $doc
+}
+
 # Spec 20261220-anchor-label-rows A10: a document with eq:a as paragraph 2 and \eqref{eq:a} in paragraph 3, both
 # converted, then a text box reading "box" anchored in the equation's paragraph (issue #6).
 function New-AnchorDocument {
@@ -327,6 +340,21 @@ $cases = [ordered]@{
         Test-Equal (@((Get-Rows $doc.Paragraphs.Item(1).Range) | ForEach-Object { $_.Label }) -join ',') 'eq:c' 'labels of the first equation'
         Update-AllFields $doc
         Test-Snapshot (Get-Snapshot $doc) $expected 'after updating every field'
+        return $doc
+    }
+    # Spec 20261223-pageref P8: the two references keep their field types and results.
+    PageReference = {
+        $doc = New-PageReferenceDocument
+        Show-Setup $doc
+        $before = Get-Snapshot $doc
+        $expected = (Get-RenamedSnapshot $before $oldName $newName).Replace((Get-PageReferenceCode $oldName), (Get-PageReferenceCode $newName))
+        $row = Get-RowWithLabel $doc.Paragraphs.Item(1).Range 'eq:a'
+        Test-Equal (Rename-Label $row 'eq:c') $null 'RenameLabel result'
+        Test-Equal $doc.Bookmarks.Exists($oldName) $false "bookmark $oldName exists"
+        Test-Equal (Get-Fields $doc (Get-ReferenceCode $newName)).Count 1 'renamed REF fields'
+        Test-Equal ((Get-Snapshot $doc) -ceq $expected) $true 'exact snapshot after the rename'
+        Update-AllFields $doc
+        Test-Equal ((Get-Snapshot $doc) -ceq $expected) $true 'exact snapshot after updating every field'
         return $doc
     }
     # A3: one undo restores the document.
@@ -394,6 +422,13 @@ $cases = [ordered]@{
                     $doc.TrackRevisions = $true
                     (Get-FieldRange (Get-Fields $doc (Get-ReferenceCode $oldName))[0]).Bold = $true
                 } }
+            pagebold = {
+                $doc = New-PageReferenceDocument
+                $doc.TrackRevisions = $true
+                (Get-FieldRange $doc.Paragraphs.Item(3).Range.Fields.Item(1)).Bold = $true
+                $doc.TrackRevisions = $false
+                $doc
+            }
             equation = { New-ReferenceDocument -TrackEquation }
             footnote = {
                 $doc = New-Document @($labelA, 'other words', 'end')

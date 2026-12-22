@@ -92,7 +92,7 @@ of the LaTeX reference (`docs/LATEX-REFERENCE.md`, `docs/LATEX-REFERENCE.ja.md`)
 - C6: English and Japanese sections name the same commands and list the same substitutions.
 
 Name a command in Supported if it works somewhere in math; it may also be named in Not supported to describe places
-where it does not work. If it works only outside math, name it in Not supported, as with `\ref` / `\eqref`.
+where it does not work. If it works only outside math, name it in Not supported, as with `\ref` / `\eqref` / `\pageref`.
 
 Test Explorer in Visual Studio can show fewer tests than `dotnet test` runs. A theory whose data cannot survive
 discovery intact, such as strings with unpaired surrogates, uses `[MemberData(..., DisableDiscoveryEnumeration = true)]`
@@ -169,6 +169,7 @@ powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-StoryConversions
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-TrackedRevisions.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-LabelAddition.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-LabelRename.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PageReferences.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-SidesetDialog.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-CaretShapeAnchors.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PasteLatex.ps1 -Configuration Release
@@ -401,6 +402,7 @@ means updating those paths and the scripts that call it.
 | `tools/word-checks/Test-TrackedRevisions.ps1` | Checks conversions with tracked changes across markup views (see Story conversion checks) |
 | `tools/word-checks/Test-LabelAddition.ps1` | Checks adding labels from the Labels window (see Story conversion checks) |
 | `tools/word-checks/Test-LabelRename.ps1` | Checks renaming labels from the Labels window (see Story conversion checks) |
+| `tools/word-checks/Test-PageReferences.ps1` | Checks page references to labeled equations (see Story conversion checks) |
 | `tools/word-checks/Test-SidesetDialog.ps1` | Checks the sideset approximation dialog (see Story conversion checks) |
 | `tools/word-checks/Test-PasteLatex.ps1` | Checks pasting LaTeX at the cursor or over a selection (see Story conversion checks) |
 | `tools/word-checks/Test-CaretShapeAnchors.ps1` | Checks conversions next to text box anchors (see Story conversion checks) |
@@ -432,8 +434,9 @@ means updating those paths and the scripts that call it.
 - The add-in writes nothing to the document except the converted equation, reference fields, label bookmarks
   added or renamed from the Labels window, the codes of CorrectEqn reference fields rewritten by a rename,
   and updated results of CorrectEqn's own fields. It updates only main-text
-  `wdFieldSequence` fields with code exactly ` SEQ Equation \* ARABIC ` inside math zones, then `wdFieldRef` fields in every story (each `StoryRanges` entry
-  and its `NextStoryRange` chain) with code exactly ` REF <name> \h \* CHARFORMAT ` whose name
+  `wdFieldSequence` fields with code exactly ` SEQ Equation \* ARABIC ` inside math zones, then `wdFieldRef` fields with code exactly
+  ` REF <name> \h \* CHARFORMAT ` and `wdFieldPageRef` fields with code exactly
+  ` PAGEREF <name> \h \* CHARFORMAT ` in every story (each `StoryRanges` entry and its `NextStoryRange` chain) whose name
   `EquationLabels.LabelOf` recognizes. Caption fields outside math and all other fields are left unchanged.
 - Conversion positions, inserted ranges, rollback selections, story lengths and paragraph counts must come from
   the converted range's own story (`Duplicate` + `SetRange`, `Expand(wdStory)`), never from document-level ranges

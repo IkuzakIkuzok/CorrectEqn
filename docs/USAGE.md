@@ -50,7 +50,7 @@ paragraphs). The paragraph's style and formatting are kept.
 To insert LaTeX written elsewhere, copy it and press **Insert → LaTeX → Paste LaTeX**. The LaTeX on the clipboard
 is converted and inserted at the cursor, or replaces the selected text. It is read as plain text, and the
 clipboard is left as it is. Everything that can be converted from a selection can be pasted, including
-`\ref{…}` / `\eqref{…}`, where conversion is possible, with the same rules for inline and display equations
+`\ref{…}` / `\eqref{…}` / `\pageref{…}`, where conversion is possible, with the same rules for inline and display equations
 ([Inline and display equations](#inline-and-display-equations)): a display equation needs the cursor in an empty paragraph or the whole paragraph selected. The cursor
 cannot be inside an equation or a field. A paste is one undo step, and with Track Changes on the equation is
 recorded as an insertion.
@@ -136,11 +136,13 @@ the comment's range: discard the draft comment, edit the equation, then add the 
 
 ## References and labels
 
-Put `\label{eq:energy}` in a numbered equation row, then select `\ref{eq:energy}` or
-`\eqref{eq:energy}` written outside math (or place the caret inside it) and press **Convert**.
-These become a Word REF field showing `1` or `(1)`. References can be converted wherever equations can. Convert the labeled equation first:
-undefined references and labels already used in the document are refused without changes.
-Labels in inline or unnumbered rows are ignored; empty labels are errors. References inside math are not supported.
+Put `\label{eq:energy}` in a numbered equation row, then select `\ref{eq:energy}`, `\eqref{eq:energy}` or
+`\pageref{eq:energy}` written outside math (or place the caret inside it) and press **Convert**.
+These become a Word REF field showing `1` or `(1)`, or a PAGEREF field showing the number of the page the
+equation is on, such as `3`. References can be converted wherever equations can. Convert the labeled equation
+first: undefined references and labels already used in the document are refused without changes.
+Labels in inline or unnumbered rows are ignored; empty labels are errors. References inside math are not
+supported. After editing, update the fields in Word as needed (select all, then F9) to refresh the page numbers.
 
 Place the cursor in a converted equation, or select several equations, and press **Insert → LaTeX → Labels**
 to see each numbered row and its decoded label, such as `(2)  eq:energy`, in document order.

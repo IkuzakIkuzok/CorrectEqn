@@ -32,7 +32,7 @@ internal static class EquationFields
     {
         foreach (var story in Stories(document))
             foreach (Word.Field field in story.Fields)
-                if (field.Type == Word.WdFieldType.wdFieldRef && ReferenceLabel(field.Code.Text) is { } label)
+                if (ReferenceLabel(field) is { } label)
                     yield return (field, label);
     }
 
@@ -47,16 +47,26 @@ internal static class EquationFields
         field.Type == Word.WdFieldType.wdFieldSequence && field.Code.Text == EquationFieldCodes.Sequence;
 
     private const string ReferenceCodeStart = " REF ";
+    private const string PageReferenceCodeStart = " PAGEREF ";
     private const string ReferenceCodeEnd = @" \h \* CHARFORMAT ";
 
-    internal static string ReferenceCode(string bookmarkName) => ReferenceCodeStart + bookmarkName + ReferenceCodeEnd;
+    internal static string ReferenceCode(string bookmarkName, bool page) =>
+        (page ? PageReferenceCodeStart : ReferenceCodeStart) + bookmarkName + ReferenceCodeEnd;
 
-    private static string ReferenceLabel(string code)
+    private static string ReferenceLabel(Word.Field field)
     {
-        if (code.Length <= ReferenceCodeStart.Length + ReferenceCodeEnd.Length
-            || !code.StartsWith(ReferenceCodeStart, StringComparison.Ordinal)
+        var prefix = field.Type switch
+        {
+            Word.WdFieldType.wdFieldRef => ReferenceCodeStart,
+            Word.WdFieldType.wdFieldPageRef => PageReferenceCodeStart,
+            _ => null,
+        };
+        if (prefix is null) return null;
+        var code = field.Code.Text;
+        if (code is null || code.Length <= prefix.Length + ReferenceCodeEnd.Length
+            || !code.StartsWith(prefix, StringComparison.Ordinal)
             || !code.EndsWith(ReferenceCodeEnd, StringComparison.Ordinal)) return null;
-        var name = code.Substring(ReferenceCodeStart.Length, code.Length - ReferenceCodeStart.Length - ReferenceCodeEnd.Length);
+        var name = code.Substring(prefix.Length, code.Length - prefix.Length - ReferenceCodeEnd.Length);
         return EquationLabels.LabelOf(name);
     }
 }

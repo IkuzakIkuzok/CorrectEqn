@@ -150,7 +150,7 @@ These are rejected with an error message (“Unsupported command: …” or “U
 - **Environments**: `multline` (offered through approximate conversion), `eqnarray`, and any environment not listed above.
 - **Array features**: `\multicolumn`; in the column specification, `@{text}`, `!{…}`, `>{…}`, `<{…}`, and the column
   types `p{…}`, `m{…}`, `b{…}`, `w{…}{…}`. These are errors in both conversion modes.
-- **Commands**: `\mathop`, and any command not listed above. `\ref` and `\eqref` are supported only outside math
+- **Commands**: `\mathop`, and any command not listed above. `\ref`, `\eqref` and `\pageref` are supported only outside math
   (see [References and labels](USAGE.md#references-and-labels) in the user guide), not inside it. `\limits` / `\nolimits` anywhere but after a large operator or a function with limits are rejected as misplaced
   (“This symbol or command is not allowed here.”).
 - **Unsupported AMS symbols and optional `latexsym` names**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`. These are offered through approximate conversion, except the eight negations below. The eight negations `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` require U+0338 COMBINING LONG SOLIDUS OVERLAY, which Word displays as a separate slash instead of an overlay.

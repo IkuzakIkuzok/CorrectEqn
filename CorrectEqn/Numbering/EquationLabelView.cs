@@ -178,18 +178,19 @@ internal static class EquationLabelView
 
         // ReadRows obtained the label from a valid bookmark name.
         EquationLabels.TryGetBookmarkName(row.Label!, out var oldName);
-        var targets = new List<Word.Field>();
+        var targets = new List<(Word.Field Field, bool Page)>();
         var refusal = FindRenameTargets(document, row, oldName!, targets);
         if (refusal is not null) return refusal;
 
-        var code = EquationFields.ReferenceCode(name);
+        var code = EquationFields.ReferenceCode(name, page: false);
+        var pageCode = EquationFields.ReferenceCode(name, page: true);
         var undo = application.UndoRecord;
         undo.StartCustomRecord(strings.RenameUndoEntry);
         try
         {
             bookmarks.Add(name, bookmarks[oldName].Range);
             // The result already shows the right number. Updating the field here is expensive.
-            foreach (var field in targets) field.Code.Text = code;
+            foreach (var (field, page) in targets) field.Code.Text = page ? pageCode : code;
             bookmarks[oldName].Delete();
         }
         finally
@@ -199,19 +200,24 @@ internal static class EquationLabelView
         return null;
     }
 
-    private static string? FindRenameTargets(Word.Document document, NumberedRow row, string oldName, List<Word.Field> targets)
+    private static string? FindRenameTargets(Word.Document document, NumberedRow row, string oldName,
+        List<(Word.Field Field, bool Page)> targets)
     {
         var trackedChanges = false;
         var otherFields = false;
-        var targetCode = EquationFields.ReferenceCode(oldName);
+        var targetCode = EquationFields.ReferenceCode(oldName, page: false);
+        var pageTargetCode = EquationFields.ReferenceCode(oldName, page: true);
         foreach (var story in EquationFields.Stories(document))
         {
             var firstTarget = targets.Count;
             foreach (Word.Field field in story.Fields)
             {
                 var code = field.Code.Text ?? "";
-                if (field.Type == Word.WdFieldType.wdFieldRef && code == targetCode)
-                    targets.Add(field);
+                var type = field.Type;
+                if (type == Word.WdFieldType.wdFieldRef && code == targetCode)
+                    targets.Add((field, false));
+                else if (type == Word.WdFieldType.wdFieldPageRef && code == pageTargetCode)
+                    targets.Add((field, true));
                 else if (EquationFieldCodes.MentionsBookmark(code, oldName))
                     otherFields = true;
             }
@@ -222,7 +228,7 @@ internal static class EquationLabelView
         return otherFields ? string.Format(UiStrings.Current.RenameOtherFields, row.Label, oldName) : null;
     }
 
-    private static bool HasTrackedChanges(Word.Range story, Word.Range equation, List<Word.Field> targets, int firstTarget)
+    private static bool HasTrackedChanges(Word.Range story, Word.Range equation, List<(Word.Field Field, bool Page)> targets, int firstTarget)
     {
         var containsEquation = equation.InStory(story);
         if (!containsEquation && firstTarget == targets.Count) return false;
@@ -241,7 +247,7 @@ internal static class EquationLabelView
         if (containsEquation && Overlaps(equation.Start, equation.End)) return true;
         for (var i = firstTarget; i < targets.Count; i++)
         {
-            var field = targets[i];
+            var field = targets[i].Field;
             if (Overlaps(field.Code.Start - 1, field.Result.End + 1)) return true;
         }
         return false;

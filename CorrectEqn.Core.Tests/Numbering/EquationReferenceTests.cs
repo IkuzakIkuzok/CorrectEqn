@@ -26,6 +26,8 @@ public sealed class EquationReferenceTests
 
     [Theory]
     [InlineData("eq:a", EquationReferenceStyle.Number, @"\ref{eq:a}")]
+    [InlineData("eq:a", EquationReferenceStyle.Page, @"\pageref{eq:a}")]
+    [InlineData("", EquationReferenceStyle.Page, @"\pageref{}")]
     [InlineData("式1", EquationReferenceStyle.Parenthesized, @"\eqref{式1}")]
     [InlineData("", EquationReferenceStyle.Number, @"\ref{}")]
     [InlineData(" a{b}\\c ", EquationReferenceStyle.Parenthesized, @"\eqref{ a{b}\c }")]
@@ -37,7 +39,7 @@ public sealed class EquationReferenceTests
         => Assert.Throws<ArgumentNullException>(() => EquationReference.Format(null!, EquationReferenceStyle.Number));
 
     [Theory]
-    [InlineData(2)]
+    [InlineData(int.MaxValue)]
     [InlineData(-1)]
     public void FormatRejectsUndefinedStyle(int style)
         => Assert.Throws<ArgumentOutOfRangeException>(() => EquationReference.Format("a", (EquationReferenceStyle)style));
@@ -253,6 +255,8 @@ public sealed class EquationReferenceTests
     [InlineData(@"\ref{eq:a}", "eq:a", EquationReferenceStyle.Number)]
     [InlineData(@" \eqref{式1} ", "式1", EquationReferenceStyle.Parenthesized)]
     [InlineData(@"\ref{ a }", " a ", EquationReferenceStyle.Number)]
+    [InlineData(@"\pageref{eq:a}", "eq:a", EquationReferenceStyle.Page)]
+    [InlineData(@" \pageref{ a } ", " a ", EquationReferenceStyle.Page)]
     public void ReadsReference(string text, string label, EquationReferenceStyle style)
     {
         var reference = EquationReference.TryRead(text);
@@ -269,8 +273,24 @@ public sealed class EquationReferenceTests
     [InlineData(@"\refx{a}")]
     [InlineData(@"\ref{a{b}}")]
     [InlineData(@"\eqref{a")]
+    [InlineData(@"\pageref{}")]
+    [InlineData(@"\pageref{a}b")]
+    [InlineData(@"$\pageref{a}$")]
+    [InlineData(@"\pageref a")]
+    [InlineData(@"\pagerefx{a}")]
+    [InlineData(@"\Pageref{a}")]
+    [InlineData(@"\pageref{a{b}}")]
+    [InlineData(@"\pageref{a" + "\uFFFC" + "b}")]
     [InlineData("\\ref{a\ufffcb}")]
     public void RejectsInvalidReference(string text) => Assert.Null(EquationReference.TryRead(text));
+
+    [Fact]
+    public void FindsPageReferenceAtEveryCaretBoundary()
+    {
+        var text = @"see \pageref{eq:a} here";
+        for (var caret = 0; caret <= text.Length; caret++)
+            Assert.Equal(caret is >= 5 and <= 18 ? ((int, int)?)(4, 18) : null, EquationReference.Find(text, caret));
+    }
 
     [Fact]
     public void FindsReferenceAtEveryCaretBoundary()

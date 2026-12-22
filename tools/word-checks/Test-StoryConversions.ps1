@@ -54,6 +54,7 @@ $cases = [ordered]@{
     # A tagged, labeled equation, then a reference to it from the main text.
     Tagged          = @{ Lines = @('intro', '\[ y \tag{A}\label{eq:t} \]', 'next'); Target = '\[ y \tag{A}\label{eq:t} \]'; Expect = 'Display'; MainReference = '\eqref{eq:t}'; MainReferenceShows = '(' + [char]::ConvertFromUtf32(0x1D434) + ')' } # (A) in math italic, as the tag shows
     Reference       = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'First'; Expect = 'Reference' }
+    PageReference   = @{ Lines = @('see \pageref{eq:m} here'); Target = '\pageref{eq:m}'; MainEquation = 'First'; Expect = 'Reference'; Page = $true }
     # Plain main text at the positions the reference has in its own story: shows whether the main text is written to.
     ReferenceAfterText = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'Last'; Expect = 'Reference' }
     # Then a new numbered equation before eq:m in the main text: the story's reference must follow to (2).
@@ -381,10 +382,20 @@ try {
                                 $here = $container.Duplicate
                                 if (-not $here.Find.Execute(' here')) { $failures += 'text after the reference missing' }
                                 elseif ($caret -ne $here.Start) { $failures += "caret $caret, expected $($here.Start) (right after the reference)" }
-                                if (-not $container.Text.Contains('see (1) here')) { $failures += 'reference does not show (1)' }
+                                $shown = if ($spec.Page) { '1' } else { '(1)' }
+                                if (-not $container.Text.Contains("see $shown here")) { $failures += "reference does not show $shown" }
                             }
-                            $references = @($container.Fields | Where-Object { $_.Type -eq 3 }).Count # wdFieldRef
-                            if ($references -ne 1) { $failures += "REF fields: $references, expected 1" }
+                            if ($spec.Page) {
+                                $pages = @($container.Fields | Where-Object { $_.Type -eq 37 }) # wdFieldPageRef
+                                if ($pages.Count -ne 1) { $failures += "PAGEREF fields: $($pages.Count), expected 1" }
+                                elseif ($pages[0].Code.Text -cne ' PAGEREF CEq_eq_cm \h \* CHARFORMAT ' -or $pages[0].Result.Text -cne '1') {
+                                    $failures += "unexpected PAGEREF [$($pages[0].Code.Text)] showing [$($pages[0].Result.Text)]"
+                                }
+                            }
+                            else {
+                                $references = @($container.Fields | Where-Object { $_.Type -eq 3 }).Count # wdFieldRef
+                                if ($references -ne 1) { $failures += "REF fields: $references, expected 1" }
+                            }
                         }
                     }
                 }

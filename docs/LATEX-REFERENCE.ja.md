@@ -150,7 +150,7 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 
 - **環境**: `multline`（近似変換で変換できます）、`eqnarray`、および上の表にない環境
 - **`array` の機能**: `\multicolumn`、列指定の `@{text}`、`!{…}`、`>{…}`、`<{…}`、列型 `p{…}`、`m{…}`、`b{…}`、`w{…}{…}`。どちらの変換でもエラーになります。
-- **コマンド**: `\mathop`、および上の表にないコマンド。`\ref` と `\eqref` は数式の外でのみ使え（ユーザーガイドの[参照とラベル](USAGE.ja.md#参照とラベル)を参照）、数式の中では使えません。
+- **コマンド**: `\mathop`、および上の表にないコマンド。`\ref`、`\eqref`、`\pageref` は数式の外でのみ使え（ユーザーガイドの[参照とラベル](USAGE.ja.md#参照とラベル)を参照）、数式の中では使えません。
   `\limits` / `\nolimits` を大型演算子・極限型の関数以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
 - **未対応の AMS 記号と `latexsym` パッケージの記号名**: `\varpropto \smallsmile \smallfrown \shortmid \shortparallel \nshortmid \nshortparallel \thicksim \thickapprox \varsubsetneq \varsupsetneq \varsubsetneqq \varsupsetneqq \lvertneqq \gvertneqq \smallsetminus \nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq \lhd \unlhd \rhd \unrhd`。次の 8 個の否定形を除き、近似変換で置き換えを提案します。
   8 個の否定形 `\nleqslant \ngeqslant \npreceq \nsucceq \nleqq \ngeqq \nsubseteqq \nsupseteqq` には U+0338 COMBINING LONG SOLIDUS OVERLAY が必要ですが、Word はこれを重ねずに別の斜線として表示します。

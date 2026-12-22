@@ -178,8 +178,9 @@ internal sealed class InsertionState
         var placeholderStart = range.Start + (parenthesized ? 1 : 0);
         range.Text = parenthesized ? "(X)" : "X";
         var placeholder = StoryRange(placeholderStart, placeholderStart + 1);
-        // Word adds the spaces around the code, giving exactly EquationFields.ReferenceCode(name).
-        var field = placeholder.Fields.Add(placeholder, Word.WdFieldType.wdFieldEmpty, EquationFields.ReferenceCode(name).Trim(), false);
+        // Word adds the spaces around the code.
+        var code = EquationFields.ReferenceCode(name, style == EquationReferenceStyle.Page);
+        var field = placeholder.Fields.Add(placeholder, Word.WdFieldType.wdFieldEmpty, code.Trim(), false);
         field.Update();
         DebugLog.Write(() => $"InsertReference: code {field.Code.Start}-{field.Code.End}, result {field.Result.Start}-{field.Result.End}");
         // Right after the field end mark (and the closing parenthesis), typed text is outside the field.

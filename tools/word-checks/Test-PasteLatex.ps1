@@ -36,6 +36,7 @@ $cases = [ordered]@{
     A14 = @{ At = 'ab |cd'; Text = '$\foo$'; Error = 'Unsupported command: \foo / ' + $marker + '\foo' }
     A15 = @{ At = 'ab |cd'; Text = '$a\shortmid b$'; Error = 'Unsupported command: \shortmid / a' + $marker + '\shortmid b' }
     A16 = @{ At = $middle; Text = $numbered; Display = 1 }
+    PageReference = @{ At = $middle; Text = $numbered; Display = 1 }
     A17 = @{ At = 'see | here'; Text = '\eqref{eq:none}'; Error = 'Label not found: eq:none' }
     A18 = @{ Text = '\[ y \tag{B}\label{eq:p} \]'; Error = 'Label already used: eq:p' }
     A19 = @{ Text = '$$y$$'; Display = 1; Compare = 1 }
@@ -281,6 +282,45 @@ function Check-Reference($doc) {
     Check-Equal $doc.Content.Text $before 'reference undo'
 }
 
+function Get-Snapshot($doc) {
+    $parts = @()
+    foreach ($first in $doc.StoryRanges) {
+        for ($story = $first; $null -ne $story; $story = $story.NextStoryRange) {
+            $parts += "story $($story.StoryType) [$(Format-StoryText $story.Text)]"
+            foreach ($revision in $story.Revisions) { $parts += "  revision $($revision.Type) [$(Format-StoryText $revision.Range.Text)]" }
+            foreach ($field in $story.Fields) { $parts += "  field $($field.Type) [$($field.Code.Text)]=[$(Format-StoryText $field.Result.Text)]" }
+        }
+    }
+    $bookmarks = foreach ($bookmark in $doc.Bookmarks) {
+        "bookmark $($bookmark.Name) $($bookmark.Range.StoryType) $($bookmark.Range.Start)-$($bookmark.Range.End)"
+    }
+    return ($parts + @($bookmarks | Sort-Object)) -join "`n"
+}
+
+# Spec 20261223-pageref P12: paste in body text after the labeled equation.
+function Check-PageReference($doc) {
+    $doc.Range($doc.Content.End - 1, $doc.Content.End - 1).Text = "`rsee  here"
+    $p = $doc.Paragraphs.Last.Range.Start + 4
+    $messages = @(Invoke-Paste $doc.Range($p,$p) '\pageref{eq:p}' | Where-Object { $_ })
+    Check-Equal $script:HarnessPasteResult $true 'page reference paste result'
+    Check-Equal ($messages -join ' | ') '' 'page reference messages'
+    $last = $doc.Paragraphs.Last.Range
+    Check-Equal $last.Text "see 1 here`r" 'page reference text'
+    Check-Equal $last.Fields.Count 1 'page reference fields'
+    $field = $last.Fields.Item(1)
+    Check-Equal $field.Type 37 'page reference type'
+    Check-Equal $field.Code.Text ' PAGEREF CEq_eq_cp \h \* CHARFORMAT ' 'page reference code'
+    Check-Equal $field.Result.Text '1' 'page reference result'
+    Check-Caret $last ($last.End - 6)
+
+    $before = Get-Snapshot $doc
+    $p = $last.End - 1
+    $messages = @(Invoke-Paste $doc.Range($p,$p) '\pageref{eq:none}' | Where-Object { $_ })
+    Check-Equal $script:HarnessPasteResult $false 'undefined page reference paste result'
+    Check-Equal ($messages -join ' | ') 'CorrectEqn: Label not found: eq:none' 'undefined page reference messages'
+    Check-Equal (Get-Snapshot $doc) $before 'document after refused paste'
+}
+
 function Test-PasteCase($id, $variant) {
     $path = $null
     $save = $cases[$id].Save
@@ -306,9 +346,10 @@ function Test-PasteCase($id, $variant) {
         [void]$doc.Undo(1)
         Check-Equal $doc.StoryRanges.Item($type).Text $before.Text 'one undo'
         if ($id -in 'A24','A25') { Check-Equal $doc.Revisions.Count 0 'revisions after undo' }
-        if ($save -or $id -eq 'A16') {
+        if ($save -or $id -in 'A16','PageReference') {
             [void]$doc.Redo(1)
             if ($id -eq 'A16') { Check-Reference $doc }
+            elseif ($id -eq 'PageReference') { Check-PageReference $doc }
             else {
                 $path = [string](Join-Path $env:TEMP "CorrectEqn-$([guid]::NewGuid()).docx")
                 $doc.SaveAs2([ref]$path, [ref]16)

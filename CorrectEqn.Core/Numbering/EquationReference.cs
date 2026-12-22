@@ -7,7 +7,7 @@ using System.Xml.Linq;
 
 namespace CorrectEqn.Core.Numbering;
 
-public enum EquationReferenceStyle { Number, Parenthesized }
+public enum EquationReferenceStyle { Number, Parenthesized, Page }
 
 public sealed class EquationReference
 {
@@ -22,6 +22,7 @@ public sealed class EquationReference
         {
             EquationReferenceStyle.Number => @"\ref{" + label + "}",
             EquationReferenceStyle.Parenthesized => @"\eqref{" + label + "}",
+            EquationReferenceStyle.Page => @"\pageref{" + label + "}",
             _ => throw new ArgumentOutOfRangeException(nameof(style)),
         };
     }
@@ -38,17 +39,19 @@ public sealed class EquationReference
     {
         end = start;
         var tail = text.Substring(start);
-        var length = tail.StartsWith(@"\ref{", StringComparison.Ordinal) ? 5
-            : tail.StartsWith(@"\eqref{", StringComparison.Ordinal) ? 7 : 0;
-        if (length == 0) return null;
+        int length;
+        EquationReferenceStyle style;
+        if (tail.StartsWith(@"\ref{", StringComparison.Ordinal)) (length, style) = (5, EquationReferenceStyle.Number);
+        else if (tail.StartsWith(@"\eqref{", StringComparison.Ordinal)) (length, style) = (7, EquationReferenceStyle.Parenthesized);
+        else if (tail.StartsWith(@"\pageref{", StringComparison.Ordinal)) (length, style) = (9, EquationReferenceStyle.Page);
+        else return null;
         for (var i = start + length; i < text.Length; i++)
         {
             if (text[i] is '{' or LatexMathLocator.Obstacle) return null;
             if (text[i] != '}') continue;
             if (i == start + length) return null;
             end = i + 1;
-            return new EquationReference(text.Substring(start + length, i - start - length),
-                length == 5 ? EquationReferenceStyle.Number : EquationReferenceStyle.Parenthesized);
+            return new EquationReference(text.Substring(start + length, i - start - length), style);
         }
         return null;
     }

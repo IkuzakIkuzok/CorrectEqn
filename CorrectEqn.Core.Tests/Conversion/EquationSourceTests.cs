@@ -1,4 +1,5 @@
 using CorrectEqn.Core.Latex;
+using CorrectEqn.Core.Numbering;
 using System;
 using System.Linq;
 using System.Threading;
@@ -107,6 +108,26 @@ public sealed class EquationSourceTests
         Assert.Equal("eq:a", reading.Reference?.Label);
         Assert.Null(reading.Input);
         Assert.Null(reading.Paragraph);
+    }
+
+    [Fact]
+    public void ReadsPageReferenceOutsideMath()
+    {
+        var reading = Read(@"\pageref{eq:a}");
+        AssertSuccess(reading, EquationReadingKind.Reference);
+        Assert.NotNull(reading.Reference);
+        Assert.Equal("eq:a", reading.Reference.Label);
+        Assert.Equal(EquationReferenceStyle.Page, reading.Reference.Style);
+    }
+
+    [Fact]
+    public void RejectsPageReferenceInsideMath()
+    {
+        var reading = Read(@"$\pageref{a}$");
+        Assert.Equal(EquationReadingKind.Error, reading.Kind);
+        Assert.NotNull(reading.Error);
+        Assert.Equal(LatexErrorKind.UnsupportedCommand, reading.Error.Kind);
+        Assert.Equal(@"\pageref", reading.Error.Detail);
     }
 
     [Fact] // A15
