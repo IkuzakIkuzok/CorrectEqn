@@ -1,0 +1,5 @@
+﻿paste [\lim_{n\to\infty}a_n] into an empty paragraph: messages [], type 0
+paste [$\lim_{n\to\infty}a_n$] into an empty paragraph: messages [], type 0
+paste [$$\lim_{n\to\infty}a_n$$] into an empty paragraph: messages [], type 0
+plain = inline: False; plain = display: True; inline = display: False
+spaces around: conversion messages [], type 1, refusal [], written [\lim_{n\to\infty}a_{n}], replaced True, messages [], m:oMath kept: False, equals the inline paste: False, equals the display paste: True

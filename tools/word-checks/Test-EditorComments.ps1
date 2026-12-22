@@ -76,7 +76,10 @@ function Get-Snapshot($doc) {
 
 # ReadEquation's refusal for the equation (null when the editor would open).
 function Read-Equation($equation) {
-    $arguments = [object[]]@($equation, $null)
+    $equation.Range.Select()
+    $covers = $script:CoversWholeParagraphs.Invoke($null, @($script:HarnessWord.Selection.Range.Duplicate))
+    $script:conditions = $script:conditionsConstructor.Invoke(@($covers, $script:emptyMacros))
+    $arguments = [object[]]@($equation, $script:conditions, $null)
     return $script:ReadEquation.Invoke($null, $arguments)
 }
 
@@ -85,7 +88,7 @@ function Replace-Equation($equation, [string]$latex) {
     $equation.Range.Select()
     $stray = @([CorrectEqnHarness.DialogWatcher]::Take())
     if ($stray) { $script:failures += "messages before the replacement: $($stray -join ' | ')" }
-    $result = $script:InsertFromEditor.Invoke($null, [object[]]@($script:HarnessWord.psobject.BaseObject, $latex, $true))
+    $result = $script:InsertFromEditor.Invoke($null, [object[]]@($script:HarnessWord.psobject.BaseObject, $latex, $true, $script:conditions))
     if (-not [CorrectEqnHarness.DialogWatcher]::WaitForSweep(5000)) { throw 'The dialog watcher did not complete a sweep.' }
     $messages = @([CorrectEqnHarness.DialogWatcher]::Take())
     Test-Equal $result $true 'InsertFromEditor result'
@@ -212,6 +215,9 @@ $failedCases = @()
 Start-ConversionHarness -Configuration $Configuration
 try {
     $addin = [AppDomain]::CurrentDomain.GetAssemblies() | Where-Object { $_.GetName().Name -eq 'CorrectEqn' } | Select-Object -First 1
+    $emptyMacros = [CorrectEqn.Core.Latex.LatexMacros]::Empty
+    $conditionsConstructor = $addin.GetType('CorrectEqn.Conversion.EditorConditions').GetConstructors($flags)[0]
+    $CoversWholeParagraphs = $addin.GetType('CorrectEqn.Conversion.ConversionTarget').GetMethod('CoversWholeParagraphs', $flags)
     $ReadEquation = $addin.GetType('CorrectEqn.Commands.LatexEditorCommand').GetMethod('ReadEquation', $flags)
     $InsertFromEditor = $addin.GetType('CorrectEqn.Conversion.LatexSelectionConverter').GetMethod('InsertFromEditor', $flags)
     if ($null -eq $ReadEquation -or $null -eq $InsertFromEditor) { throw 'ReadEquation or InsertFromEditor not found in the built add-in.' }

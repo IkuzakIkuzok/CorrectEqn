@@ -23,9 +23,6 @@ internal static class LatexEditorCommand
         {
             var original = application.Selection.Range.Duplicate;
             var refusal = ConversionTarget.CheckEditorTarget(original.Duplicate, out var equation);
-            string? initialText = null;
-            if (refusal is null && equation is not null)
-                refusal = ReadEquation(equation, out initialText);
             if (refusal is not null)
             {
                 Messages.ShowError(refusal);
@@ -35,10 +32,21 @@ internal static class LatexEditorCommand
             try
             {
                 equation?.Range.Select();
-                var checkInputs = ReadCheckInputs(application);
+                var conditions = ReadConditions(application);
+                if (conditions is null) return;
+                string? initialText = null;
+                if (equation is not null)
+                {
+                    refusal = ReadEquation(equation, conditions, out initialText);
+                    if (refusal is not null)
+                    {
+                        Messages.ShowError(refusal);
+                        return;
+                    }
+                }
                 DebugLog.Write(() => "Editor: opened");
                 var appearance = EditorAppearance.Load();
-                using var window = new EditorWindow(application, appearance, checkInputs, initialText);
+                using var window = new EditorWindow(application, appearance, conditions, initialText);
                 replaced = WordDialog.Show(application, window) == DialogResult.OK;
             }
             finally
@@ -53,7 +61,7 @@ internal static class LatexEditorCommand
         }
     }
 
-    private static string? ReadEquation(Word.OMath equation, out string? initialText)
+    private static string? ReadEquation(Word.OMath equation, EditorConditions conditions, out string? initialText)
     {
         initialText = null;
         var range = equation.Range;
@@ -69,12 +77,23 @@ internal static class LatexEditorCommand
 
         try
         {
-            initialText = OmmlLatexWriter.Write(math, display ? MathMode.Display : MathMode.Inline);
+            initialText = OmmlLatexWriter.Write(math, conditions.DefaultMode, conditions.Macros);
             return null;
         }
         catch (OmmlNotWritableException exception)
         {
-            return string.Format(strings.EditorNotWritable, exception.Construct);
+            if (conditions.Macros == LatexMacros.Empty)
+                return string.Format(strings.EditorNotWritable, exception.Construct);
+            try
+            {
+                OmmlLatexWriter.Write(math, conditions.DefaultMode);
+            }
+            catch (OmmlNotWritableException withoutMacros)
+            {
+                return string.Format(strings.EditorNotWritable, withoutMacros.Construct);
+            }
+            DebugLog.Write(() => $"Refused: not writable with the macro file's definitions ({exception.Construct})");
+            return strings.EditorMacroNotWritable;
         }
     }
 
@@ -95,17 +114,9 @@ internal static class LatexEditorCommand
         return false;
     }
 
-    private static (bool Covers, LatexMacros Macros)? ReadCheckInputs(Word.Application application)
+    private static EditorConditions? ReadConditions(Word.Application application)
     {
-        try
-        {
-            var covers = ConversionTarget.CoversWholeParagraphs(application.Selection.Range.Duplicate);
-            return MacroFile.TryLoadQuietly(out var macros) ? (covers, macros) : null;
-        }
-        catch (Exception exception)
-        {
-            DebugLog.Exception(exception);
-            return null;
-        }
+        if (!MacroFile.TryLoad(out var macros)) return null;
+        return new EditorConditions(ConversionTarget.CoversWholeParagraphs(application.Selection.Range.Duplicate), macros);
     }
 }

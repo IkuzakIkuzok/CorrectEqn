@@ -108,7 +108,9 @@ LaTeX, and **Ctrl+Enter** (**Replace**) replaces it.
 Equation numbers, `\tag` and `\label` are written back too, and a replacement keeps references to the labels it keeps;
 it cannot remove a label that is referenced in the document.
 Equations with tracked changes, with parts that cannot be written as LaTeX, or with a comment cannot be edited
-this way. An equation has a comment when a comment's range overlaps it without also covering text on both sides of
+this way. The editor also refuses to open an equation if a command redefined in the macro file would change
+the equation when converted back from LaTeX.
+An equation has a comment when a comment's range overlaps it without also covering text on both sides of
 it; a comment on a whole sentence that contains the equation is kept by the replacement and does not count.
 If a comment on an equation is still being written (not yet posted), editing the equation in the editor can lose
 the comment's range: discard the draft comment, edit the equation, then add the comment again.
@@ -180,7 +182,11 @@ the UTF-8 file with commented examples if it is missing. Save your definitions; 
 conversion, without restarting Word. A missing or empty file leaves conversion unchanged. Definitions apply in
 every document, and converted equations contain the expansion, so they do not depend on the file.
 
-If the file has an error, nothing is converted until it is fixed; the message shows the line and the place.
+The LaTeX editor reads the file when it opens and uses those definitions until it closes, both to check what you
+type and to insert the equation. Definitions saved while the editor is open apply the next time you open it.
+
+If the file has an error, nothing is converted and the LaTeX editor does not open until you fix it.
+The message shows the line and the location of the error.
 
 The definitions the file accepts are described in [Macro definitions](LATEX-REFERENCE.md#macro-definitions) in the
 LaTeX reference.

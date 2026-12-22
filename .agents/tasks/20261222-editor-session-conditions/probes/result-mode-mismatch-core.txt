@@ -1,0 +1,4 @@
+﻿[a+b] written inline [a+b]; display conversion of it equals the inline OMML: True; written in display mode: [a+b]
+[\sum_{i}x_i] written inline [\sum_{i}x_{i}]; display conversion of it equals the inline OMML: True; written in display mode: [\sum_{i}x_{i}]
+[\frac{a}{b}] written inline [\frac{a}{b}]; display conversion of it equals the inline OMML: True; written in display mode: [\frac{a}{b}]
+[\lim_{n\to\infty}a_n] written inline [\lim_{n\to\infty}a_{n}]; display conversion of it equals the inline OMML: False; written in display mode: [\lim\nolimits_{n\to\infty}a_{n}]

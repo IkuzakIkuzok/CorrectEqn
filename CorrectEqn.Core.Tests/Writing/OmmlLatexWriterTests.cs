@@ -175,6 +175,46 @@ public sealed class OmmlLatexWriterTests
     public void CanonicalSpelling(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
 
     [Theory]
+    [InlineData(MathMode.Inline, @"\renewcommand{\vec}[1]{\mathbf{#1}}", @"\vec{a}+b", "m:acc", @"\vec{a}+b")]
+    [InlineData(MathMode.Display, @"\renewcommand{\vec}[1]{\mathbf{#1}}", @"\vec{a}+b", "m:acc", @"\vec{a}+b")]
+    [InlineData(MathMode.Inline, @"\renewcommand{\alpha}{\nosuchcommand}", @"a+\alpha", @"\nosuchcommand", @"a+\alpha")]
+    [InlineData(MathMode.Inline, @"\renewcommand{\frac}[3]{#1#2#3}", @"\frac{a}{b}", @"\frac", @"\frac{a}{b}")]
+    [InlineData(MathMode.Inline, @"\renewcommand{\leq}{<}", @"a\le b", "m:t", @"a\leq b")]
+    [InlineData(MathMode.Display, @"\renewcommand{\sum}{\prod}", @"\sum_{i}x_{i}", "m:chr", @"\sum_{i}x_{i}")]
+    public void RedefinitionPreventsRoundTrip(MathMode mode, string definitions, string source, string construct, string original)
+    {
+        var math = Convert(source, mode);
+        var macros = LatexMacros.Parse(definitions);
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, mode, macros));
+        Assert.Equal(construct, error.Construct);
+        Assert.Equal(original, OmmlLatexWriter.Write(math, mode, LatexMacros.Empty));
+        Assert.Equal(original, OmmlLatexWriter.Write(math, mode));
+    }
+
+    [Theory]
+    [InlineData(@"\renewcommand{\vec}[1]{\mathbf{#1}}", "a+b")]
+    [InlineData(@"\newcommand{\R}{\mathbb{R}}", @"x\in\mathbb{R}")]
+    public void UnusedMacrosKeepSpelling(string definitions, string source)
+    {
+        var math = Convert(source, MathMode.Inline);
+        Assert.Equal(source, OmmlLatexWriter.Write(math, MathMode.Inline, LatexMacros.Parse(definitions)));
+    }
+
+    [Fact]
+    public void NullMacrosAreRejected()
+    {
+        var math = Convert("x", MathMode.Inline);
+        Assert.Throws<ArgumentNullException>(() => OmmlLatexWriter.Write(math, MathMode.Inline, null!));
+    }
+
+    [Fact]
+    public void DisplayModePreservesInlineLimitPlacement()
+    {
+        var math = Convert(@"\lim_{n\to\infty}a_n", MathMode.Inline);
+        Assert.Equal(@"\lim\nolimits_{n\to\infty}a_{n}", OmmlLatexWriter.Write(math, MathMode.Display, LatexMacros.Empty));
+    }
+
+    [Theory]
     [InlineData("a:=b")]
     [InlineData("f:=x")]
     [InlineData("x:y")]
@@ -353,7 +393,9 @@ public sealed class OmmlLatexWriterTests
         "Equation numbers, `\\tag` and `\\label` are written back too, and a " +
         "replacement keeps references to the labels it keeps; it cannot remove a label that is referenced in the document. " +
         "Equations with tracked changes, with parts that cannot be written as LaTeX, or with a comment cannot be edited " +
-        "this way. An equation has a comment when a comment's range overlaps it without also covering text on both sides of " +
+        "this way. The editor also refuses to open an equation if a command redefined in the macro file would change " +
+        "the equation when converted back from LaTeX. " +
+        "An equation has a comment when a comment's range overlaps it without also covering text on both sides of " +
         "it; a comment on a whole sentence that contains the equation is kept by the replacement and does not count. " +
         "If a comment on an equation is still being written (not yet posted), editing the equation in the editor can lose " +
         "the comment's range: discard the draft comment, edit the equation, then add the comment again.")]
@@ -364,6 +406,7 @@ public sealed class OmmlLatexWriterTests
         " も LaTeX に戻り、置き換えても残したラベルへの参照はそのまま使えます。文書中で参照されている" +
         "ラベルは、置き換えでなくすことはできません。変更履歴のある数式、" +
         "LaTeX に戻せない部分を含む数式、コメントが付いた数式は、この方法では編集できません。" +
+        "マクロ定義ファイルで既存のコマンドを再定義している場合、その定義では LaTeX から同じ数式に戻らない数式も、この方法では編集できません。" +
         "コメントが付いた数式とは、コメントの範囲が数式と重なり、数式の前後の文字をどちらも含んではいないものです" +
         "（数式を含む文全体に付いたコメントは置き換えても残るため、対象外です）。" +
         "投稿前のコメントがある数式をエディタで編集すると、コメントの対象範囲が失われることがあります。" +

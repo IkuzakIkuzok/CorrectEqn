@@ -66,10 +66,11 @@ internal static class LatexSelectionConverter
 
     internal static bool Paste(Word.Application application, string text) => ConvertOrPaste(application, LatexOrigin.Clipboard, text);
 
-    internal static bool InsertFromEditor(Word.Application application, string text, bool replacing) =>
-        ConvertOrPaste(application, LatexOrigin.Editor, text, replacing);
+    internal static bool InsertFromEditor(Word.Application application, string text, bool replacing, EditorConditions conditions) =>
+        ConvertOrPaste(application, LatexOrigin.Editor, text, replacing, conditions);
 
-    private static bool ConvertOrPaste(Word.Application application, LatexOrigin origin, string pastedText, bool replacing = false)
+    private static bool ConvertOrPaste(Word.Application application, LatexOrigin origin, string pastedText,
+        bool replacing = false, EditorConditions conditions = null)
     {
         var paste = origin != LatexOrigin.Selection;
         var context = "";
@@ -79,12 +80,12 @@ internal static class LatexSelectionConverter
             var range = application.Selection.Range.Duplicate;
             DebugLog.WriteConversionStart(() => $"{(paste ? "Paste" : "Convert")}: selection {range.Start}-{range.End}, story {range.StoryType}");
             var resolved = paste
-                ? TryResolvePasteTarget(range, origin, out var fromCaret, out var macros)
+                ? TryResolvePasteTarget(range, origin, conditions, out var fromCaret, out var macros)
                 : TryResolveConversionTarget(ref range, out fromCaret, out macros);
             if (!resolved) return false;
             context = paste ? pastedText : TrackedText.FinalText(range);
             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
-            var reading = EquationSource.Read(context, () => ConversionTarget.CoversWholeParagraphs(range), macros);
+            var reading = EquationSource.Read(context, () => conditions?.CoversWholeParagraphs ?? ConversionTarget.CoversWholeParagraphs(range), macros);
             // The modal editor selected the whole equation before opening. Read its
             // bookmarks in document order before insertion replaces the range.
             var oldLabels = replacing ? range.Bookmarks.Cast<Word.Bookmark>()
@@ -199,9 +200,10 @@ internal static class LatexSelectionConverter
         return false;
     }
 
-    // A paste needs a target that can take new content (ConversionTarget.CheckInsertionTarget); the macro file is read
-    // after it.
-    private static bool TryResolvePasteTarget(Word.Range range, LatexOrigin origin, out bool fromCaret, out LatexMacros macros)
+    // A paste needs a target that can take new content (ConversionTarget.CheckInsertionTarget). The macros come after
+    // it: the editor session's, or else the macro file.
+    private static bool TryResolvePasteTarget(Word.Range range, LatexOrigin origin, EditorConditions conditions,
+        out bool fromCaret, out LatexMacros macros)
     {
         macros = null;
         var refusal = ConversionTarget.CheckInsertionTarget(range, origin);
@@ -210,6 +212,11 @@ internal static class LatexSelectionConverter
         {
             Messages.ShowError(refusal);
             return false;
+        }
+        if (conditions is not null)
+        {
+            macros = conditions.Macros;
+            return true;
         }
         if (MacroFile.TryLoad(out macros)) return true;
         DebugLog.Write(() => "Refused: macro file not usable");

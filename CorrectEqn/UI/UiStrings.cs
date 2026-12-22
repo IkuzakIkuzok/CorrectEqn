@@ -56,13 +56,13 @@ internal abstract class UiStrings
     internal abstract string EditorTrackedEquation { get; }
     internal abstract string EditorCommentedEquation { get; }
     internal abstract string EditorNotWritable { get; }
+    internal abstract string EditorMacroNotWritable { get; }
     internal abstract string EditorEmpty { get; }
     internal abstract string EditorDisplayRequiresWholeParagraph { get; }
     internal abstract string EditorInsideEquationOrField { get; }
     internal abstract string EditorDisplayWithShapeAnchor { get; }
     internal abstract string EditorErrorAt { get; }
     internal abstract string EditorApproximationAt { get; }
-    internal abstract string EditorCheckUnavailable { get; }
     internal abstract string EditorAppearanceIgnored { get; }
     internal abstract string EditorAppearanceUnreadable { get; }
     internal abstract string EditorDiscardQuestion { get; }
@@ -222,13 +222,13 @@ internal abstract class UiStrings
         internal override string EditorTrackedEquation => "変更履歴のある数式は、エディタで編集できません。";
         internal override string EditorCommentedEquation => "コメントが付いた数式は、エディタで編集できません。";
         internal override string EditorNotWritable => "この数式は LaTeX に戻せません（{0}）。";
+        internal override string EditorMacroNotWritable => "マクロの再定義により、この数式を LaTeX から元の数式に戻せないため、編集できません。macros.tex の定義を確認してください。";
         internal override string EditorEmpty => "挿入する LaTeX を入力してください。";
         internal override string EditorDisplayRequiresWholeParagraph => "別行立て数式を挿入するには、空の段落にカーソルを置くか段落全体を選択してから、エディタを開いてください。";
         internal override string EditorInsideEquationOrField => "数式やフィールドの中には挿入できません。";
         internal override string EditorDisplayWithShapeAnchor => "図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから挿入してください。";
         internal override string EditorErrorAt => "{0} 行 {1} 文字目: {2}";
         internal override string EditorApproximationAt => "{0} 行 {1} 文字目: {2}（挿入時に置き換えを提案します）";
-        internal override string EditorCheckUnavailable => "入力中の確認は行えません。挿入するときに確認します。";
         internal override string EditorAppearanceIgnored => "editor.json の次の項目は使用しませんでした: {0}";
         internal override string EditorAppearanceUnreadable => "editor.json を読み込めなかったため、既定の設定を使います。";
         internal override string EditorDiscardQuestion => "入力した内容は失われます。エディタを閉じますか？";
@@ -361,13 +361,13 @@ internal abstract class UiStrings
         internal override string EditorTrackedEquation => "Equations with tracked changes cannot be edited in the editor.";
         internal override string EditorCommentedEquation => "Equations with comments cannot be edited in the editor.";
         internal override string EditorNotWritable => "This equation cannot be written as LaTeX ({0}).";
+        internal override string EditorMacroNotWritable => "This equation cannot be edited: with the macros redefined in macros.tex, its LaTeX does not give back the original equation. Check the definitions in macros.tex.";
         internal override string EditorEmpty => "Type the LaTeX to insert.";
         internal override string EditorDisplayRequiresWholeParagraph => "To insert a display equation, place the cursor in an empty paragraph or select the whole paragraph before opening the editor.";
         internal override string EditorInsideEquationOrField => "Cannot insert inside an equation or a field.";
         internal override string EditorDisplayWithShapeAnchor => this.DisplayWithShapeAnchor;
         internal override string EditorErrorAt => "Line {0}, character {1}: {2}";
         internal override string EditorApproximationAt => "Line {0}, character {1}: {2} (a replacement is offered when inserting)";
-        internal override string EditorCheckUnavailable => "The text cannot be checked while typing; it is checked when inserting.";
         internal override string EditorAppearanceIgnored => "These items of editor.json were not used: {0}";
         internal override string EditorAppearanceUnreadable => "editor.json could not be read; the default settings are used.";
         internal override string EditorDiscardQuestion => "The text you typed will be lost. Close the editor?";

@@ -244,6 +244,7 @@
     <Compile Include="Conversion\InsertionState.cs" />
     <Compile Include="Numbering\EquationFields.cs" />
     <Compile Include="Conversion\LatexErrorText.cs" />
+    <Compile Include="Conversion\EditorConditions.cs" />
     <Compile Include="Conversion\LatexOrigin.cs" />
     <Compile Include="UI\Messages.cs" />
     <Compile Include="Commands\MacroFile.cs" />

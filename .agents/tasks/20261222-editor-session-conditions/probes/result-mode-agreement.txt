@@ -1,0 +1,7 @@
+﻿inline in text | type 1 | covers False | refusal [] | written [a+b] | replaced True, messages [], types after [1], text [see 𝑎+𝑏 here¶end¶]
+display paragraph | type 0 | covers True | refusal [] | written [a+b] | replaced True, messages [], types after [0], text [𝑎+𝑏¶end¶]
+inline alone | type 0 | covers True | refusal [] | written [a+b] | replaced True, messages [], types after [0], text [𝑎+𝑏¶end¶]
+inline with spaces around | type 1 | covers True | refusal [] | written [a+b] | replaced True, messages [], types after [1], text [ 𝑎+𝑏 ¶end¶]
+inline after a tab | type 1 | covers True | refusal [] | written [a+b] | replaced True, messages [], types after [1], text [→𝑎+𝑏¶end¶]
+display with an anchor | type 1 | covers True | refusal [] | written [a+b] | replaced False, messages [CorrectEqn: A display equation cannot be placed in a paragraph that holds a shape's anchor. Anchor the shape to another paragraph first.], types after [1], text [𝑎+𝑏¶end¶]
+inline in a table cell alone | type 0 | covers True | refusal [] | written [a+b] | replaced True, messages [], types after [0], text [𝑎+𝑏¶¶¤¶¤¶¤end¶]
