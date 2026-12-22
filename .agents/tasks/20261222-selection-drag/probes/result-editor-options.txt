@@ -1,0 +1,3 @@
+﻿default: created 0xC1, cleared 0xC0, after RecreateHandle 0xC1; double click in 'beta' with option on (7,0), off (7,5)
+dark: created 0xC1, cleared 0xC0, after RecreateHandle 0xC1; double click in 'beta' with option on (6,5), off (6,5)
+Note: the double clicks of this probe are synthetic messages to a hidden box; the first one in the default case selected nothing, so they say nothing reliable about double clicks. Double clicks are checked by hand.

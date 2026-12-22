@@ -1,0 +1,30 @@
+﻿riched20 : AutoWordSelection property False; ECO_AUTOWORDSELECTION at creation 1, after =false 0
+  [as created] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) final (2,0)
+  [as created] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) ->13:(2,0) final (2,0)
+  [as created] drag from 8: ->7:(8,0) ->6:(8,0) ->3:(8,0) final (8,0)
+  [as created] drag from 13: ->12:(13,0) ->9:(13,0) ->8:(13,0) ->7:(13,0) final (13,0)
+  after true then false: ECO_AUTOWORDSELECTION 0
+  [true then false] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) final (2,0)
+  [true then false] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) ->13:(2,0) final (2,0)
+  [true then false] drag from 8: ->7:(8,0) ->6:(8,0) ->3:(8,0) final (8,0)
+  [true then false] drag from 13: ->12:(13,0) ->9:(13,0) ->8:(13,0) ->7:(13,0) final (13,0)
+bare50 : AutoWordSelection property False; ECO_AUTOWORDSELECTION at creation 1, after =false 0
+  [as created] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) final (2,0)
+  [as created] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) ->13:(2,0) final (2,0)
+  [as created] drag from 8: ->7:(8,0) ->6:(8,0) ->3:(8,0) final (8,0)
+  [as created] drag from 13: ->12:(13,0) ->9:(13,0) ->8:(13,0) ->7:(13,0) final (13,0)
+  after true then false: ECO_AUTOWORDSELECTION 0
+  [true then false] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) final (2,0)
+  [true then false] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) ->13:(2,0) final (2,0)
+  [true then false] drag from 8: ->7:(8,0) ->6:(8,0) ->3:(8,0) final (8,0)
+  [true then false] drag from 13: ->12:(13,0) ->9:(13,0) ->8:(13,0) ->7:(13,0) final (13,0)
+latex : AutoWordSelection property False; ECO_AUTOWORDSELECTION at creation 1, after =false 0
+  [as created] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) final (2,0)
+  [as created] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) ->13:(2,0) final (2,0)
+  [as created] drag from 8: ->7:(8,0) ->6:(8,0) ->3:(8,0) final (8,0)
+  [as created] drag from 13: ->12:(13,0) ->9:(13,0) ->8:(13,0) ->7:(13,0) final (13,0)
+  after true then false: ECO_AUTOWORDSELECTION 0
+  [true then false] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) final (2,0)
+  [true then false] drag from 2: ->4:(2,0) ->7:(2,0) ->8:(2,0) ->13:(2,0) final (2,0)
+  [true then false] drag from 8: ->7:(8,0) ->6:(8,0) ->3:(8,0) final (8,0)
+  [true then false] drag from 13: ->12:(13,0) ->9:(13,0) ->8:(13,0) ->7:(13,0) final (13,0)

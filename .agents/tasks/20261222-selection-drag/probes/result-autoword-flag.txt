@@ -1,0 +1,3 @@
+﻿raw RichEdit20W (no WinForms): 0; raw RICHEDIT50W: 0
+Re20: created 1, =false 0, =false again 1, =true 1, =true again 1, =false 0, recreated (property False) 1
+Bare50b: created 1, =false 0, =false again 1, =true 1, =true again 1, =false 0, recreated (property False) 1

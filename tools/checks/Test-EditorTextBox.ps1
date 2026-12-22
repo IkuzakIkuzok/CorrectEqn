@@ -27,6 +27,7 @@ public sealed class EditorTextBoxCheck
     private const int WM_CHAR = 0x0102;
     private const int EM_UNDO = 0x00C7;
     private const int EM_GETOLEINTERFACE = 0x0400 + 60;
+    private const int EM_GETOPTIONS = 0x0400 + 78;
     private const int EM_REDO = 0x0400 + 84;
     private const int EM_CANREDO = 0x0400 + 85;
     private const Keys Ctrl = Keys.Control;
@@ -487,6 +488,15 @@ public sealed class EditorTextBoxCheck
                     "pasted formatting or embedded content");
             });
         }
+    }
+
+    private static void CheckSelectionOptions(RichTextBox box)
+    {
+        var created = (int)SendMessage(box.Handle, EM_GETOPTIONS, IntPtr.Zero, IntPtr.Zero);
+        typeof(Control).GetMethod("RecreateHandle", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(box, null);
+        var recreated = (int)SendMessage(box.Handle, EM_GETOPTIONS, IntPtr.Zero, IntPtr.Zero);
+        Expect(created == 0xC0 && recreated == 0xC0,
+            string.Format("expected EM_GETOPTIONS 0xC0, got 0x{0:X} on creation and 0x{1:X} on recreation", created, recreated));
     }
 
     private static void HighlightFraction(RichTextBox box)
@@ -1208,6 +1218,11 @@ public sealed class EditorTextBoxCheck
         CheckCopyAndCut();
         CheckBeforeRefresh();
         CheckFontsAndColors();
+        Check("U25 default", CheckSelectionOptions);
+        CheckAppearance("U25 dark", () =>
+        {
+            using (var box = NewBox(Load(Dark))) CheckSelectionOptions(box);
+        });
         CheckSyntaxColors();
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);
