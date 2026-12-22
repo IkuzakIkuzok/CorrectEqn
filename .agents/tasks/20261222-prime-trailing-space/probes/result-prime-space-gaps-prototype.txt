@@ -1,0 +1,25 @@
+﻿Options.SmartCutPaste True
+[f'] main conversion gap 0 | result [] | before [see_$f'$here<P>end<P>] | after [see_<U+D835><U+DC53><U+2032>here<P>end<P>] | Undo restores True
+[f'] main conversion gap 1 | result [] | before [see_$f'$_here<P>end<P>] | after [see_<U+D835><U+DC53><U+2032>_here<P>end<P>] | Undo restores True
+[f'] main conversion gap 2 | result [] | before [see_$f'$__here<P>end<P>] | after [see_<U+D835><U+DC53><U+2032>__here<P>end<P>] | Undo restores True
+[f'] main editor gap 0 | result [True] | before [see_here<P>end<P>] | after [see_<U+D835><U+DC53><U+2032>here<P>end<P>] | Undo restores True
+[f'] main editor gap 1 | result [True] | before [see__here<P>end<P>] | after [see_<U+D835><U+DC53><U+2032>_here<P>end<P>] | Undo restores True
+[f'] main editor gap 2 | result [True] | before [see___here<P>end<P>] | after [see_<U+D835><U+DC53><U+2032>__here<P>end<P>] | Undo restores True
+[f'] footnote conversion gap 0 | result [] | before [see_$f'$here] | after [see_<U+D835><U+DC53><U+2032>here] | Undo restores True
+[f'] footnote conversion gap 1 | result [] | before [see_$f'$_here] | after [see_<U+D835><U+DC53><U+2032>_here] | Undo restores True
+[f'] footnote conversion gap 2 | result [] | before [see_$f'$__here] | after [see_<U+D835><U+DC53><U+2032>__here] | Undo restores True
+[f'] footnote editor gap 0 | result [True] | before [see_here] | after [see_<U+D835><U+DC53><U+2032>here] | Undo restores True
+[f'] footnote editor gap 1 | result [True] | before [see__here] | after [see_<U+D835><U+DC53><U+2032>_here] | Undo restores True
+[f'] footnote editor gap 2 | result [True] | before [see___here] | after [see_<U+D835><U+DC53><U+2032>__here] | Undo restores True
+[f] main conversion gap 0 | result [] | before [see_$f$here<P>end<P>] | after [see_<U+D835><U+DC53>here<P>end<P>] | Undo restores True
+[f] main conversion gap 1 | result [] | before [see_$f$_here<P>end<P>] | after [see_<U+D835><U+DC53>_here<P>end<P>] | Undo restores True
+[f] main conversion gap 2 | result [] | before [see_$f$__here<P>end<P>] | after [see_<U+D835><U+DC53>__here<P>end<P>] | Undo restores True
+[f] main editor gap 0 | result [True] | before [see_here<P>end<P>] | after [see_<U+D835><U+DC53>here<P>end<P>] | Undo restores True
+[f] main editor gap 1 | result [True] | before [see__here<P>end<P>] | after [see_<U+D835><U+DC53>_here<P>end<P>] | Undo restores True
+[f] main editor gap 2 | result [True] | before [see___here<P>end<P>] | after [see_<U+D835><U+DC53>__here<P>end<P>] | Undo restores True
+[f] footnote conversion gap 0 | result [] | before [see_$f$here] | after [see_<U+D835><U+DC53>here] | Undo restores True
+[f] footnote conversion gap 1 | result [] | before [see_$f$_here] | after [see_<U+D835><U+DC53>_here] | Undo restores True
+[f] footnote conversion gap 2 | result [] | before [see_$f$__here] | after [see_<U+D835><U+DC53>__here] | Undo restores True
+[f] footnote editor gap 0 | result [True] | before [see_here] | after [see_<U+D835><U+DC53>here] | Undo restores True
+[f] footnote editor gap 1 | result [True] | before [see__here] | after [see_<U+D835><U+DC53>_here] | Undo restores True
+[f] footnote editor gap 2 | result [True] | before [see___here] | after [see_<U+D835><U+DC53>__here] | Undo restores True

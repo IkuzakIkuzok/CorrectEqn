@@ -90,7 +90,8 @@ internal sealed class InsertionState
         if (needsTemporaryParagraph && !display)
         {
             var mark = LastFinalParagraph(StoryRange(this.start, this.start)).Range.End - 1;
-            StoryRange(mark, mark + 1).Delete();
+            // Range.Delete applies Word's smart spacing to adjacent text.
+            StoryRange(mark, mark + 1).Text = "";
             if (ParagraphCount() != this.paragraphCount)
                 throw new InvalidOperationException("Could not remove the temporary paragraph inside the note.");
         }
@@ -324,7 +325,8 @@ internal sealed class InsertionState
     {
         if (ParagraphCount() <= expectedParagraphCount) return;
         var mark = LastFinalParagraph(StoryRange(this.start, this.start)).Range.End - 1;
-        StoryRange(mark, mark + 1).Delete();
+        // Range.Delete applies Word's smart spacing to adjacent text.
+        StoryRange(mark, mark + 1).Text = "";
     }
 
     internal void EndRecord(Word.Application application)

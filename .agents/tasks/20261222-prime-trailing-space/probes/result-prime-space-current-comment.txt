@@ -1,0 +1,6 @@
+﻿[f'] comment | result [CorrectEqn: Conversion is not available in comments.] | after [see_$f'$_here] | revisions 0 | after one Undo [] | Undo restores False
+[f''] comment | result [CorrectEqn: Conversion is not available in comments.] | after [see_$f''$_here] | revisions 0 | after one Undo [] | Undo restores False
+[x^{-1}+f'] comment | result [CorrectEqn: Conversion is not available in comments.] | after [see_$x^{-1}+f'$_here] | revisions 0 | after one Undo [] | Undo restores False
+[f] comment | result [CorrectEqn: Conversion is not available in comments.] | after [see_$f$_here] | revisions 0 | after one Undo [] | Undo restores False
+[f,] comment | result [CorrectEqn: Conversion is not available in comments.] | after [see_$f,$_here] | revisions 0 | after one Undo [] | Undo restores False
+[f'b] comment | result [CorrectEqn: Conversion is not available in comments.] | after [see_$f'b$_here] | revisions 0 | after one Undo [] | Undo restores False

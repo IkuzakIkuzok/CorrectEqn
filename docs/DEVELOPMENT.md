@@ -175,6 +175,7 @@ powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-UnavailableDocum
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorComments.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorConditions.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorReadBack.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PrimeSpacing.ps1 -Configuration Release
 ```
 
 Word on this PC loads the test build until the next normal build. After the checks, rebuild without the property
@@ -404,6 +405,7 @@ means updating those paths and the scripts that call it.
 | `tools/word-checks/Test-EditorComments.ps1` | Checks that the LaTeX editor refuses an equation a posted comment would lose, and keeps comments that enclose or touch it (see Story conversion checks) |
 | `tools/word-checks/Test-EditorConditions.ps1` | Checks that a LaTeX editor session opens, checks and inserts with the conditions read when it opened (see Story conversion checks) |
 | `tools/word-checks/Test-EditorReadBack.ps1` | Checks that the LaTeX editor opens equations as `WordOpenXML` returns them and that an unedited replacement keeps them (see Story conversion checks) |
+| `tools/word-checks/Test-PrimeSpacing.ps1` | Checks that the space after an inline equation ending with a prime survives conversion and insertion (see Story conversion checks) |
 | `tools/render/Invoke-OmmlProbe.ps1`, `tools/render/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |
 | `tools/render/Invoke-ConversionRender.ps1`, `tools/render/samples/` | Converts LaTeX samples and renders them in a hidden Word (see Render checks) |
 | `tools/render/Measure-EquationLayout.ps1` | Times insertion, layout and rendering of converted samples in a hidden Word (see Render checks) |
@@ -461,6 +463,9 @@ means updating those paths and the scripts that call it.
   wrote U+2212, U+2217 and U+2032, and leaves out default `m:pos` / `m:vertJc` values (see WORD-BEHAVIOR.md).
   The writer's normalization maps these forms back before checking and writing. Check writer changes against
   equations read back from Word, not only against the converter's OMML.
+- To remove exactly a given range in Word, text or paragraph marks, without changing the text around it, set
+  `Range.Text = ""`. `Range.Delete` applies Word's smart spacing (`Options.SmartCutPaste`) and can also remove
+  a space next to the range, for example after an equation ending with a prime (see WORD-BEHAVIOR.md).
 - In lookup tables, write characters that cannot be told apart by eye (combining marks, look-alikes of other entries
   or of ASCII) as `\uXXXX` escapes with the Unicode name in a trailing comment.
 - Do not edit generated files: `ThisAddIn.Designer.cs`, `ThisAddIn.Designer.xml`, `Properties/*`, and the signing
