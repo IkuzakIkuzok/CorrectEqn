@@ -172,8 +172,8 @@ Changed signatures:
   shows without a notice: `EditorCheckUnavailable` when the live check is unavailable (at once), else the result of
   the next check.
 - While the notice is pending, a check result without an error (including the empty-text case) leaves the notice
-  shown; a check result with an error shows the error, as now, and ends the notice. (For an existing equation, the
-  check of its LaTeX runs right after opening.)
+  shown; a check result with an error shows the error, as now, and ends the notice. (An existing equation's LaTeX is not checked until the first edit: the text set in the
+  constructor raises no `TextChanged`. Corrected after review; see probes/result-initial-check-paths.txt.)
 - Without a notice the status line behaves as now.
 
 **`UiStrings`** (new members, both languages):
