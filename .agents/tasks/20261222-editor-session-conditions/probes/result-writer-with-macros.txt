@@ -1,0 +1,10 @@
+﻿Inline [\vec{a}+b] macros [\renewcommand{\vec}[1]{\mathbf{#1}}]: without macros [\vec{a}+b]; with macros not writable (m:acc)
+Inline [a+b] macros [\renewcommand{\vec}[1]{\mathbf{#1}}]: without macros [a+b]; with macros [a+b]; replacement reading: no error, same OMML True
+Inline [a+\alpha] macros [\renewcommand{\alpha}{\nosuchcommand}]: without macros [a+\alpha]; with macros not writable (\nosuchcommand)
+Inline [\frac{a}{b}] macros [\renewcommand{\frac}[3]{#1#2#3}]: without macros [\frac{a}{b}]; with macros not writable (\frac)
+Inline [a\le b] macros [\renewcommand{\leq}{<}]: without macros [a\leq b]; with macros not writable (m:t)
+Inline [x\in\mathbb{R}] macros [\newcommand{\R}{\mathbb{R}}]: without macros [x\in\mathbb{R}]; with macros [x\in\mathbb{R}]; replacement reading: no error, same OMML True
+Display [\sum_{i}x_{i}] macros [\renewcommand{\sum}{\prod}]: without macros [\sum_{i}x_{i}]; with macros not writable (m:chr)
+Display [\vec{a}+b] macros [\renewcommand{\vec}[1]{\mathbf{#1}}]: without macros [\vec{a}+b]; with macros not writable (m:acc)
+Display [\begin{align}\vec{a}&=b\\c&=d\end{align}] macros [\renewcommand{\vec}[1]{\mathbf{#1}}]: without macros [\begin{align}\n  \vec{a} &= b\\\n  c &= d\n\end{align}]; with macros not writable (m:acc)
+Parse [\newcommand{\x}]: LatexConversionException at 15

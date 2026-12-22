@@ -1,0 +1,4 @@
+﻿bookmark on b: conversion messages [], bookmark 9-11 in equation 4-11, refusal [This equation cannot be written as LaTeX (w:bookmarkStart).]
+$$a$$ at a caret in text: result False, messages [CorrectEqn: To insert a display equation, place the cursor in an empty paragraph or select the whole paragraph before opening the editor. / $$⟨here⟩a$$], equations 0
+\frac with the 3-argument \frac: kind MissingArgument, message [Missing argument: \frac
+⟨here⟩\frac{a}{b}]
