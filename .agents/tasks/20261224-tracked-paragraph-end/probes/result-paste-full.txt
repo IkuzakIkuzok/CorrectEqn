@@ -1,0 +1,1246 @@
+   5.1s main/display/plain/ref  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+   5.1s     messages [] paste True
+   5.1s     after  [<m>¶anchor¶<m>1¶¶] math 2 paras 4 fields 2 revs {}
+   5.2s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+   5.2s     equation now 43-45 [2 chars]; field result 80-81, code 46-79
+   5.4s     caret 82; typed: [<m>¶anchor¶<m>1Z¶¶] math 2 paras 4 fields 2 revs {}; Z [Z] in math 0
+   5.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+   5.5s     (3.0s)
+   7.0s main/display/plain/eqref  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+   7.0s     messages [] paste True
+   7.0s     after  [<m>¶anchor¶<m>(1)¶¶] math 2 paras 4 fields 2 revs {}
+   7.0s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+   7.1s     equation now 43-45 [2 chars]; field result 81-82, code 47-80
+   7.1s     caret 84; typed: [<m>¶anchor¶<m>(1)Z¶¶] math 2 paras 4 fields 2 revs {}; Z [Z] in math 0
+   7.2s     undo1 True == after: True; undo2 True == before: True; tracking False
+   8.5s     to save: [<m>¶anchor¶<m>(1)¶¶] math 2 paras 4 fields 2 revs {}
+   9.2s     reopened: [<m>¶anchor¶<m>(1)¶¶] math 2 paras 4 fields 2 revs {}
+   9.3s     (3.7s)
+  10.6s main/display/plain/pageref  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+  10.6s     messages [] paste True
+  10.6s     after  [<m>¶anchor¶<m>1¶¶] math 2 paras 4 fields 2 revs {}
+  10.6s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  10.6s     equation now 43-45 [2 chars]; field result 84-85, code 46-83
+  10.7s     caret 86; typed: [<m>¶anchor¶<m>1Z¶¶] math 2 paras 4 fields 2 revs {}; Z [Z] in math 0
+  10.8s     undo1 True == after: True; undo2 True == before: True; tracking False
+  10.8s     (1.6s)
+  12.2s main/display/plain/tex  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+  12.2s     messages [] paste True
+  12.2s     after  [<m>¶anchor¶<m>TEX¶¶] math 2 paras 4 fields 1 revs {}
+  12.2s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  12.4s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  12.4s     equation now 43-45 [2 chars]; field result 
+  12.6s     caret 48; typed: [<m>¶anchor¶<m>TEXZ¶¶] math 2 paras 4 fields 1 revs {}; Z [Z] in math 0
+  12.7s     undo1 True == after: True; undo2 True == before: True; tracking False
+  12.8s     (1.9s)
+  13.8s main/display/plain/latex  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+  13.8s     messages [] paste True
+  13.8s     after  [<m>¶anchor¶<m>LATEX¶¶] math 2 paras 4 fields 1 revs {}
+  13.8s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  14.0s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  14.0s     equation now 43-45 [2 chars]; field result 
+  14.1s     caret 50; typed: [<m>¶anchor¶<m>LATEXZ¶¶] math 2 paras 4 fields 1 revs {}; Z [Z] in math 0
+  14.2s     undo1 True == after: True; undo2 True == before: True; tracking False
+  15.5s     to save: [<m>¶anchor¶<m>LATEX¶¶] math 2 paras 4 fields 1 revs {}
+  16.1s     reopened: [<m>¶anchor¶<m>LATEX¶¶] math 2 paras 4 fields 1 revs {}
+  16.3s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  16.3s     (3.5s)
+  18.1s main/display/tracked/ref  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+  18.1s     messages [] paste True
+  18.1s     after  [<m>¶anchor¶<m>1¶¶] math 2 paras 4 fields 2 revs {1[1] 3[1]}
+  18.2s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  18.2s     equation now 43-45 [2 chars]; field result 80-81, code 46-79
+  18.3s     caret 82; typed: [<m>¶anchor¶<m>1Z¶¶] math 2 paras 4 fields 2 revs {1[1Z] 3[1]}; Z [Z] in math 0
+  18.4s     undo1 True == after: True; undo2 True == before: True; tracking True
+  18.4s     (2.1s)
+  20.1s main/display/tracked/eqref  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+  20.1s     messages [] paste True
+  20.1s     after  [<m>¶anchor¶<m>(1)¶¶] math 2 paras 4 fields 2 revs {1[(1)] 3[1]}
+  20.1s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  20.1s     equation now 43-45 [2 chars]; field result 81-82, code 47-80
+  20.2s     caret 84; typed: [<m>¶anchor¶<m>(1)Z¶¶] math 2 paras 4 fields 2 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+  20.4s     undo1 True == after: True; undo2 True == before: True; tracking True
+  20.5s     (2.0s)
+  22.0s main/display/tracked/pageref  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+  22.0s     messages [] paste True
+  22.0s     after  [<m>¶anchor¶<m>1¶¶] math 2 paras 4 fields 2 revs {1[1]}
+  22.1s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  22.1s     equation now 43-45 [2 chars]; field result 84-85, code 46-83
+  22.2s     caret 86; typed: [<m>¶anchor¶<m>1Z¶¶] math 2 paras 4 fields 2 revs {1[1Z]}; Z [Z] in math 0
+  22.3s     undo1 True == after: True; undo2 True == before: True; tracking True
+  22.3s     (1.8s)
+  23.5s main/display/tracked/tex  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+  23.5s     messages [] paste True
+  23.5s     after  [<m>¶anchor¶<m>TEX¶¶] math 2 paras 4 fields 1 revs {1[TEX] 3[T] 3[E]}
+  23.5s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  23.6s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  23.6s     equation now 43-45 [2 chars]; field result 
+  23.7s     caret 48; typed: [<m>¶anchor¶<m>TEXZ¶¶] math 2 paras 4 fields 1 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+  23.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+  23.8s     (1.5s)
+  25.3s main/display/tracked/latex  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+  25.3s     messages [] paste True
+  25.3s     after  [<m>¶anchor¶<m>LATEX¶¶] math 2 paras 4 fields 1 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+  25.3s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  25.6s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  25.7s     equation now 43-45 [2 chars]; field result 
+  25.8s     caret 50; typed: [<m>¶anchor¶<m>LATEXZ¶¶] math 2 paras 4 fields 1 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+  25.9s     undo1 True == after: True; undo2 True == before: True; tracking True
+  26.0s     (2.1s)
+  27.0s main/start/plain/ref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  27.0s     messages [] paste True
+  27.0s     after  [<m>¶anchor¶see 1<m> here¶] math 2 paras 3 fields 2 revs {}
+  27.1s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  27.2s     equation now 84-86 [2 chars]; field result 82-83, code 48-81
+  27.3s     caret 84; typed: [<m>¶anchor¶see 1Z<m> here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  27.4s     undo1 True == after: True; undo2 True == before: True; tracking False
+  27.5s     (1.5s)
+  28.4s main/start/plain/eqref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  28.4s     messages [] paste True
+  28.4s     after  [<m>¶anchor¶see (1)<m> here¶] math 2 paras 3 fields 2 revs {}
+  28.4s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  28.4s     equation now 86-88 [2 chars]; field result 83-84, code 49-82
+  28.5s     caret 86; typed: [<m>¶anchor¶see (1)Z<m> here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  28.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+  29.6s     to save: [<m>¶anchor¶see (1)<m> here¶] math 2 paras 3 fields 2 revs {}
+  30.3s     reopened: [<m>¶anchor¶see (1)<m> here¶] math 2 paras 3 fields 2 revs {}
+  30.3s     (2.8s)
+  31.5s main/start/plain/pageref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  31.5s     messages [] paste True
+  31.5s     after  [<m>¶anchor¶see 1<m> here¶] math 2 paras 3 fields 2 revs {}
+  31.5s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  31.5s     equation now 88-90 [2 chars]; field result 86-87, code 48-85
+  31.6s     caret 88; typed: [<m>¶anchor¶see 1Z<m> here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  31.7s     undo1 True == after: True; undo2 True == before: True; tracking False
+  31.7s     (1.4s)
+  32.9s main/start/plain/tex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  32.9s     messages [] paste True
+  32.9s     after  [<m>¶anchor¶see TEX<m> here¶] math 2 paras 3 fields 1 revs {}
+  33.0s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  33.1s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  33.1s     equation now 50-52 [2 chars]; field result 
+  33.2s     caret 50; typed: [<m>¶anchor¶see TEXZ<m> here¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+  33.4s     undo1 True == after: True; undo2 True == before: True; tracking False
+  33.4s     (1.7s)
+  34.6s main/start/plain/latex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  34.6s     messages [] paste True
+  34.6s     after  [<m>¶anchor¶see LATEX<m> here¶] math 2 paras 3 fields 1 revs {}
+  34.6s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  34.8s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  34.9s     equation now 52-54 [2 chars]; field result 
+  34.9s     caret 52; typed: [<m>¶anchor¶see LATEXZ<m> here¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+  35.0s     undo1 True == after: True; undo2 True == before: True; tracking False
+  35.9s     to save: [<m>¶anchor¶see LATEX<m> here¶] math 2 paras 3 fields 1 revs {}
+  36.3s     reopened: [<m>¶anchor¶see LATEX<m> here¶] math 2 paras 3 fields 1 revs {}
+  36.6s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  36.6s     (3.1s)
+  37.7s main/start/tracked/ref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  37.7s     messages [] paste True
+  37.7s     after  [<m>¶anchor¶see 1<m> here¶] math 2 paras 3 fields 2 revs {1[1] 3[1]}
+  37.8s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  37.8s     equation now 84-86 [2 chars]; field result 82-83, code 48-81
+  38.1s     caret 84; typed: [<m>¶anchor¶see 1Z<m> here¶] math 2 paras 3 fields 2 revs {1[1Z] 3[1]}; Z [Z] in math 0
+  38.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+  38.2s     (1.6s)
+  39.2s main/start/tracked/eqref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  39.2s     messages [] paste True
+  39.2s     after  [<m>¶anchor¶see (1)<m> here¶] math 2 paras 3 fields 2 revs {1[(1)] 3[1]}
+  39.2s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  39.2s     equation now 86-88 [2 chars]; field result 83-84, code 49-82
+  39.3s     caret 86; typed: [<m>¶anchor¶see (1)Z<m> here¶] math 2 paras 3 fields 2 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+  39.5s     undo1 True == after: True; undo2 True == before: True; tracking True
+  39.5s     (1.3s)
+  40.9s main/start/tracked/pageref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  40.9s     messages [] paste True
+  40.9s     after  [<m>¶anchor¶see 1<m> here¶] math 2 paras 3 fields 2 revs {1[1]}
+  40.9s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  41.0s     equation now 88-90 [2 chars]; field result 86-87, code 48-85
+  41.3s     caret 88; typed: [<m>¶anchor¶see 1Z<m> here¶] math 2 paras 3 fields 2 revs {1[1Z]}; Z [Z] in math 0
+  41.3s     undo1 True == after: True; undo2 True == before: True; tracking True
+  41.4s     (1.9s)
+  42.3s main/start/tracked/tex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  42.3s     messages [] paste True
+  42.3s     after  [<m>¶anchor¶see TEX<m> here¶] math 2 paras 3 fields 1 revs {1[TEX] 3[T] 3[E]}
+  42.3s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  42.4s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  42.4s     equation now 50-52 [2 chars]; field result 
+  42.5s     caret 50; typed: [<m>¶anchor¶see TEXZ<m> here¶] math 2 paras 3 fields 1 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+  42.9s     undo1 True == after: True; undo2 True == before: True; tracking True
+  42.9s     (1.5s)
+  44.0s main/start/tracked/latex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  44.0s     messages [] paste True
+  44.0s     after  [<m>¶anchor¶see LATEX<m> here¶] math 2 paras 3 fields 1 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+  44.0s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  44.2s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  44.3s     equation now 52-54 [2 chars]; field result 
+  44.4s     caret 52; typed: [<m>¶anchor¶see LATEXZ<m> here¶] math 2 paras 3 fields 1 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+  44.6s     undo1 True == after: True; undo2 True == before: True; tracking True
+  44.6s     (1.7s)
+  45.6s main/letter/plain/ref  before [<m>¶anchor¶see <m>here¶] math 2 paras 3 fields 1 revs {}
+  45.6s     messages [] paste True
+  45.6s     after  [<m>¶anchor¶see <m>1here¶] math 2 paras 3 fields 2 revs {}
+  45.7s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  45.7s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+  45.7s     caret 86; typed: [<m>¶anchor¶see <m>1Zhere¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  45.8s     undo1 True == after: True; undo2 True == before: True; tracking False
+  45.9s     (1.2s)
+  47.1s main/letter/plain/eqref  before [<m>¶anchor¶see <m>here¶] math 2 paras 3 fields 1 revs {}
+  47.1s     messages [] paste True
+  47.1s     after  [<m>¶anchor¶see <m>(1)here¶] math 2 paras 3 fields 2 revs {}
+  47.2s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  47.2s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+  47.2s     caret 88; typed: [<m>¶anchor¶see <m>(1)Zhere¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  47.3s     undo1 True == after: True; undo2 True == before: True; tracking False
+  48.5s     to save: [<m>¶anchor¶see <m>(1)here¶] math 2 paras 3 fields 2 revs {}
+  49.2s     reopened: [<m>¶anchor¶see <m>(1)here¶] math 2 paras 3 fields 2 revs {}
+  49.3s     (3.4s)
+  50.3s main/letter/plain/pageref  before [<m>¶anchor¶see <m>here¶] math 2 paras 3 fields 1 revs {}
+  50.3s     messages [] paste True
+  50.3s     after  [<m>¶anchor¶see <m>1here¶] math 2 paras 3 fields 2 revs {}
+  50.3s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  50.3s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+  50.4s     caret 90; typed: [<m>¶anchor¶see <m>1Zhere¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  50.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+  50.5s     (1.3s)
+  51.7s main/letter/plain/tex  before [<m>¶anchor¶see <m>here¶] math 2 paras 3 fields 1 revs {}
+  51.8s     messages [] paste True
+  51.8s     after  [<m>¶anchor¶see <m>TEXhere¶] math 2 paras 3 fields 1 revs {}
+  51.8s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  51.9s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  51.9s     equation now 47-49 [2 chars]; field result 
+  51.9s     caret 52; typed: [<m>¶anchor¶see <m>TEXZhere¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+  52.1s     undo1 True == after: True; undo2 True == before: True; tracking False
+  52.2s     (1.7s)
+  53.3s main/letter/plain/latex  before [<m>¶anchor¶see <m>here¶] math 2 paras 3 fields 1 revs {}
+  53.3s     messages [] paste True
+  53.3s     after  [<m>¶anchor¶see <m>LATEXhere¶] math 2 paras 3 fields 1 revs {}
+  53.3s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  53.5s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  53.5s     equation now 47-49 [2 chars]; field result 
+  53.8s     caret 54; typed: [<m>¶anchor¶see <m>LATEXZhere¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+  53.9s     undo1 True == after: True; undo2 True == before: True; tracking False
+  54.8s     to save: [<m>¶anchor¶see <m>LATEXhere¶] math 2 paras 3 fields 1 revs {}
+  55.3s     reopened: [<m>¶anchor¶see <m>LATEXhere¶] math 2 paras 3 fields 1 revs {}
+  55.5s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  55.5s     (3.3s)
+  56.7s main/letter/tracked/ref  before [<m>¶anchor¶see <m>here¶] math 2 paras 3 fields 1 revs {}
+  56.7s     messages [] paste True
+  56.7s     after  [<m>¶anchor¶see <m>1here¶] math 2 paras 3 fields 2 revs {1[1] 3[1]}
+  56.8s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  56.9s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+  57.0s     caret 86; typed: [<m>¶anchor¶see <m>1Zhere¶] math 2 paras 3 fields 2 revs {1[1Z] 3[1]}; Z [Z] in math 0
+  57.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+  57.2s     (1.7s)
+  58.5s main/letter/tracked/eqref  before [<m>¶anchor¶see <m>here¶] math 2 paras 3 fields 1 revs {}
+  58.5s     messages [] paste True
+  58.5s     after  [<m>¶anchor¶see <m>(1)here¶] math 2 paras 3 fields 2 revs {1[(1)] 3[1]}
+  58.5s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  58.5s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+  58.6s     caret 88; typed: [<m>¶anchor¶see <m>(1)Zhere¶] math 2 paras 3 fields 2 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+  58.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+  58.8s     (1.6s)
+  60.0s main/letter/tracked/pageref  before [<m>¶anchor¶see <m>here¶] math 2 paras 3 fields 1 revs {}
+  60.0s     messages [] paste True
+  60.0s     after  [<m>¶anchor¶see <m>1here¶] math 2 paras 3 fields 2 revs {1[1]}
+  60.1s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  60.1s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+  60.2s     caret 90; typed: [<m>¶anchor¶see <m>1Zhere¶] math 2 paras 3 fields 2 revs {1[1Z]}; Z [Z] in math 0
+  60.4s     undo1 True == after: True; undo2 True == before: True; tracking True
+  60.4s     (1.6s)
+  61.8s main/letter/tracked/tex  before [<m>¶anchor¶see <m>here¶] math 2 paras 3 fields 1 revs {}
+  61.8s     messages [] paste True
+  61.8s     after  [<m>¶anchor¶see <m>TEXhere¶] math 2 paras 3 fields 1 revs {1[TEX] 3[T] 3[E]}
+  61.9s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  62.1s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  62.1s     equation now 47-49 [2 chars]; field result 
+  62.2s     caret 52; typed: [<m>¶anchor¶see <m>TEXZhere¶] math 2 paras 3 fields 1 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+  62.4s     undo1 True == after: True; undo2 True == before: True; tracking True
+  62.5s     (2.1s)
+  63.8s main/letter/tracked/latex  before [<m>¶anchor¶see <m>here¶] math 2 paras 3 fields 1 revs {}
+  63.8s     messages [] paste True
+  63.8s     after  [<m>¶anchor¶see <m>LATEXhere¶] math 2 paras 3 fields 1 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+  63.8s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  64.0s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  64.0s     equation now 47-49 [2 chars]; field result 
+  64.2s     caret 54; typed: [<m>¶anchor¶see <m>LATEXZhere¶] math 2 paras 3 fields 1 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+  64.3s     undo1 True == after: True; undo2 True == before: True; tracking True
+  64.3s     (1.8s)
+  65.6s main/space/plain/ref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  65.6s     messages [] paste True
+  65.6s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {}
+  65.6s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  65.7s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+  65.7s     caret 86; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  65.8s     undo1 True == after: True; undo2 True == before: True; tracking False
+  65.8s     (1.5s)
+  67.1s main/space/plain/eqref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  67.1s     messages [] paste True
+  67.1s     after  [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+  67.2s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  67.2s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+  67.2s     caret 88; typed: [<m>¶anchor¶see <m>(1)Z here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  67.4s     undo1 True == after: True; undo2 True == before: True; tracking False
+  68.6s     to save: [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+  69.2s     reopened: [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+  69.3s     (3.5s)
+  70.2s main/space/plain/pageref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  70.2s     messages [] paste True
+  70.2s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {}
+  70.3s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  70.3s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+  70.4s     caret 90; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  70.4s     undo1 True == after: True; undo2 True == before: True; tracking False
+  70.5s     (1.2s)
+  71.8s main/space/plain/tex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  71.8s     messages [] paste True
+  71.8s     after  [<m>¶anchor¶see <m>TEX here¶] math 2 paras 3 fields 1 revs {}
+  71.8s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  71.9s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  71.9s     equation now 47-49 [2 chars]; field result 
+  71.9s     caret 52; typed: [<m>¶anchor¶see <m>TEXZ here¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+  72.3s     undo1 True == after: True; undo2 True == before: True; tracking False
+  72.3s     (1.9s)
+  73.4s main/space/plain/latex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  73.4s     messages [] paste True
+  73.4s     after  [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+  73.4s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  73.6s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  73.6s     equation now 47-49 [2 chars]; field result 
+  73.8s     caret 54; typed: [<m>¶anchor¶see <m>LATEXZ here¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+  73.9s     undo1 True == after: True; undo2 True == before: True; tracking False
+  74.8s     to save: [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+  75.3s     reopened: [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+  75.5s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  75.5s     (3.2s)
+  76.7s main/space/tracked/ref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  76.7s     messages [] paste True
+  76.7s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {1[1] 3[1]}
+  76.7s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  76.8s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+  77.0s     caret 86; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {1[1Z] 3[1]}; Z [Z] in math 0
+  77.1s     undo1 True == after: True; undo2 True == before: True; tracking True
+  77.1s     (1.6s)
+  78.6s main/space/tracked/eqref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  78.6s     messages [] paste True
+  78.6s     after  [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {1[(1)] 3[1]}
+  78.6s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  78.7s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+  78.7s     caret 88; typed: [<m>¶anchor¶see <m>(1)Z here¶] math 2 paras 3 fields 2 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+  78.9s     undo1 True == after: True; undo2 True == before: True; tracking True
+  79.0s     (1.8s)
+  80.2s main/space/tracked/pageref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  80.2s     messages [] paste True
+  80.2s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {1[1]}
+  80.2s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  80.3s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+  80.3s     caret 90; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {1[1Z]}; Z [Z] in math 0
+  80.6s     undo1 True == after: True; undo2 True == before: True; tracking True
+  80.6s     (1.7s)
+  82.0s main/space/tracked/tex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  82.0s     messages [] paste True
+  82.0s     after  [<m>¶anchor¶see <m>TEX here¶] math 2 paras 3 fields 1 revs {1[TEX] 3[T] 3[E]}
+  82.0s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  82.1s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  82.2s     equation now 47-49 [2 chars]; field result 
+  82.3s     caret 52; typed: [<m>¶anchor¶see <m>TEXZ here¶] math 2 paras 3 fields 1 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+  82.4s     undo1 True == after: True; undo2 True == before: True; tracking True
+  82.4s     (1.8s)
+  83.7s main/space/tracked/latex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  83.7s     messages [] paste True
+  83.7s     after  [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+  83.7s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  83.9s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  83.9s     equation now 47-49 [2 chars]; field result 
+  84.0s     caret 54; typed: [<m>¶anchor¶see <m>LATEXZ here¶] math 2 paras 3 fields 1 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+  84.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+  84.3s     (1.9s)
+  85.3s main/parend/plain/ref  before [<m>¶anchor¶see <m>¶] math 2 paras 3 fields 1 revs {}
+  85.3s     messages [] paste True
+  85.3s     after  [<m>¶anchor¶see <m>1¶] math 2 paras 3 fields 2 revs {}
+  85.3s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  85.4s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+  85.4s     caret 86; typed: [<m>¶anchor¶see <m>1Z¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  85.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+  85.5s     (1.3s)
+  86.9s main/parend/plain/eqref  before [<m>¶anchor¶see <m>¶] math 2 paras 3 fields 1 revs {}
+  86.9s     messages [] paste True
+  86.9s     after  [<m>¶anchor¶see <m>(1)¶] math 2 paras 3 fields 2 revs {}
+  86.9s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  86.9s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+  87.0s     caret 88; typed: [<m>¶anchor¶see <m>(1)Z¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  87.1s     undo1 True == after: True; undo2 True == before: True; tracking False
+  88.3s     to save: [<m>¶anchor¶see <m>(1)¶] math 2 paras 3 fields 2 revs {}
+  88.9s     reopened: [<m>¶anchor¶see <m>(1)¶] math 2 paras 3 fields 2 revs {}
+  88.9s     (3.4s)
+  89.9s main/parend/plain/pageref  before [<m>¶anchor¶see <m>¶] math 2 paras 3 fields 1 revs {}
+  89.9s     messages [] paste True
+  89.9s     after  [<m>¶anchor¶see <m>1¶] math 2 paras 3 fields 2 revs {}
+  90.0s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  90.0s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+  90.0s     caret 90; typed: [<m>¶anchor¶see <m>1Z¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  90.1s     undo1 True == after: True; undo2 True == before: True; tracking False
+  90.1s     (1.2s)
+  91.5s main/parend/plain/tex  before [<m>¶anchor¶see <m>¶] math 2 paras 3 fields 1 revs {}
+  91.5s     messages [] paste True
+  91.5s     after  [<m>¶anchor¶see <m>TEX¶] math 2 paras 3 fields 1 revs {}
+  91.5s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  91.6s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  91.6s     equation now 47-49 [2 chars]; field result 
+  91.7s     caret 52; typed: [<m>¶anchor¶see <m>TEXZ¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+  91.9s     undo1 True == after: True; undo2 True == before: True; tracking False
+  91.9s     (1.8s)
+  93.1s main/parend/plain/latex  before [<m>¶anchor¶see <m>¶] math 2 paras 3 fields 1 revs {}
+  93.1s     messages [] paste True
+  93.1s     after  [<m>¶anchor¶see <m>LATEX¶] math 2 paras 3 fields 1 revs {}
+  93.1s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  93.3s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  93.3s     equation now 47-49 [2 chars]; field result 
+  93.5s     caret 54; typed: [<m>¶anchor¶see <m>LATEXZ¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+  93.6s     undo1 True == after: True; undo2 True == before: True; tracking False
+  94.5s     to save: [<m>¶anchor¶see <m>LATEX¶] math 2 paras 3 fields 1 revs {}
+  94.9s     reopened: [<m>¶anchor¶see <m>LATEX¶] math 2 paras 3 fields 1 revs {}
+  95.1s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  95.2s     (3.2s)
+  96.4s main/parend/tracked/ref  before [<m>¶anchor¶see <m>¶] math 2 paras 3 fields 1 revs {}
+  96.4s     messages [] paste True
+  96.4s     after  [<m>¶anchor¶see <m>1¶] math 2 paras 3 fields 2 revs {1[1] 3[1]}
+  96.4s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  96.4s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+  96.6s     caret 86; typed: [<m>¶anchor¶see <m>1Z¶] math 2 paras 3 fields 2 revs {1[1Z] 3[1]}; Z [Z] in math 0
+  96.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+  96.8s     (1.6s)
+  98.3s main/parend/tracked/eqref  before [<m>¶anchor¶see <m>¶] math 2 paras 3 fields 1 revs {}
+  98.3s     messages [] paste True
+  98.3s     after  [<m>¶anchor¶see <m>(1)¶] math 2 paras 3 fields 2 revs {1[(1)] 3[1]}
+  98.3s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  98.3s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+  98.4s     caret 88; typed: [<m>¶anchor¶see <m>(1)Z¶] math 2 paras 3 fields 2 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+  98.5s     undo1 True == after: True; undo2 True == before: True; tracking True
+  98.5s     (1.8s)
+  99.8s main/parend/tracked/pageref  before [<m>¶anchor¶see <m>¶] math 2 paras 3 fields 1 revs {}
+  99.8s     messages [] paste True
+  99.8s     after  [<m>¶anchor¶see <m>1¶] math 2 paras 3 fields 2 revs {1[1]}
+  99.9s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  99.9s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+ 100.0s     caret 90; typed: [<m>¶anchor¶see <m>1Z¶] math 2 paras 3 fields 2 revs {1[1Z]}; Z [Z] in math 0
+ 100.3s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 100.3s     (1.8s)
+ 101.4s main/parend/tracked/tex  before [<m>¶anchor¶see <m>¶] math 2 paras 3 fields 1 revs {}
+ 101.4s     messages [] paste True
+ 101.4s     after  [<m>¶anchor¶see <m>TEX¶] math 2 paras 3 fields 1 revs {1[TEX] 3[T] 3[E]}
+ 101.4s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 101.5s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 101.5s     equation now 47-49 [2 chars]; field result 
+ 101.7s     caret 52; typed: [<m>¶anchor¶see <m>TEXZ¶] math 2 paras 3 fields 1 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+ 101.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 101.8s     (1.5s)
+ 103.5s main/parend/tracked/latex  before [<m>¶anchor¶see <m>¶] math 2 paras 3 fields 1 revs {}
+ 103.5s     messages [] paste True
+ 103.5s     after  [<m>¶anchor¶see <m>LATEX¶] math 2 paras 3 fields 1 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+ 103.5s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 103.7s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 103.7s     equation now 47-49 [2 chars]; field result 
+ 103.8s     caret 54; typed: [<m>¶anchor¶see <m>LATEXZ¶] math 2 paras 3 fields 1 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+ 104.0s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 104.0s     (2.2s)
+ 105.1s main/prime/plain/ref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 105.1s     messages [] paste True
+ 105.1s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {}
+ 105.2s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font Cambria Math
+ 105.2s     equation now 47-50 [3 chars]; field result 85-86, code 51-84
+ 105.4s     caret 87; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+ 105.6s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 105.6s     (1.6s)
+ 107.0s main/prime/plain/eqref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 107.0s     messages [] paste True
+ 107.0s     after  [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+ 107.0s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font Cambria Math
+ 107.0s     equation now 47-50 [3 chars]; field result 86-87, code 52-85
+ 107.1s     caret 89; typed: [<m>¶anchor¶see <m>(1)Z here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+ 107.3s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 108.5s     to save: [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+ 109.0s     reopened: [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+ 109.0s     (3.4s)
+ 110.4s main/prime/plain/pageref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 110.4s     messages [] paste True
+ 110.4s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {}
+ 110.4s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font Cambria Math
+ 110.4s     equation now 47-50 [3 chars]; field result 89-90, code 51-88
+ 110.5s     caret 91; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+ 110.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 110.5s     (1.5s)
+ 112.0s main/prime/plain/tex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 112.0s     messages [] paste True
+ 112.0s     after  [<m>¶anchor¶see <m>TEX here¶] math 2 paras 3 fields 1 revs {}
+ 112.0s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font Cambria Math
+ 112.1s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 112.2s     equation now 47-50 [3 chars]; field result 
+ 112.2s     caret 53; typed: [<m>¶anchor¶see <m>TEXZ here¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+ 112.3s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 112.3s     (1.8s)
+ 113.5s main/prime/plain/latex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 113.5s     messages [] paste True
+ 113.5s     after  [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+ 113.6s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font Cambria Math
+ 113.7s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 113.8s     equation now 47-50 [3 chars]; field result 
+ 113.8s     caret 55; typed: [<m>¶anchor¶see <m>LATEXZ here¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+ 114.1s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 115.1s     to save: [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+ 115.7s     reopened: [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+ 115.9s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 115.9s     (3.6s)
+ 117.0s main/prime/tracked/ref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 117.0s     messages [] paste True
+ 117.0s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {1[1] 3[1]}
+ 117.0s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font Cambria Math
+ 117.2s     equation now 47-50 [3 chars]; field result 85-86, code 51-84
+ 117.3s     caret 87; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {1[1Z] 3[1]}; Z [Z] in math 0
+ 117.4s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 117.4s     (1.5s)
+ 118.8s main/prime/tracked/eqref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 118.8s     messages [] paste True
+ 118.8s     after  [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {1[(1)] 3[1]}
+ 118.9s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font Cambria Math
+ 119.0s     equation now 47-50 [3 chars]; field result 86-87, code 52-85
+ 119.1s     caret 89; typed: [<m>¶anchor¶see <m>(1)Z here¶] math 2 paras 3 fields 2 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+ 119.3s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 119.3s     (1.9s)
+ 120.5s main/prime/tracked/pageref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 120.5s     messages [] paste True
+ 120.5s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {1[1]}
+ 120.5s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font Cambria Math
+ 120.5s     equation now 47-50 [3 chars]; field result 89-90, code 51-88
+ 120.7s     caret 91; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {1[1Z]}; Z [Z] in math 0
+ 120.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 120.8s     (1.5s)
+ 122.1s main/prime/tracked/tex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 122.1s     messages [] paste True
+ 122.1s     after  [<m>¶anchor¶see <m>TEX here¶] math 2 paras 3 fields 1 revs {1[TEX] 3[T] 3[E]}
+ 122.1s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font Cambria Math
+ 122.2s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 122.3s     equation now 47-50 [3 chars]; field result 
+ 122.5s     caret 53; typed: [<m>¶anchor¶see <m>TEXZ here¶] math 2 paras 3 fields 1 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+ 122.6s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 122.7s     (1.9s)
+ 123.8s main/prime/tracked/latex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 123.8s     messages [] paste True
+ 123.8s     after  [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+ 123.8s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font Cambria Math
+ 124.0s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 124.1s     equation now 47-50 [3 chars]; field result 
+ 124.2s     caret 55; typed: [<m>¶anchor¶see <m>LATEXZ here¶] math 2 paras 3 fields 1 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+ 124.3s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 124.4s     (1.7s)
+ 125.7s main/space/bold/plain/ref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 125.7s     messages [] paste True
+ 125.7s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {}
+ 125.8s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold -1 font 游明朝
+ 125.8s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+ 125.8s     caret 86; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+ 125.9s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 126.0s     (1.6s)
+ 127.3s main/space/bold/plain/eqref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 127.3s     messages [] paste True
+ 127.3s     after  [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+ 127.3s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold -1 font 游明朝
+ 127.3s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+ 127.4s     caret 88; typed: [<m>¶anchor¶see <m>(1)Z here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+ 127.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 128.7s     to save: [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+ 129.3s     reopened: [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+ 129.4s     (3.4s)
+ 130.3s main/space/bold/plain/pageref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 130.3s     messages [] paste True
+ 130.3s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {}
+ 130.4s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold -1 font 游明朝
+ 130.4s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+ 130.4s     caret 90; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+ 130.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 130.5s     (1.2s)
+ 131.8s main/space/bold/plain/tex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 131.8s     messages [] paste True
+ 131.8s     after  [<m>¶anchor¶see <m>TEX here¶] math 2 paras 3 fields 1 revs {}
+ 131.9s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold -1 font 游明朝
+ 132.0s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 132.0s     equation now 47-49 [2 chars]; field result 
+ 132.0s     caret 52; typed: [<m>¶anchor¶see <m>TEXZ here¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+ 132.3s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 132.3s     (1.8s)
+ 133.5s main/space/bold/plain/latex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 133.5s     messages [] paste True
+ 133.5s     after  [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+ 133.5s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold -1 font 游明朝
+ 133.7s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 133.8s     equation now 47-49 [2 chars]; field result 
+ 133.9s     caret 54; typed: [<m>¶anchor¶see <m>LATEXZ here¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+ 134.0s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 135.0s     to save: [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+ 135.4s     reopened: [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+ 135.6s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 135.6s     (3.3s)
+ 136.7s main/space/bold/tracked/ref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 136.7s     messages [] paste True
+ 136.7s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {1[1] 3[1]}
+ 136.8s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold -1 font 游明朝
+ 136.9s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+ 137.1s     caret 86; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {1[1Z] 3[1]}; Z [Z] in math 0
+ 137.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 137.2s     (1.6s)
+ 138.7s main/space/bold/tracked/eqref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 138.7s     messages [] paste True
+ 138.7s     after  [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {1[(1)] 3[1]}
+ 138.7s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold -1 font 游明朝
+ 138.7s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+ 138.8s     caret 88; typed: [<m>¶anchor¶see <m>(1)Z here¶] math 2 paras 3 fields 2 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+ 139.1s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 139.1s     (1.8s)
+ 140.3s main/space/bold/tracked/pageref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 140.3s     messages [] paste True
+ 140.3s     after  [<m>¶anchor¶see <m>1 here¶] math 2 paras 3 fields 2 revs {1[1]}
+ 140.3s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold -1 font 游明朝
+ 140.3s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+ 140.5s     caret 90; typed: [<m>¶anchor¶see <m>1Z here¶] math 2 paras 3 fields 2 revs {1[1Z]}; Z [Z] in math 0
+ 140.7s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 140.8s     (1.7s)
+ 141.9s main/space/bold/tracked/tex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 141.9s     messages [] paste True
+ 141.9s     after  [<m>¶anchor¶see <m>TEX here¶] math 2 paras 3 fields 1 revs {1[TEX] 3[T] 3[E]}
+ 141.9s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold -1 font 游明朝
+ 142.0s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 142.0s     equation now 47-49 [2 chars]; field result 
+ 142.1s     caret 52; typed: [<m>¶anchor¶see <m>TEXZ here¶] math 2 paras 3 fields 1 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+ 142.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 142.3s     (1.5s)
+ 143.6s main/space/bold/tracked/latex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+ 143.6s     messages [] paste True
+ 143.6s     after  [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+ 143.7s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold -1 font 游明朝
+ 143.9s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 143.9s     equation now 47-49 [2 chars]; field result 
+ 144.1s     caret 54; typed: [<m>¶anchor¶see <m>LATEXZ here¶] math 2 paras 3 fields 1 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+ 144.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 144.3s     (2.0s)
+ 147.8s footnote/space/plain/ref  before [see <m> here] math 1 paras 1 fields 0 revs {}
+ 147.8s     messages [] paste True
+ 147.8s     after  [see <m>1 here] math 1 paras 1 fields 1 revs {}
+ 147.9s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 147.9s     equation now 6-8 [2 chars]; field result 43-44, code 9-42
+ 148.1s     caret 45; typed: [see <m>1Z here] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 148.7s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 148.7s     (4.4s)
+ 151.7s footnote/space/plain/eqref  before [see <m> here] math 1 paras 1 fields 0 revs {}
+ 151.7s     messages [] paste True
+ 151.7s     after  [see <m>(1) here] math 1 paras 1 fields 1 revs {}
+ 151.7s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 151.7s     equation now 6-8 [2 chars]; field result 44-45, code 10-43
+ 152.0s     caret 47; typed: [see <m>(1)Z here] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 153.0s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 155.8s     to save: [see <m>(1) here] math 1 paras 1 fields 1 revs {}
+ 156.3s     reopened: [see <m>(1) here] math 1 paras 1 fields 1 revs {}
+ 156.3s     (7.6s)
+ 159.9s footnote/space/plain/pageref  before [see <m> here] math 1 paras 1 fields 0 revs {}
+ 159.9s     messages [] paste True
+ 159.9s     after  [see <m>1 here] math 1 paras 1 fields 1 revs {}
+ 159.9s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 159.9s     equation now 6-8 [2 chars]; field result 47-48, code 9-46
+ 160.3s     caret 49; typed: [see <m>1Z here] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 160.7s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 160.8s     (4.4s)
+ 164.1s footnote/space/plain/tex  before [see <m> here] math 1 paras 1 fields 0 revs {}
+ 164.1s     messages [] paste True
+ 164.1s     after  [see <m>TEX here] math 1 paras 1 fields 0 revs {}
+ 164.1s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 164.3s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 164.3s     equation now 6-8 [2 chars]; field result 
+ 164.6s     caret 11; typed: [see <m>TEXZ here] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 165.1s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 165.1s     (4.3s)
+ 168.3s footnote/space/plain/latex  before [see <m> here] math 1 paras 1 fields 0 revs {}
+ 168.3s     messages [] paste True
+ 168.3s     after  [see <m>LATEX here] math 1 paras 1 fields 0 revs {}
+ 168.3s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 168.6s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 168.6s     equation now 6-8 [2 chars]; field result 
+ 168.9s     caret 13; typed: [see <m>LATEXZ here] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 169.4s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 172.3s     to save: [see <m>LATEX here] math 1 paras 1 fields 0 revs {}
+ 172.8s     reopened: [see <m>LATEX here] math 1 paras 1 fields 0 revs {}
+ 173.2s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 173.2s     (8.1s)
+ 176.9s footnote/space/tracked/ref  before [see <m> here] math 1 paras 1 fields 0 revs {}
+ 176.9s     messages [] paste True
+ 176.9s     after  [see <m>1 here] math 1 paras 1 fields 1 revs {1[1] 3[1]}
+ 177.0s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 177.0s     equation now 6-8 [2 chars]; field result 43-44, code 9-42
+ 177.7s     caret 45; typed: [see <m>1Z here] math 1 paras 1 fields 1 revs {1[1Z] 3[1]}; Z [Z] in math 0
+ 178.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 178.3s     (5.0s)
+ 181.6s footnote/space/tracked/eqref  before [see <m> here] math 1 paras 1 fields 0 revs {}
+ 181.6s     messages [] paste True
+ 181.6s     after  [see <m>(1) here] math 1 paras 1 fields 1 revs {1[(1)] 3[1]}
+ 181.6s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 181.6s     equation now 6-8 [2 chars]; field result 44-45, code 10-43
+ 182.4s     caret 47; typed: [see <m>(1)Z here] math 1 paras 1 fields 1 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+ 183.0s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 183.0s     (4.8s)
+ 186.3s footnote/space/tracked/pageref  before [see <m> here] math 1 paras 1 fields 0 revs {}
+ 186.3s     messages [] paste True
+ 186.3s     after  [see <m>1 here] math 1 paras 1 fields 1 revs {1[1]}
+ 186.4s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 186.4s     equation now 6-8 [2 chars]; field result 47-48, code 9-46
+ 186.9s     caret 49; typed: [see <m>1Z here] math 1 paras 1 fields 1 revs {1[1Z]}; Z [Z] in math 0
+ 187.6s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 187.6s     (4.6s)
+ 190.9s footnote/space/tracked/tex  before [see <m> here] math 1 paras 1 fields 0 revs {}
+ 190.9s     messages [] paste True
+ 190.9s     after  [see <m>TEX here] math 1 paras 1 fields 0 revs {1[TEX] 3[T] 3[E]}
+ 190.9s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 191.3s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 191.3s     equation now 6-8 [2 chars]; field result 
+ 191.9s     caret 11; typed: [see <m>TEXZ here] math 1 paras 1 fields 0 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+ 192.5s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 192.5s     (4.9s)
+ 196.1s footnote/space/tracked/latex  before [see <m> here] math 1 paras 1 fields 0 revs {}
+ 196.1s     messages [] paste True
+ 196.1s     after  [see <m>LATEX here] math 1 paras 1 fields 0 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+ 196.1s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 196.8s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 196.8s     equation now 6-8 [2 chars]; field result 
+ 197.3s     caret 13; typed: [see <m>LATEXZ here] math 1 paras 1 fields 0 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+ 198.0s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 198.0s     (5.5s)
+ 201.2s footnote/parend/plain/ref  before [see <m>] math 1 paras 1 fields 0 revs {}
+ 201.2s     messages [] paste True
+ 201.2s     after  [see <m>1] math 1 paras 1 fields 1 revs {}
+ 201.2s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 201.2s     equation now 6-8 [2 chars]; field result 43-44, code 9-42
+ 201.5s     caret 45; typed: [see <m>1Z] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 201.9s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 202.0s     (3.9s)
+ 205.1s footnote/parend/plain/eqref  before [see <m>] math 1 paras 1 fields 0 revs {}
+ 205.1s     messages [] paste True
+ 205.1s     after  [see <m>(1)] math 1 paras 1 fields 1 revs {}
+ 205.1s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 205.2s     equation now 6-8 [2 chars]; field result 44-45, code 10-43
+ 205.5s     caret 47; typed: [see <m>(1)Z] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 206.0s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 208.7s     to save: [see <m>(1)] math 1 paras 1 fields 1 revs {}
+ 209.1s     reopened: [see <m>(1)] math 1 paras 1 fields 1 revs {}
+ 209.1s     (7.2s)
+ 212.5s footnote/parend/plain/pageref  before [see <m>] math 1 paras 1 fields 0 revs {}
+ 212.5s     messages [] paste True
+ 212.5s     after  [see <m>1] math 1 paras 1 fields 1 revs {}
+ 212.7s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 212.8s     equation now 6-8 [2 chars]; field result 47-48, code 9-46
+ 213.2s     caret 49; typed: [see <m>1Z] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 213.7s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 213.7s     (4.6s)
+ 216.7s footnote/parend/plain/tex  before [see <m>] math 1 paras 1 fields 0 revs {}
+ 216.7s     messages [] paste True
+ 216.7s     after  [see <m>TEX] math 1 paras 1 fields 0 revs {}
+ 216.7s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 216.9s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 217.0s     equation now 6-8 [2 chars]; field result 
+ 217.2s     caret 11; typed: [see <m>TEXZ] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 217.7s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 217.7s     (4.0s)
+ 220.8s footnote/parend/plain/latex  before [see <m>] math 1 paras 1 fields 0 revs {}
+ 220.8s     messages [] paste True
+ 220.8s     after  [see <m>LATEX] math 1 paras 1 fields 0 revs {}
+ 220.8s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 221.2s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 221.2s     equation now 6-8 [2 chars]; field result 
+ 221.5s     caret 13; typed: [see <m>LATEXZ] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 221.9s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 224.7s     to save: [see <m>LATEX] math 1 paras 1 fields 0 revs {}
+ 225.1s     reopened: [see <m>LATEX] math 1 paras 1 fields 0 revs {}
+ 225.5s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 225.5s     (7.7s)
+ 229.0s footnote/parend/tracked/ref  before [see <m>] math 1 paras 1 fields 0 revs {}
+ 229.0s     messages [] paste True
+ 229.0s     after  [see <m>1] math 1 paras 1 fields 1 revs {1[1] 3[1]}
+ 229.1s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 229.1s     equation now 6-8 [2 chars]; field result 43-44, code 9-42
+ 229.4s     caret 45; typed: [see <m>1Z] math 1 paras 1 fields 1 revs {1[1Z] 3[1]}; Z [Z] in math 0
+ 230.0s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 230.0s     (4.6s)
+ 233.1s footnote/parend/tracked/eqref  before [see <m>] math 1 paras 1 fields 0 revs {}
+ 233.1s     messages [] paste True
+ 233.1s     after  [see <m>(1)] math 1 paras 1 fields 1 revs {1[(1)] 3[1]}
+ 233.2s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 233.2s     equation now 6-8 [2 chars]; field result 44-45, code 10-43
+ 233.8s     caret 47; typed: [see <m>(1)Z] math 1 paras 1 fields 1 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+ 234.7s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 234.7s     (4.7s)
+ 238.3s footnote/parend/tracked/pageref  before [see <m>] math 1 paras 1 fields 0 revs {}
+ 238.3s     messages [] paste True
+ 238.3s     after  [see <m>1] math 1 paras 1 fields 1 revs {1[1]}
+ 238.3s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 238.3s     equation now 6-8 [2 chars]; field result 47-48, code 9-46
+ 238.6s     caret 49; typed: [see <m>1Z] math 1 paras 1 fields 1 revs {1[1Z]}; Z [Z] in math 0
+ 239.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 239.2s     (4.5s)
+ 242.3s footnote/parend/tracked/tex  before [see <m>] math 1 paras 1 fields 0 revs {}
+ 242.3s     messages [] paste True
+ 242.3s     after  [see <m>TEX] math 1 paras 1 fields 0 revs {1[TEX] 3[T] 3[E]}
+ 242.4s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 242.7s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 242.8s     equation now 6-8 [2 chars]; field result 
+ 243.4s     caret 11; typed: [see <m>TEXZ] math 1 paras 1 fields 0 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+ 244.0s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 244.1s     (4.8s)
+ 247.3s footnote/parend/tracked/latex  before [see <m>] math 1 paras 1 fields 0 revs {}
+ 247.3s     messages [] paste True
+ 247.3s     after  [see <m>LATEX] math 1 paras 1 fields 0 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+ 247.3s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 247.9s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 247.9s     equation now 6-8 [2 chars]; field result 
+ 248.5s     caret 13; typed: [see <m>LATEXZ] math 1 paras 1 fields 0 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+ 249.3s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 249.3s     (5.3s)
+ 252.6s header/space/plain/ref  before [see <m> here¶] math 1 paras 1 fields 0 revs {}
+ 252.6s     messages [] paste True
+ 252.6s     after  [see <m>1 here¶] math 1 paras 1 fields 1 revs {}
+ 252.6s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 252.7s     equation now 4-6 [2 chars]; field result 41-42, code 7-40
+ 253.6s     caret 43; typed: [see <m>1Z here¶] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 254.6s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 254.6s     (5.3s)
+ 258.4s header/space/plain/eqref  before [see <m> here¶] math 1 paras 1 fields 0 revs {}
+ 258.4s     messages [] paste True
+ 258.4s     after  [see <m>(1) here¶] math 1 paras 1 fields 1 revs {}
+ 258.4s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 258.4s     equation now 4-6 [2 chars]; field result 42-43, code 8-41
+ 258.9s     caret 45; typed: [see <m>(1)Z here¶] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 259.8s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 262.8s     to save: [see <m>(1) here¶] math 1 paras 1 fields 1 revs {}
+ 263.4s     reopened: [see <m>(1) here¶] math 1 paras 1 fields 1 revs {}
+ 263.5s     (8.9s)
+ 267.3s header/space/plain/pageref  before [see <m> here¶] math 1 paras 1 fields 0 revs {}
+ 267.3s     messages [] paste True
+ 267.3s     after  [see <m>1 here¶] math 1 paras 1 fields 1 revs {}
+ 267.3s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 267.3s     equation now 4-6 [2 chars]; field result 45-46, code 7-44
+ 267.8s     caret 47; typed: [see <m>1Z here¶] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 269.1s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 269.1s     (5.7s)
+ 272.4s header/space/plain/tex  before [see <m> here¶] math 1 paras 1 fields 0 revs {}
+ 272.4s     messages [] paste True
+ 272.4s     after  [see <m>TEX here¶] math 1 paras 1 fields 0 revs {}
+ 272.4s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 272.7s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 272.8s     equation now 4-6 [2 chars]; field result 
+ 273.7s     caret 9; typed: [see <m>TEXZ here¶] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 274.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 274.5s     (5.4s)
+ 277.9s header/space/plain/latex  before [see <m> here¶] math 1 paras 1 fields 0 revs {}
+ 277.9s     messages [] paste True
+ 277.9s     after  [see <m>LATEX here¶] math 1 paras 1 fields 0 revs {}
+ 277.9s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 278.4s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 278.5s     equation now 4-6 [2 chars]; field result 
+ 279.2s     caret 11; typed: [see <m>LATEXZ here¶] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 280.1s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 283.1s     to save: [see <m>LATEX here¶] math 1 paras 1 fields 0 revs {}
+ 283.8s     reopened: [see <m>LATEX here¶] math 1 paras 1 fields 0 revs {}
+ 284.1s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 284.1s     (9.6s)
+ 288.9s header/space/tracked/ref  before [see <m> here¶] math 1 paras 1 fields 0 revs {}
+ 288.9s     messages [] paste True
+ 288.9s     after  [see <m>1 here¶] math 1 paras 1 fields 1 revs {1[1] 3[1]}
+ 289.0s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 289.0s     equation now 4-6 [2 chars]; field result 41-42, code 7-40
+ 289.5s     caret 43; typed: [see <m>1Z here¶] math 1 paras 1 fields 1 revs {1[1Z] 3[1]}; Z [Z] in math 0
+ 290.5s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 290.5s     (6.4s)
+ 293.8s header/space/tracked/eqref  before [see <m> here¶] math 1 paras 1 fields 0 revs {}
+ 293.8s     messages [] paste True
+ 293.8s     after  [see <m>(1) here¶] math 1 paras 1 fields 1 revs {1[(1)] 3[1]}
+ 293.9s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 293.9s     equation now 4-6 [2 chars]; field result 42-43, code 8-41
+ 294.9s     caret 45; typed: [see <m>(1)Z here¶] math 1 paras 1 fields 1 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+ 295.9s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 295.9s     (5.4s)
+ 299.2s header/space/tracked/pageref  before [see <m> here¶] math 1 paras 1 fields 0 revs {}
+ 299.2s     messages [] paste True
+ 299.2s     after  [see <m>1 here¶] math 1 paras 1 fields 1 revs {1[1]}
+ 299.2s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 299.3s     equation now 4-6 [2 chars]; field result 45-46, code 7-44
+ 300.2s     caret 47; typed: [see <m>1Z here¶] math 1 paras 1 fields 1 revs {1[1Z]}; Z [Z] in math 0
+ 301.1s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 301.1s     (5.2s)
+ 304.5s header/space/tracked/tex  before [see <m> here¶] math 1 paras 1 fields 0 revs {}
+ 304.5s     messages [] paste True
+ 304.5s     after  [see <m>TEX here¶] math 1 paras 1 fields 0 revs {1[TEX] 3[T] 3[E]}
+ 304.5s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 304.9s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 304.9s     equation now 4-6 [2 chars]; field result 
+ 305.7s     caret 9; typed: [see <m>TEXZ here¶] math 1 paras 1 fields 0 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+ 306.7s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 306.8s     (5.6s)
+ 310.2s header/space/tracked/latex  before [see <m> here¶] math 1 paras 1 fields 0 revs {}
+ 310.2s     messages [] paste True
+ 310.2s     after  [see <m>LATEX here¶] math 1 paras 1 fields 0 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+ 310.3s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 310.9s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 310.9s     equation now 4-6 [2 chars]; field result 
+ 311.6s     caret 11; typed: [see <m>LATEXZ here¶] math 1 paras 1 fields 0 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+ 312.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 312.8s     (6.1s)
+ 316.0s header/parend/plain/ref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 316.0s     messages [] paste True
+ 316.0s     after  [see <m>1¶] math 1 paras 1 fields 1 revs {}
+ 316.0s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 316.0s     equation now 4-6 [2 chars]; field result 41-42, code 7-40
+ 316.7s     caret 43; typed: [see <m>1Z¶] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 317.8s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 317.9s     (5.0s)
+ 321.8s header/parend/plain/eqref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 321.8s     messages [] paste True
+ 321.8s     after  [see <m>(1)¶] math 1 paras 1 fields 1 revs {}
+ 321.8s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 321.8s     equation now 4-6 [2 chars]; field result 42-43, code 8-41
+ 322.3s     caret 45; typed: [see <m>(1)Z¶] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 323.2s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 326.2s     to save: [see <m>(1)¶] math 1 paras 1 fields 1 revs {}
+ 327.0s     reopened: [see <m>(1)¶] math 1 paras 1 fields 1 revs {}
+ 327.0s     (9.1s)
+ 330.4s header/parend/plain/pageref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 330.4s     messages [] paste True
+ 330.4s     after  [see <m>1¶] math 1 paras 1 fields 1 revs {}
+ 330.4s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 330.4s     equation now 4-6 [2 chars]; field result 45-46, code 7-44
+ 331.0s     caret 47; typed: [see <m>1Z¶] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 331.8s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 331.9s     (4.9s)
+ 334.9s header/parend/plain/tex  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 334.9s     messages [] paste True
+ 334.9s     after  [see <m>TEX¶] math 1 paras 1 fields 0 revs {}
+ 335.0s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 335.2s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 335.2s     equation now 4-6 [2 chars]; field result 
+ 336.2s     caret 9; typed: [see <m>TEXZ¶] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 337.0s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 337.0s     (5.2s)
+ 340.1s header/parend/plain/latex  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 340.1s     messages [] paste True
+ 340.1s     after  [see <m>LATEX¶] math 1 paras 1 fields 0 revs {}
+ 340.1s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 340.4s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 340.5s     equation now 4-6 [2 chars]; field result 
+ 341.4s     caret 11; typed: [see <m>LATEXZ¶] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 342.2s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 345.1s     to save: [see <m>LATEX¶] math 1 paras 1 fields 0 revs {}
+ 345.8s     reopened: [see <m>LATEX¶] math 1 paras 1 fields 0 revs {}
+ 346.2s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 346.2s     (9.2s)
+ 350.6s header/parend/tracked/ref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 350.6s     messages [] paste True
+ 350.6s     after  [see <m>1¶] math 1 paras 1 fields 1 revs {1[1] 3[1]}
+ 350.6s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 350.7s     equation now 4-6 [2 chars]; field result 41-42, code 7-40
+ 351.2s     caret 43; typed: [see <m>1Z¶] math 1 paras 1 fields 1 revs {1[1Z] 3[1]}; Z [Z] in math 0
+ 352.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 352.2s     (6.0s)
+ 355.9s header/parend/tracked/eqref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 355.9s     messages [] paste True
+ 355.9s     after  [see <m>(1)¶] math 1 paras 1 fields 1 revs {1[(1)] 3[1]}
+ 356.0s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 356.0s     equation now 4-6 [2 chars]; field result 42-43, code 8-41
+ 356.8s     caret 45; typed: [see <m>(1)Z¶] math 1 paras 1 fields 1 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+ 357.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 357.8s     (5.6s)
+ 361.5s header/parend/tracked/pageref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 361.5s     messages [] paste True
+ 361.5s     after  [see <m>1¶] math 1 paras 1 fields 1 revs {1[1]}
+ 361.5s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 361.6s     equation now 4-6 [2 chars]; field result 45-46, code 7-44
+ 362.5s     caret 47; typed: [see <m>1Z¶] math 1 paras 1 fields 1 revs {1[1Z]}; Z [Z] in math 0
+ 363.5s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 363.5s     (5.7s)
+ 366.9s header/parend/tracked/tex  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 366.9s     messages [] paste True
+ 366.9s     after  [see <m>TEX¶] math 1 paras 1 fields 0 revs {1[TEX] 3[T] 3[E]}
+ 366.9s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 367.3s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 367.3s     equation now 4-6 [2 chars]; field result 
+ 368.1s     caret 9; typed: [see <m>TEXZ¶] math 1 paras 1 fields 0 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+ 369.1s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 369.1s     (5.7s)
+ 372.7s header/parend/tracked/latex  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 372.7s     messages [] paste True
+ 372.7s     after  [see <m>LATEX¶] math 1 paras 1 fields 0 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+ 372.8s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 373.4s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 373.4s     equation now 4-6 [2 chars]; field result 
+ 374.2s     caret 11; typed: [see <m>LATEXZ¶] math 1 paras 1 fields 0 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+ 375.3s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 375.3s     (6.2s)
+ 376.6s textbox/parend/plain/ref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 376.6s     messages [] paste True
+ 376.6s     after  [see <m>1¶] math 1 paras 1 fields 1 revs {}
+ 376.7s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 376.7s     equation now 4-6 [2 chars]; field result 41-42, code 7-40
+ 376.8s     caret 43; typed: [see <m>1Z¶] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 376.9s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 376.9s     (1.7s)
+ 378.1s textbox/parend/plain/eqref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 378.1s     messages [] paste True
+ 378.1s     after  [see <m>(1)¶] math 1 paras 1 fields 1 revs {}
+ 378.1s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 378.2s     equation now 4-6 [2 chars]; field result 42-43, code 8-41
+ 378.5s     caret 45; typed: [see <m>(1)Z¶] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 378.6s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 379.9s     to save: [see <m>(1)¶] math 1 paras 1 fields 1 revs {}
+ 380.6s     reopened: [see <m>(1)¶] math 1 paras 1 fields 1 revs {}
+ 380.6s     (3.6s)
+ 382.0s textbox/parend/plain/pageref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 382.0s     messages [] paste True
+ 382.0s     after  [see <m>1¶] math 1 paras 1 fields 1 revs {}
+ 382.0s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 382.0s     equation now 4-6 [2 chars]; field result 45-46, code 7-44
+ 382.1s     caret 47; typed: [see <m>1Z¶] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 382.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 382.5s     (1.9s)
+ 383.6s textbox/parend/plain/tex  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 383.6s     messages [] paste True
+ 383.6s     after  [see <m>TEX¶] math 1 paras 1 fields 0 revs {}
+ 383.6s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 383.8s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 383.8s     equation now 4-6 [2 chars]; field result 
+ 383.9s     caret 9; typed: [see <m>TEXZ¶] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 384.1s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 384.1s     (1.6s)
+ 385.4s textbox/parend/plain/latex  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 385.4s     messages [] paste True
+ 385.4s     after  [see <m>LATEX¶] math 1 paras 1 fields 0 revs {}
+ 385.4s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 385.8s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 385.8s     equation now 4-6 [2 chars]; field result 
+ 385.9s     caret 11; typed: [see <m>LATEXZ¶] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 386.0s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 387.1s     to save: [see <m>LATEX¶] math 1 paras 1 fields 0 revs {}
+ 387.7s     reopened: [see <m>LATEX¶] math 1 paras 1 fields 0 revs {}
+ 388.0s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 388.0s     (4.0s)
+ 389.7s textbox/parend/tracked/ref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 389.7s     messages [] paste True
+ 389.7s     after  [see <m>1¶] math 1 paras 1 fields 1 revs {1[1] 3[1]}
+ 389.8s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 389.8s     equation now 4-6 [2 chars]; field result 41-42, code 7-40
+ 390.0s     caret 43; typed: [see <m>1Z¶] math 1 paras 1 fields 1 revs {1[1Z] 3[1]}; Z [Z] in math 0
+ 390.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 390.2s     (2.2s)
+ 391.7s textbox/parend/tracked/eqref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 391.7s     messages [] paste True
+ 391.7s     after  [see <m>(1)¶] math 1 paras 1 fields 1 revs {1[(1)] 3[1]}
+ 391.8s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 391.8s     equation now 4-6 [2 chars]; field result 42-43, code 8-41
+ 392.0s     caret 45; typed: [see <m>(1)Z¶] math 1 paras 1 fields 1 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+ 392.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 392.2s     (2.0s)
+ 393.5s textbox/parend/tracked/pageref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 393.5s     messages [] paste True
+ 393.5s     after  [see <m>1¶] math 1 paras 1 fields 1 revs {1[1]}
+ 393.5s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 393.6s     equation now 4-6 [2 chars]; field result 45-46, code 7-44
+ 393.9s     caret 47; typed: [see <m>1Z¶] math 1 paras 1 fields 1 revs {1[1Z]}; Z [Z] in math 0
+ 394.1s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 394.1s     (1.9s)
+ 396.0s textbox/parend/tracked/tex  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 396.0s     messages [] paste True
+ 396.0s     after  [see <m>TEX¶] math 1 paras 1 fields 0 revs {1[TEX] 3[T] 3[E]}
+ 396.0s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 396.2s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 396.2s     equation now 4-6 [2 chars]; field result 
+ 396.4s     caret 9; typed: [see <m>TEXZ¶] math 1 paras 1 fields 0 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+ 396.9s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 396.9s     (2.8s)
+ 398.5s textbox/parend/tracked/latex  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+ 398.5s     messages [] paste True
+ 398.5s     after  [see <m>LATEX¶] math 1 paras 1 fields 0 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+ 398.5s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 398.8s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 398.8s     equation now 4-6 [2 chars]; field result 
+ 399.3s     caret 11; typed: [see <m>LATEXZ¶] math 1 paras 1 fields 0 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+ 400.1s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 400.1s     (3.2s)
+ 401.3s cell/parend/plain/ref  before [see <m>¶?] math 1 paras 1 fields 0 revs {}
+ 401.3s     messages [] paste True
+ 401.3s     after  [see <m>1¶?] math 1 paras 1 fields 1 revs {}
+ 401.3s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 401.4s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+ 401.4s     caret 86; typed: [see <m>1Z¶?] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 401.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 401.5s     (1.5s)
+ 403.1s cell/parend/plain/eqref  before [see <m>¶?] math 1 paras 1 fields 0 revs {}
+ 403.1s     messages [] paste True
+ 403.1s     after  [see <m>(1)¶?] math 1 paras 1 fields 1 revs {}
+ 403.2s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 403.2s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+ 403.2s     caret 88; typed: [see <m>(1)Z¶?] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 403.3s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 404.5s     to save: [see <m>(1)¶?] math 1 paras 1 fields 1 revs {}
+ 405.2s     reopened: [see <m>(1)¶?] math 1 paras 1 fields 1 revs {}
+ 405.2s     (3.6s)
+ 406.5s cell/parend/plain/pageref  before [see <m>¶?] math 1 paras 1 fields 0 revs {}
+ 406.5s     messages [] paste True
+ 406.5s     after  [see <m>1¶?] math 1 paras 1 fields 1 revs {}
+ 406.6s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 406.7s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+ 406.8s     caret 90; typed: [see <m>1Z¶?] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 406.9s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 407.0s     (1.8s)
+ 408.3s cell/parend/plain/tex  before [see <m>¶?] math 1 paras 1 fields 0 revs {}
+ 408.3s     messages [] paste True
+ 408.3s     after  [see <m>TEX¶?] math 1 paras 1 fields 0 revs {}
+ 408.3s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 408.4s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 408.4s     equation now 47-49 [2 chars]; field result 
+ 408.5s     caret 52; typed: [see <m>TEXZ¶?] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 408.8s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 408.8s     (1.9s)
+ 409.9s cell/parend/plain/latex  before [see <m>¶?] math 1 paras 1 fields 0 revs {}
+ 409.9s     messages [] paste True
+ 409.9s     after  [see <m>LATEX¶?] math 1 paras 1 fields 0 revs {}
+ 409.9s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 410.1s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 410.1s     equation now 47-49 [2 chars]; field result 
+ 410.2s     caret 54; typed: [see <m>LATEXZ¶?] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 410.3s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 411.6s     to save: [see <m>LATEX¶?] math 1 paras 1 fields 0 revs {}
+ 412.1s     reopened: [see <m>LATEX¶?] math 1 paras 1 fields 0 revs {}
+ 412.3s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 412.4s     (3.5s)
+ 414.0s cell/parend/tracked/ref  before [see <m>¶?] math 1 paras 1 fields 0 revs {}
+ 414.0s     messages [] paste True
+ 414.0s     after  [see <m>1¶?] math 1 paras 1 fields 1 revs {1[1] 3[1]}
+ 414.0s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 414.0s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+ 414.1s     caret 86; typed: [see <m>1Z¶?] math 1 paras 1 fields 1 revs {1[1Z] 3[1]}; Z [Z] in math 0
+ 414.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 414.3s     (1.9s)
+ 416.0s cell/parend/tracked/eqref  before [see <m>¶?] math 1 paras 1 fields 0 revs {}
+ 416.0s     messages [] paste True
+ 416.0s     after  [see <m>(1)¶?] math 1 paras 1 fields 1 revs {1[(1)] 3[1]}
+ 416.0s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 416.1s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+ 416.1s     caret 88; typed: [see <m>(1)Z¶?] math 1 paras 1 fields 1 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+ 416.3s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 416.3s     (2.0s)
+ 418.0s cell/parend/tracked/pageref  before [see <m>¶?] math 1 paras 1 fields 0 revs {}
+ 418.0s     messages [] paste True
+ 418.0s     after  [see <m>1¶?] math 1 paras 1 fields 1 revs {1[1]}
+ 418.0s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 418.0s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+ 418.1s     caret 90; typed: [see <m>1Z¶?] math 1 paras 1 fields 1 revs {1[1Z]}; Z [Z] in math 0
+ 418.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 418.2s     (1.9s)
+ 419.6s cell/parend/tracked/tex  before [see <m>¶?] math 1 paras 1 fields 0 revs {}
+ 419.6s     messages [] paste True
+ 419.6s     after  [see <m>TEX¶?] math 1 paras 1 fields 0 revs {1[TEX] 3[T] 3[E]}
+ 419.6s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 419.7s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 419.7s     equation now 47-49 [2 chars]; field result 
+ 420.0s     caret 52; typed: [see <m>TEXZ¶?] math 1 paras 1 fields 0 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+ 420.2s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 420.2s     (2.0s)
+ 421.4s cell/parend/tracked/latex  before [see <m>¶?] math 1 paras 1 fields 0 revs {}
+ 421.4s     messages [] paste True
+ 421.4s     after  [see <m>LATEX¶?] math 1 paras 1 fields 0 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+ 421.4s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 421.6s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 421.6s     equation now 47-49 [2 chars]; field result 
+ 421.8s     caret 54; typed: [see <m>LATEXZ¶?] math 1 paras 1 fields 0 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+ 421.9s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 421.9s     (1.8s)
+ 423.3s cell/space/plain/ref  before [see <m> here¶?] math 1 paras 1 fields 0 revs {}
+ 423.3s     messages [] paste True
+ 423.3s     after  [see <m>1 here¶?] math 1 paras 1 fields 1 revs {}
+ 423.3s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 423.3s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+ 423.4s     caret 86; typed: [see <m>1Z here¶?] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 423.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 423.5s     (1.6s)
+ 424.8s cell/space/plain/eqref  before [see <m> here¶?] math 1 paras 1 fields 0 revs {}
+ 424.8s     messages [] paste True
+ 424.8s     after  [see <m>(1) here¶?] math 1 paras 1 fields 1 revs {}
+ 424.9s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 424.9s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+ 425.0s     caret 88; typed: [see <m>(1)Z here¶?] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 425.1s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 426.4s     to save: [see <m>(1) here¶?] math 1 paras 1 fields 1 revs {}
+ 427.1s     reopened: [see <m>(1) here¶?] math 1 paras 1 fields 1 revs {}
+ 427.1s     (3.6s)
+ 428.2s cell/space/plain/pageref  before [see <m> here¶?] math 1 paras 1 fields 0 revs {}
+ 428.2s     messages [] paste True
+ 428.2s     after  [see <m>1 here¶?] math 1 paras 1 fields 1 revs {}
+ 428.2s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 428.2s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+ 428.3s     caret 90; typed: [see <m>1Z here¶?] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+ 428.4s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 428.4s     (1.3s)
+ 430.1s cell/space/plain/tex  before [see <m> here¶?] math 1 paras 1 fields 0 revs {}
+ 430.1s     messages [] paste True
+ 430.1s     after  [see <m>TEX here¶?] math 1 paras 1 fields 0 revs {}
+ 430.2s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 430.3s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 430.3s     equation now 47-49 [2 chars]; field result 
+ 430.4s     caret 52; typed: [see <m>TEXZ here¶?] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 430.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 430.5s     (2.1s)
+ 431.9s cell/space/plain/latex  before [see <m> here¶?] math 1 paras 1 fields 0 revs {}
+ 431.9s     messages [] paste True
+ 431.9s     after  [see <m>LATEX here¶?] math 1 paras 1 fields 0 revs {}
+ 432.1s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 432.2s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 432.3s     equation now 47-49 [2 chars]; field result 
+ 432.3s     caret 54; typed: [see <m>LATEXZ here¶?] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+ 432.4s     undo1 True == after: True; undo2 True == before: True; tracking False
+ 433.6s     to save: [see <m>LATEX here¶?] math 1 paras 1 fields 0 revs {}
+ 434.3s     reopened: [see <m>LATEX here¶?] math 1 paras 1 fields 0 revs {}
+ 434.5s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 434.5s     (4.0s)
+ 435.9s cell/space/tracked/ref  before [see <m> here¶?] math 1 paras 1 fields 0 revs {}
+ 435.9s     messages [] paste True
+ 435.9s     after  [see <m>1 here¶?] math 1 paras 1 fields 1 revs {1[1] 3[1]}
+ 436.0s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 436.1s     equation now 47-49 [2 chars]; field result 84-85, code 50-83
+ 436.2s     caret 86; typed: [see <m>1Z here¶?] math 1 paras 1 fields 1 revs {1[1Z] 3[1]}; Z [Z] in math 0
+ 436.3s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 436.4s     (1.8s)
+ 437.7s cell/space/tracked/eqref  before [see <m> here¶?] math 1 paras 1 fields 0 revs {}
+ 437.7s     messages [] paste True
+ 437.7s     after  [see <m>(1) here¶?] math 1 paras 1 fields 1 revs {1[(1)] 3[1]}
+ 437.8s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 437.8s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+ 437.9s     caret 88; typed: [see <m>(1)Z here¶?] math 1 paras 1 fields 1 revs {1[(1)Z] 3[1]}; Z [Z] in math 0
+ 438.1s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 438.1s     (1.7s)
+ 439.4s cell/space/tracked/pageref  before [see <m> here¶?] math 1 paras 1 fields 0 revs {}
+ 439.4s     messages [] paste True
+ 439.4s     after  [see <m>1 here¶?] math 1 paras 1 fields 1 revs {1[1]}
+ 439.4s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 439.4s     equation now 47-49 [2 chars]; field result 88-89, code 50-87
+ 439.6s     caret 90; typed: [see <m>1Z here¶?] math 1 paras 1 fields 1 revs {1[1Z]}; Z [Z] in math 0
+ 439.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 439.9s     (1.8s)
+ 441.2s cell/space/tracked/tex  before [see <m> here¶?] math 1 paras 1 fields 0 revs {}
+ 441.2s     messages [] paste True
+ 441.2s     after  [see <m>TEX here¶?] math 1 paras 1 fields 0 revs {1[TEX] 3[T] 3[E]}
+ 441.2s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 441.3s     letters: T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 441.3s     equation now 47-49 [2 chars]; field result 
+ 441.4s     caret 52; typed: [see <m>TEXZ here¶?] math 1 paras 1 fields 0 revs {1[TEXZ] 3[T] 3[E]}; Z [Z] in math 0
+ 441.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 441.8s     (1.9s)
+ 443.2s cell/space/tracked/latex  before [see <m> here¶?] math 1 paras 1 fields 0 revs {}
+ 443.2s     messages [] paste True
+ 443.2s     after  [see <m>LATEX here¶?] math 1 paras 1 fields 0 revs {1[LATEX] 3[L] 3[A] 3[T] 3[E]}
+ 443.2s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+ 443.3s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+ 443.4s     equation now 47-49 [2 chars]; field result 
+ 443.5s     caret 54; typed: [see <m>LATEXZ here¶?] math 1 paras 1 fields 0 revs {1[LATEXZ] 3[L] 3[A] 3[T] 3[E]}; Z [Z] in math 0
+ 443.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+ 443.9s     (2.1s)

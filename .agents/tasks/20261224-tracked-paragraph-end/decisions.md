@@ -1,0 +1,4 @@
+- [Codex] The mark step lives in `InsertTrackedInlinePackage`, called from `InsertPackage` only for tracked inline insertions at an original caret.
+- [Codex] The check shares setup, snapshot, revision and undo helpers, with one block per case.
+- [Codex] Snapshots cover the whole story, so undo and save also check note boundaries and a following note.
+- [Codex] T1, T2 and T7 paste again after both undo checks before saving.

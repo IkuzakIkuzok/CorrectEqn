@@ -1,0 +1,40 @@
+== paste-inline / main-deleted-mark  msgs []
+  before: P m # ( 1 ) P P s e e   P<2> n e x t P
+  after:  P m # ( 1 ) P P s e e   m<1> P<2> n e x t P
+  undo: True -> P m # ( 1 ) P P s e e   P<2> n e x t P
+  revisions: 2[¶]
+== paste-inline / footnote-first-of-two  msgs []
+  before:    s e e   P    l a t e r P
+  after:     s e m<1> e   P    l a t e r P
+  undo: True ->    s e e   P    l a t e r P
+  revisions: 
+== paste-inline / endnote  msgs []
+  before:    s e e   P
+  after:     s e m<1> e   P
+  undo: True ->    s e e   P
+  revisions: 
+== paste-inline / main-middle  msgs []
+  before: m m m ? m m m m m m m m m P P
+  after:  m m m ? m m m m m m m m m P m<1> P
+  undo: True -> m m m ? m m m m m m m m m P P
+  revisions: 
+== paste-ref / main-deleted-mark  msgs []
+  before: P m # ( 1 ) P P s e e   P<2> n e x t P
+  after:  P m # ( 1 ) P P s e e   1<13> P<2> n e x t P
+  undo: True -> P m # ( 1 ) P P s e e   P<2> n e x t P
+  revisions: 2[¶]
+== paste-ref / footnote-first-of-two  msgs [CorrectEqn: Label not found: eq:a]
+  before:    s e e   P    l a t e r P
+  after:     s e e   P    l a t e r P
+  undo: True ->    P    l a t e r P
+  revisions: 
+== paste-ref / endnote  msgs [CorrectEqn: Label not found: eq:a]
+  before:    s e e   P
+  after:     s e e   P
+  undo: True ->    P
+  revisions: 
+== paste-ref / main-middle  msgs [CorrectEqn: Label not found: eq:a]
+  before: m m m ? m m m m m m m m m P P
+  after:  m m m ? m m m m m m m m m P P
+  undo: True -> a n c h o r P s e e   P n e x t P
+  revisions: 
