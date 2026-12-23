@@ -1,0 +1,40 @@
+   6.1s main/start/plain/ref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+   6.1s     messages [] paste True
+   6.1s     after  [<m>¶anchor¶see 1<m> here¶] math 2 paras 3 fields 2 revs {}
+   6.2s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+   6.2s     equation now 84-86 [2 chars]; field result 82-83, code 48-81
+   6.4s     caret 84; typed: [<m>¶anchor¶see 1Z<m> here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+   6.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+   6.5s     (3.2s)
+   7.5s main/start/plain/eqref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+   7.5s     messages [] paste True
+   7.5s     after  [<m>¶anchor¶see (1)<m> here¶] math 2 paras 3 fields 2 revs {}
+   7.6s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+   7.6s     equation now 86-88 [2 chars]; field result 83-84, code 49-82
+   7.6s     caret 86; typed: [<m>¶anchor¶see (1)Z<m> here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+   7.7s     undo1 True == after: True; undo2 True == before: True; tracking False
+   9.0s     to save: [<m>¶anchor¶see (1)<m> here¶] math 2 paras 3 fields 2 revs {}
+   9.7s     reopened: [<m>¶anchor¶see (1)<m> here¶] math 2 paras 3 fields 2 revs {}
+   9.7s     (3.2s)
+  10.7s main/space/plain/eqref  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  10.7s     messages [] paste True
+  10.7s     after  [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+  10.8s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  10.8s     equation now 47-49 [2 chars]; field result 85-86, code 51-84
+  10.9s     caret 88; typed: [<m>¶anchor¶see <m>(1)Z here¶] math 2 paras 3 fields 2 revs {}; Z [Z] in math 0
+  11.0s     undo1 True == after: True; undo2 True == before: True; tracking False
+  12.2s     to save: [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+  12.8s     reopened: [<m>¶anchor¶see <m>(1) here¶] math 2 paras 3 fields 2 revs {}
+  12.8s     (3.1s)
+  14.2s main/space/plain/latex  before [<m>¶anchor¶see <m> here¶] math 2 paras 3 fields 1 revs {}
+  14.2s     messages [] paste True
+  14.2s     after  [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+  14.3s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  14.5s     letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  14.6s     equation now 47-49 [2 chars]; field result 
+  14.8s     caret 54; typed: [<m>¶anchor¶see <m>LATEXZ here¶] math 2 paras 3 fields 1 revs {}; Z [Z] in math 0
+  14.9s     undo1 True == after: True; undo2 True == before: True; tracking False
+  15.8s     to save: [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+  16.4s     reopened: [<m>¶anchor¶see <m>LATEX here¶] math 2 paras 3 fields 1 revs {}
+  16.6s     reopened letters: L 10.5 0 -3.8 0 -76, A 7.5 2 -1.6 4 -32, T 10.5 0 -1.75 0 -35, E 10.5 -2 -1.3 -4 -26, X 10.5 0 0 0 0
+  16.6s     (3.8s)

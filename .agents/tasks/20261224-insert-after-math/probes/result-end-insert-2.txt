@@ -1,0 +1,74 @@
+   5.0s == letter / FieldsAdd : math 41-43, collapsed OMaths 1
+   5.2s   text [see m1hereﾂｶ] OMaths 1 math 41-43 X-in-math n/a field inMath 0 result [1]
+   5.2s   undo 1: True
+   6.0s == letter / MathInsertAfter : math 41-43, collapsed OMaths 1
+   6.1s   text [see mmhereﾂｶ] OMaths 1 math 41-45 X-in-math n/a 
+   6.1s   undo 1: True
+   6.9s == letter / FormattedText : math 41-43, collapsed OMaths 1
+   7.1s   text [see mhmereﾂｶ] OMaths 2 math 45-46 X-in-math n/a 
+   7.1s   undo 1: True
+   7.9s == letter / TempField : math 41-43, collapsed OMaths 1
+   8.0s   text [see mhXereﾂｶ] OMaths 1 math 41-43 X-in-math 0 
+   8.0s   undo 1: True
+   8.7s == letter / NextReplace : math 41-43, collapsed OMaths 1
+   9.0s   text [see mXhereﾂｶ] OMaths 1 math 41-43 X-in-math 0 
+   9.0s   undo 1: True
+   9.8s == letter / InsertXMLRun : math 41-43, collapsed OMaths 1
+  10.0s   text [see mXﾂｶ] OMaths 1 math 41-43 X-in-math 0 
+  10.0s   undo 1: True
+  10.7s == space / FieldsAdd : math 41-43, collapsed OMaths 1
+  10.9s   text [see m1 hereﾂｶ] OMaths 1 math 41-43 X-in-math n/a field inMath 0 result [1]
+  10.9s   undo 1: True
+  11.8s == space / MathInsertAfter : math 41-43, collapsed OMaths 1
+  11.9s   text [see mm hereﾂｶ] OMaths 1 math 41-45 X-in-math n/a 
+  11.9s   undo 1: True
+  12.7s == space / FormattedText : math 41-43, collapsed OMaths 1
+  12.8s   text [see m mhereﾂｶ] OMaths 2 math 45-46 X-in-math n/a 
+  12.8s   undo 1: True
+  13.6s == space / TempField : math 41-43, collapsed OMaths 1
+  13.7s   text [see m Xhereﾂｶ] OMaths 1 math 41-43 X-in-math 0 
+  13.7s   undo 1: True
+  14.4s == space / NextReplace : math 41-43, collapsed OMaths 1
+  14.7s   text [see mX hereﾂｶ] OMaths 1 math 41-43 X-in-math 0 
+  14.7s   undo 1: True
+  15.7s == space / InsertXMLRun : math 41-43, collapsed OMaths 1
+  15.8s   text [see mXﾂｶ] OMaths 1 math 41-43 X-in-math 0 
+  15.8s   undo 1: True
+  16.5s == parend / FieldsAdd : math 41-43, collapsed OMaths 1
+  16.8s   text [see m1ﾂｶ] OMaths 1 math 41-43 X-in-math n/a field inMath 0 result [1]
+  16.8s   undo 1: True
+  17.6s == parend / MathInsertAfter : math 41-43, collapsed OMaths 1
+  17.8s   text [see mmﾂｶ] OMaths 1 math 41-45 X-in-math n/a 
+  17.8s   undo 1: True
+  18.5s == parend / FormattedText : math 41-43, collapsed OMaths 1
+  18.8s   text [see mmﾂｶ] OMaths 1 math 42-45 X-in-math n/a 
+  18.8s   undo 1: True
+  19.5s == parend / TempField : math 41-43, collapsed OMaths 1
+  19.8s   text [see mXﾂｶ] OMaths 1 math 41-43 X-in-math 0 
+  19.8s   undo 1: True
+  20.4s == parend / NextReplace : math 41-43, collapsed OMaths 1
+  20.4s     next is [13], skipped
+  20.5s   text [see mﾂｶ] OMaths 1 math 41-43 X-in-math n/a 
+  20.5s   undo 1: True
+  21.4s == parend / InsertXMLRun : math 41-43, collapsed OMaths 1
+  21.6s   text [see mXﾂｶ] OMaths 1 math 41-43 X-in-math 0 
+  21.6s   undo 1: True
+  22.5s == cell / FieldsAdd : math 39-41, collapsed OMaths 1
+  22.5s   text [a m1] OMaths 1 math 39-41 X-in-math n/a field inMath 0 result [1]
+  22.5s   undo 1: True
+  23.6s == cell / MathInsertAfter : math 39-41, collapsed OMaths 1
+  23.8s   text [a mm] OMaths 1 math 39-43 X-in-math n/a 
+  23.8s   undo 1: True
+  24.5s == cell / FormattedText : math 39-41, collapsed OMaths 1
+  24.7s   text [mz] OMaths 1 math 43-44 X-in-math n/a 
+  24.8s   undo 1: True
+  25.5s == cell / TempField : math 39-41, collapsed OMaths 1
+  25.8s   text [a m] OMaths 1 math 39-41 X-in-math n/a 
+  25.8s   undo 1: True
+  26.5s == cell / NextReplace : math 39-41, collapsed OMaths 1
+  26.5s     next is [13], skipped
+  26.6s   text [a m] OMaths 1 math 39-41 X-in-math n/a 
+  26.6s   undo 1: True
+  27.6s == cell / InsertXMLRun : math 39-41, collapsed OMaths 1
+  27.9s   text [a mXﾂｶ] OMaths 1 math 39-41 X-in-math 0 
+  27.9s   undo 1: True
