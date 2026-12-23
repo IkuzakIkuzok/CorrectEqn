@@ -7,6 +7,7 @@ using CorrectEqn.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Xml.Linq;
 using Word = Microsoft.Office.Interop.Word;
 
 namespace CorrectEqn.Conversion;
@@ -44,14 +45,19 @@ internal sealed class InsertionState
         DebugLog.Write(() => $"InsertionState: range {this.start}-{this.end}, story {this.storyType}, story length {this.storyLength}, paragraphs {this.paragraphCount}");
     }
 
-    internal void Insert(Word.Application application, Word.Range range, string package, bool display)
+    private bool NeedsTemporaryParagraph(Word.Paragraph lastParagraph)
     {
         // Note ranges are reliable only before the edit. This check protects the content as well as the caret,
         // so a failure must stop the conversion rather than silently skip the temporary paragraph.
-        var lastParagraph = LastFinalParagraph(range);
         this.hasNextParagraphInNote = HasNextParagraphInNote(lastParagraph);
-        var needsTemporaryParagraph = (this.storyType == Word.WdStoryType.wdFootnotesStory
+        return (this.storyType == Word.WdStoryType.wdFootnotesStory
             || this.storyType == Word.WdStoryType.wdEndnotesStory) && this.hasNextParagraphInNote == false;
+    }
+
+    internal void Insert(Word.Application application, Word.Range range, string package, bool display)
+    {
+        var lastParagraph = LastFinalParagraph(range);
+        var needsTemporaryParagraph = NeedsTemporaryParagraph(lastParagraph);
         var split = range.Revisions.Cast<Word.Revision>().Any(TrackedText.LeftOut);
         var paragraphEnd = lastParagraph.Range.End;
         var separateDisplay = display && split && (this.end == paragraphEnd
@@ -59,10 +65,23 @@ internal sealed class InsertionState
         application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
         this.recordOpen = true;
         this.insertionAttempted = true;
+        InsertPackage(range, package, paragraphEnd, needsTemporaryParagraph, display, split, separateDisplay);
+        var retainedParagraph = needsTemporaryParagraph && display && !separateDisplay;
+        if (needsTemporaryParagraph && display) this.hasNextParagraphInNote = true;
+        // Read the story length afresh: a Range kept from before shrinks when its end is replaced.
+        // The retained empty paragraph is outside the converted content.
+        this.inserted = range.Duplicate;
+        this.inserted.SetRange(this.start, this.end + StoryLength() - this.storyLength - (retainedParagraph ? 1 : 0));
+        DebugLog.Write(() => $"Inserted: story length {StoryLength()}, paragraphs {ParagraphCount()}, range {this.inserted.Start}-{this.inserted.End}");
+    }
+
+    private void InsertPackage(Word.Range range, string package, int paragraphEnd, bool needsTemporaryParagraph,
+        bool display = false, bool split = false, bool separateDisplay = false)
+    {
         if (needsTemporaryParagraph)
         {
             // Not InsertParagraphAfter: when another note follows, its paragraph goes to the start of that note.
-            var endOfContent = lastParagraph.Range.End - 1;
+            var endOfContent = paragraphEnd - 1;
             StoryRange(endOfContent, endOfContent).InsertBefore("\r");
             if (ParagraphCount() <= this.paragraphCount)
                 throw new InvalidOperationException("Could not add the temporary paragraph inside the note.");
@@ -96,13 +115,6 @@ internal sealed class InsertionState
             if (ParagraphCount() != this.paragraphCount)
                 throw new InvalidOperationException("Could not remove the temporary paragraph inside the note.");
         }
-        var retainedParagraph = needsTemporaryParagraph && display && !separateDisplay;
-        if (needsTemporaryParagraph && display) this.hasNextParagraphInNote = true;
-        // Read the story length afresh: a Range kept from before shrinks when its end is replaced.
-        // The retained empty paragraph is outside the converted content.
-        this.inserted = range.Duplicate;
-        this.inserted.SetRange(this.start, this.end + StoryLength() - this.storyLength - (retainedParagraph ? 1 : 0));
-        DebugLog.Write(() => $"Inserted: story length {StoryLength()}, paragraphs {ParagraphCount()}, range {this.inserted.Start}-{this.inserted.End}");
     }
 
     // Leave earlier deletions in place. Editing from the end keeps the remaining bounds valid.
@@ -178,19 +190,41 @@ internal sealed class InsertionState
         }
     }
 
-    internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
+    private int InsertText(Word.Application application, Word.Range range, string text)
     {
-        DebugLog.Write(() => $"InsertReference: bookmark {name}, style {style}");
+        // Word reports both ends of an equation at a caret, but only the end absorbs new text.
+        // Reading WordOpenXML inside the custom record would split the undo step.
+        var afterMath = this.start == this.end && range.OMaths.Cast<Word.OMath>().Any(math => math.Range.End == this.start);
+        var source = afterMath ? range.Paragraphs[1].Range.WordOpenXML : null;
         application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
         this.recordOpen = true;
         this.insertionAttempted = true;
+        if (!afterMath)
+        {
+            PrepareReplacement(range);
+            ClearReplacedMath(range);
+            var first = range.Start;
+            range.Text = text;
+            return first;
+        }
+
+        // A run without direct formatting takes the paragraph style and stays outside math.
+        var w = OpenXmlNamespaces.WordprocessingML;
+        var run = new XElement(w + "r", new XElement(w + "t", new XAttribute(XNamespace.Xml + "space", "preserve"), text));
+        var package = FlatOpcPackage.Create(new XElement(w + "p", run), source);
+        var lastParagraph = LastFinalParagraph(range);
+        InsertPackage(range, package, lastParagraph.Range.End, NeedsTemporaryParagraph(lastParagraph));
+        range.SetRange(this.start, this.start + text.Length);
+        return this.start;
+    }
+
+    internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
+    {
+        DebugLog.Write(() => $"InsertReference: bookmark {name}, style {style}");
         var parenthesized = style == EquationReferenceStyle.Parenthesized;
-        PrepareReplacement(range);
-        ClearReplacedMath(range);
-        // The placeholder inherits the formatting of the first character or the cleared insertion point.
-        // \* CHARFORMAT keeps the field result plain text in that formatting.
-        var placeholderStart = range.Start + (parenthesized ? 1 : 0);
-        range.Text = parenthesized ? "(X)" : "X";
+        // \* CHARFORMAT keeps the field result plain text in the placeholder's formatting.
+        var first = InsertText(application, range, parenthesized ? "(X)" : "X");
+        var placeholderStart = first + (parenthesized ? 1 : 0);
         var placeholder = StoryRange(placeholderStart, placeholderStart + 1);
         // Word adds the spaces around the code.
         var code = EquationFields.ReferenceCode(name, style == EquationReferenceStyle.Page);
@@ -204,14 +238,8 @@ internal sealed class InsertionState
 
     internal void InsertLogo(Word.Application application, Word.Range range, TexLogo logo)
     {
-        application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
-        this.recordOpen = true;
-        this.insertionAttempted = true;
-        PrepareReplacement(range);
-        ClearReplacedMath(range);
-        var first = range.Start;
         // Only the characters are needed until Word has applied the replacement's inherited font.
-        range.Text = string.Concat(logo.Letters(2).Select(letter => letter.Character));
+        var first = InsertText(application, range, string.Concat(logo.Letters(2).Select(letter => letter.Character)));
         var size = StoryRange(first, first + 1).Font.Size;
         DebugLog.Write(() => $"InsertLogo: {logo.Kind}, size {size}");
         var letters = logo.Letters((int)Math.Round(2 * size));
