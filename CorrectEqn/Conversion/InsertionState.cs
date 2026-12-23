@@ -78,6 +78,8 @@ internal sealed class InsertionState
     private void InsertPackage(Word.Range range, string package, int paragraphEnd, bool needsTemporaryParagraph,
         bool display = false, bool split = false, bool separateDisplay = false)
     {
+        // A replacement can collapse the range too. Only an original caret qualifies.
+        var trackedInlineCaret = !display && this.start == this.end && this.Document.TrackRevisions;
         if (needsTemporaryParagraph)
         {
             // Not InsertParagraphAfter: when another note follows, its paragraph goes to the start of that note.
@@ -97,7 +99,10 @@ internal sealed class InsertionState
             range.SetRange(this.start, Math.Min(this.end, limit - 1));
         }
         PrepareReplacement(range, split);
-        range.InsertXML(package);
+        if (trackedInlineCaret)
+            InsertTrackedInlinePackage(range, package);
+        else
+            range.InsertXML(package);
         if (!separateDisplay)
             RemoveExtraParagraphMark(this.paragraphCount + (needsTemporaryParagraph ? 1 : 0));
         else if (needsTemporaryParagraph)
@@ -117,10 +122,35 @@ internal sealed class InsertionState
         }
     }
 
+    private void InsertTrackedInlinePackage(Word.Range range, string package)
+    {
+        // InsertXML can mark the old paragraph mark as deleted as well as inserting its own.
+        var mark = LastFinalParagraph(range).Range.End - 1;
+        var wasDeleted = StoryRange(mark, mark + 1).Revisions.Cast<Word.Revision>()
+            .Any(revision => revision.Type == Word.WdRevisionType.wdRevisionDelete);
+        var length = StoryLength();
+        range.InsertXML(package);
+        if (wasDeleted) return;
+
+        // Follow the original mark and leave any deletion merged with other text alone.
+        mark += StoryLength() - length;
+        var original = StoryRange(mark, mark + 1);
+        if (original.Text != "\r") return;
+        foreach (Word.Revision revision in original.Revisions)
+        {
+            if (revision.Type != Word.WdRevisionType.wdRevisionDelete) continue;
+            var part = revision.Range;
+            if (part.Start != mark || part.End != mark + 1) continue;
+            revision.Reject();
+            return;
+        }
+    }
+
     // Leave earlier deletions in place. Editing from the end keeps the remaining bounds valid.
     private void PrepareReplacement(Word.Range range, bool collapse = false)
     {
-        if (range.Revisions.Count == 0) return;
+        // Word can report an adjacent revision at a caret, which has nothing to replace.
+        if (range.Start == range.End || range.Revisions.Count == 0) return;
         var parts = TrackedText.FinalPieces(range).Select(part => (part.Start, part.End)).ToList();
         // InsertXML over a whole physical paragraph's text can take its deleted mark too.
         // For split equations insert at a point, even when that boundary is hidden.
