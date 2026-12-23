@@ -199,6 +199,7 @@ internal sealed class InsertionState
         // Only the characters are needed until Word has applied the replacement's inherited font.
         range.Text = string.Concat(logo.Letters(2).Select(letter => letter.Character));
         var size = StoryRange(first, first + 1).Font.Size;
+        DebugLog.Write(() => $"InsertLogo: {logo.Kind}, size {size}");
         var letters = logo.Letters((int)Math.Round(2 * size));
         // Leave the final X untouched so typing continues in the original formatting.
         for (var i = 0; i < letters.Count - 1; i++)

@@ -1,0 +1,6 @@
+- [Codex] Command recognition reuses `LatexLexer.ControlSequenceEnd`, so a logo ends where the lexer ends a control sequence.
+- [Codex] The letter values come from one integer scaling function (half away from zero) for size, raise and spacing.
+- [Codex] `InsertLogo` is a separate method next to `InsertReference`; no shared refactoring of the reference path.
+- [Codex] `Test-TexLogo.ps1` uses shared helpers for letter formatting, snapshots and story variants.
+- [Claude] `InsertLogo` writes a debug log line with the logo kind and the base size, as `InsertReference` logs its insertion.
+- [Claude] Spec W4 originally expected conversion in comments, contradicting 3.2 (every conversion is refused in comments); the human chose to expect the existing refusal (new case W4C), spec commit 8a61382, before implementation.
