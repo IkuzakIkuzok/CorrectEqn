@@ -196,6 +196,12 @@ internal sealed class InsertionState
         this.insertionAttempted = true;
         PrepareReplacement(range);
         var first = range.Start;
+        if (range.OMaths.Count > 0)
+        {
+            // Replacing an equation directly would leave the letters inside the math zone.
+            range.Text = "";
+            range.SetRange(first, first);
+        }
         // Only the characters are needed until Word has applied the replacement's inherited font.
         range.Text = string.Concat(logo.Letters(2).Select(letter => letter.Character));
         var size = StoryRange(first, first + 1).Font.Size;

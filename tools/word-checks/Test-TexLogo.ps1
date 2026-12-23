@@ -215,6 +215,12 @@ $cases = [ordered]@{
         Test-Equal $doc.Content.Text "see TEX here`r" 'main text'
         Test-Equal $doc.OMaths.Count 0 'remaining equations'
         Test-Letters $doc.Content 4 $tex
+        $fontName = (Get-Slice $doc.Content 0 1).Font.Name
+        for ($i = 0; $i -lt $tex.Count; $i++) {
+            $letter = Get-Slice $doc.Content (4 + $i) 1
+            Test-Equal $letter.Font.Italic 0 "letter $i italic"
+            Test-Equal $letter.Font.Name $fontName "letter $i font name"
+        }
     }
 }
 

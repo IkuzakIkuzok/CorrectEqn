@@ -4,3 +4,5 @@
 - [Codex] `Test-TexLogo.ps1` uses shared helpers for letter formatting, snapshots and story variants.
 - [Claude] `InsertLogo` writes a debug log line with the logo kind and the base size, as `InsertReference` logs its insertion.
 - [Claude] Spec W4 originally expected conversion in comments, contradicting 3.2 (every conversion is refused in comments); the human chose to expect the existing refusal (new case W4C), spec commit 8a61382, before implementation.
+- [Codex] InsertLogo collapses the cleared math range at the already-read start position `first`.
+- [Codex] The W8 italic and font-name assertions stay inside W8.
