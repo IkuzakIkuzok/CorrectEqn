@@ -59,7 +59,8 @@ internal static class ConversionTarget
         if (!AppendPiece(position, contentEnd) || mappedCaret < 0) return null;
 
         var source = text.ToString();
-        var found = LatexMathLocator.Find(source, mappedCaret) ?? EquationReference.Find(source, mappedCaret);
+        var found = LatexMathLocator.Find(source, mappedCaret) ?? EquationReference.Find(source, mappedCaret)
+            ?? TexLogo.Find(source, mappedCaret);
         if (found is not { } located) return null;
         var (firstPosition, firstOffset, firstLength) = pieces.FirstOrDefault(p => p.TextStart <= located.Start && located.Start < p.TextStart + p.Length);
         var (lastPosition, lastOffset, lastLength) = pieces.FirstOrDefault(p => p.TextStart < located.End && located.End <= p.TextStart + p.Length);

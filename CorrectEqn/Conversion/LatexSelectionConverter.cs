@@ -116,6 +116,15 @@ internal static class LatexSelectionConverter
                 insertion.EndRecord(application);
                 return true;
             }
+            if (reading.Kind == EquationReadingKind.Logo)
+            {
+                if (RemovesReferencedLabel(range.Document, oldLabels, Array.Empty<string>())) return false;
+                insertion = new InsertionState(range);
+                insertion.InsertLogo(application, range, reading.Logo);
+                if (updateOld) EquationFields.UpdateEquationNumbers(insertion.Document);
+                insertion.EndRecord(application);
+                return true;
+            }
             if (reading.Input is not null)
             {
                 context = reading.Input.Body;

@@ -130,6 +130,37 @@ public sealed class EquationSourceTests
         Assert.Equal(@"\pageref", reading.Error.Detail);
     }
 
+    [Theory] // C7
+    [InlineData(@"\LaTeX", TexLogoKind.LaTeX)]
+    [InlineData(@" \TeX{} ", TexLogoKind.TeX)]
+    public void ReadsLogoBeforeCheckingParagraphCoverage(string text, TexLogoKind kind)
+    {
+        var reading = EquationSource.Read(text, () => throw new InvalidOperationException(), LatexMacros.Empty);
+        AssertSuccess(reading, EquationReadingKind.Logo);
+        Assert.Equal(kind, reading.Logo?.Kind);
+        Assert.Null(reading.Input);
+        Assert.Null(reading.Paragraph);
+        Assert.Null(reading.Reference);
+    }
+
+    [Theory] // C8
+    [InlineData(@"$\LaTeX$", @"\LaTeX", 1)]
+    [InlineData(@"\LaTeXe", @"\LaTeXe", 0)]
+    [InlineData(@"\LaTeX{x}", @"\LaTeX", 0)]
+    public void KeepsUnsupportedCommandErrorsForOtherLogoText(string text, string command, int position)
+    {
+        foreach (var covers in new[] { false, true })
+        {
+            var reading = Read(text, covers);
+            Assert.Equal(EquationReadingKind.Error, reading.Kind);
+            Assert.Null(reading.Logo);
+            Assert.NotNull(reading.Error);
+            Assert.Equal(LatexErrorKind.UnsupportedCommand, reading.Error.Kind);
+            Assert.Equal(command, reading.Error.Detail);
+            Assert.Equal(position, reading.ErrorPosition);
+        }
+    }
+
     [Fact] // A15
     public void MacroErrorsPointToTheCall()
     {

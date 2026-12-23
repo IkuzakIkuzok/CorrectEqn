@@ -1,4 +1,5 @@
 using CorrectEqn.Core;
+using CorrectEqn.Core.Latex;
 using CorrectEqn.Core.Numbering;
 using CorrectEqn.Diagnostics;
 using CorrectEqn.Numbering;
@@ -186,6 +187,31 @@ internal sealed class InsertionState
         // Right after the field end mark (and the closing parenthesis), typed text is outside the field.
         TryMoveCaret(() => Select(range, field.Result.End + 1 + (parenthesized ? 1 : 0)));
         DebugLog.Write(() => $"InsertReference: caret {application.Selection.Start}-{application.Selection.End}");
+    }
+
+    internal void InsertLogo(Word.Application application, Word.Range range, TexLogo logo)
+    {
+        application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
+        this.recordOpen = true;
+        this.insertionAttempted = true;
+        PrepareReplacement(range);
+        var first = range.Start;
+        // Only the characters are needed until Word has applied the replacement's inherited font.
+        range.Text = string.Concat(logo.Letters(2).Select(letter => letter.Character));
+        var size = StoryRange(first, first + 1).Font.Size;
+        var letters = logo.Letters((int)Math.Round(2 * size));
+        // Leave the final X untouched so typing continues in the original formatting.
+        for (var i = 0; i < letters.Count - 1; i++)
+        {
+            var letter = letters[i];
+            var font = StoryRange(first + i, first + i + 1).Font;
+            if (font.Size != letter.HalfPoints / 2f) font.Size = letter.HalfPoints / 2f;
+            if (font.Position != letter.Position) font.Position = letter.Position;
+            // Word truncates spacing towards zero. Go a quarter of a twentieth past the target.
+            if (Math.Round(font.Spacing * 20) != letter.Spacing)
+                font.Spacing = (letter.Spacing + (Math.Sign(letter.Spacing) * 0.25f)) / 20f;
+        }
+        TryMoveCaret(() => Select(range, first + letters.Count));
     }
 
     // Leaves the caret where writing continues (spec 20261211-caret-after-conversion).

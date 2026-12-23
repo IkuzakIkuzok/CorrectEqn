@@ -5,7 +5,7 @@ using System.Xml.Linq;
 
 namespace CorrectEqn.Core;
 
-public enum EquationReadingKind { Reference, Equation, Approximable, Error }
+public enum EquationReadingKind { Reference, Equation, Approximable, Error, Logo }
 
 public sealed class EquationReading
 {
@@ -13,6 +13,12 @@ public sealed class EquationReading
     {
         this.Kind = EquationReadingKind.Reference;
         this.Reference = reference;
+    }
+
+    internal EquationReading(TexLogo logo)
+    {
+        this.Kind = EquationReadingKind.Logo;
+        this.Logo = logo;
     }
 
     internal EquationReading(LatexInput input, XElement paragraph)
@@ -35,6 +41,7 @@ public sealed class EquationReading
 
     public EquationReadingKind Kind { get; }
     public EquationReference? Reference { get; }
+    public TexLogo? Logo { get; }
     public LatexInput? Input { get; }
     public XElement? Paragraph { get; }
     public ApproximateConversion? Approximation { get; }
@@ -54,6 +61,8 @@ public static class EquationSource
 
         var reference = EquationReference.TryRead(text);
         if (reference is not null) return new EquationReading(reference);
+        var logo = TexLogo.TryRead(text);
+        if (logo is not null) return new EquationReading(logo);
 
         var normalised = text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
         var covers = coversWholeParagraphs();
