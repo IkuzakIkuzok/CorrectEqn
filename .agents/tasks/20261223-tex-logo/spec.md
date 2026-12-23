@@ -113,8 +113,11 @@ reference check and before any math reading. No other public API changes.
   `EquationFields.UpdateEquationNumbers` after it (both matter only for the editor replacing an equation). No new
   messages and no new refusals.
 - Insertion (add-in, `InsertionState`): within one `UndoRecord` custom record named `UndoEntry`, the range is
-  prepared as for a reference (`PrepareReplacement`), its text is set to the letters (`TEX` / `LATEX`), the first
-  letter's `Font.Size` gives `h` (`h = round(2 × size)`), and each letter whose value differs from the letter's
+  prepared as for a reference (`PrepareReplacement`); when the prepared range holds math (`Range.OMaths.Count` > 0,
+  which happens when the editor replaces an equation), its text is first set to `""` and the range collapsed at its
+  start, since `Range.Text` on a math zone's range writes the text into the zone (WORD-BEHAVIOR.md, "Text formatted
+  as the TeX logos"); the letters then take the formatting Word gives text at that point (the preceding character's),
+  not the math's. Its text is set to the letters (`TEX` / `LATEX`), the first letter's `Font.Size` gives `h` (`h = round(2 × size)`), and each letter whose value differs from the letter's
   current one gets `Font.Size`, `Font.Position` and `Font.Spacing`, so that the stored `w:sz`, `w:position` (2 ×
   Position) and `w:spacing` equal `Letters(h)` (Word cuts a set value toward zero to its unit, WORD-BEHAVIOR.md, "Text
   formatted as the TeX logos": a spacing is set a quarter unit further from zero). X gets no formatting of its own.
@@ -213,7 +216,7 @@ formulas of 3.2.
 | W5 | Main text `a b`, caret right after `a `; Paste LaTeX with `\TeX` | Result true; no message; paragraph text `a TEXb`; letters T, E, X as W1's T, E, X | R1 | Automated (Word) |
 | W6 | Main text `see $\LaTeX$ here`; caret between `L` and `a` | A message is shown (the current unsupported-command error); the snapshot is unchanged | R3 | Automated (Word) |
 | W7 | Main text `see \LaTeXe here`; caret between `L` and `a` | Message `No equation to convert was found at the cursor.`; the snapshot is unchanged | R3 | Automated (Word) |
-| W8 | Main text `see $a$ here`, converted; then `InsertFromEditor(…, @"\TeX", replacing: true, …)` on the equation as `Test-EditorComments.ps1` replaces one | Result true; no message; paragraph text `see TEX here`; `OMaths.Count` 0; letters T, E, X as W1's | R1 | Automated (Word) |
+| W8 | Main text `see $a$ here`, converted; then `InsertFromEditor(…, @"\TeX", replacing: true, …)` on the equation as `Test-EditorComments.ps1` replaces one | Result true; no message; paragraph text `see TEX here`; `OMaths.Count` 0; letters T, E, X as W1's; each of T, E, X has `Font.Italic` 0 and the `Font.Name` of the `s` of `see` (run of `probes/math-replace.ps1`, 2026-12-23: clearing the math first gives plain text in the paragraph's font) | R1 | Automated (Word) |
 | M1 | See below | | R1, R2 | Manual |
 
 M1 (manual, the installed Release build of this branch, Word visible). Start: close Word; open Word; create a blank
