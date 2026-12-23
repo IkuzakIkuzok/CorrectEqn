@@ -59,10 +59,11 @@ function Get-Snapshot($doc, $target) {
             foreach ($field in $story.Fields) { $parts += "  field $($field.Type) [$($field.Code.Text)]=[$(Format-StoryText $field.Result.Text)]" }
         }
     }
+    # Font properties only: WordOpenXML of a range holding just a space ends Word's process in headers and
+    # footnotes (docs/WORD-BEHAVIOR.md, "Text formatted as the TeX logos").
     foreach ($letter in $target.Paragraphs.Item(1).Range.Characters) {
-        if ($letter.Text -match '[^\x00-\x1f]') {
-            $parts += "  $(Get-Letter $letter) $($letter.Font.Name) $($letter.Font.Bold)"
-        }
+        $font = $letter.Font
+        $parts += "  [$(Format-StoryText $letter.Text)] $($font.Size) $($font.Position) $($font.Spacing) $($font.Name) $($font.Bold)"
     }
     $bookmarks = foreach ($bookmark in $doc.Bookmarks) {
         "bookmark $($bookmark.Name) $($bookmark.Range.StoryType) $($bookmark.Range.Start)-$($bookmark.Range.End)"
