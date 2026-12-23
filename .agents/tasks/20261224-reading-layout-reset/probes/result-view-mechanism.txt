@@ -1,0 +1,5 @@
+baseline: False
+1 reading closed last: True
+2 print closed after it: False
+3 switched off before close: False
+final: False

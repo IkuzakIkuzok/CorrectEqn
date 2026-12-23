@@ -1,0 +1,6 @@
+baseline: ReadingLayout False, View.Type 3
+A read mode closed, then shutdown step (added doc in reading: False): ReadingLayout False, View.Type 3
+B leak left: ReadingLayout True, View.Type 7
+B after a session with only the shutdown step (added doc in reading: False): ReadingLayout False, View.Type 3
+C open read mode closed by the loop, then shutdown step: ReadingLayout False, View.Type 3
+final: ReadingLayout False, View.Type 3

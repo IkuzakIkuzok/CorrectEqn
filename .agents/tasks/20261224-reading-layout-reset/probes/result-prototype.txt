@@ -1,0 +1,9 @@
+03:25:55 default: Opened in Read Mode: False
+03:26:04 PasteLatex A37: == 2 cases, 0 failures
+03:26:14 default: Opened in Read Mode: False
+03:26:24 Unavailable ReadMode: == 1 cases, 0 failures
+03:26:31 default: Opened in Read Mode: False
+03:26:41 Unavailable all: == 6 cases, 0 failures
+03:26:52 default: Opened in Read Mode: False
+03:27:02 PasteLatex all: == 37 cases, 0 failures
+03:27:40 default: Opened in Read Mode: False
