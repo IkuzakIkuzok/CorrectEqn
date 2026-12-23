@@ -166,16 +166,29 @@ internal sealed class InsertionState
 
     private Word.Range StoryRange(int start, int end) => TrackedText.Slice(this.story, start, end);
 
+    private static void ClearReplacedMath(Word.Range range)
+    {
+        // Word also reports math at a caret touching an equation.
+        var first = range.Start;
+        if (first != range.End && range.OMaths.Count > 0)
+        {
+            // Writing the replacement directly would leave it inside the math zone.
+            range.Text = "";
+            range.SetRange(first, first);
+        }
+    }
+
     internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
     {
         DebugLog.Write(() => $"InsertReference: bookmark {name}, style {style}");
         application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
         this.recordOpen = true;
         this.insertionAttempted = true;
-        // Replacing the text keeps the formatting of its first character; the field then replaces a one-character
-        // placeholder and takes that formatting over. \* CHARFORMAT keeps the result plain text in it.
         var parenthesized = style == EquationReferenceStyle.Parenthesized;
         PrepareReplacement(range);
+        ClearReplacedMath(range);
+        // The placeholder inherits the formatting of the first character or the cleared insertion point.
+        // \* CHARFORMAT keeps the field result plain text in that formatting.
         var placeholderStart = range.Start + (parenthesized ? 1 : 0);
         range.Text = parenthesized ? "(X)" : "X";
         var placeholder = StoryRange(placeholderStart, placeholderStart + 1);
@@ -195,13 +208,8 @@ internal sealed class InsertionState
         this.recordOpen = true;
         this.insertionAttempted = true;
         PrepareReplacement(range);
+        ClearReplacedMath(range);
         var first = range.Start;
-        if (range.OMaths.Count > 0)
-        {
-            // Replacing an equation directly would leave the letters inside the math zone.
-            range.Text = "";
-            range.SetRange(first, first);
-        }
         // Only the characters are needed until Word has applied the replacement's inherited font.
         range.Text = string.Concat(logo.Letters(2).Select(letter => letter.Character));
         var size = StoryRange(first, first + 1).Font.Size;

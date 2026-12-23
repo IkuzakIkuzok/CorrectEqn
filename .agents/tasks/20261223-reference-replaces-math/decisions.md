@@ -1,0 +1,2 @@
+- [Codex] The shared helper is `private static void ClearReplacedMath(Word.Range range)` in `InsertionState`.
+- [Codex] `Test-EditorReferences.ps1` has six case blocks with shared setup, editor call, field assertions and undo snapshots; bookmark restoration is compared through captured ranges, not fixed offsets.
