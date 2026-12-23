@@ -1,0 +1,2 @@
+- [Codex] `Close-HarnessDocument` sits right before `Stop-ConversionHarness`, with the other cleanup.
+- [Codex] The view is read through `PSObject.Properties[...].get_Value()` so a failing read throws instead of giving $null (Claude checked: a plain property read swallows a getter's exception in PowerShell 5.1; `get_Value()` throws).

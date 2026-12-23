@@ -87,7 +87,7 @@ try {
             }
         }
         catch { $failures += "THROWN: $($_.Exception.Message)" }
-        finally { $doc.Close([ref]0) }
+        finally { Close-HarnessDocument $doc }
         foreach ($failure in $failures) { Write-Output "  FAIL: $failure" }
         $failed += $failures.Count
     }
