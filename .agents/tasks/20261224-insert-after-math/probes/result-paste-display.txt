@@ -1,0 +1,35 @@
+   6.0s main/display/plain/ref  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+   6.0s     messages [] paste True
+   6.0s     after  [<m>¶anchor¶<m>1¶¶] math 2 paras 4 fields 2 revs {}
+   6.2s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+   6.3s     caret 82; typed: [<m>¶anchor¶<m>1Z¶¶] math 2 paras 4 fields 2 revs {}; Z [Z] in math 0
+   6.4s     undo1 True == after: True; undo2 True == before: True; tracking False
+   6.5s     (3.2s)
+   7.8s main/display/plain/tex  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+   7.8s     messages [] paste True
+   7.8s     after  [<m>¶anchor¶<m>TEX¶¶] math 2 paras 4 fields 1 revs {}
+   7.9s     at-caret math 0; result-math n/a; first char [T] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+   8.1s     caret 48; typed: [<m>¶anchor¶<m>TEXZ¶¶] math 2 paras 4 fields 1 revs {}; Z [Z] in math 0
+   8.2s     undo1 True == after: True; undo2 True == before: True; tracking False
+   8.3s     (1.8s)
+   9.6s main/display/tracked/eqref  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+   9.6s     messages [] paste True
+   9.6s     after  [<m>¶anchor¶<m>(1)¶¶¶] math 2 paras 5 fields 2 revs {1[(1)¶] 3[1] 2[¶]}
+   9.6s     at-caret math 0; result-math 0; first char [(] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+   9.7s     caret 84; typed: [<m>¶anchor¶<m>(1)Z¶¶¶] math 2 paras 5 fields 2 revs {1[(1)Z¶] 3[1] 2[¶]}; Z [Z] in math 0
+  10.1s     undo1 True == after: True; undo2 True == before: True; tracking True
+  10.1s     (1.8s)
+   5.7s main/display/plain/math  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+   5.7s     messages [] paste True
+   5.7s     after  [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+   5.9s     at-caret math 1; result-math n/a; first char [?] bold 0 italic -1 font Cambria Math size 10.5; 'see' bold 0 font 游明朝
+   6.0s     caret 47; typed: [<m>¶anchor¶<m>Z¶¶] math 2 paras 4 fields 1 revs {}; Z [Z] in math 0
+   6.1s     undo1 True == after: True; undo2 True == before: True; tracking False
+   6.2s     (3.3s)
+   7.7s main/display/tracked/math  before [<m>¶anchor¶<m>¶¶] math 2 paras 4 fields 1 revs {}
+   7.7s     messages [] paste True
+   7.7s     after  [<m>¶anchor¶<m>¶¶¶] math 2 paras 5 fields 1 revs {1[??¶] 2[¶]}
+   7.7s     at-caret math 1; result-math n/a; first char [?] bold 0 italic -1 font Cambria Math size 10.5; 'see' bold 0 font 游明朝
+   7.8s     caret 47; typed: [<m>¶anchor¶<m>Z¶¶¶] math 2 paras 5 fields 1 revs {1[??Z¶] 2[¶]}; Z [Z] in math 0
+   7.9s     undo1 True == after: True; undo2 True == before: True; tracking True
+   7.9s     (1.8s)

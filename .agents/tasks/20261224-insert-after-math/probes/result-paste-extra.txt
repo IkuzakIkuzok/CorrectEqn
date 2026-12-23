@@ -1,0 +1,50 @@
+   5.9s main/parend/tracked/math  ERROR math failed: CorrectEqn: Select text only. line 47
+   6.0s     (3.1s)
+   6.9s main/space/bold/plain/eqref  ERROR math failed: CorrectEqn: Select text only. line 47
+   6.9s     (0.8s)
+   7.8s main/space/bold/plain/latex  ERROR math failed: CorrectEqn: Select text only. line 47
+   7.9s     (1.0s)
+  11.4s footnote/parend/tracked/ref  before [see <m>] math 1 paras 1 fields 0 revs {}
+  11.4s     messages [CorrectEqn: An unexpected error occurred during conversion. / インデックスが範囲を超えています。負でない値で、コレクションのサイズよりも小さくなければなりません。 / パラメーター名:index] paste False
+  11.4s     after  [see <m>] math 1 paras 1 fields 0 revs {}
+  11.4s     at-caret math 0; result-math n/a; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  11.9s     caret 8; typed: [see <m>] math 1 paras 1 fields 0 revs {1[??]}; Z [?] in math 1
+  12.4s     undo1 True == after: True; undo2 True == before: False ([see $x$] math 0 paras 1 fields 0 revs {}); tracking True
+  12.6s     undo3 True -> [] math 0 paras 1 fields 0 revs {}
+  12.7s     (4.8s)
+  15.4s footnote/parend/tracked/math  before [see <m>] math 1 paras 1 fields 0 revs {}
+  15.4s     messages [CorrectEqn: An unexpected error occurred during conversion. / インデックスが範囲を超えています。負でない値で、コレクションのサイズよりも小さくなければなりません。 / パラメーター名:index] paste False
+  15.4s     after  [see <m>] math 1 paras 1 fields 0 revs {}
+  15.5s     at-caret math 0; result-math n/a; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  15.7s     caret 8; typed: [see <m>] math 1 paras 1 fields 0 revs {1[??]}; Z [?] in math 1
+  16.2s     undo1 True == after: True; undo2 True == before: False ([see $x$] math 0 paras 1 fields 0 revs {}); tracking True
+  16.5s     undo3 True -> [] math 0 paras 1 fields 0 revs {}
+  16.5s     (3.8s)
+  19.6s header/parend/plain/math  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+  19.6s     messages [] paste True
+  19.6s     after  [see <m>¶] math 1 paras 1 fields 0 revs {}
+  19.6s     at-caret math 1; result-math n/a; first char [?] bold 0 italic -1 font Cambria Math size 10.5; 'see' bold 0 font 游明朝
+  20.3s     caret 8; typed: [see <m>Z¶] math 1 paras 1 fields 0 revs {}; Z [Z] in math 0
+  21.5s     undo1 True == after: True; undo2 True == before: True; tracking False
+  21.5s     (5.0s)
+  24.7s header/parend/tracked/math  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+  24.7s     messages [] paste True
+  24.7s     after  [see <m>¶¶] math 1 paras 2 fields 0 revs {1[??¶] 2[¶]}
+  24.7s     at-caret math 1; result-math n/a; first char [?] bold 0 italic -1 font Cambria Math size 10.5; 'see' bold 0 font 游明朝
+  25.8s     caret 8; typed: [see <m>Z¶¶] math 1 paras 2 fields 0 revs {1[??Z¶] 2[¶]}; Z [Z] in math 0
+  27.1s     undo1 True == after: True; undo2 True == before: True; tracking True
+  27.1s     (5.6s)
+  28.5s textbox/parend/plain/ref  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+  28.5s     messages [] paste True
+  28.5s     after  [see <m>1¶] math 1 paras 1 fields 1 revs {}
+  28.5s     at-caret math 0; result-math 0; first char [] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  28.6s     caret 43; typed: [see <m>1Z¶] math 1 paras 1 fields 1 revs {}; Z [Z] in math 0
+  28.7s     undo1 True == after: True; undo2 True == before: True; tracking False
+  28.8s     (1.6s)
+  30.7s textbox/parend/tracked/latex  before [see <m>¶] math 1 paras 1 fields 0 revs {}
+  30.7s     messages [] paste True
+  30.7s     after  [see <m>LATEX¶¶] math 1 paras 2 fields 0 revs {1[LATEX¶] 3[L] 3[A] 3[T] 3[E] 2[¶]}
+  30.7s     at-caret math 0; result-math n/a; first char [L] bold 0 italic 0 font 游明朝 size 10.5; 'see' bold 0 font 游明朝
+  31.3s     caret 11; typed: [see <m>LATEXZ¶¶] math 1 paras 2 fields 0 revs {1[LATEXZ¶] 3[L] 3[A] 3[T] 3[E] 2[¶]}; Z [Z] in math 0
+  31.8s     undo1 True == after: True; undo2 True == before: True; tracking True
+  31.9s     (3.1s)

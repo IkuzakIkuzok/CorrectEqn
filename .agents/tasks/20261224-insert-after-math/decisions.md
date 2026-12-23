@@ -1,0 +1,4 @@
+- [Codex] `Insert` and the new path share `InsertPackage` and `NeedsTemporaryParagraph` (note handling and InsertXML steps).
+- [Codex] `InsertText` holds the after-equation test, the WordOpenXML read before the undo record, and the text insertion for references and logos.
+- [Codex] The unformatted run is built with the existing `OpenXmlNamespaces.WordprocessingML` namespace.
+- [Codex] P2 and P5 paste again after both undo checks before saving, so saving cannot interfere with the undo check.

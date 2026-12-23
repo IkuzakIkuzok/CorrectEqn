@@ -1,0 +1,69 @@
+   4.8s == letter / end / FieldsAdd : math 41-43, caret 43
+   5.1s   text [see m1hereﾂｶ] OMaths 1 math 41-43 X-in-math n/a field inMath 0 result [1]
+   5.1s   one undo restores text: True
+   5.8s == letter / end / QuoteUnlink : math 41-43, caret 43
+   6.0s     [TEX] fields 0 OMaths 0 font 游明朝 italic 0
+   6.1s   text [see mTEXhereﾂｶ] OMaths 1 math 41-43 X-in-math 0 
+   6.1s   one undo restores text: True
+   7.0s == letter / start / FieldsAdd : math 41-43, caret 41
+   7.2s   text [see 1mhereﾂｶ] OMaths 1 math 78-80 X-in-math n/a field inMath 0 result [1]
+   7.2s   one undo restores text: True
+   8.1s == letter / start / QuoteUnlink : math 41-43, caret 41
+   8.2s     [TEX] fields 0 OMaths 0 font 游明朝 italic 0
+   8.3s   text [see TEXmhereﾂｶ] OMaths 1 math 44-46 X-in-math 0 
+   8.3s   one undo restores text: True
+   9.0s == letter / tracked / FieldsAdd : math 41-43, caret 43
+   9.0s     revisions: 1[1] 3[1]
+   9.2s   text [see m1hereﾂｶ] OMaths 1 math 41-80 X-in-math n/a field inMath 1 result [1]
+   9.2s   one undo restores text: True
+  10.2s == letter / tracked / QuoteUnlink : math 41-43, caret 43
+  10.3s     [TEX] fields 0 OMaths 1 font Cambria Math italic -1
+  10.3s     revisions: 1[TEX] 3[E]
+  10.4s   text [see mTEXhereﾂｶ] OMaths 1 math 41-46 X-in-math 1 
+  10.4s   one undo restores text: True
+  11.2s == parend / end / FieldsAdd : math 41-43, caret 43
+  11.3s   text [see m1ﾂｶ] OMaths 1 math 41-43 X-in-math n/a field inMath 0 result [1]
+  11.3s   one undo restores text: True
+  12.2s == parend / end / QuoteUnlink : math 41-43, caret 43
+  12.2s     [TEX] fields 0 OMaths 0 font 游明朝 italic 0
+  12.3s   text [see mTEXﾂｶ] OMaths 1 math 41-43 X-in-math 0 
+  12.3s   one undo restores text: True
+  13.0s == parend / start / FieldsAdd : math 41-43, caret 41
+  13.2s   text [see 1mﾂｶ] OMaths 1 math 78-80 X-in-math n/a field inMath 0 result [1]
+  13.2s   one undo restores text: True
+  13.9s == parend / start / QuoteUnlink : math 41-43, caret 41
+  14.1s     [TEX] fields 0 OMaths 0 font 游明朝 italic 0
+  14.2s   text [see TEXmﾂｶ] OMaths 1 math 44-46 X-in-math 0 
+  14.3s   one undo restores text: True
+  15.1s == parend / tracked / FieldsAdd : math 41-43, caret 43
+  15.2s     revisions: 1[1] 3[1]
+  15.3s   text [see m1ﾂｶ] OMaths 1 math 41-80 X-in-math n/a field inMath 1 result [1]
+  15.3s   one undo restores text: True
+  16.2s == parend / tracked / QuoteUnlink : math 41-43, caret 43
+  16.2s     [TEX] fields 0 OMaths 1 font Cambria Math italic -1
+  16.3s     revisions: 1[TEX] 3[E]
+  16.3s   text [see mTEXﾂｶ] OMaths 1 math 41-46 X-in-math 1 
+  16.3s   one undo restores text: True
+  17.2s == cell / end / FieldsAdd : math 39-41, caret 41
+  17.3s   text [a m1] OMaths 1 math 39-41 X-in-math n/a field inMath 0 result [1]
+  17.3s   one undo restores text: True
+  18.1s == cell / end / QuoteUnlink : math 39-41, caret 41
+  18.3s     [TEX] fields 0 OMaths 0 font 游明朝 italic 0
+  18.4s   text [a mTEX] OMaths 1 math 39-41 X-in-math 0 
+  18.4s   one undo restores text: True
+  19.1s == cell / start / FieldsAdd : math 39-41, caret 39
+  19.3s   text [a 1m] OMaths 1 math 76-78 X-in-math n/a field inMath 0 result [1]
+  19.3s   one undo restores text: True
+  20.2s == cell / start / QuoteUnlink : math 39-41, caret 39
+  20.3s     [TEX] fields 0 OMaths 0 font 游明朝 italic 0
+  20.3s   text [a TEXm] OMaths 1 math 42-44 X-in-math 0 
+  20.3s   one undo restores text: True
+  21.1s == cell / tracked / FieldsAdd : math 39-41, caret 41
+  21.3s     revisions: 1[1] 3[1]
+  21.4s   text [a m1] OMaths 1 math 39-78 X-in-math n/a field inMath 1 result [1]
+  21.4s   one undo restores text: True
+  22.2s == cell / tracked / QuoteUnlink : math 39-41, caret 41
+  22.3s     [TEX] fields 0 OMaths 1 font Cambria Math italic -1
+  22.3s     revisions: 1[TEX] 3[E]
+  22.4s   text [a mTEX] OMaths 1 math 39-44 X-in-math 1 
+  22.4s   one undo restores text: True

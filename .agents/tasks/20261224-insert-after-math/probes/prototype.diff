@@ -1,0 +1,84 @@
+diff --git a/CorrectEqn/Conversion/InsertionState.cs b/CorrectEqn/Conversion/InsertionState.cs
+index d44d345..2510635 100644
+--- a/CorrectEqn/Conversion/InsertionState.cs
++++ b/CorrectEqn/Conversion/InsertionState.cs
+@@ -59,6 +59,13 @@ internal sealed class InsertionState
+         application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
+         this.recordOpen = true;
+         this.insertionAttempted = true;
++        InsertPackage(range, package, display, lastParagraph, needsTemporaryParagraph, split, paragraphEnd, separateDisplay);
++    }
++
++    // PROTOTYPE 20261224-insert-after-math
++    private void InsertPackage(Word.Range range, string package, bool display, Word.Paragraph lastParagraph,
++        bool needsTemporaryParagraph, bool split, int paragraphEnd, bool separateDisplay)
++    {
+         if (needsTemporaryParagraph)
+         {
+             // Not InsertParagraphAfter: when another note follows, its paragraph goes to the start of that note.
+@@ -178,9 +185,39 @@ internal sealed class InsertionState
+         }
+     }
+ 
++    // PROTOTYPE: writes text at the insertion point; after an inline equation, through InsertXML.
++    private static string AfterMathPackage(Word.Range range)
++    {
++        var first = range.Start;
++        var afterMath = first == range.End && range.OMaths.Cast<Word.OMath>().Any(math => math.Range.End == first);
++        DebugLog.Write(() => $"AfterMathPackage: after math {afterMath}");
++        return afterMath ? range.Paragraphs[1].Range.WordOpenXML : null;
++    }
++
++    private void WriteText(Word.Range range, string text, string source)
++    {
++        var first = range.Start;
++        if (source is null)
++        {
++            range.Text = text;
++            return;
++        }
++        System.Xml.Linq.XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
++        var paragraph = new System.Xml.Linq.XElement(w + "p", new System.Xml.Linq.XElement(w + "r",
++            new System.Xml.Linq.XElement(w + "t", new System.Xml.Linq.XAttribute(System.Xml.Linq.XNamespace.Xml + "space", "preserve"), text)));
++        var package = FlatOpcPackage.Create(paragraph, source);
++        var lastParagraph = LastFinalParagraph(range);
++        this.hasNextParagraphInNote = HasNextParagraphInNote(lastParagraph);
++        var needsTemporaryParagraph = (this.storyType == Word.WdStoryType.wdFootnotesStory
++            || this.storyType == Word.WdStoryType.wdEndnotesStory) && this.hasNextParagraphInNote == false;
++        InsertPackage(range, package, false, lastParagraph, needsTemporaryParagraph, false, lastParagraph.Range.End, false);
++        range.SetRange(first, first + text.Length);
++    }
++
+     internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
+     {
+         DebugLog.Write(() => $"InsertReference: bookmark {name}, style {style}");
++        var source = AfterMathPackage(range);
+         application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
+         this.recordOpen = true;
+         this.insertionAttempted = true;
+@@ -190,7 +227,7 @@ internal sealed class InsertionState
+         // The placeholder inherits the formatting of the first character or the cleared insertion point.
+         // \* CHARFORMAT keeps the field result plain text in that formatting.
+         var placeholderStart = range.Start + (parenthesized ? 1 : 0);
+-        range.Text = parenthesized ? "(X)" : "X";
++        WriteText(range, parenthesized ? "(X)" : "X", source);
+         var placeholder = StoryRange(placeholderStart, placeholderStart + 1);
+         // Word adds the spaces around the code.
+         var code = EquationFields.ReferenceCode(name, style == EquationReferenceStyle.Page);
+@@ -204,6 +241,7 @@ internal sealed class InsertionState
+ 
+     internal void InsertLogo(Word.Application application, Word.Range range, TexLogo logo)
+     {
++        var source = AfterMathPackage(range);
+         application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
+         this.recordOpen = true;
+         this.insertionAttempted = true;
+@@ -211,7 +249,7 @@ internal sealed class InsertionState
+         ClearReplacedMath(range);
+         var first = range.Start;
+         // Only the characters are needed until Word has applied the replacement's inherited font.
+-        range.Text = string.Concat(logo.Letters(2).Select(letter => letter.Character));
++        WriteText(range, string.Concat(logo.Letters(2).Select(letter => letter.Character)), source);
+         var size = StoryRange(first, first + 1).Font.Size;
+         DebugLog.Write(() => $"InsertLogo: {logo.Kind}, size {size}");
+         var letters = logo.Letters((int)Math.Round(2 * size));
