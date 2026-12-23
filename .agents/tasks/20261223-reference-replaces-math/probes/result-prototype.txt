@@ -1,0 +1,112 @@
+   0.0s probe on prototype
+   3.3s == E1 inline -> \ref{eq:a}
+   6.5s   selected 40-42 covers False readRefusal [] opened with [b]
+   6.9s   result True messages [] caret 77-77
+   7.0s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [see 1 here÷] align 3 OMaths 0  field 3[ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] inMath 0
+   7.0s   typed Z: [see 1Z here÷]
+   7.1s   undo 2 restores: True
+   7.1s == E1 inline -> \eqref{eq:a}
+   8.0s   selected 40-42 covers False readRefusal [] opened with [b]
+   8.4s   result True messages [] caret 79-79
+   8.7s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [see (1) here÷] align 3 OMaths 0  field 3[ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] inMath 0
+   8.7s   typed Z: [see (1)Z here÷]
+   8.7s   undo 2 restores: True
+   8.7s == E1 inline -> \pageref{eq:a}
+   9.8s   selected 40-42 covers False readRefusal [] opened with [b]
+  10.4s   result True messages [] caret 81-81
+  10.4s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [see 1 here÷] align 3 OMaths 0  field 37[ PAGEREF CEq_eq_ca \h \* CHARFORMAT ]=[1] inMath 0
+  10.5s   typed Z: [see 1Z here÷]
+  10.5s   undo 2 restores: True
+  10.5s == E1 inline -> \TeX
+  11.4s   selected 40-42 covers False readRefusal [] opened with [b]
+  11.8s   result True messages [] caret 43-43
+  12.0s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [see TEX here÷] align 3 OMaths 0  
+  12.0s   typed Z: [see TEXZ here÷]
+  12.1s   undo 2 restores: True
+  12.2s == E2 display \[b\] -> \ref{eq:a}
+  13.1s   before:
+  p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [before÷] align 3 OMaths 0  
+  p3 [??÷] align 3 OMaths 1 type 0 
+  p4 [after÷] align 3 OMaths 0  
+  13.9s   selected 43-45 covers True readRefusal [] opened with [b]
+  14.2s   result True messages [] caret 80-80
+  14.3s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [before÷] align 3 OMaths 0  
+  p3 [1÷] align 3 OMaths 0  field 3[ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] inMath 0
+  p4 [after÷] align 3 OMaths 0  
+  14.4s   typed Z:
+  p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [before÷] align 3 OMaths 0  
+  p3 [1Z÷] align 3 OMaths 0  field 3[ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] inMath 0
+  p4 [after÷] align 3 OMaths 0  
+  14.5s   undo 2 restores: True
+  14.6s == E2 display \[b\] -> \TeX
+  15.4s   before:
+  p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [before÷] align 3 OMaths 0  
+  p3 [??÷] align 3 OMaths 1 type 0 
+  p4 [after÷] align 3 OMaths 0  
+  15.7s   selected 43-45 covers True readRefusal [] opened with [b]
+  16.2s   result True messages [] caret 46-46
+  16.5s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [before÷] align 3 OMaths 0  
+  p3 [TEX÷] align 3 OMaths 0  
+  p4 [after÷] align 3 OMaths 0  
+  16.7s   typed Z:
+  p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [before÷] align 3 OMaths 0  
+  p3 [TEXZ÷] align 3 OMaths 0  
+  p4 [after÷] align 3 OMaths 0  
+  16.8s   undo 2 restores: True
+  16.8s == E3 numbered labelled eq:b -> \ref{eq:a}
+  17.6s   before:
+  p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [÷??#(2)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[2] inMath 1
+  p3 [\begin{equation}z\end{equation}÷] align 3 OMaths 0  
+  p4 [see÷] align 3 OMaths 0  
+  17.9s   selected 36-71 covers True readRefusal [] opened with [\begin{equation}
+  y\label{eq:b}
+\end{equation}]
+  18.6s   result True messages [] caret 73-73
+  18.8s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [1÷] align 3 OMaths 0  field 3[ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] inMath 0
+  p3 [\begin{equation}z\end{equation}÷] align 3 OMaths 0  
+  p4 [see÷] align 3 OMaths 0  
+  18.8s   bookmarks: CEq_eq_ca
+  18.8s == E4 inline with Track Changes on -> \ref{eq:a}
+  19.6s   selected 40-42 covers False readRefusal [] opened with [b]
+  20.0s   result True messages [] caret 77-77
+  20.4s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [see 1?? here÷] align 3 OMaths 1 type 1 field 3[ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] inMath 0
+  20.5s   revisions: 1[1] 3[1] 2[??]
+  20.5s == E4L inline with Track Changes on -> \TeX
+  21.4s   selected 40-42 covers False readRefusal [] opened with [b]
+  22.0s   result True messages [] caret 43-43
+  22.0s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [see TEX?? here÷] align 3 OMaths 1 type 1 
+  22.1s   revisions: 1[TEX] 3[T] 3[E] 2[??]
+  22.1s == E5 paste \ref{eq:a} at caret after an inline equation
+  22.8s   caret 42, collapsed OMaths 1
+  23.0s   paste result True messages []
+  23.1s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [see ??1?here÷] align 3 OMaths 1 type 1 field 3[ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] inMath 1
+  23.1s == E5 paste \TeX at caret after an inline equation
+  23.7s   caret 42, collapsed OMaths 1
+  23.9s   paste result True messages []
+  24.1s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [see ????????here÷] align 3 OMaths 1 type 1 
+  24.2s == E5 paste \ref{eq:a} at caret before an inline equation
+  24.9s   caret 40, collapsed OMaths 1
+  25.1s   paste result True messages []
+  25.3s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [see 1??here÷] align 3 OMaths 1 type 1 field 3[ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] inMath 0
+  25.3s == E5 paste \TeX at caret before an inline equation
+  25.9s   caret 40, collapsed OMaths 1
+  26.1s   paste result True messages []
+  26.3s   p1 [÷??#(1)÷÷] align 3 OMaths 1 type 0 field 12[ SEQ Equation \* ARABIC ]=[1] inMath 1
+  p2 [see TEX??here÷] align 3 OMaths 1 type 1 
