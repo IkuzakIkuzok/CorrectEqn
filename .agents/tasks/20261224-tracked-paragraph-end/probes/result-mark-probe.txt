@@ -1,0 +1,32 @@
+== main-last / remove first
+  after InsertXML: 0:a 1:n 2:c 3:h 4:o 5:r 6:¶ 7:s 8:e 9:e 10:  11:x 12:Q<1> 13:¶<1> 14:¶
+  removing [13] at 13, its revisions 1
+  after removal:   0:a 1:n 2:c 3:h 4:o 5:r 6:¶ 7:s 8:e 9:e 10:  11:x 12:Q<1> 13:¶  paragraphs 2 revisions 1[Q]
+== main-last / remove second
+  after InsertXML: 0:a 1:n 2:c 3:h 4:o 5:r 6:¶ 7:s 8:e 9:e 10:  11:x 12:Q<1> 13:¶<1> 14:¶
+  removing [13] at 14, its revisions 
+  after removal:   0:a 1:n 2:c 3:h 4:o 5:r 6:¶ 7:s 8:e 9:e 10:  11:x 12:Q<1> 13:¶<1> 14:¶  paragraphs 3 revisions 1[Q]
+== main-middle / remove first
+  after InsertXML: 0:a 1:n 2:c 3:h 4:o 5:r 6:¶ 7:s 8:e 9:e 10:  11:x 12:Q<1> 13:¶<1> 14:¶<2> 15:n 16:e 17:x 18:t 19:¶
+  removing [13] at 13, its revisions 1
+  after removal:   0:a 1:n 2:c 3:h 4:o 5:r 6:¶ 7:s 8:e 9:e 10:  11:x 12:Q<1> 13:¶<2> 14:n 15:e 16:x 17:t 18:¶  paragraphs 3 revisions 1[Q] 2[]
+== main-middle / remove second
+  after InsertXML: 0:a 1:n 2:c 3:h 4:o 5:r 6:¶ 7:s 8:e 9:e 10:  11:x 12:Q<1> 13:¶<1> 14:¶<2> 15:n 16:e 17:x 18:t 19:¶
+  removing [13] at 14, its revisions 2
+  after removal:   0:a 1:n 2:c 3:h 4:o 5:r 6:¶ 7:s 8:e 9:e 10:  11:x 12:Q<1> 13:¶<1> 14:¶<2> 15:n 16:e 17:x 18:t 19:¶  paragraphs 4 revisions 1[Q] 2[]
+== header / remove first
+  after InsertXML: 0:s 1:e 2:e 3:  4:x 5:Q<1> 6:¶<1> 7:¶<2>
+  removing [13] at 6, its revisions 1
+  after removal:   0:s 1:e 2:e 3:  4:x 5:Q<1> 6:¶<2>  paragraphs 1 revisions 1[Q] 2[]
+== header / remove second
+  after InsertXML: 0:s 1:e 2:e 3:  4:x 5:Q<1> 6:¶<1> 7:¶<2>
+  removing [13] at 7, its revisions 2
+  after removal:   0:s 1:e 2:e 3:  4:x 5:Q<1> 6:¶<1> 7:¶<2>  paragraphs 2 revisions 1[Q] 2[]
+== textbox / remove first
+  after InsertXML: 0:s 1:e 2:e 3:  4:x 5:Q<1> 6:¶<1> 7:¶<2>
+  removing [13] at 6, its revisions 1
+  after removal:   0:s 1:e 2:e 3:  4:x 5:Q<1> 6:¶<2>  paragraphs 1 revisions 1[Q] 2[]
+== textbox / remove second
+  after InsertXML: 0:s 1:e 2:e 3:  4:x 5:Q<1> 6:¶<1> 7:¶<2>
+  removing [13] at 7, its revisions 2
+  after removal:   0:s 1:e 2:e 3:  4:x 5:Q<1> 6:¶<1> 7:¶<2>  paragraphs 2 revisions 1[Q] 2[]

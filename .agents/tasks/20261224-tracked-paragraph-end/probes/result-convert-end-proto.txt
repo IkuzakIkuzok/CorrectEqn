@@ -1,0 +1,96 @@
+== convert-inline / main-last  msgs []
+  before: a n c h o r P s e e   $ x $ P
+  after:  a n c h o r P s e e   m<1> $<2> x<2> $<2> P
+  revisions: 1[??] 2[$x$]
+== convert-inline / main-middle  msgs []
+  before: a n c h o r P s e e   $ x $ P n e x t P
+  after:  a n c h o r P s e e   m<1> P<1> $<2> x<2> $<2> P<2> n e x t P
+  revisions: 1[??¶] 2[$x$¶]
+== convert-inline / header  msgs []
+  before: s e e   $ x $ P
+  after:  s e e   m<1> P<1> $<2> x<2> $<2> P<2>
+  revisions: 1[??¶] 2[$x$¶]
+== convert-inline / textbox  msgs []
+  before: s e e   $ x $ P
+  after:  s e e   m<1> P<1> $<2> x<2> $<2> P<2>
+  revisions: 1[??¶] 2[$x$¶]
+== convert-inline / footnote  msgs []
+  before: s e e   $ x $
+  after:  s e e   m<1> $<2> x<2> $<2>
+  revisions: 1[??] 2[$x$]
+== convert-inline / cell  msgs []
+  before: a n c h o r P s e e   $ x $  z   P
+  after:  a n c h o r P s e e   m<1> $<2> x<2> $<2>  z   P
+  revisions: 1[??] 2[$x$]
+== paste-inline / main-last  msgs []
+  before: a n c h o r P s e e   P
+  after:  a n c h o r P s e e   m<1> P
+  revisions: 1[??]
+== paste-inline / main-middle  msgs []
+  before: a n c h o r P s e e   P n e x t P
+  after:  a n c h o r P s e e   m<1> P n e x t P
+  revisions: 1[??]
+== paste-inline / header  msgs []
+  before: s e e   P
+  after:  s e e   m<1> P
+  revisions: 1[??]
+== paste-inline / textbox  msgs []
+  before: s e e   P
+  after:  s e e   m<1> P
+  revisions: 1[??]
+== paste-inline / footnote  msgs []
+  before: s e e  
+  after:  s e e   m<1>
+  revisions: 1[??]
+== paste-inline / cell  msgs []
+  before: a n c h o r P s e e    z   P
+  after:  a n c h o r P s e e   m<1>  z   P
+  revisions: 1[??]
+== paste-display-empty / main-last  msgs []
+  before: a n c h o r P P
+  after:  a n c h o r P m<1> P<1> P
+  revisions: 1[??¶] 3[¶]
+== paste-display-empty / main-middle  msgs []
+  before: a n c h o r P P n e x t P
+  after:  a n c h o r P m<1> P<1> P<2> n e x t P
+  revisions: 1[??¶] 2[¶]
+== paste-display-empty / header  msgs []
+  before: P
+  after:  m<1> P<1> P<2> P<1>
+  revisions: 1[??¶] 2[¶] 1[¶]
+== paste-display-empty / textbox  msgs []
+  before: P
+  after:  m<1> P<1> P<2> P<1>
+  revisions: 1[??¶] 2[¶] 1[¶]
+== paste-display-empty / footnote  msgs [CorrectEqn: To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph. / \[?here?y\]]
+  before: P
+  after:  P
+  revisions: 
+== paste-display-empty / cell  msgs []
+  before: a n c h o r P  z   P
+  after:  a n c h o r P m<1> P<1> <1> z <1> <1> P
+  revisions: 1[??¶] 3[¶]
+== convert-display / main-last  msgs []
+  before: a n c h o r P \ [ x \ ] P
+  after:  a n c h o r P m<1> \<2> [<2> x<2> \<2> ]<2> P<1> P
+  revisions: 1[??] 2[\[x\]] 1[¶]
+== convert-display / main-middle  msgs []
+  before: a n c h o r P \ [ x \ ] P n e x t P
+  after:  a n c h o r P m<1> P<1> \<2> [<2> x<2> \<2> ]<2> P<2> n e x t P
+  revisions: 1[??¶] 2[\[x\]¶]
+== convert-display / header  msgs []
+  before: \ [ x \ ] P
+  after:  m<1> P<1> P<1> \<2> [<2> x<2> \<2> ]<2> P<2>
+  revisions: 1[??¶¶] 2[\[x\]¶]
+== convert-display / textbox  msgs []
+  before: \ [ x \ ] P
+  after:  m<1> P<1> P<1> \<2> [<2> x<2> \<2> ]<2> P<2>
+  revisions: 1[??¶¶] 2[\[x\]¶]
+== convert-display / footnote  msgs [CorrectEqn: Select the whole paragraph to convert a display equation. / \[?here?x\]]
+  before: \ [ x \ ]
+  after:  \ [ x \ ]
+  revisions: 
+== convert-display / cell  msgs []
+  before: a n c h o r P \ [ x \ ]  z   P
+  after:  a n c h o r P m<1> \<2> [<2> x<2> \<2> ]<2> P<1> <1> z <1> <1> P
+  revisions: 1[??] 2[\[x\]] 1[¶]
