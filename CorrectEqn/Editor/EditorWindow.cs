@@ -152,6 +152,8 @@ internal sealed class EditorWindow : Form
             try
             {
                 reading = EquationSource.Read(text, () => this.conditions.CoversWholeParagraphs, this.conditions.Macros);
+                // Run the converter probes on this worker before the status line reads the result.
+                _ = reading.Suggestions;
             }
             catch (Exception exception)
             {
@@ -190,7 +192,8 @@ internal sealed class EditorWindow : Form
         var format = reading.Kind == EquationReadingKind.Approximable
             ? UiStrings.Current.EditorApproximationAt : UiStrings.Current.EditorErrorAt;
         this.displayedError = (version, reading.ErrorPosition);
-        this.status.Text = string.Format(format, line, column, LatexErrorText.Message(reading.Error, LatexOrigin.Editor));
+        this.status.Text = string.Format(format, line, column,
+            LatexErrorText.Message(reading.Error, LatexOrigin.Editor, reading.Suggestions));
         this.status.Cursor = Cursors.Hand;
     }
 

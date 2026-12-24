@@ -138,6 +138,9 @@ internal abstract class UiStrings
     internal abstract string UnsupportedColor { get; }
     internal abstract string UnsupportedCommand { get; }
     internal abstract string UnsupportedEnvironment { get; }
+    internal abstract string UnsupportedCommandSuggestions { get; }
+    internal abstract string UnsupportedEnvironmentSuggestions { get; }
+    internal abstract string SuggestionSeparator { get; }
     internal abstract string UnbalancedGroup { get; }
     internal abstract string MissingArgument { get; }
     internal abstract string UnclosedOptionalArgument { get; }
@@ -311,6 +314,9 @@ internal abstract class UiStrings
         internal override string UnsupportedColor => "対応していない色の指定です: {0}";
         internal override string UnsupportedCommand => "対応していないコマンドです: {0}";
         internal override string UnsupportedEnvironment => "対応していない環境です: {0}";
+        internal override string UnsupportedCommandSuggestions => "対応していないコマンドです: {0}（候補: {1}）";
+        internal override string UnsupportedEnvironmentSuggestions => "対応していない環境です: {0}（候補: {1}）";
+        internal override string SuggestionSeparator => "、";
         internal override string UnbalancedGroup => "括弧（{ } / \\begin…\\end / \\left…\\right）の対応が取れていません。";
         internal override string MissingArgument => "引数が不足しています: {0}";
         internal override string UnclosedOptionalArgument => "{0} の省略可能な引数が ] で閉じられていません。{0} の直後に角括弧そのものを書くには {{[}} と書いてください。";
@@ -474,6 +480,9 @@ internal abstract class UiStrings
         internal override string UnsupportedColor => "Unsupported color specification: {0}";
         internal override string UnsupportedCommand => "Unsupported command: {0}";
         internal override string UnsupportedEnvironment => "Unsupported environment: {0}";
+        internal override string UnsupportedCommandSuggestions => "Unsupported command: {0} (did you mean {1}?)";
+        internal override string UnsupportedEnvironmentSuggestions => "Unsupported environment: {0} (did you mean {1}?)";
+        internal override string SuggestionSeparator => ", ";
         internal override string UnbalancedGroup => "Unbalanced brackets ({ } / \\begin…\\end / \\left…\\right).";
         internal override string MissingArgument => "Missing argument: {0}";
         internal override string UnclosedOptionalArgument => "The optional argument of {0} is not closed with ]. To write a bracket right after {0}, use {{[}}.";

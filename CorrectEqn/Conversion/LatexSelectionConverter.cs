@@ -197,7 +197,7 @@ internal static class LatexSelectionConverter
         var paragraph = reading.Paragraph;
         if (reading.Kind == EquationReadingKind.Approximable && ConfirmApproximation(reading))
             paragraph = reading.Approximation.Paragraph;
-        if (paragraph is null) ReportConversionError(reading.Error, reading.ErrorSource, origin);
+        if (paragraph is null) ReportConversionError(reading.Error, reading.ErrorSource, origin, reading.Suggestions);
         return paragraph;
     }
 
@@ -339,11 +339,12 @@ internal static class LatexSelectionConverter
         _ => UiStrings.Current.DisplayWithShapeAnchor,
     };
 
-    private static void ReportConversionError(LatexConversionException exception, string context, LatexOrigin origin)
+    private static void ReportConversionError(LatexConversionException exception, string context, LatexOrigin origin,
+        IReadOnlyList<string> suggestions = null)
     {
         DebugLog.Exception(exception);
         DebugLog.Write(() => $"Refused: {exception.Kind}");
-        Messages.ShowError(LatexErrorText.Describe(exception, context, origin));
+        Messages.ShowError(LatexErrorText.Describe(exception, context, origin, suggestions));
     }
 
     private static bool IsDisplay(XElement paragraph)

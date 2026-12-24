@@ -1,6 +1,8 @@
+#nullable enable
 using CorrectEqn.Core;
 using CorrectEqn.UI;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace CorrectEqn.Conversion;
@@ -26,10 +28,12 @@ internal static class LatexErrorText
         return Messages.Ask(message);
     }
 
-    internal static string Describe(LatexConversionException exception, string source, LatexOrigin origin) =>
-        Message(exception, origin) + "\n" + ErrorContext(source, exception.Position);
+    internal static string Describe(LatexConversionException exception, string source, LatexOrigin origin,
+        IReadOnlyList<string>? suggestions = null) =>
+        Message(exception, origin, suggestions) + "\n" + ErrorContext(source, exception.Position);
 
-    internal static string Message(LatexConversionException exception, LatexOrigin origin) =>
+    internal static string Message(LatexConversionException exception, LatexOrigin origin,
+        IReadOnlyList<string>? suggestions = null) =>
         exception.Kind switch
         {
             LatexErrorKind.DuplicateLabel => string.Format(UiStrings.Current.DuplicateLabel, exception.Detail),
@@ -41,6 +45,12 @@ internal static class LatexErrorText
                 _ => UiStrings.Current.Empty,
             },
             LatexErrorKind.UnsupportedColor => string.Format(UiStrings.Current.UnsupportedColor, exception.Detail),
+            LatexErrorKind.UnsupportedCommand when suggestions is { Count: > 0 } =>
+                string.Format(UiStrings.Current.UnsupportedCommandSuggestions, exception.Detail,
+                    string.Join(UiStrings.Current.SuggestionSeparator, suggestions)),
+            LatexErrorKind.UnsupportedEnvironment when suggestions is { Count: > 0 } =>
+                string.Format(UiStrings.Current.UnsupportedEnvironmentSuggestions, exception.Detail,
+                    string.Join(UiStrings.Current.SuggestionSeparator, suggestions)),
             LatexErrorKind.UnsupportedCommand => string.Format(UiStrings.Current.UnsupportedCommand, exception.Detail),
             LatexErrorKind.UnsupportedEnvironment => string.Format(UiStrings.Current.UnsupportedEnvironment, exception.Detail),
             LatexErrorKind.UnbalancedGroup => UiStrings.Current.UnbalancedGroup,

@@ -1,0 +1,4 @@
+- [Codex] Generated, deduplicated, and sorted one-edit variants before probing them (preserves ranking and stops after three matches).
+- [Codex] Used a lock-protected single-entry cache and per-reading `Lazy<T>` (provides thread-safe reuse).
+- [Codex] Evaluated editor suggestions on the existing background worker (keeps converter probes off the UI thread).
+- [Codex] Added `LatexSuggestionsTests.cs` (groups the acceptance cases and boundary tests).

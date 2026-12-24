@@ -53,6 +53,7 @@ $cases = [ordered]@{
     A30 = @{ At = $middle; Text = "\begin{align*}`r`na&=1\\`r`nb&=2`r`n\end{align*}"; Display = 1 }
     A31 = @{ Variants = 'A1','A3'; Save = 1 }
     A37 = @{ At = 'ab |cd'; Text = '$y$'; Error = $unavailable; Variants = 'Forms','ReadMode' }
+    A38 = @{ At = 'ab |cd'; Text = '$\alhpa$'; Error = 'Unsupported command: \alhpa (did you mean \alpha?) / ' + $marker + '\alhpa' }
 }
 if (-not $Case) { $Case = @($cases.Keys) }
 

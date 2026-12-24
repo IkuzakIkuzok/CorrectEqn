@@ -247,7 +247,7 @@ public sealed class EditorWindowCheck
         });
         Check("W2", () =>
         {
-            SetAndWait("a\n\\alpah b", @"Line 2, character 1: Unsupported command: \alpah");
+            SetAndWait("a\n\\alpah b", @"Line 2, character 1: Unsupported command: \alpah (did you mean \alpha?)");
             input.Select(0, 3);
             Click();
             ExpectSelection("Click", 2, 0);
@@ -557,6 +557,14 @@ public sealed class EditorWindowCheck
             field.Select(2, 0);
             SelectField(field, true, false);
             Expect(field.SelectionStart == 0 && field.SelectionLength == 9, "Shift+Tab should select the entire find text");
+        });
+        Check("W35", () =>
+        {
+            SetAndWait(@"\begin{matrx}a\end{matrx}", "Line 1, character 1: Unsupported environment: matrx (did you mean matrix?)");
+        });
+        Check("W36", () =>
+        {
+            SetAndWait(@"\foo", @"Line 1, character 1: Unsupported command: \foo");
         });
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);

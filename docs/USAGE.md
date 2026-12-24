@@ -26,6 +26,10 @@ or at the start of the paragraph after a display equation (an empty paragraph is
 One conversion is one undo step (“LaTeX → Equation” in Word's undo list). On an error, a message shows the reason and the
 place in the input (`⟨here⟩`), and the document is left unchanged.
 
+When an unsupported command or environment is one character away from a supported name (one character added, removed or
+changed, or two neighbouring characters swapped), the message suggests up to three such names, for example `\alhpa`
+(did you mean `\alpha`?). Names defined in `macros.tex` count.
+
 ## Inline and display equations
 
 | Selection | Result |
