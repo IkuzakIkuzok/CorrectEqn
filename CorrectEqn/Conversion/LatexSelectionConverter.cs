@@ -1,4 +1,3 @@
-using CorrectEqn.Commands;
 using CorrectEqn.Core;
 using CorrectEqn.Core.Latex;
 using CorrectEqn.Core.Numbering;

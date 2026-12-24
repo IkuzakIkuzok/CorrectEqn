@@ -317,7 +317,7 @@ project root.
 | `CorrectEqn.Core/Writing/` | Writing an equation back as LaTeX (`OmmlLatexWriter` and its parts) |
 | `CorrectEqn.Core/Numbering/` | Equation number field codes, labels and references |
 | `CorrectEqn.Core/Editor/` | Editing rules of the LaTeX editor |
-| `CorrectEqn/Conversion/` | Converting and inserting into the document |
+| `CorrectEqn/Conversion/` | Converting and inserting into the document, and reading the macro file |
 | `CorrectEqn/Editor/` | The LaTeX editor's window and text box |
 | `CorrectEqn/Commands/` | Ribbon commands other than conversion and labels: editor, help, update, macro file |
 | `CorrectEqn/Numbering/` | Equation fields and the Labels window |

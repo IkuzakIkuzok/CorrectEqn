@@ -1,0 +1,1 @@
+- [Codex] Kept `FilePath` before `TryLoad` and made `Edit` the sole member of `MacroFileCommand` (preserves the original member ordering).

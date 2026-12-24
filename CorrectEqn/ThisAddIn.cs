@@ -27,7 +27,7 @@ public partial class ThisAddIn
     {
         return new LatexRibbon(() => LatexSelectionConverter.Convert(this.Application),
             () => LatexSelectionConverter.PasteClipboard(this.Application),
-            () => LatexEditorCommand.Show(this.Application), MacroFile.Edit,
+            () => LatexEditorCommand.Show(this.Application), MacroFileCommand.Edit,
             () => EquationLabelView.Show(this.Application), this.updates);
     }
 

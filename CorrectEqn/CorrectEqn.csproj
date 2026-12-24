@@ -251,7 +251,8 @@
     <Compile Include="Conversion\EditorConditions.cs" />
     <Compile Include="Conversion\LatexOrigin.cs" />
     <Compile Include="UI\Messages.cs" />
-    <Compile Include="Commands\MacroFile.cs" />
+    <Compile Include="Conversion\MacroFile.cs" />
+    <Compile Include="Commands\MacroFileCommand.cs" />
     <Compile Include="UI\UiStrings.cs" />
     <Compile Include="Diagnostics\TestAutomation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
