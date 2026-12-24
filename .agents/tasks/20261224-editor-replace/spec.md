@@ -303,8 +303,11 @@ the replacements accepted so far; it accepts the safe ones and skips the others.
   mode is off when the panel opens, as in the editor's text box.
 - In structure mode the check box is disabled; its checked state is kept and applies again in text mode.
 - The buttons Find previous, Find next, Replace and Replace all are disabled while the find text box is empty.
-- While the panel is visible, the editor's text box shows its selection when it does not have the focus
-  (`HideSelection` false); when the panel closes, `HideSelection` is true again.
+- The editor's text box always shows its selection when it does not have the focus: `HideSelection` is false, set
+  in `LatexTextBox`'s constructor before its handle exists, and never changed afterwards. (Changed after approval,
+  2026-12-24: setting `HideSelection` on a created `RichTextBox` recreates its handle, which clears the undo history
+  [P: `CanUndo` true before, false after, new handle]; set before the handle exists it keeps both. So the selection also
+  stays visible while the panel is closed and a button or a message box has the focus.)
 - While the panel is open, the window's minimum height includes the panel's height, so that the editor's text box
   keeps at least the height it has at today's minimum size; when the window is lower than that as the panel opens, it
   grows to that height. The panel's controls fit within the window's minimum width (wrapping as needed). When the
@@ -431,6 +434,9 @@ opened again; the mode is set by the key that opens the panel. Nothing is saved 
     IME behaviour inside Word, not in a test window: the IME path differs. Edits are made with `Select` +
     `SelectedText` (one undo unit each).
     Formatting and the bracket highlight are not touched by the panel.
+  - Never set, after the text box's handle exists, a `RichTextBox` / `TextBoxBase` property that recreates the handle
+    (such as `HideSelection`, `Multiline`, `ScrollBars`, `WordWrap`, `RightToLeft`, `BorderStyle`): it clears the undo
+    history and the TOM state the colours rely on. W27 checks this for the panel's opening and closing.
   - A LaTeX editor session reads its conditions once: the panel uses `EditorConditions.Macros` and
     `CoversWholeParagraphs` of the session; it never reads `macros.tex` or the coverage again.
 - The conversion path must not change (R8): `OmmlConverter.Convert`, `ConvertApproximately`, `EquationSource.Read`
@@ -582,6 +588,7 @@ leaves the focus where it was, and the panel's texts are set through their `Text
 | W24 | Text `x_{i}`, caret at 0; Ctrl+Shift+H; find text `x_i`; Enter through the find box; then Ctrl+Shift+H through the find box; then `input.Select()` and Ctrl+H | after Enter: selection (0,5), focus in the find box. After the second Ctrl+Shift+H: find text `x_i`, structure mode. After Ctrl+H from the editor's text box: find text `x_{i}`, text mode | R1 | Automated |
 | W25 | Text `x_1 y_2+y`, caret at 0; Ctrl+Shift+H; find text `y`, replace text empty; Find next; Replace | after Find next: selection (4,1). After Replace: text `x_1 y_2+y`; selection (8,1); message "Not replaced: it would change how the text around it is read" [prototype: ReplaceOne at (4,1) is Skipped 1; matches (4,1), (8,1)] | R5 | Automated |
 | W26 | Text `x`, caret at 0; Ctrl+H; find text `ab`; Ctrl+H through the find box | returns true; panel open; find text `ab`, all selected; text mode | R1 | Automated |
+| W27 | Text empty; `input.SelectedText = "ab"` (an undoable edit); note `input.Handle`; Ctrl+H; Esc; Ctrl+Shift+H; Esc | `input.HideSelection` false throughout; `input.Handle` unchanged; `input.CanUndo` true; then `input.Undo()` once: text empty | R2 | Automated |
 
 The W rows run with the UI in English (the check's existing strings are English).
 
