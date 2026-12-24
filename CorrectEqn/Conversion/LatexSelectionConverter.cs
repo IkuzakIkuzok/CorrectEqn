@@ -99,7 +99,7 @@ internal static class LatexSelectionConverter
             if (reading.Kind is EquationReadingKind.Reference or EquationReadingKind.Logo)
                 return InsertReferenceOrLogo(application, range, origin, reading, oldLabels, updateOld, out insertion);
 
-            var paragraph = GetEquationParagraph(reading, origin, ref context);
+            var paragraph = GetEquationParagraph(ref reading, origin, ref context, out var correctedText);
             if (paragraph is null) return false;
             if (!TryPrepareEquationRange(range, paragraph, origin, paste && fromCaret, out var automatic)) return false;
             var labels = EquationLabels.Of(paragraph);
@@ -111,7 +111,7 @@ internal static class LatexSelectionConverter
                 EquationFields.UpdateEquationNumbers(insertion.Document);
             insertion.PlaceCaretAfterEquation(application, IsDisplay(paragraph));
             insertion.EndRecord(application);
-            if (origin == LatexOrigin.Editor) LastEditorInsertion.Remember(insertion, pastedText, conditions, reading);
+            if (origin == LatexOrigin.Editor) LastEditorInsertion.Remember(insertion, correctedText ?? pastedText, conditions, reading);
             return true;
         }
         catch (LatexConversionException exception)
@@ -187,16 +187,30 @@ internal static class LatexSelectionConverter
         return true;
     }
 
-    private static XElement GetEquationParagraph(EquationReading reading, LatexOrigin origin, ref string context)
+    private static XElement GetEquationParagraph(ref EquationReading reading, LatexOrigin origin, ref string context,
+        out string correctedText)
     {
-        if (reading.Input is not null)
+        correctedText = null;
+        if (reading.Input is { } input)
         {
-            context = reading.Input.Body;
-            DebugLog.Write(() => $"ReadEquation: mode {reading.Input.Mode}");
+            context = input.Body;
+            DebugLog.Write(() => $"ReadEquation: mode {input.Mode}");
         }
         var paragraph = reading.Paragraph;
         if (reading.Kind == EquationReadingKind.Approximable && ConfirmApproximation(reading))
             paragraph = reading.Approximation.Paragraph;
+        if (paragraph is null && reading.Kind == EquationReadingKind.Error && reading.Correction is { } correction)
+        {
+            var accepted = LatexErrorText.ConfirmCorrection(correction);
+            DebugLog.Write(() => $"ReadEquation: correction offered {correction.Original} -> {correction.Replacement} ({correction.Positions.Count}), accepted {accepted}");
+            if (accepted)
+            {
+                correctedText = correction.Text;
+                reading = correction.Reading;
+                context = reading.Input.Body;
+                paragraph = reading.Paragraph;
+            }
+        }
         if (paragraph is null) ReportConversionError(reading.Error, reading.ErrorSource, origin, reading.Suggestions);
         return paragraph;
     }

@@ -331,6 +331,7 @@ project root.
 | `CorrectEqn.Core/LatexInput.cs` | Public types and `LatexInputReader` (delimiters, inline/display decision) |
 | `CorrectEqn.Core/EquationSource.cs` | Reads a text as an insertion does (reference, delimiters, conversion, approximation offer); shared by insertion and the editor's check |
 | `CorrectEqn.Core/Latex/LatexSuggestions.cs` | Suggests known names one edit away from an unsupported command or environment, asking the converter |
+| `CorrectEqn.Core/EquationCorrection.cs` | Offers a correction of one misspelled name when it is certain (places the converter reads, paired environments, strict conversion) |
 | `CorrectEqn.Core/Latex/LatexMathLocator.cs` | Locates delimited math around a caret, respecting escapes and non-text obstacles |
 | `CorrectEqn.Core/Editor/BraceCompletion.cs` | Brace completion rules of the LaTeX editor (escaped braces by backslash parity) |
 | `CorrectEqn.Core/Editor/BracketMatch.cs` | Which brackets and `\left`/`\right` spans belong together in the editor |

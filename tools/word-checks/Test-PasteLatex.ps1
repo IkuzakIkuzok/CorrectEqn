@@ -14,6 +14,10 @@ param(
 
 # The harness runs outside VSTO, so UiStrings falls back to English.
 $marker = "$([char]0x27E8)here$([char]0x27E9)"
+$correctionIntro = 'CorrectEqn: This cannot be converted as written, but it can after correcting this name: /  / '
+$correctionEnd = ' / Nothing else is changed. / Correct it and convert?'
+$alphaQuestion = $correctionIntro + "\alhpa $([char]0x2192) \alpha" + $correctionEnd
+$matrixQuestion = $correctionIntro + "matrx $([char]0x2192) matrix (2 places)" + $correctionEnd
 $inside = 'Cannot paste inside an equation or a field.'
 $unavailable = 'Conversion is not available while a comment is being written, in Read Mode, or in a document whose editing is restricted to filling in forms.'
 $numbered = "\begin{equation}`r`na=1\label{eq:p}`r`n\end{equation}"
@@ -54,6 +58,9 @@ $cases = [ordered]@{
     A31 = @{ Variants = 'A1','A3'; Save = 1 }
     A37 = @{ At = 'ab |cd'; Text = '$y$'; Error = $unavailable; Variants = 'Forms','ReadMode' }
     A38 = @{ At = 'ab |cd'; Text = '$\alhpa$'; Error = 'Unsupported command: \alhpa (did you mean \alpha?) / ' + $marker + '\alhpa' }
+    A39 = @{ At = 'ab |cd'; Text = '$\alhpa$'; Corrected = '$\alpha$'; Question = $alphaQuestion }
+    A40 = @{ At = '|'; Text = '$\begin{matrx}a\end{matrx}$'; Corrected = '$\begin{matrix}a\end{matrix}$'; Question = $matrixQuestion }
+    A41 = @{ At = 'ab |cd'; Text = '$\alhpa + \bteta$'; Error = 'Unsupported command: \alhpa (did you mean \alpha?) / ' + $marker + '\alhpa + \bteta' }
 }
 if (-not $Case) { $Case = @($cases.Keys) }
 
@@ -199,6 +206,10 @@ function Check-Refusal($doc, $id, $spec, $messages, $story, $before) {
         $question = "CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid $([char]0x2192) \mid / Replace and convert? [answered No]"
         $expected = @($question) + $expected
     }
+    if ($id -eq 'A38') {
+        $expected = @("$alphaQuestion [answered No]") + $expected
+        Check-Equal ([CorrectEqnHarness.DialogWatcher]::TakeDefaults() -join ',') 'No' 'default button'
+    }
     Check-Equal ($messages -join ' | ') ($expected -join ' | ') 'refusal messages'
     Check-Equal $story.Text $before.Text 'story on refusal'
     Check-Equal (Get-State $story).Types $before.Types 'equations on refusal'
@@ -322,6 +333,46 @@ function Check-PageReference($doc) {
     Check-Equal (Get-Snapshot $doc) $before 'document after refused paste'
 }
 
+function Get-EquationText($doc) {
+    Check-Equal $doc.OMaths.Count 1 'equations'
+    $xml = [xml]$doc.OMaths.Item(1).Range.WordOpenXML
+    $ns = New-Object System.Xml.XmlNamespaceManager($xml.NameTable)
+    $ns.AddNamespace('m', 'http://schemas.openxmlformats.org/officeDocument/2006/math')
+    $runs = $xml.SelectNodes('//m:oMath//m:t', $ns)
+    if (!$runs.Count) { throw 'Expected equation text' }
+    return ($runs | ForEach-Object { $_.InnerText }) -join ''
+}
+
+function Test-AcceptedCorrection($doc, $id, $spec) {
+    $convert = $id -eq 'A40'
+    $range = New-Target $doc $id 'Default' $spec -Typed:$convert
+    $before = $doc.Content.Text
+    [CorrectEqnHarness.DialogWatcher]::AnswerYesNext()
+    if ($convert) {
+        $messages = @(Invoke-Conversion $range)
+    }
+    else {
+        $messages = @(Invoke-Paste $range $spec.Text)
+        Check-Equal $script:HarnessPasteResult $true 'corrected paste result'
+        Check-Equal $doc.OMaths.Item(1).Range.Start 3 'paste position'
+    }
+    Check-Equal ($messages -join ' | ') "$($spec.Question) [answered Yes]" 'correction question'
+    $actual = Get-EquationText $doc
+    [void]$doc.Undo(1)
+    Check-Equal $doc.Content.Text $before 'one undo'
+    Check-Equal $doc.OMaths.Count 0 'equations after undo'
+
+    $control = @{ At = $spec.At; Text = $spec.Corrected }
+    $range = New-Target $doc $id 'Default' $control -Typed:$convert
+    if ($convert) { Invoke-CheckedConversion $range }
+    else {
+        $messages = @(Invoke-Paste $range $control.Text)
+        Check-Equal $script:HarnessPasteResult $true 'control paste result'
+        Check-Equal ($messages -join ' | ') '' 'control paste messages'
+    }
+    Check-Equal $actual (Get-EquationText $doc) 'corrected OMML text'
+}
+
 function Test-PasteCase($id, $variant) {
     $path = $null
     $save = $cases[$id].Save
@@ -329,6 +380,11 @@ function Test-PasteCase($id, $variant) {
     $spec = $cases[$id]
     $doc = $script:HarnessWord.Documents.Add()
     try {
+        [void][CorrectEqnHarness.DialogWatcher]::TakeDefaults()
+        if ($spec.Corrected) {
+            Test-AcceptedCorrection $doc $id $spec
+            return
+        }
         $range = New-Target $doc $id $variant $spec
         $type = $range.StoryType
         $main = $doc.Content.Text

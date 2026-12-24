@@ -1,0 +1,4 @@
+- [Codex] Reused `LatexLexer` and stack-based environment pairing to handle comments, escaped characters, and nesting consistently.
+- [Codex] Tracked replacement positions in working-text coordinates and mapped them back to original coordinates after conversion.
+- [Codex] Added `AnswerYesNext()` and `TakeDefaults()` to the harness to preserve existing message output.
+- [Codex] Passed corrected text and reading through the existing editor restoration API.

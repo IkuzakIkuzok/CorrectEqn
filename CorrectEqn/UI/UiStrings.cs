@@ -66,6 +66,7 @@ internal abstract class UiStrings
     internal abstract string EditorDisplayWithShapeAnchor { get; }
     internal abstract string EditorErrorAt { get; }
     internal abstract string EditorApproximationAt { get; }
+    internal abstract string EditorCorrectionAt { get; }
     internal abstract string EditorAppearanceIgnored { get; }
     internal abstract string EditorAppearanceUnreadable { get; }
     internal abstract string EditorRestoredNotice { get; }
@@ -165,6 +166,11 @@ internal abstract class UiStrings
     internal abstract string ApproximationOperatorSizeNotApplied { get; }
     internal abstract string ApproximationColor { get; }
     internal abstract string ApproximationQuestion { get; }
+    internal abstract string CorrectionIntro { get; }
+    internal abstract string CorrectionOne { get; }
+    internal abstract string CorrectionMany { get; }
+    internal abstract string CorrectionNote { get; }
+    internal abstract string CorrectionQuestion { get; }
     internal abstract string MacroCannotOpen { get; }
     internal abstract string MacroErrorAtLine { get; }
     internal abstract string MacroCannotRead { get; }
@@ -259,6 +265,7 @@ internal abstract class UiStrings
         internal override string EditorDisplayWithShapeAnchor => "図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから挿入してください。";
         internal override string EditorErrorAt => "{0} 行 {1} 文字目: {2}";
         internal override string EditorApproximationAt => "{0} 行 {1} 文字目: {2}（挿入時に置き換えを提案します）";
+        internal override string EditorCorrectionAt => "{0} 行 {1} 文字目: {2}（挿入時に修正を提案します）";
         internal override string EditorAppearanceIgnored => "editor.json の次の項目は使用しませんでした: {0}";
         internal override string EditorAppearanceUnreadable => "editor.json を読み込めなかったため、既定の設定を使います。";
         internal override string EditorRestoredNotice => "この数式を挿入したときの入力を表示しています。";
@@ -341,6 +348,11 @@ internal abstract class UiStrings
         internal override string ApproximationOperatorSizeNotApplied => "（演算子の大きさの指定は反映されません）";
         internal override string ApproximationColor => "色の指定は失われます。";
         internal override string ApproximationQuestion => "置き換えて変換しますか？";
+        internal override string CorrectionIntro => "このままでは変換できませんが、次の名前を直すと変換できます。";
+        internal override string CorrectionOne => "{0} → {1}";
+        internal override string CorrectionMany => "{0} → {1}（{2} か所）";
+        internal override string CorrectionNote => "ほかの部分は変更しません。";
+        internal override string CorrectionQuestion => "直して変換しますか？";
         internal override string MacroCannotOpen => "マクロ定義ファイルを開けませんでした。";
         internal override string MacroErrorAtLine => "マクロ定義ファイルの {0} 行目に誤りがあります。";
         internal override string MacroCannotRead => "マクロ定義ファイルを読み込めませんでした。";
@@ -425,6 +437,7 @@ internal abstract class UiStrings
         internal override string EditorDisplayWithShapeAnchor => this.DisplayWithShapeAnchor;
         internal override string EditorErrorAt => "Line {0}, character {1}: {2}";
         internal override string EditorApproximationAt => "Line {0}, character {1}: {2} (a replacement is offered when inserting)";
+        internal override string EditorCorrectionAt => "Line {0}, character {1}: {2} (a correction is offered when inserting)";
         internal override string EditorAppearanceIgnored => "These items of editor.json were not used: {0}";
         internal override string EditorAppearanceUnreadable => "editor.json could not be read; the default settings are used.";
         internal override string EditorRestoredNotice => "Showing the text this equation was inserted from.";
@@ -507,6 +520,11 @@ internal abstract class UiStrings
         internal override string ApproximationOperatorSizeNotApplied => "(operator size not applied)";
         internal override string ApproximationColor => "Color specifications will be lost.";
         internal override string ApproximationQuestion => "Replace and convert?";
+        internal override string CorrectionIntro => "This cannot be converted as written, but it can after correcting this name:";
+        internal override string CorrectionOne => "{0} → {1}";
+        internal override string CorrectionMany => "{0} → {1} ({2} places)";
+        internal override string CorrectionNote => "Nothing else is changed.";
+        internal override string CorrectionQuestion => "Correct it and convert?";
         internal override string MacroCannotOpen => "The macro file could not be opened.";
         internal override string MacroErrorAtLine => "There is an error in line {0} of the macro file.";
         internal override string MacroCannotRead => "The macro file could not be read.";

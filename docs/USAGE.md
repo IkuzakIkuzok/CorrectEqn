@@ -30,6 +30,10 @@ When an unsupported command or environment is one character away from a supporte
 changed, or two neighbouring characters swapped), the message suggests up to three such names, for example `\alhpa`
 (did you mean `\alpha`?). Names defined in `macros.tex` count.
 
+When exactly one such name fits and correcting it at every place the name is read (not in comments, not inside
+`\text`) makes the whole input convert, CorrectEqn asks whether to correct it and convert. The default answer is
+No; nothing else in the input is changed.
+
 ## Inline and display equations
 
 | Selection | Result |

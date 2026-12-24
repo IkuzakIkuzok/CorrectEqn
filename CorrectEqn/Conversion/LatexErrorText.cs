@@ -4,11 +4,23 @@ using CorrectEqn.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows.Forms;
 
 namespace CorrectEqn.Conversion;
 
 internal static class LatexErrorText
 {
+    internal static bool ConfirmCorrection(EquationCorrection correction)
+    {
+        var strings = UiStrings.Current;
+        var count = correction.Positions.Count;
+        var change = count == 1
+            ? string.Format(strings.CorrectionOne, correction.Original, correction.Replacement)
+            : string.Format(strings.CorrectionMany, correction.Original, correction.Replacement, count);
+        return Messages.Ask(strings.CorrectionIntro + "\n\n" + change + "\n" + strings.CorrectionNote + "\n"
+            + strings.CorrectionQuestion, MessageBoxDefaultButton.Button2);
+    }
+
     internal static bool ConfirmApproximation(ApproximateConversion conversion)
     {
         var lines = conversion.Approximations.Select(entry =>

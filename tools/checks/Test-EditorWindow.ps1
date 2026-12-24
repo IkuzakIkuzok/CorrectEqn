@@ -247,7 +247,7 @@ public sealed class EditorWindowCheck
         });
         Check("W2", () =>
         {
-            SetAndWait("a\n\\alpah b", @"Line 2, character 1: Unsupported command: \alpah (did you mean \alpha?)");
+            SetAndWait("a\n\\alpah b", @"Line 2, character 1: Unsupported command: \alpah (did you mean \alpha?) (a correction is offered when inserting)");
             input.Select(0, 3);
             Click();
             ExpectSelection("Click", 2, 0);
@@ -560,7 +560,7 @@ public sealed class EditorWindowCheck
         });
         Check("W35", () =>
         {
-            SetAndWait(@"\begin{matrx}a\end{matrx}", "Line 1, character 1: Unsupported environment: matrx (did you mean matrix?)");
+            SetAndWait(@"\begin{matrx}a\end{matrx}", "Line 1, character 1: Unsupported environment: matrx (did you mean matrix?) (a correction is offered when inserting)");
         });
         Check("W36", () =>
         {

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks reopening the last editor insertion in hidden Word (E1-E20 and E23).
+Checks reopening the last editor insertion in hidden Word (E1-E20, E23 and E24).
 
 .DESCRIPTION
 Close Word first and use a test automation build. The editor entry points run in PowerShell.
@@ -35,14 +35,15 @@ function Get-Caret($story, [int]$offset) {
 }
 
 function Insert-EditorText([string]$text, [switch]$Display, [switch]$Replacing,
-    $macros = [CorrectEqn.Core.Latex.LatexMacros]::Empty, [string]$refusal = '') {
+    $macros = [CorrectEqn.Core.Latex.LatexMacros]::Empty, [string]$refusal = '', [string]$acceptedQuestion = '') {
     $conditions = $conditionsConstructor.Invoke(@([bool]$Display, $macros))
     Test-Equal ([CorrectEqnHarness.DialogWatcher]::Take().Length) 0 'messages before insertion'
     $arguments = [object[]]@($script:HarnessWord.psobject.BaseObject, $text, [bool]$Replacing, $conditions)
+    if ($acceptedQuestion) { [CorrectEqnHarness.DialogWatcher]::AnswerYesNext() }
     $result = $insertFromEditor.Invoke($null, $arguments)
     if (-not [CorrectEqnHarness.DialogWatcher]::WaitForSweep(5000)) { throw 'The dialog watcher did not complete a sweep.' }
     $messages = @([CorrectEqnHarness.DialogWatcher]::Take())
-    Test-Equal ($messages -join ' | ') $refusal "messages inserting [$text]"
+    Test-Equal ($messages -join ' | ') ($acceptedQuestion + $refusal) "messages inserting [$text]"
     Test-Equal $result ($refusal -eq '') "InsertFromEditor [$text]"
 }
 
@@ -288,6 +289,14 @@ $cases = [ordered]@{
         Test-Equal ($renameLabel.Invoke($null, $arguments)) $null 'RenameLabel refusal'
         $null = Get-LabelRow 'eq:c'
         Test-Opening $doc.OMaths.Item(1)
+    }
+    E24 = {
+        $doc.Content.Text = 'ab cd'
+        $doc.Range(3, 3).Select()
+        $question = "CorrectEqn: This cannot be converted as written, but it can after correcting this name: /  / \alhpa $([char]0x2192) \alpha / Nothing else is changed. / Correct it and convert? [answered Yes]"
+        Insert-EditorText '$\alhpa$' -AcceptedQuestion $question
+        Test-Equal $doc.OMaths.Count 1 'inserted equation count'
+        Test-Opening $doc.OMaths.Item(1) '$\alpha$'
     }
 }
 

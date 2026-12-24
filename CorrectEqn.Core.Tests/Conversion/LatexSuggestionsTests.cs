@@ -9,23 +9,37 @@ public sealed class LatexSuggestionsTests
     private static EquationReading Read(string text, LatexMacros? macros = null) =>
         EquationSource.Read(text, () => false, macros ?? LatexMacros.Empty);
 
+    // K6: asking for a correction must preserve the original diagnostic, including both coordinate systems.
+    private static void AssertDiagnostic(EquationReading reading, string text, string detail, int position)
+    {
+        _ = reading.Correction;
+        Assert.Equal(EquationReadingKind.Error, reading.Kind);
+        Assert.NotNull(reading.Error);
+        Assert.Equal(detail[0] == '\\' ? LatexErrorKind.UnsupportedCommand : LatexErrorKind.UnsupportedEnvironment,
+            reading.Error.Kind);
+        Assert.Equal(detail, reading.Error.Detail);
+        Assert.Equal(position, reading.Error.Position);
+        Assert.Equal(text.Trim('$'), reading.ErrorSource);
+        Assert.Equal(position + (text[0] == '$' ? 1 : 0), reading.ErrorPosition);
+    }
+
     [Theory] // S1–S9, S12–S14
-    [InlineData(@"\alhpa", @"\alpha")]
-    [InlineData(@"\fracc{a}{b}", @"\frac")]
-    [InlineData(@"\sinn x", @"\sinh", @"\sin")]
-    [InlineData(@"\Rightarow", @"\Rightarrow")]
-    [InlineData(@"\dfarc{a}{b}", @"\dfrac")]
-    [InlineData(@"\begin{array}{c}a\hlien\end{array}", @"\hline")]
-    [InlineData(@"\shortmdi", @"\shortmid")]
-    [InlineData(@"\begin{matrx}a\end{matrx}", "matrix")]
-    [InlineData(@"\begin{algin*}a\end{algin*}", "align*")]
-    [InlineData(@"\Alpha", @"\alpha")]
-    [InlineData(@"\Sin", @"\sin", @"\min", @"\in")]
-    [InlineData(@"$\alhpa$", @"\alpha")]
-    public void SuggestsKnownNamesInEditOrder(string text, params string[] expected)
+    [InlineData(@"\alhpa", @"\alhpa", 0, @"\alpha")]
+    [InlineData(@"\fracc{a}{b}", @"\fracc", 0, @"\frac")]
+    [InlineData(@"\sinn x", @"\sinn", 0, @"\sinh", @"\sin")]
+    [InlineData(@"\Rightarow", @"\Rightarow", 0, @"\Rightarrow")]
+    [InlineData(@"\dfarc{a}{b}", @"\dfarc", 0, @"\dfrac")]
+    [InlineData(@"\begin{array}{c}a\hlien\end{array}", @"\hlien", 17, @"\hline")]
+    [InlineData(@"\shortmdi", @"\shortmdi", 0, @"\shortmid")]
+    [InlineData(@"\begin{matrx}a\end{matrx}", "matrx", 0, "matrix")]
+    [InlineData(@"\begin{algin*}a\end{algin*}", "algin*", 0, "align*")]
+    [InlineData(@"\Alpha", @"\Alpha", 0, @"\alpha")]
+    [InlineData(@"\Sin", @"\Sin", 0, @"\sin", @"\min", @"\in")]
+    [InlineData(@"$\alhpa$", @"\alhpa", 0, @"\alpha")]
+    public void SuggestsKnownNamesInEditOrder(string text, string detail, int position, params string[] expected)
     {
         var reading = Read(text);
-        Assert.Equal(EquationReadingKind.Error, reading.Kind);
+        AssertDiagnostic(reading, text, detail, position);
         Assert.Equal(expected, reading.Suggestions);
     }
 
@@ -35,8 +49,11 @@ public sealed class LatexSuggestionsTests
         var macros = LatexMacros.Parse(@"\newcommand\abs[1]{\left|#1\right|}");
         var reading = Read(@"\asb{x}", macros);
         var suggestions = reading.Suggestions;
+        AssertDiagnostic(reading, @"\asb{x}", @"\asb", 0);
         Assert.Equal([@"\abs", @"\aab", @"\ast"], suggestions);
-        Assert.Equal([@"\aab", @"\ast", @"\ab"], Read(@"\asb{x}").Suggestions);
+        var withoutMacros = Read(@"\asb{x}");
+        AssertDiagnostic(withoutMacros, @"\asb{x}", @"\asb", 0);
+        Assert.Equal([@"\aab", @"\ast", @"\ab"], withoutMacros.Suggestions);
         Assert.Same(suggestions, reading.Suggestions);
     }
 
@@ -45,13 +62,33 @@ public sealed class LatexSuggestionsTests
     [InlineData(@"\foo")]
     [InlineData(@"\alp")]
     [InlineData(@"\xyzzyabcdefghijklmnopq")]
-    [InlineData(@"\cfrac[l]{a}{b}")]
-    [InlineData("x^2")]
-    [InlineData(@"\color{blah}{x}")]
-    [InlineData(@"\LaTeX")]
-    [InlineData(@"$\alhpa")]
-    [InlineData(@"\ref{eq:a}")]
-    public void ReturnsNoSuggestions(string text) => Assert.Empty(Read(text).Suggestions);
+    [InlineData(@"\cfrac[l]{a}{b}", @"\cfrac", 6)]
+    public void ReturnsNoSuggestions(string text, string? detail = null, int position = 0)
+    {
+        var reading = Read(text);
+        AssertDiagnostic(reading, text, detail ?? text, position);
+        Assert.Empty(reading.Suggestions);
+    }
+
+    [Theory] // K5, K6
+    [InlineData("x^2", EquationReadingKind.Equation)]
+    [InlineData(@"\color{blah}{x}", EquationReadingKind.Approximable, LatexErrorKind.UnsupportedColor, "{blah}")]
+    [InlineData(@"\LaTeX", EquationReadingKind.Logo)]
+    [InlineData(@"$\alhpa", EquationReadingKind.Error, LatexErrorKind.MisplacedToken)]
+    [InlineData(@"\ref{eq:a}", EquationReadingKind.Reference)]
+    public void OtherReadingsHaveNoSuggestions(string text, EquationReadingKind kind, LatexErrorKind? error = null,
+        string? detail = null)
+    {
+        var reading = Read(text);
+        Assert.Null(reading.Correction);
+        Assert.Equal(kind, reading.Kind);
+        Assert.Equal(error, reading.Error?.Kind);
+        Assert.Equal(detail, reading.Error?.Detail);
+        Assert.Equal(error.HasValue ? 0 : (int?)null, reading.Error?.Position);
+        Assert.Equal(error.HasValue ? text : null, reading.ErrorSource);
+        Assert.Equal(0, reading.ErrorPosition);
+        Assert.Empty(reading.Suggestions);
+    }
 
     [Fact] // S18
     public void RejectsNullArguments()

@@ -11,6 +11,7 @@ public enum EquationReadingKind { Reference, Equation, Approximable, Error, Logo
 public sealed class EquationReading
 {
     private readonly Lazy<IReadOnlyList<string>>? suggestions;
+    private readonly Lazy<EquationCorrection?>? correction;
 
     internal EquationReading(EquationReference reference)
     {
@@ -32,7 +33,7 @@ public sealed class EquationReading
         this.Paragraph = paragraph;
     }
 
-    internal EquationReading(LatexConversionException error, string text, LatexMacros macros, LatexInput? input = null,
+    internal EquationReading(LatexConversionException error, string text, LatexMacros macros, bool covers, LatexInput? input = null,
         int offset = 0, ApproximateConversion? approximation = null)
     {
         this.Kind = approximation is null ? EquationReadingKind.Error : EquationReadingKind.Approximable;
@@ -43,7 +44,10 @@ public sealed class EquationReading
         this.ErrorSource = input?.Body ?? text;
         this.ErrorPosition = Math.Max(0, Math.Min(text.Length, offset + error.Position));
         if (approximation is null)
+        {
             this.suggestions = new Lazy<IReadOnlyList<string>>(() => LatexSuggestions.For(error, macros));
+            this.correction = new Lazy<EquationCorrection?>(() => EquationCorrection.TryCreate(this, text, covers, macros));
+        }
     }
 
     public EquationReadingKind Kind { get; }
@@ -59,6 +63,7 @@ public sealed class EquationReading
     public int ErrorPosition { get; }
     // Up to three known names one edit away, best first. Commands keep their backslash.
     public IReadOnlyList<string> Suggestions => this.suggestions?.Value ?? [];
+    public EquationCorrection? Correction => this.correction?.Value;
 }
 
 public static class EquationSource
@@ -84,13 +89,13 @@ public static class EquationSource
         }
         catch (LatexConversionException error)
         {
-            return new EquationReading(error, normalised, macros);
+            return new EquationReading(error, normalised, macros, covers);
         }
 
         var attempt = ConversionAttempt.Run(input, macros);
         if (attempt.Strict is not null) return new EquationReading(input, offset, attempt.Strict);
         var approximation = attempt.Approximate is { Approximations.Count: > 0 } ? attempt.Approximate : null;
-        return new EquationReading(attempt.ApproximateError ?? attempt.StrictError!, text, macros, input, offset, approximation);
+        return new EquationReading(attempt.ApproximateError ?? attempt.StrictError!, text, macros, covers, input, offset, approximation);
     }
 
     public static (int Line, int Column) LineAndColumn(string text, int position)

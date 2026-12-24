@@ -6,7 +6,7 @@ Runs the add-in's real conversion code against documents in a separate, hidden W
 Dot-source this file, then call Start-ConversionHarness, Invoke-Conversion and Stop-ConversionHarness.
 Build with -p:EnableTestAutomation=true. The harness loads the add-in in PowerShell for reflection and
 checks that Word loaded the same build. Conversions and pastes run inside Word through the automation entry.
-A watcher reads and answers message boxes in both processes (OK, or No for a question).
+A watcher reads and answers message boxes in both processes (OK, or No unless AnswerYesNext was called).
 Word must not be running: the harness starts its own instance and quits it.
 
 .EXAMPLE
@@ -29,7 +29,7 @@ using System.Threading;
 
 namespace CorrectEqnHarness
 {
-    // Reads and answers message boxes in PowerShell and Word: OK, or No when the box asks a question.
+    // Reads and answers message boxes in PowerShell and Word.
     public static class DialogWatcher
     {
         private delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr lParam);
@@ -40,10 +40,13 @@ namespace CorrectEqnHarness
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern uint GetDlgItemText(IntPtr hwnd, int id, StringBuilder text, int max);
         [DllImport("user32.dll")] private static extern IntPtr GetDlgItem(IntPtr hwnd, int id);
         [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hwnd);
+        [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
         [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
 
         private static readonly List<string> messages = new List<string>();
-        private static readonly HashSet<IntPtr> seen = new HashSet<IntPtr>();
+        private static readonly List<string> defaults = new List<string>();
+        private static readonly Dictionary<IntPtr, bool> answers = new Dictionary<IntPtr, bool>();
+        private static int yesNext;
         private static Thread thread;
         private static volatile bool running;
         private static long sweeps;
@@ -57,6 +60,26 @@ namespace CorrectEqnHarness
         }
 
         public static void Stop() { running = false; }
+
+        public static void AnswerYesNext() { Interlocked.Exchange(ref yesNext, 1); }
+
+        public static string[] TakeDefaults()
+        {
+            lock (messages) { var result = defaults.ToArray(); defaults.Clear(); return result; }
+        }
+
+        private static string DefaultButton(IntPtr hwnd)
+        {
+            // DM_GETDEFID returns the button id in the low word and DC_HASDEFID in the high word.
+            var result = SendMessage(hwnd, 0x0400, IntPtr.Zero, IntPtr.Zero).ToInt64();
+            if ((result >> 16) != 0x534B) return "Unknown";
+            switch (result & 0xFFFF)
+            {
+                case 6: return "Yes";
+                case 7: return "No";
+                default: return "Unknown";
+            }
+        }
 
         public static bool WaitForSweep(int timeoutMilliseconds)
         {
@@ -95,10 +118,21 @@ namespace CorrectEqnHarness
                     GetDlgItemText(hwnd, 0xFFFF, text, 4096);
                     if (text.Length == 0) return true; // not filled in yet
                     var no = GetDlgItem(hwnd, 7); // IDNO: the box asks a question
-                    if (seen.Add(hwnd))
-                        lock (messages) messages.Add(title + ": " + text.ToString().Replace("\r", "").Replace("\n", " / ") + (no != IntPtr.Zero ? " [answered No]" : ""));
-                    // An OK-only box closes on WM_CLOSE; a Yes/No box has no close, so click No (BM_CLICK).
-                    if (no != IntPtr.Zero) PostMessage(no, 0x00F5, IntPtr.Zero, IntPtr.Zero);
+                    bool yes;
+                    if (!answers.TryGetValue(hwnd, out yes))
+                    {
+                        yes = no != IntPtr.Zero && Interlocked.Exchange(ref yesNext, 0) != 0;
+                        answers.Add(hwnd, yes);
+                        var answer = no == IntPtr.Zero ? "" : yes ? " [answered Yes]" : " [answered No]";
+                        var button = no == IntPtr.Zero ? null : DefaultButton(hwnd);
+                        lock (messages)
+                        {
+                            if (button != null) defaults.Add(button);
+                            messages.Add(title + ": " + text.ToString().Replace("\r", "").Replace("\n", " / ") + answer);
+                        }
+                    }
+                    // Repeat the same BM_CLICK if the dialog is still open on the next sweep.
+                    if (no != IntPtr.Zero) PostMessage(yes ? GetDlgItem(hwnd, 6) : no, 0x00F5, IntPtr.Zero, IntPtr.Zero);
                     else PostMessage(hwnd, 0x0010, IntPtr.Zero, IntPtr.Zero);
                     return true;
                 }, IntPtr.Zero);
