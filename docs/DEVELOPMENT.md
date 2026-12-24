@@ -177,6 +177,7 @@ powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-UnavailableDocum
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorComments.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorConditions.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorReadBack.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorRestore.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PrimeSpacing.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-TexLogo.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorReferences.ps1 -Configuration Release
@@ -363,6 +364,7 @@ project root.
 | `CorrectEqn/Conversion/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
 | `CorrectEqn/Commands/LatexEditorCommand.cs` | LaTeX editor command: checks the target, reads an edited equation and opens the editor window |
 | `CorrectEqn/Editor/EditorWindow.cs` | LaTeX editor window: buttons, live error check and the move to the error, closing and insertion, the find panel's keys |
+| `CorrectEqn/Editor/LastEditorInsertion.cs` | The text of the last equation inserted from the LaTeX editor and the checks that restore it |
 | `CorrectEqn/Editor/EditorFindPanel.cs` | Find and replace controls, search settings, selection, edits and messages for one editor session |
 | `CorrectEqn/Editor/LatexTextBox.cs` | The editor's RichEdit 4.1 text box: keys, brace and indent edits, plain paste |
 | `CorrectEqn/Editor/ImeCompositionState.cs` | Whether an IME composition is open in the text box, inside Word (TSF) and outside |
@@ -424,6 +426,7 @@ means updating those paths and the scripts that call it.
 | `tools/word-checks/Test-EditorComments.ps1` | Checks that the LaTeX editor refuses an equation a posted comment would lose, and keeps comments that enclose or touch it (see Story conversion checks) |
 | `tools/word-checks/Test-EditorConditions.ps1` | Checks that a LaTeX editor session opens, checks and inserts with the conditions read when it opened (see Story conversion checks) |
 | `tools/word-checks/Test-EditorReadBack.ps1` | Checks that the LaTeX editor opens equations as `WordOpenXML` returns them and that an unedited replacement keeps them (see Story conversion checks) |
+| `tools/word-checks/Test-EditorRestore.ps1` | Checks when the LaTeX editor restores the last insertion's source and when it writes the equation back as LaTeX (see Story conversion checks) |
 | `tools/word-checks/Test-PrimeSpacing.ps1` | Checks that the space after an inline equation ending with a prime survives conversion and insertion (see Story conversion checks) |
 | `tools/word-checks/Test-TexLogo.ps1` | Checks the TeX and LaTeX logos converted outside math (see Story conversion checks) |
 | `tools/word-checks/Test-EditorReferences.ps1` | Checks that replacing an equation with a reference from the LaTeX editor leaves the reference outside math (see Story conversion checks) |
@@ -494,6 +497,9 @@ means updating those paths and the scripts that call it.
   selection covers whole paragraphs (`EditorConditions`). Opening an existing equation (`ReadEquation`), the live
   check and the insertion all use them; nothing in a session reads `macros.tex` or the coverage again. Explicit
   delimiters still decide the mode.
+- The text of the last equation inserted from the LaTeX editor is held only in memory, with the equation's `Range`;
+  it is offered only when `Range.IsEqual`, the equation's `m:oMath`, the macros and the mode all match, and remembering
+  it never fails an insertion.
 - `OmmlLatexWriter` reads equations in the form `WordOpenXML` returns, not only as the converter writes them.
   Immediately after insertion, `WordOpenXML` returns U+002D, U+002A and U+0027 in math runs where the converter
   wrote U+2212, U+2217 and U+2032, and leaves out default `m:pos` / `m:vertJc` values (see WORD-BEHAVIOR.md).

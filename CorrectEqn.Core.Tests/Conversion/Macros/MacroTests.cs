@@ -9,6 +9,49 @@ namespace CorrectEqn.Core.Tests.Conversion.Macros;
 
 public sealed class MacroTests
 {
+    private const string Vector = @"\newcommand{\vect}[1]{\mathbf{#1}}";
+    private const string OptionalVector = @"\newcommand{\vect}[1][a]{\mathbf{#1}}";
+    private const string Extra = @"\newcommand{\R}{\mathbb{R}}";
+
+    [Theory]
+    [InlineData(Vector, "% c\n" + Vector + "\n")]
+    [InlineData(OptionalVector + Extra, Extra + "  " + OptionalVector)]
+    public void EquivalentDefinitionsMatchInBothDirections(string first, string second)
+    {
+        var left = LatexMacros.Parse(first);
+        var right = LatexMacros.Parse(second);
+        Assert.True(left.DefinesSameAs(right));
+        Assert.True(right.DefinesSameAs(left));
+    }
+
+    [Theory]
+    [InlineData(Vector, @"\newcommand{\vect}[1]{\boldsymbol{#1}}")]
+    [InlineData(Vector, @"\newcommand{\vect}[2]{\mathbf{#1}}")]
+    [InlineData(OptionalVector, @"\newcommand{\vect}[1][b]{\mathbf{#1}}")]
+    [InlineData(OptionalVector, Vector)]
+    [InlineData(Vector, Vector + Extra)]
+    [InlineData(Vector, @"\newcommand{\Vect}[1]{\mathbf{#1}}")]
+    public void DifferentDefinitionsDoNotMatchInEitherDirection(string first, string second)
+    {
+        var left = LatexMacros.Parse(first);
+        var right = LatexMacros.Parse(second);
+        Assert.False(left.DefinesSameAs(right));
+        Assert.False(right.DefinesSameAs(left));
+    }
+
+    [Fact]
+    public void EmptyDefinitionsMatch()
+    {
+        var sets = new[] { LatexMacros.Empty, LatexMacros.Parse(""), LatexMacros.Parse("% only a comment") };
+        foreach (var left in sets)
+            foreach (var right in sets)
+                Assert.True(left.DefinesSameAs(right));
+    }
+
+    [Fact]
+    public void ComparingWithNullThrows() =>
+        Assert.Throws<ArgumentNullException>(() => LatexMacros.Empty.DefinesSameAs(null!));
+
     [Theory]
     [InlineData(@"\newcommand{\R}{\mathbb{R}}", @"x\in\R", @"x\in\mathbb{R}")]
     [InlineData(@"\newcommand\abs[1]{\left|#1\right|}", @"\abs{x+1}", @"\left|x+1\right|")]

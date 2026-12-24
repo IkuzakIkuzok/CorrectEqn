@@ -133,6 +133,12 @@ it; a comment on a whole sentence that contains the equation is kept by the repl
 If a comment on an equation is still being written (not yet posted), editing the equation in the editor can lose
 the comment's range: discard the draft comment, edit the equation, then add the comment again.
 
+Within the same Word session, opening the editor on the equation you inserted last from it shows the text as you
+wrote it, spaces and line breaks included, but only when the add-in can be sure the text belongs to that equation:
+the equation itself, the macro file and the equation's place (inline or on its own line) must not have changed since,
+and the equation must not have been moved, undone and redone, or renumbered. Otherwise, and after Word is restarted,
+the editor shows the equation written back as LaTeX, as for any other equation.
+
 ## Equation numbers
 
 - Rows of `equation`, `align` and `gather` are numbered automatically; `\notag` / `\nonumber` suppress the number
@@ -224,7 +230,9 @@ When strict conversion fails, the add-in tries approximate conversion by the rul
 - **Whole-document conversion**: there is no command that finds and converts every `$…$` in a document.
 - **Original LaTeX**: the LaTeX you typed is not kept in the document. **LaTeX Editor** writes an existing
   equation back as LaTeX ([Editing an existing equation](#editing-an-existing-equation)), but the text may differ from
-  what you typed: macros are expanded and the spelling is normalized. Keep the source elsewhere if you need it exactly.
+  what you typed: macros are expanded and the spelling is normalized. Only the equation inserted last from the editor,
+  in the same Word session and when it can be restored, reopens with the text as typed (see above). Keep the source
+  elsewhere if you need it exactly.
 
 ## Help
 

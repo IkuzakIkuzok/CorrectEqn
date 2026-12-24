@@ -65,6 +65,7 @@ internal abstract class UiStrings
     internal abstract string EditorApproximationAt { get; }
     internal abstract string EditorAppearanceIgnored { get; }
     internal abstract string EditorAppearanceUnreadable { get; }
+    internal abstract string EditorRestoredNotice { get; }
     internal abstract string EditorDiscardQuestion { get; }
     internal abstract string EditorFindWhat { get; }
     internal abstract string EditorReplaceWith { get; }
@@ -251,6 +252,7 @@ internal abstract class UiStrings
         internal override string EditorApproximationAt => "{0} 行 {1} 文字目: {2}（挿入時に置き換えを提案します）";
         internal override string EditorAppearanceIgnored => "editor.json の次の項目は使用しませんでした: {0}";
         internal override string EditorAppearanceUnreadable => "editor.json を読み込めなかったため、既定の設定を使います。";
+        internal override string EditorRestoredNotice => "この数式を挿入したときの入力を表示しています。";
         internal override string EditorDiscardQuestion => "入力した内容は失われます。エディタを閉じますか？";
         internal override string EditorFindWhat => "検索する文字列";
         internal override string EditorReplaceWith => "置換後の文字列";
@@ -410,6 +412,7 @@ internal abstract class UiStrings
         internal override string EditorApproximationAt => "Line {0}, character {1}: {2} (a replacement is offered when inserting)";
         internal override string EditorAppearanceIgnored => "These items of editor.json were not used: {0}";
         internal override string EditorAppearanceUnreadable => "editor.json could not be read; the default settings are used.";
+        internal override string EditorRestoredNotice => "Showing the text this equation was inserted from.";
         internal override string EditorDiscardQuestion => "The text you typed will be lost. Close the editor?";
         internal override string EditorFindWhat => "Find what";
         internal override string EditorReplaceWith => "Replace with";

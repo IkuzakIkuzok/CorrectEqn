@@ -20,13 +20,19 @@ internal sealed class EditorWindow : Form
     private readonly Timer checkTimer = new() { Interval = 300 };
     private readonly EditorConditions conditions;
     private readonly string? initialText;
-    private string? appearanceNotice;
+    private string? openingNotice;
     private int revision;
     private (int Revision, int Position)? displayedError;
     private bool checking;
     private volatile bool closed;
 
     internal EditorWindow(Word.Application application, EditorAppearance appearance, EditorConditions conditions, string? initialText)
+        : this(application, appearance, conditions, initialText, false)
+    {
+    }
+
+    internal EditorWindow(Word.Application application, EditorAppearance appearance, EditorConditions conditions, string? initialText,
+        bool restored)
     {
         this.application = application;
         this.conditions = conditions;
@@ -97,10 +103,10 @@ internal sealed class EditorWindow : Form
             this.input.Select(this.input.TextLength, 0);
         }
         this.ActiveControl = this.input;
-        if (appearance.Notice is { } notice)
+        this.openingNotice = appearance.Notice ?? (restored ? UiStrings.Current.EditorRestoredNotice : null);
+        if (this.openingNotice is not null)
         {
-            this.appearanceNotice = notice;
-            this.status.Text = notice;
+            this.status.Text = this.openingNotice;
             this.input.TextChanged += DismissNotice;
         }
     }
@@ -108,7 +114,7 @@ internal sealed class EditorWindow : Form
     private void DismissNotice(object? sender, EventArgs e)
     {
         this.input.TextChanged -= DismissNotice;
-        this.appearanceNotice = null;
+        this.openingNotice = null;
         this.status.Text = "";
     }
 
@@ -134,7 +140,7 @@ internal sealed class EditorWindow : Form
         var text = this.input.Text;
         if (string.IsNullOrWhiteSpace(text))
         {
-            this.status.Text = this.appearanceNotice ?? "";
+            this.status.Text = this.openingNotice ?? "";
             return;
         }
         var version = this.revision;
@@ -175,11 +181,11 @@ internal sealed class EditorWindow : Form
         }
         if (reading?.Error is null)
         {
-            this.status.Text = this.appearanceNotice ?? "";
+            this.status.Text = this.openingNotice ?? "";
             return;
         }
         this.input.TextChanged -= DismissNotice;
-        this.appearanceNotice = null;
+        this.openingNotice = null;
         var (line, column) = EquationSource.LineAndColumn(text, reading.ErrorPosition);
         var format = reading.Kind == EquationReadingKind.Approximable
             ? UiStrings.Current.EditorApproximationAt : UiStrings.Current.EditorErrorAt;

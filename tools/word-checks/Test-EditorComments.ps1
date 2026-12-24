@@ -79,7 +79,8 @@ function Read-Equation($equation) {
     $equation.Range.Select()
     $covers = $script:CoversWholeParagraphs.Invoke($null, @($script:HarnessWord.Selection.Range.Duplicate))
     $script:conditions = $script:conditionsConstructor.Invoke(@($covers, $script:emptyMacros))
-    $arguments = [object[]]@($equation, $script:conditions, $null)
+    $arguments = [object[]]@($equation, $script:conditions, $null, $false)
+    $null = $addin.GetType('CorrectEqn.Editor.LastEditorInsertion').GetMethod('Forget', $flags).Invoke($null, @())
     return $script:ReadEquation.Invoke($null, $arguments)
 }
 

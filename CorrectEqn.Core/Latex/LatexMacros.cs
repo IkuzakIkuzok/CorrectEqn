@@ -31,6 +31,35 @@ public sealed class LatexMacros
 
     public static LatexMacros Empty { get; } = new(new Dictionary<string, Definition>(StringComparer.Ordinal));
 
+    /// <summary>Compares the definitions by name and token text, independent of declaration order and source positions.</summary>
+    public bool DefinesSameAs(LatexMacros other)
+    {
+        if (other is null) throw new ArgumentNullException(nameof(other));
+        if (this.definitions.Count != other.definitions.Count) return false;
+        foreach (var entry in this.definitions)
+        {
+            if (!other.definitions.TryGetValue(entry.Key, out var right)) return false;
+            var left = entry.Value;
+            if (left.Arguments != right.Arguments || !SameTokens(left.Body, right.Body)
+                || !SameTokens(left.DefaultArgument, right.DefaultArgument)
+                || !SameApproximation(left.Approximation, right.Approximation)) return false;
+        }
+        return true;
+    }
+
+    private static bool SameTokens(List<Token>? left, List<Token>? right)
+    {
+        if (left is null || right is null) return left == right;
+        return left.Select(token => token.Text).SequenceEqual(right.Select(token => token.Text), StringComparer.Ordinal);
+    }
+
+    private static bool SameApproximation(Approximation? left, Approximation? right)
+    {
+        if (left is null || right is null) return left == right;
+        return left.Kind == right.Kind && left.Command == right.Command
+            && left.Original == right.Original && left.Replacement == right.Replacement;
+    }
+
     public static LatexMacros Parse(string definitions)
     {
         if (definitions is null) throw new ArgumentNullException(nameof(definitions));

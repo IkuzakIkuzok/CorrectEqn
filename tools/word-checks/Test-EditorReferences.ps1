@@ -60,7 +60,8 @@ function Invoke-EditorReplacement($equation, [string]$latex) {
     $equation.Range.Select()
     $covers = $coversWhole.Invoke($null, @($script:HarnessWord.Selection.Range.Duplicate))
     $conditions = $constructor.Invoke(@($covers, [CorrectEqn.Core.Latex.LatexMacros]::Empty))
-    $arguments = [object[]]@($equation, $conditions, $null)
+    $arguments = [object[]]@($equation, $conditions, $null, $false)
+    $null = $addin.GetType('CorrectEqn.Editor.LastEditorInsertion').GetMethod('Forget', $flags).Invoke($null, @())
     $refusal = $read.Invoke($null, $arguments)
     if ($null -ne $refusal) { throw "ReadEquation refused: $refusal" }
     $equation.Range.Select()

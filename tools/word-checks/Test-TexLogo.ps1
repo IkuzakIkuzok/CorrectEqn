@@ -204,7 +204,8 @@ $cases = [ordered]@{
         $equation.Range.Select()
         $covers = $coversWhole.Invoke($null, @($script:HarnessWord.Selection.Range.Duplicate))
         $conditions = $constructor.Invoke(@($covers, [CorrectEqn.Core.Latex.LatexMacros]::Empty))
-        $arguments = [object[]]@($equation, $conditions, $null)
+        $arguments = [object[]]@($equation, $conditions, $null, $false)
+        $null = $addin.GetType('CorrectEqn.Editor.LastEditorInsertion').GetMethod('Forget', $flags).Invoke($null, @())
         Test-Equal ($read.Invoke($null, $arguments)) $null 'ReadEquation refusal'
         $equation.Range.Select()
         $result = $insert.Invoke($null, [object[]]@($script:HarnessWord.psobject.BaseObject, '\TeX', $true, $conditions))

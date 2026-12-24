@@ -1,0 +1,5 @@
+- [Codex] Compared macro tokens using ordinal sequence equality and approximations by all four properties, preserving definition-order independence.
+- [Codex] Shared `InsertedEquation()` between caret placement and remembering to ensure identical equation selection.
+- [Codex] Placed remembering and forgetting immediately after successful `EndRecord` calls to preserve undo behavior.
+- [Codex] Used reason-specific debug messages for unsuccessful restoration.
+- [Codex] Added `FailNextRemember` and `IsHolding` under `TEST_AUTOMATION` for failure injection and lifetime checks.

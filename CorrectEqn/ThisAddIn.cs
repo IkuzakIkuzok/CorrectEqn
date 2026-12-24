@@ -1,6 +1,7 @@
 ﻿using CorrectEqn.Commands;
 using CorrectEqn.Conversion;
 using CorrectEqn.Diagnostics;
+using CorrectEqn.Editor;
 using CorrectEqn.Numbering;
 using CorrectEqn.UI;
 using Microsoft.Office.Tools.Word;
@@ -32,11 +33,16 @@ public partial class ThisAddIn
 
     private void ThisAddIn_Startup(object sender, System.EventArgs e)
     {
+        this.Application.DocumentBeforeClose += OnDocumentBeforeClose;
         this.updates.StartAutomaticCheck();
     }
 
+    private void OnDocumentBeforeClose(Word.Document document, ref bool _) => LastEditorInsertion.DocumentClosing(document);
+
     private void ThisAddIn_Shutdown(object sender, System.EventArgs e)
     {
+        LastEditorInsertion.Forget();
+        this.Application.DocumentBeforeClose -= OnDocumentBeforeClose;
         this.updates.Shutdown();
     }
 

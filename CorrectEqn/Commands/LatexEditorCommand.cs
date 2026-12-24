@@ -35,9 +35,10 @@ internal static class LatexEditorCommand
                 var conditions = ReadConditions(application);
                 if (conditions is null) return;
                 string? initialText = null;
+                var restored = false;
                 if (equation is not null)
                 {
-                    refusal = ReadEquation(equation, conditions, out initialText);
+                    refusal = ReadEquation(equation, conditions, out initialText, out restored);
                     if (refusal is not null)
                     {
                         Messages.ShowError(refusal);
@@ -46,7 +47,7 @@ internal static class LatexEditorCommand
                 }
                 DebugLog.Write(() => "Editor: opened");
                 var appearance = EditorAppearance.Load();
-                using var window = new EditorWindow(application, appearance, conditions, initialText);
+                using var window = new EditorWindow(application, appearance, conditions, initialText, restored);
                 replaced = WordDialog.Show(application, window) == DialogResult.OK;
             }
             finally
@@ -61,9 +62,10 @@ internal static class LatexEditorCommand
         }
     }
 
-    private static string? ReadEquation(Word.OMath equation, EditorConditions conditions, out string? initialText)
+    private static string? ReadEquation(Word.OMath equation, EditorConditions conditions, out string? initialText, out bool restored)
     {
         initialText = null;
+        restored = false;
         var range = equation.Range;
         var strings = UiStrings.Current;
         var m = OpenXmlNamespaces.Math;
@@ -78,7 +80,6 @@ internal static class LatexEditorCommand
         try
         {
             initialText = OmmlLatexWriter.Write(math, conditions.DefaultMode, conditions.Macros);
-            return null;
         }
         catch (OmmlNotWritableException exception)
         {
@@ -95,6 +96,9 @@ internal static class LatexEditorCommand
             DebugLog.Write(() => $"Refused: not writable with the macro file's definitions ({exception.Construct})");
             return strings.EditorMacroNotWritable;
         }
+        restored = LastEditorInsertion.TryRestore(equation, conditions, out var text);
+        if (restored) initialText = text;
+        return null;
     }
 
     private static bool WouldCutComment(Word.Range range)

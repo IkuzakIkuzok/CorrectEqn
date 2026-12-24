@@ -59,7 +59,8 @@ function Read-Equation($equation, [string]$definitions) {
     $equation.Range.Select()
     $covers = Get-Coverage
     $conditions = New-Conditions $covers $definitions
-    $arguments = [object[]]@($equation, $conditions, $null)
+    $arguments = [object[]]@($equation, $conditions, $null, $false)
+    $null = $addin.GetType('CorrectEqn.Editor.LastEditorInsertion').GetMethod('Forget', $flags).Invoke($null, @())
     $refusal = $script:ReadEquation.Invoke($null, $arguments)
     return @{ Refusal = $refusal; Text = $arguments[2]; Conditions = $conditions; Covers = $covers }
 }

@@ -3,6 +3,7 @@ using CorrectEqn.Core;
 using CorrectEqn.Core.Latex;
 using CorrectEqn.Core.Numbering;
 using CorrectEqn.Diagnostics;
+using CorrectEqn.Editor;
 using CorrectEqn.Numbering;
 using CorrectEqn.UI;
 using System;
@@ -114,6 +115,7 @@ internal static class LatexSelectionConverter
                 insertion.InsertReference(application, range, name, reference.Style);
                 if (updateOld) EquationFields.UpdateEquationNumbers(insertion.Document);
                 insertion.EndRecord(application);
+                if (origin == LatexOrigin.Editor) LastEditorInsertion.Forget();
                 return true;
             }
             if (reading.Kind == EquationReadingKind.Logo)
@@ -123,6 +125,7 @@ internal static class LatexSelectionConverter
                 insertion.InsertLogo(application, range, reading.Logo);
                 if (updateOld) EquationFields.UpdateEquationNumbers(insertion.Document);
                 insertion.EndRecord(application);
+                if (origin == LatexOrigin.Editor) LastEditorInsertion.Forget();
                 return true;
             }
             if (reading.Input is not null)
@@ -177,6 +180,7 @@ internal static class LatexSelectionConverter
                 EquationFields.UpdateEquationNumbers(insertion.Document);
             insertion.PlaceCaretAfterEquation(application, IsDisplay(paragraph));
             insertion.EndRecord(application);
+            if (origin == LatexOrigin.Editor) LastEditorInsertion.Remember(insertion, pastedText, conditions, reading);
             return true;
         }
         catch (LatexConversionException exception)

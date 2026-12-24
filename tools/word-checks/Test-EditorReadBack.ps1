@@ -73,7 +73,8 @@ function Test-ReadBack($doc, [string]$source, [string]$expected = $source, [swit
     $equation.Range.Select()
     $covers = $script:CoversWholeParagraphs.Invoke($null, @($script:HarnessWord.Selection.Range.Duplicate))
     $conditions = New-Conditions $covers
-    $arguments = [object[]]@($equation, $conditions, $null)
+    $arguments = [object[]]@($equation, $conditions, $null, $false)
+    $null = $addin.GetType('CorrectEqn.Editor.LastEditorInsertion').GetMethod('Forget', $flags).Invoke($null, @())
     $refusal = $script:ReadEquation.Invoke($null, $arguments)
     Test-Equal $refusal $null 'ReadEquation refusal'
     Test-Equal $arguments[2] $expected 'initial text'

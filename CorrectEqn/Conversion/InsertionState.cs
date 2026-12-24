@@ -287,6 +287,13 @@ internal sealed class InsertionState
         TryMoveCaret(() => Select(range, first + letters.Count));
     }
 
+    internal Word.OMath InsertedEquation()
+    {
+        var maths = this.inserted.OMaths;
+        DebugLog.Write(() => $"InsertedEquation: OMath count {maths.Count}");
+        return maths.Count == 0 ? null : maths[maths.Count];
+    }
+
     // Leaves the caret where writing continues (spec 20261211-caret-after-conversion).
     // The LaTeX decides inline or display: Word shows an inline equation alone in its paragraph as display.
     // Only adding a paragraph changes the document, so only its failure reaches the caller and rolls the
@@ -297,10 +304,8 @@ internal sealed class InsertionState
         var addParagraph = false;
         TryMoveCaret(() =>
         {
-            var maths = this.inserted.OMaths;
-            DebugLog.Write(() => $"PlaceCaretAfterEquation: OMath count {maths.Count}");
-            if (maths.Count == 0) return;
-            math = maths[maths.Count];
+            math = InsertedEquation();
+            if (math is null) return;
             DebugLog.Write(() => $"PlaceCaretAfterEquation: chosen OMath {math.Range.Start}-{math.Range.End}, type {math.Type}");
             if (!display)
             {

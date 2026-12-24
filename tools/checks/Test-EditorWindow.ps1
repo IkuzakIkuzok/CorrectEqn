@@ -23,6 +23,7 @@ using System.Windows.Forms;
 public sealed class EditorWindowCheck
 {
     private const string MissingArgument = "Line 1, character 3: Missing argument: ^";
+    private const string RestoredNotice = "Showing the text this equation was inserted from.";
     private const BindingFlags Instance = BindingFlags.Instance | BindingFlags.NonPublic;
     private readonly Type windowType;
     private readonly Type conditionsType;
@@ -45,7 +46,7 @@ public sealed class EditorWindowCheck
         processCmdKey = windowType.GetMethod("ProcessCmdKey", Instance);
     }
 
-    private void Check(string id, Action test, EditorAppearanceSettings settings = null)
+    private void Check(string id, Action test, EditorAppearanceSettings settings = null, string initialText = null, bool restored = false)
     {
         Exception error = null;
         ThreadExceptionEventHandler capture = (sender, e) => error = e.Exception;
@@ -54,7 +55,9 @@ public sealed class EditorWindowCheck
         {
             var appearance = fromSettings.Invoke(null, new object[] { settings ?? EditorAppearanceSettings.Empty });
             var conditions = Activator.CreateInstance(conditionsType, Instance, null, new object[] { false, LatexMacros.Empty }, null);
-            window = (Form)Activator.CreateInstance(windowType, Instance, null, new object[] { null, appearance, conditions, null }, null);
+            var arguments = initialText == null ? new object[] { null, appearance, conditions, null }
+                : new object[] { null, appearance, conditions, initialText, restored };
+            window = (Form)Activator.CreateInstance(windowType, Instance, null, arguments, null);
             using (window)
             {
                 input = window.Controls.OfType<RichTextBox>().Single();
@@ -81,8 +84,9 @@ public sealed class EditorWindowCheck
 
     private void SetAndWait(string text, string expected)
     {
-        var previous = status.Text;
         input.Text = text;
+        // A text change dismisses the opening notice immediately, before the live check runs.
+        var previous = status.Text;
         var watch = Stopwatch.StartNew();
         while (status.Text == previous && watch.ElapsedMilliseconds < 5000)
         {
@@ -488,6 +492,37 @@ public sealed class EditorWindowCheck
             input.Undo();
             Expect(input.Text == "", "Undo: " + input.Text);
         });
+
+        Check("W28", () =>
+        {
+            Expect(input.Text == "x_i  + y", "Initial text: " + input.Text);
+            ExpectStatus(RestoredNotice);
+            Pump();
+            ExpectStatus(RestoredNotice);
+            input.Select(input.TextLength, 0);
+            input.SelectedText = "z";
+            ExpectStatus("");
+            Pump();
+            ExpectStatus("");
+        }, initialText: "x_i  + y", restored: true);
+        Check("W29", () =>
+        {
+            ExpectStatus("");
+            Pump();
+            ExpectStatus("");
+        }, initialText: "x", restored: false);
+        Check("W30", () =>
+        {
+            const string ignored = "These items of editor.json were not used: x";
+            ExpectStatus(ignored);
+            Pump();
+            ExpectStatus(ignored);
+        }, EditorAppearanceSettings.Parse("{\"x\": 1}"), "x", true);
+        Check("W31", () =>
+        {
+            ExpectStatus(RestoredNotice);
+            SetAndWait("x^", MissingArgument);
+        }, initialText: "x_i  + y", restored: true);
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);
         return failed == 0 ? 0 : 1;
