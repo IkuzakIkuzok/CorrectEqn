@@ -441,7 +441,9 @@ opened again; the mode is set by the key that opens the panel. Nothing is saved 
     `CoversWholeParagraphs` of the session; it never reads `macros.tex` or the coverage again.
 - The conversion path must not change (R8): `OmmlConverter.Convert`, `ConvertApproximately`, `EquationSource.Read`
   and the macros give the same results for every input.
-- Existing tests whose expectations change: none. Confirmed with a prototype of the recorder hooks (all Core tests
+- Existing tests whose expectations change: U25 in `tools/checks/Test-EditorTextBox.ps1` expects `EM_GETOPTIONS`
+  0x1C0 instead of 0xC0, since `HideSelection` false (3.7.1) adds `ECO_NOHIDESEL` (changed after approval, 2026-12-24,
+  by the human's choice; the value stays exact). No other. Confirmed with a prototype of the recorder hooks (all Core tests
   pass; Compare-ConversionOutputs: no difference). `Test-EditorWindow.ps1` finds the window's text box and status label with
   `window.Controls.OfType<RichTextBox>().Single()` and `OfType<Label>().Single()`; the panel is one container
   control so that these stay valid. `Test-EditorTextBox.ps1` U17 does not list Ctrl+H or Ctrl+Shift+H.

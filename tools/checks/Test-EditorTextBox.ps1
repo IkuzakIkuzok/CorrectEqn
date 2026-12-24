@@ -495,8 +495,9 @@ public sealed class EditorTextBoxCheck
         var created = (int)SendMessage(box.Handle, EM_GETOPTIONS, IntPtr.Zero, IntPtr.Zero);
         typeof(Control).GetMethod("RecreateHandle", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(box, null);
         var recreated = (int)SendMessage(box.Handle, EM_GETOPTIONS, IntPtr.Zero, IntPtr.Zero);
-        Expect(created == 0xC0 && recreated == 0xC0,
-            string.Format("expected EM_GETOPTIONS 0xC0, got 0x{0:X} on creation and 0x{1:X} on recreation", created, recreated));
+        // ECO_AUTOVSCROLL | ECO_AUTOHSCROLL | ECO_NOHIDESEL (HideSelection false); never ECO_AUTOWORDSELECTION.
+        Expect(created == 0x1C0 && recreated == 0x1C0,
+            string.Format("expected EM_GETOPTIONS 0x1C0, got 0x{0:X} on creation and 0x{1:X} on recreation", created, recreated));
     }
 
     private static void HighlightFraction(RichTextBox box)
