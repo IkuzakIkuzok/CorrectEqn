@@ -173,7 +173,6 @@ internal sealed class EditorFindPanel : UserControl
         this.Width = this.input.Width;
         this.IsOpen = true;
         this.find.ImeMode = this.replacement.ImeMode = ImeMode.Off;
-        this.input.HideSelection = false;
         this.Visible = true;
         Arrange();
         FindForm()?.PerformLayout();
@@ -185,7 +184,6 @@ internal sealed class EditorFindPanel : UserControl
         this.IsOpen = false;
         this.message.Text = "";
         this.Visible = false;
-        this.input.HideSelection = true;
         this.input.Select();
         FindForm()?.PerformLayout();
     }

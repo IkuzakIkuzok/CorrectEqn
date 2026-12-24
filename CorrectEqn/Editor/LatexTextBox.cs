@@ -82,6 +82,7 @@ internal sealed class LatexTextBox : RichTextBox
         this.appearance = appearance;
         this.composition = new ImeCompositionState(() => this.IsHandleCreated && QueryImeComposition());
         this.editorFont = appearance.CreateFont();
+        this.HideSelection = false;
         this.Font = this.editorFont;
         this.Multiline = true;
         this.AcceptsTab = false;

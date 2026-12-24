@@ -189,7 +189,7 @@ public sealed class EditorWindowCheck
     {
         var actual = (bool)Panel.GetType().GetProperty("IsOpen", Instance).GetValue(Panel, null);
         Expect(actual == open, "Panel open: " + actual);
-        Expect(input.HideSelection != open, "Unexpected selection visibility");
+        Expect(!input.HideSelection, "Unexpected selection visibility");
         Expect(window.DialogResult == DialogResult.None, "Editor closed");
     }
 
@@ -468,6 +468,25 @@ public sealed class EditorWindowCheck
             Press(TextFind, FindBox);
             ExpectMode(false);
             ExpectFind("ab");
+        });
+        Check("W27", () =>
+        {
+            Start("", 0);
+            input.SelectedText = "ab";
+            var handle = input.Handle;
+            ExpectPanel(false);
+            foreach (var key in new[] { TextFind, StructureFind })
+            {
+                Press(key);
+                ExpectPanel(true);
+                Expect(input.Handle == handle, "Editor handle changed on opening find");
+                Press(Keys.Escape, FindBox);
+                ExpectPanel(false);
+                Expect(input.Handle == handle, "Editor handle changed on closing find");
+            }
+            Expect(input.CanUndo, "Undo history lost");
+            input.Undo();
+            Expect(input.Text == "", "Undo: " + input.Text);
         });
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);

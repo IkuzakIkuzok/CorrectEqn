@@ -473,6 +473,8 @@ means updating those paths and the scripts that call it.
   through `EM_SETCHARFORMAT`, never the `ForeColor` property (which loses the font); a font of an East Asian charset is
   created with that charset and `IMF_AUTOFONT` cleared, any other font with `ANSI_CHARSET` and the default language
   options, so that ASCII stays in the chosen font next to Japanese (see WORD-BEHAVIOR.md).
+  `HideSelection` is false, set before the handle exists; no property that makes WinForms recreate the handle
+  (such as `HideSelection`) is set after it exists, since a new handle loses the undo history and the TOM state.
   The text box clears `ECO_AUTOWORDSELECTION` with `EM_SETOPTIONS` and `ECOOP_AND` after every handle creation and never
   uses `RichTextBox.AutoWordSelection`: WinForms changes the option with `ECOOP_XOR`, which toggles it, and turns it on
   when it creates the handle. While an IME composition is open
