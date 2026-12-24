@@ -1,0 +1,37 @@
+== R1 numbered, no reference
+  insert [\begin{equation}x \label{eq:b}\end{equation}] -> True 
+  held 7-42; m:oMath contains bookmark elements: True; contains [eq:b]: False
+  bookmarks before: CEq_eq_cb 12-40
+  paragraph XML contains CEq bookmark: True
+  rename eq:b -> eq:c:  
+  bookmarks after: CEq_eq_cc 12-40
+  IsEqual: True; m:oMath same: False
+  bookmark elements held: w:bookmarkStart w:id="0" w:name="CEq_eq_cb" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /
+  bookmark elements now:  w:bookmarkStart w:id="0" w:name="CEq_eq_cc" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /
+  m:oMath equal after replacing CEq_eq_cb with CEq_eq_cc: True
+  fields in held range: 1; text [¶??#(1)¶]
+== R2 numbered, referenced
+  insert [\begin{equation}x \label{eq:b}\end{equation}] -> True 
+  insert [\eqref{eq:b}] -> True 
+  held 7-42; m:oMath contains bookmark elements: True; contains [eq:b]: False
+  bookmarks before: CEq_eq_cb 12-40
+  paragraph XML contains CEq bookmark: True
+  rename eq:b -> eq:c:  
+  bookmarks after: CEq_eq_cc 12-40
+  IsEqual: True; m:oMath same: False
+  bookmark elements held: w:bookmarkStart w:id="0" w:name="CEq_eq_cb" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /
+  bookmark elements now:  w:bookmarkStart w:id="0" w:name="CEq_eq_cc" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /
+  m:oMath equal after replacing CEq_eq_cb with CEq_eq_cc: True
+  fields in held range: 1; text [¶??#(1)¶]
+== R3 tag with label
+  insert [\begin{equation}x \tag{A}\label{eq:b}\end{equation}] -> True 
+  held 7-16; m:oMath contains bookmark elements: True; contains [eq:b]: False
+  bookmarks before: CEq_eq_cb 12-14
+  paragraph XML contains CEq bookmark: True
+  rename eq:b -> eq:c:  
+  bookmarks after: CEq_eq_cc 12-14
+  IsEqual: True; m:oMath same: False
+  bookmark elements held: w:bookmarkStart w:id="0" w:name="CEq_eq_cb" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /
+  bookmark elements now:  w:bookmarkStart w:id="0" w:name="CEq_eq_cc" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /
+  m:oMath equal after replacing CEq_eq_cb with CEq_eq_cc: True
+  fields in held range: 0; text [¶??#(??)¶]

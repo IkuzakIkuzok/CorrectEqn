@@ -1,0 +1,93 @@
+== E1
+  insert [x_i  +\n  \frac12] -> True; no message
+  open equation (covers False): Restored
+== E2
+  insert [x_i  +\n  \frac12] -> True; no message
+  text [zzab¶??¶??¶+¶1¶2¶ cd¶]
+  open equation (covers False): Restored
+== E3
+  insert [x_i  +\n  \frac12] -> True; no message
+  open equation (covers False): Written back [{kx}_{i}+\frac{1}{2}]
+== E4
+  insert [x_i  +\n  \frac12] -> True; no message
+  after Undo [ab cd¶]
+  open equation (covers False): Written back [x_{i}+\frac{1}{2}]
+== E5
+  insert [x_i  +\n  \frac12] -> True; no message
+  text [ab cd¶??¶??¶+¶1¶2¶¶]
+  open equation (covers False): Written back [x_{i}+\frac{1}{2}]
+== E6
+  paste [x_i  +\n  \frac12] -> True
+  insert [x_i  +\n  \frac12] -> True; no message
+  story types 5 5
+  A/B same start/end: 2-15 vs 2-15 -> True; same m:oMath: True
+  open B (covers False): Written back [x_{i}+\frac{1}{2}]
+  open A (covers False): Restored
+== E7
+  paste [x_i  +\n  \frac12] -> True
+  insert [x_i  +\n  \frac12] -> True; no message
+  footnote 1/2 same start/end: 4-17 vs 25-38 -> False; same m:oMath: True
+  open footnote 2 (covers False): Written back [x_{i}+\frac{1}{2}]
+  open footnote 1 (covers False): Restored
+== E8
+  paste [x_i  +\n  \frac12] -> True
+  insert [x_i  +\n  \frac12] -> True; no message
+  main/header same start/end: 2-15 vs 2-15 -> True; same m:oMath: True
+  open main (covers False): Written back [x_{i}+\frac{1}{2}]
+  open header (covers False): Restored
+== E9
+  paste [x_i  +\n  \frac12] -> True
+  insert [x_i  +\n  \frac12] -> True; no message
+  A/B same start/end: 2-15 vs 2-15 -> True; same m:oMath: True
+  open B (covers False): Written back [x_{i}+\frac{1}{2}]
+  open A (covers False): Restored
+== E10
+  insert [x_i  +\n  \frac12] -> True; no message
+  open with \vect macros (covers False): Written back [x_{i}+\frac{1}{2}]
+== E11
+  insert [\vect x  +y] -> True; no message
+  open with equivalent macros (covers False): Restored
+== E12
+  insert [x_i  +\n  \frac12] -> True; no message
+  equations 1
+  held: False
+  open equation (covers False): Written back [x_{i}+\frac{1}{2}]
+  after one Undo [ab cd¶]
+== E13
+  insert [x] -> True; no message
+  text [??¶]
+  open equation (covers True): Written back [x]
+== E14
+  insert [$x  $] -> True; no message
+  text [??¶]
+  open equation (covers True): Restored
+== E15
+  insert [\begin{equation}x \label{eq:b}\end{equation}] -> True; no message
+  open eq:b (covers True): Restored
+  paste [\begin{equation}a\label{eq:a}\end{equation}] -> True
+  text [¶??#(1)¶¶before¶¶??#(2)¶¶after¶]
+  open eq:b after renumbering (covers True): Written back [\begin{equation}\n  x\label{eq:b}\n\end{equation}]
+== E16
+  insert [x_i  +\n  \frac12] -> True; no message
+  open equation (covers False): Restored
+  insert [y_j ] -> True; no message
+  open replacement (covers False): Restored
+== E17
+  insert [x_i  +\n  \frac12] -> True; no message
+  insert [\ref{eq:none}] -> False; messages: CorrectEqn: Label not found: eq:none
+  open equation (covers False): Restored
+== E18
+  paste [\begin{equation}a\label{eq:a}\end{equation}] -> True
+  insert [x_i  +\n  \frac12] -> True; no message
+  insert [\eqref{eq:a}] -> True; no message
+  text [¶??#(1)¶¶ab¶??¶??¶+¶1¶2¶ cd(1)¶]
+  open S equation (covers False): Written back [x_{i}+\frac{1}{2}]
+== E19
+  insert [x_i  +\n  \frac12] -> True; no message
+  paste [x_i  +\n  \frac12] -> True
+  open new document equation (covers False): Written back [x_{i}+\frac{1}{2}]
+  held: False
+== E20
+  insert [x_i  +\n  \frac12] -> True; no message
+  held: True
+  held: False

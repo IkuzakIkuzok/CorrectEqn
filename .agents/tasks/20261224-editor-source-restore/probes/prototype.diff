@@ -1,0 +1,349 @@
+diff --git a/CorrectEqn.Core/Latex/LatexMacros.cs b/CorrectEqn.Core/Latex/LatexMacros.cs
+index f2a292a..d081ad5 100644
+--- a/CorrectEqn.Core/Latex/LatexMacros.cs
++++ b/CorrectEqn.Core/Latex/LatexMacros.cs
+@@ -31,6 +31,28 @@ public sealed class LatexMacros
+ 
+     public static LatexMacros Empty { get; } = new(new Dictionary<string, Definition>(StringComparer.Ordinal));
+ 
++    public bool DefinesSameAs(LatexMacros other)
++    {
++        if (other is null) throw new ArgumentNullException(nameof(other));
++        if (this.definitions.Count != other.definitions.Count) return false;
++        foreach (var pair in this.definitions)
++        {
++            if (!other.definitions.TryGetValue(pair.Key, out var theirs)) return false;
++            var mine = pair.Value;
++            if (mine.Arguments != theirs.Arguments || !SameTokens(mine.Body, theirs.Body)
++                || !SameTokens(mine.DefaultArgument, theirs.DefaultArgument) || !SameApproximation(mine.Approximation, theirs.Approximation))
++                return false;
++        }
++        return true;
++    }
++
++    private static bool SameTokens(List<Token>? a, List<Token>? b) =>
++        a is null || b is null ? a is null && b is null : a.Select(t => t.Text).SequenceEqual(b.Select(t => t.Text), StringComparer.Ordinal);
++
++    private static bool SameApproximation(Approximation? a, Approximation? b) =>
++        a is null || b is null ? a is null && b is null
++            : a.Kind == b.Kind && a.Command == b.Command && a.Original == b.Original && a.Replacement == b.Replacement;
++
+     public static LatexMacros Parse(string definitions)
+     {
+         if (definitions is null) throw new ArgumentNullException(nameof(definitions));
+diff --git a/CorrectEqn/Commands/LatexEditorCommand.cs b/CorrectEqn/Commands/LatexEditorCommand.cs
+index 9c25c96..cce393c 100644
+--- a/CorrectEqn/Commands/LatexEditorCommand.cs
++++ b/CorrectEqn/Commands/LatexEditorCommand.cs
+@@ -35,9 +35,10 @@ internal static class LatexEditorCommand
+                 var conditions = ReadConditions(application);
+                 if (conditions is null) return;
+                 string? initialText = null;
++                var restored = false;
+                 if (equation is not null)
+                 {
+-                    refusal = ReadEquation(equation, conditions, out initialText);
++                    refusal = ReadEquation(equation, conditions, out initialText, out restored);
+                     if (refusal is not null)
+                     {
+                         Messages.ShowError(refusal);
+@@ -46,7 +47,7 @@ internal static class LatexEditorCommand
+                 }
+                 DebugLog.Write(() => "Editor: opened");
+                 var appearance = EditorAppearance.Load();
+-                using var window = new EditorWindow(application, appearance, conditions, initialText);
++                using var window = new EditorWindow(application, appearance, conditions, initialText, restored);
+                 replaced = WordDialog.Show(application, window) == DialogResult.OK;
+             }
+             finally
+@@ -61,6 +62,18 @@ internal static class LatexEditorCommand
+         }
+     }
+ 
++    private static string? ReadEquation(Word.OMath equation, EditorConditions conditions, out string? initialText, out bool restored)
++    {
++        restored = false;
++        var refusal = ReadEquation(equation, conditions, out initialText);
++        if (refusal is null && LastEditorInsertion.TryRestore(equation, conditions, out var text))
++        {
++            initialText = text;
++            restored = true;
++        }
++        return refusal;
++    }
++
+     private static string? ReadEquation(Word.OMath equation, EditorConditions conditions, out string? initialText)
+     {
+         initialText = null;
+diff --git a/CorrectEqn/Conversion/InsertionState.cs b/CorrectEqn/Conversion/InsertionState.cs
+index e1d36b7..37ce6fc 100644
+--- a/CorrectEqn/Conversion/InsertionState.cs
++++ b/CorrectEqn/Conversion/InsertionState.cs
+@@ -291,6 +291,12 @@ internal sealed class InsertionState
+     // The LaTeX decides inline or display: Word shows an inline equation alone in its paragraph as display.
+     // Only adding a paragraph changes the document, so only its failure reaches the caller and rolls the
+     // conversion back; a failure to move the caret leaves the conversion and the caret as they are.
++    internal Word.OMath InsertedEquation()
++    {
++        var maths = this.inserted.OMaths;
++        return maths.Count == 0 ? null : maths[maths.Count];
++    }
++
+     internal void PlaceCaretAfterEquation(Word.Application application, bool display)
+     {
+         Word.OMath math = null;
+diff --git a/CorrectEqn/Conversion/LatexSelectionConverter.cs b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+index 0625525..44af387 100644
+--- a/CorrectEqn/Conversion/LatexSelectionConverter.cs
++++ b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+@@ -3,6 +3,7 @@ using CorrectEqn.Core;
+ using CorrectEqn.Core.Latex;
+ using CorrectEqn.Core.Numbering;
+ using CorrectEqn.Diagnostics;
++using CorrectEqn.Editor;
+ using CorrectEqn.Numbering;
+ using CorrectEqn.UI;
+ using System;
+@@ -114,6 +115,7 @@ internal static class LatexSelectionConverter
+                 insertion.InsertReference(application, range, name, reference.Style);
+                 if (updateOld) EquationFields.UpdateEquationNumbers(insertion.Document);
+                 insertion.EndRecord(application);
++                if (origin == LatexOrigin.Editor) LastEditorInsertion.Forget();
+                 return true;
+             }
+             if (reading.Kind == EquationReadingKind.Logo)
+@@ -123,6 +125,7 @@ internal static class LatexSelectionConverter
+                 insertion.InsertLogo(application, range, reading.Logo);
+                 if (updateOld) EquationFields.UpdateEquationNumbers(insertion.Document);
+                 insertion.EndRecord(application);
++                if (origin == LatexOrigin.Editor) LastEditorInsertion.Forget();
+                 return true;
+             }
+             if (reading.Input is not null)
+@@ -177,6 +180,7 @@ internal static class LatexSelectionConverter
+                 EquationFields.UpdateEquationNumbers(insertion.Document);
+             insertion.PlaceCaretAfterEquation(application, IsDisplay(paragraph));
+             insertion.EndRecord(application);
++            if (origin == LatexOrigin.Editor) LastEditorInsertion.Remember(insertion, pastedText, conditions, reading.Input.Mode);
+             return true;
+         }
+         catch (LatexConversionException exception)
+diff --git a/CorrectEqn/CorrectEqn.csproj b/CorrectEqn/CorrectEqn.csproj
+index 98b4eaf..24715be 100644
+--- a/CorrectEqn/CorrectEqn.csproj
++++ b/CorrectEqn/CorrectEqn.csproj
+@@ -221,6 +221,7 @@
+     <Compile Include="Diagnostics\DebugLog.cs" />
+     <Compile Include="Commands\UpdateCommand.cs" />
+     <Compile Include="Commands\LatexEditorCommand.cs" />
++    <Compile Include="Editor\LastEditorInsertion.cs" />
+     <Compile Include="Editor\EditorFindPanel.cs">
+       <SubType>UserControl</SubType>
+     </Compile>
+diff --git a/CorrectEqn/Editor/EditorWindow.cs b/CorrectEqn/Editor/EditorWindow.cs
+index 0a9389d..296cf8c 100644
+--- a/CorrectEqn/Editor/EditorWindow.cs
++++ b/CorrectEqn/Editor/EditorWindow.cs
+@@ -27,6 +27,11 @@ internal sealed class EditorWindow : Form
+     private volatile bool closed;
+ 
+     internal EditorWindow(Word.Application application, EditorAppearance appearance, EditorConditions conditions, string? initialText)
++        : this(application, appearance, conditions, initialText, false)
++    {
++    }
++
++    internal EditorWindow(Word.Application application, EditorAppearance appearance, EditorConditions conditions, string? initialText, bool restored)
+     {
+         this.application = application;
+         this.conditions = conditions;
+@@ -97,7 +102,7 @@ internal sealed class EditorWindow : Form
+             this.input.Select(this.input.TextLength, 0);
+         }
+         this.ActiveControl = this.input;
+-        if (appearance.Notice is { } notice)
++        if ((appearance.Notice ?? (restored ? UiStrings.Current.EditorRestoredNotice : null)) is { } notice)
+         {
+             this.appearanceNotice = notice;
+             this.status.Text = notice;
+diff --git a/CorrectEqn/Editor/LastEditorInsertion.cs b/CorrectEqn/Editor/LastEditorInsertion.cs
+new file mode 100644
+index 0000000..56aa478
+--- /dev/null
++++ b/CorrectEqn/Editor/LastEditorInsertion.cs
+@@ -0,0 +1,120 @@
++#nullable enable
++using CorrectEqn.Conversion;
++using CorrectEqn.Core;
++using CorrectEqn.Core.Latex;
++using CorrectEqn.Diagnostics;
++using System;
++using System.Linq;
++using System.Runtime.InteropServices;
++using System.Xml.Linq;
++using Word = Microsoft.Office.Interop.Word;
++
++namespace CorrectEqn.Editor;
++
++// The text of the last equation inserted from the LaTeX editor, held in memory for the Word session.
++internal static class LastEditorInsertion
++{
++    private static Word.Range? range;
++    private static string? omml;
++    private static string? text;
++    private static LatexMacros? macros;
++    private static MathMode mode;
++
++#if TEST_AUTOMATION
++    internal static bool FailNextRemember { get; set; }
++    internal static bool IsHolding => range is not null;
++#endif
++
++    internal static void Remember(InsertionState insertion, string source, EditorConditions conditions, MathMode readMode)
++    {
++        try
++        {
++            Forget();
++#if TEST_AUTOMATION
++            if (FailNextRemember)
++            {
++                FailNextRemember = false;
++                throw new InvalidOperationException("Remember failure requested by a check.");
++            }
++#endif
++            var equation = insertion.InsertedEquation() ?? throw new InvalidOperationException("No inserted equation.");
++            var held = equation.Range.Duplicate;
++            omml = Omml(held);
++            text = source;
++            macros = conditions.Macros;
++            mode = readMode;
++            range = held;
++            DebugLog.Write(() => $"LastEditorInsertion: remembered {held.Start}-{held.End}");
++        }
++        catch (Exception exception)
++        {
++            DebugLog.Exception(exception);
++            Forget();
++        }
++    }
++
++    internal static void Forget()
++    {
++        if (range is not null)
++        {
++            try { Marshal.ReleaseComObject(range); }
++            catch (Exception exception) { DebugLog.Exception(exception); }
++        }
++        range = null;
++        omml = null;
++        text = null;
++        macros = null;
++    }
++
++    internal static void DocumentClosing(Word.Document document)
++    {
++        try
++        {
++            if (range is null) return;
++            if (range.Document.FullName == document.FullName) Forget();
++        }
++        catch (Exception exception)
++        {
++            DebugLog.Exception(exception);
++            Forget();
++        }
++    }
++
++    internal static bool TryRestore(Word.OMath equation, EditorConditions conditions, out string restoredText)
++    {
++        restoredText = "";
++        if (range is null || text is null || omml is null || macros is null) return false;
++        try
++        {
++            var current = equation.Range;
++            if (!range.IsEqual(current)) return Refuse("not the remembered equation");
++            if (Omml(current) != omml) return Refuse("equation changed");
++            if (!conditions.Macros.DefinesSameAs(macros)) return Refuse("macros changed");
++            var reading = EquationSource.Read(text, () => conditions.CoversWholeParagraphs, conditions.Macros);
++            if (reading.Kind is not (EquationReadingKind.Equation or EquationReadingKind.Approximable) || reading.Input?.Mode != mode)
++                return Refuse("mode changed");
++            restoredText = text;
++            DebugLog.Write(() => "LastEditorInsertion: restored");
++            return true;
++        }
++        catch (Exception exception)
++        {
++            DebugLog.Exception(exception);
++            Forget();
++            return false;
++        }
++    }
++
++    private static bool Refuse(string reason)
++    {
++        DebugLog.Write(() => $"LastEditorInsertion: not restored: {reason}");
++        return false;
++    }
++
++    private static string Omml(Word.Range equationRange)
++    {
++        var m = OpenXmlNamespaces.Math;
++        return XElement.Parse(equationRange.WordOpenXML, LoadOptions.PreserveWhitespace).Descendants(m + "oMath").First()
++            .ToString(SaveOptions.DisableFormatting);
++    }
++}
+diff --git a/CorrectEqn/ThisAddIn.cs b/CorrectEqn/ThisAddIn.cs
+index 6dadfdb..1b60bf3 100644
+--- a/CorrectEqn/ThisAddIn.cs
++++ b/CorrectEqn/ThisAddIn.cs
+@@ -1,5 +1,6 @@
+ ﻿using CorrectEqn.Commands;
+ using CorrectEqn.Conversion;
++using CorrectEqn.Editor;
+ using CorrectEqn.Diagnostics;
+ using CorrectEqn.Numbering;
+ using CorrectEqn.UI;
+@@ -33,11 +34,16 @@ public partial class ThisAddIn
+     private void ThisAddIn_Startup(object sender, System.EventArgs e)
+     {
+         this.updates.StartAutomaticCheck();
++        this.Application.DocumentBeforeClose += OnDocumentBeforeClose;
+     }
+ 
++    private void OnDocumentBeforeClose(Microsoft.Office.Interop.Word.Document document, ref bool cancel) => LastEditorInsertion.DocumentClosing(document);
++
+     private void ThisAddIn_Shutdown(object sender, System.EventArgs e)
+     {
+         this.updates.Shutdown();
++        this.Application.DocumentBeforeClose -= OnDocumentBeforeClose;
++        LastEditorInsertion.Forget();
+     }
+ 
+     #region VSTO generated code
+diff --git a/CorrectEqn/UI/UiStrings.cs b/CorrectEqn/UI/UiStrings.cs
+index eef3fd6..47824b5 100644
+--- a/CorrectEqn/UI/UiStrings.cs
++++ b/CorrectEqn/UI/UiStrings.cs
+@@ -65,6 +65,7 @@ internal abstract class UiStrings
+     internal abstract string EditorApproximationAt { get; }
+     internal abstract string EditorAppearanceIgnored { get; }
+     internal abstract string EditorAppearanceUnreadable { get; }
++    internal abstract string EditorRestoredNotice { get; }
+     internal abstract string EditorDiscardQuestion { get; }
+     internal abstract string EditorFindWhat { get; }
+     internal abstract string EditorReplaceWith { get; }
+@@ -251,6 +252,7 @@ internal abstract class UiStrings
+         internal override string EditorApproximationAt => "{0} 行 {1} 文字目: {2}（挿入時に置き換えを提案します）";
+         internal override string EditorAppearanceIgnored => "editor.json の次の項目は使用しませんでした: {0}";
+         internal override string EditorAppearanceUnreadable => "editor.json を読み込めなかったため、既定の設定を使います。";
++        internal override string EditorRestoredNotice => "この数式を挿入したときの入力を表示しています。";
+         internal override string EditorDiscardQuestion => "入力した内容は失われます。エディタを閉じますか？";
+         internal override string EditorFindWhat => "検索する文字列";
+         internal override string EditorReplaceWith => "置換後の文字列";
+@@ -410,6 +412,7 @@ internal abstract class UiStrings
+         internal override string EditorApproximationAt => "Line {0}, character {1}: {2} (a replacement is offered when inserting)";
+         internal override string EditorAppearanceIgnored => "These items of editor.json were not used: {0}";
+         internal override string EditorAppearanceUnreadable => "editor.json could not be read; the default settings are used.";
++        internal override string EditorRestoredNotice => "Showing the text this equation was inserted from.";
+         internal override string EditorDiscardQuestion => "The text you typed will be lost. Close the editor?";
+         internal override string EditorFindWhat => "Find what";
+         internal override string EditorReplaceWith => "Replace with";

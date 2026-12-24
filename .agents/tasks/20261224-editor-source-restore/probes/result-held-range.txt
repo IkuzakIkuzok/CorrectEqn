@@ -1,0 +1,140 @@
+== P1
+  insert [x_i] covers=False replacing=False -> True 
+  inserted equation 1 2-9 type 1
+  -- right after insertion
+  held 1 2-9 [¶??¶??¶]
+  target 1 2-9 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+  -- typed zz before (InsertBefore at 0)
+  held 1 4-11 [¶??¶??¶]
+  target 1 4-11 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+  -- typed qq at 0 through Selection
+  held 1 6-13 [¶??¶??¶]
+  target 1 6-13 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+1
+  -- deleted 2 characters before
+  held 1 4-11 [¶??¶??¶]
+  target 1 4-11 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+  -- typed yy right after the equation
+  held 1 4-11 [¶??¶??¶]
+  target 1 4-15 IsEqual=False OMML same=False covers(caret)=False covers(equation)=False (at insertion False)
+    OMML now:  <m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><m:sSub><m:sSubPr><m:ctrlPr><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r></m:e><m:sub><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>i</m:t></m:r></m:sub></m:sSub><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>yy</m:t></m:r></m:oMath>
+    OMML held: <m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><m:sSub><m:sSubPr><m:ctrlPr><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r></m:e><m:sub><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>i</m:t></m:r></m:sub></m:sSub></m:oMath>
+  -- typed k inside the equation
+  held 1 4-13 [¶????¶??¶]
+  target 1 4-17 IsEqual=False OMML same=False covers(caret)=False covers(equation)=False (at insertion False)
+    OMML now:  <m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><m:sSub><m:sSubPr><m:ctrlPr><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>kx</m:t></m:r></m:e><m:sub><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>i</m:t></m:r></m:sub></m:sSub><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>yy</m:t></m:r></m:oMath>
+    OMML held: <m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><m:sSub><m:sSubPr><m:ctrlPr><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r></m:e><m:sub><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>i</m:t></m:r></m:sub></m:sSub></m:oMath>
+== P2
+  insert [x_i] covers=False replacing=False -> True 
+  inserted equation 1 2-9 type 1
+  -- right after insertion (OMML read after the record)
+  held 1 2-9 [¶??¶??¶]
+  target 1 2-9 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+  after one Undo: text [ab cd¶], equations 0
+  held after undo: 2-2 []
+  after Redo: text [ab¶??¶??¶ cd¶], equations 1
+  -- after undo and redo
+  held 1 2-2 []
+  target 1 2-9 IsEqual=False OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+== P3
+  insert [x_i] covers=False replacing=False -> True 
+  inserted equation 1 2-9 type 1
+  after cut: text [ab cd¶]
+  held after cut: 2-2 []
+  -- pasted at the end
+  held 1 2-2 []
+  target 1 5-12 IsEqual=False OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+  -- pasted back at the held position
+  held 1 2-2 []
+  target 1 2-9 IsEqual=False OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+== P4
+  insert [x_i] covers=False replacing=False -> True 
+  inserted equation 5 2-9 type 1
+  insert [x_i] covers=False replacing=False -> True 
+  text box A equation: 2-9; B: 2-9
+  -- text box A (the inserted one)
+  held 5 2-9 [¶??¶??¶]
+  target 5 2-9 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+  -- text box B (same text, same offsets)
+  held 5 2-9 [¶??¶??¶]
+  target 5 2-9 IsEqual=False OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+== P5
+  insert [x_i] covers=False replacing=False -> True 
+  inserted equation 2 4-11 type 1
+  insert [x_i] covers=False replacing=False -> True 
+  -- footnote 1 (the inserted one)
+  held 2 4-11 [¶??¶??¶]
+  target 2 4-11 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+  -- footnote 2 (same text)
+  held 2 4-11 [¶??¶??¶]
+  target 2 19-26 IsEqual=False OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+== P6
+  insert [x_i] covers=False replacing=False -> True 
+  inserted equation 7 2-9 type 1
+  insert [x_i] covers=False replacing=False -> True 
+  -- header (the inserted one)
+  held 7 2-9 [¶??¶??¶]
+  target 7 2-9 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+  -- main text (same text, same offsets)
+  held 7 2-9 [¶??¶??¶]
+  target 1 2-9 IsEqual=False OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+== P7
+  insert [x] covers=False replacing=False -> True 
+  inserted equation 1 2-4 type 1
+  -- inline in text
+  held 1 2-4 [??]
+  target 1 2-4 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+1
+1
+  text now [??¶]
+  -- surrounding text deleted
+  held 1 0-2 [??]
+  target 1 0-2 IsEqual=True OMML same=True covers(caret)=False covers(equation)=True (at insertion False)
+== P8
+  insert [x_i] covers=True replacing=False -> True 
+  inserted equation 1 7-14 type 0
+  -- display, unnumbered
+  held 1 7-14 [¶??¶??¶]
+  target 1 7-14 IsEqual=True OMML same=True covers(caret)=False covers(equation)=True (at insertion True)
+  -- paragraph inserted before
+  held 1 11-18 [¶??¶??¶]
+  target 1 11-18 IsEqual=True OMML same=True covers(caret)=False covers(equation)=True (at insertion True)
+== P9
+  insert [\begin{equation}x\label{eq:b}\end{equation}] covers=True replacing=False -> True 
+  inserted equation 1 7-42 type 0
+  held text [¶??#(1)¶], fields in held 1
+  -- numbered
+  held 1 7-42 [¶??#(1)¶]
+  target 1 7-42 IsEqual=True OMML same=True covers(caret)=False covers(equation)=True (at insertion True)
+  insert [\begin{equation}a\label{eq:a}\end{equation}] covers=True replacing=False -> True 
+  text now [¶??#(1)¶¶before¶¶??#(2)¶¶after¶]
+  -- after a numbered equation was inserted above (renumbered)
+  held 1 43-78 [¶??#(2)¶]
+  target 1 43-78 IsEqual=True OMML same=False covers(caret)=False covers(equation)=True (at insertion True)
+    OMML now:  <m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><m:eqArr><m:eqArrPr><m:maxDist m:val="1" /><m:ctrlPr><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:eqArrPr><m:e><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x#(</m:t></m:r><w:bookmarkStart w:id="0" w:name="CEq_eq_cb" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:fldChar w:fldCharType="begin" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t xml:space="preserve"> SEQ Equation \* ARABIC </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:fldChar w:fldCharType="separate" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" /><w:noProof /></w:rPr><m:t>2</m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><w:fldChar w:fldCharType="end" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /></m:r><w:bookmarkEnd w:id="0" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>)</m:t></m:r></m:e></m:eqArr></m:oMath>
+    OMML held: <m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><m:eqArr><m:eqArrPr><m:maxDist m:val="1" /><m:ctrlPr><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:eqArrPr><m:e><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x#(</m:t></m:r><w:bookmarkStart w:id="0" w:name="CEq_eq_cb" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:fldChar w:fldCharType="begin" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t xml:space="preserve"> SEQ Equation \* ARABIC </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:fldChar w:fldCharType="separate" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" /><w:noProof /></w:rPr><m:t>1</m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><w:fldChar w:fldCharType="end" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /></m:r><w:bookmarkEnd w:id="0" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" /><m:r><w:rPr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>)</m:t></m:r></m:e></m:eqArr></m:oMath>
+== P10
+  insert [x_i] covers=False replacing=False -> True 
+  insert [y_{j}] covers=False replacing=True -> True 
+  inserted equation 1 2-9 type 1
+  -- after replacing
+  held 1 2-9 [¶??¶??¶]
+  target 1 2-9 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+== P11
+  insert [x_i] covers=False replacing=False -> True 
+  inserted equation 1 2-9 type 1
+  insert [x_i] covers=False replacing=False -> True 
+  -- other document, same text and offsets
+  held 1 2-9 [¶??¶??¶]
+  target 1 2-9 IsEqual=False OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+  held after its document closed: 
+  IsEqual after close throws: オブジェクトは削除されています。
+== P12
+  insert [x_i^2+\frac12] covers=False replacing=False -> True 
+  inserted equation 1 2-17 type 1
+  -- typed in another paragraph
+  held 1 2-17 [¶??¶??¶2¶+¶1¶2¶]
+  target 1 2-17 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
+  -- after SaveAs2 (document stays open)
+  held 1 2-17 [¶??¶??¶2¶+¶1¶2¶]
+  target 1 2-17 IsEqual=True OMML same=True covers(caret)=False covers(equation)=False (at insertion False)
