@@ -59,6 +59,7 @@ internal static class StructureReader
     private static StructureSequence? TryRead(LatexInput input, int offset, LatexMacros macros, bool wrapped,
         out LatexConversionException? error)
     {
+        // accept records the structure; the sequence it keeps is the result, the attempt supplies only the error.
         StructureSequence? sequence = null;
         var attempt = ConversionAttempt.Run(input, macros,
             approximate => sequence = Record(input, offset, macros, approximate, wrapped));
