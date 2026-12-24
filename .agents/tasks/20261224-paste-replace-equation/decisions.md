@@ -1,0 +1,4 @@
+- [Codex] Used a clipboard-only paragraph-selection flag within the existing target check to preserve editor selection behavior.
+- [Codex] Logged replacement ranges and refusal messages using existing debug-log conventions.
+- [Codex] Organized Word tests as named cases with shared assertions and document snapshots to verify refusals and undo behavior.
+- [Claude] E14's row says c at 2-4, but the prototype run (P14) gave one equation range 2-9 holding the tracked insertion and deletion; the check follows the observed result.

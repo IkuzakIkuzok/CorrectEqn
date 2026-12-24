@@ -1,4 +1,5 @@
 using CorrectEqn.Core;
+using CorrectEqn.Core.Editor;
 using CorrectEqn.Core.Latex;
 using CorrectEqn.Core.Numbering;
 using CorrectEqn.Diagnostics;
@@ -187,6 +188,9 @@ internal static class ConversionTarget
     internal static string CheckInsertionTarget(Word.Range range, LatexOrigin origin) =>
         CheckInsertionTarget(range, origin, false, out _);
 
+    internal static string CheckPasteTarget(Word.Range range, out Word.OMath equation) =>
+        CheckInsertionTarget(range, LatexOrigin.Clipboard, false, out equation);
+
     internal static string CheckEditorTarget(Word.Range range, out Word.OMath equation) =>
         CheckInsertionTarget(range, LatexOrigin.Editor, true, out equation);
 
@@ -197,14 +201,18 @@ internal static class ConversionTarget
         if (refusal is not null) return refusal;
         if (range.Start != range.End)
         {
-            if (origin == LatexOrigin.Editor)
+            if (origin is LatexOrigin.Editor or LatexOrigin.Clipboard)
             {
+                var paragraph = range.Paragraphs[1].Range;
+                var pastingOverParagraph = origin == LatexOrigin.Clipboard
+                    && range.Start == paragraph.Start && range.End == paragraph.End;
                 // A partial selection can omit its containing equation from Range.OMaths.
-                foreach (Word.OMath candidate in range.Paragraphs[1].Range.OMaths)
+                foreach (Word.OMath candidate in paragraph.OMaths)
                 {
                     var whole = candidate.Range;
                     if (opening ? whole.Start <= range.Start && range.End <= whole.End
-                        : whole.Start == range.Start && whole.End == range.End)
+                        : whole.Start == range.Start && (whole.End == range.End
+                            || pastingOverParagraph && whole.End == paragraph.End - 1))
                     {
                         equation = candidate;
                         return null;
@@ -221,6 +229,40 @@ internal static class ConversionTarget
         if (!IsBlockedCaret(range)) return null;
         DebugLog.Write(() => "Refused: caret inside equation, field or end-of-row mark");
         return origin == LatexOrigin.Editor ? UiStrings.Current.EditorInsideEquationOrField : UiStrings.Current.PasteInsideEquationOrField;
+    }
+
+    internal static string EquationReplacementRefusal(Word.OMath equation, LatexOrigin origin)
+    {
+        var range = equation.Range;
+        var strings = UiStrings.Current;
+        var paste = origin == LatexOrigin.Clipboard;
+        var m = OpenXmlNamespaces.Math;
+        if (equation.Type == Word.WdOMathType.wdOMathDisplay
+            && XElement.Parse(range.Paragraphs[1].Range.WordOpenXML).Descendants(m + "oMathPara")
+                .Any(paragraph => paragraph.Elements(m + "oMath").Skip(1).Any()))
+            return paste ? strings.PasteMultipleEquations : strings.EditorMultipleEquations;
+        if (range.Revisions.Count != 0)
+            return paste ? strings.PasteTrackedEquation : strings.EditorTrackedEquation;
+        if (WouldCutComment(range))
+            return paste ? strings.PasteCommentedEquation : strings.EditorCommentedEquation;
+        return null;
+    }
+
+    private static bool WouldCutComment(Word.Range range)
+    {
+        if (range.StoryType != Word.WdStoryType.wdMainTextStory) return false;
+
+        // Range.Comments finds reference marks and can miss scopes that cross the equation's end.
+        var comments = range.Document.Comments;
+        if (comments.Count == 0) return false;
+        var equationStart = range.Start;
+        var equationEnd = range.End;
+        foreach (Word.Comment comment in comments)
+        {
+            var scope = comment.Scope;
+            if (CommentScope.IsCutByReplacing(scope.Start, scope.End, equationStart, equationEnd)) return true;
+        }
+        return false;
     }
 
     // A non-empty selection to convert or replace: plain text, with no tracked revisions the add-in cannot keep.

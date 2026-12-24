@@ -51,8 +51,13 @@ To insert LaTeX written elsewhere, copy it and press **Insert → LaTeX → Past
 is converted and inserted at the cursor, or replaces the selected text. It is read as plain text, and the
 clipboard is left as it is. Everything that can be converted from a selection can be pasted, including
 `\ref{…}` / `\eqref{…}` / `\pageref{…}`, where conversion is possible, with the same rules for inline and display equations
-([Inline and display equations](#inline-and-display-equations)): a display equation needs the cursor in an empty paragraph or the whole paragraph selected. The cursor
-cannot be inside an equation or a field. A paste is one undo step, and with Track Changes on the equation is
+([Inline and display equations](#inline-and-display-equations)): a display equation needs the cursor in an empty paragraph or the whole paragraph selected.
+With a whole equation selected (for example with the handle at its left edge, or the whole paragraph of an equation that
+stands alone), the pasted LaTeX replaces it, under the rules for replacing an equation from the editor
+([Editing an existing equation](#editing-an-existing-equation)): labels are kept, and equations with tracked
+changes or comments, or in a paragraph of several equations, cannot be replaced. Part of an equation, or an
+equation selected together with other text, cannot be pasted over.
+The cursor cannot be inside an equation or a field. A paste is one undo step, and with Track Changes on the equation is
 recorded as an insertion.
 
 ## LaTeX Editor

@@ -80,15 +80,30 @@ internal static class LatexSelectionConverter
         {
             var range = application.Selection.Range.Duplicate;
             DebugLog.WriteConversionStart(() => $"{(paste ? "Paste" : "Convert")}: selection {range.Start}-{range.End}, story {range.StoryType}");
+            Word.OMath equation = null;
             var resolved = paste
-                ? TryResolvePasteTarget(range, origin, conditions, out var fromCaret, out var macros)
+                ? TryResolvePasteTarget(range, origin, conditions, out var fromCaret, out var macros, out equation)
                 : TryResolveConversionTarget(ref range, out fromCaret, out macros);
             if (!resolved) return false;
+            if (equation is not null)
+            {
+                var refusal = ConversionTarget.EquationReplacementRefusal(equation, LatexOrigin.Clipboard);
+                if (refusal is not null)
+                {
+                    DebugLog.Write(() => $"Refused: {refusal}");
+                    Messages.ShowError(refusal);
+                    return false;
+                }
+                // Leave the paragraph mark in place even when it was selected.
+                var whole = equation.Range;
+                range.SetRange(whole.Start, whole.End);
+                replacing = true;
+                DebugLog.Write(() => $"Paste: replacing equation {range.Start}-{range.End}");
+            }
             context = paste ? pastedText : TrackedText.FinalText(range);
             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
             var reading = EquationSource.Read(context, () => conditions?.CoversWholeParagraphs ?? ConversionTarget.CoversWholeParagraphs(range), macros);
-            // The modal editor selected the whole equation before opening. Read its
-            // bookmarks in document order before insertion replaces the range.
+            // Read the equation's bookmarks in document order before insertion replaces the range.
             var oldLabels = replacing ? range.Bookmarks.Cast<Word.Bookmark>()
                 .Where(bookmark => bookmark.Range.Start >= range.Start && bookmark.Range.End <= range.End)
                 .OrderBy(bookmark => bookmark.Range.Start)
@@ -213,13 +228,15 @@ internal static class LatexSelectionConverter
         return false;
     }
 
-    // A paste needs a target that can take new content (ConversionTarget.CheckInsertionTarget). The macros come after
-    // it: the editor session's, or else the macro file.
+    // Check the insertion target before loading the editor session's macros or the macro file.
     private static bool TryResolvePasteTarget(Word.Range range, LatexOrigin origin, EditorConditions conditions,
-        out bool fromCaret, out LatexMacros macros)
+        out bool fromCaret, out LatexMacros macros, out Word.OMath equation)
     {
         macros = null;
-        var refusal = ConversionTarget.CheckInsertionTarget(range, origin);
+        equation = null;
+        var refusal = origin == LatexOrigin.Clipboard
+            ? ConversionTarget.CheckPasteTarget(range, out equation)
+            : ConversionTarget.CheckInsertionTarget(range, origin);
         fromCaret = range.Start == range.End;
         if (refusal is not null)
         {

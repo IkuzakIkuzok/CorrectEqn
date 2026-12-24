@@ -173,6 +173,7 @@ powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PageReferences.p
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-SidesetDialog.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-CaretShapeAnchors.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PasteLatex.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PasteReplace.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-UnavailableDocuments.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorComments.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorConditions.ps1 -Configuration Release
@@ -421,6 +422,7 @@ means updating those paths and the scripts that call it.
 | `tools/word-checks/Test-PageReferences.ps1` | Checks page references to labeled equations (see Story conversion checks) |
 | `tools/word-checks/Test-SidesetDialog.ps1` | Checks the sideset approximation dialog (see Story conversion checks) |
 | `tools/word-checks/Test-PasteLatex.ps1` | Checks pasting LaTeX at the cursor or over a selection (see Story conversion checks) |
+| `tools/word-checks/Test-PasteReplace.ps1` | Checks replacing a selected equation with Paste LaTeX (see Story conversion checks) |
 | `tools/word-checks/Test-CaretShapeAnchors.ps1` | Checks conversions next to text box anchors (see Story conversion checks) |
 | `tools/word-checks/Test-UnavailableDocuments.ps1` | Checks that conversion is refused in Read Mode and in documents restricted to filling in forms (see Story conversion checks) |
 | `tools/word-checks/Test-EditorComments.ps1` | Checks that the LaTeX editor refuses an equation a posted comment would lose, and keeps comments that enclose or touch it (see Story conversion checks) |
