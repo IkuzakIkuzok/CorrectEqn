@@ -87,110 +87,27 @@ internal static class LatexSelectionConverter
             if (!resolved) return false;
             if (equation is not null)
             {
-                var refusal = ConversionTarget.EquationReplacementRefusal(equation, LatexOrigin.Clipboard);
-                if (refusal is not null)
-                {
-                    DebugLog.Write(() => $"Refused: {refusal}");
-                    Messages.ShowError(refusal);
-                    return false;
-                }
-                // Leave the paragraph mark in place even when it was selected.
-                var whole = equation.Range;
-                range.SetRange(whole.Start, whole.End);
+                if (!TrySetReplacementRange(range, equation)) return false;
                 replacing = true;
                 DebugLog.Write(() => $"Paste: replacing equation {range.Start}-{range.End}");
             }
+
             context = paste ? pastedText : TrackedText.FinalText(range);
             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
             var reading = EquationSource.Read(context, () => conditions?.CoversWholeParagraphs ?? ConversionTarget.CoversWholeParagraphs(range), macros);
-            // Read the equation's bookmarks in document order before insertion replaces the range.
-            var oldLabels = replacing ? range.Bookmarks.Cast<Word.Bookmark>()
-                .Where(bookmark => bookmark.Range.Start >= range.Start && bookmark.Range.End <= range.End)
-                .OrderBy(bookmark => bookmark.Range.Start)
-                .Select(bookmark => EquationLabels.LabelOf(bookmark.Name)).Where(label => label is not null).ToArray()
-                : Array.Empty<string>();
+            var oldLabels = replacing ? ReadOldLabels(range) : [];
             var updateOld = replacing && (oldLabels.Length != 0 || range.Fields.Cast<Word.Field>().Any(EquationFields.IsEquationSequence));
-            if (reading.Kind == EquationReadingKind.Reference)
-            {
-                var reference = reading.Reference;
-                if (!EquationLabels.TryGetBookmarkName(reference.Label, out var name))
-                {
-                    DebugLog.Write(() => $"Refused: label too long: {reference.Label}");
-                    Messages.ShowError(string.Format(UiStrings.Current.LabelTooLong, reference.Label));
-                    return false;
-                }
-                if (!range.Document.Bookmarks.Exists(name))
-                {
-                    DebugLog.Write(() => $"Refused: undefined reference: {reference.Label}");
-                    Messages.ShowError(string.Format(UiStrings.Current.ReferenceUndefined, reference.Label));
-                    return false;
-                }
-                if (RemovesReferencedLabel(range.Document, oldLabels, Array.Empty<string>())) return false;
-                insertion = new InsertionState(range);
-                insertion.InsertReference(application, range, name, reference.Style);
-                if (updateOld) EquationFields.UpdateEquationNumbers(insertion.Document);
-                insertion.EndRecord(application);
-                if (origin == LatexOrigin.Editor) LastEditorInsertion.Forget();
-                return true;
-            }
-            if (reading.Kind == EquationReadingKind.Logo)
-            {
-                if (RemovesReferencedLabel(range.Document, oldLabels, Array.Empty<string>())) return false;
-                insertion = new InsertionState(range);
-                insertion.InsertLogo(application, range, reading.Logo);
-                if (updateOld) EquationFields.UpdateEquationNumbers(insertion.Document);
-                insertion.EndRecord(application);
-                if (origin == LatexOrigin.Editor) LastEditorInsertion.Forget();
-                return true;
-            }
-            if (reading.Input is not null)
-            {
-                context = reading.Input.Body;
-                DebugLog.Write(() => $"ReadEquation: mode {reading.Input.Mode}");
-            }
-            var paragraph = reading.Paragraph;
-            if (reading.Kind == EquationReadingKind.Approximable && ConfirmApproximation(reading))
-                paragraph = reading.Approximation.Paragraph;
-            if (paragraph is null)
-            {
-                ReportConversionError(reading.Error, reading.ErrorSource, origin);
-                return false;
-            }
-            if (IsDisplay(paragraph))
-            {
-                var paragraphs = TrackedText.FinalParagraphs(range);
-                if (paste && fromCaret)
-                    range.SetRange(paragraphs.Start, paragraphs.End - 1);
-                if (paragraphs.ShapeRange.Count != 0)
-                {
-                    DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");
-                    Messages.ShowError(ShapeAnchorRefusal(origin));
-                    return false;
-                }
-            }
-            var automatic = EquationFields.HasAutomaticNumber(paragraph);
-            if (range.StoryType != Word.WdStoryType.wdMainTextStory && automatic)
-            {
-                DebugLog.Write(() => "Refused: automatic number outside the main text");
-                Messages.ShowError(UiStrings.Current.AutomaticNumberOutsideMainText);
-                return false;
-            }
+            if (reading.Kind is EquationReadingKind.Reference or EquationReadingKind.Logo)
+                return InsertReferenceOrLogo(application, range, origin, reading, oldLabels, updateOld, out insertion);
+
+            var paragraph = GetEquationParagraph(reading, origin, ref context);
+            if (paragraph is null) return false;
+            if (!TryPrepareEquationRange(range, paragraph, origin, paste && fromCaret, out var automatic)) return false;
             var labels = EquationLabels.Of(paragraph);
-            foreach (var label in labels)
-            {
-                if (oldLabels.Contains(label)) continue;
-                // EquationLabels.Of returns only labels whose bookmark name LabelOf has checked.
-                if (!EquationLabels.TryGetBookmarkName(label, out var name))
-                    throw new InvalidOperationException($"EquationLabels.Of returned a label without a bookmark name: {label}");
-                if (!range.Document.Bookmarks.Exists(name)) continue;
-                DebugLog.Write(() => $"Refused: label already used: {label}");
-                Messages.ShowError(string.Format(UiStrings.Current.LabelAlreadyUsed, label));
-                return false;
-            }
+            if (HasLabelConflict(range, oldLabels, labels)) return false;
             if (RemovesReferencedLabel(range.Document, oldLabels, labels)) return false;
-            var package = FlatOpcPackage.Create(paragraph, range.Paragraphs[1].Range.WordOpenXML);
-            insertion = new InsertionState(range);
-            insertion.Insert(application, range, package, IsDisplay(paragraph));
+
+            InsertEquation(application, range, paragraph, out insertion);
             if (automatic || updateOld || replacing && labels.Count != 0)
                 EquationFields.UpdateEquationNumbers(insertion.Document);
             insertion.PlaceCaretAfterEquation(application, IsDisplay(paragraph));
@@ -212,6 +129,127 @@ internal static class LatexSelectionConverter
             CloseRecord(application, insertion);
         }
         return false;
+    }
+
+    private static bool TrySetReplacementRange(Word.Range range, Word.OMath equation)
+    {
+        var refusal = ConversionTarget.EquationReplacementRefusal(equation, LatexOrigin.Clipboard);
+        if (refusal is not null)
+        {
+            Messages.ShowError(refusal);
+            return false;
+        }
+        // Leave the paragraph mark in place even when it was selected.
+        var whole = equation.Range;
+        range.SetRange(whole.Start, whole.End);
+        return true;
+    }
+
+    // Read the equation's bookmarks in document order before insertion replaces the range.
+    private static string[] ReadOldLabels(Word.Range range) =>
+        range.Bookmarks.Cast<Word.Bookmark>()
+            .Where(bookmark => bookmark.Range.Start >= range.Start && bookmark.Range.End <= range.End)
+            .OrderBy(bookmark => bookmark.Range.Start)
+            .Select(bookmark => EquationLabels.LabelOf(bookmark.Name)).Where(label => label is not null).ToArray();
+
+    private static bool InsertReferenceOrLogo(Word.Application application, Word.Range range, LatexOrigin origin,
+        EquationReading reading, string[] oldLabels, bool updateOld, out InsertionState insertion)
+    {
+        insertion = null;
+        string name = null;
+        if (reading.Kind == EquationReadingKind.Reference && !TryResolveReference(range, reading.Reference, out name)) return false;
+        if (RemovesReferencedLabel(range.Document, oldLabels, Array.Empty<string>())) return false;
+
+        insertion = new InsertionState(range);
+        if (reading.Kind == EquationReadingKind.Reference)
+            insertion.InsertReference(application, range, name, reading.Reference.Style);
+        else
+            insertion.InsertLogo(application, range, reading.Logo);
+        if (updateOld) EquationFields.UpdateEquationNumbers(insertion.Document);
+        insertion.EndRecord(application);
+        if (origin == LatexOrigin.Editor) LastEditorInsertion.Forget();
+        return true;
+    }
+
+    private static bool TryResolveReference(Word.Range range, EquationReference reference, out string name)
+    {
+        if (!EquationLabels.TryGetBookmarkName(reference.Label, out name))
+        {
+            DebugLog.Write(() => $"Refused: label too long: {reference.Label}");
+            Messages.ShowError(string.Format(UiStrings.Current.LabelTooLong, reference.Label));
+            return false;
+        }
+        if (!range.Document.Bookmarks.Exists(name))
+        {
+            DebugLog.Write(() => $"Refused: undefined reference: {reference.Label}");
+            Messages.ShowError(string.Format(UiStrings.Current.ReferenceUndefined, reference.Label));
+            return false;
+        }
+        return true;
+    }
+
+    private static XElement GetEquationParagraph(EquationReading reading, LatexOrigin origin, ref string context)
+    {
+        if (reading.Input is not null)
+        {
+            context = reading.Input.Body;
+            DebugLog.Write(() => $"ReadEquation: mode {reading.Input.Mode}");
+        }
+        var paragraph = reading.Paragraph;
+        if (reading.Kind == EquationReadingKind.Approximable && ConfirmApproximation(reading))
+            paragraph = reading.Approximation.Paragraph;
+        if (paragraph is null) ReportConversionError(reading.Error, reading.ErrorSource, origin);
+        return paragraph;
+    }
+
+    private static bool TryPrepareEquationRange(Word.Range range, XElement paragraph, LatexOrigin origin,
+        bool pasteAtCaret, out bool automatic)
+    {
+        if (IsDisplay(paragraph))
+        {
+            var paragraphs = TrackedText.FinalParagraphs(range);
+            if (pasteAtCaret)
+                range.SetRange(paragraphs.Start, paragraphs.End - 1);
+            if (paragraphs.ShapeRange.Count != 0)
+            {
+                DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");
+                Messages.ShowError(ShapeAnchorRefusal(origin));
+                automatic = false;
+                return false;
+            }
+        }
+        automatic = EquationFields.HasAutomaticNumber(paragraph);
+        if (range.StoryType != Word.WdStoryType.wdMainTextStory && automatic)
+        {
+            DebugLog.Write(() => "Refused: automatic number outside the main text");
+            Messages.ShowError(UiStrings.Current.AutomaticNumberOutsideMainText);
+            return false;
+        }
+        return true;
+    }
+
+    private static bool HasLabelConflict(Word.Range range, string[] oldLabels, IReadOnlyList<string> labels)
+    {
+        foreach (var label in labels)
+        {
+            if (oldLabels.Contains(label)) continue;
+            // EquationLabels.Of returns only labels whose bookmark name LabelOf has checked.
+            if (!EquationLabels.TryGetBookmarkName(label, out var name))
+                throw new InvalidOperationException($"EquationLabels.Of returned a label without a bookmark name: {label}");
+            if (!range.Document.Bookmarks.Exists(name)) continue;
+            DebugLog.Write(() => $"Refused: label already used: {label}");
+            Messages.ShowError(string.Format(UiStrings.Current.LabelAlreadyUsed, label));
+            return true;
+        }
+        return false;
+    }
+
+    private static void InsertEquation(Word.Application application, Word.Range range, XElement paragraph,
+        out InsertionState insertion)
+    {
+        var package = FlatOpcPackage.Create(paragraph, range.Paragraphs[1].Range.WordOpenXML);
+        insertion = new InsertionState(range);
+        insertion.Insert(application, range, package, IsDisplay(paragraph));
     }
 
     private static bool RemovesReferencedLabel(Word.Document document, string[] oldLabels, IReadOnlyList<string> labels)

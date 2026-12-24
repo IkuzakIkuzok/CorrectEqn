@@ -1,0 +1,4 @@
+- [Codex] Split equation preparation, range validation and insertion into separate helpers to preserve the execution order.
+- [Codex] Passed `EquationReading` to the shared reference/logo helper to avoid duplicating insertion steps.
+- [Codex] Used `out InsertionState` so failure handling retains the created insertion state.
+- [Codex] Passed conversion context by reference to preserve error reporting.

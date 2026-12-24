@@ -237,15 +237,17 @@ internal static class ConversionTarget
         var strings = UiStrings.Current;
         var paste = origin == LatexOrigin.Clipboard;
         var m = OpenXmlNamespaces.Math;
+        string refusal = null;
         if (equation.Type == Word.WdOMathType.wdOMathDisplay
             && XElement.Parse(range.Paragraphs[1].Range.WordOpenXML).Descendants(m + "oMathPara")
                 .Any(paragraph => paragraph.Elements(m + "oMath").Skip(1).Any()))
-            return paste ? strings.PasteMultipleEquations : strings.EditorMultipleEquations;
-        if (range.Revisions.Count != 0)
-            return paste ? strings.PasteTrackedEquation : strings.EditorTrackedEquation;
-        if (WouldCutComment(range))
-            return paste ? strings.PasteCommentedEquation : strings.EditorCommentedEquation;
-        return null;
+            refusal = paste ? strings.PasteMultipleEquations : strings.EditorMultipleEquations;
+        else if (range.Revisions.Count != 0)
+            refusal = paste ? strings.PasteTrackedEquation : strings.EditorTrackedEquation;
+        else if (WouldCutComment(range))
+            refusal = paste ? strings.PasteCommentedEquation : strings.EditorCommentedEquation;
+        if (refusal is not null) DebugLog.Write(() => $"Refused: {refusal}");
+        return refusal;
     }
 
     private static bool WouldCutComment(Word.Range range)
