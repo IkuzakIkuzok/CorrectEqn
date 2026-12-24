@@ -364,7 +364,7 @@ function Test-PasteCase($id, $variant) {
         }
     }
     finally {
-        if ($doc) { $doc.Close([ref]0) }
+        if ($doc) { Close-HarnessDocument $doc }
         if ($path -and (Test-Path -LiteralPath $path)) { Remove-Item -LiteralPath $path }
     }
     if ($spec.Compare) {

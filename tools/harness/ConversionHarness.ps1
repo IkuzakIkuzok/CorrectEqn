@@ -179,6 +179,17 @@ function Invoke-Paste {
     return $stray + [CorrectEqnHarness.DialogWatcher]::Take()
 }
 
+# Word remembers the view at close for later sessions, so leave Read Mode first.
+function Close-HarnessDocument($document) {
+    try {
+        # Explicit getters let read errors propagate. PowerShell can return $null for a failed property read.
+        $window = $document.PSObject.Properties['ActiveWindow'].get_Value()
+        $view = $window.PSObject.Properties['View'].get_Value()
+        if ($view.PSObject.Properties['ReadingLayout'].get_Value()) { $view.ReadingLayout = $false }
+    }
+    finally { $document.Close([ref]0) }
+}
+
 function Stop-ConversionHarness {
     [CorrectEqnHarness.DialogWatcher]::Stop()
     if ($null -ne $script:HarnessAutomation) {
@@ -186,7 +197,7 @@ function Stop-ConversionHarness {
         $script:HarnessAutomation = $null
     }
     if ($script:HarnessWord) {
-        foreach ($document in @($script:HarnessWord.Documents)) { $document.Close([ref]0) }
+        foreach ($document in @($script:HarnessWord.Documents)) { Close-HarnessDocument $document }
         $script:HarnessWord.Quit([ref]0)
         [void][Runtime.InteropServices.Marshal]::ReleaseComObject($script:HarnessWord)
         $script:HarnessWord = $null

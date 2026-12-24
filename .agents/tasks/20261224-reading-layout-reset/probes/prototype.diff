@@ -1,0 +1,52 @@
+diff --git a/tools/harness/ConversionHarness.ps1 b/tools/harness/ConversionHarness.ps1
+index 3780e52..9e07c59 100644
+--- a/tools/harness/ConversionHarness.ps1
++++ b/tools/harness/ConversionHarness.ps1
+@@ -179,6 +179,12 @@ function Invoke-Paste {
+     return $stray + [CorrectEqnHarness.DialogWatcher]::Take()
+ }
+ 
++# Word keeps the view a document is closed in for later sessions: leave Read Mode first.
++function Close-HarnessDocument($document) {
++    if ($document.ActiveWindow.View.ReadingLayout) { $document.ActiveWindow.View.ReadingLayout = $false }
++    $document.Close([ref]0)
++}
++
+ function Stop-ConversionHarness {
+     [CorrectEqnHarness.DialogWatcher]::Stop()
+     if ($null -ne $script:HarnessAutomation) {
+@@ -186,7 +192,7 @@ function Stop-ConversionHarness {
+         $script:HarnessAutomation = $null
+     }
+     if ($script:HarnessWord) {
+-        foreach ($document in @($script:HarnessWord.Documents)) { $document.Close([ref]0) }
++        foreach ($document in @($script:HarnessWord.Documents)) { Close-HarnessDocument $document }
+         $script:HarnessWord.Quit([ref]0)
+         [void][Runtime.InteropServices.Marshal]::ReleaseComObject($script:HarnessWord)
+         $script:HarnessWord = $null
+diff --git a/tools/word-checks/Test-PasteLatex.ps1 b/tools/word-checks/Test-PasteLatex.ps1
+index f447750..8b47379 100644
+--- a/tools/word-checks/Test-PasteLatex.ps1
++++ b/tools/word-checks/Test-PasteLatex.ps1
+@@ -364,7 +364,7 @@ function Test-PasteCase($id, $variant) {
+         }
+     }
+     finally {
+-        if ($doc) { $doc.Close([ref]0) }
++        if ($doc) { Close-HarnessDocument $doc }
+         if ($path -and (Test-Path -LiteralPath $path)) { Remove-Item -LiteralPath $path }
+     }
+     if ($spec.Compare) {
+diff --git a/tools/word-checks/Test-UnavailableDocuments.ps1 b/tools/word-checks/Test-UnavailableDocuments.ps1
+index 123f070..1fda75d 100644
+--- a/tools/word-checks/Test-UnavailableDocuments.ps1
++++ b/tools/word-checks/Test-UnavailableDocuments.ps1
+@@ -87,7 +87,7 @@ try {
+             }
+         }
+         catch { $failures += "THROWN: $($_.Exception.Message)" }
+-        finally { $doc.Close([ref]0) }
++        finally { Close-HarnessDocument $doc }
+         foreach ($failure in $failures) { Write-Output "  FAIL: $failure" }
+         $failed += $failures.Count
+     }
