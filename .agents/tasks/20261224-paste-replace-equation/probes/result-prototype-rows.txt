@@ -1,0 +1,185 @@
+== P1
+  before text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 0
+  selection 2-7 [??+??]
+  paste [$c^2$] -> True no message
+  after  text [p ¶??¶2¶ q¶] maths 2-8/t1[¶??¶2¶] paras 1 revs 0
+  caret 8-8 font [游明朝]
+  undo   text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 0
+== P2
+  before text [p ??+??¶] maths 2-7/t1[??+??] paras 1 revs 0
+  selection 2-7 [??+??]
+  paste [\[c\]] -> False messages: CorrectEqn: To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph. / \[?here?c\]
+  after  text [p ??+??¶] maths 2-7/t1[??+??] paras 1 revs 0
+  caret 2-7 font [Cambria Math]
+  undo   text [p ¶] maths  paras 1 revs 0
+== P3
+  before text [before¶??+??¶after¶] maths 7-12/t0[??+??] paras 3 revs 0
+  selection 7-13 [??+??¶]
+  paste [\[c\]] -> True no message
+  after  text [before¶??¶after¶] maths 7-9/t0[??] paras 3 revs 0
+  caret 10-10 font [游明朝]
+  undo   text [before¶??+??¶after¶] maths 7-12/t0[??+??] paras 3 revs 0
+== P4
+  before text [before¶??+??¶after¶] maths 7-12/t0[??+??] paras 3 revs 0
+  selection 7-12 [??+??]
+  paste [$c$] -> True no message
+  after  text [before¶??¶after¶] maths 7-9/t0[??] paras 3 revs 0
+  caret 9-9 font [游明朝]
+  undo   text [before¶??+??¶after¶] maths 7-12/t0[??+??] paras 3 revs 0
+== P5
+  before text [before¶??+??¶after¶] maths 7-12/t0[??+??] paras 3 revs 0
+  selection 7-13 [??+??¶]
+  paste [$c$] -> True no message
+  after  text [before¶??¶after¶] maths 7-9/t0[??] paras 3 revs 0
+  caret 9-9 font [游明朝]
+  undo   text [before¶??+??¶after¶] maths 7-12/t0[??+??] paras 3 revs 0
+== P6
+  before text [before¶¶??#(1)¶¶after¶] maths 7-42/t0[¶??#(1)¶] paras 3 revs 0
+  selection 7-43 [¶??#(1)¶¶]
+  paste [\begin{equation}c\label{eq:a}\end{equation}] -> True no message
+  after  text [before¶¶??#(1)¶¶after¶] maths 7-42/t0[¶??#(1)¶] paras 3 revs 0
+  caret 43-43 font [游明朝]
+  bookmarks CEq_eq_ca 12-40
+  undo   text [before¶¶??#(1)¶¶after¶] maths 7-42/t0[¶??#(1)¶] paras 3 revs 0
+== P7
+  before text [before¶¶??#(1)¶¶after(1)¶] maths 7-42/t0[¶??#(1)¶] paras 3 revs 0
+  selection 7-43 [¶??#(1)¶¶]
+  paste [\[c\]] -> False messages: CorrectEqn: Cannot replace: the label eq:a is referenced in the document.
+  after  text [before¶¶??#(1)¶¶after(1)¶] maths 7-42/t0[¶??#(1)¶] paras 3 revs 0
+  caret 7-43 font []
+== P8
+  cell paragraph 0-6 cell 0-7 eq 0-5
+  before text [??+??¶¶?¶?¶?¶] maths 0-5/t0[??+??] paras 5 revs 0
+  selection 0-6 [??+??¶]
+  paste [\[c\]] -> True no message
+  after  text [??¶¶?¶?¶?¶] maths 0-2/t0[??] paras 5 revs 0
+  caret 3-3 font [游明朝]
+  undo   text [??+??¶¶?¶?¶?¶] maths 0-5/t0[??+??] paras 5 revs 0
+  before text [??+??¶¶?¶?¶?¶] maths 0-5/t0[??+??] paras 5 revs 0
+  selection 0-7 [??+??¶¶?]
+  paste [\[c\]] -> True no message
+  after  text [??¶¶?¶?¶?¶] maths 0-2/t0[??] paras 5 revs 0
+  caret 3-3 font [游明朝]
+== P9
+  before text [x¶??¶y¶] maths 2-4/t0[??] paras 3 revs 0
+  selection 2-5 [??¶]
+  paste [\[c\]] -> True no message
+  after  text [x¶??¶y¶] maths 2-4/t0[??] paras 3 revs 0
+  caret 5-5 font [游明朝]
+  undo   text [x¶??¶y¶] maths 2-4/t0[??] paras 3 revs 0
+== P10
+  before text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 0
+  selection 1-8 [ ??+?? ]
+  paste [$c$] -> False messages: CorrectEqn: Select text only.
+  after  text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 0
+  caret 1-8 font [Cambria Math]
+== P11
+  before text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 0
+  selection 3-3 [?]
+  paste [$c$] -> False messages: CorrectEqn: Cannot paste inside an equation or a field.
+  after  text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 0
+  caret 3-3 font [Cambria Math]
+== P12
+  before text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 0
+  selection 2-4 [??]
+  paste [$c$] -> False messages: CorrectEqn: Select text only.
+  after  text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 0
+  caret 2-4 font [Cambria Math]
+== P13
+  before text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 1
+  selection 2-7 [??+??]
+  paste [$c$] -> False messages: CorrectEqn: PROTO tracked
+  after  text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 1
+  caret 2-7 font [Cambria Math]
+== P14
+  before text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 0
+  selection 2-7 [??+??]
+  paste [$c$] -> True no message
+  after  text [p ????+?? q¶] maths 2-9/t1[????+??] paras 1 revs 2
+  caret 9-9 font [游明朝]
+  revisions: 1[??] 2[??+??]
+  undo   text [p ??+?? q¶] maths 2-7/t1[??+??] paras 1 revs 0
+== P15
+  before text [see p ??+?? q¶] maths 6-11/t1[??+??] paras 1 revs 0
+  selection 6-11 [??+??]
+  paste [$c$] -> False messages: CorrectEqn: PROTO comment
+  after  text [see p ??+?? q¶] maths 6-11/t1[??+??] paras 1 revs 0
+  caret 6-11 font [Cambria Math]
+== P16
+  before text [see p ??+?? q¶] maths 6-11/t1[??+??] paras 1 revs 0
+  selection 6-11 [??+??]
+  paste [$c$] -> True no message
+  after  text [see p ?? q¶] maths 6-8/t1[??] paras 1 revs 0
+  caret 8-8 font [游明朝]
+== P17
+  before text [before¶¶??#(1)¶¶after¶p ?? q¶] maths 7-42/t0[¶??#(1)¶] 51-53/t1[??] paras 4 revs 0
+  selection 51-53 [??]
+  paste [\eqref{eq:a}] -> True no message
+  after  text [before¶¶??#(1)¶¶after¶p (1) q¶] maths 7-42/t0[¶??#(1)¶] paras 4 revs 0
+  caret 90-90 font [游明朝]
+  fields  SEQ Equation \* ARABIC  |  REF CEq_eq_ca \h \* CHARFORMAT 
+== P8
+  cell paragraphs 1 first 0-6 cell 0-6 eq 0-5
+  before text [??+??¶?¶?¶?¶] maths 0-5/t0[+{1D44E,1D44F}] paras 4 revs 0
+  selection 0-6 [??+??¶?]
+  paste [$c$] -> True no message
+  after  text [??¶?¶?¶?¶] maths 0-2/t0[{1D450}] paras 4 revs 0
+  caret 2-2 font [游明朝]
+  undo   text [??+??¶?¶?¶?¶] maths 0-5/t0[+{1D44E,1D44F}] paras 4 revs 0
+  before text [??+??¶?¶?¶?¶] maths 0-5/t0[+{1D44E,1D44F}] paras 4 revs 0
+  selection 0-6 [??+??¶?]
+  paste [$c$] -> True no message
+  after  text [??¶?¶?¶?¶] maths 0-2/t0[{1D450}] paras 4 revs 0
+  caret 2-2 font [游明朝]
+  undo   text [??+??¶?¶?¶?¶] maths 0-5/t0[+{1D44E,1D44F}] paras 4 revs 0
+  Cell.Select: selection 0-6 range 0-6
+  before text [??+??¶?¶?¶?¶] maths 0-5/t0[+{1D44E,1D44F}] paras 4 revs 0
+  selection 0-6 [??+??¶?]
+  paste [$c$] -> True no message
+  after  text [??¶?¶?¶?¶] maths 0-2/t0[{1D450}] paras 4 revs 0
+  caret 2-2 font [游明朝]
+== P9
+  before text [x¶??¶y¶] maths 2-4/t0[{1D44E}] paras 3 revs 0
+  selection 2-5 [??¶]
+  paste [\[c\]] -> True no message
+  after  text [x¶??¶y¶] maths 2-4/t0[{1D450}] paras 3 revs 0
+  caret 5-5 font [游明朝]
+  undo   text [x¶??¶y¶] maths 2-4/t0[{1D44E}] paras 3 revs 0
+== P8b
+  cell paragraphs 2: 0-6 6-7 cell 0-7
+  Cell.Select: selection 0-7 paragraphs 2
+  duplicate 0-7 Paragraphs[1] 0-6 OMaths in it: 0-5
+  CheckPasteTarget: refusal [] equation 0-5; range now 0-6
+  before text [??+??¶¶?¶?¶?¶] maths 0-5/t0[+{1D44E,1D44F}] paras 5 revs 0
+  selection 0-7 [??+??¶¶?]
+  paste [\[c\]] -> True no message
+  after  text [??¶¶?¶?¶?¶] maths 0-2/t0[{1D450}] paras 5 revs 0
+  caret 3-3 font [游明朝]
+== P18
+  before text [before¶??+??¶after¶] maths 7-12/t0[+{1D44E,1D44F}] paras 3 revs 0
+  selection 7-13 [??+??¶]
+  paste [\[c\]] -> True no message
+  after  text [before¶??¶after¶] maths 7-9/t0[{1D450}] paras 3 revs 0
+  caret 10-10 font [游明朝]
+  typed  text [before¶??¶zafter¶] maths 7-9/t0[{1D450}] paras 3 revs 0
+  saving
+  saved
+  closed
+  reopen text [before¶??¶zafter¶] maths 7-9/t0[{1D450}] paras 3 revs 0
+== P19
+  editor insert -> True
+  before text [ab??+?? cd¶] maths 2-7/t1[+{1D465,1D466}] paras 1 revs 0
+  selection 2-7 [??+??]
+  paste [x  +y] -> True no message
+  after  text [ab??+?? cd¶] maths 2-7/t1[+{1D465,1D466}] paras 1 revs 0
+  caret 7-7 font [游明朝]
+  editor opens: refusal [] restored False text [x+y]
+== P20
+  m:t texts: ^
+  editor opens: refusal [This equation cannot be written as LaTeX (U+005E in m:t).]
+  before text [p ^ q¶] maths 2-3/t1[^{}] paras 1 revs 0
+  selection 2-3 [^]
+  paste [$c$] -> True no message
+  after  text [p ?? q¶] maths 2-4/t1[{1D450}] paras 1 revs 0
+  caret 4-4 font [游明朝]
+  undo   text [p ^ q¶] maths 2-3/t1[^{}] paras 1 revs 0

@@ -665,3 +665,19 @@ from `WordOpenXML`, read after the insertion's undo record had ended. After each
 | A numbered equation (`\begin{equation}x\label{eq:b}\end{equation}`), then another numbered equation inserted above it | The held range covers the equation with its number (`#(1)`, one field); after renumbering, `IsEqual` is still true, but the `m:oMath` differs (the number's field result) | A renumbered equation is not identified by its `m:oMath` | 2026-12-24, 20261224-editor-source-restore |
 | The held range's document closed | Reading `Start` in PowerShell string interpolation gives an empty value; `IsEqual` throws a `COMException` (「オブジェクトは削除されています。」) | Every use of a held range must handle a `COMException` | 2026-12-24, 20261224-editor-source-restore |
 | A numbered equation with `\label{eq:b}` (also with a reference to it, and with `\tag{A}`), inserted from the editor, then the label renamed to `eq:c` with `EquationLabelView.RenameLabel` (as the Labels window does; `label-rename.ps1`, `result-label-rename.txt`) | The label's bookmark is inside the equation's `m:oMath` (`w:bookmarkStart w:name="CEq_eq_cb"`); after the rename `IsEqual` is still true, but the `m:oMath` differs, and only in the bookmark's name (`CEq_eq_cc`) | A renamed label is detected by the `m:oMath` comparison | 2026-12-24, 20261224-editor-source-restore |
+
+## Selecting a whole equation
+
+Equations made with the add-in's Paste LaTeX (`$a+b$` in `p  q`, at a paragraph's start and end, alone in a
+paragraph; `\[a+b\]`; a numbered `equation`). Object-model selections in a hidden Word
+(`.agents/tasks/20261224-paste-replace-equation/probes/selection-ranges.ps1`, `result-selection-ranges.txt`) and a
+person's selections in a visible Word, logged from the object model (`mouse-selection.ps1`,
+`result-mouse-selection.txt`; the human's Word, 2026-12-24).
+
+| Context | Observation | Consequence | Date, task |
+|---|---|---|---|
+| `OMath.Range.Select`, `Document.Range(start, end).Select` with the equation's ends, Shift+Right from the equation's start until its end, Shift+Left from its end until its start | `Selection` equals `OMath.Range` for every placement; a numbered equation's range holds its number (`#(1)`) and the paragraph's mark is outside it | — | 2026-12-24, 20261224-paste-replace-equation |
+| The equation's handle (the tab at its left edge) clicked, inline in text, alone in a paragraph, display and numbered | `Selection` equals `OMath.Range` (`Type` 2) | The handle gives the exact range | 2026-12-24, 20261224-paste-replace-equation |
+| Dragging over exactly the inline equation (from its left edge to its right edge) | `Selection` equals `OMath.Range`; dragging from the space before it to the space after it gives the equation with both spaces (11–18 for 12–17) | — | 2026-12-24, 20261224-paste-replace-equation |
+| An equation alone in its paragraph (inline alone, display, numbered) selected as a line or paragraph: a click in the left margin, a triple click, `Paragraphs(1).Range.Select`, Shift+End from the paragraph's start, or Shift+Right one step past the equation's end | `Selection` is the equation's range plus the paragraph mark (`OMath.Range.End + 1` = the paragraph's end) | Such a selection is the whole equation to the person, but its range differs from `OMath.Range` by the mark | 2026-12-24, 20261224-paste-replace-equation |
+| The same selections of a paragraph that holds text besides the equation | The selection includes that text (and the mark) | — | 2026-12-24, 20261224-paste-replace-equation |

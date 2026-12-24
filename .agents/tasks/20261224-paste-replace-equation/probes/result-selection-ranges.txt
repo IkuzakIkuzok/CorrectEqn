@@ -1,0 +1,60 @@
+== inline middle
+  OMath.Range.Select                 sel 2-7 eq 2-7 para 0-10 | OMaths 1 font [Cambria Math] text [??+??]
+  Range(start,end).Select            sel 2-7 eq 2-7 para 0-10 | OMaths 1 font [Cambria Math] text [??+??]
+  paragraph with mark                sel 0-10 eq 2-7 para 0-10 | OMaths 1 font [] text [p ??+?? q¶]
+  paragraph without mark             sel 0-9 eq 2-7 para 0-10 | OMaths 1 font [] text [p ??+?? q]
+  Shift+End from paragraph start     sel 0-10 eq 2-7 para 0-10 | OMaths 1 font [] text [p ??+?? q¶]
+  steps: 2-4/1 2-5/1 2-7/1 2-8/1
+  Shift+Right from equation start    sel 2-7 eq 2-7 para 0-10 | OMaths 1 font [Cambria Math] text [??+??]
+  Shift+Left from equation end       sel 2-7 eq 2-7 para 0-10 | OMaths 1 font [Cambria Math] text [??+??]
+  eq plus one each side              sel 1-8 eq 2-7 para 0-10 | OMaths 1 font [Cambria Math] text [ ??+?? ]
+== inline start
+  OMath.Range.Select                 sel 0-5 eq 0-5 para 0-8 | OMaths 1 font [Cambria Math] text [??+??]
+  Range(start,end).Select            sel 0-5 eq 0-5 para 0-8 | OMaths 1 font [Cambria Math] text [??+??]
+  paragraph with mark                sel 0-8 eq 0-5 para 0-8 | OMaths 1 font [] text [??+?? q¶]
+  paragraph without mark             sel 0-7 eq 0-5 para 0-8 | OMaths 1 font [] text [??+?? q]
+  Shift+End from paragraph start     sel 0-8 eq 0-5 para 0-8 | OMaths 1 font [] text [??+?? q¶]
+  steps: 0-2/1 0-3/1 0-5/1 0-6/1
+  Shift+Right from equation start    sel 0-5 eq 0-5 para 0-8 | OMaths 1 font [Cambria Math] text [??+??]
+  Shift+Left from equation end       sel 0-5 eq 0-5 para 0-8 | OMaths 1 font [Cambria Math] text [??+??]
+  eq plus one each side              sel 0-6 eq 0-5 para 0-8 | OMaths 1 font [Cambria Math] text [??+?? ]
+== inline end
+  OMath.Range.Select                 sel 2-7 eq 2-7 para 0-8 | OMaths 1 font [Cambria Math] text [??+??]
+  Range(start,end).Select            sel 2-7 eq 2-7 para 0-8 | OMaths 1 font [Cambria Math] text [??+??]
+  paragraph with mark                sel 0-8 eq 2-7 para 0-8 | OMaths 1 font [] text [p ??+??¶]
+  paragraph without mark             sel 0-7 eq 2-7 para 0-8 | OMaths 1 font [] text [p ??+??]
+  Shift+End from paragraph start     sel 0-8 eq 2-7 para 0-8 | OMaths 1 font [] text [p ??+??¶]
+  steps: 2-4/1 2-5/1 2-7/1 2-8/1
+  Shift+Right from equation start    sel 2-7 eq 2-7 para 0-8 | OMaths 1 font [Cambria Math] text [??+??]
+  Shift+Left from equation end       sel 2-7 eq 2-7 para 0-8 | OMaths 1 font [Cambria Math] text [??+??]
+  eq plus one each side              sel 1-8 eq 2-7 para 0-8 | OMaths 1 font [Cambria Math] text [ ??+??¶]
+== inline alone
+  OMath.Range.Select                 sel 7-12 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??]
+  Range(start,end).Select            sel 7-12 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??]
+  paragraph with mark                sel 7-13 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??¶]
+  paragraph without mark             sel 7-12 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??]
+  Shift+End from paragraph start     sel 7-13 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??¶]
+  steps: 7-9/1 7-10/1 7-12/1 7-13/1
+  Shift+Right from equation start    sel 7-12 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??]
+  Shift+Left from equation end       sel 7-12 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??]
+  eq plus one each side              sel 7-13 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??¶]
+== display
+  OMath.Range.Select                 sel 7-12 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??]
+  Range(start,end).Select            sel 7-12 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??]
+  paragraph with mark                sel 7-13 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??¶]
+  paragraph without mark             sel 7-12 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??]
+  Shift+End from paragraph start     sel 7-13 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??¶]
+  steps: 7-9/1 7-10/1 7-12/1 7-13/1
+  Shift+Right from equation start    sel 7-12 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??]
+  Shift+Left from equation end       sel 7-12 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??]
+  eq plus one each side              sel 7-13 eq 7-12 para 7-13 | OMaths 1 font [Cambria Math] text [??+??¶]
+== numbered
+  OMath.Range.Select                 sel 7-45 eq 7-45 para 7-46 | OMaths 1 font [] text [¶??+??#(1)¶]
+  Range(start,end).Select            sel 7-45 eq 7-45 para 7-46 | OMaths 1 font [] text [¶??+??#(1)¶]
+  paragraph with mark                sel 7-46 eq 7-45 para 7-46 | OMaths 1 font [] text [¶??+??#(1)¶¶]
+  paragraph without mark             sel 7-45 eq 7-45 para 7-46 | OMaths 1 font [] text [¶??+??#(1)¶]
+  Shift+End from paragraph start     sel 7-46 eq 7-45 para 7-46 | OMaths 1 font [] text [¶??+??#(1)¶¶]
+  steps: 7-45/1 7-46/1
+  Shift+Right from equation start    sel 7-45 eq 7-45 para 7-46 | OMaths 1 font [] text [¶??+??#(1)¶]
+  Shift+Left from equation end       sel 7-45 eq 7-45 para 7-46 | OMaths 1 font [] text [¶??+??#(1)¶]
+  eq plus one each side              sel 7-46 eq 7-45 para 7-46 | OMaths 1 font [] text [¶??+??#(1)¶¶]

@@ -1,0 +1,96 @@
+diff --git a/CorrectEqn/Conversion/ConversionTarget.cs b/CorrectEqn/Conversion/ConversionTarget.cs
+index b88a999..a406545 100644
+--- a/CorrectEqn/Conversion/ConversionTarget.cs
++++ b/CorrectEqn/Conversion/ConversionTarget.cs
+@@ -187,6 +187,27 @@ internal static class ConversionTarget
+     internal static string CheckInsertionTarget(Word.Range range, LatexOrigin origin) =>
+         CheckInsertionTarget(range, origin, false, out _);
+ 
++    internal static string CheckPasteTarget(Word.Range range, out Word.OMath equation) =>
++        CheckInsertionTarget(range, LatexOrigin.Clipboard, false, out equation);
++
++    // PROTOTYPE: refusals for replacing an equation by Paste LaTeX.
++    internal static string ReplacementRefusal(Word.OMath equation)
++    {
++        var range = equation.Range;
++        var m = CorrectEqn.Core.OpenXmlNamespaces.Math;
++        if (equation.Type == Word.WdOMathType.wdOMathDisplay && System.Xml.Linq.XElement.Parse(range.Paragraphs[1].Range.WordOpenXML)
++            .Descendants(m + "oMathPara").Any(paragraph => paragraph.Elements(m + "oMath").Skip(1).Any()))
++            return "PROTO multiple";
++        if (range.Revisions.Count != 0) return "PROTO tracked";
++        if (range.StoryType == Word.WdStoryType.wdMainTextStory)
++            foreach (Word.Comment comment in range.Document.Comments)
++            {
++                var scope = comment.Scope;
++                if (CorrectEqn.Core.Editor.CommentScope.IsCutByReplacing(scope.Start, scope.End, range.Start, range.End)) return "PROTO comment";
++            }
++        return null;
++    }
++
+     internal static string CheckEditorTarget(Word.Range range, out Word.OMath equation) =>
+         CheckInsertionTarget(range, LatexOrigin.Editor, true, out equation);
+ 
+@@ -197,14 +218,16 @@ internal static class ConversionTarget
+         if (refusal is not null) return refusal;
+         if (range.Start != range.End)
+         {
+-            if (origin == LatexOrigin.Editor)
++            if (origin == LatexOrigin.Editor || origin == LatexOrigin.Clipboard)
+             {
+                 // A partial selection can omit its containing equation from Range.OMaths.
+-                foreach (Word.OMath candidate in range.Paragraphs[1].Range.OMaths)
++                var paragraph = range.Paragraphs[1].Range;
++                foreach (Word.OMath candidate in paragraph.OMaths)
+                 {
+                     var whole = candidate.Range;
+                     if (opening ? whole.Start <= range.Start && range.End <= whole.End
+-                        : whole.Start == range.Start && whole.End == range.End)
++                        : whole.Start == range.Start && (whole.End == range.End || origin == LatexOrigin.Clipboard
++                            && whole.Start == paragraph.Start && range.End == paragraph.End && whole.End == paragraph.End - 1))
+                     {
+                         equation = candidate;
+                         return null;
+diff --git a/CorrectEqn/Conversion/LatexSelectionConverter.cs b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+index aeb15bd..5eb2df6 100644
+--- a/CorrectEqn/Conversion/LatexSelectionConverter.cs
++++ b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+@@ -80,10 +80,23 @@ internal static class LatexSelectionConverter
+         {
+             var range = application.Selection.Range.Duplicate;
+             DebugLog.WriteConversionStart(() => $"{(paste ? "Paste" : "Convert")}: selection {range.Start}-{range.End}, story {range.StoryType}");
++            Word.OMath replaced = null;
+             var resolved = paste
+-                ? TryResolvePasteTarget(range, origin, conditions, out var fromCaret, out var macros)
++                ? TryResolvePasteTarget(range, origin, conditions, out var fromCaret, out var macros, out replaced)
+                 : TryResolveConversionTarget(ref range, out fromCaret, out macros);
+             if (!resolved) return false;
++            if (origin == LatexOrigin.Clipboard && replaced is not null)
++            {
++                var refusal = ConversionTarget.ReplacementRefusal(replaced);
++                if (refusal is not null)
++                {
++                    Messages.ShowError(refusal);
++                    return false;
++                }
++                range.SetRange(replaced.Range.Start, replaced.Range.End);
++                replacing = true;
++                DebugLog.Write(() => $"Paste: replacing equation {range.Start}-{range.End}");
++            }
+             context = paste ? pastedText : TrackedText.FinalText(range);
+             DebugLog.Write(() => $"Resolved: range {range.Start}-{range.End}, source {(fromCaret ? "caret" : "selection")}, LaTeX: {DebugLog.OneLine(context)}");
+             var reading = EquationSource.Read(context, () => conditions?.CoversWholeParagraphs ?? ConversionTarget.CoversWholeParagraphs(range), macros);
+@@ -216,10 +229,12 @@ internal static class LatexSelectionConverter
+     // A paste needs a target that can take new content (ConversionTarget.CheckInsertionTarget). The macros come after
+     // it: the editor session's, or else the macro file.
+     private static bool TryResolvePasteTarget(Word.Range range, LatexOrigin origin, EditorConditions conditions,
+-        out bool fromCaret, out LatexMacros macros)
++        out bool fromCaret, out LatexMacros macros, out Word.OMath replaced)
+     {
+         macros = null;
+-        var refusal = ConversionTarget.CheckInsertionTarget(range, origin);
++        replaced = null;
++        var refusal = origin == LatexOrigin.Clipboard ? ConversionTarget.CheckPasteTarget(range, out replaced)
++            : ConversionTarget.CheckInsertionTarget(range, origin);
+         fromCaret = range.Start == range.End;
+         if (refusal is not null)
+         {
