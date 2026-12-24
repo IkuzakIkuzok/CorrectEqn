@@ -55,6 +55,7 @@ internal sealed partial class LatexParser
         var shared = multline ? new Row { Automatic = name == "multline" } : null;
         var rows = new List<Row>();
         var matrixRows = new List<XElement>();
+        recorder?.Begin(StructureRecorder.Kind.Body, this.index);
         while (true)
         {
             if (name == "array")
@@ -74,6 +75,7 @@ internal sealed partial class LatexParser
                 if (!matrix || Peek() != "&") break;
                 if (columns is not null && cells.Count >= columns.Alignments.Count)
                     throw Error(LatexErrorKind.MisplacedToken);
+                recorder?.Token(this.index, this.index + 1);
                 Take();
             }
             rows.Add(row);
@@ -90,6 +92,7 @@ internal sealed partial class LatexParser
         }
         this.style = savedStyle;
         this.reducedContext = savedReducedContext;
+        recorder?.End(this.index);
         Take();
         if (RawGroup(@"\end") != name) throw Error(LatexErrorKind.UnbalancedGroup);
         if (matrix)
@@ -143,9 +146,11 @@ internal sealed partial class LatexParser
         while (Peek() is @"\hline" or @"\cline")
         {
             var position = this.index;
+            recorder?.Begin(StructureRecorder.Kind.Item, position);
             var token = Take();
             if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
             if (token == @"\cline") RawGroup(token);
+            recorder?.End(this.index);
             this.parserApproximations.Add((position, token));
         }
     }
@@ -153,9 +158,11 @@ internal sealed partial class LatexParser
     private void RowBreak()
     {
         var position = this.index;
+        recorder?.Begin(StructureRecorder.Kind.Item, position);
         Take();
         if (Peek() == "*") Take();
         var option = RawOptionalArgument(@"\\");
+        recorder?.End(this.index);
         if (option is null) return;
         if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, @"\\[" + option + "]");
         this.parserApproximations.Add((position, @"\\"));

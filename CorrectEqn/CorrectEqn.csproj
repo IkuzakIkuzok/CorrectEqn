@@ -221,6 +221,7 @@
     <Compile Include="Diagnostics\DebugLog.cs" />
     <Compile Include="Commands\UpdateCommand.cs" />
     <Compile Include="Commands\LatexEditorCommand.cs" />
+    <Compile Include="Editor\EditorFindPanel.cs" />
     <Compile Include="Editor\EditorWindow.cs">
       <SubType>Form</SubType>
     </Compile>

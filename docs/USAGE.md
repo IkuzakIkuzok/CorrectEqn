@@ -82,6 +82,14 @@ the error of text you have changed since.
 **Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and
 **No** returns to the text.
 
+Press **Ctrl+H** to find and replace plain text or **Ctrl+Shift+H** to search by LaTeX structure.
+You can switch modes in the panel. Text mode lets you choose whether to match case and inserts exactly what you type.
+In structure mode, searching for `x` skips the `x` in `\exp`, and `x_i` also finds `x_{i}`.
+The editor adds braces or a space when needed. Replacing `i` with `ij` in `x_i` gives `x_{ij}`, and replacing
+`a` with `\alpha` in `ab` gives `\alpha b`. It skips replacements that would change how the surrounding LaTeX is read.
+Press **F3** for the next match or **Shift+F3** for the previous one, even after closing the panel with **Esc**.
+One **Ctrl+Z** in the editor undoes the entire **Replace all** action.
+
 You can change the editor's font and colours in `%APPDATA%\CorrectEqn\editor.json`, a file you create yourself
 (for example in Notepad, saved as UTF-8). It is read each time the editor opens. For example:
 

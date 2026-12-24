@@ -142,6 +142,83 @@ public sealed class EditorWindowCheck
         if (input.Text != text) throw new InvalidOperationException("Text changed to " + input.Text);
     }
 
+    private const Keys TextFind = Keys.Control | Keys.H;
+    private const Keys StructureFind = Keys.Control | Keys.Shift | Keys.H;
+
+    private UserControl Panel
+    {
+        get { return window.Controls.OfType<UserControl>().Single(c => c.GetType().Name == "EditorFindPanel"); }
+    }
+
+    private TextBox Field(string label)
+    {
+        return Panel.Controls.OfType<TextBox>().Single(c => c.AccessibleName == label);
+    }
+
+    private TextBox FindBox { get { return Field("Find what"); } }
+    private TextBox ReplaceBox { get { return Field("Replace with"); } }
+
+    private static void Expect(bool condition, string detail)
+    {
+        if (!condition) throw new InvalidOperationException(detail);
+    }
+
+    private void Start(string text, int start, int length = 0)
+    {
+        input.Text = text;
+        input.Select(start, length);
+    }
+
+    private void Press(Keys key, Control through = null, bool expected = true)
+    {
+        var control = through ?? input;
+        var message = Message.Create(control.Handle, 0x0100, (IntPtr)(key & Keys.KeyCode), IntPtr.Zero);
+        var method = control.GetType().GetMethod("ProcessCmdKey", Instance);
+        var handled = (bool)method.Invoke(control, new object[] { message, key });
+        Expect(handled == expected, key + " returned " + handled);
+    }
+
+    private void PressButton(string text)
+    {
+        var button = Panel.Controls.OfType<Button>().Single(b => b.Text.Replace("&", "") == text);
+        Expect(button.Enabled, text + " disabled");
+        typeof(Button).GetMethod("OnClick", Instance).Invoke(button, new object[] { EventArgs.Empty });
+    }
+
+    private void ExpectPanel(bool open)
+    {
+        var actual = (bool)Panel.GetType().GetProperty("IsOpen", Instance).GetValue(Panel, null);
+        Expect(actual == open, "Panel open: " + actual);
+        Expect(input.HideSelection != open, "Unexpected selection visibility");
+        Expect(window.DialogResult == DialogResult.None, "Editor closed");
+    }
+
+    private void ExpectMode(bool structure)
+    {
+        ExpectPanel(true);
+        var mode = Panel.Controls.OfType<RadioButton>().Single(r => r.Checked);
+        Expect(mode.Text == (structure ? "LaTeX structure" : "Text"), "Mode: " + mode.Text);
+        Expect(Panel.Controls.OfType<CheckBox>().Single().Enabled != structure, "Unexpected Match case state");
+    }
+
+    private void ExpectFocus(Control target)
+    {
+        Expect(window.ActiveControl == target || (window.ActiveControl == Panel && Panel.ActiveControl == target),
+            "Expected focus in " + target.GetType().Name);
+    }
+
+    private void ExpectMessage(string text)
+    {
+        var message = Panel.Controls.OfType<Label>().Single(l => l.Text != "Find what" && l.Text != "Replace with");
+        Expect(message.Text == text, "Unexpected message: " + message.Text);
+    }
+
+    private void ExpectFind(string text)
+    {
+        ExpectFocus(FindBox);
+        Expect(FindBox.Text == text && FindBox.SelectedText == text, "Expected selected find text " + text);
+    }
+
     public int Run()
     {
         Check("W1", () =>
@@ -223,6 +300,174 @@ public sealed class EditorWindowCheck
             input.SelectedText = "";
             input.Select(0, 0);
             ExpectNoJump("x^", MissingArgument, 0);
+        });
+
+        Check("W11", () =>
+        {
+            Start("x+y", 0, 1);
+            Press(TextFind);
+            ExpectMode(false);
+            ExpectFind("x");
+        });
+        Check("W12", () =>
+        {
+            Start("x+y", 0);
+            Press(StructureFind);
+            ExpectMode(true);
+        });
+        Check("W13", () =>
+        {
+            Start("ab", 2);
+            Press(TextFind);
+            ExpectFocus(FindBox);
+            Press(Keys.Escape, FindBox);
+            ExpectPanel(false);
+            ExpectFocus(input);
+            ExpectSelection("Esc", 2, 0);
+        });
+        Check("W14", () =>
+        {
+            Start("ab", 2);
+            Press(TextFind);
+            input.Select();
+            Press(Keys.Escape);
+            ExpectPanel(false);
+        });
+        Check("W15", () =>
+        {
+            Start("", 0);
+            Press(Keys.Escape, input, false);
+            ExpectPanel(false);
+            Expect(window.CancelButton is Button && ((Button)window.CancelButton).Text == "Close", "Cancel button");
+        });
+        Check("W16", () =>
+        {
+            Start("a+a+a", 0);
+            Press(TextFind);
+            FindBox.Text = "a";
+            foreach (var start in new[] { 0, 2, 4, 0 })
+            {
+                PressButton("Find next");
+                ExpectSelection("Find next", start, 1);
+            }
+            ExpectMessage("Search continued from the start");
+        });
+        Check("W17", () =>
+        {
+            Start("a+a+a", 5);
+            Press(TextFind);
+            FindBox.Text = "a";
+            PressButton("Find previous");
+            ExpectSelection("Find previous", 4, 1);
+            PressButton("Find previous");
+            ExpectSelection("Find previous", 2, 1);
+        });
+        Check("W18", () =>
+        {
+            Start("a+a+a", 0);
+            Press(TextFind);
+            FindBox.Text = "a";
+            ReplaceBox.Text = "b";
+            PressButton("Replace all");
+            Expect(input.Text == "b+b+b", input.Text);
+            ExpectSelection("Replace all", 5, 0);
+            ExpectMessage("Replaced 3");
+            input.Undo();
+            Expect(input.Text == "a+a+a", "Undo: " + input.Text);
+        });
+        Check("W19", () =>
+        {
+            Start("x_1 yy_2", 0);
+            Press(StructureFind);
+            FindBox.Text = "y";
+            ReplaceBox.Text = "";
+            PressButton("Replace all");
+            Expect(input.Text == "x_1 y_2", input.Text);
+            ExpectMessage("Replaced 1 (1 not replaced: they would change how the text around them is read)");
+        });
+        Check("W20", () =>
+        {
+            Start("x^", 0);
+            Press(StructureFind);
+            FindBox.Text = "x";
+            PressButton("Find next");
+            ExpectMessage("The text cannot be read as LaTeX, so it cannot be searched by structure (line 1, character 3)");
+            ExpectSelection("Failure", 0, 0);
+        });
+        Check("W21", () =>
+        {
+            Start("a+a+a", 2);
+            Press(TextFind);
+            FindBox.Text = "a";
+            Press(Keys.Escape, FindBox);
+            Press(Keys.F3);
+            ExpectSelection("F3", 2, 1);
+            ExpectPanel(false);
+            input.Select(5, 0);
+            Press(Keys.F3);
+            ExpectSelection("F3 wrapped", 0, 1);
+            ExpectPanel(false);
+            ExpectMessage("");
+        });
+        Check("W22", () =>
+        {
+            Start("", 0);
+            Press(TextFind);
+            FindBox.Text = "q";
+            Press(Keys.Escape, FindBox);
+            Press(StructureFind);
+            ExpectMode(true);
+            Expect(FindBox.Text == "q", "Find text lost");
+        });
+        Check("W23", () =>
+        {
+            Start("a", 0);
+            Press(TextFind);
+            FindBox.Text = "b";
+            Press(Keys.Escape, FindBox);
+            Press(Keys.F3);
+            ExpectPanel(true);
+            ExpectMessage("Not found");
+            ExpectFocus(input);
+            ExpectSelection("F3", 0, 0);
+        });
+        Check("W24", () =>
+        {
+            Start("x_{i}", 0);
+            Press(StructureFind);
+            FindBox.Text = "x_i";
+            Press(Keys.Enter, FindBox);
+            ExpectSelection("Enter", 0, 5);
+            ExpectFocus(FindBox);
+            Press(StructureFind, FindBox);
+            ExpectFind("x_i");
+            ExpectMode(true);
+            input.Select();
+            Press(TextFind);
+            ExpectFind("x_{i}");
+            ExpectMode(false);
+        });
+        Check("W25", () =>
+        {
+            Start("x_1 y_2+y", 0);
+            Press(StructureFind);
+            FindBox.Text = "y";
+            ReplaceBox.Text = "";
+            PressButton("Find next");
+            ExpectSelection("Find next", 4, 1);
+            PressButton("Replace");
+            Expect(input.Text == "x_1 y_2+y", input.Text);
+            ExpectSelection("Replace", 8, 1);
+            ExpectMessage("Not replaced: it would change how the text around it is read");
+        });
+        Check("W26", () =>
+        {
+            Start("x", 0);
+            Press(TextFind);
+            FindBox.Text = "ab";
+            Press(TextFind, FindBox);
+            ExpectMode(false);
+            ExpectFind("ab");
         });
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);

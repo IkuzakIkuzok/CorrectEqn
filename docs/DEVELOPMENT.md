@@ -332,6 +332,10 @@ project root.
 | `CorrectEqn.Core/Editor/BraceCompletion.cs` | Brace completion rules of the LaTeX editor (escaped braces by backslash parity) |
 | `CorrectEqn.Core/Editor/BracketMatch.cs` | Which brackets and `\left`/`\right` spans belong together in the editor |
 | `CorrectEqn.Core/Editor/LatexHighlight.cs` | Which ranges of the editor's text are commands, environment names, syntax symbols and comments, for the editor's colours |
+| `CorrectEqn.Core/Editor/LatexFind.cs` | Find and replace API, text search and literal edits |
+| `CorrectEqn.Core/Editor/StructureReader.cs` | Reads equations and fragments into sequences of items at their original source positions |
+| `CorrectEqn.Core/Editor/LatexStructure.cs` | Matches sequences, corrects braces and command boundaries, and checks each replacement |
+| `CorrectEqn.Core/Parsing/StructureRecorder.cs` | Records the parser's item, argument and body ranges for structure search |
 | `CorrectEqn.Core/Editor/EditorAppearanceSettings.cs` | Reads the items of the editor's editor.json |
 | `CorrectEqn.Core/Parsing/LatexParser.cs` | Recursive-descent parser that produces OMML elements: state, tokens, sequences, primaries and argument readers |
 | `CorrectEqn.Core/Parsing/LatexParser.Styles.cs` | Parser: style scopes (`\displaystyle` and the others) and their size boxes |
@@ -358,7 +362,8 @@ project root.
 | `CorrectEqn/Commands/HelpCommand.cs` | Opens the user guide (`docs/USAGE.md`) on GitHub: at the running version's tag for an installed copy, on `main` otherwise |
 | `CorrectEqn/Conversion/LatexSelectionConverter.cs` | Coordinates conversion and pasting, refusal checks and undo records |
 | `CorrectEqn/Commands/LatexEditorCommand.cs` | LaTeX editor command: checks the target, reads an edited equation and opens the editor window |
-| `CorrectEqn/Editor/EditorWindow.cs` | LaTeX editor window: buttons, live error check and the move to the error, closing and insertion |
+| `CorrectEqn/Editor/EditorWindow.cs` | LaTeX editor window: buttons, live error check and the move to the error, closing and insertion, the find panel's keys |
+| `CorrectEqn/Editor/EditorFindPanel.cs` | Find and replace controls, search settings, selection, edits and messages for one editor session |
 | `CorrectEqn/Editor/LatexTextBox.cs` | The editor's RichEdit 4.1 text box: keys, brace and indent edits, plain paste |
 | `CorrectEqn/Editor/ImeCompositionState.cs` | Whether an IME composition is open in the text box, inside Word (TSF) and outside |
 | `CorrectEqn/Editor/EditorShortcuts.cs` | Ctrl shortcuts the text box blocks |
@@ -402,7 +407,7 @@ means updating those paths and the scripts that call it.
 | `tools/checks/Test-InstallerRunning.ps1` | Checks that the updater detects a running process named VSTOInstaller |
 | `tools/checks/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
 | `tools/checks/Test-EditorTextBox.ps1` | Checks the LaTeX editor's text box (edits, undo and redo, blocked shortcuts, bracket highlight, syntax colours, plain copy, fonts and colours) in a hidden control of the built add-in |
-| `tools/checks/Test-EditorWindow.ps1` | Checks the LaTeX editor window's move to the error (status line click and F8) in a hidden window of the built add-in |
+| `tools/checks/Test-EditorWindow.ps1` | Checks the LaTeX editor window's move to the error (status line click and F8) and the find panel's keys and actions in a hidden window of the built add-in |
 | `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
 | `tools/harness/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
 | `tools/harness/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |
@@ -443,6 +448,8 @@ means updating those paths and the scripts that call it.
 - Command syntax (argument counts, options, stars, special scanning) is defined only by the parser's handlers. Code
   that needs to know where an item ends asks the parser (a throwaway `LatexParser` on the same source) instead of
   keeping its own table; token rules live in `LatexLexer`.
+- The find panel's structure mode reads items through a recorder the parser calls from its argument readers; the
+  recorder is null during conversion and is never passed to the parser's probes.
 - `CorrectEqn.Core` must not reference Office or VSTO assemblies. All LaTeX knowledge lives in Core; the add-in only
   handles the selection, insertion, undo, field update, and messages.
 - The add-in writes nothing to the document except the converted equation, the TeX and LaTeX logos converted from

@@ -66,6 +66,26 @@ internal abstract class UiStrings
     internal abstract string EditorAppearanceIgnored { get; }
     internal abstract string EditorAppearanceUnreadable { get; }
     internal abstract string EditorDiscardQuestion { get; }
+    internal abstract string EditorFindWhat { get; }
+    internal abstract string EditorReplaceWith { get; }
+    internal abstract string EditorMatchCase { get; }
+    internal abstract string EditorTextMode { get; }
+    internal abstract string EditorStructureMode { get; }
+    internal abstract string EditorFindPrevious { get; }
+    internal abstract string EditorFindNext { get; }
+    internal abstract string EditorReplaceOne { get; }
+    internal abstract string EditorReplaceAll { get; }
+    internal abstract string EditorCloseFind { get; }
+    internal abstract string EditorFromStart { get; }
+    internal abstract string EditorFromEnd { get; }
+    internal abstract string EditorNotFound { get; }
+    internal abstract string EditorUnsafe { get; }
+    internal abstract string EditorReplaced { get; }
+    internal abstract string EditorSkipped { get; }
+    internal abstract string EditorNotAnEquation { get; }
+    internal abstract string EditorTextUnreadable { get; }
+    internal abstract string EditorFindUnreadable { get; }
+    internal abstract string EditorReplacementUnreadable { get; }
     internal abstract string EditorMenuUndo { get; }
     internal abstract string EditorMenuRedo { get; }
     internal abstract string EditorMenuCut { get; }
@@ -232,6 +252,26 @@ internal abstract class UiStrings
         internal override string EditorAppearanceIgnored => "editor.json の次の項目は使用しませんでした: {0}";
         internal override string EditorAppearanceUnreadable => "editor.json を読み込めなかったため、既定の設定を使います。";
         internal override string EditorDiscardQuestion => "入力した内容は失われます。エディタを閉じますか？";
+        internal override string EditorFindWhat => "検索する文字列";
+        internal override string EditorReplaceWith => "置換後の文字列";
+        internal override string EditorMatchCase => "大文字と小文字を区別する";
+        internal override string EditorTextMode => "文字列";
+        internal override string EditorStructureMode => "LaTeX の構造";
+        internal override string EditorFindPrevious => "前を検索(&P)";
+        internal override string EditorFindNext => "次を検索(&N)";
+        internal override string EditorReplaceOne => "置換(&R)";
+        internal override string EditorReplaceAll => "すべて置換(&A)";
+        internal override string EditorCloseFind => "検索を閉じる(&C)";
+        internal override string EditorFromStart => "先頭から検索しました";
+        internal override string EditorFromEnd => "末尾から検索しました";
+        internal override string EditorNotFound => "見つかりません";
+        internal override string EditorUnsafe => "置き換えると前後の読みが変わるため、置換しませんでした";
+        internal override string EditorReplaced => "{0} 件置換しました";
+        internal override string EditorSkipped => "（{0} 件は前後の読みが変わるため置換していません）";
+        internal override string EditorNotAnEquation => "数式ではないため、LaTeX の構造では検索できません";
+        internal override string EditorTextUnreadable => "テキストを LaTeX として読めないため、構造では検索できません（行 {0}、{1} 文字目）";
+        internal override string EditorFindUnreadable => "検索する文字列を LaTeX として読めません（{0} 文字目）";
+        internal override string EditorReplacementUnreadable => "置換後の文字列を LaTeX として読めません（{0} 文字目）";
         internal override string EditorMenuUndo => "元に戻す";
         internal override string EditorMenuRedo => "やり直し";
         internal override string EditorMenuCut => "切り取り";
@@ -371,6 +411,26 @@ internal abstract class UiStrings
         internal override string EditorAppearanceIgnored => "These items of editor.json were not used: {0}";
         internal override string EditorAppearanceUnreadable => "editor.json could not be read; the default settings are used.";
         internal override string EditorDiscardQuestion => "The text you typed will be lost. Close the editor?";
+        internal override string EditorFindWhat => "Find what";
+        internal override string EditorReplaceWith => "Replace with";
+        internal override string EditorMatchCase => "Match case";
+        internal override string EditorTextMode => "Text";
+        internal override string EditorStructureMode => "LaTeX structure";
+        internal override string EditorFindPrevious => "Find &previous";
+        internal override string EditorFindNext => "Find &next";
+        internal override string EditorReplaceOne => "&Replace";
+        internal override string EditorReplaceAll => "Replace &all";
+        internal override string EditorCloseFind => "&Close find";
+        internal override string EditorFromStart => "Search continued from the start";
+        internal override string EditorFromEnd => "Search continued from the end";
+        internal override string EditorNotFound => "Not found";
+        internal override string EditorUnsafe => "Not replaced: it would change how the text around it is read";
+        internal override string EditorReplaced => "Replaced {0}";
+        internal override string EditorSkipped => " ({0} not replaced: they would change how the text around them is read)";
+        internal override string EditorNotAnEquation => "The text is not an equation, so it cannot be searched by LaTeX structure";
+        internal override string EditorTextUnreadable => "The text cannot be read as LaTeX, so it cannot be searched by structure (line {0}, character {1})";
+        internal override string EditorFindUnreadable => "The find text cannot be read as LaTeX (character {0})";
+        internal override string EditorReplacementUnreadable => "The replacement cannot be read as LaTeX (character {0})";
         internal override string EditorMenuUndo => "Undo";
         internal override string EditorMenuRedo => "Redo";
         internal override string EditorMenuCut => "Cut";

@@ -10,7 +10,8 @@ using static CorrectEqn.Core.Omml;
 
 namespace CorrectEqn.Core.Parsing;
 
-internal sealed partial class LatexParser(LatexInput input, List<Approximation>? approximations = null)
+internal sealed partial class LatexParser(LatexInput input, List<Approximation>? approximations = null,
+    StructureRecorder? recorder = null)
 {
     internal const int MaxNesting = 255;
 
@@ -192,6 +193,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             {
                 var position = this.index;
                 Take();
+                recorder?.Token(position, this.index);
                 if (target == this.style) continue;
                 scopes.Add(StartStyle(target, token, position));
                 prefixes.Add(result);
@@ -220,6 +222,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                 }
                 scopes.Clear();
                 prefixes.Clear();
+                recorder?.Token(this.index, this.index + token.Length);
                 Take();
                 this.activeColor = entryColor;
                 if (pairGaps && cell % 2 == 0) result.Add(Run("\u2003"));
@@ -228,7 +231,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             }
             if (token is @"\tag" or @"\notag" or @"\nonumber")
             {
+                recorder?.Begin(StructureRecorder.Kind.Item, this.index);
                 ReadNumberCommand(token, row);
+                recorder?.End(this.index);
                 continue;
             }
             if (!IsNonAtom(token))
@@ -371,7 +376,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         var token = Peek();
         if (token is "" or "}" or @"\end" or @"\right" or "&" or @"\\" or "^" or "_")
             throw Error(LatexErrorKind.MissingArgument, detail: command);
+        recorder?.Begin(StructureRecorder.Kind.Argument, this.index);
         var content = Primary();
+        recorder?.End(this.index);
         return AlwaysBoxed(token) ? [E("box", E("e", content))] : content;
     }
 
@@ -403,7 +410,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         try
         {
             var color = this.activeColor;
+            var primary = recorder?.Begin(StructureRecorder.Kind.Item, position);
             var content = PrimaryContent();
+            recorder?.EndPrimary(primary!, this.index);
             ApplyColor(content, color);
             OmmlNesting.MarkSource(content, position);
             return content;
@@ -477,7 +486,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
 
     private List<XElement> Group()
     {
+        recorder?.Begin(StructureRecorder.Kind.Body, this.index);
         var content = Sequence(() => Peek() == "}");
+        recorder?.End(this.index);
         Take();
         return content;
     }
@@ -516,6 +527,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             {
                 var value = this.source.Substring(start, this.index - start);
                 Take();
+                recorder?.Raw(position, this.index);
                 return value;
             }
             if (next == "{") depth++;
@@ -536,9 +548,11 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private List<XElement>? OptionalArgument()
     {
         if (Peek() != "[") return null;
+        recorder?.Begin(StructureRecorder.Kind.Optional, this.index);
         Take();
         var content = Sequence(() => Peek() == "]");
         Take();
+        recorder?.End(this.index);
         return content;
     }
 
@@ -558,7 +572,11 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             }
             if (c == '{') depth++;
             if (c == '}') depth--;
-            if (depth == 0) return this.source.Substring(start, this.index - start - 1);
+            if (depth == 0)
+            {
+                recorder?.Raw(start - 1, this.index);
+                return this.source.Substring(start, this.index - start - 1);
+            }
         }
         throw Error(LatexErrorKind.UnbalancedGroup);
     }

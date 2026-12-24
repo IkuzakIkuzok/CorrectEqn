@@ -1,0 +1,313 @@
+using CorrectEqn.Core.Editor;
+using CorrectEqn.Core.Latex;
+using System;
+using System.Linq;
+using Xunit;
+
+namespace CorrectEqn.Core.Tests.Editor;
+
+public sealed class LatexFindTests
+{
+    private static LatexFindOptions Structure(bool display = false, string macros = "") =>
+        new(LatexFindMode.Structure, false, display, LatexMacros.Parse(macros));
+
+    private static LatexFindOptions Text(bool matchCase = true) => new(LatexFindMode.Text, matchCase, false, LatexMacros.Empty);
+
+    private static void CheckMatches(string text, string find, LatexFindOptions options, params int[] spans)
+    {
+        var result = LatexFind.Find(text, find, options);
+        Assert.Equal(LatexFindFailure.None, result.Failure);
+        Assert.Null(result.Error);
+        Assert.Equal(0, result.FailurePosition);
+        Assert.Equal(spans, result.Matches.SelectMany(m => new[] { m.Start, m.Length }));
+    }
+
+    [Fact]
+    public void TextSearchUsesOrdinalNonOverlappingOccurrences()
+    {
+        CheckMatches("aaaa", "aa", Text(), 0, 2, 2, 2);
+        CheckMatches("Ab ab", "AB", Text(false), 0, 2, 3, 2);
+        CheckMatches("Ab ab", "AB", Text());
+        CheckMatches("a % x\nx", "x", Text(), 4, 1, 6, 1);
+        CheckMatches("", "x", Text());
+        var result = LatexFind.ReplaceAll(@"\exp x", "x", "y", Text());
+        Assert.Equal(@"\eyp y", Apply(@"\exp x", result, 2));
+    }
+
+    [Theory]
+    [InlineData(@"\exp x", "x", 5, 1)]
+    [InlineData(@"\leq x", @"\le")]
+    [InlineData("x_{i}+x_i", "x_i", 0, 5, 6, 3)]
+    [InlineData(@"\frac{1}{2}", @"\frac12", 0, 11)]
+    [InlineData(@"\sqrt[3]{x}", @"\sqrt[3]x", 0, 11)]
+    [InlineData("{x}+x", "x", 1, 1, 4, 1)]
+    [InlineData("{x}+x", "{x}", 0, 3)]
+    [InlineData("a{+}b", "a+b")]
+    [InlineData("{a+}b", "a+b")]
+    [InlineData("12+1", "1", 3, 1)]
+    [InlineData("x_12", "1", 2, 1)]
+    [InlineData("x_{12}", "12", 3, 2)]
+    [InlineData(@"\alpha x+\alpha  x", @"\alpha x", 0, 8, 9, 9)]
+    [InlineData(@"\alpha{}x", @"\alpha x")]
+    [InlineData("X+x", "x", 2, 1)]
+    [InlineData(@"\sin a+b", "a+b", 5, 3)]
+    [InlineData(@"\text{x}+x", "x", 9, 1)]
+    [InlineData(@"\begin{pmatrix}p\end{pmatrix}", "p", 15, 1)]
+    [InlineData(@"\text{a b}+\text{a  b}", @"\text{a b}", 0, 10)]
+    [InlineData("x_%c\ni", "x_i")]
+    [InlineData("x_i^2", "x_i", 0, 3)]
+    [InlineData("x^2_i", "x_i")]
+    [InlineData("{{x}}", "{x}", 1, 3)]
+    [InlineData(@"\left( x \right)+x", "x", 7, 1, 17, 1)]
+    [InlineData("$x_i$", "x_i", 1, 3)]
+    [InlineData("x_i", "i", 2, 1)]
+    [InlineData("x_{i}", "i", 3, 1)]
+    [InlineData("x_{i}+{i}", "{i}", 6, 3)]
+    [InlineData("x_{{i}}", "{i}", 3, 3)]
+    [InlineData("x_i", "{i}")]
+    [InlineData(@"\frac{1}{2}", "{1}")]
+    [InlineData(@"\overbrace{x}^{n}", "^n")]
+    [InlineData(@"\pab x", @"\pab{x}")]
+    [InlineData(@"\mathclap{x}+x", "x", 10, 1, 13, 1)]
+    [InlineData(@"\mathclap{x}+x", @"\mathclap{x}", 0, 12)]
+    [InlineData(@"\sqrt[3]{x}", "3", 6, 1)]
+    [InlineData("  $𝑥\t+\vx$ ", "𝑥+x", 3, 6)]
+    [InlineData("a%b\nb", "ab")]
+    [InlineData(@"x_{\alpha}", @"x_\alpha", 0, 10)]
+    [InlineData("1.23", "2")]
+    [InlineData("x''", "'", 1, 1, 2, 1)]
+    [InlineData(@"\left(x\middle|y\right)", @"\left( x \middle| y \right)", 0, 23)]
+    [InlineData(@"\ab(x+y)", "x+y", 4, 3)]
+    [InlineData(@"\pab{x+y}", "x+y", 5, 3)]
+    [InlineData(@"\sum_i a_i", "a_i", 7, 3)]
+    [InlineData(@"\sin(x)+x", "x", 5, 1, 8, 1)]
+    [InlineData(@"\color{red}x+x", "red")]
+    [InlineData(@"\operatorname*{lim} x", "lim")]
+    [InlineData(@"\overbrace{x}^{n}", "n", 15, 1)]
+    [InlineData(@"\text{x}+x", @"\text{x}", 0, 8)]
+    [InlineData("a%c\nb+a b", "ab", 6, 3)]
+    [InlineData("aaaa", "aa", 0, 2, 2, 2)]
+    [InlineData(@"\%+x", @"\%+x", 0, 4)]
+    public void StructureSearch(string text, string find, params int[] spans) =>
+        CheckMatches(text, find, Structure(), spans);
+
+    [Theory]
+    [InlineData(@"\label{x}x", "x", 9, 1)]
+    [InlineData(@"\begin{aligned}a&b\end{aligned}", "a&b", 15, 3)]
+    [InlineData(@"\begin{aligned}a&b\\c\end{aligned}", @"\\", 18, 2)]
+    [InlineData(@"\begin{aligned}a&b\\c\end{aligned}", "&", 16, 1)]
+    [InlineData(@"\begin{aligned}a\\ [1pt] b\end{aligned}", "a", 15, 1)]
+    [InlineData(@"\begin{aligned}a\\ [1pt] b\end{aligned}", "1")]
+    [InlineData(@"\begin{pmatrix}a&b\\c\end{pmatrix}", @"a&b\\c", 15, 6)]
+    public void DisplaySearch(string text, string find, params int[] spans) =>
+        CheckMatches(text, find, Structure(true), spans);
+
+    [Fact]
+    public void MacroCallsKeepTheirSpellingAndHaveSearchableArguments()
+    {
+        var options = Structure(macros: @"\newcommand{\vect}[1]{\mathbf{#1}}");
+        CheckMatches(@"\vect x+\vect{x}+\mathbf{x}", @"\vect{x}", options, 0, 7, 8, 8);
+        CheckMatches(@"\vect{ab}", "b", options, 7, 1);
+        CheckMatches(@"\vect{x}", @"\mathbf{x}", options);
+        Assert.Equal(@"\vect {ij}", Apply(@"\vect x", LatexFind.ReplaceAll(@"\vect x", "x", "ij", options), 1));
+    }
+
+    [Fact]
+    public void MacroExpansionMustCoverWholeItems()
+    {
+        var options = Structure(macros: @"\newcommand{\openpair}{\left(}\newcommand{\closepair}{\right)}");
+        const string text = @"\openpair x\closepair";
+        CheckMatches(text, text, options);
+        CheckMatches(text, @"\left(x\right)", options);
+        CheckMatches(text, "x", options, 10, 1);
+    }
+
+    [Fact]
+    public void UnreadableMacroArgumentsAreOpaque()
+    {
+        var options = Structure(macros: @"\newcommand{\ignorearg}[1]{q}");
+        CheckMatches(@"\ignorearg{x^}+x", "x", options, 15, 1);
+        CheckMatches(@"\ignorearg{x^}+x", @"\ignorearg{x^}", options, 0, 14);
+    }
+
+    [Fact]
+    public void NestingErrorsAreReported()
+    {
+        var deep = new string('{', 300) + "x" + new string('}', 300);
+        var result = LatexFind.Find(deep, "x", Structure());
+        Assert.Equal(LatexFindFailure.TextUnreadable, result.Failure);
+        Assert.Equal(LatexErrorKind.NestingLimit, result.Error?.Kind);
+        var replacement = LatexFind.ReplaceAll("x", "x", deep, Structure());
+        Assert.Equal(LatexFindFailure.ReplacementUnreadable, replacement.Failure);
+        Assert.Equal(LatexErrorKind.NestingLimit, replacement.Error?.Kind);
+    }
+
+    [Theory]
+    [InlineData("x^", 2, LatexErrorKind.MissingArgument, "^")]
+    [InlineData(@"\alphax", 0, LatexErrorKind.UnsupportedCommand, @"\alphax")]
+    [InlineData(@"\TeX x", 0, LatexErrorKind.UnsupportedCommand, @"\TeX")]
+    [InlineData(@"$\TeX$", 1, LatexErrorKind.UnsupportedCommand, @"\TeX")]
+    public void TextErrors(string text, int position, LatexErrorKind kind, string detail)
+    {
+        var result = LatexFind.Find(text, "x", Structure());
+        Assert.Equal(LatexFindFailure.TextUnreadable, result.Failure);
+        Assert.Equal(position, result.FailurePosition);
+        Assert.Equal(kind, result.Error?.Kind);
+        Assert.Equal(detail, result.Error?.Detail);
+        Assert.Empty(result.Matches);
+    }
+
+    [Theory]
+    [InlineData(@"\ref{a}", "a")]
+    [InlineData(@" \TeX ", "x")]
+    [InlineData(@"\LaTeX{}", "x")]
+    public void NonEquations(string text, string find)
+    {
+        var result = LatexFind.Find(text, find, Structure());
+        Assert.Equal(LatexFindFailure.NotAnEquation, result.Failure);
+        Assert.Equal(0, result.FailurePosition);
+        Assert.Null(result.Error);
+        Assert.Empty(result.Matches);
+    }
+
+    [Theory]
+    [InlineData(@"\left(", 6, LatexErrorKind.UnbalancedGroup)]
+    [InlineData(@"\frac{a}", 8, LatexErrorKind.MissingArgument)]
+    [InlineData("{a", 2, LatexErrorKind.UnbalancedGroup)]
+    [InlineData(@"\end{aligned}\begin{aligned}", 0, LatexErrorKind.UnbalancedGroup)]
+    [InlineData(" % c", 4, LatexErrorKind.Empty)]
+    [InlineData(@"\middle|", 0, LatexErrorKind.UnbalancedGroup)]
+    public void FindErrors(string find, int position, LatexErrorKind kind)
+    {
+        var result = LatexFind.Find("x", find, Structure());
+        Assert.Equal(LatexFindFailure.FindUnreadable, result.Failure);
+        Assert.Equal(position, result.FailurePosition);
+        Assert.Equal(kind, result.Error?.Kind);
+        Assert.Empty(result.Matches);
+    }
+
+    [Fact]
+    public void ReplacementErrorsAndFailureOrder()
+    {
+        var options = Structure();
+        var result = LatexFind.ReplaceAll("x", "x", @"\frac{a}", options);
+        Assert.Equal(LatexFindFailure.ReplacementUnreadable, result.Failure);
+        Assert.Equal(8, result.FailurePosition);
+        Assert.Equal(LatexErrorKind.MissingArgument, result.Error?.Kind);
+        AssertNoEdit(result);
+        Assert.Equal(LatexFindFailure.TextUnreadable, LatexFind.ReplaceAll("x^", "{", "{", options).Failure);
+        Assert.Equal(LatexFindFailure.FindUnreadable, LatexFind.ReplaceAll("x", "{", "{", options).Failure);
+        Assert.Equal(LatexFindFailure.ReplacementUnreadable, LatexFind.ReplaceAll("x", "y", "{", options).Failure);
+    }
+
+    private static void AssertNoEdit(LatexReplaceResult result)
+    {
+        Assert.Equal(0, result.Replaced);
+        Assert.Equal(0, result.Edit.Length);
+        Assert.Equal("", result.EditText);
+        Assert.Equal(-1, result.End);
+    }
+
+    private static string Apply(string text, LatexReplaceResult result, int replaced, int skipped = 0)
+    {
+        Assert.Equal(LatexFindFailure.None, result.Failure);
+        Assert.Null(result.Error);
+        Assert.Equal(replaced, result.Replaced);
+        Assert.Equal(skipped, result.Skipped);
+        if (replaced == 0) AssertNoEdit(result);
+        else Assert.Equal(result.Edit.Start + result.EditText.Length, result.End);
+        return text.Remove(result.Edit.Start, result.Edit.Length).Insert(result.Edit.Start, result.EditText);
+    }
+
+    [Theory]
+    [InlineData("x_i", "i", "ij", "x_{ij}")]
+    [InlineData(@"\frac12", "1", "10", @"\frac{10}2")]
+    [InlineData("x_i", "i", "", "x_{}")]
+    [InlineData(@"\frac12", "1", @"\alpha", @"\frac\alpha2")]
+    [InlineData("x_i", "i", "{jk}", "x_{jk}")]
+    [InlineData("x_i", "i", "{j}", "x_{j}")]
+    [InlineData("x_i", "i", "{a}{b}", "x_{{a}{b}}")]
+    [InlineData("x_{i}", "i", "j", "x_{j}")]
+    [InlineData("x_{i}", "i", "jk", "x_{jk}")]
+    [InlineData("x_{i}", "i", "", "x_{}")]
+    [InlineData("x_{ij}", "i", "k", "x_{kj}")]
+    [InlineData("x_{i}", "x_i", "y", "y")]
+    [InlineData("x_{i}", "_i", "_j", "x_j")]
+    [InlineData("ab", "a", @"\alpha", @"\alpha b")]
+    [InlineData(@"\alpha\beta", @"\beta", "x", @"\alpha x")]
+    [InlineData(@"\alpha+x", "+", "", @"\alpha x")]
+    [InlineData(@"\alpha{}x", "{}", "", @"\alpha x")]
+    [InlineData("x^2", "x", "a+b", "a+b^2")]
+    [InlineData("x_ib", "i", @"\alpha", @"x_\alpha b")]
+    [InlineData("x_i", "i", " j ", "x_ j ")]
+    [InlineData("x_i", "i", "𝑗", "x_𝑗")]
+    [InlineData(@"\sqrt[3]{x}", "3", "12", @"\sqrt[12]{x}")]
+    [InlineData(@"\left(x\right)", "x", "y", @"\left(y\right)")]
+    public void Corrections(string text, string find, string replacement, string expected)
+    {
+        Assert.Equal(expected, Apply(text, LatexFind.ReplaceAll(text, find, replacement, Structure()), 1));
+    }
+
+    [Fact]
+    public void FortyRows()
+    {
+        var rows = Enumerable.Range(1, 40).Select(n =>
+            @"x_{N}^2 + \frac{a_N}{b_N} &= \sqrt{c_N} + \sum_{k=1}^{n} k^2 \\".Replace("N", n.ToString()));
+        var text = @"\begin{aligned}" + "\n" + string.Join("\n", rows) + "\n" + @"\end{aligned}";
+        Assert.Equal(2713, text.Length);
+        Assert.Equal(text.Replace('k', 'j'), Apply(text, LatexFind.ReplaceAll(text, "k", "j", Structure(true)), 80));
+    }
+
+    [Theory]
+    [InlineData("x_1 y_2", "y", "", false)]
+    [InlineData("x_1", "x", "a_1", false)]
+    [InlineData(@"\begin{aligned}a\\ x[1pt] b\end{aligned}", "x", "", true)]
+    [InlineData(@"\begin{aligned}a\\ x*b\end{aligned}", "x", "", true)]
+    [InlineData("1+2", "+", "", false)]
+    public void UnsafeReplacements(string text, string find, string replacement, bool display)
+    {
+        var options = Structure(display);
+        var match = Assert.Single(LatexFind.Find(text, find, options).Matches);
+        Assert.Equal(text, Apply(text, LatexFind.ReplaceOne(text, find, replacement, match, options), 0, 1));
+        Assert.Equal(text, Apply(text, LatexFind.ReplaceAll(text, find, replacement, options), 0, 1));
+    }
+
+    [Fact]
+    public void ReplaceAllChecksSafetyAgainstPreviousEdits()
+    {
+        const string text = "x_1 yy_2";
+        var result = LatexFind.ReplaceAll(text, "y", "", Structure());
+        Assert.Equal("x_1 y_2", Apply(text, result, 1, 1));
+        Assert.Equal(4, result.End);
+        Assert.Equal(new TextSpan(4, 1), result.Edit);
+        Assert.Equal("", result.EditText);
+    }
+
+    [Fact]
+    public void OneContiguousEdit()
+    {
+        const string text = "a+a+a";
+        var result = LatexFind.ReplaceAll(text, "a", "b", Structure());
+        Assert.Equal("b+b+b", Apply(text, result, 3));
+        Assert.Equal(new TextSpan(0, 5), result.Edit);
+        Assert.Equal("b+b+b", result.EditText);
+        Assert.Equal(5, result.End);
+        Assert.Equal("a+b+a", Apply(text, LatexFind.ReplaceOne(text, "a", "b", new TextSpan(2, 1), Structure()), 1));
+    }
+
+    [Fact]
+    public void InvalidArguments()
+    {
+        var options = Structure();
+        Assert.Throws<ArgumentException>(() => LatexFind.ReplaceOne("x", "x", "a", new TextSpan(0, 2), options));
+        Assert.Throws<ArgumentException>(() => LatexFind.ReplaceOne("aaaa", "aa", "a", new TextSpan(1, 2), Text()));
+        Assert.Throws<ArgumentNullException>(() => new LatexFindOptions(LatexFindMode.Text, false, false, null!));
+        Assert.Throws<ArgumentNullException>(() => LatexFind.Find(null!, "x", options));
+        Assert.Throws<ArgumentNullException>(() => LatexFind.Find("x", null!, options));
+        Assert.Throws<ArgumentNullException>(() => LatexFind.Find("x", "x", null!));
+        Assert.Throws<ArgumentNullException>(() => LatexFind.ReplaceAll("x", "x", null!, options));
+        Assert.Throws<ArgumentNullException>(() => LatexFind.ReplaceOne("x", "x", null!, default, options));
+        Assert.Throws<ArgumentException>(() => LatexFind.Find("x", "", options));
+        Assert.Throws<ArgumentException>(() => LatexFind.ReplaceAll("x", "", "y", options));
+    }
+}

@@ -27,13 +27,16 @@ internal sealed partial class LatexParser
             if (limits && token is @"\limits" or @"\nolimits")
             {
                 Take();
+                recorder?.Token(position, this.index);
                 location = token == @"\limits" ? "undOvr" : "subSup";
                 continue;
             }
             if (token is not ("_" or "^")) break;
+            recorder?.Begin(StructureRecorder.Kind.Item, position);
             Take();
             if ((token == "_" ? sub : sup) is not null) throw Error(LatexErrorKind.DoubleScript, position);
             var value = StyleArgument(token, this.ScriptStyle);
+            recorder?.End(this.index);
             if (token == "_") sub = value;
             else sup = value;
         }
@@ -67,6 +70,7 @@ internal sealed partial class LatexParser
     {
         if (Peek() != "{") throw Error(LatexErrorKind.MissingArgument, detail: command);
         Take();
+        recorder?.Begin(StructureRecorder.Kind.Body, this.index);
         List<XElement>? sub = null, sup = null;
         var explicitSup = false;
         while (Peek() != "}")
@@ -74,6 +78,7 @@ internal sealed partial class LatexParser
             var token = Peek();
             var position = this.index;
             if (token is not ("_" or "^" or "'")) throw Error(LatexErrorKind.MisplacedToken, position);
+            recorder?.Begin(StructureRecorder.Kind.Item, position);
             Take();
             if (token == "'")
             {
@@ -91,7 +96,9 @@ internal sealed partial class LatexParser
                     (sup ??= []).AddRange(value);
                 }
             }
+            recorder?.End(this.index);
         }
+        recorder?.End(this.index);
         Take();
         return (sub, sup);
     }
@@ -116,6 +123,7 @@ internal sealed partial class LatexParser
         var content = StyleBox([block], scope);
         this.style = scope.From;
         this.reducedContext = scope.ReducedContext;
+        recorder?.End(this.index);
         var (sub, sup, location) = ReadScripts(true);
         if ((location ?? (this.style == MathStyle.D ? "undOvr" : "subSup")) == "subSup")
             return ApplyScripts(content, sub, sup);
@@ -127,6 +135,7 @@ internal sealed partial class LatexParser
     private XElement Nary(string command, string character)
     {
         this.largeOperators[(int)this.style]++;
+        recorder?.End(this.index);
         var (sub, sup, location) = ReadScripts(true);
         location ??= command.Contains("int") ? "subSup" : "undOvr";
         return E("nary", E("naryPr", Val("chr", character), Val("limLoc", location),

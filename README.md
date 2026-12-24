@@ -16,7 +16,7 @@ can open and edit it later with Word's own equation editor.
 
 - Convert LaTeX selected in the document, or the math around the cursor, into a Word equation.
 - Paste LaTeX from the clipboard as an equation (**Paste LaTeX**).
-- Write LaTeX in the **LaTeX Editor**, with brace and environment completion, indentation keys and live error display.
+- Write LaTeX in the **LaTeX Editor**, with brace and environment completion, indentation keys, live error display, and find and replace that understands LaTeX structure.
 - Edit an existing equation as LaTeX in the editor and replace it.
 - Number equations automatically or with `\tag`, label them with `\label`, and insert references with `\ref` /
   `\eqref` / `\pageref`; the **Labels** window lists the labels.

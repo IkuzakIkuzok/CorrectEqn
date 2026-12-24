@@ -16,6 +16,7 @@ internal sealed partial class LatexParser
         var limitFunction = starred || LatexSymbols.LimitFunctions.Contains(command);
         var name = Run(command == "operatorname" ? RawGroup(starred ? @"\operatorname*" : @"\operatorname") : command);
         Properties(name).Add(Val("sty", "p"));
+        recorder?.End(this.index);
         var (sub, sup, location) = ReadScripts(limits: limitFunction);
         List<XElement> names = [name];
         if (limitFunction && (location ?? (this.style == MathStyle.D ? "undOvr" : "subSup")) == "undOvr")
@@ -28,7 +29,11 @@ internal sealed partial class LatexParser
         while (Peek() == @"\color" || StyleCommand(Peek()) == this.style)
         {
             if (Peek() == @"\color") ColorDeclaration();
-            else Take();
+            else
+            {
+                recorder?.Token(this.index, this.index + this.peekedToken.Length);
+                Take();
+            }
         }
         return E("func", E("fName", names), E("e", FunctionArgument()));
     }

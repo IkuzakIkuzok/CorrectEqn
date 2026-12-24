@@ -200,7 +200,16 @@ public sealed class LatexMacros
         return next?.Value.Text == "*" || (next?.Value.Text == "[" && definition.DefaultArgument is null);
     }
 
-    internal (string Text, int[] Positions) Expand(string source, List<Approximation>? approximations = null)
+    internal sealed class Call(int start, string name)
+    {
+        internal int Start { get; } = start;
+        internal string Name { get; } = name;
+        internal List<(int Start, int End, bool Optional)> Arguments { get; } = [];
+        internal int End => this.Arguments.Count == 0 ? this.Start + this.Name.Length : this.Arguments.Last().End;
+    }
+
+    internal (string Text, int[] Positions) Expand(string source, List<Approximation>? approximations = null,
+        List<Call>? recorder = null)
     {
         if (this.definitions.Count == 0) return (source, Enumerable.Range(0, source.Length + 1).ToArray());
         var pending = new LinkedList<Token>(Tokenize(source));
@@ -216,39 +225,51 @@ public sealed class LatexMacros
                 continue;
             }
             if (++expansions > 1000) throw new LatexConversionException(LatexErrorKind.MacroExpansionLimit, token.Position);
-            ExpandCall(pending, token, definition, source.Length, approximations);
+            ExpandCall(pending, token, definition, source.Length, approximations, recorder);
         }
         return output.Complete(source.Length);
     }
 
     private static void ExpandCall(LinkedList<Token> pending, Token call, Definition definition, int sourceLength,
-        List<Approximation>? approximations)
+        List<Approximation>? approximations, List<Call>? recorder)
     {
         if (definition.Approximation is not null && approximations is not null
             && !approximations.Contains(definition.Approximation))
             approximations.Add(definition.Approximation);
-        var arguments = ReadCallArguments(pending, call, definition, sourceLength);
+        // Expanded tokens all point to the original call. Its arguments are read separately by the editor.
+        Call? written = null;
+        if (recorder is not null && !call.Expanded)
+        {
+            written = new Call(call.Position, call.Text);
+            recorder.Add(written);
+        }
+        var arguments = ReadCallArguments(pending, call, definition, sourceLength, written);
         var replacement = SubstituteParameters(definition.Body, arguments);
         for (var i = replacement.Count - 1; i >= 0; i--)
             pending.AddFirst(new Token(replacement[i].Text, call.Position, true));
     }
 
-    private static List<List<Token>> ReadCallArguments(LinkedList<Token> pending, Token call, Definition definition, int sourceLength)
+    private static List<List<Token>> ReadCallArguments(LinkedList<Token> pending, Token call, Definition definition, int sourceLength,
+        Call? written)
     {
         Skip(pending);
         var arguments = new List<List<Token>>();
         if (definition.DefaultArgument is not null)
-            arguments.Add(ReadCallOptionalArgument(pending, call, definition.DefaultArgument, sourceLength));
-        for (var i = arguments.Count; i < definition.Arguments; i++) arguments.Add(ReadArgument(pending, call));
+            arguments.Add(ReadCallOptionalArgument(pending, call, definition.DefaultArgument, sourceLength, written));
+        for (var i = arguments.Count; i < definition.Arguments; i++)
+            arguments.Add(ReadArgument(pending, call, written));
         return arguments;
     }
 
-    private static List<Token> ReadCallOptionalArgument(LinkedList<Token> pending, Token call, List<Token> defaultArgument, int sourceLength)
+    private static List<Token> ReadCallOptionalArgument(LinkedList<Token> pending, Token call, List<Token> defaultArgument, int sourceLength,
+        Call? written)
     {
         if (pending.First?.Value.Text != "[") return defaultArgument;
         var opening = Take(pending);
-        return ReadOptionalArgument(pending, sourceLength,
+        var argument = ReadOptionalArgument(pending, sourceLength,
             _ => new LatexConversionException(LatexErrorKind.UnclosedOptionalArgument, opening.Position, call.Text));
+        written?.Arguments.Add((opening.Position, pending.First?.Value.Position ?? sourceLength, true));
+        return argument;
     }
 
     private static List<Token> SubstituteParameters(List<Token> body, List<List<Token>> arguments)
@@ -314,13 +335,17 @@ public sealed class LatexMacros
         return result;
     }
 
-    private static List<Token> ReadArgument(LinkedList<Token> pending, Token call)
+    private static List<Token> ReadArgument(LinkedList<Token> pending, Token call, Call? written)
     {
         Skip(pending);
         LatexConversionException Missing() => new(LatexErrorKind.MissingArgument, call.Position, call.Text);
         if (pending.First is null || pending.First.Value.Text == "}") throw Missing();
         var first = Take(pending);
-        if (first.Text != "{") return [first];
+        if (first.Text != "{")
+        {
+            written?.Arguments.Add((first.Position, first.Position + first.Text.Length, false));
+            return [first];
+        }
         var result = new List<Token>();
         var depth = 1;
         while (depth > 0)
@@ -330,6 +355,7 @@ public sealed class LatexMacros
             if (token.Text == "{") depth++;
             if (token.Text == "}") depth--;
             if (depth > 0) result.Add(token);
+            else written?.Arguments.Add((first.Position, token.Position + token.Text.Length, false));
         }
         return result;
     }

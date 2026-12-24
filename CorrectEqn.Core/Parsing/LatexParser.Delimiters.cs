@@ -82,6 +82,7 @@ internal sealed partial class LatexParser
         }
         var text = this.source.Substring(start, this.index - start);
         Take();
+        recorder?.Raw(position, this.index);
         return text;
     }
 
@@ -102,6 +103,7 @@ internal sealed partial class LatexParser
         var last = Run(closingCharacter);
         ApplyColor([last], this.activeColor);
         if (scoped) this.activeColor = savedColor;
+        recorder?.End(this.index);
         var (sub, sup, _) = ReadScripts();
         var scripted = ApplyScripts([last], sub, sup);
         ApplyColor(scripted, this.activeColor);
@@ -133,7 +135,9 @@ internal sealed partial class LatexParser
     {
         List<XElement> content = [Run(begin)];
         ApplyColor(content, this.activeColor);
+        recorder?.Begin(StructureRecorder.Kind.Body, this.index);
         content.AddRange(SequenceContent(() => this.index == this.limit));
+        recorder?.End(this.index);
         return content;
     }
 
@@ -172,13 +176,21 @@ internal sealed partial class LatexParser
         var scopes = new List<StyleScope>();
         var entries = new List<XElement>();
         string? separator = null;
+        recorder?.Begin(StructureRecorder.Kind.Body, this.index);
         while (true)
         {
             entries.Add(E("e", SequenceContent(() => Peek() == @"\middle" || (end is null ? Peek() == @"\right" : this.index == this.limit), continued: scopes)));
             if (end is not null && this.index == this.limit) break;
-            if (Take() == @"\right") break;
+            if (Take() == @"\right")
+            {
+                recorder?.End(this.index - @"\right".Length);
+                break;
+            }
+            recorder?.Begin(StructureRecorder.Kind.Item, this.index - @"\middle".Length);
             separator = ReadDelimiter();
+            recorder?.End(this.index);
         }
+        if (end is not null) recorder?.End(this.index);
         end ??= ReadDelimiter();
         foreach (var scope in scopes)
             if (scope.HasContent) FinishStyle(scope);

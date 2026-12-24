@@ -15,6 +15,7 @@ internal sealed class EditorWindow : Form
 {
     private readonly Word.Application application;
     private readonly LatexTextBox input;
+    private readonly EditorFindPanel findPanel;
     private readonly Label status;
     private readonly Timer checkTimer = new() { Interval = 300 };
     private readonly EditorConditions conditions;
@@ -43,6 +44,7 @@ internal sealed class EditorWindow : Form
         this.Padding = new Padding(8);
 
         this.input = new LatexTextBox(appearance) { Dock = DockStyle.Fill, TabIndex = 0 };
+        this.findPanel = new EditorFindPanel(this.input, appearance, conditions, this.Font) { Dock = DockStyle.Top, TabIndex = 1 };
         this.status = new Label
         {
             Dock = DockStyle.Bottom,
@@ -75,16 +77,20 @@ internal sealed class EditorWindow : Form
             AutoSize = true,
             FlowDirection = FlowDirection.RightToLeft,
             WrapContents = false,
-            TabIndex = 1,
+            TabIndex = 2,
         };
         buttons.Controls.Add(close);
         buttons.Controls.Add(insert);
         this.Controls.Add(this.input);
+        this.Controls.Add(this.findPanel);
         this.Controls.Add(this.status);
         this.Controls.Add(buttons);
         var row = buttons.GetPreferredSize(Size.Empty);
-        this.MinimumSize = SizeFromClientSize(new Size(row.Width + this.Padding.Horizontal,
+        var minimum = SizeFromClientSize(new Size(row.Width + this.Padding.Horizontal,
             row.Height + this.status.Height + this.Padding.Vertical + 60));
+        this.MinimumSize = minimum;
+        Layout += (_, _) => this.MinimumSize = this.findPanel.IsOpen
+            ? new Size(minimum.Width, minimum.Height + this.findPanel.Height) : minimum;
         if (initialText is not null)
         {
             this.input.Text = initialText;
@@ -208,6 +214,7 @@ internal sealed class EditorWindow : Form
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
+        if (this.findPanel.HandleKey(keyData, this.ActiveControl)) return true;
         if (keyData == Keys.F8 && TryJumpToError()) return true;
         if (keyData != (Keys.Control | Keys.Enter)) return base.ProcessCmdKey(ref msg, keyData);
         Insert();

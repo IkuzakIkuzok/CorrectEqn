@@ -11,8 +11,10 @@ internal sealed partial class LatexParser
     private void ColorDeclaration()
     {
         var position = this.index;
+        recorder?.Begin(StructureRecorder.Kind.Item, position);
         var token = Take();
         var (model, values, detail) = ColorSpecification(token);
+        recorder?.End(this.index);
         this.activeColor = ResolveColor(model, values, detail, token, position) ?? this.activeColor;
     }
 
@@ -29,6 +31,7 @@ internal sealed partial class LatexParser
             if (this.index == this.limit) throw Error(LatexErrorKind.UnbalancedGroup);
             model = this.source.Substring(modelStart, this.index - modelStart);
             this.index++;
+            recorder?.Raw(start, this.index);
         }
         var values = RawGroup(token);
         return (model, values, this.source.Substring(start, this.index - start));
