@@ -1,0 +1,188 @@
+# 2026-12-24T11:50:59 ImeProbe in Word
+11:50:59.953 shown; keyboard layout 0x4110411
+11:51:00.034 state find* msg=0 imm=0 open=1 tsf=0 mode=0 | replace msg=0 imm=0 open=1 tsf=0 mode=0
+11:51:44.422 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=0 imm=0 open=1 tsf=0 mode=0
+11:51:44.423 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:51:44.428 form ProcessDialogKey ProcessKey
+11:51:44.430 find WM_KEYDOWN vk 0xE5 find* msg=0 imm=0 open=1 tsf=0 mode=0
+11:51:51.504 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=0 imm=0 open=1 tsf=0 mode=0
+11:51:51.504 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:51:51.504 form ProcessDialogKey ProcessKey
+11:51:51.566 find WM_KEYDOWN vk 0xE5 find* msg=0 imm=2 open=1 tsf=1 mode=0
+11:51:51.566 find WM_IME_STARTCOMPOSITION
+11:51:51.596 find WM_IME_COMPOSITION lParam 0x1B9
+11:51:51.596 state find* msg=1 imm=2 open=1 tsf=1 mode=0 | replace msg=0 imm=2 open=1 tsf=1 mode=0
+11:51:54.192 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=2 open=1 tsf=1 mode=0
+11:51:54.192 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:51:54.192 form ProcessDialogKey ProcessKey
+11:51:54.233 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=0 open=1 tsf=0 mode=0
+11:51:54.233 find WM_IME_COMPOSITION lParam 0x1E00
+11:51:54.233 find WM_IME_ENDCOMPOSITION
+11:51:54.243 find WM_CHAR 0x3042
+11:51:54.243 find TextChanged text [あ] selection 1,0
+11:51:54.243 state find* msg=0 imm=0 open=1 tsf=0 mode=0 | replace msg=0 imm=0 open=1 tsf=0 mode=0
+11:51:56.088 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=0 imm=0 open=1 tsf=0 mode=0
+11:51:56.088 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:51:56.088 form ProcessDialogKey ProcessKey
+11:51:56.133 find WM_KEYDOWN vk 0xE5 find* msg=0 imm=2 open=1 tsf=1 mode=0
+11:51:56.140 find WM_IME_STARTCOMPOSITION
+11:51:56.163 find WM_IME_COMPOSITION lParam 0x1B8
+11:51:56.163 state find* msg=1 imm=2 open=1 tsf=1 mode=0 | replace msg=0 imm=2 open=1 tsf=1 mode=0
+11:51:56.163 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=2 open=1 tsf=1 mode=0
+11:51:56.163 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:51:56.163 form ProcessDialogKey ProcessKey
+11:51:56.163 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=2 open=1 tsf=1 mode=0
+11:51:56.163 find WM_IME_COMPOSITION lParam 0x1B9
+11:51:57.233 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=2 open=1 tsf=1 mode=0
+11:51:57.235 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:51:57.235 form ProcessDialogKey ProcessKey
+11:51:57.245 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=0 open=1 tsf=0 mode=0
+11:51:57.255 find WM_IME_COMPOSITION lParam 0x0
+11:51:57.265 find WM_IME_ENDCOMPOSITION
+11:51:57.276 state find* msg=0 imm=0 open=1 tsf=0 mode=0 | replace msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:04.504 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:04.504 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:04.504 form ProcessDialogKey ProcessKey
+11:52:04.525 find WM_KEYDOWN vk 0xE5 find* msg=0 imm=2 open=1 tsf=1 mode=0
+11:52:04.525 find WM_IME_STARTCOMPOSITION
+11:52:04.545 find WM_IME_COMPOSITION lParam 0x1B8
+11:52:04.545 state find* msg=1 imm=2 open=1 tsf=1 mode=0 | replace msg=0 imm=2 open=1 tsf=1 mode=0
+11:52:04.638 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:04.638 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:04.638 form ProcessDialogKey ProcessKey
+11:52:04.638 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:04.638 find WM_IME_COMPOSITION lParam 0x1B9
+11:52:04.721 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:04.721 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:04.721 form ProcessDialogKey ProcessKey
+11:52:04.721 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=4 open=1 tsf=1 mode=0
+11:52:04.721 find WM_IME_COMPOSITION lParam 0x1B9
+11:52:04.721 state find* msg=1 imm=4 open=1 tsf=1 mode=0 | replace msg=0 imm=4 open=1 tsf=1 mode=0
+11:52:04.991 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=4 open=1 tsf=1 mode=0
+11:52:04.991 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:04.998 form ProcessDialogKey ProcessKey
+11:52:04.998 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=6 open=1 tsf=1 mode=0
+11:52:04.998 find WM_IME_COMPOSITION lParam 0x1B9
+11:52:05.049 state find* msg=1 imm=6 open=1 tsf=1 mode=0 | replace msg=0 imm=6 open=1 tsf=1 mode=0
+11:52:05.070 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=6 open=1 tsf=1 mode=0
+11:52:05.070 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:05.070 form ProcessDialogKey ProcessKey
+11:52:05.080 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=6 open=1 tsf=1 mode=0
+11:52:05.080 find WM_IME_COMPOSITION lParam 0x1B9
+11:52:08.274 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=6 open=1 tsf=1 mode=0
+11:52:08.274 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:08.274 form ProcessDialogKey ProcessKey
+11:52:08.293 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=4 open=1 tsf=1 mode=0
+11:52:08.293 find WM_IME_COMPOSITION lParam 0x1B9
+11:52:08.300 state find* msg=1 imm=4 open=1 tsf=1 mode=0 | replace msg=0 imm=4 open=1 tsf=1 mode=0
+11:52:10.371 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=4 open=1 tsf=1 mode=0
+11:52:10.371 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:10.371 form ProcessDialogKey ProcessKey
+11:52:10.381 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=0 open=1 tsf=0 mode=0
+11:52:10.381 find WM_IME_COMPOSITION lParam 0x1E00
+11:52:10.392 find WM_IME_ENDCOMPOSITION
+11:52:10.392 find WM_CHAR 0x6F22
+11:52:10.392 find TextChanged text [あ漢] selection 2,0
+11:52:10.392 find WM_CHAR 0x5B57
+11:52:10.392 find TextChanged text [あ漢字] selection 3,0
+11:52:10.402 state find* msg=0 imm=0 open=1 tsf=0 mode=0 | replace msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:11.910 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:11.910 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:11.910 form ProcessDialogKey ProcessKey
+11:52:11.929 find WM_KEYDOWN vk 0xE5 find* msg=0 imm=2 open=1 tsf=1 mode=0
+11:52:11.929 find WM_IME_STARTCOMPOSITION
+11:52:11.946 find WM_IME_COMPOSITION lParam 0x1B8
+11:52:11.964 state find* msg=1 imm=2 open=1 tsf=1 mode=0 | replace msg=0 imm=2 open=1 tsf=1 mode=0
+11:52:12.039 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:12.039 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:12.039 form ProcessDialogKey ProcessKey
+11:52:12.042 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:12.042 find WM_IME_COMPOSITION lParam 0x1B9
+11:52:12.192 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:12.194 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:12.194 form ProcessDialogKey ProcessKey
+11:52:12.194 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=4 open=1 tsf=1 mode=0
+11:52:12.196 find WM_IME_COMPOSITION lParam 0x1B9
+11:52:12.196 state find* msg=1 imm=4 open=1 tsf=1 mode=0 | replace msg=0 imm=4 open=1 tsf=1 mode=0
+11:52:12.466 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=4 open=1 tsf=1 mode=0
+11:52:12.466 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:12.466 form ProcessDialogKey ProcessKey
+11:52:12.476 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=6 open=1 tsf=1 mode=0
+11:52:12.476 find WM_IME_COMPOSITION lParam 0x1B9
+11:52:12.476 state find* msg=1 imm=6 open=1 tsf=1 mode=0 | replace msg=0 imm=6 open=1 tsf=1 mode=0
+11:52:12.537 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=6 open=1 tsf=1 mode=0
+11:52:12.537 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:12.537 form ProcessDialogKey ProcessKey
+11:52:12.547 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=6 open=1 tsf=1 mode=0
+11:52:12.547 find WM_IME_COMPOSITION lParam 0x1B9
+11:52:13.146 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=6 open=1 tsf=1 mode=0
+11:52:13.146 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:13.146 form ProcessDialogKey ProcessKey
+11:52:13.197 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=4 open=1 tsf=1 mode=0
+11:52:13.197 find WM_IME_COMPOSITION lParam 0x1B9
+11:52:13.197 state find* msg=1 imm=4 open=1 tsf=1 mode=0 | replace msg=0 imm=4 open=1 tsf=1 mode=0
+11:52:14.091 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=1 imm=4 open=1 tsf=1 mode=0
+11:52:14.091 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:14.091 form ProcessDialogKey ProcessKey
+11:52:14.103 find WM_KEYDOWN vk 0xE5 find* msg=1 imm=0 open=1 tsf=0 mode=0
+11:52:14.103 find WM_IME_COMPOSITION lParam 0x0
+11:52:14.121 find WM_IME_ENDCOMPOSITION
+11:52:14.152 state find* msg=0 imm=0 open=1 tsf=0 mode=0 | replace msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:20.171 find ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) find* msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:20.171 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:20.171 form ProcessDialogKey ProcessKey
+11:52:20.190 find WM_KEYDOWN vk 0xE5 find* msg=0 imm=0 open=0 tsf=0 mode=0
+11:52:20.211 state find* msg=0 imm=0 open=0 tsf=0 mode=0 | replace msg=0 imm=0 open=0 tsf=0 mode=0
+11:52:23.570 find ProcessCmdKey Return (msg 0x100, wParam 0xD) find* msg=0 imm=0 open=0 tsf=0 mode=0
+11:52:23.570 form ProcessCmdKey Return (msg 0x100, wParam 0xD)
+11:52:23.570 form ProcessDialogKey Return
+11:52:23.570 find WM_KEYDOWN vk 0xD find* msg=0 imm=0 open=0 tsf=0 mode=0
+11:52:23.570 find WM_CHAR 0xD
+11:52:26.272 find ProcessCmdKey Escape (msg 0x100, wParam 0x1B) find* msg=0 imm=0 open=0 tsf=0 mode=0
+11:52:26.272 form ProcessCmdKey Escape (msg 0x100, wParam 0x1B)
+11:52:26.272 form ProcessDialogKey Escape
+11:52:26.272 find WM_KEYDOWN vk 0x1B find* msg=0 imm=0 open=0 tsf=0 mode=0
+11:52:26.272 find WM_CHAR 0x1B
+11:52:28.333 state find msg=0 imm=0 open=0 tsf=0 mode=0 | replace* msg=0 imm=0 open=0 tsf=0 mode=0
+11:52:35.972 replace ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) replace* msg=0 imm=0 open=0 tsf=0 mode=0
+11:52:35.972 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:35.972 form ProcessDialogKey ProcessKey
+11:52:35.993 replace WM_KEYDOWN vk 0xE5 replace* msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:36.024 state find msg=0 imm=0 open=1 tsf=0 mode=0 | replace* msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:36.321 replace ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) replace* msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:36.321 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:36.321 form ProcessDialogKey ProcessKey
+11:52:36.361 replace WM_KEYDOWN vk 0xE5 replace* msg=0 imm=2 open=1 tsf=1 mode=0
+11:52:36.361 replace WM_IME_STARTCOMPOSITION
+11:52:36.382 replace WM_IME_COMPOSITION lParam 0x1B9
+11:52:36.382 state find msg=0 imm=2 open=1 tsf=1 mode=0 | replace* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:38.454 replace ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) replace* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:38.454 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:38.454 form ProcessDialogKey ProcessKey
+11:52:38.484 replace WM_KEYDOWN vk 0xE5 replace* msg=1 imm=0 open=1 tsf=0 mode=0
+11:52:38.484 replace WM_IME_COMPOSITION lParam 0x1E00
+11:52:38.484 replace WM_IME_ENDCOMPOSITION
+11:52:38.484 replace WM_CHAR 0x3042
+11:52:38.494 replace TextChanged text [あ] selection 1,0
+11:52:38.494 state find msg=0 imm=0 open=1 tsf=0 mode=0 | replace* msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:40.005 replace ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) replace* msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:40.011 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:40.011 form ProcessDialogKey ProcessKey
+11:52:40.028 replace WM_KEYDOWN vk 0xE5 replace* msg=0 imm=2 open=1 tsf=1 mode=0
+11:52:40.028 replace WM_IME_STARTCOMPOSITION
+11:52:40.050 replace WM_IME_COMPOSITION lParam 0x1B8
+11:52:40.050 state find msg=0 imm=2 open=1 tsf=1 mode=0 | replace* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:40.110 replace ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) replace* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:40.110 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:40.110 form ProcessDialogKey ProcessKey
+11:52:40.110 replace WM_KEYDOWN vk 0xE5 replace* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:40.110 replace WM_IME_COMPOSITION lParam 0x1B9
+11:52:48.915 replace ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5) replace* msg=1 imm=2 open=1 tsf=1 mode=0
+11:52:48.915 form ProcessCmdKey ProcessKey (msg 0x100, wParam 0xE5)
+11:52:48.915 form ProcessDialogKey ProcessKey
+11:52:48.915 replace WM_KEYDOWN vk 0xE5 replace* msg=1 imm=0 open=1 tsf=0 mode=0
+11:52:48.915 replace WM_IME_COMPOSITION lParam 0x0
+11:52:48.927 replace WM_IME_ENDCOMPOSITION
+11:52:48.957 state find msg=0 imm=0 open=1 tsf=0 mode=0 | replace* msg=0 imm=0 open=1 tsf=0 mode=0
+11:52:51.274 state find msg=0 imm=0 open=0 tsf=-1 mode=0 | replace msg=0 imm=0 open=0 tsf=-1 mode=0
+11:52:51.366 closed

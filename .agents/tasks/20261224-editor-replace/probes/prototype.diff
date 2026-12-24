@@ -1,0 +1,1152 @@
+diff --git a/CorrectEqn.Core/Latex/LatexMacros.cs b/CorrectEqn.Core/Latex/LatexMacros.cs
+index 1fd8d1f..0e23789 100644
+--- a/CorrectEqn.Core/Latex/LatexMacros.cs
++++ b/CorrectEqn.Core/Latex/LatexMacros.cs
+@@ -200,15 +200,36 @@ public sealed class LatexMacros
+         return next?.Value.Text == "*" || (next?.Value.Text == "[" && definition.DefaultArgument is null);
+     }
+ 
++    // PROTOTYPE: a call written in the source (not produced by an expansion).
++    internal sealed class MacroCall(string name, int start)
++    {
++        internal string Name { get; } = name;
++        internal int Start { get; } = start;
++        internal int End { get; set; }
++        internal int OutputStart { get; set; }
++        internal int OutputEnd { get; set; } = -1;
++        // Source ranges of the arguments as written (braces or brackets included), and whether each is optional.
++        internal List<(int Start, int End, bool Optional)> Arguments { get; } = [];
++    }
++
+     internal (string Text, int[] Positions) Expand(string source, List<Approximation>? approximations = null)
++        => Expand(source, approximations, null);
++
++    internal (string Text, int[] Positions) Expand(string source, List<Approximation>? approximations, List<MacroCall>? calls)
+     {
+         if (this.definitions.Count == 0) return (source, Enumerable.Range(0, source.Length + 1).ToArray());
+         var pending = new LinkedList<Token>(Tokenize(source));
+         var output = new ExpansionOutput();
+         var expansions = 0;
++        MacroCall? current = null;
+         while (pending.First is not null)
+         {
+             var token = Take(pending);
++            if (!token.Expanded && current is not null)
++            {
++                current.OutputEnd = output.Length;
++                current = null;
++            }
+             if (!token.ControlWord || !this.definitions.TryGetValue(token.Text, out var definition)
+                 || HasUnsupportedForm(pending, definition))
+             {
+@@ -216,30 +237,58 @@ public sealed class LatexMacros
+                 continue;
+             }
+             if (++expansions > 1000) throw new LatexConversionException(LatexErrorKind.MacroExpansionLimit, token.Position);
+-            ExpandCall(pending, token, definition, source.Length, approximations);
++            MacroCall? record = null;
++            if (calls is not null && !token.Expanded)
++            {
++                record = new MacroCall(token.Text, token.Position) { OutputStart = output.Length };
++                calls.Add(record);
++                current = record;
++            }
++            ExpandCall(pending, token, definition, source.Length, approximations, record);
+         }
++        if (current is not null) current.OutputEnd = output.Length;
+         return output.Complete(source.Length);
+     }
+ 
+     private static void ExpandCall(LinkedList<Token> pending, Token call, Definition definition, int sourceLength,
+-        List<Approximation>? approximations)
++        List<Approximation>? approximations, MacroCall? record = null)
+     {
+         if (definition.Approximation is not null && approximations is not null
+             && !approximations.Contains(definition.Approximation))
+             approximations.Add(definition.Approximation);
+-        var arguments = ReadCallArguments(pending, call, definition, sourceLength);
++        var arguments = ReadCallArguments(pending, call, definition, sourceLength, record);
+         var replacement = SubstituteParameters(definition.Body, arguments);
+         for (var i = replacement.Count - 1; i >= 0; i--)
+             pending.AddFirst(new Token(replacement[i].Text, call.Position, true));
+     }
+ 
+-    private static List<List<Token>> ReadCallArguments(LinkedList<Token> pending, Token call, Definition definition, int sourceLength)
++    private static List<List<Token>> ReadCallArguments(LinkedList<Token> pending, Token call, Definition definition, int sourceLength,
++        MacroCall? record)
+     {
+         Skip(pending);
+         var arguments = new List<List<Token>>();
++        var end = call.Position + call.Text.Length;
++        int Next() => pending.First?.Value.Position ?? sourceLength;
+         if (definition.DefaultArgument is not null)
++        {
++            var start = Next();
++            var optional = pending.First?.Value.Text == "[";
+             arguments.Add(ReadCallOptionalArgument(pending, call, definition.DefaultArgument, sourceLength));
+-        for (var i = arguments.Count; i < definition.Arguments; i++) arguments.Add(ReadArgument(pending, call));
++            if (optional)
++            {
++                end = Next();
++                record?.Arguments.Add((start, end, true));
++            }
++        }
++        for (var i = arguments.Count; i < definition.Arguments; i++)
++        {
++            Skip(pending);
++            var start = Next();
++            arguments.Add(ReadArgument(pending, call));
++            end = Next();
++            record?.Arguments.Add((start, end, false));
++        }
++        if (record is not null) record.End = end;
+         return arguments;
+     }
+ 
+@@ -268,6 +317,8 @@ public sealed class LatexMacros
+         private readonly List<int> positions = [];
+         private Token? previous;
+ 
++        internal int Length => this.text.Length;
++
+         internal void Append(Token token)
+         {
+             if (this.previous is not null && this.previous.ControlWord && LatexLexer.IsLetter(token.Text[0]))
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index 81abe09..f3345ba 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -23,6 +23,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     private MathStyle style = input.Mode == MathMode.Display ? MathStyle.D : MathStyle.T;
+     private bool reducedContext;
+     private bool probeItems;
++    internal StructureRecorder? Recorder { get; set; }
+     // Monotonic counters include descendants without inspecting or annotating the output XML.
+     // A scope's snapshots let its reproducibility check include every nested construct.
+     private int fractions, fixedStyles;
+@@ -184,14 +185,17 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+         var items = new List<SequenceItem>();
+         var cell = 0;
+         foreach (var scope in scopes) { prefixes.Add(result); result = []; }
++        this.Recorder?.Begin(StructureKind.Sequence, this.index);
+         while (true)
+         {
+             var token = Peek();
+             if (stop()) break;
++            this.Recorder?.Begin(StructureKind.Item, this.index);
+             if (StyleCommand(token) is MathStyle target)
+             {
+                 var position = this.index;
+                 Take();
++                this.Recorder?.End(this.index);
+                 if (target == this.style) continue;
+                 scopes.Add(StartStyle(target, token, position));
+                 prefixes.Add(result);
+@@ -202,6 +206,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             if (token == @"\color")
+             {
+                 ColorDeclaration();
++                this.Recorder?.End(this.index);
+                 continue;
+             }
+             if (token == "&" && alignment)
+@@ -224,11 +229,13 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+                 this.activeColor = entryColor;
+                 if (pairGaps && cell % 2 == 0) result.Add(Run("\u2003"));
+                 result.Add(Run("&"));
++                this.Recorder?.End(this.index);
+                 continue;
+             }
+             if (token is @"\tag" or @"\notag" or @"\nonumber")
+             {
+                 ReadNumberCommand(token, row);
++                this.Recorder?.End(this.index);
+                 continue;
+             }
+             if (!IsNonAtom(token))
+@@ -251,7 +258,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+                 // Keep the original list and formatting across intervening style/color switches.
+                 pendingPunctuation = (result, result.Count, space);
+             }
++            this.Recorder?.End(this.index);
+         }
++        this.Recorder?.End(this.index);
+         CorrectRelations(items, alignment && cell % 2 == 1);
+         for (var i = scopes.Count - 1; i >= 0; i--)
+         {
+@@ -371,7 +380,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+         var token = Peek();
+         if (token is "" or "}" or @"\end" or @"\right" or "&" or @"\\" or "^" or "_")
+             throw Error(LatexErrorKind.MissingArgument, detail: command);
++        this.Recorder?.Begin(StructureKind.Argument, this.index);
+         var content = Primary();
++        this.Recorder?.End(this.index);
+         return AlwaysBoxed(token) ? [E("box", E("e", content))] : content;
+     }
+ 
+@@ -504,6 +515,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     {
+         if (Peek() != "[") return null;
+         var position = this.index;
++        this.Recorder?.Begin(StructureKind.Opaque, position);
+         Take();
+         var start = this.index;
+         var depth = 0;
+@@ -516,6 +528,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             {
+                 var value = this.source.Substring(start, this.index - start);
+                 Take();
++                this.Recorder?.End(this.index);
+                 return value;
+             }
+             if (next == "{") depth++;
+@@ -536,15 +549,18 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     private List<XElement>? OptionalArgument()
+     {
+         if (Peek() != "[") return null;
++        this.Recorder?.Begin(StructureKind.OptionalArgument, this.index);
+         Take();
+         var content = Sequence(() => Peek() == "]");
+         Take();
++        this.Recorder?.End(this.index);
+         return content;
+     }
+ 
+     private string RawGroup(string command)
+     {
+         if (Peek() != "{") throw Error(LatexErrorKind.MissingArgument, detail: command);
++        this.Recorder?.Begin(StructureKind.Opaque, this.index);
+         Take();
+         var start = this.index;
+         var depth = 1;
+@@ -558,7 +574,11 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             }
+             if (c == '{') depth++;
+             if (c == '}') depth--;
+-            if (depth == 0) return this.source.Substring(start, this.index - start - 1);
++            if (depth == 0)
++            {
++                this.Recorder?.End(this.index);
++                return this.source.Substring(start, this.index - start - 1);
++            }
+         }
+         throw Error(LatexErrorKind.UnbalancedGroup);
+     }
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Delimiters.cs b/CorrectEqn.Core/Parsing/LatexParser.Delimiters.cs
+index 18c44a8..54f80a8 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Delimiters.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Delimiters.cs
+@@ -176,8 +176,11 @@ internal sealed partial class LatexParser
+         {
+             entries.Add(E("e", SequenceContent(() => Peek() == @"\middle" || (end is null ? Peek() == @"\right" : this.index == this.limit), continued: scopes)));
+             if (end is not null && this.index == this.limit) break;
++            var at = this.index;
+             if (Take() == @"\right") break;
++            this.Recorder?.Begin(StructureKind.Part, at);
+             separator = ReadDelimiter();
++            this.Recorder?.End(this.index);
+         }
+         end ??= ReadDelimiter();
+         foreach (var scope in scopes)
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
+index 2c26679..f6de33c 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
+@@ -74,7 +74,9 @@ internal sealed partial class LatexParser
+                 if (!matrix || Peek() != "&") break;
+                 if (columns is not null && cells.Count >= columns.Alignments.Count)
+                     throw Error(LatexErrorKind.MisplacedToken);
++                this.Recorder?.Begin(StructureKind.Part, this.index);
+                 Take();
++                this.Recorder?.End(this.index);
+             }
+             rows.Add(row);
+             if (matrix) matrixRows.Add(E("mr", cells));
+@@ -143,9 +145,11 @@ internal sealed partial class LatexParser
+         while (Peek() is @"\hline" or @"\cline")
+         {
+             var position = this.index;
++            this.Recorder?.Begin(StructureKind.Part, position);
+             var token = Take();
+             if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
+             if (token == @"\cline") RawGroup(token);
++            this.Recorder?.End(this.index);
+             this.parserApproximations.Add((position, token));
+         }
+     }
+@@ -153,9 +157,11 @@ internal sealed partial class LatexParser
+     private void RowBreak()
+     {
+         var position = this.index;
++        this.Recorder?.Begin(StructureKind.Part, position);
+         Take();
+         if (Peek() == "*") Take();
+         var option = RawOptionalArgument(@"\\");
++        this.Recorder?.End(this.index);
+         if (option is null) return;
+         if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, @"\\[" + option + "]");
+         this.parserApproximations.Add((position, @"\\"));
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Functions.cs b/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
+index e059b61..1094988 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
+@@ -27,10 +27,20 @@ internal sealed partial class LatexParser
+         if (this.probeItems) return E("func", E("fName", names), E("e"));
+         while (Peek() == @"\color" || StyleCommand(Peek()) == this.style)
+         {
++            this.Recorder?.Begin(StructureKind.Item, this.index);
+             if (Peek() == @"\color") ColorDeclaration();
+             else Take();
++            this.Recorder?.End(this.index);
+         }
+-        return E("func", E("fName", names), E("e", FunctionArgument()));
++        return E("func", E("fName", names), E("e", LayoutOperand(FunctionArgument)));
++    }
++
++    private List<XElement> LayoutOperand(Func<List<XElement>> read)
++    {
++        this.Recorder?.Begin(StructureKind.Layout, this.index);
++        var content = read();
++        this.Recorder?.End(this.index);
++        return content;
+     }
+ 
+     private static readonly HashSet<string> FunctionEndingCommands = new(
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Scripts.cs b/CorrectEqn.Core/Parsing/LatexParser.Scripts.cs
+index e144893..3b06d86 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Scripts.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Scripts.cs
+@@ -31,9 +31,11 @@ internal sealed partial class LatexParser
+                 continue;
+             }
+             if (token is not ("_" or "^")) break;
++            this.Recorder?.Begin(StructureKind.Script, position);
+             Take();
+             if ((token == "_" ? sub : sup) is not null) throw Error(LatexErrorKind.DoubleScript, position);
+             var value = StyleArgument(token, this.ScriptStyle);
++            this.Recorder?.End(this.index);
+             if (token == "_") sub = value;
+             else sup = value;
+         }
+@@ -131,7 +133,7 @@ internal sealed partial class LatexParser
+         location ??= command.Contains("int") ? "subSup" : "undOvr";
+         return E("nary", E("naryPr", Val("chr", character), Val("limLoc", location),
+             Val("subHide", sub is null ? "1" : "0"), Val("supHide", sup is null ? "1" : "0")),
+-            E("sub", sub), E("sup", sup), E("e", this.probeItems ? [] : NaryOperand()));
++            E("sub", sub), E("sup", sup), E("e", this.probeItems ? [] : LayoutOperand(NaryOperand)));
+     }
+ 
+     private List<XElement> NaryOperand()
+diff --git a/dev/null b/CorrectEqn.Core/Parsing/StructureRecorder.cs
+new file mode 100644
+index 0000000..f336e36
+--- /dev/null
++++ b/CorrectEqn.Core/Parsing/StructureRecorder.cs
+@@ -0,0 +1,32 @@
++using System.Collections.Generic;
++
++namespace CorrectEqn.Core.Parsing;
++
++// PROTOTYPE: the parser reports the source ranges its readers consume.
++internal enum StructureKind { Sequence, Layout, Item, Part, Script, Argument, OptionalArgument, Opaque }
++
++internal sealed class StructureNode(StructureKind kind, int start)
++{
++    internal StructureKind Kind { get; } = kind;
++    internal int Start { get; } = start;
++    internal int End { get; set; } = -1;
++    internal List<StructureNode> Children { get; } = [];
++}
++
++internal sealed class StructureRecorder
++{
++    private readonly Stack<StructureNode> open = new();
++
++    internal StructureRecorder() => this.open.Push(this.Root);
++
++    internal StructureNode Root { get; } = new(StructureKind.Layout, 0);
++
++    internal void Begin(StructureKind kind, int position)
++    {
++        var node = new StructureNode(kind, position);
++        this.open.Peek().Children.Add(node);
++        this.open.Push(node);
++    }
++
++    internal void End(int position) => this.open.Pop().End = position;
++}
+diff --git a/dev/null b/CorrectEqn.Core/Editor/LatexFind.cs
+new file mode 100644
+index 0000000..2f69f47
+--- /dev/null
++++ b/CorrectEqn.Core/Editor/LatexFind.cs
+@@ -0,0 +1,279 @@
++using CorrectEqn.Core.Latex;
++using System;
++using System.Collections.Generic;
++using System.Linq;
++
++namespace CorrectEqn.Core.Editor;
++
++// PROTOTYPE of artifacts/editor-replace-spec.md 3.1-3.6. Throwaway code.
++public enum LatexFindMode { Text, Structure }
++
++public enum LatexFindFailure { None, NotAnEquation, TextUnreadable, FindUnreadable, ReplacementUnreadable }
++
++public sealed class LatexFindOptions(LatexFindMode mode, bool matchCase, bool coversWholeParagraphs, LatexMacros macros)
++{
++    public LatexFindMode Mode { get; } = mode;
++    public bool MatchCase { get; } = matchCase;
++    public bool CoversWholeParagraphs { get; } = coversWholeParagraphs;
++    public LatexMacros Macros { get; } = macros ?? throw new ArgumentNullException(nameof(macros));
++}
++
++public readonly struct TextSpan(int start, int length) : IEquatable<TextSpan>
++{
++    public int Start { get; } = start;
++    public int Length { get; } = length;
++    public bool Equals(TextSpan other) => this.Start == other.Start && this.Length == other.Length;
++    public override bool Equals(object? obj) => obj is TextSpan other && Equals(other);
++    public override int GetHashCode() => (this.Start * 397) ^ this.Length;
++    public override string ToString() => $"({this.Start},{this.Length})";
++}
++
++public sealed class LatexFindResult
++{
++    internal LatexFindResult(LatexFindFailure failure, int position, LatexConversionException? error, IReadOnlyList<TextSpan> matches)
++    {
++        this.Failure = failure;
++        this.FailurePosition = position;
++        this.Error = error;
++        this.Matches = matches;
++    }
++
++    public LatexFindFailure Failure { get; }
++    public int FailurePosition { get; }
++    public LatexConversionException? Error { get; }
++    public IReadOnlyList<TextSpan> Matches { get; }
++}
++
++public sealed class LatexReplaceResult
++{
++    internal LatexReplaceResult(LatexFindFailure failure, int position, LatexConversionException? error,
++        TextSpan edit, string editText, int replaced, int skipped, int end)
++    {
++        this.Failure = failure;
++        this.FailurePosition = position;
++        this.Error = error;
++        this.Edit = edit;
++        this.EditText = editText;
++        this.Replaced = replaced;
++        this.Skipped = skipped;
++        this.End = end;
++    }
++
++    public LatexFindFailure Failure { get; }
++    public int FailurePosition { get; }
++    public LatexConversionException? Error { get; }
++    public TextSpan Edit { get; }
++    public string EditText { get; }
++    public int Replaced { get; }
++    public int Skipped { get; }
++    public int End { get; }
++
++    public string Apply(string text) => text.Substring(0, this.Edit.Start) + this.EditText + text.Substring(this.Edit.Start + this.Edit.Length);
++}
++
++public static class LatexFind
++{
++    public static LatexFindResult Find(string text, string find, LatexFindOptions options)
++    {
++        Check(text, find, options);
++        if (options.Mode == LatexFindMode.Text)
++            return new LatexFindResult(LatexFindFailure.None, 0, null, TextMatches(text, find, options.MatchCase).Select(m => new TextSpan(m, find.Length)).ToList());
++        var found = FindStructure(text, find, options);
++        return found.Failure is { } failure ? Fail(failure)
++            : new LatexFindResult(LatexFindFailure.None, 0, null, found.Matches!.Select(m => new TextSpan(m.Start, m.End - m.Start)).ToList());
++    }
++
++    public static LatexReplaceResult ReplaceOne(string text, string find, string replacement, TextSpan match, LatexFindOptions options)
++    {
++        Check(text, find, options);
++        ArgumentNullException.ThrowIfNull(replacement);
++        if (options.Mode == LatexFindMode.Text)
++        {
++            if (!TextMatches(text, find, options.MatchCase).Contains(match.Start) || match.Length != find.Length)
++                throw new ArgumentException("Not a match.", nameof(match));
++            return new LatexReplaceResult(LatexFindFailure.None, 0, null, match, replacement, 1, 0, match.Start + replacement.Length);
++        }
++        var found = FindStructure(text, find, options);
++        if (found.Failure is { } failure) return FailReplace(failure);
++        var index = found.Matches!.FindIndex(m => m.Start == match.Start && m.End - m.Start == match.Length);
++        if (index < 0) throw new ArgumentException("Not a match.", nameof(match));
++        var selected = found.Matches[index];
++        if (StructureReader.ReadFragment(replacement, options.Macros, allowEmpty: true) is { Error: { } error })
++            return FailReplace((LatexFindFailure.ReplacementUnreadable, error.Position, error));
++        return ReplaceStructure(text, [selected], replacement, options, found.Tree!);
++    }
++
++    public static LatexReplaceResult ReplaceAll(string text, string find, string replacement, LatexFindOptions options)
++    {
++        Check(text, find, options);
++        ArgumentNullException.ThrowIfNull(replacement);
++        if (options.Mode == LatexFindMode.Text)
++        {
++            var matches = TextMatches(text, find, options.MatchCase);
++            if (matches.Count == 0) return new LatexReplaceResult(LatexFindFailure.None, 0, null, default, "", 0, 0, -1);
++            var first = matches[0];
++            var last = matches[matches.Count - 1] + find.Length;
++            var builder = new System.Text.StringBuilder();
++            var at = first;
++            foreach (var m in matches)
++            {
++                builder.Append(text, at, m - at).Append(replacement);
++                at = m + find.Length;
++            }
++            return new LatexReplaceResult(LatexFindFailure.None, 0, null, new TextSpan(first, last - first), builder.ToString(),
++                matches.Count, 0, first + builder.Length);
++        }
++        var found = FindStructure(text, find, options);
++        if (found.Failure is { } failure) return FailReplace(failure);
++        if (StructureReader.ReadFragment(replacement, options.Macros, allowEmpty: true) is { Error: { } error })
++            return FailReplace((LatexFindFailure.ReplacementUnreadable, error.Position, error));
++        return ReplaceStructure(text, found.Matches!, replacement, options, found.Tree!);
++    }
++
++    private static void Check(string text, string find, LatexFindOptions options)
++    {
++        ArgumentNullException.ThrowIfNull(text);
++        ArgumentNullException.ThrowIfNull(find);
++        ArgumentNullException.ThrowIfNull(options);
++        if (find.Length == 0) throw new ArgumentException("Empty find text.", nameof(find));
++    }
++
++    private static List<int> TextMatches(string text, string find, bool matchCase)
++    {
++        var result = new List<int>();
++        var comparison = matchCase ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
++        for (var at = text.IndexOf(find, 0, comparison); at >= 0; at = text.IndexOf(find, at + find.Length, comparison))
++            result.Add(at);
++        return result;
++    }
++
++    private static LatexFindResult Fail((LatexFindFailure Kind, int Position, LatexConversionException? Error) failure)
++        => new(failure.Kind, failure.Position, failure.Error, []);
++
++    private static LatexReplaceResult FailReplace((LatexFindFailure Kind, int Position, LatexConversionException? Error) failure)
++        => new(failure.Kind, failure.Position, failure.Error, default, "", 0, 0, -1);
++
++    internal readonly struct Match(int start, int end, bool unbraced)
++    {
++        internal int Start { get; } = start;
++        internal int End { get; } = end;
++        internal bool Unbraced { get; } = unbraced;
++    }
++
++    private sealed class Found
++    {
++        internal (LatexFindFailure, int, LatexConversionException?)? Failure;
++        internal List<Match>? Matches;
++        internal TextTree? Tree;
++    }
++
++    private static Found FindStructure(string text, string find, LatexFindOptions options)
++    {
++        var tree = StructureReader.ReadText(text, options.CoversWholeParagraphs, options.Macros, out var failure);
++        if (tree is null) return new Found { Failure = failure };
++        var fragment = StructureReader.ReadFragment(find, options.Macros, allowEmpty: false);
++        if (fragment.Error is { } error) return new Found { Failure = (LatexFindFailure.FindUnreadable, error.Position, error) };
++        var pattern = fragment.Sequence!.Items.Select(i => i.Canon).ToList();
++        var candidates = new List<Match>();
++        foreach (var sequence in tree.Root.AllSequences())
++        {
++            for (var i = 0; i + pattern.Count <= sequence.Items.Count; i++)
++            {
++                var equal = true;
++                for (var k = 0; k < pattern.Count && equal; k++) equal = sequence.Items[i + k].Canon == pattern[k];
++                if (!equal) continue;
++                var start = sequence.Items[i].Start;
++                var end = sequence.Items[i + pattern.Count - 1].End;
++                if (StructureReader.ContainsComment(text, start, end)) continue;
++                candidates.Add(new Match(start, end, sequence.Unbraced && pattern.Count == sequence.Items.Count));
++            }
++        }
++        var matches = new List<Match>();
++        var reached = -1;
++        foreach (var candidate in candidates.OrderBy(c => c.Start).ThenByDescending(c => c.End))
++        {
++            if (candidate.Start < reached) continue;
++            matches.Add(candidate);
++            reached = candidate.End;
++        }
++        return new Found { Matches = matches, Tree = tree };
++    }
++
++    private static LatexReplaceResult ReplaceStructure(string text, List<Match> matches, string replacement, LatexFindOptions options, TextTree tree)
++    {
++        var current = text;
++        var delta = 0;
++        int? firstStart = null;
++        var lastEnd = 0;
++        var end = -1;
++        var replaced = 0;
++        var skipped = 0;
++        foreach (var match in matches)
++        {
++            var start = match.Start + delta;
++            var stop = match.End + delta;
++            var inserted = Corrected(current, start, stop, match.Unbraced, replacement);
++            var next = current.Substring(0, start) + inserted + current.Substring(stop);
++            var nextTree = StructureReader.ReadText(next, options.CoversWholeParagraphs, options.Macros, out _);
++            if (nextTree is null || nextTree.Mode != tree.Mode
++                || !Safety.Same(tree.Root, nextTree.Root, start, stop, start + inserted.Length))
++            {
++                skipped++;
++                continue;
++            }
++            replaced++;
++            current = next;
++            tree = nextTree;
++            delta += inserted.Length - (stop - start);
++            firstStart ??= match.Start;
++            lastEnd = match.End;
++            end = start + inserted.Length;
++        }
++        if (firstStart is not int first) return new LatexReplaceResult(LatexFindFailure.None, 0, null, default, "", 0, skipped, -1);
++        return new LatexReplaceResult(LatexFindFailure.None, 0, null, new TextSpan(first, lastEnd - first),
++            current.Substring(first, end - first), replaced, skipped, end);
++    }
++
++    internal static string Corrected(string text, int start, int end, bool unbraced, string replacement)
++    {
++        var inserted = replacement;
++        if (unbraced && !IsOneTokenOrGroup(replacement.Trim())) inserted = "{" + replacement + "}";
++        var left = text.Substring(0, start);
++        var right = text.Substring(end);
++        if (inserted.Length == 0)
++            return EndsWithControlWord(left) && StartsWithLetter(right) ? " " : "";
++        if (EndsWithControlWord(left) && StartsWithLetter(inserted)) inserted = " " + inserted;
++        if (EndsWithControlWord(left + inserted) && StartsWithLetter(right)) inserted += " ";
++        return inserted;
++    }
++
++    private static bool StartsWithLetter(string value) => value.Length > 0 && LatexLexer.IsLetter(value[0]);
++
++    private static bool EndsWithControlWord(string value)
++    {
++        var i = value.Length;
++        while (i > 0 && LatexLexer.IsLetter(value[i - 1])) i--;
++        if (i == value.Length || i == 0 || value[i - 1] != '\\') return false;
++        var backslashes = 0;
++        for (var j = i - 1; j >= 0 && value[j] == '\\'; j--) backslashes++;
++        return backslashes % 2 == 1;
++    }
++
++    internal static bool IsOneTokenOrGroup(string value)
++    {
++        if (value.Length == 0) return false;
++        if (value[0] == '\\') return value.Length > 1 && LatexLexer.ControlSequenceEnd(value, 0, value.Length) == value.Length;
++        if (value.Length == 1) return !char.IsWhiteSpace(value[0]) && value[0] is not ('{' or '}' or '%');
++        if (value.Length == 2 && char.IsHighSurrogate(value[0]) && char.IsLowSurrogate(value[1])) return true;
++        if (value[0] != '{' || value[value.Length - 1] != '}') return false;
++        var depth = 0;
++        for (var i = 0; i < value.Length; i++)
++        {
++            var c = value[i];
++            if (c == '\\') { i++; continue; }
++            if (c == '{') depth++;
++            if (c == '}' && --depth == 0) return i == value.Length - 1;
++        }
++        return false;
++    }
++}
+diff --git a/dev/null b/CorrectEqn.Core/Editor/StructureReader.cs
+new file mode 100644
+index 0000000..d860a80
+--- /dev/null
++++ b/CorrectEqn.Core/Editor/StructureReader.cs
+@@ -0,0 +1,484 @@
++using CorrectEqn.Core.Latex;
++using CorrectEqn.Core.Parsing;
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text;
++
++namespace CorrectEqn.Core.Editor;
++
++// PROTOTYPE. Items in original-text coordinates.
++internal sealed class SItem
++{
++    internal int Start, End;
++    internal int XStart, XEnd; // in the expanded text
++    internal string Canon = "";
++    internal List<(int Start, int End, string Text)> Own = [];
++    internal List<SChild> Children = [];
++    internal bool Digit;
++    internal string Debug = "";
++    public override string ToString() => this.Debug;
++}
++
++internal enum SChildKind { Argument, OptionalArgument, Opaque, Body }
++
++internal sealed class SChild
++{
++    internal SChildKind Kind;
++    internal int Start, End;
++    internal SSeq? Seq;
++    internal string Canon = "";
++}
++
++internal sealed class SSeq
++{
++    internal List<SItem> Items = [];
++    internal bool Unbraced; // the whole of an argument written without braces
++
++    internal IEnumerable<SSeq> AllSequences()
++    {
++        yield return this;
++        foreach (var item in this.Items)
++            foreach (var child in item.Children)
++                if (child.Seq is not null)
++                    foreach (var nested in child.Seq.AllSequences()) yield return nested;
++    }
++
++    internal string Canon => string.Concat(this.Items.Select(i => i.Canon + "\u0001,"));
++}
++
++internal sealed class TextTree(SSeq root, MathMode mode)
++{
++    internal SSeq Root { get; } = root;
++    internal MathMode Mode { get; } = mode;
++}
++
++internal sealed class Fragment
++{
++    internal SSeq? Sequence;
++    internal LatexConversionException? Error;
++}
++
++internal static class StructureReader
++{
++    private const string Wrapper = @"\begin{aligned}";
++
++    internal static TextTree? ReadText(string text, bool covers, LatexMacros macros,
++        out (LatexFindFailure, int, LatexConversionException?) failure)
++    {
++        failure = (LatexFindFailure.None, 0, null);
++        var reading = EquationSource.Read(text, () => covers, macros);
++        if (reading.Kind is EquationReadingKind.Reference or EquationReadingKind.Logo)
++        {
++            failure = (LatexFindFailure.NotAnEquation, 0, null);
++            return null;
++        }
++        if (reading.Kind == EquationReadingKind.Error)
++        {
++            failure = (LatexFindFailure.TextUnreadable, reading.ErrorPosition, reading.Error);
++            return null;
++        }
++        var normalised = text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
++        var input = LatexInputReader.Read(normalised, covers, out var offset);
++        var root = ReadBody(input.Body, offset, input.Mode, reading.Kind == EquationReadingKind.Approximable, macros);
++        return root is null ? null : new TextTree(root, input.Mode);
++    }
++
++    internal static Fragment ReadFragment(string value, LatexMacros macros, bool allowEmpty)
++    {
++        if (allowEmpty && value.Trim().Length == 0) return new Fragment { Sequence = new SSeq() };
++        LatexConversionException? alone = null;
++        foreach (var approximate in new[] { false, true })
++        {
++            try
++            {
++                Convert(value, approximate, macros);
++                var sequence = ReadBody(value, 0, MathMode.Display, approximate, macros);
++                if (sequence is not null) return Checked(sequence);
++            }
++            catch (LatexConversionException error) { alone ??= error; }
++        }
++        var wrapped = Wrapper + value + "\n" + @"\end{aligned}";
++        foreach (var approximate in new[] { false, true })
++        {
++            try
++            {
++                Convert(wrapped, approximate, macros);
++                var root = ReadBody(wrapped, -Wrapper.Length, MathMode.Display, approximate, macros);
++                if (root is null || root.Items.Count != 1) break;
++                var environment = root.Items[0];
++                if (environment.Start != -Wrapper.Length || environment.End != value.Length + 1 + @"\end{aligned}".Length) break;
++                var body = environment.Children.FirstOrDefault(c => c.Kind == SChildKind.Body)?.Seq ?? new SSeq();
++                if (body.Items.Any(i => i.Start < 0 || i.End > value.Length)) break;
++                if (environment.Children.Any(c => c.Kind != SChildKind.Body && c.End > 0 && c.Start < value.Length)) break;
++                return Checked(body);
++            }
++            catch (LatexConversionException) { }
++        }
++        return new Fragment { Error = alone };
++
++        Fragment Checked(SSeq sequence) => sequence.Items.Count == 0 && !allowEmpty
++            ? new Fragment { Error = alone ?? new LatexConversionException(LatexErrorKind.Empty, value.Length) }
++            : new Fragment { Sequence = sequence };
++    }
++
++    private static void Convert(string value, bool approximate, LatexMacros macros)
++    {
++        var input = new LatexInput(value, MathMode.Display);
++        if (approximate) OmmlConverter.ConvertApproximately(input, macros);
++        else OmmlConverter.Convert(input, macros);
++    }
++
++    private static SSeq? ReadBody(string body, int offset, MathMode mode, bool approximate, LatexMacros macros)
++    {
++        var calls = new List<LatexMacros.MacroCall>();
++        var approximations = approximate ? new List<Approximation>() : null;
++        var expanding = approximate ? macros.WithApproximations() : macros;
++        var (text, positions) = expanding.Expand(body, approximations, calls);
++        var recorder = new StructureRecorder();
++        try
++        {
++            new LatexParser(new LatexInput(text, mode), approximations) { Recorder = recorder }.Parse();
++        }
++        catch (LatexConversionException)
++        {
++            return null;
++        }
++        var builder = new Builder(text, positions, offset, body, calls, macros);
++        return builder.Sequence(recorder.Root.Children[0]);
++    }
++
++    internal static bool ContainsComment(string text, int start, int end)
++    {
++        for (var i = start; i < end; i++)
++        {
++            if (text[i] == '\\') { i = LatexLexer.ControlSequenceEnd(text, i, text.Length) - 1; continue; }
++            if (text[i] == '%') return true;
++        }
++        return false;
++    }
++
++    private sealed class Builder(string text, int[] positions, int offset, string body, List<LatexMacros.MacroCall> calls, LatexMacros macros)
++    {
++        private int Map(int index) => positions[index] + offset;
++        private int MapEnd(int end) => positions[end - 1] + 1 + offset;
++        private (int, int) MapRange(int start, int end) => end > start ? (Map(start), MapEnd(end)) : (Map(start), Map(start));
++
++        internal SSeq Sequence(StructureNode node)
++        {
++            var items = new List<SItem>();
++            Flatten(node, items);
++            return Finish(items, false);
++        }
++
++        private SSeq Finish(List<SItem> items, bool unbraced)
++        {
++            items = MergeDigits(items);
++            CollapseMacros(items);
++            return new SSeq { Items = items, Unbraced = unbraced };
++        }
++
++        private static bool Split(StructureKind kind) => kind is StructureKind.Script or StructureKind.Item or StructureKind.Layout;
++
++        // Adds the items a node stands for to a sequence.
++        private void Flatten(StructureNode node, List<SItem> items)
++        {
++            if (node.Kind is StructureKind.Sequence or StructureKind.Layout)
++            {
++                foreach (var child in node.Children) Flatten(child, items);
++                return;
++            }
++            var firstSplit = node.Children.FirstOrDefault(c => Split(c.Kind));
++            var ownEnd = firstSplit?.Start ?? node.End;
++            var own = Item(node.Start, ownEnd, node.Children.Where(c => !Split(c.Kind) && c.Start < ownEnd).ToList());
++            if (own is not null) items.Add(own);
++            foreach (var child in node.Children.Where(c => Split(c.Kind))) Flatten(child, items);
++        }
++
++        private SItem? Item(int start, int end, List<StructureNode> children)
++        {
++            end = TrimEnd(start, end);
++            var tokens = Tokens(start, end, children);
++            if (tokens.Count == 0 && children.Count == 0) return null;
++            var item = new SItem { XStart = start, XEnd = end, Start = Map(start), End = MapEnd(end) };
++            item.Debug = text.Substring(start, end - start);
++            item.Own = tokens.Select(t => (Map(t.Start), MapEnd(t.End), t.Text)).ToList();
++            for (var i = 0; i < children.Count; i++)
++            {
++                var child = children[i];
++                if (child.Kind is StructureKind.Sequence or StructureKind.Part)
++                {
++                    var bodyItems = new List<SItem>();
++                    var first = child;
++                    var last = child;
++                    for (; i < children.Count && children[i].Kind is StructureKind.Sequence or StructureKind.Part; i++)
++                    {
++                        Flatten(children[i], bodyItems);
++                        last = children[i];
++                    }
++                    i--;
++                    var seq = Finish(bodyItems, false);
++                    var (bodyStart, bodyEnd) = MapRange(first.Start, TrimEnd(first.Start, last.End));
++                    item.Children.Add(new SChild { Kind = SChildKind.Body, Start = bodyStart, End = bodyEnd, Seq = seq, Canon = "(" + seq.Canon + ")" });
++                }
++                else if (child.Kind == StructureKind.Argument)
++                {
++                    var trimmed = TrimEnd(child.Start, child.End);
++                    var braced = text[child.Start] == '{' && child.Children.Count == 1 && child.Children[0].Kind == StructureKind.Sequence;
++                    SSeq seq;
++                    if (braced) seq = Sequence(child.Children[0]);
++                    else
++                    {
++                        var argumentItems = new List<SItem>();
++                        Flatten(new StructureNodeView(child).AsItem(), argumentItems);
++                        seq = Finish(argumentItems, true);
++                    }
++                    item.Children.Add(new SChild { Kind = SChildKind.Argument, Start = MapRange(child.Start, trimmed).Item1, End = MapRange(child.Start, trimmed).Item2, Seq = seq, Canon = "{" + seq.Canon + "}" });
++                }
++                else if (child.Kind == StructureKind.OptionalArgument)
++                {
++                    var seq = Sequence(child.Children[0]);
++                    item.Children.Add(new SChild { Kind = SChildKind.OptionalArgument, Start = Map(child.Start), End = MapEnd(TrimEnd(child.Start, child.End)), Seq = seq, Canon = "[" + seq.Canon + "]" });
++                }
++                else if (child.Kind == StructureKind.Opaque)
++                {
++                    var trimmed = TrimEnd(child.Start, child.End);
++                    item.Children.Add(new SChild { Kind = SChildKind.Opaque, Start = Map(child.Start), End = MapEnd(trimmed), Canon = "\u0002" + text.Substring(child.Start, trimmed - child.Start) + "\u0002" });
++                }
++            }
++            var parts = new List<(int, string)>();
++            parts.AddRange(item.Own.Select(t => (t.Start, "T" + t.Text + "\u0001.")));
++            parts.AddRange(item.Children.Select(c => (c.Start, c.Canon)));
++            item.Canon = string.Concat(parts.OrderBy(p => p.Item1).Select(p => p.Item2));
++            item.Digit = item.Children.Count == 0 && tokens.Count == 1 && tokens[0].Text.Length == 1 && tokens[0].Text[0] is >= '0' and <= '9' or '.';
++            if (item.Digit) item.Canon = "N" + tokens[0].Text;
++            return item;
++        }
++
++        private List<(int Start, int End, string Text)> Tokens(int start, int end, List<StructureNode> children)
++        {
++            var result = new List<(int, int, string)>();
++            var i = start;
++            while (i < end)
++            {
++                var inside = children.FirstOrDefault(c => c.Start <= i && i < c.End);
++                if (inside is not null) { i = inside.End; continue; }
++                var next = LatexLexer.SkipTrivia(text, i, end);
++                if (next != i) { i = next; continue; }
++                var tokenEnd = text[i] == '\\' ? LatexLexer.ControlSequenceEnd(text, i, end)
++                    : char.IsHighSurrogate(text[i]) && i + 1 < end ? i + 2 : i + 1;
++                result.Add((i, tokenEnd, text.Substring(i, tokenEnd - i)));
++                i = tokenEnd;
++            }
++            return result;
++        }
++
++        private int TrimEnd(int start, int end)
++        {
++            var last = start;
++            var i = start;
++            while (i < end)
++            {
++                var next = LatexLexer.SkipTrivia(text, i, end);
++                if (next != i) { i = next; continue; }
++                i = text[i] == '\\' ? LatexLexer.ControlSequenceEnd(text, i, end) : i + 1;
++                last = i;
++            }
++            return last;
++        }
++
++        private static List<SItem> MergeDigits(List<SItem> items)
++        {
++            var result = new List<SItem>();
++            foreach (var item in items)
++            {
++                var previous = result.Count > 0 ? result[result.Count - 1] : null;
++                if (item.Digit && previous is { Digit: true })
++                {
++                    result[result.Count - 1] = new SItem
++                    {
++                        Start = previous.Start, End = item.End, XStart = previous.XStart, XEnd = item.XEnd,
++                        Canon = previous.Canon + item.Canon.Substring(1), Own = [.. previous.Own, .. item.Own], Digit = true,
++                        Debug = previous.Debug + item.Debug,
++                    };
++                }
++                else result.Add(item);
++            }
++            return result;
++        }
++
++        private void CollapseMacros(List<SItem> items)
++        {
++            foreach (var call in calls)
++            {
++                var regionStart = LatexLexer.SkipTrivia(text, call.OutputStart, call.OutputEnd);
++                var regionEnd = TrimEnd(regionStart, call.OutputEnd);
++                if (regionStart >= regionEnd) continue;
++                var touched = Enumerable.Range(0, items.Count).Where(i => items[i].XEnd > regionStart && items[i].XStart < regionEnd).ToList();
++                if (touched.Count == 0) continue;
++                var first = touched[0];
++                var last = touched[touched.Count - 1];
++                if (items[first].XStart == regionStart && items[last].XEnd == regionEnd)
++                {
++                    var macro = MacroItem(call);
++                    items.RemoveRange(first, last - first + 1);
++                    items.Insert(first, macro);
++                }
++                else
++                {
++                    foreach (var i in touched) items[i].Canon = "\u0003" + Guid.NewGuid();
++                }
++            }
++        }
++
++        private SItem MacroItem(LatexMacros.MacroCall call)
++        {
++            var item = new SItem { Start = call.Start + offset, End = call.End + offset, XStart = -1, XEnd = -1 };
++            item.Debug = body.Substring(call.Start, call.End - call.Start);
++            item.Own.Add((call.Start + offset, call.Start + offset + call.Name.Length, call.Name));
++            var canon = new StringBuilder("M" + call.Name + "\u0001.");
++            foreach (var (start, end, optional) in call.Arguments)
++            {
++                var written = body.Substring(start, end - start);
++                var braced = optional || (written.Length >= 2 && written[0] == '{' && AcceptsWhole(written));
++                var contentStart = braced ? start + 1 : start;
++                var content = braced ? written.Substring(1, written.Length - 2) : written;
++                var fragment = ReadFragment(content, macros, allowEmpty: true);
++                SSeq? seq = null;
++                string inner;
++                if (fragment.Sequence is { } read)
++                {
++                    seq = Shift(read, contentStart + offset);
++                    seq.Unbraced = !braced;
++                    inner = seq.Canon;
++                }
++                else inner = "\u0002" + content + "\u0002";
++                var childCanon = optional ? "[" + inner + "]" : "{" + inner + "}";
++                canon.Append(childCanon);
++                item.Children.Add(new SChild { Kind = optional ? SChildKind.OptionalArgument : SChildKind.Argument, Start = start + offset, End = end + offset, Seq = seq, Canon = childCanon });
++                if (braced)
++                {
++                    item.Own.Add((start + offset, start + offset + 1, written.Substring(0, 1)));
++                    item.Own.Add((end + offset - 1, end + offset, written.Substring(written.Length - 1)));
++                }
++            }
++            item.Canon = canon.ToString();
++            return item;
++        }
++
++        private static bool AcceptsWhole(string written)
++        {
++            var depth = 0;
++            for (var i = 0; i < written.Length; i++)
++            {
++                if (written[i] == '\\') { i++; continue; }
++                if (written[i] == '{') depth++;
++                if (written[i] == '}' && --depth == 0) return i == written.Length - 1;
++            }
++            return false;
++        }
++    }
++
++    private static SSeq Shift(SSeq sequence, int by)
++    {
++        foreach (var item in sequence.Items) ShiftItem(item, by);
++        return sequence;
++    }
++
++    private static void ShiftItem(SItem item, int by)
++    {
++        item.Start += by;
++        item.End += by;
++        item.Own = item.Own.Select(t => (t.Start + by, t.End + by, t.Text)).ToList();
++        foreach (var child in item.Children)
++        {
++            child.Start += by;
++            child.End += by;
++            if (child.Seq is not null) Shift(child.Seq, by);
++        }
++    }
++
++    // A required argument read as an item: its node with the kind Item.
++    private readonly struct StructureNodeView(StructureNode node)
++    {
++        internal StructureNode AsItem()
++        {
++            var item = new StructureNode(StructureKind.Item, node.Start) { End = node.End };
++            item.Children.AddRange(node.Children);
++            return item;
++        }
++    }
++}
++
++internal static class Safety
++{
++    // Whether the text after the edit reads into the same items outside the edited range.
++    // before: [start, stop) replaced; after: [start, newStop) holds the replacement.
++    internal static bool Same(SSeq before, SSeq after, int start, int stop, int newStop)
++        => new Comparer(start, stop, newStop).Sequence(before, after);
++
++    private sealed class Comparer(int start, int stop, int newStop)
++    {
++        private int Map(int position) => position <= start ? position : position + newStop - stop;
++
++        private enum Place { Pre, In, Post, Straddle }
++
++        private static Place Classify(int s, int e, int from, int to)
++            => e <= from ? Place.Pre : s >= to ? Place.Post : s >= from && e <= to ? Place.In : Place.Straddle;
++
++        internal bool Sequence(SSeq a, SSeq b)
++        {
++            var groupsA = a.Items.GroupBy(i => Classify(i.Start, i.End, start, stop)).ToDictionary(g => g.Key, g => g.ToList());
++            var groupsB = b.Items.GroupBy(i => Classify(i.Start, i.End, start, newStop)).ToDictionary(g => g.Key, g => g.ToList());
++            List<SItem> Of(Dictionary<Place, List<SItem>> groups, Place place) => groups.TryGetValue(place, out var list) ? list : [];
++            if (Of(groupsA, Place.In).Count == 0 && Of(groupsB, Place.In).Count > 0) return false;
++            foreach (var place in new[] { Place.Pre, Place.Post })
++            {
++                var x = Of(groupsA, place);
++                var y = Of(groupsB, place);
++                if (x.Count != y.Count) return false;
++                for (var i = 0; i < x.Count; i++)
++                    if (Map(x[i].Start) != y[i].Start || Map(x[i].End) != y[i].End || x[i].Canon != y[i].Canon) return false;
++            }
++            var sa = Of(groupsA, Place.Straddle);
++            var sb = Of(groupsB, Place.Straddle);
++            if (sa.Count != sb.Count) return false;
++            for (var i = 0; i < sa.Count; i++)
++                if (!Item(sa[i], sb[i])) return false;
++            return true;
++        }
++
++        private bool Item(SItem a, SItem b)
++        {
++            if (Map(a.Start) != b.Start || Map(a.End) != b.End) return false;
++            var tokensA = a.Own.Where(t => t.End <= start || t.Start >= stop).Select(t => (Map(t.Start), t.Text)).ToList();
++            if (a.Own.Any(t => t.Start < stop && t.End > start && !(t.Start >= start && t.End <= stop))) return false;
++            var tokensB = new List<(int, string)>();
++            foreach (var t in b.Own)
++            {
++                if (t.End <= start || t.Start >= newStop) tokensB.Add((t.Start, t.Text));
++                else if (!(t.Start >= start && t.End <= newStop)) return false;
++            }
++            if (!tokensA.SequenceEqual(tokensB)) return false;
++            if (a.Children.Count != b.Children.Count) return false;
++            for (var i = 0; i < a.Children.Count; i++)
++            {
++                var x = a.Children[i];
++                var y = b.Children[i];
++                if (x.Kind != y.Kind) return false;
++                if (x.Start >= start && x.End <= stop)
++                {
++                    if (!(y.Start >= start && y.End <= newStop)) return false;
++                    continue;
++                }
++                if (x.End <= start || x.Start >= stop)
++                {
++                    if (Map(x.Start) != y.Start || Map(x.End) != y.End || x.Canon != y.Canon) return false;
++                    continue;
++                }
++                if (x.Seq is null || y.Seq is null || !Sequence(x.Seq, y.Seq)) return false;
++            }
++            return true;
++        }
++    }
++}
