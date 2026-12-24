@@ -21,10 +21,11 @@ public sealed class EquationReading
         this.Logo = logo;
     }
 
-    internal EquationReading(LatexInput input, XElement paragraph)
+    internal EquationReading(LatexInput input, int offset, XElement paragraph)
     {
         this.Kind = EquationReadingKind.Equation;
         this.Input = input;
+        this.InputOffset = offset;
         this.Paragraph = paragraph;
     }
 
@@ -33,6 +34,7 @@ public sealed class EquationReading
     {
         this.Kind = approximation is null ? EquationReadingKind.Error : EquationReadingKind.Approximable;
         this.Input = input;
+        this.InputOffset = offset;
         this.Approximation = approximation;
         this.Error = error;
         this.ErrorSource = input?.Body ?? text;
@@ -43,6 +45,7 @@ public sealed class EquationReading
     public EquationReference? Reference { get; }
     public TexLogo? Logo { get; }
     public LatexInput? Input { get; }
+    internal int InputOffset { get; }
     public XElement? Paragraph { get; }
     public ApproximateConversion? Approximation { get; }
     public LatexConversionException? Error { get; }
@@ -64,7 +67,7 @@ public static class EquationSource
         var logo = TexLogo.TryRead(text);
         if (logo is not null) return new EquationReading(logo);
 
-        var normalised = text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
+        var normalised = LatexText.Normalize(text);
         var covers = coversWholeParagraphs();
         LatexInput input;
         int offset;
@@ -77,23 +80,10 @@ public static class EquationSource
             return new EquationReading(error, normalised);
         }
 
-        try
-        {
-            return new EquationReading(input, OmmlConverter.Convert(input, macros));
-        }
-        catch (LatexConversionException error)
-        {
-            if (error.Kind == LatexErrorKind.NestingLimit) return new EquationReading(error, text, input, offset);
-            try
-            {
-                var approximate = OmmlConverter.ConvertApproximately(input, macros);
-                return new EquationReading(error, text, input, offset, approximate.Approximations.Count == 0 ? null : approximate);
-            }
-            catch (LatexConversionException approximationError)
-            {
-                return new EquationReading(approximationError, text, input, offset);
-            }
-        }
+        var attempt = ConversionAttempt.Run(input, macros);
+        if (attempt.Strict is not null) return new EquationReading(input, offset, attempt.Strict);
+        var approximation = attempt.Approximate is { Approximations.Count: > 0 } ? attempt.Approximate : null;
+        return new EquationReading(attempt.ApproximateError ?? attempt.StrictError!, text, input, offset, approximation);
     }
 
     public static (int Line, int Column) LineAndColumn(string text, int position)

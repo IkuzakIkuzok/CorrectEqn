@@ -1,0 +1,4 @@
+- [Codex] Used separate private constructors for successful and failed conversion attempts to keep result construction explicit.
+- [Codex] Placed `InputOffset` beside `Input` and captured the recorded sequence in the fragment callback to preserve existing failure behavior.
+- [Codex] Used ordered JSON objects for reader comparisons to distinguish null values and preserve structured results.
+- [Claude] Checked that C9 detects a reader change: a Core with ReadText always recording strictly gives 315 differing cases.

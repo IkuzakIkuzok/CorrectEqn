@@ -444,7 +444,7 @@ means updating those paths and the scripts that call it.
 | `tools/probes/Test-FootnoteReferenceUndo.ps1` | Checks that one undo restores a label rename in footnotes, for references added three ways, fresh and reopened (`EnableTestAutomation` build; Word closed) |
 | `tools/probes/Probe-ReferenceRevisions.ps1` | Shows what renaming a label does to references and equations with tracked changes, and times finding them (`EnableTestAutomation` build; Word closed) |
 | `tools/probes/Watch-WordFocus.ps1` | Logs where Word's keyboard focus is while a CorrectEqn window opens and closes, in the running Word (`-Seconds`, `-Candidate`) |
-| `tools/compare/Compare-ConversionOutputs.ps1` | Converts every test input with two Core DLLs and lists the differences (`-Baseline`, `-Candidate`, `-InputList`) |
+| `tools/compare/Compare-ConversionOutputs.ps1` | Converts every test input with two Core DLLs and lists the differences (`-Baseline`, `-Candidate`, `-InputList`). `-Readers` also compares equation readings and structure searches |
 | `tools/compare/New-BracketInputs.ps1` | Writes random and deep bracket inputs for `Compare-ConversionOutputs.ps1 -InputList` |
 | `tools/compare/compare-doc-content.py` | Lists content of an old Markdown document that is missing from the documents it was split into |
 

@@ -20,8 +20,8 @@ internal static class StructureReader
         };
         if (failure is not null) return null;
 
-        var normalized = text.Replace('\r', '\n').Replace('\v', '\n').Replace('\t', ' ');
-        var input = LatexInputReader.Read(normalized, options.CoversWholeParagraphs, out var offset);
+        var input = reading.Input!;
+        var offset = reading.InputOffset;
         try
         {
             var body = Record(input, offset, options.Macros, reading.Kind == EquationReadingKind.Approximable);
@@ -59,26 +59,11 @@ internal static class StructureReader
     private static StructureSequence? TryRead(LatexInput input, int offset, LatexMacros macros, bool wrapped,
         out LatexConversionException? error)
     {
-        error = null;
-        try
-        {
-            OmmlConverter.Convert(input, macros);
-            return Record(input, offset, macros, false, wrapped);
-        }
-        catch (LatexConversionException strict)
-        {
-            error = strict;
-            if (strict.Kind == LatexErrorKind.NestingLimit) return null;
-        }
-        try
-        {
-            OmmlConverter.ConvertApproximately(input, macros);
-            return Record(input, offset, macros, true, wrapped);
-        }
-        catch (LatexConversionException)
-        {
-            return null;
-        }
+        StructureSequence? sequence = null;
+        var attempt = ConversionAttempt.Run(input, macros,
+            approximate => sequence = Record(input, offset, macros, approximate, wrapped));
+        error = attempt.StrictError;
+        return sequence;
     }
 
     private static StructureSequence? Record(LatexInput input, int offset, LatexMacros macros, bool approximate, bool wrapped = false)

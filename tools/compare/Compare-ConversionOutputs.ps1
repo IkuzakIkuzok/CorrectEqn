@@ -11,6 +11,10 @@ output of tools/compare/New-BracketInputs.ps1). Each input is converted in Displ
 mode, both with OmmlConverter.Convert (strict) and with OmmlConverter.ConvertApproximately, with no macros. A result
 is the OMML (unformatted), the approximation list (approximate conversion), or the error kind, position and detail.
 
+With -Readers, each input adds five cases. EquationSource.Read and structure-mode LatexFind.Find (looking for "x")
+each run with and without whole-paragraph coverage. LatexFind.Find also searches "x" for the input as a fragment
+without whole-paragraph coverage. These cases compare readings, errors and match spans.
+
 Each build runs in its own PowerShell process, because two assemblies with the same name cannot be loaded into one
 process. Most string literals are not LaTeX; they convert (or fail) the same way in both builds and are not reported.
 
@@ -33,10 +37,58 @@ param(
     # Internal: run as the worker process for one build.
     [string]$Worker,
     [string]$InputFile,
-    [string]$OutFile
+    [string]$OutFile,
+    [switch]$Readers
 )
 
 $ErrorActionPreference = 'Stop'
+
+$readerCases = if ($Readers) {
+    foreach ($covers in $false, $true) {
+        , @('EquationSource.Read', $covers)
+        , @('LatexFind.Find text', $covers)
+    }
+    , @('LatexFind.Find fragment', $false)
+}
+
+function Get-ReaderResult([string]$Latex, [string]$Reader, [bool]$Covers, $Macros) {
+    if ($Reader -eq 'EquationSource.Read') {
+        $reading = [CorrectEqn.Core.EquationSource]::Read($Latex, { $Covers }, $Macros)
+        $format = [System.Xml.Linq.SaveOptions]::DisableFormatting
+        $result = [ordered]@{
+            Kind = $reading.Kind
+            Body = $reading.Input.Body
+            Mode = $reading.Input.Mode
+            Paragraph = $null
+            ApproximateParagraph = $null
+            Approximations = $reading.Approximation.Approximations
+            ErrorKind = $reading.Error.Kind
+            Position = $reading.Error.Position
+            Detail = $reading.Error.Detail
+            ErrorSource = $reading.ErrorSource
+            ErrorPosition = $reading.ErrorPosition
+        }
+        if ($null -ne $reading.Paragraph) { $result.Paragraph = $reading.Paragraph.ToString($format) }
+        if ($null -ne $reading.Approximation) { $result.ApproximateParagraph = $reading.Approximation.Paragraph.ToString($format) }
+    }
+    else {
+        $options = [CorrectEqn.Core.Editor.LatexFindOptions]::new('Structure', $false, $Covers, $Macros)
+        $found = if ($Reader -eq 'LatexFind.Find text') {
+            [CorrectEqn.Core.Editor.LatexFind]::Find($Latex, 'x', $options)
+        }
+        else {
+            [CorrectEqn.Core.Editor.LatexFind]::Find('x', $Latex, $options)
+        }
+        $result = [ordered]@{
+            Failure = $found.Failure
+            FailurePosition = $found.FailurePosition
+            ErrorKind = $found.Error.Kind
+            Position = $found.Error.Position
+            Matches = $found.Matches
+        }
+    }
+    ConvertTo-Json -InputObject $result -Depth 4 -Compress
+}
 
 function Convert-Inputs([string]$Dll, [string]$InputPath, [string]$OutPath) {
     Add-Type -AssemblyName System.Xml.Linq
@@ -67,6 +119,9 @@ function Convert-Inputs([string]$Dll, [string]$InputPath, [string]$OutPath) {
                 }
                 $result
             }
+        }
+        foreach ($readerCase in $readerCases) {
+            Get-ReaderResult $latex $readerCase[0] $readerCase[1] $macros::Empty
         }
     }
     ConvertTo-Json -InputObject @($results) -Compress | Set-Content -LiteralPath $OutPath -Encoding UTF8
@@ -108,16 +163,22 @@ $inputPath = Join-Path $WorkDir 'inputs.json'
 ConvertTo-Json -InputObject @($inputs) -Compress | Set-Content -LiteralPath $inputPath -Encoding UTF8
 $builds = @{ baseline = (Resolve-Path $Baseline).Path; candidate = (Resolve-Path $Candidate).Path }
 $outputs = @{}
+$workerOptions = @(if ($Readers) { '-Readers' })
 foreach ($name in 'baseline', 'candidate') {
     $outPath = Join-Path $WorkDir "$name.json"
     & powershell -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -Baseline x -Candidate x `
-        -Worker $builds[$name] -InputFile $inputPath -OutFile $outPath
+        -Worker $builds[$name] -InputFile $inputPath -OutFile $outPath @workerOptions
     if ($LASTEXITCODE -ne 0) { throw "The $name worker failed." }
     # Windows PowerShell's ConvertFrom-Json returns a JSON array as one object; do not wrap it in @().
     $outputs[$name] = Get-Content -LiteralPath $outPath -Raw -Encoding UTF8 | ConvertFrom-Json
 }
 
-$cases = foreach ($latex in $inputs) { foreach ($mode in 'Display', 'Inline') { foreach ($kind in 'strict', 'approximate') { , @($latex, $mode, $kind) } } }
+$cases = foreach ($latex in $inputs) {
+    foreach ($mode in 'Display', 'Inline') {
+        foreach ($kind in 'strict', 'approximate') { , @($latex, $mode, $kind) }
+    }
+    foreach ($readerCase in $readerCases) { , @($latex, $readerCase[0], "covers=$($readerCase[1])") }
+}
 foreach ($name in 'baseline', 'candidate') {
     if ($outputs[$name].Count -ne $cases.Count) { throw "The $name worker returned $($outputs[$name].Count) results for $($cases.Count) cases." }
 }
