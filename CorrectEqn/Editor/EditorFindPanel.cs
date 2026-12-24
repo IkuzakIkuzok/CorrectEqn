@@ -289,6 +289,13 @@ internal sealed class EditorFindPanel : UserControl
     {
         internal bool Composing { get; private set; }
 
+        // Windows dialogs select an edit field's text when Tab moves into it.
+        protected override void Select(bool directed, bool forward)
+        {
+            base.Select(directed, forward);
+            if (directed) SelectAll();
+        }
+
         protected override void WndProc(ref Message m)
         {
             const int WM_IME_STARTCOMPOSITION = 0x010D;

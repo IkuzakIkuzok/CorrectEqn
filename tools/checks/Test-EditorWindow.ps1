@@ -162,6 +162,12 @@ public sealed class EditorWindowCheck
     private TextBox FindBox { get { return Field("Find what"); } }
     private TextBox ReplaceBox { get { return Field("Replace with"); } }
 
+    private static void SelectField(TextBox field, bool directed, bool forward)
+    {
+        var select = typeof(Control).GetMethod("Select", Instance, null, new[] { typeof(bool), typeof(bool) }, null);
+        select.Invoke(field, new object[] { directed, forward });
+    }
+
     private static void Expect(bool condition, string detail)
     {
         if (!condition) throw new InvalidOperationException(detail);
@@ -523,6 +529,35 @@ public sealed class EditorWindowCheck
             ExpectStatus(RestoredNotice);
             SetAndWait("x^", MissingArgument);
         }, initialText: "x_i  + y", restored: true);
+
+        Check("W32", () =>
+        {
+            Press(TextFind);
+            var field = ReplaceBox;
+            field.Text = "replacement";
+            field.Select(3, 0);
+            SelectField(field, true, true);
+            Expect(Panel.ActiveControl == field, "Expected the replace field to be active");
+            Expect(field.SelectionStart == 0 && field.SelectionLength == 11, "Tab should select the entire replacement");
+        });
+        Check("W33", () =>
+        {
+            Press(TextFind);
+            var field = ReplaceBox;
+            field.Text = "replacement";
+            field.Select(3, 0);
+            SelectField(field, false, false);
+            Expect(field.SelectionStart == 3 && field.SelectionLength == 0, "Undirected selection should preserve the caret");
+        });
+        Check("W34", () =>
+        {
+            Press(TextFind);
+            var field = FindBox;
+            field.Text = "find text";
+            field.Select(2, 0);
+            SelectField(field, true, false);
+            Expect(field.SelectionStart == 0 && field.SelectionLength == 9, "Shift+Tab should select the entire find text");
+        });
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);
         return failed == 0 ? 0 : 1;

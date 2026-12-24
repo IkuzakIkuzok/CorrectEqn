@@ -1,0 +1,1 @@
+- [Codex] Used the spec’s suggested one-line comment explaining Windows dialog behavior.
