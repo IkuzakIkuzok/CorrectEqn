@@ -12,6 +12,10 @@ namespace CorrectEqn.Core.Editor;
 /// <summary>Names the editor offers while typing.</summary>
 public sealed class LatexVocabulary
 {
+    private static readonly object cacheLock = new();
+    private static IReadOnlyList<string>? candidates;
+    private static (LatexMacros Macros, LatexVocabulary Vocabulary)? last;
+
     private LatexVocabulary(List<string> commands, List<string> environments)
     {
         this.Commands = commands.AsReadOnly();
@@ -21,19 +25,55 @@ public sealed class LatexVocabulary
     public IReadOnlyList<string> Commands { get; }
     public IReadOnlyList<string> Environments { get; }
 
+    internal static IReadOnlyList<string> Candidates
+    {
+        get
+        {
+            lock (cacheLock) return candidates ??= GatherCandidates();
+        }
+    }
+
+    /// <summary>
+    /// Builds the completion vocabulary. Calls with equivalent macro definitions
+    /// (<see cref="LatexMacros.DefinesSameAs"/>) may return the same instance.
+    /// </summary>
     public static LatexVocabulary Build(LatexMacros macros)
     {
         ArgumentNullException.ThrowIfNull(macros);
-        var candidates = new SortedSet<string>(StringComparer.Ordinal);
-        foreach (var value in SymbolNames().Concat(StringLiterals()).Concat(macros.Names))
+        lock (cacheLock)
+        {
+            if (last is { } cached && (ReferenceEquals(macros, cached.Macros) || macros.DefinesSameAs(cached.Macros)))
+                return cached.Vocabulary;
+
+            var result = Create(macros);
+            last = (macros, result);
+            return result;
+        }
+    }
+
+    private static IReadOnlyList<string> GatherCandidates()
+    {
+        var names = FilterNames(SymbolNames().Concat(StringLiterals()));
+        return new SortedSet<string>(names, StringComparer.Ordinal).ToList().AsReadOnly();
+    }
+
+    private static IEnumerable<string> FilterNames(IEnumerable<string> values)
+    {
+        foreach (var value in values)
         {
             var name = value.StartsWith(@"\", StringComparison.Ordinal) ? value.Substring(1) : value;
-            if (Regex.IsMatch(name, @"^[A-Za-z]+\*?\z")) candidates.Add(name);
+            if (Regex.IsMatch(name, @"^[A-Za-z]+\*?\z")) yield return name;
         }
+    }
 
+    private static LatexVocabulary Create(LatexMacros macros)
+    {
+        IEnumerable<string> names = Candidates;
+        if (!ReferenceEquals(macros, LatexMacros.Empty))
+            names = new SortedSet<string>(names.Concat(FilterNames(macros.Names)), StringComparer.Ordinal);
         var commands = new List<string>();
         var environments = new List<string>();
-        foreach (var name in candidates)
+        foreach (var name in names)
         {
             if (!name.EndsWith("*", StringComparison.Ordinal)
                 && LatexSuggestions.IsKnown(name, LatexErrorKind.UnsupportedCommand, macros, strict: true))

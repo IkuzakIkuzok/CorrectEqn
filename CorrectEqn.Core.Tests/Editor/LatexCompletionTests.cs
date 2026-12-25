@@ -79,6 +79,49 @@ public sealed class LatexCompletionTests
         Assert.DoesNotContain("myop", vocabulary.Commands);
     }
 
+    [Fact] // K1
+    public void ReusesVocabularyForEmptyMacros()
+    {
+        var first = LatexVocabulary.Build(LatexMacros.Empty);
+        Assert.Same(first, LatexVocabulary.Build(LatexMacros.Empty));
+    }
+
+    [Fact] // K2
+    public void ReusesVocabularyForEquivalentMacroDefinitions()
+    {
+        const string definition = @"\newcommand\myop{x}";
+        var macros = LatexMacros.Parse(definition);
+        var first = LatexVocabulary.Build(macros);
+        var reparsed = LatexMacros.Parse(definition);
+        Assert.NotSame(macros, reparsed);
+        Assert.True(reparsed.DefinesSameAs(macros));
+
+        var second = LatexVocabulary.Build(reparsed);
+        Assert.Same(first, second);
+        Assert.Contains("myop", second.Commands);
+    }
+
+    [Fact] // K3
+    public void KeepsOnlyTheLastVocabulary()
+    {
+        var first = LatexVocabulary.Build(LatexMacros.Empty);
+        var custom = LatexVocabulary.Build(LatexMacros.Parse(@"\newcommand\myop{x}"));
+        var rebuilt = LatexVocabulary.Build(LatexMacros.Empty);
+
+        Assert.NotSame(first, rebuilt);
+        Assert.Equal(first.Commands, rebuilt.Commands);
+        Assert.Equal(first.Environments, rebuilt.Environments);
+        Assert.Contains("myop", custom.Commands);
+        Assert.DoesNotContain("myop", rebuilt.Commands);
+    }
+
+    [Fact] // K4
+    public void ReusesCoreCandidates()
+    {
+        var first = LatexVocabulary.Candidates;
+        Assert.Same(first, LatexVocabulary.Candidates);
+    }
+
     [Theory] // C1, C7
     [InlineData(@"\al", 1)]
     [InlineData(@"\text{\al", 7)]

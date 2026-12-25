@@ -1,0 +1,4 @@
+- [Codex] Used a shared lock and lazy `??=` assignment for candidates (guarantees single initialization and retries after failure).
+- [Codex] Used a nullable named tuple for the last cache entry (consistent with `LatexSuggestions`).
+- [Codex] Exposed candidates through an internal read-only property for K4 (uses existing `InternalsVisibleTo`).
+- [Codex] Reused the sorted candidates directly for empty macros (avoids unnecessary sorting).
