@@ -14,7 +14,7 @@ suggests close names). While typing, a list of the names that start with what ha
 
 The list must not be a second list of names kept by hand next to the parser (the person asked for this in
 20261225-command-suggestions). Prototype, 2026-12-25 (main 9c5f9fd): the names in Core's symbol tables plus the
-string literals in Core's own code, each kept only when the converter accepts it, give 608 commands and 18
+string literals in Core's own code, each kept only when the converter accepts it, give 600 commands and 18
 environments in 279 ms, and include every command of `docs/LATEX-REFERENCE.md` the converter accepts strictly. A
 prototype window with the real `LatexTextBox` and a list overlaid in the window was tried by the person (keyboard,
 mouse, IME, bottom edge): all as expected.
@@ -90,9 +90,11 @@ Arguments are checked as in `BraceCompletion.Apply` (`ArgumentNullException`, `A
   - it throws any other exception: the probe rejects (an unexpected failure never adds a name).
   The name is kept when at least one probe accepts. The probe logic is shared with `LatexSuggestions` (one place, a
   strict / approximate switch), not copied.
-- Prototype values (empty macros, main 9c5f9fd): 867 candidates, 608 commands, 18 environments
-  `align align* aligned array bmatrix Bmatrix cases equation equation* gather gather* gathered matrix pmatrix
-  smallmatrix split vmatrix Vmatrix`. Names that only convert approximately (`\shortmid`, `\hline`, `\texttt`, …) and
+- Prototype values (empty macros, main 9c5f9fd; corrected 2026-12-25 after implementation found that the first
+  prototype had not applied the letters-only rule to the symbol table keys): 867 candidates, 600 commands (letters
+  only; the symbol commands `\|` `\{` `\}` `\#` `\%` `\&` `\_` `\$` are not candidates), 18 environments in ordinal
+  order `Bmatrix Vmatrix align align* aligned array bmatrix cases equation equation* gather gather* gathered matrix
+  pmatrix smallmatrix split vmatrix`. Names that only convert approximately (`\shortmid`, `\hline`, `\texttt`, …) and
   names that are not math commands (`\ref`, `\newcommand`, …) are not offered.
 - The editor builds the vocabulary once per editor window, on a background task started when the window opens, with
   the window's macros. Until it is ready no list is shown. A failure is logged (`DebugLog.Exception`) and the editor
@@ -198,7 +200,7 @@ Core (xUnit). `V` is `LatexVocabulary.Build(LatexMacros.Empty)`.
 
 | ID | Condition / input | Expected result | Requirement | Verification |
 |----|-------------------|-----------------|-------------|--------------|
-| V1 | `V` | 608 commands; the 18 environments of 3.2, in that ordinal order | R1 | Automated |
+| V1 | `V` | 600 commands; the 18 environments of 3.2, in that ordinal order | R1 | Automated |
 | V2 | every `\name` in `docs/LATEX-REFERENCE.md` that the strict probe accepts | is in `V.Commands` (read from the file at test time; fails when a new name is reachable only through a source the vocabulary does not read) | R1 | Automated |
 | V3 | `shortmid`, `hline`, `texttt`, `ref`, `newcommand` | not in `V.Commands` | R1 | Automated |
 | V4 | `Build(LatexMacros.Parse(@"\newcommand\myop{x}"))` | `myop` in `Commands`; not in `V.Commands` | R1 | Automated |
