@@ -240,7 +240,7 @@ click 「はい」; close Word without saving.
 
 | ID | Steps (after the common start) | Expected result | Requirement | Verification |
 |----|-------------------|-----------------|-------------|--------------|
-| M1 | Type `\al`. Press Down. Press Tab. Type `+\be`. Press Enter. | After `\al` a list under the text shows `aleph`, `alpha` with `aleph` highlighted; after Down `alpha` is highlighted; after Tab the text reads `\alpha` and the list is gone. After `+\be` a list starting with `begin` is shown; after Enter the text reads `\alpha+\begin` with no line break. | R2, R3, R4 | Manual |
+| M1 | Type `\al`. Press Down. Press Tab. Type `+\beg`. Press Enter. | After `\al` a list under the text shows `aleph`, `alpha` with `aleph` highlighted; after Down `alpha` is highlighted; after Tab the text reads `\alpha` and the list is gone. After `+\beg` a list with only `begin` is shown; after Enter the text reads `\alpha+\begin` with no line break. | R2, R3, R4 | Manual |
 | M2 | Type `\begin{ma`. Press Tab. Press Ctrl+Z. | After Tab the text reads `\begin{matrix}\end{matrix}` with the caret between `}` and `\end`; after Ctrl+Z it reads `\begin{ma}` (the `}` added when `{` was typed). | R4 | Manual |
 | M3 | Type `\al`. Click `alpha` in the list. Type `x`. | After the click the list is gone and the text reads `\alpha`; after typing, the text reads `\alphax` (the caret stayed in the text box). | R2, R3 | Manual |
 | M4 | Set the input mode to 「あ」 (any way). Type `\a` and then `い` without confirming (the IME shows its underlined composition). | While the composition is shown, no completion list is visible. | R2, R5 | Manual |
