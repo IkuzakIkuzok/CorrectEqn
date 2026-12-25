@@ -38,14 +38,14 @@ internal static class LatexSuggestions
 
     private static IReadOnlyList<string> Find(string name, LatexErrorKind kind, LatexMacros macros)
     {
-        if (IsKnown(name, kind, macros)) return [];
+        if (IsKnown(name, kind, macros, strict: false)) return [];
         var command = kind == LatexErrorKind.UnsupportedCommand;
         return Variants(name, command)
             .Where(candidate => command || Regex.IsMatch(candidate.Name, @"^[A-Za-z]+\*?\z"))
             .Distinct()
             .OrderBy(candidate => candidate.Edit)
             .ThenBy(candidate => candidate.Name, StringComparer.Ordinal)
-            .Where(candidate => IsKnown(candidate.Name, kind, macros))
+            .Where(candidate => IsKnown(candidate.Name, kind, macros, strict: false))
             .Take(3)
             .Select(candidate => command ? @"\" + candidate.Name : candidate.Name)
             .ToList().AsReadOnly();
@@ -77,32 +77,31 @@ internal static class LatexSuggestions
         }
     }
 
-    private static bool IsKnown(string name, LatexErrorKind kind, LatexMacros macros)
+    internal static bool IsKnown(string name, LatexErrorKind kind, LatexMacros macros, bool strict)
     {
         var command = kind == LatexErrorKind.UnsupportedCommand;
         var detail = command ? @"\" + name : name;
         var body = command ? detail + "{a}{b}" : @"\begin{" + name + @"}a\end{" + name + "}";
-        try
-        {
-            return Probe(body, MathMode.Inline) || Probe(body, MathMode.Display)
-                || (command && Probe(@"\begin{array}{c}" + body + @"\end{array}", MathMode.Inline));
-        }
-        catch (Exception)
-        {
-            // An unexpected probe failure must not mask the original conversion error.
-            return false;
-        }
+        return Probe(body, MathMode.Inline) || Probe(body, MathMode.Display)
+            || (command && Probe(@"\begin{array}{c}" + body + @"\end{array}", MathMode.Inline));
 
         bool Probe(string text, MathMode mode)
         {
             try
             {
-                OmmlConverter.ConvertApproximately(new LatexInput(text, mode), macros);
+                var input = new LatexInput(text, mode);
+                if (strict) OmmlConverter.Convert(input, macros);
+                else OmmlConverter.ConvertApproximately(input, macros);
                 return true;
             }
             catch (LatexConversionException error)
             {
                 return error.Kind != kind || error.Detail != detail;
+            }
+            catch (Exception)
+            {
+                // An unexpected failure is not evidence that this probe knows the name.
+                return false;
             }
         }
     }

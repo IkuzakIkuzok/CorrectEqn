@@ -1,0 +1,6 @@
+- [Codex] Shared `LatexSuggestions.IsKnown` with a strict-mode parameter (preserves existing approximate suggestions).
+- [Codex] Decoded IL instruction boundaries using `System.Reflection.Emit.OpCodes` (avoids interpreting operand bytes as string instructions).
+- [Codex] Used ordinal ordering, placing `Bmatrix` and `Vmatrix` first (as required by §3.1).
+- [Codex] Used a shared strict/approximate converter probe and an instruction-aware IL scanner to gather vocabulary.
+- [Codex] Used the native list box’s system colours.
+- [Codex] Awaited vocabulary availability through the hidden window’s message loop and observed the list’s native visibility flag.

@@ -31,6 +31,8 @@ public sealed class LatexMacros
 
     public static LatexMacros Empty { get; } = new(new Dictionary<string, Definition>(StringComparer.Ordinal));
 
+    internal IEnumerable<string> Names => this.definitions.Keys;
+
     /// <summary>Compares the definitions by name and token text, independent of declaration order and source positions.</summary>
     public bool DefinesSameAs(LatexMacros other)
     {

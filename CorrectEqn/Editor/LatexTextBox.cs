@@ -13,6 +13,7 @@ namespace CorrectEqn.Editor;
 internal sealed class LatexTextBox : RichTextBox
 {
     private const int EM_GETIMECOMPMODE = 0x047A;
+    private const int WM_IME_STARTCOMPOSITION = 0x010D;
     private const int EM_SETOPTIONS = 0x0400 + 77;
     private const int ECOOP_AND = 3;
     private const int ECO_AUTOWORDSELECTION = 1;
@@ -69,6 +70,7 @@ internal sealed class LatexTextBox : RichTextBox
     private readonly EditorHighlighter highlighter;
 
     internal bool IsComposing => this.composition.IsComposing;
+    internal EditorCompletionList? Completion { get; set; }
     internal Action<IDataObject> SetClipboard { get; set; } = data => Clipboard.SetDataObject(data, true);
 
     // Word uses TSF, which does not send the WM_IME composition messages.
@@ -137,6 +139,7 @@ internal sealed class LatexTextBox : RichTextBox
         this.composition.Enter(m.Msg);
         try
         {
+            if (m.Msg == WM_IME_STARTCOMPOSITION) this.Completion?.Dismiss();
             base.WndProc(ref m);
             this.composition.Handled(m.Msg);
         }
@@ -148,6 +151,7 @@ internal sealed class LatexTextBox : RichTextBox
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
+        if (this.Completion?.HandleKey(keyData) == true) return true;
         // A cancelled menu would leave F10 to put the window into its menu mode.
         if ((keyData is (Keys.Shift | Keys.F10) or Keys.Apps) && this.IsComposing) return true;
         switch (keyData)
@@ -236,7 +240,7 @@ internal sealed class LatexTextBox : RichTextBox
         e.Handled = TryApplyEdit(BraceCompletion.Apply(this.Text, this.SelectionStart, this.SelectionLength, e.KeyChar));
     }
 
-    private bool TryApplyEdit(BraceEdit? edit)
+    internal bool TryApplyEdit(BraceEdit? edit)
     {
         if (this.ReadOnly || edit is null) return false;
         if (this.MaxLength > 0 && this.TextLength - edit.ReplaceLength + edit.Replacement.Length > this.MaxLength) return false;

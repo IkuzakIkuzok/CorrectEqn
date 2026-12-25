@@ -1,4 +1,4 @@
-﻿<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <!--
     This section defines project-level properties.
@@ -221,6 +221,9 @@
     <Compile Include="Diagnostics\DebugLog.cs" />
     <Compile Include="Commands\UpdateCommand.cs" />
     <Compile Include="Commands\LatexEditorCommand.cs" />
+    <Compile Include="Editor\EditorCompletionList.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Editor\EditorFindPanel.cs">
       <SubType>UserControl</SubType>
     </Compile>

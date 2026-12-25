@@ -1,6 +1,7 @@
 #nullable enable
 using CorrectEqn.Conversion;
 using CorrectEqn.Core;
+using CorrectEqn.Core.Editor;
 using CorrectEqn.Diagnostics;
 using CorrectEqn.UI;
 using System;
@@ -50,6 +51,11 @@ internal sealed class EditorWindow : Form
         this.Padding = new Padding(8);
 
         this.input = new LatexTextBox(appearance) { Dock = DockStyle.Fill, TabIndex = 0 };
+        var completion = new EditorCompletionList(this.input);
+        this.input.Completion = completion;
+        this.Controls.Add(completion);
+        Resize += (_, _) => completion.Dismiss();
+        Load += (_, _) => StartVocabulary(completion);
         this.findPanel = new EditorFindPanel(this.input, appearance, conditions, this.Font) { Dock = DockStyle.Top, TabIndex = 1 };
         this.status = new Label
         {
@@ -118,6 +124,22 @@ internal sealed class EditorWindow : Form
         this.status.Text = "";
     }
 
+    private void StartVocabulary(EditorCompletionList completion)
+    {
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                var vocabulary = LatexVocabulary.Build(this.conditions.Macros);
+                PostToWindow(() => completion.SetVocabulary(vocabulary));
+            }
+            catch (Exception exception)
+            {
+                DebugLog.Exception(exception);
+            }
+        });
+    }
+
     private void ScheduleCheck()
     {
         if (this.closed) return;
@@ -160,21 +182,28 @@ internal sealed class EditorWindow : Form
             {
                 failure = exception;
             }
-            if (this.closed) return;
-            try
-            {
-                BeginInvoke(new Action(() => FinishCheck(version, text, reading, failure)));
-            }
-            catch (InvalidOperationException) when (this.closed)
-            {
-                // The window closed between the flag check and BeginInvoke.
-            }
+            PostToWindow(() => FinishCheck(version, text, reading, failure));
         });
+    }
+
+    private void PostToWindow(Action action)
+    {
+        if (this.closed) return;
+        try
+        {
+            BeginInvoke(new Action(() =>
+            {
+                if (!this.closed) action();
+            }));
+        }
+        catch (InvalidOperationException) when (this.closed)
+        {
+            // The window closed between the flag check and BeginInvoke.
+        }
     }
 
     private void FinishCheck(int version, string text, EquationReading? reading, Exception? failure)
     {
-        if (this.closed) return;
         this.checking = false;
         if (failure is not null) DebugLog.Exception(failure);
         if (version != this.revision)

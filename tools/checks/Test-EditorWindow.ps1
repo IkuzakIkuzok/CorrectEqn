@@ -15,8 +15,10 @@ using CorrectEqn.Core.Editor;
 using CorrectEqn.Core.Latex;
 using System;
 using System.Diagnostics;
+using System.Drawing;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -46,7 +48,8 @@ public sealed class EditorWindowCheck
         processCmdKey = windowType.GetMethod("ProcessCmdKey", Instance);
     }
 
-    private void Check(string id, Action test, EditorAppearanceSettings settings = null, string initialText = null, bool restored = false)
+    private void Check(string id, Action test, EditorAppearanceSettings settings = null, string initialText = null,
+        bool restored = false, LatexMacros macros = null)
     {
         Exception error = null;
         ThreadExceptionEventHandler capture = (sender, e) => error = e.Exception;
@@ -54,7 +57,7 @@ public sealed class EditorWindowCheck
         try
         {
             var appearance = fromSettings.Invoke(null, new object[] { settings ?? EditorAppearanceSettings.Empty });
-            var conditions = Activator.CreateInstance(conditionsType, Instance, null, new object[] { false, LatexMacros.Empty }, null);
+            var conditions = Activator.CreateInstance(conditionsType, Instance, null, new object[] { false, macros ?? LatexMacros.Empty }, null);
             var arguments = initialText == null ? new object[] { null, appearance, conditions, null }
                 : new object[] { null, appearance, conditions, initialText, restored };
             window = (Form)Activator.CreateInstance(windowType, Instance, null, arguments, null);
@@ -238,6 +241,62 @@ public sealed class EditorWindowCheck
         Press(Keys.Escape, FindBox);
         input.Select(0, 2);
         Press(TextFind);
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetWindowLong(IntPtr window, int index);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
+
+    private ListBox List { get { return window.Controls.OfType<ListBox>().Single(); } }
+
+    private bool ListShown
+    {
+        get
+        {
+            // Control.Visible is false for every child of a hidden form. Check the child's own WS_VISIBLE.
+            const int GWL_STYLE = -16, WS_VISIBLE = 0x10000000;
+            return List.IsHandleCreated && (GetWindowLong(List.Handle, GWL_STYLE) & WS_VISIBLE) != 0;
+        }
+    }
+
+    private void CheckCompletion(string id, Action test, LatexMacros macros = null)
+    {
+        Check(id, () =>
+        {
+            // Raise Load without showing the window. Wait for the worker's result on the UI thread.
+            typeof(Form).GetMethod("OnLoad", Instance).Invoke(window, new object[] { EventArgs.Empty });
+            Start(@"\al", 3);
+            var watch = Stopwatch.StartNew();
+            while (!ListShown && watch.ElapsedMilliseconds < 10000)
+            {
+                Application.DoEvents();
+                Thread.Sleep(10);
+            }
+            Expect(ListShown, "Timed out waiting for completion");
+            Start("", 0);
+            Expect(!ListShown, "List still shown after clearing input");
+            test();
+        }, macros: macros);
+    }
+
+    private void StartCommand()
+    {
+        Start(@"\al", 3);
+        Expect(ListShown, "List hidden");
+        Expect(List.Items.Cast<string>().SequenceEqual(new[] { "aleph", "alpha" }), "Unexpected commands");
+        Expect(List.SelectedIndex == 0, "Expected aleph selected");
+        Expect(!List.TabStop && List.Font.Equals(input.Font), "List tab stop or font");
+        ExpectFocus(input);
+    }
+
+    private void ExpectInsideInput()
+    {
+        Expect(ListShown, "List hidden");
+        var client = input.RectangleToScreen(input.ClientRectangle);
+        var bounds = window.RectangleToScreen(List.Bounds);
+        Expect(client.Contains(bounds), "List " + bounds + " outside " + client);
     }
 
     public int Run()
@@ -612,6 +671,130 @@ public sealed class EditorWindowCheck
             ExpectMode(true);
             Expect(FindBox.Text == "y", "Find text: " + FindBox.Text);
             ExpectFocus(ReplaceBox);
+        });
+
+        CheckCompletion("W41", StartCommand);
+        CheckCompletion("W42", () =>
+        {
+            StartCommand();
+            Press(Keys.Down);
+            Expect(List.SelectedIndex == 1, "Expected alpha selected");
+            Press(Keys.Tab);
+            Expect(input.Text == @"\alpha", input.Text);
+            ExpectSelection("Tab", 6, 0);
+            Expect(!ListShown, "List still shown after Tab");
+            input.Undo();
+            Expect(input.Text == @"\al", "Undo: " + input.Text);
+        });
+        CheckCompletion("W43", () =>
+        {
+            StartCommand();
+            Press(Keys.Enter);
+            Expect(input.Text == @"\aleph", input.Text);
+            ExpectSelection("Enter", 6, 0);
+        });
+        CheckCompletion("W44", () =>
+        {
+            StartCommand();
+            Press(Keys.Escape);
+            Expect(!ListShown, "List still shown after Esc");
+            Expect(window.DialogResult == DialogResult.None && !window.IsDisposed, "Editor closed");
+            Expect(input.Text == @"\al", input.Text);
+        });
+        CheckCompletion("W45", () =>
+        {
+            Start(@"\begin{ma}", 9);
+            Expect(ListShown, "Environment list hidden");
+            Press(Keys.Tab);
+            Expect(input.Text == @"\begin{matrix}\end{matrix}", input.Text);
+            ExpectSelection("Tab", 14, 0);
+            input.Undo();
+            Expect(input.Text == @"\begin{ma}", "Undo: " + input.Text);
+        });
+        CheckCompletion("W46", () =>
+        {
+            Start(@"\sin", 4);
+            Expect(!ListShown, "List shown for a complete command");
+            Press(Keys.Enter);
+            Expect(input.Text == @"\sin" + "\n", input.Text);
+            Expect(!ListShown, "List shown after Enter");
+        });
+        CheckCompletion("W47", () =>
+        {
+            StartCommand();
+            Press(TextFind);
+            ExpectFocus(FindBox);
+            Expect(!ListShown, "List still shown in find panel");
+        });
+        CheckCompletion("W48", () =>
+        {
+            Start(@"  \al", 5);
+            Expect(ListShown, "List hidden before Shift+Tab");
+            Press(Keys.Shift | Keys.Tab);
+            Expect(input.Text == @"\al", input.Text);
+            ExpectSelection("Shift+Tab", 3, 0);
+            Expect(ListShown && (string)List.SelectedItem == "aleph", "List hidden after Shift+Tab");
+        });
+        CheckCompletion("W49", () =>
+        {
+            input.Dock = DockStyle.None;
+            input.ClientSize = new Size(input.ClientSize.Width, 4 * input.Font.Height);
+            Start(@"\a", 2);
+            ExpectInsideInput();
+            Expect(List.Items.Count > 8, "Expected more than eight commands");
+            var rows = List.ClientSize.Height / List.ItemHeight;
+            Expect(rows > 0 && rows < 8 && List.ClientSize.Height % List.ItemHeight == 0, "Visible rows: " + rows);
+        });
+        var longName = "zz" + new string('q', 78);
+        CheckCompletion("W50", () =>
+        {
+            input.Dock = DockStyle.None;
+            input.ClientSize = new Size(200, input.ClientSize.Height);
+            Start(@"\zz", 3);
+            ExpectInsideInput();
+            Expect(List.Items.Count == 1 && (string)List.SelectedItem == longName, "Unexpected macro name");
+            Expect(List.Width <= input.ClientSize.Width && !List.HorizontalScrollbar, "List too wide");
+        }, LatexMacros.Parse(@"\newcommand\" + longName + "{x}"));
+
+        CheckCompletion("Click", () =>
+        {
+            StartCommand();
+            var row = List.GetItemRectangle(1);
+            const int WM_LBUTTONDOWN = 0x0201, WM_LBUTTONUP = 0x0202;
+            var point = (IntPtr)(((row.Top + row.Height / 2) << 16) | (row.Width / 2));
+            SendMessage(List.Handle, WM_LBUTTONDOWN, (IntPtr)1, point);
+            SendMessage(List.Handle, WM_LBUTTONUP, IntPtr.Zero, point);
+            ExpectFocus(input);
+            Expect(input.Text == @"\alpha" && !ListShown, input.Text);
+            input.SelectedText = "x";
+            Expect(input.Text == @"\alphax", input.Text);
+        });
+        CheckCompletion("Navigation", () =>
+        {
+            StartCommand();
+            Press(Keys.Up);
+            Expect(List.SelectedIndex == 0, "Up wrapped");
+            Press(Keys.Down);
+            Press(Keys.Down);
+            Expect(List.SelectedIndex == 1, "Down wrapped");
+            Press(Keys.Up);
+            Expect(List.SelectedIndex == 0, "Up did not move");
+            input.Select(1, 0);
+            Expect(!ListShown, "List shown before a letter");
+            input.Select(3, 0);
+            Expect(ListShown, "List hidden after moving back");
+            window.Width += 10;
+            Expect(!ListShown, "List still shown after resize");
+        });
+        CheckCompletion("Above", () =>
+        {
+            input.Dock = DockStyle.None;
+            input.ClientSize = new Size(input.ClientSize.Width, 4 * input.Font.Height);
+            Start("\n\n\n" + @"\al", 6);
+            ExpectInsideInput();
+            var start = input.PointToScreen(input.GetPositionFromCharIndex(4));
+            var bounds = window.RectangleToScreen(List.Bounds);
+            Expect(bounds.Left == start.X && bounds.Bottom == start.Y, "List should be above the caret line");
         });
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);

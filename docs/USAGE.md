@@ -87,7 +87,10 @@ redoes them. Pasting inserts the text without its formatting.
 When the cursor is next to a bracket, the bracket and its partner are highlighted; `\left…` and `\right…` are
 matched with each other, as a whole.
 Commands, environment names (in `\begin{…}` and `\end{…}`), the symbols `&`, `^`, `_` and `$`, and comments are
-shown in their own colours. Copying and cutting also take the text only.
+shown in their own colours. While you type `\` and letters, a list shows the commands that start with them, and after
+`\begin{` the environments. **Up** and **Down** choose, **Tab** or **Enter** inserts the name (for an environment also
+`}` and its `\end{…}`), and **Esc** closes the list. Names defined in `macros.tex` are included; names that only convert
+approximately are not. Copying and cutting also take the text only.
 While you type, the line under the text shows the first conversion error and where it is (line and character);
 the document-dependent checks, such as undefined labels, are made when inserting.
 Click that line, or press **F8**, to move the cursor to the error; this does nothing while the line still shows
