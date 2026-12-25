@@ -96,6 +96,7 @@ the error of text you have changed since.
 **No** returns to the text.
 
 Press **Ctrl+H** to find and replace plain text or **Ctrl+Shift+H** to search by LaTeX structure.
+With text selected on one line, the selection becomes the text to find and the cursor goes to the replacement box.
 You can switch modes in the panel. Text mode lets you choose whether to match case and inserts exactly what you type.
 In structure mode, searching for `x` skips the `x` in `\exp`, and `x_i` also finds `x_{i}`.
 The editor adds braces or a space when needed. Replacing `i` with `ij` in `x_i` gives `x_{ij}`, and replacing

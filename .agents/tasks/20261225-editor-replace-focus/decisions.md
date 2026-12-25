@@ -1,0 +1,1 @@
+- [Codex] Used a local variable holding the target field so both shortcuts share the focus logic and correctly handle selections matching the existing find text.

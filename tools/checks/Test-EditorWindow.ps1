@@ -229,6 +229,17 @@ public sealed class EditorWindowCheck
         Expect(FindBox.Text == text && FindBox.SelectedText == text, "Expected selected find text " + text);
     }
 
+    private void StartReplacement()
+    {
+        Start("ab ab", 5);
+        Press(TextFind);
+        FindBox.Text = "ab";
+        ReplaceBox.Text = "old";
+        Press(Keys.Escape, FindBox);
+        input.Select(0, 2);
+        Press(TextFind);
+    }
+
     public int Run()
     {
         Check("W1", () =>
@@ -317,7 +328,8 @@ public sealed class EditorWindowCheck
             Start("x+y", 0, 1);
             Press(TextFind);
             ExpectMode(false);
-            ExpectFind("x");
+            Expect(FindBox.Text == "x", "Find text: " + FindBox.Text);
+            ExpectFocus(ReplaceBox);
         });
         Check("W12", () =>
         {
@@ -454,8 +466,9 @@ public sealed class EditorWindowCheck
             ExpectMode(true);
             input.Select();
             Press(TextFind);
-            ExpectFind("x_{i}");
+            Expect(FindBox.Text == "x_{i}", "Find text: " + FindBox.Text);
             ExpectMode(false);
+            ExpectFocus(ReplaceBox);
         });
         Check("W25", () =>
         {
@@ -565,6 +578,40 @@ public sealed class EditorWindowCheck
         Check("W36", () =>
         {
             SetAndWait(@"\foo", @"Line 1, character 1: Unsupported command: \foo");
+        });
+
+        Check("W37", () =>
+        {
+            StartReplacement();
+            ExpectFocus(ReplaceBox);
+            Expect(FindBox.Text == "ab", "Find text: " + FindBox.Text);
+            Expect(ReplaceBox.Text == "old" && ReplaceBox.SelectedText == "old", "Expected selected replacement old");
+            ExpectSelection("Ctrl+H", 0, 2);
+        });
+        Check("W38", () =>
+        {
+            StartReplacement();
+            ExpectFocus(ReplaceBox);
+            ReplaceBox.SelectedText = "cd";
+            Press(Keys.Enter, ReplaceBox);
+            Expect(input.Text == "cd ab", "After Enter: " + input.Text);
+            ExpectSelection("Enter", 3, 2);
+            ExpectFocus(ReplaceBox);
+        });
+        Check("W39", () =>
+        {
+            FindBox.Text = "keep";
+            Start("a\nb", 0, 3);
+            Press(StructureFind);
+            ExpectFind("keep");
+        });
+        Check("W40", () =>
+        {
+            Start("x+y", 2, 1);
+            Press(StructureFind);
+            ExpectMode(true);
+            Expect(FindBox.Text == "y", "Find text: " + FindBox.Text);
+            ExpectFocus(ReplaceBox);
         });
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);

@@ -133,16 +133,21 @@ internal sealed class EditorFindPanel : UserControl
             case Keys.Control | Keys.H:
             case Keys.Control | Keys.Shift | Keys.H:
                 if (this.Composing) return this.input.IsComposing;
+                var field = this.find;
                 if (active == this.input && this.input.SelectionLength > 0)
                 {
                     var selected = this.input.SelectedText;
-                    if (selected.IndexOfAny(['\r', '\n', '\v']) < 0) this.find.Text = selected;
+                    if (selected.IndexOfAny(['\r', '\n', '\v']) < 0)
+                    {
+                        this.find.Text = selected;
+                        field = this.replacement;
+                    }
                 }
                 if ((key & Keys.Shift) != 0) this.structure.Checked = true;
                 else this.text.Checked = true;
                 ShowPanel();
-                this.find.Select();
-                this.find.SelectAll();
+                field.Select();
+                field.SelectAll();
                 return true;
             case Keys.F3:
             case Keys.Shift | Keys.F3:
