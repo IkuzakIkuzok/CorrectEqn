@@ -70,8 +70,8 @@ public sealed class LimitFunctionTests
 
     [Theory] // A3
     [InlineData("lim")]
-    [InlineData("liminf")]
-    [InlineData("limsup")]
+    [InlineData("liminf", "lim\u2009inf")]
+    [InlineData("limsup", "lim\u2009sup")]
     [InlineData("max")]
     [InlineData("min")]
     [InlineData("sup")]
@@ -79,10 +79,10 @@ public sealed class LimitFunctionTests
     [InlineData("Pr")]
     [InlineData("det")]
     [InlineData("gcd")]
-    public void AllLimitFunctions(string name)
+    public void AllLimitFunctions(string name, string? expected = null)
     {
         foreach (var mode in new[] { MathMode.Display, MathMode.Inline })
-            Placement("\\" + name + "_{n} x", mode, mode == MathMode.Display, name, "n", "x");
+            Placement("\\" + name + "_{n} x", mode, mode == MathMode.Display, expected ?? name, "n", "x");
     }
 
     [Fact] // A4

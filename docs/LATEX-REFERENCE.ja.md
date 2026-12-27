@@ -67,7 +67,7 @@ Word では一部の記号の空白が LaTeX と異なるため、アドイン�
 
 `mathcomp` の記号 `\tcohm` と `\tcmu` は立体のオーム記号（U+2126）とマイクロ記号（U+00B5）、`\tcperthousand`・`\tcpertenthousand`・`\tccelsius`（`\tccentigrade`）・`\tcdegree` はパーミル記号（U+2030）・パーミリアド記号（U+2031）・セルシウス度記号（U+2103）・度記号（U+00B0）です。数式を LaTeX に戻したときは、コマンドではなくこれらの文字になります（オーム記号とマイクロ記号は `\mathrm{…}` の中）。
 
-amsmath の `\injlim` と `\projlim` は、名前の中に細いスペース（U+2009）を含む関数名「inj lim」「proj lim」です。`\Hat \Check \Tilde \Acute \Grave \Dot \Ddot \Breve \Bar \Vec` は `\hat` … `\vec` と同じアクセントで、`\hdots` は `\ldots` と同じです。数式を LaTeX に戻したときは、小文字のアクセントと `\dots` になります。
+`\liminf`・`\limsup` と amsmath の `\injlim`・`\projlim` は、名前の中に細いスペース（U+2009）を含む関数名「lim inf」「lim sup」「inj lim」「proj lim」です。以前の版の CorrectEqn で変換した数式はスペースのない「liminf」「limsup」のままで、LaTeX に戻すと `\operatorname*{liminf}`（上下限が名前の横にある場合は `\operatorname{liminf}`）になり、見た目は変わりません。上下限の位置を変えずに新しい見た目にするには、LaTeX エディタで `\operatorname*{liminf}` を `\liminf` に、`\operatorname{liminf}` を `\liminf\nolimits` に書き直してください（`limsup` も同様です）。`\Hat \Check \Tilde \Acute \Grave \Dot \Ddot \Breve \Bar \Vec` は `\hat` … `\vec` と同じアクセントで、`\hdots` は `\ldots` と同じです。数式を LaTeX に戻したときは、小文字のアクセントと `\dots` になります。
 
 `\overbracket`・`\underbracket`・`\overparen`・`\underparen` にも、`\overbrace`・`\underbrace` と同様に、上に置く括弧には `^`、下に置く括弧には `_` で注釈を付けられます。
 

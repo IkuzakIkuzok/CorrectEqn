@@ -1,6 +1,7 @@
 using CorrectEqn.Core.Editor;
 using CorrectEqn.Core.Latex;
 using CorrectEqn.Core.Writing;
+using System.Linq;
 using System.Xml.Linq;
 using Xunit;
 
@@ -39,6 +40,8 @@ public sealed class AmsmathNameTests
 
         Add("injlim", "operatorname*{inj\u2009lim}", FunctionPlaces);
         Add("projlim", "operatorname*{proj\u2009lim}", FunctionPlaces);
+        Add("liminf", "operatorname*{lim\u2009inf}", FunctionPlaces);
+        Add("limsup", "operatorname*{lim\u2009sup}", FunctionPlaces);
         Add("coth", "operatorname{coth}", FunctionPlaces);
         Add(@"operatornamewithlimits{arg\,max}", @"operatorname*{arg\,max}", FunctionPlaces);
         Add("operatornamewithlimits{Tr}", "operatorname*{Tr}", FunctionPlaces);
@@ -49,7 +52,7 @@ public sealed class AmsmathNameTests
         return data;
     }
 
-    [Theory] // N1, N6, N8, N11, N13
+    [Theory] // N1, N6, N8, N11, N13, S2
     [MemberData(nameof(Spellings))]
     public void StrictSpellingMatchesEquivalent(string input, string equivalent, MathMode mode)
     {
@@ -62,16 +65,31 @@ public sealed class AmsmathNameTests
         Assert.Equal(Convert(equivalent, mode).ToString(), Convert(input, mode).ToString());
     }
 
-    [Theory] // N2
-    [InlineData("injlim", "inj\u2009lim")]
-    [InlineData("projlim", "proj\u2009lim")]
-    public void LimitNameIsOneUprightRun(string name, string expected)
+    [Theory] // N2, S1
+    [InlineData("injlim", "inj\u2009lim", MathMode.Display)]
+    [InlineData("projlim", "proj\u2009lim", MathMode.Display)]
+    [InlineData("liminf", "lim\u2009inf", MathMode.Display)]
+    [InlineData("liminf", "lim\u2009inf", MathMode.Inline)]
+    [InlineData("limsup", "lim\u2009sup", MathMode.Display)]
+    [InlineData("limsup", "lim\u2009sup", MathMode.Inline)]
+    public void LimitNameIsOneUprightRun(string name, string expected, MathMode mode)
     {
-        var function = Assert.Single(Convert(Command(name), MathMode.Display).Descendants(M + "func"));
+        var function = Assert.Single(Convert(Command(name), mode).Descendants(M + "func"));
         var run = Assert.Single(Assert.Single(function.Elements(M + "fName")).Elements());
         Assert.Equal(M + "r", run.Name);
         Assert.Equal(expected, Assert.Single(run.Elements(M + "t")).Value);
         Assert.Equal("p", (string?)Assert.Single(run.Elements(M + "rPr").Elements(M + "sty")).Attribute(M + "val"));
+    }
+
+    [Theory] // S3
+    [InlineData("varliminf", "liminf", "lim\u2009inf")]
+    [InlineData("varlimsup", "limsup", "lim\u2009sup")]
+    public void ApproximateLimitHasThinSpace(string variant, string name, string expected)
+    {
+        var input = new LatexInput(Command(variant) + "_n a", MathMode.Display);
+        var paragraph = OmmlConverter.ConvertApproximately(input, LatexMacros.Empty).Paragraph;
+        Assert.Equal(Convert(Command(name) + "_n a", MathMode.Display).ToString(), paragraph.ToString());
+        Assert.Equal(expected, Assert.Single(paragraph.Descendants(M + "fName")).Descendants(M + "t").First().Value);
     }
 
     [Fact] // N3
@@ -126,17 +144,58 @@ public sealed class AmsmathNameTests
             { Command("Hat") + "{x}", inline, @"\hat{x}" },
             { Command("Vec") + " x", inline, @"\vec{x}" },
             { "a," + Command("hdots") + ",b", inline, @"a,\dots,b" },
+            // S6
+            { @"\operatorname*{liminf}_n a", display, @"\operatorname*{liminf}_{n}a" },
+            { @"\operatorname*{liminf}_n a", inline, @"\operatorname{liminf}_{n}a" },
+            { @"\operatorname{limsup}x", display, @"\operatorname{limsup}x" },
         };
     }
 
     [Theory]
     [MemberData(nameof(ReadBack))]
     public void WriterUsesCanonicalSpellingAndPreservesOmml(string input, MathMode mode, string expected)
+        => AssertReadBack(Convert(input, mode), mode, expected);
+
+    public static TheoryData<string, MathMode, string, string> LimitReadBack()
+    {
+        var inf = Command("liminf");
+        var sup = Command("limsup");
+        const MathMode display = MathMode.Display;
+        const MathMode inline = MathMode.Inline;
+        return new TheoryData<string, MathMode, string, string>
+        {
+            { inf + "_n a_n", display, inf + "_{n}a_{n}", @"\operatorname*{liminf}_{n}a_{n}" },
+            { inf + "_n a_n", inline, inf + "_{n}a_{n}", @"\operatorname{liminf}_{n}a_{n}" },
+            { sup + "_{n} a_n", display, sup + "_{n}a_{n}", @"\operatorname*{limsup}_{n}a_{n}" },
+            { sup + "_{n} a_n", inline, sup + "_{n}a_{n}", @"\operatorname{limsup}_{n}a_{n}" },
+            { inf + @"\nolimits_n a", display, inf + @"\nolimits_{n}a", @"\operatorname{liminf}_{n}a" },
+            { inf + @"\nolimits_n a", inline, inf + "_{n}a", @"\operatorname{liminf}_{n}a" },
+            { sup + @"\limits_n a", display, sup + "_{n}a", @"\operatorname*{limsup}_{n}a" },
+            { sup + @"\limits_n a", inline, sup + @"\limits_{n}a", @"\operatorname*{limsup}\limits_{n}a" },
+            { @"\boldsymbol{" + inf + "}_n a", display, @"\boldsymbol{" + inf + "}_{n}a", @"\boldsymbol{\operatorname{liminf}}_{n}a" },
+            { @"\boldsymbol{" + inf + "}_n a", inline, @"\boldsymbol{" + inf + "}_{n}a", @"\boldsymbol{\operatorname{liminf}}_{n}a" },
+        };
+    }
+
+    [Theory] // S4, S5
+    [MemberData(nameof(LimitReadBack))]
+    public void WriterPreservesSpacedAndLegacyLimitNames(string input, MathMode mode, string expected, string legacy)
     {
         var paragraph = Convert(input, mode);
+        AssertReadBack(paragraph, mode, expected);
+
+        var name = Assert.Single(paragraph.Descendants(M + "fName")).Descendants(M + "t").First();
+        Assert.Contains("\u2009", name.Value);
+        name.Value = name.Value.Replace("\u2009", "");
+        AssertReadBack(paragraph, mode, legacy);
+    }
+
+    private static void AssertReadBack(XElement paragraph, MathMode mode, string expected)
+    {
+        var original = paragraph.ToString();
         var written = OmmlLatexWriter.Write(Assert.Single(paragraph.Descendants(M + "oMath")), mode);
         Assert.Equal(expected, written);
-        Assert.Equal(paragraph.ToString(), Convert(written, mode).ToString());
+        Assert.Equal(original, Convert(written, mode).ToString());
     }
 
     [Theory] // N9, N12, N15

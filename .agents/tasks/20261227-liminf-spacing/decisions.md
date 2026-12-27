@@ -1,0 +1,2 @@
+- [Codex] Grouped S1–S6 in `AmsmathNameTests.cs` to reuse existing spelling, placement, and read-back checks.
+- [Codex] Paired S4 and S5 in one parameterized test to verify new and legacy equations against the same source and math mode.
