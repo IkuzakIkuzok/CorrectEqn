@@ -29,6 +29,7 @@ internal sealed class EditorHighlighter : IDisposable
     private bool busy;
     private bool pending;
     private bool needsRecolor;
+    private bool needsUnderlineClear;
     private int handleVersion;
 
     internal EditorHighlighter(LatexTextBox box, EditorAppearance appearance)
@@ -66,6 +67,7 @@ internal sealed class EditorHighlighter : IDisposable
     {
         // Replacing text with the same characters can still change their formatting.
         this.needsRecolor = true;
+        this.needsUnderlineClear = true;
         RequestRefresh(sender, e);
     }
 
@@ -171,10 +173,11 @@ internal sealed class EditorHighlighter : IDisposable
             {
                 text = this.box.Text;
                 Recolor(document, text);
+                this.needsRecolor = false;
             }
             // Undo and redo can restore old formats anywhere. Selection changes keep the current underline.
-            SetFormat(document.Range(0, length), background: tomAutoColor, underline: this.needsRecolor ? tomNone : null);
-            this.needsRecolor = false;
+            SetFormat(document.Range(0, length), background: tomAutoColor, underline: this.needsUnderlineClear ? tomNone : null);
+            this.needsUnderlineClear = false;
             if (mark is { } error)
                 SetFormat(document.Range(error.Start, error.End), underline: tomWave | (error.Color << 8));
         }

@@ -1,3 +1,4 @@
 - [Codex] Applied the underline directly through the highlighter’s existing suspended formatting path to avoid retaining stale requests.
 - [Codex] Used `EM_GETCHARFORMAT` for character-level colour and style checks, and TOM ranges for W56’s pre-refresh check to preserve the selection.
 - [Codex] Used the status cursor transition to detect completed checks when the error message remains unchanged.
+- [Claude] Underline clearing uses its own flag (needsUnderlineClear) set on TextChanged, so needsRecolor keeps its old meaning in high contrast (Codex had cleared it on every refresh).
