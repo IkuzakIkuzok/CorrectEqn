@@ -1,0 +1,33 @@
+21:32:32 start
+21:32:36 harness started
+21:32:37 conversion [$U+2126$]
+21:32:38 saving
+21:32:39 reopening
+21:32:40 conversion [$\mathrm{U+2126}$]
+21:32:40 saving
+21:32:42 reopening
+21:32:42 conversion [$U+00B5$]
+21:32:42 saving
+21:32:44 reopening
+21:32:45 conversion [$\mathrm{U+00B5}$]
+21:32:45 saving
+21:32:47 reopening
+21:32:47 conversion [$5U+2030$]
+21:32:48 saving
+21:32:50 reopening
+21:32:50 conversion [$5U+2031$]
+21:32:50 saving
+21:32:52 reopening
+21:32:53 conversion [$20U+2103$]
+21:32:53 saving
+21:32:55 reopening
+21:32:55 conversion [$90U+00B0$]
+21:32:55 saving
+21:32:57 reopening
+21:32:58 conversion [$R=5\,\mathrm{kU+2126}$]
+21:32:58 saving
+21:33:00 reopening
+21:33:00 conversion [$1\,\mathrm{U+00B5 m}$]
+21:33:01 saving
+21:33:03 reopening
+21:33:03 stopped

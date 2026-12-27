@@ -1,0 +1,6 @@
+commands: main 601, with the names 608
+\tc: tccelsius tccentigrade tcdegree tcmu tcohm tcpertenthousand tcperthousand
+\math : 17 -> 17; first 8 same: True
+\t : 28 -> 35; first 8 same: False
+\tcdigitoldstyle{12} on main: Error UnsupportedCommand 0 \tcdigitoldstyle
+\tcohm on main: Error UnsupportedCommand 0 \tcohm

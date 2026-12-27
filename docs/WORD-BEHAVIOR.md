@@ -520,6 +520,19 @@ Microsoft IME; log `result-highlight-word.log`). "Suspended" means between TOM `
 | `ECO_AUTOWORDSELECTION` (`EM_GETOPTIONS`) of a WinForms `RichTextBox` (RichEdit 2.0) and of a `RICHEDIT50W` subclass, as `RichTextBox.AutoWordSelection` is set (`.agents/tasks/20261222-selection-drag/probes/autoword-flag.ps1`, `editor-options.ps1`) | A window of either class created without WinForms: 0. The WinForms control after handle creation, with the property `false`: 1. Setting `false` gives 0, setting `false` again 1, `true` twice 1; `RecreateHandle` with the property `false` gives 1 again. The editor's `LatexTextBox` reads 0xC1 at creation and after `RecreateHandle`; `EM_SETOPTIONS` with `ECOOP_AND` and `~ECO_AUTOWORDSELECTION` gives 0xC0 | WinForms changes the option with `ECOOP_XOR`, which toggles it; never rely on the property. Clear the bit with `ECOOP_AND` after each handle creation | 2026-12-22, 20261222-selection-drag (#24) |
 | Mouse drag from the middle of one word to the middle of another in a visible window: bare `RICHEDIT50W` subclass and `LatexTextBox`, each with the option as created (1) and cleared (0) (`probes/drag-visible.ps1`, run by hand) | With the option on, the selection grows in word steps and, dragging back, its start jumps to the start of the word (bare (60,3) → (57,9); `LatexTextBox` (10,2) → (6,8)). With it off, both grow one character per step. `LatexTextBox` behaves as the bare box in both states: the syntax colours, bracket highlight and key handling do not affect the drag | The jumps come from the option alone | 2026-12-22, 20261222-selection-drag (#24) |
 
+## Text-font symbols in equations (mathcomp)
+
+Checked for the mathcomp commands (task 20261227-mathcomp) in hidden Word through the conversion harness
+(`.agents/tasks/20261227-mathcomp/probes/symbol-storage.ps1`, result `result-symbol-storage.txt`): each source,
+written with the characters themselves, converted by the add-in in `see … here`, then read from
+`OMath.Range.WordOpenXML`, from `word/document.xml` after saving as .docx, after reopening, and through
+`OmmlLatexWriter.Write` of the reopened equation.
+
+| Operation or state | What happens | Consequence | Checked |
+|---|---|---|---|
+| U+2126 (ohm sign) and U+00B5 (micro sign), each plain and in `\mathrm{…}` (`m:sty p`); also `R=5\,\mathrm{k` U+2126 `}` and `1\,\mathrm{` U+00B5 `m}` | Every step keeps U+2126 and U+00B5 and their `m:sty`; Word does not replace them by U+03A9 or U+03BC. Read back: the character, or `\mathrm{…}` around it | Both can be emitted as they are | 2026-12-27, 20261227-mathcomp |
+| U+2030, U+2031, U+2103 and U+00B0, each after a digit (`5`, `5`, `20`, `90`) | Kept at every step, in the digit's run; read back as the characters | The characters can be emitted as they are | 2026-12-27, 20261227-mathcomp |
+
 ## Error underlines in the editor's text box
 
 Checked for underlining the live check's error in the LaTeX Editor's text box (`LatexTextBox`, `RICHEDIT50W`): in the
