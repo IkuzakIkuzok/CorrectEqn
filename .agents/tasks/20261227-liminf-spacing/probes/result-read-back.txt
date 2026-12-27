@@ -1,0 +1,28 @@
+Display  \liminf_n a_n                old OMML name [liminfn] -> \operatorname*{liminf}_{n}a_{n}  same OMML: True
+Display  \liminf_n a_n                new OMML name [lim<U+2009>infn] -> \liminf_{n}a_{n}  same OMML: True
+Inline   \liminf_n a_n                old OMML name [liminfn] -> \operatorname{liminf}_{n}a_{n}  same OMML: True
+Inline   \liminf_n a_n                new OMML name [lim<U+2009>infn] -> \liminf_{n}a_{n}  same OMML: True
+Display  \limsup_{n} a_n              old OMML name [limsupn] -> \operatorname*{limsup}_{n}a_{n}  same OMML: True
+Display  \limsup_{n} a_n              new OMML name [lim<U+2009>supn] -> \limsup_{n}a_{n}  same OMML: True
+Inline   \limsup_{n} a_n              old OMML name [limsupn] -> \operatorname{limsup}_{n}a_{n}  same OMML: True
+Inline   \limsup_{n} a_n              new OMML name [lim<U+2009>supn] -> \limsup_{n}a_{n}  same OMML: True
+Display  \liminf\nolimits_n a         old OMML name [liminfn] -> \operatorname{liminf}_{n}a  same OMML: True
+Display  \liminf\nolimits_n a         new OMML name [lim<U+2009>infn] -> \liminf\nolimits_{n}a  same OMML: True
+Inline   \liminf\nolimits_n a         old OMML name [liminfn] -> \operatorname{liminf}_{n}a  same OMML: True
+Inline   \liminf\nolimits_n a         new OMML name [lim<U+2009>infn] -> \liminf_{n}a  same OMML: True
+Display  \limsup\limits_n a           old OMML name [limsupn] -> \operatorname*{limsup}_{n}a  same OMML: True
+Display  \limsup\limits_n a           new OMML name [lim<U+2009>supn] -> \limsup_{n}a  same OMML: True
+Inline   \limsup\limits_n a           old OMML name [limsupn] -> \operatorname*{limsup}\limits_{n}a  same OMML: True
+Inline   \limsup\limits_n a           new OMML name [lim<U+2009>supn] -> \limsup\limits_{n}a  same OMML: True
+Display  \operatorname*{liminf}_n a   old OMML name [liminfn] -> \operatorname*{liminf}_{n}a  same OMML: True
+Display  \operatorname*{liminf}_n a   new OMML name [liminfn] -> \operatorname*{liminf}_{n}a  same OMML: True
+Inline   \operatorname*{liminf}_n a   old OMML name [liminfn] -> \operatorname{liminf}_{n}a  same OMML: True
+Inline   \operatorname*{liminf}_n a   new OMML name [liminfn] -> \operatorname{liminf}_{n}a  same OMML: True
+Display  \operatorname{limsup}x       old OMML name [limsup] -> \operatorname{limsup}x  same OMML: True
+Display  \operatorname{limsup}x       new OMML name [limsup] -> \operatorname{limsup}x  same OMML: True
+Inline   \operatorname{limsup}x       old OMML name [limsup] -> \operatorname{limsup}x  same OMML: True
+Inline   \operatorname{limsup}x       new OMML name [limsup] -> \operatorname{limsup}x  same OMML: True
+Display  \boldsymbol{\liminf}_n a     old OMML name [liminf] -> \boldsymbol{\operatorname{liminf}}_{n}a  same OMML: True
+Display  \boldsymbol{\liminf}_n a     new OMML name [lim<U+2009>inf] -> \boldsymbol{\liminf}_{n}a  same OMML: True
+Inline   \boldsymbol{\liminf}_n a     old OMML name [liminf] -> \boldsymbol{\operatorname{liminf}}_{n}a  same OMML: True
+Inline   \boldsymbol{\liminf}_n a     new OMML name [lim<U+2009>inf] -> \boldsymbol{\liminf}_{n}a  same OMML: True

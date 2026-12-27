@@ -554,6 +554,8 @@ internal static class LatexSymbols
 
     internal static string LimitFunctionName(string command) => command switch
     {
+        "liminf" => "lim\u2009inf",
+        "limsup" => "lim\u2009sup",
         "injlim" => "inj\u2009lim",
         "projlim" => "proj\u2009lim",
         _ => command,
