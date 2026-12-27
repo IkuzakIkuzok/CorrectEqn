@@ -1,0 +1,24 @@
+# 2026-12-27T19:33:56 UnderlineProbe in Word
+19:33:57.075 shown
+19:34:50.839 text: cleared | caret 0,0 | checks 0, composing skips 0, TextChanged total 1 (inside formatting 0), canUndo False, canRedo False | 
+19:34:51.372 check: empty | caret 0,0 | checks 0, composing skips 0, TextChanged total 1 (inside formatting 0), canUndo False, canRedo False | 
+19:34:52.071 text: cleared | caret 1,0 | checks 0, composing skips 0, TextChanged total 2 (inside formatting 0), canUndo True, canRedo False | \
+19:34:52.932 check: Error underline 0-1 | caret 1,0 | checks 1, composing skips 0, TextChanged total 2 (inside formatting 0), canUndo True, canRedo False | [\]
+19:34:53.900 text: cleared | caret 2,0 | checks 1, composing skips 0, TextChanged total 3 (inside formatting 0), canUndo True, canRedo False | \a
+19:34:54.075 text: cleared | caret 3,0 | checks 1, composing skips 0, TextChanged total 4 (inside formatting 0), canUndo True, canRedo False | \al
+19:34:54.608 check: Error underline 0-3 | caret 3,0 | checks 2, composing skips 0, TextChanged total 4 (inside formatting 0), canUndo True, canRedo False | [\][a][l]
+19:34:54.982 text: cleared | caret 4,0 | checks 2, composing skips 0, TextChanged total 5 (inside formatting 0), canUndo True, canRedo False | \alh
+19:34:55.225 text: cleared | caret 5,0 | checks 2, composing skips 0, TextChanged total 6 (inside formatting 0), canUndo True, canRedo False | \alhp
+19:34:55.552 text: cleared | caret 6,0 | checks 2, composing skips 0, TextChanged total 7 (inside formatting 0), canUndo True, canRedo False | \alhpa
+19:34:56.093 check: Error underline 0-6 | caret 6,0 | checks 3, composing skips 0, TextChanged total 7 (inside formatting 0), canUndo True, canRedo False | [\][a][l][h][p][a]
+19:35:36.385 text: cleared | caret 8,0 | checks 3, composing skips 0, TextChanged total 8 (inside formatting 0), canUndo True, canRedo False | \alhpa漢字
+19:35:36.902 check: Error underline 0-6 | caret 8,0 | checks 4, composing skips 0, TextChanged total 8 (inside formatting 0), canUndo True, canRedo False | [\][a][l][h][p][a]漢字
+19:36:59.356 text: cleared | caret 8,0 | checks 4, composing skips 0, TextChanged total 9 (inside formatting 0), canUndo True, canRedo False | \alhpaかな漢字
+19:36:59.854 check: Error underline 0-6 | caret 8,0 | checks 5, composing skips 0, TextChanged total 9 (inside formatting 0), canUndo True, canRedo False | [\][a][l][h][p][a]かな漢字
+19:37:17.989 text: cleared | caret 6,0 | checks 5, composing skips 0, TextChanged total 10 (inside formatting 0), canUndo True, canRedo True | \alhpa漢字
+19:37:18.500 check: Error underline 0-6 | caret 6,0 | checks 6, composing skips 0, TextChanged total 10 (inside formatting 0), canUndo True, canRedo True | [\][a][l][h][p][a]漢字
+19:37:21.339 text: cleared | caret 6,0 | checks 6, composing skips 0, TextChanged total 11 (inside formatting 0), canUndo True, canRedo False | \alhpaかな漢字
+19:37:21.872 check: Error underline 0-6 | caret 6,0 | checks 7, composing skips 0, TextChanged total 11 (inside formatting 0), canUndo True, canRedo False | [\][a][l][h][p][a]かな漢字
+19:37:47.513 text: cleared | caret 8,0 | checks 7, composing skips 0, TextChanged total 12 (inside formatting 0), canUndo True, canRedo True | \alhpa漢字
+19:37:48.044 check: Error underline 0-6 | caret 8,0 | checks 8, composing skips 0, TextChanged total 12 (inside formatting 0), canUndo True, canRedo True | [\][a][l][h][p][a]漢字
+19:38:05.430 closed
