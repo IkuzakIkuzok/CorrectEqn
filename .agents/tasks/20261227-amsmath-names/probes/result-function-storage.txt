@@ -1,0 +1,8 @@
+﻿[$\operatorname*{injU+2009lim}_{n}A_n$] | paragraph [see injU+2009limU+D835U+DC5BU+D835U+DC34U+D835U+DC5B here] | inserted [injU+2009lim sty=p] [n] [A] [n] names {injU+2009limn} | stored [injU+2009lim sty=p] [n] [A] [n] names {injU+2009limn} | reopened [injU+2009lim sty=p] [n] [A] [n] names {injU+2009limn} | read back [\operatorname{injU+2009lim}_{n}A_{n}]
+[$\operatorname*{projU+2009lim}_{n}A_n$] | paragraph [see projU+2009limU+D835U+DC5BU+D835U+DC34U+D835U+DC5B here] | inserted [projU+2009lim sty=p] [n] [A] [n] names {projU+2009limn} | stored [projU+2009lim sty=p] [n] [A] [n] names {projU+2009limn} | reopened [projU+2009lim sty=p] [n] [A] [n] names {projU+2009limn} | read back [\operatorname{projU+2009lim}_{n}A_{n}]
+[$$\operatorname*{injU+2009lim}_{n}A_n$$] | paragraph [injU+2009limU+D835U+DC5BU+D835U+DC34U+D835U+DC5B] | inserted [injU+2009lim sty=p] [n] [A] [n] names {injU+2009limn} | stored [injU+2009lim sty=p] [n] [A] [n] names {injU+2009limn} | reopened [injU+2009lim sty=p] [n] [A] [n] names {injU+2009limn} | read back [\operatorname*{injU+2009lim}_{n}A_{n}]
+[$a\;\&\;b$] | paragraph [see U+D835U+DC4EU+2004&U+2004U+D835U+DC4F here] | inserted [aU+2004&U+2004b] names  | stored [aU+2004&U+2004b] names  | reopened [aU+2004&U+2004b] names  | read back [a\;\&\;b]
+[$$\begin{aligned}a\;\&\;b&=c\\dd&=e\end{aligned}$$] | paragraph [U+D835U+DC4EU+2004&U+2004U+D835U+DC4F&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted [aU+2004&U+2004b&=c] [dd&=e] names  | stored [aU+2004&U+2004b&=c] [dd&=e] names  | reopened [aU+2004&U+2004b&=c] [dd&=e] names  | read back [\begin{align*}
+  a\; & \;b\&=c\\
+  dd &= e
+\end{align*}]

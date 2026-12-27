@@ -1,0 +1,22 @@
+== CorrectEqn.Core/bin/Release/net472/CorrectEqn.Core.dll
+commands: 608
+\inj             0: 
+\proj            0: 
+\varinj          0: 
+\co              8: colon color complement cong coprod cos cosh cot
+\operatornamew   0: 
+\H               0: 
+\V               4: Vab Vdash Vert Vvdash
+\hd              0: 
+\math           17: mathbb mathbf mathcal mathdollar mathellipsis mathfrak mathit mathnormal mathparagraph mathring mathrlap mathrm mathsection mathsf mathsterling mathstrut mathtt
+== <prototype>/CorrectEqn.Core/bin/Release/net472/CorrectEqn.Core.dll
+commands: 623
+\inj             1: injlim
+\proj            1: projlim
+\varinj          0: 
+\co              9: colon color complement cong coprod cos cosh cot coth
+\operatornamew   1: operatornamewithlimits
+\H               1: Hat
+\V               5: Vab Vdash Vec Vert Vvdash
+\hd              1: hdots
+\math           17: mathbb mathbf mathcal mathdollar mathellipsis mathfrak mathit mathnormal mathparagraph mathring mathrlap mathrm mathsection mathsf mathsterling mathstrut mathtt

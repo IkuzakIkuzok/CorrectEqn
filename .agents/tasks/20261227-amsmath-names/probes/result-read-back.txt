@@ -1,0 +1,30 @@
+Display  \liminf_n a_n                            -> \liminf_{n}a_{n}
+Inline   \liminf_n a_n                            -> \liminf_{n}a_{n}
+Display  \liminf\nolimits_n a                     -> \liminf\nolimits_{n}a
+Inline   \liminf\nolimits_n a                     -> \liminf_{n}a
+Display  \injlim_n A_n                            -> \injlim_{n}A_{n}
+Inline   \injlim_n A_n                            -> \injlim_{n}A_{n}
+Display  \projlim_{n} A_n                         -> \projlim_{n}A_{n}
+Inline   \projlim_{n} A_n                         -> \projlim_{n}A_{n}
+Display  \operatorname*{inj<U+2009>lim}_n A       -> \injlim_{n}A
+Inline   \operatorname*{inj<U+2009>lim}_n A       -> \injlim_{n}A
+Display  \coth x                                  -> \coth x
+Inline   \coth x                                  -> \coth x
+Display  \operatorname{coth}x                     -> \coth x
+Inline   \operatorname{coth}x                     -> \coth x
+Display  \operatornamewithlimits{arg\,max}_x f    -> \operatorname*{arg\,max}_{x}f
+Inline   \operatornamewithlimits{arg\,max}_x f    -> \operatorname{arg\,max}_{x}f
+Display  \Hat{x}                                  -> \hat{x}
+Inline   \Hat{x}                                  -> \hat{x}
+Display  \Vec x                                   -> \vec{x}
+Inline   \Vec x                                   -> \vec{x}
+Display  \hdots                                   -> \dots
+Inline   \hdots                                   -> \dots
+Display  a,\hdots,b                               -> a,\dots,b
+Inline   a,\hdots,b                               -> a,\dots,b
+Display  \injlim\nolimits_n A                     -> \injlim\nolimits_{n}A
+Inline   \injlim\nolimits_n A                     -> \injlim_{n}A
+Display  \boldsymbol{\injlim}_n A                 -> \boldsymbol{\injlim}_{n}A
+Inline   \boldsymbol{\injlim}_n A                 -> \boldsymbol{\injlim}_{n}A
+Display  \color{red}\injlim_n A                   -> \color[HTML]{FF0000}\injlim_{\color[HTML]{FF0000}n}\color[HTML]{FF0000}A
+Inline   \color{red}\injlim_n A                   -> \color[HTML]{FF0000}\injlim_{\color[HTML]{FF0000}n}\color[HTML]{FF0000}A

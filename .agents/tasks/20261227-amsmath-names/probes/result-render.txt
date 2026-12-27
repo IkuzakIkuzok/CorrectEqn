@@ -1,0 +1,11 @@
+Render of render.tsv (tools/render/Invoke-ConversionRender.ps1, main at 6d964c3, hidden Word), read by eye
+from sheet0.png / sheet1.png on 2026-12-27.
+A1 a\&b: "a&b" with no space on either side of & (Word sets & as an ordinary symbol).
+A2 a\;\&\;b: one U+2004 on each side. A3: two on each side. A4: a:b gets the converter's relation spaces.
+A5 aligned a\&b&=c / dd&=e: the row is split at the first & (from \&): "ab" then a gap then "= c"; dd=e below.
+A6 aligned a\text{\&}b&=c: shows "a" yen-sign "&b = c" (the backslash is kept as text; the Japanese font shows U+005C as a yen sign).
+A7 align a\&b&=c: "ab" on the left, "= c" far to the right; dd = e under "ab".
+A8 aligned ab&=c (reference): aligned at =.
+F1 display inj<U+2009>lim with n below: "inj lim" with a visible thin gap, n under the whole name.
+F2 inline: "inj lim" with n as a subscript. F3 injlim: no gap. F4 (U+0020): a gap like F1.
+F5 proj<U+2009>lim: "proj lim", n under the whole name.

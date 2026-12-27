@@ -1,0 +1,15 @@
+Inline | \cosh\limits_n a and \operatorname{cosh}\limits_n a : both error MisplacedToken
+Inline | \cosh\nolimits_n a and \operatorname{cosh}\nolimits_n a : both error MisplacedToken
+Display | \cosh\limits_n a and \operatorname{cosh}\limits_n a : both error MisplacedToken
+Display | \cosh\nolimits_n a and \operatorname{cosh}\nolimits_n a : both error MisplacedToken
+\cosh                                \operatorname{cosh}          34/34 same
+Inline | \deg\limits_n a and \operatorname{deg}\limits_n a : both error MisplacedToken
+Inline | \deg\nolimits_n a and \operatorname{deg}\nolimits_n a : both error MisplacedToken
+Display | \deg\limits_n a and \operatorname{deg}\limits_n a : both error MisplacedToken
+Display | \deg\nolimits_n a and \operatorname{deg}\nolimits_n a : both error MisplacedToken
+\deg                                 \operatorname{deg}           34/34 same
+\liminf                              \operatorname*{liminf}       34/34 same
+\limsup                              \operatorname*{limsup}       34/34 same
+\varliminf                           \liminf                      34/34 same
+\varlimsup                           \limsup                      34/34 same
+baseline : 204 same, 0 differ

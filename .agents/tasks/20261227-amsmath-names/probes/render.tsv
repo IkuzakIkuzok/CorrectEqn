@@ -1,0 +1,15 @@
+# Render samples for 20261227-amsmath-names (tools/render/Invoke-ConversionRender.ps1): id, mode, LaTeX (tab-separated).
+# Written in spellings main accepts. F1-F3 hold U+2009 between "inj" and "lim" (the planned \injlim name), F4 U+0020.
+A1	Inline	a\&b
+A2	Inline	a\;\&\;b
+A3	Inline	a\;\;\&\;\;b
+A4	Inline	a:b\quad a\;:\;b
+A5	Display	\begin{aligned}a\&b&=c\\dd&=e\end{aligned}
+A6	Display	\begin{aligned}a\text{\&}b&=c\\dd&=e\end{aligned}
+A7	Display	\begin{align}a\&b&=c\\dd&=e\end{align}
+A8	Display	\begin{aligned}ab&=c\\dd&=e\end{aligned}
+F1	Display	\operatorname*{inj lim}_{n}A_n
+F2	Inline	\operatorname*{inj lim}_{n}A_n
+F3	Display	\operatorname*{injlim}_{n}A_n
+F4	Display	\operatorname*{inj lim}_{n}A_n
+F5	Display	\operatorname*{proj lim}_{n}A_n\quad\operatorname*{proj}A

@@ -1,0 +1,38 @@
+== CorrectEqn.Core/bin/Release/net472/CorrectEqn.Core.dll
+Display  \operatorname{inj<U+2009>lim}_n A      -> \operatorname{inj<U+2009>lim}_{n}A same OMML: True
+Inline   \operatorname{inj<U+2009>lim}_n A      -> \operatorname{inj<U+2009>lim}_{n}A same OMML: True
+Display  \operatorname*{inj<U+2009>lim}_n A     -> \operatorname*{inj<U+2009>lim}_{n}A same OMML: True
+Inline   \operatorname*{inj<U+2009>lim}_n A     -> \operatorname{inj<U+2009>lim}_{n}A same OMML: True
+Display  \operatorname{proj<U+2009>lim}_n A     -> \operatorname{proj<U+2009>lim}_{n}A same OMML: True
+Inline   \operatorname{proj<U+2009>lim}_n A     -> \operatorname{proj<U+2009>lim}_{n}A same OMML: True
+Display  \operatorname*{coth}_n A               -> \operatorname*{coth}_{n}A          same OMML: True
+Inline   \operatorname*{coth}_n A               -> \operatorname{coth}_{n}A           same OMML: True
+Display  \operatorname{coth}_n A                -> \operatorname{coth}_{n}A           same OMML: True
+Inline   \operatorname{coth}_n A                -> \operatorname{coth}_{n}A           same OMML: True
+Display  \coth_n A                              -> error UnsupportedCommand
+Inline   \coth_n A                              -> error UnsupportedCommand
+Display  \injlim\limits_n A                     -> error UnsupportedCommand
+Inline   \injlim\limits_n A                     -> error UnsupportedCommand
+Display  \liminf_n a                            -> \liminf_{n}a                       same OMML: True
+Inline   \liminf_n a                            -> \liminf_{n}a                       same OMML: True
+Display  \operatorname{liminf}_n a              -> \liminf\nolimits_{n}a              same OMML: True
+Inline   \operatorname{liminf}_n a              -> \liminf_{n}a                       same OMML: True
+== <prototype>/CorrectEqn.Core/bin/Release/net472/CorrectEqn.Core.dll
+Display  \operatorname{inj<U+2009>lim}_n A      -> \injlim\nolimits_{n}A              same OMML: True
+Inline   \operatorname{inj<U+2009>lim}_n A      -> \injlim_{n}A                       same OMML: True
+Display  \operatorname*{inj<U+2009>lim}_n A     -> \injlim_{n}A                       same OMML: True
+Inline   \operatorname*{inj<U+2009>lim}_n A     -> \injlim_{n}A                       same OMML: True
+Display  \operatorname{proj<U+2009>lim}_n A     -> \projlim\nolimits_{n}A             same OMML: True
+Inline   \operatorname{proj<U+2009>lim}_n A     -> \projlim_{n}A                      same OMML: True
+Display  \operatorname*{coth}_n A               -> \operatorname*{coth}_{n}A          same OMML: True
+Inline   \operatorname*{coth}_n A               -> \coth_{n}A                         same OMML: True
+Display  \operatorname{coth}_n A                -> \coth_{n}A                         same OMML: True
+Inline   \operatorname{coth}_n A                -> \coth_{n}A                         same OMML: True
+Display  \coth_n A                              -> \coth_{n}A                         same OMML: True
+Inline   \coth_n A                              -> \coth_{n}A                         same OMML: True
+Display  \injlim\limits_n A                     -> \injlim_{n}A                       same OMML: True
+Inline   \injlim\limits_n A                     -> \injlim\limits_{n}A                same OMML: True
+Display  \liminf_n a                            -> \liminf_{n}a                       same OMML: True
+Inline   \liminf_n a                            -> \liminf_{n}a                       same OMML: True
+Display  \operatorname{liminf}_n a              -> \liminf\nolimits_{n}a              same OMML: True
+Inline   \operatorname{liminf}_n a              -> \liminf_{n}a                       same OMML: True

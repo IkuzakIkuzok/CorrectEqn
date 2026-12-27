@@ -533,6 +533,22 @@ written with the characters themselves, converted by the add-in in `see … here
 | U+2126 (ohm sign) and U+00B5 (micro sign), each plain and in `\mathrm{…}` (`m:sty p`); also `R=5\,\mathrm{k` U+2126 `}` and `1\,\mathrm{` U+00B5 `m}` | Every step keeps U+2126 and U+00B5 and their `m:sty`; Word does not replace them by U+03A9 or U+03BC. Read back: the character, or `\mathrm{…}` around it | Both can be emitted as they are | 2026-12-27, 20261227-mathcomp |
 | U+2030, U+2031, U+2103 and U+00B0, each after a digit (`5`, `5`, `20`, `90`) | Kept at every step, in the digit's run; read back as the characters | The characters can be emitted as they are | 2026-12-27, 20261227-mathcomp |
 
+## Function names with a space, and `&` outside alignment
+
+Checked for the amsmath names (task 20261227-amsmath-names), with spellings main accepts: `\operatorname*{…}` keeps
+its argument as text, so `\operatorname*{inj` U+2009 `lim}` gives the planned `\injlim` name. In hidden Word through the
+conversion harness (`.agents/tasks/20261227-amsmath-names/probes/function-storage.ps1`, result
+`result-function-storage.txt`): each source converted by the add-in, inline in `see … here` or display as its own
+paragraph, then read from `OMath.Range.WordOpenXML`, from `word/document.xml` after saving as .docx, after reopening,
+and through `OmmlLatexWriter.Write` of the reopened equation; the paragraph text after the add-in's restore. Rendering:
+`tools/render/Invoke-ConversionRender.ps1` with `probes/render.tsv` (no add-in), read by eye (`result-render.txt`).
+
+| Operation or state | What happens | Consequence | Checked |
+|---|---|---|---|
+| U+2009 inside an `m:fName` run with `m:sty p` (`inj` U+2009 `lim`, `proj` U+2009 `lim`, with `m:limLow` in display and a subscript inline) | Kept at every step, in the one run, with `m:sty p`; the paragraph text holds it. Rendered as "inj lim" with a thin gap, the limit under the whole name in display and a subscript after it inline; without the U+2009 the name shows as "injlim" | A function name may hold U+2009 | 2026-12-27, 20261227-amsmath-names |
+| `&` in a math run outside an alignment row (`a\&b`, `a\;\&\;b`) | Set as an ordinary symbol: no space on either side unless the runs hold one (U+2004 runs stay separate around it) | `&` gets no relation spacing from Word: a relation `&` needs its spaces written out | 2026-12-27, 20261227-amsmath-names |
+| `&` from `\&` in an `m:eqArr` row (`aligned`, `align`: `a\&b&=c`) | Word takes it as an alignment point: the row is split at it, not at the `&` before `=`. After insertion Word merges the runs (`a` U+2004 `&` U+2004 `b&=c` becomes one run), and the read-back takes the first `&` as the alignment mark | A literal `&` cannot be written as a plain run in an alignment row; `\&` there is wrong today | 2026-12-27, 20261227-amsmath-names |
+
 ## Error underlines in the editor's text box
 
 Checked for underlining the live check's error in the LaTeX Editor's text box (`LatexTextBox`, `RICHEDIT50W`): in the

@@ -1,0 +1,26 @@
+A1: omaths 1; missing after insert: none
+A2: omaths 1; missing after insert: none
+A3: omaths 1; missing after insert: none
+A4: omaths 1; missing after insert: none
+A5: omaths 1; missing after insert: none
+A6: omaths 1; missing after insert: none
+A7: omaths 1; missing after insert: none
+A8: omaths 1; missing after insert: none
+F1: omaths 1; missing after insert: none
+F2: omaths 1; missing after insert: none
+F3: omaths 1; missing after insert: none
+F4: omaths 1; missing after insert: none
+F5: omaths 1; missing after insert: none
+A1 reopened: missing: none
+A2 reopened: missing: none
+A3 reopened: missing: none
+A4 reopened: missing: none
+A5 reopened: missing: none
+A6 reopened: missing: none
+A7 reopened: missing: none
+A8 reopened: missing: none
+F1 reopened: missing: none
+F2 reopened: missing: none
+F3 reopened: missing: none
+F4 reopened: missing: none
+F5 reopened: missing: none

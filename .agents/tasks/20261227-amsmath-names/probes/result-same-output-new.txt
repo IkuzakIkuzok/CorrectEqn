@@ -1,0 +1,26 @@
+Inline | \coth\limits_n a and \operatorname{coth}\limits_n a : both error MisplacedToken
+Inline | \coth\nolimits_n a and \operatorname{coth}\nolimits_n a : both error MisplacedToken
+Display | \coth\limits_n a and \operatorname{coth}\limits_n a : both error MisplacedToken
+Display | \coth\nolimits_n a and \operatorname{coth}\nolimits_n a : both error MisplacedToken
+\coth                                \operatorname{coth}          34/34 same
+\injlim                              \operatorname*{inj?lim}      34/34 same
+\projlim                             \operatorname*{proj?lim}     34/34 same
+\operatornamewithlimits{arg\,max}    \operatorname*{arg\,max}     34/34 same
+\operatornamewithlimits{Tr}          \operatorname*{Tr}           34/34 same
+\varinjlim                           \injlim                      34/34 same
+\varprojlim                          \projlim                     34/34 same
+\Hat{x}                              \hat{x}                      36/36 same
+\Check{x}                            \check{x}                    36/36 same
+\Tilde{x}                            \tilde{x}                    36/36 same
+\Acute{x}                            \acute{x}                    36/36 same
+\Grave{x}                            \grave{x}                    36/36 same
+\Dot{x}                              \dot{x}                      36/36 same
+\Ddot{x}                             \ddot{x}                     36/36 same
+\Breve{x}                            \breve{x}                    36/36 same
+\Bar{x}                              \bar{x}                      36/36 same
+\Vec{x}                              \vec{x}                      36/36 same
+\Hat x                               \hat x                       36/36 same
+\Hat{\Vec{AB}}                       \hat{\vec{AB}}               36/36 same
+\hdots                               \ldots                       36/36 same
+\And                                 \implies                     36/36 same
+new : 742 same, 0 differ
