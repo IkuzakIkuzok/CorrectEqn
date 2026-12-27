@@ -1,6 +1,7 @@
 using CorrectEqn.Core.Latex;
 using System;
 using System.Collections.Generic;
+using System.Text;
 using System.Xml.Linq;
 using static CorrectEqn.Core.Latex.LatexSymbols;
 using static CorrectEqn.Core.Omml;
@@ -15,7 +16,7 @@ internal sealed partial class LatexParser
         if (starred) Take();
         var limitFunction = starred || command == "operatornamewithlimits" || LatexSymbols.LimitFunctions.Contains(command);
         var name = Run(command is "operatorname" or "operatornamewithlimits"
-            ? RawGroup(starred ? @"\operatorname*" : @"\" + command)
+            ? OperatorName(starred ? @"\operatorname*" : @"\" + command)
             : LimitFunctionName(command));
         Properties(name).Add(Val("sty", "p"));
         recorder?.End(this.index);
@@ -38,6 +39,57 @@ internal sealed partial class LatexParser
             }
         }
         return E("func", E("fName", names), E("e", FunctionArgument()));
+    }
+
+    private string OperatorName(string command)
+    {
+        if (Peek() != "{") throw Error(LatexErrorKind.MissingArgument, detail: command);
+        var start = this.index;
+        Take();
+        var level = this.nesting;
+        var text = new StringBuilder();
+        while (true)
+        {
+            // Read the token itself, even inside a root degree where Peek can consume positioning commands.
+            Skip();
+            ReadToken();
+            var token = this.peekedToken;
+            var position = this.index;
+            if (IsNonAtom(token) && token != @"\label")
+            {
+                // Use the ordinary spacing commands, including those that produce no run.
+                foreach (var space in PrimaryContent()) text.Append(space.Value);
+                continue;
+            }
+            this.index += token.Length;
+            switch (token)
+            {
+                case "":
+                    throw Error(LatexErrorKind.UnbalancedGroup);
+                case "{":
+                    if (this.nesting == MaxNesting) throw Error(LatexErrorKind.NestingLimit, position);
+                    this.nesting++;
+                    this.peakNesting = Math.Max(this.peakNesting, this.nesting);
+                    continue;
+                case "}":
+                    if (this.nesting == level)
+                    {
+                        recorder?.Raw(start, this.index);
+                        return text.ToString();
+                    }
+                    this.nesting--;
+                    continue;
+                case "^" or "_" or "&" or "#" or "$" or @"\\":
+                    throw Error(LatexErrorKind.MisplacedToken, position);
+            }
+
+            if (this.peekedCommand is not string name) text.Append(token);
+            else if (LatexSymbols.Characters.TryGetValue(name, out var symbol) || LatexSymbols.MathComp.TryGetValue(name, out symbol))
+                text.Append(symbol);
+            else if (LatexSuggestions.IsKnown(name, LatexErrorKind.UnsupportedCommand, LatexMacros.Empty, strict: true))
+                throw Error(LatexErrorKind.MisplacedToken, position);
+            else throw Error(LatexErrorKind.UnsupportedCommand, position, token);
+        }
     }
 
     private static readonly HashSet<string> FunctionEndingCommands = new(

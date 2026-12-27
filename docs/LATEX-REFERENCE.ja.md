@@ -69,6 +69,8 @@ Word では一部の記号の空白が LaTeX と異なるため、アドイン�
 
 `\liminf`・`\limsup` と amsmath の `\injlim`・`\projlim` は、名前の中に細いスペース（U+2009）を含む関数名「lim inf」「lim sup」「inj lim」「proj lim」です。以前の版の CorrectEqn で変換した数式はスペースのない「liminf」「limsup」のままで、LaTeX に戻すと `\operatorname*{liminf}`（上下限が名前の横にある場合は `\operatorname{liminf}`）になり、見た目は変わりません。上下限の位置を変えずに新しい見た目にするには、LaTeX エディタで `\operatorname*{liminf}` を `\liminf` に、`\operatorname{liminf}` を `\liminf\nolimits` に書き直してください（`limsup` も同様です）。`\Hat \Check \Tilde \Acute \Grave \Dot \Ddot \Breve \Bar \Vec` は `\hat` … `\vec` と同じアクセントで、`\hdots` は `\ldots` と同じです。数式を LaTeX に戻したときは、小文字のアクセントと `\dots` になります。
 
+`\operatorname{…}`・`\operatorname*{…}`・`\operatornamewithlimits{…}` の引数は関数名で、全体が 1 つの立体の名前になります。名前の中の文字は書いたとおりに残り、`-`・`*`・`'` もハイフン・アスタリスク・アポストロフィのままです（Word では数式用の記号の形で表示されます）。空白は無視されます。名前に空白を入れるには、`\,`（`\operatorname*{arg\,max}` のように）、`\:`、`\;`、`\ `、`~`、`\enspace`、`\quad`、`\qquad` を使います。`\{ \} \# \% \& \_ \$` はその文字に、`\alpha` や `\backslash` などの記号のコマンドはその記号になります。そのほかのコマンド、`\\`、`^ _ & # $` は名前の中に書けません。以前の版の CorrectEqn で変換した数式では、引数がコマンドも含めて書いたとおりの文字のまま残っています（「arg\,max」など）。LaTeX に戻すと、バックスラッシュは `\backslash`、空白は `\ ` になり（`\operatorname*{arg\backslash,max}`）、見た目は変わりません。意図した見た目にするには、LaTeX エディタで名前を本来の形に書き直してください（例: `\operatorname*{arg\backslash,max}` を `\operatorname*{arg\,max}` に）。`~` や `^` を含む名前は LaTeX に戻せません。
+
 `\overbracket`・`\underbracket`・`\overparen`・`\underparen` にも、`\overbrace`・`\underbrace` と同様に、上に置く括弧には `^`、下に置く括弧には `_` で注釈を付けられます。
 
 `\prescript{上付き}{下付き}{本体}` は本体の前に添字を置きます。空の添字や、コマンドの後に通常の添字を付ける形にも対応します。
@@ -111,7 +113,7 @@ Word では一部の記号の空白が LaTeX と異なるため、アドイン�
 \DeclareMathOperator{\tr}{tr}
 ```
 
-ファイルには空白、`%` コメント、`\newcommand`、`\renewcommand`、`\DeclareMathOperator` を書けます（`*` 付きの演算子は `\lim` と同様に、ディスプレイスタイルでは上下限を下と上に、それ以外では横に置きます）。
+ファイルには空白、`%` コメント、`\newcommand`、`\renewcommand`、`\DeclareMathOperator` を書けます（`*` 付きの演算子は `\lim` と同様に、ディスプレイスタイルでは上下限を下と上に、それ以外では横に置きます）。`\DeclareMathOperator` に与える名前は、`\operatorname` の引数と同じ規則で読まれます（前述の `\operatorname` の説明を参照）。
 名前には半角英字を使い、大文字と小文字は区別します。`\newcommand` と `\renewcommand` はマクロ名を囲む波括弧を省略できます。
 `*` 付きの形も書けますが、`*` の有無で動作は変わりません。引数の個数は 0～9 個で、1 個以上の場合は `[1]`～`[9]` で指定し、定義の中では `#1`～`#9` で参照します。
 既存のマクロや組み込みコマンドを置き換えるには `\renewcommand` を使います。`\newcommand` で既知の名前は定義できません。

@@ -266,6 +266,28 @@ public static partial class OmmlLatexWriter
     private static readonly Dictionary<string, string> LimitCommands =
         LatexSymbols.LimitFunctions.ToDictionary(LatexSymbols.LimitFunctionName, command => @"\" + command);
 
+    private static string OperatorNameSpelling(string value)
+    {
+        var text = new StringBuilder();
+        for (var i = 0; i < value.Length; i++)
+        {
+            var c = value[i].ToString();
+            if (char.IsSurrogatePair(value, i)) c += value[++i];
+            var token = c switch
+            {
+                @"\" => @"\backslash",
+                "~" or "^" => throw new OmmlNotWritableException($"U+{(int)c[0]:X4} in an operator name"),
+                "{" or "}" or "#" or "%" or "&" or "_" or "$" or " " => Character(c),
+                _ when c[0] is > ' ' and < '\u007f' => c,
+                "\u2212" or "\u2217" or "\u2032" or "\u2033" => c,
+                _ => Character(c, upright: true),
+            };
+            if (i > 0 && LatexLexer.IsLetter(c[0]) && LatexLexer.IsLetter(value[i - 1])) text.Append(token);
+            else Append(text, token);
+        }
+        return text.ToString();
+    }
+
     private static string Function(XElement node, Style style)
     {
         var name = Child(node, "fName");
@@ -287,7 +309,7 @@ public static partial class OmmlLatexWriter
         var standard = LimitCommands.TryGetValue(value, out var command);
         if (!standard)
             command = !limits && LatexSymbols.Functions.Contains(value)
-                ? @"\" + value : (limits ? @"\operatorname*" : @"\operatorname") + Braces(value);
+                ? @"\" + value : (limits ? @"\operatorname*" : @"\operatorname") + Braces(OperatorNameSpelling(value));
         if (scripts.Length > 0 && (standard || limits) && style.Display != limits)
             command += limits ? @"\limits" : @"\nolimits";
         var operand = Sequence(Child(node, "e"), style);
