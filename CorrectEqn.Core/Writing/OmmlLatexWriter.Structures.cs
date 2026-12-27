@@ -263,6 +263,9 @@ public static partial class OmmlLatexWriter
         return Join(name + Scripts(node, style), operand);
     }
 
+    private static readonly Dictionary<string, string> LimitCommands =
+        LatexSymbols.LimitFunctions.ToDictionary(LatexSymbols.LimitFunctionName, command => @"\" + command);
+
     private static string Function(XElement node, Style style)
     {
         var name = Child(node, "fName");
@@ -281,9 +284,10 @@ public static partial class OmmlLatexWriter
         }
         var run = name.Element(M + "r");
         var value = run?.Value ?? "";
-        var standard = LatexSymbols.LimitFunctions.Contains(value);
-        var command = standard || !limits && LatexSymbols.Functions.Contains(value)
-            ? @"\" + value : (limits ? @"\operatorname*" : @"\operatorname") + Braces(value);
+        var standard = LimitCommands.TryGetValue(value, out var command);
+        if (!standard)
+            command = !limits && LatexSymbols.Functions.Contains(value)
+                ? @"\" + value : (limits ? @"\operatorname*" : @"\operatorname") + Braces(value);
         if (scripts.Length > 0 && (standard || limits) && style.Display != limits)
             command += limits ? @"\limits" : @"\nolimits";
         var operand = Sequence(Child(node, "e"), style);

@@ -13,8 +13,10 @@ internal sealed partial class LatexParser
     {
         var starred = command == "operatorname" && Peek() == "*";
         if (starred) Take();
-        var limitFunction = starred || LatexSymbols.LimitFunctions.Contains(command);
-        var name = Run(command == "operatorname" ? RawGroup(starred ? @"\operatorname*" : @"\operatorname") : command);
+        var limitFunction = starred || command == "operatornamewithlimits" || LatexSymbols.LimitFunctions.Contains(command);
+        var name = Run(command is "operatorname" or "operatornamewithlimits"
+            ? RawGroup(starred ? @"\operatorname*" : @"\" + command)
+            : LimitFunctionName(command));
         Properties(name).Add(Val("sty", "p"));
         recorder?.End(this.index);
         var (sub, sup, location) = ReadScripts(limits: limitFunction);
@@ -39,7 +41,7 @@ internal sealed partial class LatexParser
     }
 
     private static readonly HashSet<string> FunctionEndingCommands = new(
-        ("bmod pmod mod pod operatorname sideset overbrace underbrace overset underset stackrel " +
+        ("bmod pmod mod pod operatorname operatornamewithlimits sideset overbrace underbrace overset underset stackrel " +
         "frac dfrac tfrac cfrac sfrac nicefrac binom dbinom tbinom left " +
         ", : ; quad qquad thinspace medspace thickspace nobreakspace enspace text textrm mbox textbf textit").Split(' '),
         StringComparer.Ordinal);

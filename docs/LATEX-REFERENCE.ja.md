@@ -17,7 +17,7 @@
 | 二項演算子 | `\pm \mp \times \div \cdot \ast \circ \bullet \oplus \ominus \otimes \cap \cup \wedge \land \vee \lor \neg \lnot \setminus`、`\amalg \bigtriangledown \bigtriangleup \dagger \ddagger \odot \oslash \sqcap \sqcup \star \triangleleft \triangleright \uplus \wr \diamond \bigcirc` |
 | 関係記号 | `\leq \le \geq \ge \neq \ne \approx \equiv \sim \simeq \cong \propto \ll \gg \subset \subseteq \supset \supseteq \in \notin \ni \perp \parallel \mid`、`\asymp \bowtie \dashv \doteq \frown \smile \models \prec \preceq \succ \succeq \sqsubseteq \sqsupseteq \vdash \owns` |
 | 矢印 | `\xrightarrow[…]{…} \xleftarrow[…]{…}`（上下両方にラベルがある場合、Word 上で後から下側のラベルを編集しても矢印の幅は変わりません）、`\to \rightarrow \leftarrow \gets \Rightarrow \Leftarrow \Leftrightarrow \leftrightarrow \longrightarrow \longleftarrow \Longrightarrow \Longleftrightarrow \mapsto \implies \iff \uparrow \downarrow`、`\hookleftarrow \hookrightarrow \leftharpoondown \leftharpoonup \rightharpoondown \rightharpoonup \Longleftarrow \longleftrightarrow \longmapsto \nearrow \nwarrow \searrow \swarrow \Uparrow \Downarrow \updownarrow \Updownarrow \impliedby` |
-| その他の記号 | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`、`\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \tcohm \tcmu \tcperthousand \tcpertenthousand \tccelsius \tccentigrade \tcdegree \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso` |
+| その他の記号 | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`、`\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \tcohm \tcmu \tcperthousand \tcpertenthousand \tccelsius \tccentigrade \tcdegree \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso \hdots` |
 | AMS symbols | `amssymb` の全記号（「対応していないもの」に挙げたものを除く） |
 | エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
 | 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`、バックスラッシュ + スペース |
@@ -28,11 +28,11 @@
 | 否定 | `\not` は否定形の文字が存在する場合のみ対応（例: `\not=` `\not\in` `\not\subseteq`）。`\not\leqslant` などは Word が斜線を重ねて表示できないためエラーになります。 |
 | 上付き・下付き | `x^a`、`x_a`、`x_a^b`、土台のない添字（`{}^{14}C`）、`\prescript{上付き}{下付き}{本体}` |
 | 大型演算子 | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`（上下限、`\limits` / `\nolimits` 付きも可）、`\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint`、四隅の添字 `\sideset{_a^b}{_c^d}\sum` |
-| 関数 | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \dim \ker \deg \arg \hom`、`\operatorname{…}` |
-| 極限型の関数 | `\lim \max \min \sup \inf \liminf \limsup \Pr \det \gcd`、`\operatorname*{…}`（上下限は、ディスプレイスタイルでは名前の下と上に、それ以外では横に置かれます。`\limits` / `\nolimits` を付けるとそれに従います） |
+| 関数 | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \coth \log \ln \lg \exp \dim \ker \deg \arg \hom`、`\operatorname{…}` |
+| 極限型の関数 | `\lim \max \min \sup \inf \liminf \limsup \Pr \det \gcd \injlim \projlim`、`\operatorname*{…}`（`\operatornamewithlimits{…}` も同じ）（上下限は、ディスプレイスタイルでは名前の下と上に、それ以外では横に置かれます。`\limits` / `\nolimits` を付けるとそれに従います） |
 | 括弧 | `\left … \middle … \right`（中身に合わせて伸びる）、`\big \Big \bigg \Bigg` とその `l` / `r` / `m` 付き（大きさは反映されず、通常の大きさの括弧になります）；`\ab(…)`（physics2；`[ ] \{ \} < > \lbrace \langle \vert \Vert`、縦棒、バックスラッシュ + 縦棒にも対応；`\ab*`、`\ab\big` … `\ab\Biggg`）、`\pab \bab \Bab \vab \aab \Vab` |
 | 括弧に使える文字 | `( ) [ ] / . \{ \} \langle \rangle \lfloor \rfloor \lceil \rceil \lvert \rvert \lVert \rVert \vert \Vert`、縦棒、バックスラッシュ + 縦棒、`\lbrace \rbrace \backslash` |
-| アクセント | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`、`\mathring \dddot \ddddot` |
+| アクセント | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`、`\mathring \dddot \ddddot`、`\Hat \Check \Tilde \Acute \Grave \Dot \Ddot \Breve \Bar \Vec` |
 | 上下に置くもの | `\overline \underline \overbracket \underbracket \overparen \underparen \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset \overrightarrow \overleftarrow \overleftrightarrow \underrightarrow \underleftarrow \underleftrightarrow` |
 | 剰余 | `\bmod \pmod{n} \mod{n} \pod{n}` |
 | 見えない数式・寸法の調整 | `\phantom \hphantom \vphantom \mathstrut \smash \mathrlap` |
@@ -66,6 +66,8 @@ Word では一部の記号の空白が LaTeX と異なるため、アドイン�
 `\mathstrut` は `\vphantom{(}` と同じです。
 
 `mathcomp` の記号 `\tcohm` と `\tcmu` は立体のオーム記号（U+2126）とマイクロ記号（U+00B5）、`\tcperthousand`・`\tcpertenthousand`・`\tccelsius`（`\tccentigrade`）・`\tcdegree` はパーミル記号（U+2030）・パーミリアド記号（U+2031）・セルシウス度記号（U+2103）・度記号（U+00B0）です。数式を LaTeX に戻したときは、コマンドではなくこれらの文字になります（オーム記号とマイクロ記号は `\mathrm{…}` の中）。
+
+amsmath の `\injlim` と `\projlim` は、名前の中に細いスペース（U+2009）を含む関数名「inj lim」「proj lim」です。`\Hat \Check \Tilde \Acute \Grave \Dot \Ddot \Breve \Bar \Vec` は `\hat` … `\vec` と同じアクセントで、`\hdots` は `\ldots` と同じです。数式を LaTeX に戻したときは、小文字のアクセントと `\dots` になります。
 
 `\overbracket`・`\underbracket`・`\overparen`・`\underparen` にも、`\overbrace`・`\underbrace` と同様に、上に置く括弧には `^`、下に置く括弧には `_` で注釈を付けられます。
 
@@ -147,7 +149,7 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
-- `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`
+- `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`; `\varinjlim` → `\injlim`; `\varprojlim` → `\projlim`
 - `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\tcdigitoldstyle{x}` → `\mathrm{x}`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除
 
 ## 対応していないもの

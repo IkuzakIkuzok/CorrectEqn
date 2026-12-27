@@ -1,0 +1,2 @@
+- [Codex] Used a shared switch for limit-function name text and derived the writer’s reverse lookup from it (preserves exact thin-space matching).
+- [Codex] Reused the existing operator-name argument parser and limit handling for `\operatornamewithlimits` (preserves typed-command error details).

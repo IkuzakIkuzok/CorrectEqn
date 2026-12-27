@@ -37,6 +37,8 @@ internal static class LatexApproximations
         (new Approximation(@"\idotsint", @"\idotsint", @"\int\cdots\int"), @"{\int\cdots\int}"),
         (new Approximation(@"\varlimsup", @"\varlimsup", @"\limsup"), @"{\limsup}"),
         (new Approximation(@"\varliminf", @"\varliminf", @"\liminf"), @"{\liminf}"),
+        (new Approximation(@"\varinjlim", @"\varinjlim", @"\injlim"), @"{\injlim}"),
+        (new Approximation(@"\varprojlim", @"\varprojlim", @"\projlim"), @"{\projlim}"),
         (new Approximation(@"\pmb", @"\pmb{x}", @"\boldsymbol{x}"), @"[1]{\boldsymbol{#1}}"),
         (new Approximation(@"\mathpunct", @"\mathpunct{x}", @"x\,"), @"[1]{{#1}\,}"),
         (new Approximation(@"\mathord", @"\mathord{x}", @"x"), @"[1]{{#1}}"),

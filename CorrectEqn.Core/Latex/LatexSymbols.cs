@@ -399,6 +399,7 @@ internal static class LatexSymbols
         ["dotsm"] = "⋯",
         ["dotsc"] = "…",
         ["dotso"] = "…",
+        ["hdots"] = "…",
 
         // AMS miscellaneous symbols.
         ["backprime"] = "\u2035", // REVERSED PRIME
@@ -520,6 +521,16 @@ internal static class LatexSymbols
         ["mathring"] = "\u030A", // COMBINING RING ABOVE
         ["dddot"] = "\u20DB", // COMBINING THREE DOTS ABOVE
         ["ddddot"] = "\u20DC", // COMBINING FOUR DOTS ABOVE
+        ["Hat"] = "\u0302", // COMBINING CIRCUMFLEX ACCENT
+        ["Check"] = "\u030C", // COMBINING CARON
+        ["Tilde"] = "\u0303", // COMBINING TILDE
+        ["Acute"] = "\u0301", // COMBINING ACUTE ACCENT
+        ["Grave"] = "\u0300", // COMBINING GRAVE ACCENT
+        ["Dot"] = "\u0307", // COMBINING DOT ABOVE
+        ["Ddot"] = "\u0308", // COMBINING DIAERESIS
+        ["Breve"] = "\u0306", // COMBINING BREVE
+        ["Bar"] = "\u0305", // COMBINING OVERLINE
+        ["Vec"] = "\u20D7", // COMBINING RIGHT ARROW ABOVE
     };
 
     internal static readonly HashSet<string> UppercaseGreek = new(StringComparer.Ordinal)
@@ -531,14 +542,21 @@ internal static class LatexSymbols
     {
         "sin", "cos", "tan", "cot", "sec", "csc",
         "arcsin", "arccos", "arctan",
-        "sinh", "cosh", "tanh",
+        "sinh", "cosh", "tanh", "coth",
         "log", "ln", "lg", "exp",
         "dim", "ker", "deg", "arg", "hom",
     };
 
     internal static readonly HashSet<string> LimitFunctions = new(StringComparer.Ordinal)
     {
-        "lim", "max", "min", "sup", "inf", "liminf", "limsup", "Pr", "det", "gcd",
+        "lim", "max", "min", "sup", "inf", "liminf", "limsup", "Pr", "det", "gcd", "injlim", "projlim",
+    };
+
+    internal static string LimitFunctionName(string command) => command switch
+    {
+        "injlim" => "inj\u2009lim",
+        "projlim" => "proj\u2009lim",
+        _ => command,
     };
 
     internal static readonly HashSet<string> DisplayEnvironments = new(StringComparer.Ordinal)

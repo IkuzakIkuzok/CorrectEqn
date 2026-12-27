@@ -443,7 +443,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         if (LatexSymbols.Characters.TryGetValue(command, out var character) || LatexSymbols.MathComp.TryGetValue(command, out character))
             return ExplicitArrowSpaces(token) ? [Run("\u2004"), Symbol(command, character), Run("\u2004")] : [Symbol(command, character)];
         if (LatexSymbols.Nary.TryGetValue(command, out character)) return [Nary(command, character)];
-        if (LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command) || command == "operatorname")
+        if (LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command)
+            || command is "operatorname" or "operatornamewithlimits")
             return [Function(command)];
         if (LatexSymbols.Accents.TryGetValue(command, out character))
             return [E("acc", E("accPr", Val("chr", character)), E("e", Argument(token)))];
