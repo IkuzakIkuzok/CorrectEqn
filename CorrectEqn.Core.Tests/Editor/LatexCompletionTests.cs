@@ -20,7 +20,7 @@ public sealed class LatexCompletionTests
     [Fact] // V1, V5
     public void OffersStrictNamesInOrdinalOrder()
     {
-        Assert.Equal(600, vocabulary.Commands.Count);
+        Assert.Equal(601, vocabulary.Commands.Count);
         Assert.All(vocabulary.Commands, name => Assert.Matches("^[A-Za-z]+$", name));
         Assert.Equal(vocabulary.Commands.Distinct().OrderBy(name => name, StringComparer.Ordinal), vocabulary.Commands);
         Assert.Equal(environments, vocabulary.Environments);
@@ -172,7 +172,7 @@ public sealed class LatexCompletionTests
     {
         var context = LatexCompletion.Find(@"\math", 5, 0, vocabulary);
         Assert.NotNull(context);
-        Assert.Equal(16, context.Names.Count);
+        Assert.Equal(17, context.Names.Count);
         Assert.Equal(["mathbb", "mathbf", "mathcal", "mathdollar", "mathellipsis", "mathfrak", "mathit", "mathnormal"],
             context.Names.Take(8));
         Assert.All(context.Names, name => Assert.StartsWith("math", name, StringComparison.Ordinal));

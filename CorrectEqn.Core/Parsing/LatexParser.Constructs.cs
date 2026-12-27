@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using static CorrectEqn.Core.Omml;
 
@@ -129,12 +130,12 @@ internal sealed partial class LatexParser
         return result;
     }
 
-    private List<XElement> Phantom(string command, string token)
+    private static List<XElement> Phantom(string command, List<XElement> content)
     {
         var properties = E("phantPr", Val("show", "0"));
         if (command == "hphantom") properties.Add(Val("zeroAsc", "1"), Val("zeroDesc", "1"));
         if (command == "vphantom") properties.Add(Val("zeroWid", "1"));
-        return [E("phant", properties, E("e", Argument(token)))];
+        return [E("phant", properties, E("e", content))];
     }
 
     private List<XElement> GroupArrow(string command, string token)
@@ -148,13 +149,28 @@ internal sealed partial class LatexParser
 
     private List<XElement> Radical(string token)
     {
-        var degree = InStyle(MathStyle.SS, OptionalArgument);
+        var degree = InStyle(MathStyle.SS, () => OptionalArgument(rootDegree: true));
         return [E("rad", E("radPr", Val("degHide", degree is null ? "1" : "0")), E("deg", degree), E("e", Argument(token)))];
+    }
+
+    private static readonly Regex RootPositionArgument = new(@"\G(?:[0-9]|\{\s*[+-]?[0-9]+\s*\})");
+
+    private void DropRootPosition(string token)
+    {
+        var position = this.index;
+        if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
+        this.index += token.Length;
+        Skip();
+        var argument = RootPositionArgument.Match(this.source, this.index, this.limit - this.index);
+        if (!argument.Success) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
+        this.index += argument.Length;
+        recorder?.Token(position, this.index);
+        this.parserApproximations.Add((position, token));
     }
 
     private List<XElement> ExtensibleArrow(string command, string token)
     {
-        var lower = InStyle(this.ScriptStyle, OptionalArgument) ?? [];
+        var lower = InStyle(this.ScriptStyle, () => OptionalArgument(rootDegree: false)) ?? [];
         var upper = StyleArgument(token, this.ScriptStyle);
         var both = upper.Count > 0 && lower.Count > 0;
         var position = upper.Count == 0 && lower.Count > 0 ? "top" : "bot";

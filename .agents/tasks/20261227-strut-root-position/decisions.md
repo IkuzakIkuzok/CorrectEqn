@@ -1,0 +1,2 @@
+- [Codex] Reused the existing vertical phantom renderer for `\mathstrut` (ensures identical OMML).
+- [Codex] Used a scoped degree flag and consumed positioning commands during token lookup (preserves nested degrees, script attachment, and argument boundaries).

@@ -22,7 +22,7 @@
 | エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
 | 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`、バックスラッシュ + スペース |
 | 分数 | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom` |
-| 根号 | `\sqrt{x}`、`\sqrt[n]{x}` |
+| 根号 | `\sqrt{x}`、`\sqrt[n]{x}`（次数の中の `\leftroot`・`\uproot` は近似変換が必要です） |
 | 囲み | `\boxed{…}` |
 | 打ち消し線 | `\cancel{…} \bcancel{…} \xcancel{…}` |
 | 否定 | `\not` は否定形の文字が存在する場合のみ対応（例: `\not=` `\not\in` `\not\subseteq`）。`\not\leqslant` などは Word が斜線を重ねて表示できないためエラーになります。 |
@@ -35,7 +35,7 @@
 | アクセント | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`、`\mathring \dddot \ddddot` |
 | 上下に置くもの | `\overline \underline \overbracket \underbracket \overparen \underparen \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset \overrightarrow \overleftarrow \overleftrightarrow \underrightarrow \underleftarrow \underleftrightarrow` |
 | 剰余 | `\bmod \pmod{n} \mod{n} \pod{n}` |
-| 見えない数式・寸法の調整 | `\phantom \hphantom \vphantom \smash \mathrlap` |
+| 見えない数式・寸法の調整 | `\phantom \hphantom \vphantom \mathstrut \smash \mathrlap` |
 | 数式のグループ | `\ensuremath{…}` |
 | 色 | `\color{spec}`、`\textcolor{spec}{x}`。xcolor の基本色名: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white。`[model]{values}` による `rgb`、`RGB`、`HTML`、`gray` モデル |
 | 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
@@ -62,6 +62,8 @@ Word では一部の記号の空白が LaTeX と異なるため、アドイン�
 `\sfrac` と `\nicefrac` は斜めの分数になります。
 
 `\smash{x}`（または `[tb]`）はベースラインより上の高さと下の深さを、`[t]` は上側だけ、`[b]` は下側だけをゼロにします。`\mathrlap{x}` は内容を表示したまま幅をゼロにします。
+
+`\mathstrut` は `\vphantom{(}` と同じです。
 
 `\overbracket`・`\underbracket`・`\overparen`・`\underparen` にも、`\overbrace`・`\underbrace` と同様に、上に置く括弧には `^`、下に置く括弧には `_` で注釈を付けられます。
 
@@ -128,6 +130,8 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 未対応の色指定は削除され、確認画面にも表示されます。下の一覧にあるコマンドのうち、引数を取るものについては、省略可能な引数や `*` 付きの形には対応しません。ただし `\mathllap` と `\mathclap` は例外です。省略可能な引数によるスタイル指定は反映されますが、文字を重ねて表示する効果は失われます。
 
 `\sfrac[instance]{a}[separator]{b}`、`\nicefrac[font]{a}{b}`、`\overbracket[thickness][height]{x}`、`\underbracket[thickness][height]{x}` のオプションは通常の変換ではエラーになります。近似変換ではオプションを削除し、該当するコマンドをそれぞれ一度ずつ一覧に表示します。無効な `\smash` オプションはどちらの変換でもエラーになります。
+
+`\sqrt[…]` の次数の中の `\leftroot{n}`・`\uproot{n}` は厳密な変換ではエラーになります。Word では次数の位置を動かせないため、近似変換ではこれらを削除し、コマンドごとに 1 回表示します。
 
 行間指定 `\\[length]` と `\\*[length]` は通常の変換ではエラーになります。近似変換では行間指定を削除し、
 複数行に指定があっても `\\[…]` → `\\` を一度だけ一覧に表示します。Word の行間指定は個々の行ではなく配列全体に適用されるためです。

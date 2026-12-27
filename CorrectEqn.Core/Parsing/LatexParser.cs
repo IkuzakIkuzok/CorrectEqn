@@ -23,6 +23,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private string? activeColor;
     private MathStyle style = input.Mode == MathMode.Display ? MathStyle.D : MathStyle.T;
     private bool reducedContext;
+    private bool inRootDegree;
     private bool probeItems;
     // Monotonic counters include descendants without inspecting or annotating the output XML.
     // A scope's snapshots let its reproducibility check include every nested construct.
@@ -124,9 +125,14 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
 
     private string Peek()
     {
-        Skip();
-        if (this.index != this.peekedIndex) ReadToken();
-        return this.peekedToken;
+        while (true)
+        {
+            Skip();
+            if (this.index != this.peekedIndex) ReadToken();
+            // Removing a shift before parsing atoms keeps scripts and command arguments attached.
+            if (!this.inRootDegree || this.peekedCommand is not ("leftroot" or "uproot")) return this.peekedToken;
+            DropRootPosition(this.peekedToken);
+        }
     }
 
     // The command name of the next token (without the backslash), or null when it is not a command.
@@ -463,7 +469,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             "smash" or "mathrlap" => ShownPhantom(command, token, position),
             "prescript" => Prescript(token),
             "sideset" => Sideset(token, position),
-            "phantom" or "hphantom" or "vphantom" => Phantom(command, token),
+            "phantom" or "hphantom" or "vphantom" => Phantom(command, Argument(token)),
+            "mathstrut" => Phantom("vphantom", [Run("(")]),
             "overrightarrow" or "overleftarrow" or "overleftrightarrow" or
                 "underrightarrow" or "underleftarrow" or "underleftrightarrow" => GroupArrow(command, token),
             "sqrt" => Radical(token),
@@ -545,12 +552,15 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         this.parserApproximations.Add((position, token));
     }
 
-    private List<XElement>? OptionalArgument()
+    private List<XElement>? OptionalArgument(bool rootDegree)
     {
         if (Peek() != "[") return null;
         recorder?.Begin(StructureRecorder.Kind.Optional, this.index);
         Take();
+        var saved = this.inRootDegree;
+        this.inRootDegree |= rootDegree;
         var content = Sequence(() => Peek() == "]");
+        this.inRootDegree = saved;
         Take();
         recorder?.End(this.index);
         return content;

@@ -25,7 +25,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Boxes | `\boxed{…}` |
 | Cancellation | `\cancel{…} \bcancel{…} \xcancel{…}` |
 | Negation | `\not` only where a negated character exists, e.g. `\not=` `\not\in` `\not\subseteq`; others such as `\not\leqslant` are rejected because Word cannot overlay the slash. |
-| Roots | `\sqrt{x}`, `\sqrt[n]{x}` |
+| Roots | `\sqrt{x}`, `\sqrt[n]{x}` (`\leftroot` and `\uproot` in the degree need approximate conversion) |
 | Scripts | `x^a`, `x_a`, `x_a^b`, scripts without a base (`{}^{14}C`), and `\prescript{sup}{sub}{base}` |
 | Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits`; `\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint`; corner scripts with `\sideset{_a^b}{_c^d}\sum` |
 | Functions | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \log \ln \lg \exp \dim \ker \deg \arg \hom`, `\operatorname{…}` |
@@ -35,7 +35,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Accents | `\hat \widehat \bar \tilde \widetilde \vec \dot \ddot \acute \grave \breve \check`; `\mathring \dddot \ddddot` |
 | Over/under | `\overline \underline \overbracket \underbracket \overparen \underparen \overbrace{…}^{…} \underbrace{…}_{…} \overset \stackrel \underset \overrightarrow \overleftarrow \overleftrightarrow \underrightarrow \underleftarrow \underleftrightarrow` |
 | Modulo | `\bmod \pmod{n} \mod{n} \pod{n}` |
-| Phantoms | `\phantom \hphantom \vphantom \smash \mathrlap` |
+| Phantoms | `\phantom \hphantom \vphantom \mathstrut \smash \mathrlap` |
 | Math groups | `\ensuremath{…}` |
 | Color | `\color{spec}`, `\textcolor{spec}{x}`; xcolor base names: red, green, blue, brown, lime, orange, pink, purple, teal, violet, cyan, magenta, yellow, olive, black, darkgray, gray, lightgray, white; models `rgb`, `RGB`, `HTML`, `gray` via `[model]{values}` |
 | Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
@@ -62,6 +62,8 @@ Brackets, letters, and digits written right after a function name such as `\sin`
 `\sfrac` and `\nicefrac` produce skewed fractions.
 
 `\smash{x}` (or `[tb]`) removes ascent and descent; `[t]` removes only ascent and `[b]` only descent. `\mathrlap{x}` keeps visible content with zero width.
+
+`\mathstrut` is `\vphantom{(}`.
 
 `\overbracket`, `\underbracket`, `\overparen`, and `\underparen` take labels with `^` for over forms and `_` for under forms, like `\overbrace` and `\underbrace`.
 
@@ -127,6 +129,8 @@ Approximate conversion is offered when strict conversion fails; the dialog is de
 Unsupported color specifications are dropped; the dialog warns about this. Commands in the list below that take an argument do not accept optional arguments or star forms. `\mathllap` and `\mathclap` are the exception: a style switch in their optional argument is applied, but the overlap is lost.
 
 Options of `\sfrac[instance]{a}[separator]{b}`, `\nicefrac[font]{a}{b}`, `\overbracket[thickness][height]{x}`, `\underbracket[thickness][height]{x}` are rejected in strict conversion. Approximate conversion drops the options and lists each affected command once. Invalid `\smash` options remain errors in both modes.
+
+`\leftroot{n}` and `\uproot{n}` in the degree of `\sqrt[…]` are rejected in strict conversion. Word cannot move a root's degree, so approximate conversion drops them and lists each command once.
 
 Row spacing `\\[length]` and `\\*[length]` is rejected in strict conversion. Approximate conversion drops the spacing
 and lists `\\[…]` → `\\` once, even for multiple rows. Word sets spacing for the whole array rather than individual rows.

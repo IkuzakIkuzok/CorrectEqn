@@ -135,6 +135,7 @@ internal sealed partial class LatexParser
             nesting = this.nesting - 1,
             style = this.style,
             reducedContext = this.reducedContext,
+            inRootDegree = this.inRootDegree,
             probeItems = true,
         };
         // The open brackets the probe is inside, each with the peak nesting before it.
