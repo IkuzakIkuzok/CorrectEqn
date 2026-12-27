@@ -17,7 +17,7 @@
 | 二項演算子 | `\pm \mp \times \div \cdot \ast \circ \bullet \oplus \ominus \otimes \cap \cup \wedge \land \vee \lor \neg \lnot \setminus`、`\amalg \bigtriangledown \bigtriangleup \dagger \ddagger \odot \oslash \sqcap \sqcup \star \triangleleft \triangleright \uplus \wr \diamond \bigcirc` |
 | 関係記号 | `\leq \le \geq \ge \neq \ne \approx \equiv \sim \simeq \cong \propto \ll \gg \subset \subseteq \supset \supseteq \in \notin \ni \perp \parallel \mid`、`\asymp \bowtie \dashv \doteq \frown \smile \models \prec \preceq \succ \succeq \sqsubseteq \sqsupseteq \vdash \owns` |
 | 矢印 | `\xrightarrow[…]{…} \xleftarrow[…]{…}`（上下両方にラベルがある場合、Word 上で後から下側のラベルを編集しても矢印の幅は変わりません）、`\to \rightarrow \leftarrow \gets \Rightarrow \Leftarrow \Leftrightarrow \leftrightarrow \longrightarrow \longleftarrow \Longrightarrow \Longleftrightarrow \mapsto \implies \iff \uparrow \downarrow`、`\hookleftarrow \hookrightarrow \leftharpoondown \leftharpoonup \rightharpoondown \rightharpoonup \Longleftarrow \longleftrightarrow \longmapsto \nearrow \nwarrow \searrow \swarrow \Uparrow \Downarrow \updownarrow \Updownarrow \impliedby` |
-| その他の記号 | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`、`\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso` |
+| その他の記号 | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`、`\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \tcohm \tcmu \tcperthousand \tcpertenthousand \tccelsius \tccentigrade \tcdegree \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso` |
 | AMS symbols | `amssymb` の全記号（「対応していないもの」に挙げたものを除く） |
 | エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
 | 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`、バックスラッシュ + スペース |
@@ -64,6 +64,8 @@ Word では一部の記号の空白が LaTeX と異なるため、アドイン�
 `\smash{x}`（または `[tb]`）はベースラインより上の高さと下の深さを、`[t]` は上側だけ、`[b]` は下側だけをゼロにします。`\mathrlap{x}` は内容を表示したまま幅をゼロにします。
 
 `\mathstrut` は `\vphantom{(}` と同じです。
+
+`mathcomp` の記号 `\tcohm` と `\tcmu` は立体のオーム記号（U+2126）とマイクロ記号（U+00B5）、`\tcperthousand`・`\tcpertenthousand`・`\tccelsius`（`\tccentigrade`）・`\tcdegree` はパーミル記号（U+2030）・パーミリアド記号（U+2031）・セルシウス度記号（U+2103）・度記号（U+00B0）です。数式を LaTeX に戻したときは、コマンドではなくこれらの文字になります（オーム記号とマイクロ記号は `\mathrm{…}` の中）。
 
 `\overbracket`・`\underbracket`・`\overparen`・`\underparen` にも、`\overbrace`・`\underbrace` と同様に、上に置く括弧には `^`、下に置く括弧には `_` で注釈を付けられます。
 
@@ -146,7 +148,7 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
 - `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`
-- `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除
+- `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\tcdigitoldstyle{x}` → `\mathrm{x}`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除
 
 ## 対応していないもの
 

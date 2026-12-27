@@ -440,7 +440,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         if (token is "}" or @"\end" or @"\right" or @"\middle") throw Error(LatexErrorKind.UnbalancedGroup, position);
         if (token is "&" or @"\\" or "$" or "#" or "") throw Error(LatexErrorKind.MisplacedToken, position);
         if (command is null) return [Character(token)];
-        if (LatexSymbols.Characters.TryGetValue(command, out var character))
+        if (LatexSymbols.Characters.TryGetValue(command, out var character) || LatexSymbols.MathComp.TryGetValue(command, out character))
             return ExplicitArrowSpaces(token) ? [Run("\u2004"), Symbol(command, character), Run("\u2004")] : [Symbol(command, character)];
         if (LatexSymbols.Nary.TryGetValue(command, out character)) return [Nary(command, character)];
         if (LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command) || command == "operatorname")
@@ -514,7 +514,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private static XElement Symbol(string command, string character)
     {
         var run = Run(character);
-        if (LatexSymbols.UppercaseGreek.Contains(command)) Properties(run).Add(Val("sty", "p"));
+        if (LatexSymbols.UppercaseGreek.Contains(command) || command is "tcohm" or "tcmu") Properties(run).Add(Val("sty", "p"));
         return run;
     }
 

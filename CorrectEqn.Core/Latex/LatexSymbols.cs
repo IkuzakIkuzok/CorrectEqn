@@ -469,6 +469,18 @@ internal static class LatexSymbols
         ["$"] = "$",
     };
 
+    // Keep these out of Characters so OmmlLatexWriter emits the characters without requiring mathcomp.
+    internal static readonly IReadOnlyDictionary<string, string> MathComp = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["tcohm"] = "\u2126", // OHM SIGN
+        ["tcmu"] = "\u00B5", // MICRO SIGN
+        ["tcperthousand"] = "\u2030", // PER MILLE SIGN
+        ["tcpertenthousand"] = "\u2031", // PER TEN THOUSAND SIGN
+        ["tccelsius"] = "\u2103", // DEGREE CELSIUS
+        ["tccentigrade"] = "\u2103",
+        ["tcdegree"] = "\u00B0", // DEGREE SIGN
+    };
+
     internal static readonly IReadOnlyDictionary<string, string> Nary = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["sum"] = "∑",

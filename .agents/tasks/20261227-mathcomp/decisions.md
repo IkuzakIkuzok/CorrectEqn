@@ -1,0 +1,1 @@
+- [Codex] Used a separate `LatexSymbols.MathComp` dictionary so the parser recognizes the new commands while the reverse writer retains its existing mappings.
