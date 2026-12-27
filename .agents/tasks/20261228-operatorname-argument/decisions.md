@@ -1,0 +1,5 @@
+- [Codex] Used `LatexSuggestions.IsKnown` in strict mode on the error path to classify unsupported commands.
+- [Codex] Implemented an iterative name reader that reuses existing spacing handling and symbol tables.
+- [Codex] Used a dedicated spelling method with the writer’s existing separator rules.
+- [Codex] Grouped acceptance tests by parsing, errors, read-back, legacy compatibility, and nesting.
+- [Claude] Removed the letter-after-letter shortcut in `OperatorNameSpelling`: `Append` already adds a separator only after a control word, so the branch changed nothing.

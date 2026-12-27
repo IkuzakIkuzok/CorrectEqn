@@ -282,8 +282,7 @@ public static partial class OmmlLatexWriter
                 "\u2212" or "\u2217" or "\u2032" or "\u2033" => c,
                 _ => Character(c, upright: true),
             };
-            if (i > 0 && LatexLexer.IsLetter(c[0]) && LatexLexer.IsLetter(value[i - 1])) text.Append(token);
-            else Append(text, token);
+            Append(text, token);
         }
         return text.ToString();
     }
