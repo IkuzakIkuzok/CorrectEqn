@@ -1,0 +1,22 @@
+== main 044d8bf
+groups 255                                       NestingLimit at 255; Read: Error, approximation none
+groups 256                                       NestingLimit at 255; Read: Error, approximation none
+\operatorname{ + 254 braces                      converts; Read: Equation, approximation none
+\operatorname{ + 255 braces                      converts; Read: Equation, approximation none
+\operatorname{ + 300 braces                      converts; Read: Equation, approximation none
+200 groups, \operatorname{ + 54 braces           converts; Read: Equation, approximation none
+200 groups, \operatorname{ + 55 braces           converts; Read: Equation, approximation none
+255 groups, \operatorname{x}                     NestingLimit at 270; Read: Error, approximation none
+\sin(\operatorname{ + 253 braces)                converts; Read: Equation, approximation none
+\sin(\operatorname{ + 254 braces)                converts; Read: Equation, approximation none
+== prototype
+groups 255                                       NestingLimit at 255; Read: Error, approximation none
+groups 256                                       NestingLimit at 255; Read: Error, approximation none
+\operatorname{ + 254 braces                      converts; Read: Equation, approximation none
+\operatorname{ + 255 braces                      NestingLimit at 268; Read: Error, approximation none
+\operatorname{ + 300 braces                      NestingLimit at 268; Read: Error, approximation none
+200 groups, \operatorname{ + 54 braces           converts; Read: Equation, approximation none
+200 groups, \operatorname{ + 55 braces           NestingLimit at 268; Read: Error, approximation none
+255 groups, \operatorname{x}                     NestingLimit at 270; Read: Error, approximation none
+\sin(\operatorname{ + 253 braces)                converts; Read: Equation, approximation none
+\sin(\operatorname{ + 254 braces)                NestingLimit at 272; Read: Error, approximation none

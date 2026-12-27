@@ -1,0 +1,5 @@
+# Render samples for 20261228-operatorname-argument: how Word draws U+005C, in an operator name (B1) and from \backslash
+# in ordinary math (B2, B3), on main.
+B1	Inline	\operatorname{a\b}x
+B2	Inline	a\backslash b
+B3	Inline	\mathrm{a}\backslash\mathrm{b}

@@ -1,0 +1,14 @@
+# Render samples for 20261228-operatorname-argument (tools/render/Invoke-ConversionRender.ps1, main): id, mode, LaTeX.
+# main keeps the argument of \operatorname as text, so each space character is typed directly in the name (left) and
+# compared with the same letters around the spacing command that gives it (right): N2 U+0020, N3 U+00A0, N4 U+2002,
+# N5 U+2003, N6 U+2004, N7 U+205F, N8 U+2009. N1 has none.
+N1	Inline	\operatorname{argmax}x\qquad\mathrm{arg}\mathrm{max}x
+N2	Inline	\operatorname{arg max}x\qquad\mathrm{arg}\ \mathrm{max}x
+N3	Inline	\operatorname{arg max}x\qquad\mathrm{arg}~\mathrm{max}x
+N4	Inline	\operatorname{arg max}x\qquad\mathrm{arg}\enspace\mathrm{max}x
+N5	Inline	\operatorname{arg max}x\qquad\mathrm{arg}\quad\mathrm{max}x
+N6	Inline	\operatorname{arg max}x\qquad\mathrm{arg}\;\mathrm{max}x
+N7	Inline	\operatorname{arg max}x\qquad\mathrm{arg}\:\mathrm{max}x
+N8	Inline	\operatorname{arg max}x\qquad\mathrm{arg}\,\mathrm{max}x
+N9	Inline	\operatorname{a\b}x\qquad\operatorname{αΔ-*'./:}x
+N10	Display	\operatorname*{arg max}_{x}f\qquad\operatorname*{arg max}_{x}f

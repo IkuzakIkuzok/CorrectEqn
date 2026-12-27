@@ -1,0 +1,12 @@
+﻿[$$\begin{aligned}\operatorname{a&b}x&=c\\d&=e\end{aligned}$$] | paragraph [a&bU+D835U+DC65&=U+D835U+DC50U+D835U+DC51&=U+D835U+DC52] | inserted [a&b sty=p] [x] [&=c] [d&=e] names {a&b} | stored [a&b sty=p] [x] [&=c] [d&=e] names {a&b} | reopened [a&b sty=p] [x] [&=c] [d&=e] names {a&b} | read back [\begin{align*}
+  \operatorname{a&b}x &= c\\
+  d &= e
+\end{align*}]
+[$$\begin{aligned}\operatorname{a\&b}x&=c\\d&=e\end{aligned}$$] | paragraph [a\&bU+D835U+DC65&=U+D835U+DC50U+D835U+DC51&=U+D835U+DC52] | inserted [a\&b sty=p] [x] [&=c] [d&=e] names {a\&b} | stored [a\&b sty=p] [x] [&=c] [d&=e] names {a\&b} | reopened [a\&b sty=p] [x] [&=c] [d&=e] names {a\&b} | read back [\begin{align*}
+  \operatorname{a\&b}x &= c\\
+  d &= e
+\end{align*}]
+[$$\begin{aligned}\operatorname{ab}x&=c\\d&=e\end{aligned}$$] | paragraph [abU+D835U+DC65&=U+D835U+DC50U+D835U+DC51&=U+D835U+DC52] | inserted [ab sty=p] [x] [&=c] [d&=e] names {ab} | stored [ab sty=p] [x] [&=c] [d&=e] names {ab} | reopened [ab sty=p] [x] [&=c] [d&=e] names {ab} | read back [\begin{align*}
+  \operatorname{ab}x &= c\\
+  d &= e
+\end{align*}]

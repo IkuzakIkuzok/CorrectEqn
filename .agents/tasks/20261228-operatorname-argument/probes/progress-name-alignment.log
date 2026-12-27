@@ -1,0 +1,12 @@
+00:53:58 start
+00:54:01 harness started
+00:54:02 conversion [$$\begin{aligned}\operatorname{a&b}x&=c\\d&=e\end{aligned}$$]
+00:54:03 saving
+00:54:04 reopening
+00:54:05 conversion [$$\begin{aligned}\operatorname{a\&b}x&=c\\d&=e\end{aligned}$$]
+00:54:05 saving
+00:54:07 reopening
+00:54:08 conversion [$$\begin{aligned}\operatorname{ab}x&=c\\d&=e\end{aligned}$$]
+00:54:08 saving
+00:54:10 reopening
+00:54:11 stopped
