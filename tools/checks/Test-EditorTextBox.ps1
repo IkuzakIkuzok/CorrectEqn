@@ -1003,6 +1003,8 @@ public sealed class EditorTextBoxCheck
             "expected #AF00DB");
         Expect(Property<Color>(appearance, "CommentForeground").ToArgb() == Color.FromArgb(0, 128, 0).ToArgb(),
             "expected #008000");
+        Expect(Property<int>(appearance, "ErrorUnderline") == 6, "expected red error underline");
+        Expect(Property<int>(appearance, "ApproximationUnderline") == 2, "expected blue approximation underline");
     }
 
     private static void Ignored(object appearance, params string[] keys)
@@ -1066,6 +1068,16 @@ public sealed class EditorTextBoxCheck
                 ""syntaxForeground"": 1, ""commentForeground"": ""#GGGGGG""}");
             DefaultValues(appearance);
             Ignored(appearance, "commandForeground", "commentForeground", "environmentForeground", "syntaxForeground");
+        });
+        CheckAppearance("E15", () =>
+        {
+            var appearance = Load(@"{""errorUnderline"": ""green"", ""approximationUnderline"": ""navy""}");
+            Expect(Property<int>(appearance, "ErrorUnderline") == 11, "expected green error underline");
+            Expect(Property<int>(appearance, "ApproximationUnderline") == 9, "expected navy approximation underline");
+            Ignored(appearance);
+            var invalid = Load(@"{""errorUnderline"": ""Red""}");
+            DefaultValues(invalid);
+            Ignored(invalid, "errorUnderline");
         });
     }
 

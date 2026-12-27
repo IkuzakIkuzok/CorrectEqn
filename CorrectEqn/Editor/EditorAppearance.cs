@@ -7,13 +7,18 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Windows.Forms;
 
 namespace CorrectEqn.Editor;
 
 internal sealed class EditorAppearance
 {
     private const string DefaultFamily = "Consolas";
+    private const int DefaultErrorUnderline = 6;
+    private const int DefaultApproximationUnderline = 2;
     private const byte DEFAULT_CHARSET = 1;
+    private readonly int errorUnderline;
+    private readonly int approximationUnderline;
 
     internal static EditorAppearance Default { get; } = From(EditorAppearanceSettings.Empty);
     internal static string FilePath { get; } = Path.Combine(
@@ -29,6 +34,8 @@ internal sealed class EditorAppearance
     internal Color EnvironmentForeground { get; }
     internal Color SyntaxForeground { get; }
     internal Color CommentForeground { get; }
+    internal int ErrorUnderline => SystemInformation.HighContrast ? DefaultErrorUnderline : this.errorUnderline;
+    internal int ApproximationUnderline => SystemInformation.HighContrast ? DefaultApproximationUnderline : this.approximationUnderline;
     internal bool Unreadable { get; }
     internal IReadOnlyList<string> IgnoredItems { get; }
     internal string? Notice => this.Unreadable ? UiStrings.Current.EditorAppearanceUnreadable
@@ -85,6 +92,8 @@ internal sealed class EditorAppearance
         this.EnvironmentForeground = ToColor(settings.EnvironmentForeground) ?? Color.FromArgb(0x26, 0x7F, 0x99);
         this.SyntaxForeground = ToColor(settings.SyntaxForeground) ?? Color.FromArgb(0xAF, 0x00, 0xDB);
         this.CommentForeground = ToColor(settings.CommentForeground) ?? Color.FromArgb(0x00, 0x80, 0x00);
+        this.errorUnderline = settings.ErrorUnderline ?? DefaultErrorUnderline;
+        this.approximationUnderline = settings.ApproximationUnderline ?? DefaultApproximationUnderline;
     }
 
     internal Font CreateFont() => new(this.FontFamily, this.FontSize, FontStyle.Regular, GraphicsUnit.Point, this.CharSet);

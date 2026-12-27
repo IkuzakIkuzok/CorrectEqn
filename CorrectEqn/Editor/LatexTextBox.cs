@@ -190,6 +190,9 @@ internal sealed class LatexTextBox : RichTextBox
         return base.ProcessCmdKey(ref msg, keyData) || EditorShortcuts.IsBlocked(keyData);
     }
 
+    internal void UnderlineError(int start, int length, bool approximate) =>
+        this.highlighter.UnderlineError(start, length, approximate);
+
     internal void CopyPlain() => CopySelection(cut: false);
 
     internal void CutPlain() => CopySelection(cut: true);

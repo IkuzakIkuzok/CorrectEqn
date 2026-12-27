@@ -17,6 +17,8 @@ internal sealed class EditorHighlighter : IDisposable
     private const int tomSuspend = -9999995;
     private const int tomResume = -9999994;
     private const int tomAutoColor = -9999997;
+    private const int tomNone = 0;
+    private const int tomWave = 8;
 
     private readonly LatexTextBox box;
     private readonly EditorAppearance appearance;
@@ -96,7 +98,13 @@ internal sealed class EditorHighlighter : IDisposable
         }
     }
 
-    private void Format(bool refresh)
+    internal void UnderlineError(int start, int length, bool approximate)
+    {
+        var color = approximate ? this.appearance.ApproximationUnderline : this.appearance.ErrorUnderline;
+        Format(refresh: true, mark: (start, start + length, color));
+    }
+
+    private void Format(bool refresh, (int Start, int End, int Color)? mark = null)
     {
         if (this.busy || !this.box.IsHandleCreated || this.box.IsDisposed) return;
         this.busy = true;
@@ -104,7 +112,7 @@ internal sealed class EditorHighlighter : IDisposable
         {
             if (this.box.IsComposing)
             {
-                if (refresh) this.retry.Start();
+                if (refresh && mark is null) this.retry.Start();
                 return;
             }
 
@@ -112,7 +120,7 @@ internal sealed class EditorHighlighter : IDisposable
             var document = GetOleInterface(handle);
             try
             {
-                ApplyFormatting(handle, (ITextDocument)document, refresh);
+                ApplyFormatting(handle, (ITextDocument)document, refresh, mark);
             }
             finally
             {
@@ -130,7 +138,7 @@ internal sealed class EditorHighlighter : IDisposable
         }
     }
 
-    private void ApplyFormatting(IntPtr handle, ITextDocument document, bool refresh)
+    private void ApplyFormatting(IntPtr handle, ITextDocument document, bool refresh, (int Start, int End, int Color)? mark)
     {
         var mask = SendMessage(handle, EM_GETEVENTMASK, IntPtr.Zero, IntPtr.Zero);
         SendMessage(handle, EM_SETEVENTMASK, IntPtr.Zero, (IntPtr)(mask.ToInt64() & ~ENM_CHANGE));
@@ -139,7 +147,7 @@ internal sealed class EditorHighlighter : IDisposable
             document.Undo(tomSuspend);
             try
             {
-                UpdateColors(document, refresh);
+                UpdateFormatting(document, refresh, mark);
             }
             finally
             {
@@ -152,7 +160,7 @@ internal sealed class EditorHighlighter : IDisposable
         }
     }
 
-    private void UpdateColors(ITextDocument document, bool refresh)
+    private void UpdateFormatting(ITextDocument document, bool refresh, (int Start, int End, int Color)? mark)
     {
         var length = this.box.TextLength;
         var highContrast = SystemInformation.HighContrast;
@@ -163,10 +171,12 @@ internal sealed class EditorHighlighter : IDisposable
             {
                 text = this.box.Text;
                 Recolor(document, text);
-                this.needsRecolor = false;
             }
-            // Undo and redo can restore old backgrounds anywhere in the text.
-            SetColors(document.Range(0, length), background: tomAutoColor);
+            // Undo and redo can restore old formats anywhere. Selection changes keep the current underline.
+            SetFormat(document.Range(0, length), background: tomAutoColor, underline: this.needsRecolor ? tomNone : null);
+            this.needsRecolor = false;
+            if (mark is { } error)
+                SetFormat(document.Range(error.Start, error.End), underline: tomWave | (error.Color << 8));
         }
         else if (this.highlighted is { } previous)
         {
@@ -180,14 +190,15 @@ internal sealed class EditorHighlighter : IDisposable
             SetBackground(pair, this.highlight);
             this.highlighted = pair;
         }
-        SetColors(document.Selection, foreground: highContrast ? null : this.defaultForeground, background: tomAutoColor);
+        SetFormat(document.Selection, foreground: highContrast ? null : this.defaultForeground,
+            background: tomAutoColor, underline: tomNone);
 
         void SetBackground(BracketPair brackets, int color)
         {
             var openEnd = brackets.OpenStart + brackets.OpenLength;
             var closeEnd = brackets.CloseStart + brackets.CloseLength;
-            if (openEnd <= length) SetColors(document.Range(brackets.OpenStart, openEnd), background: color);
-            if (closeEnd <= length) SetColors(document.Range(brackets.CloseStart, closeEnd), background: color);
+            if (openEnd <= length) SetFormat(document.Range(brackets.OpenStart, openEnd), background: color);
+            if (closeEnd <= length) SetFormat(document.Range(brackets.CloseStart, closeEnd), background: color);
         }
     }
 
@@ -196,7 +207,7 @@ internal sealed class EditorHighlighter : IDisposable
         document.Freeze();
         try
         {
-            SetColors(document.Range(0, text.Length), foreground: this.defaultForeground);
+            SetFormat(document.Range(0, text.Length), foreground: this.defaultForeground);
             foreach (var span in LatexHighlight.Scan(text))
             {
                 var color = span.Kind switch
@@ -208,7 +219,7 @@ internal sealed class EditorHighlighter : IDisposable
                     _ => throw new InvalidOperationException(),
                 };
                 var foreground = ColorTranslator.ToWin32(color);
-                SetColors(document.Range(span.Start, span.Start + span.Length), foreground: foreground);
+                SetFormat(document.Range(span.Start, span.Start + span.Length), foreground: foreground);
             }
         }
         finally
@@ -218,7 +229,7 @@ internal sealed class EditorHighlighter : IDisposable
     }
 
     // Take ownership of the range (including the insertion point). RichEdit updates every live range on edits.
-    private static void SetColors(ITextRange range, int? foreground = null, int? background = null)
+    private static void SetFormat(ITextRange range, int? foreground = null, int? background = null, int? underline = null)
     {
         try
         {
@@ -227,6 +238,7 @@ internal sealed class EditorHighlighter : IDisposable
             {
                 if (foreground is { } fore) font.ForeColor = fore;
                 if (background is { } back) font.BackColor = back;
+                if (underline is { } line) font.Underline = line;
             }
             finally
             {
@@ -307,5 +319,22 @@ internal sealed class EditorHighlighter : IDisposable
         int Bold { get; set; }
         int Emboss { get; set; }
         int ForeColor { get; set; }
+        int Hidden { get; set; }
+        int Engrave { get; set; }
+        int Italic { get; set; }
+        float Kerning { get; set; }
+        int LanguageID { get; set; }
+        string Name { get; set; }
+        int Outline { get; set; }
+        float Position { get; set; }
+        int Protected { get; set; }
+        int Shadow { get; set; }
+        float Size { get; set; }
+        int SmallCaps { get; set; }
+        float Spacing { get; set; }
+        int StrikeThrough { get; set; }
+        int Subscript { get; set; }
+        int Superscript { get; set; }
+        int Underline { get; set; }
     }
 }

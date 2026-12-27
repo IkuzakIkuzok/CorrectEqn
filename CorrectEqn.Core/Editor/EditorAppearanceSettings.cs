@@ -20,6 +20,8 @@ public sealed class EditorAppearanceSettings
     public int? EnvironmentForeground { get; }
     public int? SyntaxForeground { get; }
     public int? CommentForeground { get; }
+    public int? ErrorUnderline { get; }
+    public int? ApproximationUnderline { get; }
     public bool Unreadable { get; }
     public IReadOnlyList<string> IgnoredItems { get; }
 
@@ -82,6 +84,12 @@ public sealed class EditorAppearanceSettings
                 case "commentForeground" when ReadColor(item.Value) is { } comment:
                     this.CommentForeground = comment;
                     break;
+                case "errorUnderline" when ReadUnderline(item.Value) is { } error:
+                    this.ErrorUnderline = error;
+                    break;
+                case "approximationUnderline" when ReadUnderline(item.Value) is { } approximation:
+                    this.ApproximationUnderline = approximation;
+                    break;
                 default:
                     ignored.Add(item.Key);
                     break;
@@ -97,6 +105,26 @@ public sealed class EditorAppearanceSettings
         long size and >= 6 and <= 72 => size,
         decimal size and >= 6 and <= 72 => (double)size,
         double size and >= 6 and <= 72 => size,
+        _ => null,
+    };
+
+    private static int? ReadUnderline(object value) => value switch
+    {
+        "black" => 1,
+        "blue" => 2,
+        "aqua" or "cyan" => 3,
+        "lime" => 4,
+        "fuchsia" or "magenta" => 5,
+        "red" => 6,
+        "yellow" => 7,
+        "white" => 8,
+        "navy" => 9,
+        "teal" => 10,
+        "green" => 11,
+        "purple" => 12,
+        "maroon" => 13,
+        "olive" => 14,
+        "gray" => 15,
         _ => null,
     };
 

@@ -75,6 +75,61 @@ public sealed class EditorAppearanceSettingsTests
     public void EmptyHasNoItems() => Check(EditorAppearanceSettings.Empty);
 
     [Theory]
+    [InlineData("black", 1)]
+    [InlineData("blue", 2)]
+    [InlineData("aqua", 3)]
+    [InlineData("cyan", 3)]
+    [InlineData("lime", 4)]
+    [InlineData("fuchsia", 5)]
+    [InlineData("magenta", 5)]
+    [InlineData("red", 6)]
+    [InlineData("yellow", 7)]
+    [InlineData("white", 8)]
+    [InlineData("navy", 9)]
+    [InlineData("teal", 10)]
+    [InlineData("green", 11)]
+    [InlineData("purple", 12)]
+    [InlineData("maroon", 13)]
+    [InlineData("olive", 14)]
+    [InlineData("gray", 15)]
+    public void ReadsUnderlineColors(string name, int index)
+    {
+        var settings = EditorAppearanceSettings.Parse(
+            $$"""{"errorUnderline": "{{name}}", "approximationUnderline": "{{name}}"}""");
+        Check(settings);
+        Assert.Equal(index, settings.ErrorUnderline);
+        Assert.Equal(index, settings.ApproximationUnderline);
+    }
+
+    [Theory]
+    [InlineData("\"Red\"")]
+    [InlineData("\"#FF0000\"")]
+    [InlineData("\"silver\"")]
+    [InlineData("\"grey\"")]
+    [InlineData("\"\"")]
+    [InlineData("\" red\"")]
+    [InlineData("6")]
+    public void RejectsInvalidUnderlineColors(string value)
+    {
+        var settings = EditorAppearanceSettings.Parse(
+            $$"""{"errorUnderline": {{value}}, "approximationUnderline": {{value}}}""");
+        Check(settings, ignored: ["approximationUnderline", "errorUnderline"]);
+        Assert.Null(settings.ErrorUnderline);
+        Assert.Null(settings.ApproximationUnderline);
+    }
+
+    [Theory]
+    [InlineData("{}")]
+    [InlineData("""{"errorUnderline": null, "approximationUnderline": null}""")]
+    public void OmitsMissingAndNullUnderlineColors(string text)
+    {
+        var settings = EditorAppearanceSettings.Parse(text);
+        Check(settings);
+        Assert.Null(settings.ErrorUnderline);
+        Assert.Null(settings.ApproximationUnderline);
+    }
+
+    [Theory]
     [InlineData("{}")]
     [InlineData("[]")]
     [InlineData("""{"fontFamily": null, "fontSize": null}""")]

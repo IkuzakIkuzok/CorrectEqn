@@ -229,6 +229,8 @@ internal sealed class EditorWindow : Form
         this.status.Text = string.Format(format, line, column,
             LatexErrorText.Message(reading.Error, LatexOrigin.Editor, reading.Suggestions));
         this.status.Cursor = Cursors.Hand;
+        if (!this.input.IsComposing && LatexErrorMark.Find(text, reading.ErrorPosition) is { } mark)
+            this.input.UnderlineError(mark.Start, mark.Length, reading.Kind == EquationReadingKind.Approximable);
     }
 
     private bool TryJumpToError()

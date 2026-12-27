@@ -93,6 +93,8 @@ shown in their own colours. While you type `\` and letters, a list shows the com
 approximately are not. Copying and cutting also take the text only.
 While you type, the line under the text shows the first conversion error and where it is (line and character);
 the document-dependent checks, such as undefined labels, are made when inserting.
+The text at the error is underlined with a wavy line (red, or blue when the text converts only approximately)
+until you change the text.
 Click that line, or press **F8**, to move the cursor to the error; this does nothing while the line still shows
 the error of text you have changed since.
 **Esc** closes the editor without inserting; if it contains text other than spaces, it asks first, and
@@ -120,7 +122,9 @@ You can change the editor's font and colours in `%APPDATA%\CorrectEqn\editor.jso
   "commandForeground": "#569CD6",
   "environmentForeground": "#4EC9B0",
   "syntaxForeground": "#C586C0",
-  "commentForeground": "#6A9955"
+  "commentForeground": "#6A9955",
+  "errorUnderline": "red",
+  "approximationUnderline": "blue"
 }
 ```
 
@@ -135,6 +139,10 @@ file could not be read; the line returns to its usual use when you change the te
 the LaTeX.
 With a high-contrast theme the colours are not used. Characters not included in the chosen font may be shown in a substitute font; their shapes and spacing may then
 not look as intended.
+
+`errorUnderline` and `approximationUnderline` are the colours of the error underline, written as one of the names
+`black`, `blue`, `aqua` (or `cyan`), `lime`, `fuchsia` (or `magenta`), `red`, `yellow`, `white`, `navy`, `teal`, `green`,
+`purple`, `maroon`, `olive` and `gray` in lower case (defaults `red` and `blue`).
 
 ## Editing an existing equation
 

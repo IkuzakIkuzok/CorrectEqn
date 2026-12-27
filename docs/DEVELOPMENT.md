@@ -338,6 +338,7 @@ project root.
 | `CorrectEqn.Core/Editor/BraceCompletion.cs` | Brace completion rules of the LaTeX editor (escaped braces by backslash parity) |
 | `CorrectEqn.Core/Editor/BracketMatch.cs` | Which brackets and `\left`/`\right` spans belong together in the editor |
 | `CorrectEqn.Core/Editor/LatexHighlight.cs` | Which ranges of the editor's text are commands, environment names, syntax symbols and comments, for the editor's colours |
+| `CorrectEqn.Core/Editor/LatexErrorMark.cs` | Which token to underline at the live check's error position |
 | `CorrectEqn.Core/Editor/LatexFind.cs` | Find and replace API, text search and literal edits |
 | `CorrectEqn.Core/Editor/StructureReader.cs` | Reads equations and fragments into sequences of items at their original source positions |
 | `CorrectEqn.Core/Editor/LatexStructure.cs` | Matches sequences, corrects braces and command boundaries, and checks each replacement |
@@ -492,9 +493,10 @@ means updating those paths and the scripts that call it.
   it raises `TextChanged`. Work done while the user types (the live check, and any later highlighting) waits until the
   composition ends and never reruns itself from `TextChanged` sooner than its delay. Check IME behaviour inside Word,
   not in a test window: the IME path differs.
-  Formatting in the text box (the bracket highlight and the syntax colours) changes only TOM ranges, never the selection, between
-  `ITextDocument.Undo(tomSuspend)` and `Undo(tomResume)` and with `ENM_CHANGE` masked; each refresh clears the whole
-  text first, since undo and redo bring back old formats, and resets the format of the next typed character.
+  Formatting in the text box (the bracket highlight, syntax colours and error underline) changes only TOM ranges,
+  never the selection, between `ITextDocument.Undo(tomSuspend)` and `Undo(tomResume)` and with `ENM_CHANGE` masked.
+  Each refresh after a text change clears old formats throughout the text, since undo and redo can bring them back,
+  and resets the format of the next typed character.
   The default text colour is the configured foreground, or `tomAutoColor` only when none is set. Every TOM object is
   released right after use: RichEdit keeps every live range up to date, and unreleased ranges make each refresh slower
   than the last.

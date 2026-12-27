@@ -89,6 +89,12 @@ public sealed class EditorWindowCheck
     {
         input.Text = text;
         // A text change dismisses the opening notice immediately, before the live check runs.
+        WaitForStatusChange();
+        ExpectStatus(expected);
+    }
+
+    private void WaitForStatusChange()
+    {
         var previous = status.Text;
         var watch = Stopwatch.StartNew();
         while (status.Text == previous && watch.ElapsedMilliseconds < 5000)
@@ -97,7 +103,6 @@ public sealed class EditorWindowCheck
             Thread.Sleep(10);
         }
         if (status.Text == previous) throw new TimeoutException("Status did not change from '" + previous + "'");
-        ExpectStatus(expected);
     }
 
     private static void Pump()
@@ -248,6 +253,175 @@ public sealed class EditorWindowCheck
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
+
+    [StructLayout(LayoutKind.Explicit, Size = 116)]
+    private struct CHARFORMAT2W
+    {
+        [FieldOffset(0)] public int cbSize;
+        [FieldOffset(8)] public int dwEffects;
+        [FieldOffset(112)] public byte bUnderlineType;
+        [FieldOffset(115)] public byte bUnderlineColor;
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, ref CHARFORMAT2W format);
+
+    private void ExpectUnderlines(int start = 0, int length = 0, int color = 0)
+    {
+        const int EM_GETCHARFORMAT = 0x0400 + 58, SCF_SELECTION = 1, CFE_UNDERLINE = 4;
+        var savedStart = input.SelectionStart;
+        var savedLength = input.SelectionLength;
+        for (int i = 0; i < input.TextLength; i++)
+        {
+            input.Select(i, 1);
+            var format = new CHARFORMAT2W { cbSize = Marshal.SizeOf(typeof(CHARFORMAT2W)) };
+            Expect(SendMessage(input.Handle, EM_GETCHARFORMAT, (IntPtr)SCF_SELECTION, ref format) != IntPtr.Zero,
+                "Could not read format at " + i);
+            bool marked = i >= start && i < start + length;
+            // RichEdit can report the default type (single) even when the underline effect is off.
+            int type = (format.dwEffects & CFE_UNDERLINE) == 0 ? 0 : format.bUnderlineType;
+            Expect(type == (marked ? 8 : 0) && (!marked || format.bUnderlineColor == color),
+                "Character " + i + ": underline " + type + ", color " + format.bUnderlineColor);
+        }
+        input.Select(savedStart, savedLength);
+    }
+
+    // Read the insertion result before any selection change or posted refresh can affect the formatting.
+    [ComImport, Guid("8CC497C3-A1DF-11CE-8098-00AA0047BE5D"), InterfaceType(ComInterfaceType.InterfaceIsDual)]
+    private interface ITextFont
+    {
+        ITextFont Duplicate { get; set; }
+        int CanChange();
+        int IsEqual(ITextFont font);
+        void Reset(int value);
+        int Style { get; set; }
+        int AllCaps { get; set; }
+        int Animation { get; set; }
+        int BackColor { get; set; }
+        int Bold { get; set; }
+        int Emboss { get; set; }
+        int ForeColor { get; set; }
+        int Hidden { get; set; }
+        int Engrave { get; set; }
+        int Italic { get; set; }
+        float Kerning { get; set; }
+        int LanguageID { get; set; }
+        string Name { get; set; }
+        int Outline { get; set; }
+        float Position { get; set; }
+        int Protected { get; set; }
+        int Shadow { get; set; }
+        float Size { get; set; }
+        int SmallCaps { get; set; }
+        float Spacing { get; set; }
+        int StrikeThrough { get; set; }
+        int Subscript { get; set; }
+        int Superscript { get; set; }
+        int Underline { get; set; }
+    }
+
+    [ComImport, Guid("8CC497C2-A1DF-11CE-8098-00AA0047BE5D"), InterfaceType(ComInterfaceType.InterfaceIsDual)]
+    private interface ITextRange
+    {
+        string Text { get; set; }
+        int Char { get; set; }
+        ITextRange Duplicate { get; }
+        ITextRange FormattedText { get; set; }
+        int Start { get; set; }
+        int End { get; set; }
+        ITextFont Font { get; set; }
+    }
+
+    [ComImport, Guid("8CC497C0-A1DF-11CE-8098-00AA0047BE5D"), InterfaceType(ComInterfaceType.InterfaceIsDual)]
+    private interface ITextDocument
+    {
+        string Name { get; }
+        ITextRange Selection { get; }
+        int StoryCount { get; }
+        object StoryRanges { get; }
+        int Saved { get; set; }
+        float DefaultTabStop { get; set; }
+        void New();
+        void Open(ref object v, int f, int cp);
+        void Save(ref object v, int f, int cp);
+        int Freeze();
+        int Unfreeze();
+        void BeginEditCollection();
+        void EndEditCollection();
+        int Undo(int count);
+        int Redo(int count);
+        ITextRange Range(int start, int end);
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, out IntPtr pointer);
+
+    private ITextDocument Document()
+    {
+        const int EM_GETOLEINTERFACE = 0x0400 + 60;
+        IntPtr pointer;
+        SendMessage(input.Handle, EM_GETOLEINTERFACE, IntPtr.Zero, out pointer);
+        Expect(pointer != IntPtr.Zero, "No RichEdit OLE interface");
+        try { return (ITextDocument)Marshal.GetObjectForIUnknown(pointer); }
+        finally { Marshal.Release(pointer); }
+    }
+
+    // TOM returns only the type. EM_GETCHARFORMAT checks the color after the live check.
+    private static int UnderlineType(ITextDocument document, int index)
+    {
+        var range = document.Range(index, index + 1);
+        try
+        {
+            var font = range.Font;
+            try { return font.Underline; }
+            finally { Marshal.ReleaseComObject(font); }
+        }
+        finally { Marshal.ReleaseComObject(range); }
+    }
+
+    private void ExpectCommaBeforeRefresh()
+    {
+        var document = Document();
+        try
+        {
+            for (int i = 0; i <= 6; i++)
+            {
+                int underline = UnderlineType(document, i);
+                Expect(underline == (i == 6 ? 0 : 8), "Character " + i + ": underline " + underline);
+            }
+        }
+        finally { Marshal.ReleaseComObject(document); }
+    }
+
+    private void TypeText(string text)
+    {
+        const int WM_CHAR = 0x0102;
+        foreach (char character in text)
+            SendMessage(input.Handle, WM_CHAR, (IntPtr)character, (IntPtr)1);
+    }
+
+    private void TypeAndCheck(string text, int start = 0, int length = 0, int color = 0)
+    {
+        TypeText(text);
+        Expect(input.Text == text, "Typed: " + input.Text);
+        WaitForStatusChange();
+        ExpectUnderlines(start, length, color);
+    }
+
+    private void WaitForSameError()
+    {
+        // The status text stays the same. The hand cursor returns only when the current error is ready.
+        var previous = status.Text;
+        Expect(previous.Length != 0 && status.Cursor == Cursors.Default, "Expected a pending check");
+        var watch = Stopwatch.StartNew();
+        while (status.Cursor != Cursors.Hand && watch.ElapsedMilliseconds < 5000)
+        {
+            Application.DoEvents();
+            Thread.Sleep(10);
+        }
+        Expect(status.Cursor == Cursors.Hand, "Timed out waiting for the current error");
+        ExpectStatus(previous);
+    }
 
     private ListBox List { get { return window.Controls.OfType<ListBox>().Single(); } }
 
@@ -796,6 +970,57 @@ public sealed class EditorWindowCheck
             var bounds = window.RectangleToScreen(List.Bounds);
             Expect(bounds.Left == start.X && bounds.Bottom == start.Y, "List should be above the caret line");
         });
+
+        const string typo = @"\alhpa + x";
+        Check("W51", () => TypeAndCheck(typo, 0, 6, 6));
+        Check("W52", () => TypeAndCheck(@"\color{blah}{x}", 0, 6, 2));
+        Check("W53", () => TypeAndCheck(@"\sqrt[\uproot{2}3]{x}", 6, 7, 2));
+        Check("W54", () => TypeAndCheck("x^"));
+        Check("W55", () =>
+        {
+            TypeAndCheck(typo, 0, 6, 6);
+            TypeText("y");
+            Application.DoEvents();
+            Expect(input.Text == typo + "y", "Typed: " + input.Text);
+            ExpectUnderlines();
+            WaitForSameError();
+            ExpectUnderlines(0, 6, 6);
+        });
+        Check("W56", () =>
+        {
+            TypeAndCheck(typo, 0, 6, 6);
+            input.Select(6, 0);
+            TypeText(",");
+            Expect(input.Text == @"\alhpa, + x", "Typed: " + input.Text);
+            ExpectCommaBeforeRefresh();
+            Application.DoEvents();
+            ExpectUnderlines();
+            WaitForSameError();
+            ExpectUnderlines(0, 6, 6);
+        });
+        Check("W57", () =>
+        {
+            TypeAndCheck(typo, 0, 6, 6);
+            TypeText("y");
+            Expect(input.Text == typo + "y", "Typed: " + input.Text);
+            WaitForSameError();
+            input.Undo();
+            Expect(input.Text == typo, "Undo: " + input.Text);
+            WaitForSameError();
+            ExpectUnderlines(0, 6, 6);
+        });
+        Check("W58", () =>
+        {
+            TypeAndCheck(typo, 0, 6, 6);
+            input.SelectAll();
+            TypeText(@"\alpha + x");
+            Expect(input.Text == @"\alpha + x", "Typed: " + input.Text);
+            WaitForStatusChange();
+            ExpectStatus("");
+            ExpectUnderlines();
+        });
+        Check("W59", () => TypeAndCheck(typo, 0, 6, 11),
+            EditorAppearanceSettings.Parse(@"{""errorUnderline"": ""green""}"));
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);
         return failed == 0 ? 0 : 1;
