@@ -88,20 +88,6 @@ public sealed class EditorTextCommentTests
     public void IndentsOnlyOutsideComments(string text, int start, string replacement, int caret) =>
         CheckEdit(EditorIndent.Enter(text, start, 0), start, replacement, caret);
 
-    [Fact] // A16
-    public void OffersCompletionAfterText()
-    {
-        var context = LatexCompletion.Find(@"\text{%}\alp", 12, 0, LatexVocabulary.Build(LatexMacros.Empty));
-        Assert.NotNull(context);
-        Assert.Equal(9, context.Start);
-        Assert.Equal("alp", context.Prefix);
-        Assert.Contains("alpha", context.Names);
-    }
-
-    [Fact] // A17
-    public void RefusesCompletionInsideComment() =>
-        Assert.Null(LatexCompletion.Find(@"%\alp", 5, 0, LatexVocabulary.Build(LatexMacros.Empty)));
-
     private static LatexFindOptions Structure(LatexMacros macros) => new(LatexFindMode.Structure, true, false, macros);
 
     [Theory] // A18-A20

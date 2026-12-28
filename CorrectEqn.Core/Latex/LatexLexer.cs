@@ -38,7 +38,7 @@ internal static class LatexLexer
         {
             var start = i++;
             var c = source[start];
-            if (StartsComment(c, start))
+            if (c == '%')
             {
                 comments.Add(start);
                 i = CommentEnd(source, start, source.Length);
@@ -88,7 +88,8 @@ internal static class LatexLexer
         return false;
     }
 
-    // The parser and macro definitions already know when they are outside text.
+    // Without a set every % starts a comment: the parser and macro bodies skip trivia only outside text arguments.
+    // With one, only the starts that CommentStarts found do.
     internal static bool StartsComment(char c, int position, HashSet<int>? comments = null) =>
         c == '%' && (comments is null || comments.Contains(position));
 

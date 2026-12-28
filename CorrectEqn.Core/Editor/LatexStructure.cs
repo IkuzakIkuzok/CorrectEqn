@@ -137,7 +137,7 @@ internal sealed class LatexStructure(StructureSequence body, MathMode mode, Late
         if (value.Length == 0) return false;
         if (value[0] == '\\') return value.Length > 1 && LatexLexer.ControlSequenceEnd(value, 0, value.Length) == value.Length;
         return char.IsSurrogatePair(value, 0) ? value.Length == 2
-            : value.Length == 1 && value[0] is not ('{' or '}') && !LatexLexer.StartsComment(value[0], 0) && !char.IsWhiteSpace(value[0]);
+            : value.Length == 1 && value[0] is not ('{' or '}' or '%') && !char.IsWhiteSpace(value[0]);
     }
 
     private bool IsGroup(string value)
