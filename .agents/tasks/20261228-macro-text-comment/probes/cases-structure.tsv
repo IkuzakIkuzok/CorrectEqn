@@ -1,0 +1,9 @@
+S1	\newcommand{\foo}{x}	\text{a%b}\foo	\foo
+S2	\newcommand{\foo}{x}	\text{a%b}\foo	x
+S3	\newcommand{\z}[1]{#1}	\text{\z{%}}x	x
+S4	\newcommand{\z}[1]{#1}	\text{\z{%}b}x	x
+S5		\text{a%b}x	x
+S6	\newcommand{\foo}{x}	\text{a}\foo	\foo
+S7	\newcommand{\z}[1]{#1}	\text{\z{%}}x	\text{\z{%}}
+S8	\newcommand{\z}[1]{#1}	\text{\z{%}}x	\text{%}
+S9		\text{%}x	\text{%}

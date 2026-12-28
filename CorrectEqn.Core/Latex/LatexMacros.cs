@@ -18,12 +18,12 @@ public sealed class LatexMacros
         internal List<Token>? DefaultArgument { get; } = defaultArgument;
     }
 
-    private sealed class Token(string text, int position, bool expanded = false)
+    private sealed class Token(string text, int position, bool trivia = false, bool expanded = false)
     {
         internal string Text { get; } = text;
         internal int Position { get; } = position;
         internal bool Expanded { get; } = expanded;
-        internal bool Trivia => char.IsWhiteSpace(this.Text[0]) || this.Text[0] == '%';
+        internal bool Trivia { get; } = trivia;
         internal bool ControlWord => this.Text.Length > 1 && this.Text[0] == '\\' && LatexLexer.IsLetter(this.Text[1]);
     }
 
@@ -243,7 +243,7 @@ public sealed class LatexMacros
         List<Call>? recorder = null)
     {
         if (this.definitions.Count == 0) return (source, Enumerable.Range(0, source.Length + 1).ToArray());
-        var pending = new LinkedList<Token>(Tokenize(source));
+        var pending = new LinkedList<Token>(TokenizeInput(source));
         var output = new ExpansionOutput();
         var expansions = 0;
         while (pending.First is not null)
@@ -277,7 +277,7 @@ public sealed class LatexMacros
         var arguments = ReadCallArguments(pending, call, definition, sourceLength, written);
         var replacement = SubstituteParameters(definition.Body, arguments);
         for (var i = replacement.Count - 1; i >= 0; i--)
-            pending.AddFirst(new Token(replacement[i].Text, call.Position, true));
+            pending.AddFirst(new Token(replacement[i].Text, call.Position, replacement[i].Trivia, expanded: true));
     }
 
     private static List<List<Token>> ReadCallArguments(LinkedList<Token> pending, Token call, Definition definition, int sourceLength,
@@ -405,14 +405,60 @@ public sealed class LatexMacros
 
     private static IEnumerable<Token> Tokenize(string source)
     {
-        for (var index = 0; index < source.Length;)
+        var index = 0;
+        while (index < source.Length) yield return ReadToken(source, ref index);
+    }
+
+    // Only commands written in the input can introduce text. Keep tokenizing the
+    // contents so macro calls there still expand, including inside other calls.
+    private IEnumerable<Token> TokenizeInput(string source)
+    {
+        var index = 0;
+        var depth = 0;
+        var tagMath = new Stack<(int MathDepth, int TextDepth)>();
+        while (index < source.Length)
         {
-            var start = index++;
-            var c = source[start];
-            if (c == '\\') index = LatexLexer.ControlSequenceEnd(source, start, source.Length);
-            else if (c == '%') index = LatexLexer.CommentEnd(source, start, source.Length);
-            else if (char.IsHighSurrogate(c) && index < source.Length && char.IsLowSurrogate(source[index])) index++;
-            yield return new Token(source.Substring(start, index - start), start);
+            var token = ReadToken(source, ref index);
+            yield return token;
+            // A math part suspends the tag's text scan until its matching dollar.
+            int textDepth;
+            if (tagMath.Count > 0 && depth == tagMath.Peek().MathDepth && LatexLexer.EndsTagMath(token.Text))
+            {
+                textDepth = tagMath.Pop().TextDepth;
+                if (token.Text != "$") continue;
+            }
+            else
+            {
+                if (token.Text == "{") depth++;
+                if (token.Text == "}") depth--;
+                if (!token.ControlWord) continue;
+                var tag = token.Text == LatexParser.TagCommand;
+                if (!tag && !LatexParser.HasTextArgument(token.Text)) continue;
+                if (this.definitions.ContainsKey(token.Text)) continue;
+                var opening = tag ? LatexLexer.TagArgumentStart(source, index, source.Length, out _)
+                    : LatexLexer.SkipTrivia(source, index, source.Length);
+                if (opening == source.Length || source[opening] != '{') continue;
+                while (index <= opening) yield return ReadToken(source, ref index);
+                textDepth = tag ? 1 : 0;
+            }
+
+            var delimiter = textDepth == 0 ? LatexLexer.RawGroupEnd(source, index, source.Length)
+                : LatexLexer.TagTextEnd(source, index, source.Length, ref textDepth);
+            while (index < delimiter) yield return ReadToken(source, ref index, text: true);
+            if (index == source.Length) break;
+            if (source[index] == '$') tagMath.Push((depth, textDepth));
+            yield return ReadToken(source, ref index);
         }
+    }
+
+    private static Token ReadToken(string source, ref int index, bool text = false)
+    {
+        var start = index++;
+        var c = source[start];
+        var comment = c == '%' && !text;
+        if (c == '\\') index = LatexLexer.ControlSequenceEnd(source, start, source.Length);
+        else if (comment) index = LatexLexer.CommentEnd(source, start, source.Length);
+        else if (char.IsHighSurrogate(c) && index < source.Length && char.IsLowSurrogate(source[index])) index++;
+        return new Token(source.Substring(start, index - start), start, comment || char.IsWhiteSpace(c));
     }
 }

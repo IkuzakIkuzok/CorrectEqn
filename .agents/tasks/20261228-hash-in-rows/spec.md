@@ -249,6 +249,8 @@ unreadable, as for `&`; Backspace and Delete select the whole box before deletin
 - Renaming `LiteralAmpersand` / `BoxLiteralAmpersands` beyond what the implementation needs; refactoring the
   relation-correction boxes.
 
+**Later note (2026-12-29)**: In the item "`\textbf` / `\textit` read-back (#44), `%` in macros (#45), `\dots` (#34)", the `%` in macros part was resolved in task 20261228-macro-text-comment (issue #45).
+
 ## 6. Implementation freedom
 
 - How the runs are marked (the existing `LiteralAmpersand` attribute or a renamed one), as long as the mark never

@@ -1,0 +1,20 @@
+A1 Inline | \text{a%b}\foo => error UnsupportedCommand at 10 \foo; without macros: \text{a%b}x => DIFFERENT
+A2 Inline | \textrm{a%b}\foo => error UnsupportedCommand at 12 \foo; without macros: \textrm{a%b}x => DIFFERENT
+A3 Inline | \mbox{a%b}\foo => error UnsupportedCommand at 10 \foo; without macros: \mbox{a%b}x => DIFFERENT
+A4 Inline | \textbf{a%b}\foo => error UnsupportedCommand at 12 \foo; without macros: \textbf{a%b}x => DIFFERENT
+A5 Inline | \textit{a%b}\foo => error UnsupportedCommand at 12 \foo; without macros: \textit{a%b}x => DIFFERENT
+A6 Inline | \text %c<LF>{a%b}\foo => error UnsupportedCommand at 14 \foo; without macros: \text %c<LF>{a%b}x => DIFFERENT
+A7 Inline | \text{a{%}b}\foo => error UnsupportedCommand at 12 \foo; without macros: \text{a{%}b}x => DIFFERENT
+A8 Inline | \text{a\\%b}\foo => error UnsupportedCommand at 12 \foo; without macros: \text{a\\%b}x => DIFFERENT
+A9 Inline | \text{\foo%}\foo => error UnbalancedGroup at 6 ; without macros: \text{x%}x => DIFFERENT
+A10 Display | \label{a%b}\foo => error UnsupportedCommand at 11 \foo; without macros: \label{a%b}x => DIFFERENT
+A11 Display | \tag{a%b}\foo => error UnsupportedCommand at 9 \foo; without macros: \tag{a%b}x => DIFFERENT
+A12 Display | \tag*{a%b}\foo => error UnsupportedCommand at 10 \foo; without macros: \tag*{a%b}x => DIFFERENT
+A13 Display | \tag{$a$%b}\foo => error UnsupportedCommand at 11 \foo; without macros: \tag{$a$%b}x => DIFFERENT
+A14 Display | \tag{$\text{%}$}\foo => error UnsupportedCommand at 16 \foo; without macros: \tag{$\text{%}$}x => DIFFERENT
+A15 Display | \tag{a{%}b}\foo => error UnsupportedCommand at 11 \foo; without macros: \tag{a{%}b}x => DIFFERENT
+A16 Inline | \y{\text{a%b}}\foo => error MissingArgument at 0 \y; without macros: (\text{a%b})x => DIFFERENT
+A17 Inline | \text{a%b}%c<LF>\foo => converted; without macros: \text{a%b}x => same
+A18 Display | \tag{$a%b$}<LF>\foo => error UnclosedDelimiter at 5 $; without macros: \tag{$a%b$}<LF>x => same
+A19 Inline | \textcolor{red}{a%b}\foo => error UnbalancedGroup at 24 ; without macros: \textcolor{red}{a%b}x => DIFFERENT
+A20 Inline | \t{a%b}<LF>} => error UnbalancedGroup at 0 ; without macros: \text{a} => DIFFERENT

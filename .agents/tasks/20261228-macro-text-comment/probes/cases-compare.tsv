@@ -1,0 +1,20 @@
+A1	Inline	\newcommand{\foo}{x}	\text{a%b}\foo	\text{a%b}x
+A2	Inline	\newcommand{\foo}{x}	\textrm{a%b}\foo	\textrm{a%b}x
+A3	Inline	\newcommand{\foo}{x}	\mbox{a%b}\foo	\mbox{a%b}x
+A4	Inline	\newcommand{\foo}{x}	\textbf{a%b}\foo	\textbf{a%b}x
+A5	Inline	\newcommand{\foo}{x}	\textit{a%b}\foo	\textit{a%b}x
+A6	Inline	\newcommand{\foo}{x}	\text %c<LF>{a%b}\foo	\text %c<LF>{a%b}x
+A7	Inline	\newcommand{\foo}{x}	\text{a{%}b}\foo	\text{a{%}b}x
+A8	Inline	\newcommand{\foo}{x}	\text{a\\%b}\foo	\text{a\\%b}x
+A9	Inline	\newcommand{\foo}{x}	\text{\foo%}\foo	\text{x%}x
+A10	Display	\newcommand{\foo}{x}	\label{a%b}\foo	\label{a%b}x
+A11	Display	\newcommand{\foo}{x}	\tag{a%b}\foo	\tag{a%b}x
+A12	Display	\newcommand{\foo}{x}	\tag*{a%b}\foo	\tag*{a%b}x
+A13	Display	\newcommand{\foo}{x}	\tag{$a$%b}\foo	\tag{$a$%b}x
+A14	Display	\newcommand{\foo}{x}	\tag{$\text{%}$}\foo	\tag{$\text{%}$}x
+A15	Display	\newcommand{\foo}{x}	\tag{a{%}b}\foo	\tag{a{%}b}x
+A16	Inline	\newcommand{\foo}{x}\newcommand{\y}[1]{(#1)}	\y{\text{a%b}}\foo	(\text{a%b})x
+A17	Inline	\newcommand{\foo}{x}	\text{a%b}%c<LF>\foo	\text{a%b}x
+A18	Display	\newcommand{\foo}{x}	\tag{$a%b$}<LF>\foo	\tag{$a%b$}<LF>x
+A19	Inline	\newcommand{\foo}{x}	\textcolor{red}{a%b}\foo	\textcolor{red}{a%b}x
+A20	Inline	\newcommand{\t}[1]{\text{#1}}	\t{a%b}<LF>}	\text{a}

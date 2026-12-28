@@ -1,0 +1,4 @@
+- [Codex] Shared the parser’s text-command classification and lexer scanning methods with expansion to keep syntax rules consistent.
+- [Codex] Stored trivia status explicitly on tokens so literal `%` survives macro argument substitution.
+- [Codex] Used a stack to track tag math and text brace depths, allowing nested contexts without recursive tokenization.
+- [Codex] Added four regression cases beyond the specified conversion and find cases to cover escaped braces, tag trivia, nested math braces, and nested macro substitution.

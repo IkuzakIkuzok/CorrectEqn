@@ -1,0 +1,95 @@
+diff --git a/CorrectEqn.Core/Latex/LatexMacros.cs b/CorrectEqn.Core/Latex/LatexMacros.cs
+index c75385a..25c1d9e 100644
+--- a/CorrectEqn.Core/Latex/LatexMacros.cs
++++ b/CorrectEqn.Core/Latex/LatexMacros.cs
+@@ -18,12 +18,13 @@ public sealed class LatexMacros
+         internal List<Token>? DefaultArgument { get; } = defaultArgument;
+     }
+ 
+-    private sealed class Token(string text, int position, bool expanded = false)
++    private sealed class Token(string text, int position, bool expanded = false, bool literal = false)
+     {
+         internal string Text { get; } = text;
+         internal int Position { get; } = position;
+         internal bool Expanded { get; } = expanded;
+-        internal bool Trivia => char.IsWhiteSpace(this.Text[0]) || this.Text[0] == '%';
++        internal bool Literal { get; } = literal;
++        internal bool Trivia => !this.Literal && (char.IsWhiteSpace(this.Text[0]) || this.Text[0] == '%');
+         internal bool ControlWord => this.Text.Length > 1 && this.Text[0] == '\\' && LatexLexer.IsLetter(this.Text[1]);
+     }
+ 
+@@ -243,7 +244,7 @@ public sealed class LatexMacros
+         List<Call>? recorder = null)
+     {
+         if (this.definitions.Count == 0) return (source, Enumerable.Range(0, source.Length + 1).ToArray());
+-        var pending = new LinkedList<Token>(Tokenize(source));
++        var pending = new LinkedList<Token>(TokenizeInput(source));
+         var output = new ExpansionOutput();
+         var expansions = 0;
+         while (pending.First is not null)
+@@ -277,7 +278,7 @@ public sealed class LatexMacros
+         var arguments = ReadCallArguments(pending, call, definition, sourceLength, written);
+         var replacement = SubstituteParameters(definition.Body, arguments);
+         for (var i = replacement.Count - 1; i >= 0; i--)
+-            pending.AddFirst(new Token(replacement[i].Text, call.Position, true));
++            pending.AddFirst(new Token(replacement[i].Text, call.Position, true, replacement[i].Literal));
+     }
+ 
+     private static List<List<Token>> ReadCallArguments(LinkedList<Token> pending, Token call, Definition definition, int sourceLength,
+@@ -403,6 +404,56 @@ public sealed class LatexMacros
+         while (tokens.First is not null && tokens.First.Value.Trivia) tokens.RemoveFirst();
+     }
+ 
++    private static readonly HashSet<string> RawArgumentCommands = new(StringComparer.Ordinal)
++        { @"\text", @"\textrm", @"\mbox", @"\textbf", @"\textit", @"\label" };
++
++    // Prototype: % is a character in the arguments the parser reads as text.
++    private static List<Token> TokenizeInput(string source)
++    {
++        var result = new List<Token>();
++        var index = 0;
++        Read(false, 0, false);
++        return result;
++
++        // mode: false = math; returns when the closing brace (depth 0) or $ ends a text region.
++        void Read(bool text, int stopDepth, bool tagText)
++        {
++            var depth = 0;
++            string? pendingRaw = null; // a raw command waiting for its argument
++            var tagStar = false;
++            while (index < source.Length)
++            {
++                var start = index++;
++                var c = source[start];
++                if (c == '\\') index = LatexLexer.ControlSequenceEnd(source, start, source.Length);
++                else if (c == '%' && !text) index = LatexLexer.CommentEnd(source, start, source.Length);
++                else if (char.IsHighSurrogate(c) && index < source.Length && char.IsLowSurrogate(source[index])) index++;
++                var token = new Token(source.Substring(start, index - start), start, false, text && c == '%');
++                result.Add(token);
++                if (text)
++                {
++                    if (c == '{') depth++;
++                    else if (c == '}' && depth-- == 0) return;
++                    else if (c == '$' && tagText && depth == 0) { Read(false, 0, true); }
++                    continue;
++                }
++                if (token.Trivia) continue;
++                if (tagText && c == '$' && depth == 0) return;
++                if (pendingRaw is not null)
++                {
++                    var raw = pendingRaw;
++                    pendingRaw = null;
++                    if (raw == @"\tag" && !tagStar && token.Text == "*") { tagStar = true; pendingRaw = raw; continue; }
++                    tagStar = false;
++                    if (token.Text == "{") { Read(true, 0, raw == @"\tag"); continue; }
++                }
++                if (token.ControlWord && (RawArgumentCommands.Contains(token.Text) || token.Text == @"\tag")) { pendingRaw = token.Text; continue; }
++                if (c == '{') depth++;
++                if (c == '}') { if (tagText && depth == 0) return; depth--; }
++            }
++        }
++    }
++
+     private static IEnumerable<Token> Tokenize(string source)
+     {
+         for (var index = 0; index < source.Length;)

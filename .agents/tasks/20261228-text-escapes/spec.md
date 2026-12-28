@@ -222,6 +222,8 @@ rows (drawn), storage after insertion, saving and reopening, and editing next to
   「`\text{…}`・`\textrm{…}`・`\mbox{…}`・`\textbf{…}`・`\textit{…}` の引数では、`\& \% \$ \# \_ \{ \}` はその文字に、`\textbackslash` はバックスラッシュになります。`\&` で書いたアンパサンドは、上で `\&` について挙げた環境の中でも表示されます。そのほかは書いたとおりに残ります。`%` はコメントではなく文字になります（マクロを定義しているときは、`%` があると同じ行のそれより後ろのマクロが展開されないので、`\%` と書いてください）。`\alpha` などのコマンドもバックスラッシュを含めて書いたとおりに残ります。以前の版の CorrectEqn で変換した数式では、これらのエスケープがバックスラッシュ付きのまま残っています（「a\&b」など）。LaTeX に戻すと、バックスラッシュは `\textbackslash` になり（`\text{a\textbackslash\&b}`）、見た目は変わりません。意図した見た目にするには、LaTeX エディタで本来の形に書き直してください（例: `\text{a\textbackslash\&b}` を `\text{a\&b}` に）。」
 - The table row "Text" of both references is unchanged.
 
+**Later note (2026-12-29)**: In the `docs/LATEX-REFERENCE.md` and `docs/LATEX-REFERENCE.ja.md` items of this list, the parenthetical telling users to write `\%` when macros are defined was removed from both references, since macro expansion now reads `%` in a text argument as a character, in task 20261228-macro-text-comment (issue #45).
+
 ## 4. Constraints
 
 - Compatibility: Core net472 BCL only; tests use xUnit only. No public API change.
@@ -258,6 +260,8 @@ rows (drawn), storage after insertion, saving and reopening, and editing next to
 - `\text{&}` (unescaped) in a row: it stays as on main (not drawn by Word); it is not valid LaTeX in an alignment row.
 - Repairing equations already in documents (the read-back keeps their look; R5 documents the repair).
 - Refactoring `Text`, the boxing pass or the writer beyond what 3.2 needs.
+
+**Later note (2026-12-29)**: The item "Macro expansion taking a `%` in a text argument as a comment (issue #45)" was resolved, and the reference no longer tells users to write `\%` there, in task 20261228-macro-text-comment (issue #45).
 
 ## 6. Implementation freedom
 

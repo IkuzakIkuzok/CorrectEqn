@@ -1,0 +1,4 @@
+Inline \text{a%b}\lhd => error UnsupportedCommand at 10 \lhd []; \text{a\%b}\lhd => DIFFERENT [\lhd -> \vartriangleleft]
+Display \tag{a%b}\lhd => error UnsupportedCommand at 9 \lhd []; \tag{a\%b}\lhd => DIFFERENT [\lhd -> \vartriangleleft]
+Inline \text{a%b}\lhd => converted [\lhd -> \vartriangleleft]; \text{a\%b}\lhd => same
+Display \tag{a%b}\lhd => converted [\lhd -> \vartriangleleft]; \tag{a\%b}\lhd => same

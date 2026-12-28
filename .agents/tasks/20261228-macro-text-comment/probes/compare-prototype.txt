@@ -1,0 +1,20 @@
+A1 Inline | \text{a%b}\foo => converted; without macros: \text{a%b}x => same
+A2 Inline | \textrm{a%b}\foo => converted; without macros: \textrm{a%b}x => same
+A3 Inline | \mbox{a%b}\foo => converted; without macros: \mbox{a%b}x => same
+A4 Inline | \textbf{a%b}\foo => converted; without macros: \textbf{a%b}x => same
+A5 Inline | \textit{a%b}\foo => converted; without macros: \textit{a%b}x => same
+A6 Inline | \text %c<LF>{a%b}\foo => converted; without macros: \text %c<LF>{a%b}x => same
+A7 Inline | \text{a{%}b}\foo => converted; without macros: \text{a{%}b}x => same
+A8 Inline | \text{a\\%b}\foo => converted; without macros: \text{a\\%b}x => same
+A9 Inline | \text{\foo%}\foo => converted; without macros: \text{x%}x => same
+A10 Display | \label{a%b}\foo => converted; without macros: \label{a%b}x => same
+A11 Display | \tag{a%b}\foo => converted; without macros: \tag{a%b}x => same
+A12 Display | \tag*{a%b}\foo => converted; without macros: \tag*{a%b}x => same
+A13 Display | \tag{$a$%b}\foo => converted; without macros: \tag{$a$%b}x => same
+A14 Display | \tag{$\text{%}$}\foo => converted; without macros: \tag{$\text{%}$}x => same
+A15 Display | \tag{a{%}b}\foo => converted; without macros: \tag{a{%}b}x => same
+A16 Inline | \y{\text{a%b}}\foo => converted; without macros: (\text{a%b})x => same
+A17 Inline | \text{a%b}%c<LF>\foo => converted; without macros: \text{a%b}x => same
+A18 Display | \tag{$a%b$}<LF>\foo => error UnclosedDelimiter at 5 $; without macros: \tag{$a%b$}<LF>x => same
+A19 Inline | \textcolor{red}{a%b}\foo => error UnbalancedGroup at 24 ; without macros: \textcolor{red}{a%b}x => DIFFERENT
+A20 Inline | \t{a%b}<LF>} => error UnbalancedGroup at 0 ; without macros: \text{a} => DIFFERENT

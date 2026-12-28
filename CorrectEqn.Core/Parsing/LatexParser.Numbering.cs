@@ -11,6 +11,8 @@ namespace CorrectEqn.Core.Parsing;
 
 internal sealed partial class LatexParser
 {
+    internal const string TagCommand = @"\tag";
+
     private sealed class EquationNumber;
 
     private List<XElement> ReadLabel(string token, int position)
@@ -32,12 +34,11 @@ internal sealed partial class LatexParser
         var position = this.index;
         Take();
         if (this.mode != MathMode.Display || row is null) throw Error(LatexErrorKind.MisplacedToken, position);
-        if (token == @"\tag")
+        if (token == TagCommand)
         {
             if (row.Tag is not null) throw Error(LatexErrorKind.MisplacedToken, position);
-            var star = Peek() == "*";
-            if (star) Take();
-            row.TagStar = star;
+            Peek(); // Process any root-position commands before looking for the star.
+            this.index = LatexLexer.TagArgumentStart(this.source, this.index, this.limit, out row.TagStar);
             row.Tag = TagContent(token, row);
         }
         else row.Suppress = true;
@@ -56,7 +57,6 @@ internal sealed partial class LatexParser
         Take();
         var content = new List<XElement>();
         var depth = 1;
-        var textStart = this.index;
         var text = new StringBuilder();
 
         void AddRun(XElement run, int position)
@@ -70,54 +70,56 @@ internal sealed partial class LatexParser
             content.Add(run);
         }
 
-        void FlushText()
-        {
-            if (text.Length == 0) return;
-            var run = Run(text.ToString());
-            Properties(run).Add(E("nor"));
-            AddRun(run, textStart);
-            text.Clear();
-        }
-
         while (this.index < this.limit)
+        {
+            var textStart = this.index;
+            var end = LatexLexer.TagTextEnd(this.source, textStart, this.limit, ref depth);
+            ReadTagText(text, end);
+            if (this.index == this.limit) break;
+            if (text.Length > 0)
+            {
+                var run = Run(text.ToString());
+                Properties(run).Add(E("nor"));
+                AddRun(run, textStart);
+                text.Clear();
+            }
+            if (this.source[this.index] == '}')
+            {
+                this.index++;
+                recorder?.Raw(start, this.index);
+                return content;
+            }
+            var open = this.index++;
+            foreach (var run in TagMath(open))
+                AddRun(run, run.Annotation<SymbolEscape>()?.Position ?? open);
+        }
+        throw Error(LatexErrorKind.UnbalancedGroup);
+    }
+
+    private void ReadTagText(StringBuilder text, int limit)
+    {
+        while (this.index < limit)
         {
             var c = this.source[this.index];
             if (c == '\\')
             {
-                var end = LatexLexer.ControlSequenceEnd(this.source, this.index, this.limit);
+                var end = LatexLexer.ControlSequenceEnd(this.source, this.index, limit);
                 var command = this.source.Substring(this.index, end - this.index);
                 if (command is @"\&" or @"\%" or @"\$" or @"\#" or @"\_" or @"\{" or @"\}")
                     text.Append(command[1]);
                 else if (command == @"\textbackslash")
                 {
                     text.Append('\\');
-                    while (end < this.limit && this.source[end] == ' ') end++;
-                    if (end + 1 < this.limit && this.source[end] == '{' && this.source[end + 1] == '}') end += 2;
+                    while (end < limit && this.source[end] == ' ') end++;
+                    if (end + 1 < limit && this.source[end] == '{' && this.source[end + 1] == '}') end += 2;
                 }
                 else text.Append(command);
                 this.index = end;
                 continue;
             }
-            if (c == '$')
-            {
-                FlushText();
-                var open = this.index++;
-                foreach (var run in TagMath(open))
-                    AddRun(run, run.Annotation<SymbolEscape>()?.Position ?? open);
-                textStart = this.index;
-                continue;
-            }
             this.index++;
-            if (c == '{') depth++;
-            if (c == '}' && --depth == 0)
-            {
-                FlushText();
-                recorder?.Raw(start, this.index);
-                return content;
-            }
             text.Append(c);
         }
-        throw Error(LatexErrorKind.UnbalancedGroup);
     }
 
     private List<XElement> TagMath(int open)
@@ -126,7 +128,7 @@ internal sealed partial class LatexParser
         var color = this.activeColor;
         recorder = null;
         this.activeColor = null;
-        var math = Sequence(() => Peek() is "$" or "}" or "");
+        var math = Sequence(() => LatexLexer.EndsTagMath(Peek()));
         this.activeColor = color;
         recorder = savedRecorder;
         if (Peek() != "$") throw Error(LatexErrorKind.UnclosedDelimiter, open, "$");

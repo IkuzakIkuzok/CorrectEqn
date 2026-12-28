@@ -1,0 +1,3 @@
+R1	Display	\newcommand{\foo}{x}	\tag{$a{$}b$}\foo	\tag{$a{$}b$}x
+R2	Display	\newcommand{\foo}{x}	\tag{$a%$<LF>$}\foo	\tag{$a%$<LF>$}x
+R3	Display	\newcommand{\foo}{x}	\tag{$a$}%b<LF>\foo	\tag{$a$}%b<LF>x
