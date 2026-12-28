@@ -1,0 +1,17 @@
+﻿[$$\begin{aligned}\text{\&}&=c\\dd&=e\end{aligned}$$] | paragraph [&&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{(box{boxPr{} ([& nor])} [&=c]) ([dd&=e])} | stored eqArr{(box{boxPr{} ([& nor])} [&=c]) ([dd&=e])} | reopened eqArr{(box{boxPr{} ([& nor])} [&=c]) ([dd&=e])} | read back [\begin{align*}
+  \text{\&} &= c\\
+  dd &= e
+\end{align*}]
+[$$\begin{aligned}\textbf{\&}&=c\\dd&=e\end{aligned}$$] | paragraph [&&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{(box{boxPr{} ([& nor b])} [&=c]) ([dd&=e])} | stored eqArr{(box{boxPr{} ([& nor b])} [&=c]) ([dd&=e])} | reopened eqArr{(box{boxPr{} ([& nor b])} [&=c]) ([dd&=e])} | read back [\begin{align*}
+  \text{\&} &= c\\
+  dd &= e
+\end{align*}]
+[$$\begin{aligned}\text{\&}\text{b}&=c\\dd&=e\end{aligned}$$] | paragraph [&b&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{(box{boxPr{} ([& nor])} [b nor] [&=c]) ([dd&=e])} | stored eqArr{(box{boxPr{} ([& nor])} [b nor] [&=c]) ([dd&=e])} | reopened eqArr{(box{boxPr{} ([& nor])} [b nor] [&=c]) ([dd&=e])} | read back [\begin{align*}
+  \text{\&}\text{b} &= c\\
+  dd &= e
+\end{align*}]
+[$\begin{aligned}\text{\&}&=c\\dd&=e\end{aligned}$] | paragraph [see &&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52 here] | inserted eqArr{(box{boxPr{} ([& nor])} [&=c]) ([dd&=e])} | stored eqArr{(box{boxPr{} ([& nor])} [&=c]) ([dd&=e])} | reopened eqArr{(box{boxPr{} ([& nor])} [&=c]) ([dd&=e])} | read back [\begin{aligned}
+  \text{\&} &= c\\
+  dd &= e
+\end{aligned}]
+[$$\text{a\%b \{x\} dir\textbackslash{}temp}$$] | paragraph [a%b {x} dir\temp] | inserted [a%b {x} dir\temp nor] | stored [a%b {x} dir\temp nor] | reopened [a%b {x} dir\temp nor] | read back [\text{a\%b \{x\} dir\textbackslash{}temp}]

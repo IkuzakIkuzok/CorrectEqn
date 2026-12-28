@@ -18,3 +18,8 @@ Prototype (such a run in a propertyless m:box; escapes in \text), prototype-b.di
 - P8 \text{a\&b}: "a&b = c" over "dd = e".
 - P9 \text{a\%b, \$5, \{x\}, \_, \#} and P10 \text{a%b, $5, {x}, _, #}: both "a%b, $5, {x}, _, #", the same.
 - P11 \text{dir\textbackslash{}temp}: "dir", a yen sign, "temp" (the Japanese font draws U+005C as a yen sign).
+
+G1, render-prototype.tsv on the implementation build (d01ba46), 2026-12-28: the same as prototype-b.diff above.
+- P1-P7: the & is drawn; in P1-P4 and P8 the = of the first row is in the column of the = of "dd = e".
+- P4 "&b = c"; P5 "&" above "c"; P6 "&" with "(1)" at the right; P9 and P10 both "a%b, $5, {x}, _, #";
+  P11 "dir", a yen sign, "temp".
