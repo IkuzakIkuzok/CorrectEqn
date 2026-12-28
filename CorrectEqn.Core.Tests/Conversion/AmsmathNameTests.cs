@@ -38,10 +38,10 @@ public sealed class AmsmathNameTests
                     data.Add(place.Replace("X", Command(name)), place.Replace("X", Command(equivalent)), mode);
         }
 
-        Add("injlim", "operatorname*{inj\u2009lim}", FunctionPlaces);
-        Add("projlim", "operatorname*{proj\u2009lim}", FunctionPlaces);
-        Add("liminf", "operatorname*{lim\u2009inf}", FunctionPlaces);
-        Add("limsup", "operatorname*{lim\u2009sup}", FunctionPlaces);
+        Add("injlim", @"operatorname*{inj\,lim}", FunctionPlaces);
+        Add("projlim", @"operatorname*{proj\,lim}", FunctionPlaces);
+        Add("liminf", @"operatorname*{lim\,inf}", FunctionPlaces);
+        Add("limsup", @"operatorname*{lim\,sup}", FunctionPlaces);
         Add("coth", "operatorname{coth}", FunctionPlaces);
         Add(@"operatornamewithlimits{arg\,max}", @"operatorname*{arg\,max}", FunctionPlaces);
         Add("operatornamewithlimits{Tr}", "operatorname*{Tr}", FunctionPlaces);
@@ -120,13 +120,13 @@ public sealed class AmsmathNameTests
             { inj + @"\limits_n A", inline, inj + @"\limits_{n}A" },
             { @"\boldsymbol{" + inj + "}_n A", display, @"\boldsymbol{" + inj + "}_{n}A" },
             // N5
-            { "\\operatorname*{inj\u2009lim}_n A", display, inj + "_{n}A" },
-            { "\\operatorname*{inj\u2009lim}_n A", inline, inj + "_{n}A" },
-            { "\\operatorname{inj\u2009lim}_n A", display, inj + @"\nolimits_{n}A" },
-            { "\\operatorname{inj\u2009lim}_n A", inline, inj + "_{n}A" },
-            { "\\operatorname{proj\u2009lim}_n A", display, proj + @"\nolimits_{n}A" },
-            { "\\operatorname{proj\u2009lim}_n A", inline, proj + "_{n}A" },
-            { @"\operatorname*{inj lim}_n A", display, @"\operatorname*{inj lim}_{n}A" },
+            { @"\operatorname*{inj\,lim}_n A", display, inj + "_{n}A" },
+            { @"\operatorname*{inj\,lim}_n A", inline, inj + "_{n}A" },
+            { @"\operatorname{inj\,lim}_n A", display, inj + @"\nolimits_{n}A" },
+            { @"\operatorname{inj\,lim}_n A", inline, inj + "_{n}A" },
+            { @"\operatorname{proj\,lim}_n A", display, proj + @"\nolimits_{n}A" },
+            { @"\operatorname{proj\,lim}_n A", inline, proj + "_{n}A" },
+            { @"\operatorname*{inj\ lim}_n A", display, @"\operatorname*{inj\ lim}_{n}A" },
             { @"\operatorname*{injlim}_n A", display, @"\operatorname*{injlim}_{n}A" },
             { @"\operatorname{projlim}_n A", display, @"\operatorname{projlim}_{n}A" },
             // N7

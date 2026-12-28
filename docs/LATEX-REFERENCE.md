@@ -69,6 +69,8 @@ The `mathcomp` symbols `\tcohm` and `\tcmu` are the upright ohm sign (U+2126) an
 
 `\liminf`, `\limsup` and the amsmath names `\injlim` and `\projlim` are the function names “lim inf”, “lim sup”, “inj lim” and “proj lim”, with a thin space (U+2009) in the name. Equations converted by earlier versions of CorrectEqn hold “liminf” and “limsup” without the space; they read back as `\operatorname*{liminf}` (`\operatorname{liminf}` where the limits are beside the name) and keep their look. To give such an equation the new look without moving its limits, change `\operatorname*{liminf}` to `\liminf` and `\operatorname{liminf}` to `\liminf\nolimits` in the LaTeX Editor, and likewise for `limsup`. `\Hat \Check \Tilde \Acute \Grave \Dot \Ddot \Breve \Bar \Vec` are the same accents as `\hat` … `\vec`, and `\hdots` is `\ldots`; an equation read back into LaTeX shows the lowercase accents and `\dots`.
 
+The argument of `\operatorname{…}`, `\operatorname*{…}` and `\operatornamewithlimits{…}` is the function's name, set upright as one name. Its characters are kept as typed: `-`, `*` and `'` stay a hyphen, an asterisk and an apostrophe (Word draws them as math signs). Spaces are ignored; to put a space in the name, write `\,` (as in `\operatorname*{arg\,max}`), `\:`, `\;`, `\ `, `~`, `\enspace`, `\quad` or `\qquad`. `\{ \} \# \% \& \_ \$` give those characters, and symbols such as `\alpha` and `\backslash` give the symbol. Other commands, `\\` and `^ _ & # $` cannot be used in the name. Equations converted by earlier versions of CorrectEqn hold the argument as typed, commands included (“arg\,max”); they read back with `\backslash` for each backslash and `\ ` for each space (`\operatorname*{arg\backslash,max}`) and keep their look. To give such a name the intended look, write the name again in the LaTeX Editor as it was meant, for example `\operatorname*{arg\,max}` in place of `\operatorname*{arg\backslash,max}`. A name holding `~` or `^` cannot be read back.
+
 `\overbracket`, `\underbracket`, `\overparen`, and `\underparen` take labels with `^` for over forms and `_` for under forms, like `\overbrace` and `\underbrace`.
 
 `\prescript{sup}{sub}{base}` places scripts before the base; empty scripts and ordinary scripts after the command are supported.
@@ -110,7 +112,7 @@ user guide). An example:
 \DeclareMathOperator{\tr}{tr}
 ```
 
-The file accepts whitespace, `%` comments, `\newcommand`, `\renewcommand`, and `\DeclareMathOperator` (with `*`, the operator takes limits like `\lim`: below and above in display style, beside it otherwise).
+The file accepts whitespace, `%` comments, `\newcommand`, `\renewcommand`, and `\DeclareMathOperator` (with `*`, the operator takes limits like `\lim`: below and above in display style, beside it otherwise). The name given to `\DeclareMathOperator` is read as the argument of `\operatorname` (see the paragraph on `\operatorname` above).
 Command names contain ASCII letters and are case-sensitive. `\newcommand` and `\renewcommand` accept a name
 with or without braces, a `*` (accepted, but it changes nothing), and zero arguments or `[1]`–`[9]` arguments referenced as `#1`–`#9`.
 Use `\renewcommand` to replace an existing macro or built-in command; `\newcommand` rejects known names.

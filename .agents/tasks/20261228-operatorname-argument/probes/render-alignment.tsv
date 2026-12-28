@@ -1,0 +1,5 @@
+# Render samples for 20261228-operatorname-argument (issue #37), main: an & in an operator name in an aligned row, as the
+# name a\&b (G1) and as the name a&b, the new reading's OMML (G3); the same rows without it (G2).
+G1	Display	\begin{aligned}\operatorname{a\&b}x&=c\\d&=e\end{aligned}
+G2	Display	\begin{aligned}\operatorname{ab}x&=c\\d&=e\end{aligned}
+G3	Display	\begin{aligned}\operatorname{a&b}x&=c\\d&=e\end{aligned}

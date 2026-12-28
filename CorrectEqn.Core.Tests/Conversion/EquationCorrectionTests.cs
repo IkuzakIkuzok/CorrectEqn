@@ -14,7 +14,7 @@ public sealed class EquationCorrectionTests
     [InlineData(@"\alhpa", @"\alpha", 1, @"\alhpa", @"\alpha")]
     [InlineData(@"\alhpa + \alhpa^2 % \alhpa", @"\alpha + \alpha^2 % \alhpa", 2, @"\alhpa", @"\alpha")]
     [InlineData(@"\text{\alhpa} + \alhpa", @"\text{\alhpa} + \alpha", 1, @"\alhpa", @"\alpha")]
-    [InlineData(@"\operatorname{\alhpa} + \alhpa", @"\operatorname{\alhpa} + \alpha", 1, @"\alhpa", @"\alpha")]
+    [InlineData(@"\operatorname{\alhpa} + \alhpa", @"\operatorname{\alpha} + \alpha", 2, @"\alhpa", @"\alpha")]
     [InlineData(@"\begin{equation}\alhpa\label{\alhpa}\end{equation}",
         @"\begin{equation}\alpha\label{\alhpa}\end{equation}", 1, @"\alhpa", @"\alpha", true)]
     [InlineData(@"\begin{matrx}a\end{matrx} % \end{matrx}", @"\begin{matrix}a\end{matrix} % \end{matrx}", 2, "matrx", "matrix")]

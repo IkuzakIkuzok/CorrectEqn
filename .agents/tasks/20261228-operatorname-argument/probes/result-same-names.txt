@@ -1,0 +1,6 @@
+Display: main \begin{aligned}\operatorname{a&b}x&=c\\d&=e\end{aligned} equals prototype \begin{aligned}\operatorname{a\&b}x&=c\\d&=e\end{aligned}: True; name text a&amp;b
+Inline: main \operatorname{a\b}x equals prototype \operatorname{a\backslash b}x: True; name text a\b
+Inline: main \operatorname{a b}x equals prototype \operatorname{a\ b}x: True; name text a b
+Inline: main \operatorname{a?b}x equals prototype \operatorname{a\quad b}x: True; name text a<U+2003>b
+Inline: main \operatorname{arg?max}x equals prototype \operatorname{arg\,max}x: True; name text arg<U+2009>max
+Display: main \operatorname*{a\b}_{n}y equals prototype \operatorname*{a\backslash b}_{n}y: True; name text a\b

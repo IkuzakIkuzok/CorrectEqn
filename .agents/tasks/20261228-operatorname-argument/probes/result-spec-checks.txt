@@ -1,0 +1,40 @@
+P3 \DeclareMathOperator{\x}{a\,b} | \x y vs \operatorname{a\,b}y: same True, name [a<U+2009>b]
+P3 \DeclareMathOperator*{\x}{a\,b} | \x_n y vs \operatorname*{a\,b}_n y: same True, name [a<U+2009>b]
+P4 approximate equals strict: True, name [arg<U+2009>max]
+P2 display \operatorname{a\backslash b}x: name [a\b]
+P2 display \operatorname{\backslash}x: name [\]
+W2 display \operatorname*{arg\,max}_x f -> \operatorname*{arg\,max}_{x}f  same OMML: True
+W2 display \operatorname*{a\backslash b}_x f -> \operatorname*{a\backslash b}_{x}f  same OMML: True
+W3 \operatorname*{z}_x f name [arg\,max] -> \operatorname{arg\backslash,max}_{x}f  same OMML: True, reread name [arg\,max]
+W3 \operatorname{z}x name [a b] -> \operatorname{a\ b}x  same OMML: True, reread name [a b]
+W3 \operatorname{z}y name [\{x\}\#\%\&\_\$] -> \operatorname{\backslash\{x\backslash\}\backslash\#\backslash\%\backslash\&\backslash\_\backslash\$}y  same OMML: True, reread name [\{x\}\#\%\&\_\$]
+W3 \operatorname*{z}_n a name [\mathrm{y}] -> \operatorname{\backslash mathrm\{y\}}_{n}a  same OMML: True, reread name [\mathrm{y}]
+W3 \operatorname{z}x name [\backslash] -> \operatorname{\backslash backslash}x  same OMML: True, reread name [\backslash]
+W3 \operatorname{z}x name [a:b|c/d<e\colon f\vert g] -> \operatorname{a:b|c/d<e\backslash colon\ f\backslash vert\ g}x  same OMML: True, reread name [a:b|c/d<e\colon f\vert g]
+W3 \operatorname{z}x name [a~b] -> OmmlNotWritableException
+W3 \operatorname{z}x name [a^b] -> OmmlNotWritableException
+E1 \operatorname{\operatorname{x}}x: MisplacedToken at 14, []
+E2 correction: \alhpa -> \alpha, text \operatorname{\alpha}x
+W6 old arg\,max display -> \operatorname*{arg\backslash,max}_{x}f; edited \operatorname*{arg\,max}_{x}f: same OMML as \operatorname*{arg\,max}_x f: True
+A1 \begin{aligned}\operatorname{a\&b}x&=c\end{aligned}: name [a&b] -> \begin{align*} |   \operatorname{a\&b}x &= c | \end{align*}  same OMML: True
+A1 \begin{aligned}\operatorname{a\&b}x&=c\\d&=e\end{aligned}: name [a&b] -> \begin{align*} |   \operatorname{a\&b}x &= c\\ |   d &= e | \end{align*}  same OMML: True
+E1 \operatorname{a^b}x                  strict: MisplacedToken at 15 []; approximate: MisplacedToken at 15 []; Read: Error, approximation none, correction none
+E1 \operatorname{a_b}x                  strict: MisplacedToken at 15 []; approximate: MisplacedToken at 15 []; Read: Error, approximation none, correction none
+E1 \operatorname{a&b}x                  strict: MisplacedToken at 15 []; approximate: MisplacedToken at 15 []; Read: Error, approximation none, correction none
+E1 \operatorname{a#b}x                  strict: MisplacedToken at 15 []; approximate: MisplacedToken at 15 []; Read: Error, approximation none, correction none
+E1 \operatorname{a$b}x                  strict: MisplacedToken at 15 []; approximate: MisplacedToken at 15 []; Read: Error, approximation none, correction none
+E1 \operatorname{a\\b}x                 strict: MisplacedToken at 15 []; approximate: MisplacedToken at 15 []; Read: Error, approximation none, correction none
+E1 \operatorname{\mathrm{y}}x           strict: MisplacedToken at 14 []; approximate: MisplacedToken at 14 []; Read: Error, approximation none, correction none
+E1 \operatorname{\frac12}x              strict: MisplacedToken at 14 []; approximate: MisplacedToken at 14 []; Read: Error, approximation none, correction none
+E1 \operatorname{\sum}x                 strict: MisplacedToken at 14 []; approximate: MisplacedToken at 14 []; Read: Error, approximation none, correction none
+E1 \operatorname{\text{a}}x             strict: MisplacedToken at 14 []; approximate: MisplacedToken at 14 []; Read: Error, approximation none, correction none
+E1 \operatorname{\color{red}a}x         strict: MisplacedToken at 14 []; approximate: MisplacedToken at 14 []; Read: Error, approximation none, correction none
+E1 \operatorname{\limits}x              strict: MisplacedToken at 14 []; approximate: MisplacedToken at 14 []; Read: Error, approximation none, correction none
+E1 \operatorname{\operatorname{x}}x     strict: MisplacedToken at 14 []; approximate: MisplacedToken at 14 []; Read: Error, approximation none, correction none
+E1 \operatorname{\alhpa}x               strict: UnsupportedCommand at 14 [\alhpa]; approximate: UnsupportedCommand at 14 [\alhpa]; Read: Error, approximation none, correction $\operatorname{\alpha}x$
+E1 \operatorname{\rm a}x                strict: UnsupportedCommand at 14 [\rm]; approximate: UnsupportedCommand at 14 [\rm]; Read: Error, approximation none, correction none
+E1 \operatorname{\@}x                   strict: UnsupportedCommand at 14 [\@]; approximate: UnsupportedCommand at 14 [\@]; Read: Error, approximation none, correction none
+E1 \operatorname{\varinjlim}x           strict: UnsupportedCommand at 14 [\varinjlim]; approximate: MisplacedToken at 14 []; Read: Error, approximation none, correction none
+E1 \operatorname{a                      strict: UnbalancedGroup at 15 []; approximate: UnbalancedGroup at 15 []; Read: Error, approximation none, correction none
+E1 \operatorname*{x                     strict: UnbalancedGroup at 16 []; approximate: UnbalancedGroup at 16 []; Read: Error, approximation none, correction none
+E1 \operatorname x                      strict: MissingArgument at 14 [\operatorname]; approximate: MissingArgument at 14 [\operatorname]; Read: Error, approximation none, correction none

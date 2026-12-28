@@ -61,7 +61,7 @@ public sealed class MacroTests
     [InlineData(@"\DeclareMathOperator{\tr}{tr}", @"\tr_n A", @"\operatorname{tr}_n A")]
     [InlineData(@"\DeclareMathOperator *{\x}{y}", @"\x_n a", @"\operatorname*{y}_n a")]
     [InlineData("\\DeclareMathOperator % comment\n *{\\x}{y}", @"\x_n a", @"\operatorname*{y}_n a")]
-    [InlineData(@"\DeclareMathOperator*{\x}{\mathrm{y}}", @"\x_n a", @"\operatorname*{\mathrm{y}}_n a")]
+    [InlineData(@"\DeclareMathOperator*{\x}{\alpha\,y}", @"\x_n a", @"\operatorname*{\alpha\,y}_n a")]
     [InlineData(@"\DeclareMathOperator*{\x}{y}\renewcommand{\x}{z}", @"\x", "z")]
     [InlineData(@"\renewcommand{\vec}[1]{\mathbf{#1}}", @"\vec{v}", @"\mathbf{v}")]
     [InlineData(@"\newcommand\a{\alpha}", @"\a b", @"\alpha b")]

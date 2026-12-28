@@ -1,0 +1,125 @@
+--- a/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
+@@ -1,4 +1,4 @@
+-using CorrectEqn.Core.Latex;
++﻿using CorrectEqn.Core.Latex;
+ using System;
+ using System.Collections.Generic;
+ using System.Xml.Linq;
+@@ -15,7 +15,7 @@
+         if (starred) Take();
+         var limitFunction = starred || command == "operatornamewithlimits" || LatexSymbols.LimitFunctions.Contains(command);
+         var name = Run(command is "operatorname" or "operatornamewithlimits"
+-            ? RawGroup(starred ? @"\operatorname*" : @"\" + command)
++            ? OperatorName(starred ? @"\operatorname*" : @"\" + command)
+             : LimitFunctionName(command));
+         Properties(name).Add(Val("sty", "p"));
+         recorder?.End(this.index);
+@@ -40,6 +40,62 @@
+         return E("func", E("fName", names), E("e", FunctionArgument()));
+     }
+ 
++    // Prototype: the argument of \operatorname, read as amsopn sets it (one upright name).
++    private string OperatorName(string command)
++    {
++        if (Peek() != "{") throw Error(LatexErrorKind.MissingArgument, detail: command);
++        var start = this.index;
++        Take();
++        var text = new System.Text.StringBuilder();
++        var depth = 1;
++        while (true)
++        {
++            var position = this.index;
++            var token = Peek();
++            if (token.Length == 0) throw Error(LatexErrorKind.UnbalancedGroup);
++            Take();
++            if (token == "{")
++            {
++                // Prototype: a brace in the name counts one nesting level, as a group does elsewhere.
++                if (this.nesting == MaxNesting) throw Error(LatexErrorKind.NestingLimit, position);
++                this.nesting++;
++                if (this.nesting > this.peakNesting) this.peakNesting = this.nesting;
++                depth++;
++                continue;
++            }
++            if (token == "}") { if (--depth == 0) break; this.nesting--; continue; }
++            if (char.IsHighSurrogate(token[0]) && this.index < this.limit) token += this.source[this.index++];
++            var cmd = token[0] == '\\' ? token.Substring(1) : null;
++            string? value = cmd switch
++            {
++                null => token switch
++                {
++                    "~" => "\u00a0",
++                    "^" or "_" or "&" or "#" or "$" => throw Error(LatexErrorKind.MisplacedToken, position),
++                    _ => token,
++                },
++                "," or "thinspace" => "\u2009",
++                ":" or "medspace" => "\u205f",
++                ";" or "thickspace" => "\u2004",
++                "!" or "negthinspace" or "negmedspace" or "negthickspace" => "",
++                "enspace" => "\u2002",
++                "nobreakspace" => "\u00a0",
++                "quad" => "\u2003",
++                "qquad" => "\u2003\u2003",
++                " " => " ",
++                "{" or "}" or "#" or "%" or "&" or "_" or "$" => cmd,
++                _ when LatexSymbols.Characters.TryGetValue(cmd, out var c) => c,
++                _ when LatexSymbols.MathComp.TryGetValue(cmd, out var c) => c,
++                _ => throw (LatexSuggestions.IsKnown(cmd, LatexErrorKind.UnsupportedCommand, LatexMacros.Empty, strict: true)
++                    ? Error(LatexErrorKind.MisplacedToken, position)
++                    : Error(LatexErrorKind.UnsupportedCommand, position, token)),
++            };
++            text.Append(value);
++        }
++        recorder?.Raw(start, this.index);
++        return text.ToString();
++    }
++
+     private static readonly HashSet<string> FunctionEndingCommands = new(
+         ("bmod pmod mod pod operatorname operatornamewithlimits sideset overbrace underbrace overset underset stackrel " +
+         "frac dfrac tfrac cfrac sfrac nicefrac binom dbinom tbinom left " +
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
+@@ -1,4 +1,4 @@
+-using CorrectEqn.Core.Editor;
++﻿using CorrectEqn.Core.Editor;
+ using CorrectEqn.Core.Latex;
+ using System;
+ using System.Collections.Generic;
+@@ -266,6 +266,27 @@
+     private static readonly Dictionary<string, string> LimitCommands =
+         LatexSymbols.LimitFunctions.ToDictionary(LatexSymbols.LimitFunctionName, command => @"\" + command);
+ 
++    // Prototype: the spelling of a name for \operatorname, read back by LatexParser.OperatorName.
++    private static string OperatorNameSpelling(string value)
++    {
++        var text = new StringBuilder();
++        for (var i = 0; i < value.Length; i++)
++        {
++            var c = value[i].ToString();
++            if (char.IsSurrogatePair(value, i)) c += value[++i];
++            Append(text, c switch
++            {
++                @"\" => @"\backslash",
++                "~" or "^" => throw new OmmlNotWritableException($"U+{(int)c[0]:X4} in an operator name"),
++                "{" or "}" or "#" or "%" or "&" or "_" or "$" or " " => Character(c),
++                _ when c[0] is > ' ' and < '\u007f' => c,
++                "\u2212" or "\u2217" or "\u2032" or "\u2033" => c,
++                _ => Character(c, upright: true),
++            });
++        }
++        return text.ToString();
++    }
++
+     private static string Function(XElement node, Style style)
+     {
+         var name = Child(node, "fName");
+@@ -287,7 +308,7 @@
+         var standard = LimitCommands.TryGetValue(value, out var command);
+         if (!standard)
+             command = !limits && LatexSymbols.Functions.Contains(value)
+-                ? @"\" + value : (limits ? @"\operatorname*" : @"\operatorname") + Braces(value);
++                ? @"\" + value : (limits ? @"\operatorname*" : @"\operatorname") + Braces(OperatorNameSpelling(value));
+         if (scripts.Length > 0 && (standard || limits) && style.Display != limits)
+             command += limits ? @"\limits" : @"\nolimits";
+         var operand = Sequence(Child(node, "e"), style);

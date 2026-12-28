@@ -1,0 +1,18 @@
+00:24:27 start
+00:24:32 harness started
+00:24:33 conversion [$\operatorname{a b}x$]
+00:24:34 saving
+00:24:35 reopening
+00:24:36 conversion [$\operatorname{aU+00A0bU+2002cU+2003dU+2004eU+205Ff}x$]
+00:24:36 saving
+00:24:38 reopening
+00:24:38 conversion [$\operatorname{a\b}x$]
+00:24:39 saving
+00:24:41 reopening
+00:24:41 conversion [$\operatorname{U+03B1U+0394-*'./:}x$]
+00:24:41 saving
+00:24:43 reopening
+00:24:44 conversion [$$\operatorname*{argU+2003maxU+00A0y}_{x}f$$]
+00:24:44 saving
+00:24:46 reopening
+00:24:47 stopped

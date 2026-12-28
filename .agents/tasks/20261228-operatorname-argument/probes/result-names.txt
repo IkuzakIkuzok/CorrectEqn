@@ -1,0 +1,112 @@
+== Part 1: name text (prototype, inline)
+\operatorname{tr}A                           [tr]
+\operatorname*{arg\,max}_x f                 [arg<U+2009>max]
+\operatorname{a b}x                          [ab]
+\operatorname{a\ b}x                         [a b]
+\operatorname{a~b}x                          [a<U+00A0>b]
+\operatorname{a\:b}x                         [a<U+205F>b]
+\operatorname{a\;b}x                         [a<U+2004>b]
+\operatorname{a\!b}x                         [ab]
+\operatorname{a\quad b}x                     [a<U+2003>b]
+\operatorname{a\qquad b}x                    [a<U+2003><U+2003>b]
+\operatorname{a\enspace b}x                  [a<U+2002>b]
+\operatorname{a\nobreakspace b}x             [a<U+00A0>b]
+\operatorname{a\thinspace b}x                [a<U+2009>b]
+\operatorname{a<U+2009>b}x                   [ab]
+\operatorname{a-b*c'd.e/f:g}x                [a-b*c'd.e/f:g]
+\operatorname{\{x\}\#\%\&\_\$}y              [{x}#%&_$]
+\operatorname{\alpha\Delta}x                 [<U+03B1><U+0394>]
+\operatorname{\tcohm}x                       [<U+2126>]
+\operatorname{\backslash}x                   [\]
+\operatorname{a\backslash b}x                [a\b]
+\operatorname{a{b}c}x                        [abc]
+\operatorname{a{}b}x                         [ab]
+\operatorname{a^b}x                          error MisplacedToken at 15
+\operatorname{a_b}x                          error MisplacedToken at 15
+\operatorname{a&b}x                          error MisplacedToken at 15
+\operatorname{a#b}x                          error MisplacedToken at 15
+\operatorname{\mathrm{y}}x                   error MisplacedToken at 14
+\operatorname{\frac12}x                      error MisplacedToken at 14
+\operatorname{\alhpa}x                       error UnsupportedCommand at 14, \alhpa
+\operatorname{\sum}x                         error MisplacedToken at 14
+\operatorname{\text{a}}x                     error MisplacedToken at 14
+\operatorname{a                              error UnbalancedGroup at 15
+\operatorname x                              error MissingArgument at 14, \operatorname
+\operatorname*{x                             error UnbalancedGroup at 16
+\operatornamewithlimits{arg\,max}_x f        [arg<U+2009>max]
+\operatorname{\varinjlim}x                   error UnsupportedCommand at 14, \varinjlim
+\operatorname{\color{red}a}x                 error MisplacedToken at 14
+\operatorname{\rm a}x                        error UnsupportedCommand at 14, \rm
+\operatorname{a\\b}x                         error MisplacedToken at 15
+\operatorname{\limits}x                      error MisplacedToken at 14
+\operatorname{\@}x                           error UnsupportedCommand at 14, \@
+\operatorname{a<U+D835><U+DD38>b}x           [a<U+D835><U+DD38>b]
+\operatorname{a%c
+b}x                        [ab]
+\operatorname{a''b}x                         [a''b]
+\operatorname{}x                             []
+\operatorname{a\,\,b}x                       [a<U+2009><U+2009>b]
+\operatorname{a$b}x                          error MisplacedToken at 15
+\operatorname{a\$b}x                         [a$b]
+== Part 3: name text (prototype, approximate, inline)
+\operatorname{\varinjlim}x                   error MisplacedToken at 14
+\operatorname{\alhpa}x                       error UnsupportedCommand at 14, \alhpa
+\operatorname{\mathrm{y}}x                   error MisplacedToken at 14
+\operatorname{arg\,max}x                     [arg<U+2009>max]
+== Part 2: read-back (written with the prototype)
+\operatorname*{arg\,max}_x f             old: name [arg\,max]             -> \operatorname{arg\backslash,max}_{x}f  same OMML: True
+\operatorname*{arg\,max}_x f             new: name [arg<U+2009>max]       -> \operatorname{arg\,max}_{x}f  same OMML: True
+\operatorname{a b}x                      old: name [a b]                  -> \operatorname{a\ b}x  same OMML: True
+\operatorname{a b}x                      new: name [ab]                   -> \operatorname{ab}x  same OMML: True
+\operatorname{a\ b}x                     old: name [a\ b]                 -> \operatorname{a\backslash\ b}x  same OMML: True
+\operatorname{a\ b}x                     new: name [a b]                  -> \operatorname{a\ b}x  same OMML: True
+\operatorname{a~b}x                      old: name [a~b]                  -> not writable: "U+007E in an operator name"  same OMML: 
+\operatorname{a~b}x                      new: name [a<U+00A0>b]           -> \operatorname{a\nobreakspace b}x  same OMML: True
+\operatorname{a\quad b}x                 old: name [a\quad b]             -> \operatorname{a\backslash quad\ b}x  same OMML: True
+\operatorname{a\quad b}x                 new: name [a<U+2003>b]           -> \operatorname{a\quad b}x  same OMML: True
+\operatorname{a\quad1}x                  old: name [a\quad1]              -> \operatorname{a\backslash quad1}x  same OMML: True
+\operatorname{a\quad1}x                  new: name [a<U+2003>1]           -> \operatorname{a\quad1}x  same OMML: True
+\operatorname{a\qquad b}x                old: name [a\qquad b]            -> \operatorname{a\backslash qquad\ b}x  same OMML: True
+\operatorname{a\qquad b}x                new: name [a<U+2003><U+2003>b]   -> \operatorname{a\quad\quad b}x  same OMML: True
+\operatorname{a\enspace b}x              old: name [a\enspace b]          -> \operatorname{a\backslash enspace\ b}x  same OMML: True
+\operatorname{a\enspace b}x              new: name [a<U+2002>b]           -> \operatorname{a\enspace b}x  same OMML: True
+\operatorname{a\:b\;c}x                  old: name [a\:b\;c]              -> \operatorname{a\backslash:b\backslash;c}x  same OMML: True
+\operatorname{a\:b\;c}x                  new: name [a<U+205F>b<U+2004>c]  -> \operatorname{a\:b\;c}x  same OMML: True
+\operatorname{\{x\}\#\%\&\_\$}y          old: name [\{x\}\#\%\&\_\$]      -> \operatorname{\backslash\{x\backslash\}\backslash\#\backslash\%\backslash\&\backslash\_\backslash\$}y  same OMML: True
+\operatorname{\{x\}\#\%\&\_\$}y          new: name [{x}#%&_$]             -> \operatorname{\{x\}\#\%\&\_\$}y  same OMML: True
+\operatorname{a-b*c'd}x                  old: name [a-b*c'd]              -> \operatorname{a-b*c'd}x  same OMML: True
+\operatorname{a-b*c'd}x                  new: name [a-b*c'd]              -> \operatorname{a-b*c'd}x  same OMML: True
+\operatorname{\alpha}x                   old: name [\alpha]               -> \operatorname{\backslash alpha}x  same OMML: True
+\operatorname{\alpha}x                   new: name [<U+03B1>]             -> \operatorname{\alpha}x  same OMML: True
+\operatorname{\backslash}x               old: name [\backslash]           -> \operatorname{\backslash backslash}x  same OMML: True
+\operatorname{\backslash}x               new: name [\]                    -> \operatorname{\backslash}x  same OMML: True
+\operatorname{a\backslash b}x            old: name [a\backslash b]        -> \operatorname{a\backslash backslash\ b}x  same OMML: True
+\operatorname{a\backslash b}x            new: name [a\b]                  -> \operatorname{a\backslash b}x  same OMML: True
+\operatorname{a\backslash,b}x            old: name [a\backslash,b]        -> \operatorname{a\backslash backslash,b}x  same OMML: True
+\operatorname{a\backslash,b}x            new: name [a\,b]                 -> \operatorname{a\backslash,b}x  same OMML: True
+\operatorname*{\mathrm{y}}_n a           old: name [\mathrm{y}]           -> \operatorname{\backslash mathrm\{y\}}_{n}a  same OMML: True
+\operatorname*{\mathrm{y}}_n a           new: error MisplacedToken at 15
+\operatorname{a^b}x                      old: name [a^b]                  -> not writable: "U+005E in an operator name"  same OMML: 
+\operatorname{a^b}x                      new: error MisplacedToken at 15
+\operatorname{a\alpha}x                  old: name [a\alpha]              -> \operatorname{a\backslash alpha}x  same OMML: True
+\operatorname{a\alpha}x                  new: name [a<U+03B1>]            -> \operatorname{a\alpha}x  same OMML: True
+\operatorname{\Delta\ldots}x             old: name [\Delta\ldots]         -> \operatorname{\backslash Delta\backslash ldots}x  same OMML: True
+\operatorname{\Delta\ldots}x             new: name [<U+0394><U+2026>]     -> \operatorname{\Delta\dots}x  same OMML: True
+\operatorname{a\alpha b}x                old: name [a\alpha b]            -> \operatorname{a\backslash alpha\ b}x  same OMML: True
+\operatorname{a\alpha b}x                new: name [a<U+03B1>b]           -> \operatorname{a\alpha b}x  same OMML: True
+\operatorname{\tcohm}x                   old: name [\tcohm]               -> \operatorname{\backslash tcohm}x  same OMML: True
+\operatorname{\tcohm}x                   new: name [<U+2126>]             -> \operatorname{<U+2126>}x  same OMML: True
+\operatorname{a\%b}x                     old: name [a\%b]                 -> \operatorname{a\backslash\%b}x  same OMML: True
+\operatorname{a\%b}x                     new: name [a%b]                  -> \operatorname{a\%b}x  same OMML: True
+\operatorname{\backslash backslash}x     old: name [\backslash backslash] -> \operatorname{\backslash backslash\ backslash}x  same OMML: True
+\operatorname{\backslash backslash}x     new: name [\backslash]           -> \operatorname{\backslash backslash}x  same OMML: True
+\operatorname{a<U+D835><U+DD38>b}x       old: name [a<U+D835><U+DD38>b]   -> \operatorname{a<U+D835><U+DD38>b}x  same OMML: True
+\operatorname{a<U+D835><U+DD38>b}x       new: name [a<U+D835><U+DD38>b]   -> \operatorname{a<U+D835><U+DD38>b}x  same OMML: True
+\operatorname{a\nobreakspace b}x         old: name [a\nobreakspace b]     -> \operatorname{a\backslash nobreakspace\ b}x  same OMML: True
+\operatorname{a\nobreakspace b}x         new: name [a<U+00A0>b]           -> \operatorname{a\nobreakspace b}x  same OMML: True
+\operatorname{a\ \ b}x                   old: name [a\ \ b]               -> \operatorname{a\backslash\ \backslash\ b}x  same OMML: True
+\operatorname{a\ \ b}x                   new: name [a  b]                 -> \operatorname{a\ \ b}x  same OMML: True
+\operatorname{\backslash\ }x             old: name [\backslash\ ]         -> \operatorname{\backslash backslash\backslash\ }x  same OMML: True
+\operatorname{\backslash\ }x             new: name [\ ]                   -> \operatorname{\backslash\ }x  same OMML: True
+\operatorname{a:b|c/d<e\colon f\vert g}x old: name [a:b|c/d<e\colon f\vert g] -> \operatorname{a:b|c/d<e\backslash colon\ f\backslash vert\ g}x  same OMML: True
+\operatorname{a:b|c/d<e\colon f\vert g}x new: name [a:b|c/d<e:f|g]        -> \operatorname{a:b|c/d<e:f|g}x  same OMML: True
