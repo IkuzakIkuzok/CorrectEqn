@@ -1,0 +1,4 @@
+G1 of the spec (2026-12-28): tools/render/Invoke-ConversionRender.ps1 -Samples render-prototype.tsv on the
+implementation (f7c50f5, Release with test automation). The OMML of all 22 cases (case0.xml ... case21.xml) is byte for
+byte the same as the prototype's render of the same samples (prototype.diff, the run after the \text{\#} part), and the
+sheets draw H1-H22 as result-render-prototype.txt says.
