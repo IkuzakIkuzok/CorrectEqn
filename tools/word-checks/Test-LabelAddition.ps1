@@ -21,7 +21,7 @@ param(
 
 . (Join-Path $PSScriptRoot '..\harness\ConversionHarness.ps1')
 
-# Math italic letters as the converter writes tag text. Code points: Windows PowerShell 5.1 reads a script without a
+# Math italic letters in legacy numbers and math within tags. Windows PowerShell 5.1 reads a script without a
 # BOM as ANSI.
 function Get-Italic([char]$letter) { [char]::ConvertFromUtf32(0x1D434 + [int]$letter - [int][char]'A') }
 
@@ -213,14 +213,14 @@ $cases = [ordered]@{
         Test-Equal (($after | ForEach-Object { if ($null -eq $_.Label) { '-' } else { $_.Label } }) -join ',') 'x,-,eq:d' 'labels after'
         return $doc
     }
-    # A6: tag, tag* and tag* with parentheses (treated as tag, spec E8).
+    # A6: tag, tag* and tag* with parentheses inside the bookmark.
     Tags = {
         $doc = New-Document @('\[ w \tag{C} \]', '\[ v \tag*{E} \]', '\[ u \tag*{(F)} \]', 'see \eqref{eq:w} and \ref{eq:u} here', 'end')
         for ($i = 1; $i -le 3; $i++) { Convert-Paragraph $doc.Paragraphs.Item($i).Range }
         $expected = @(
-            @{ Label = 'eq:w'; Name = 'CEq_eq_cw'; Text = (Get-Italic 'C'); Before = '(' },
-            @{ Label = 'eq:e'; Name = 'CEq_eq_ce'; Text = (Get-Italic 'E'); Before = '#' },
-            @{ Label = 'eq:u'; Name = 'CEq_eq_cu'; Text = (Get-Italic 'F'); Before = '(' })
+            @{ Label = 'eq:w'; Name = 'CEq_eq_cw'; Text = 'C'; Before = '(' },
+            @{ Label = 'eq:e'; Name = 'CEq_eq_ce'; Text = 'E'; Before = '#' },
+            @{ Label = 'eq:u'; Name = 'CEq_eq_cu'; Text = '(F)'; Before = '#' })
         for ($i = 0; $i -lt 3; $i++) {
             $rows = Get-Rows $doc.Paragraphs.Item($i + 1).Range
             Test-Equal $rows.Count 1 "rows of paragraph $($i + 1)"
@@ -234,8 +234,84 @@ $cases = [ordered]@{
         $line = $doc.Paragraphs.Item(4).Range
         Convert-Text $line '\eqref{eq:w}'
         Convert-Text $doc.Paragraphs.Item(4).Range '\ref{eq:u}'
-        Test-Equal (Format-StoryText $doc.Paragraphs.Item(4).Range.Text) "see ($(Get-Italic 'C')) and $(Get-Italic 'F') here$mark" 'references'
+        Test-Equal (Format-StoryText $doc.Paragraphs.Item(4).Range.Text) "see (C) and (F) here$mark" 'references'
         return $doc
+    }
+    # G3 (20261228-tag-escapes): number text, label placement and read-back in separate documents.
+    TagText = {
+        . (Join-Path $PSScriptRoot '..\harness\FlatOpc.ps1')
+        $conditionsConstructor = $addin.GetType('CorrectEqn.Conversion.EditorConditions').GetConstructors($flags)[0]
+        $coversWholeParagraphs = $addin.GetType('CorrectEqn.Conversion.ConversionTarget').GetMethod('CoversWholeParagraphs', $flags)
+        $readEquation = $addin.GetType('CorrectEqn.Commands.LatexEditorCommand').GetMethod('ReadEquation', $flags)
+        $forget = $addin.GetType('CorrectEqn.Editor.LastEditorInsertion').GetMethod('Forget', $flags)
+        $mixed = 'a' + [char]::ConvertFromUtf32(0x1D6FC) + 'b'
+        $samples = @(
+            @{ Source = 'x\tag{A}'; Numbers = @('A'); AddLabel = $true },
+            @{ Source = 'x\tag{1}'; Numbers = @('1') },
+            @{ Source = 'x\tag{1.2}'; Numbers = @('1.2') },
+            @{ Source = 'x\tag{AB}\label{e}'; Numbers = @('AB'); Label = 'e' },
+            @{ Source = 'x\tag*{B}'; Numbers = @('B') },
+            @{ Source = 'x\tag*{(F)}'; Numbers = @('(F)'); AddLabel = $true },
+            @{ Source = 'x\tag{a$\alpha$b}'; Numbers = @($mixed); AddLabel = $true },
+            @{ Source = 'x\tag{$A$}'; Numbers = @(Get-Italic 'A') },
+            @{ Source = 'x\tag{a\&b}'; Numbers = @('a&b') },
+            @{ Source = 'x\tag{\#1}'; Numbers = @('#1') },
+            @{ Source = 'x\tag{a#b}'; Numbers = @('a#b') },
+            @{ Source = 'x\tag{\&}'; Numbers = @() },
+            @{ Source = '\begin{equation}x\label{f}\end{equation}'; Numbers = @('1'); Label = 'f' },
+            @{ Source = '\begin{align}a&=b\tag{x\&y}\\c&=d\end{align}'; Numbers = @('x&y', '1') },
+            @{ Source = 'x\#y\tag{1}'; Numbers = @() },
+            @{ Legacy = 'x#(A)'; Numbers = @(Get-Italic 'A') },
+            @{ Legacy = 'x#(a\&b)'; Numbers = @() },
+            @{ Legacy = 'x#(\#1)'; Numbers = @() }
+        )
+        foreach ($sample in $samples) {
+            $source = if ($sample.Legacy) { $sample.Legacy } else { $sample.Source }
+            $doc = $script:HarnessWord.Documents.Add()
+            try {
+                if ($sample.Legacy) {
+                    $escaped = [Security.SecurityElement]::Escape($source)
+                    $body = '<w:p><m:oMathPara><m:oMath><m:eqArr><m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr>' +
+                        '<m:e><m:r><m:t xml:space="preserve">' + $escaped + '</m:t></m:r></m:e></m:eqArr></m:oMath></m:oMathPara></w:p>'
+                    $doc.Content.InsertXML((New-FlatOpcPackage $body))
+                }
+                else {
+                    $text = "\[$source\]"
+                    if ($sample.AddLabel) { $text += "`rsee \eqref{eq:a} here`rend" }
+                    $doc.Content.Text = $text
+                    Convert-Paragraph $doc.Paragraphs.Item(1).Range
+                }
+                Test-Equal $doc.OMaths.Count 1 "$source equations"
+                $rows = Get-Rows $doc.Paragraphs.Item(1).Range
+                Test-Equal $rows.Count $sample.Numbers.Count "$source rows"
+                if ($rows.Count -ne $sample.Numbers.Count) { continue }
+                for ($i = 0; $i -lt $rows.Count; $i++) {
+                    Test-Equal $rows[$i].Number $sample.Numbers[$i] "$source number $i"
+                    Test-Equal $rows[$i].Label $sample.Label "$source label $i"
+                }
+                if (-not $sample.AddLabel) { continue }
+                $number = $sample.Numbers[0]
+                $result = Add-Label $rows[0] 'eq:a'
+                if ($null -ne $result) { $script:failures += "$source AddLabel returned [$result]" }
+                $bookmark = Get-Bookmark $doc 'CEq_eq_ca'
+                Test-Equal $bookmark.Range.Text $number "$source bookmark"
+                Convert-Text $doc.Paragraphs.Item(2).Range '\eqref{eq:a}'
+                Test-Equal $doc.Paragraphs.Item(2).Range.Text "see ($number) here`r" "$source reference"
+
+                $math = $doc.OMaths.Item(1)
+                $math.Range.Select()
+                $covers = $coversWholeParagraphs.Invoke($null, @($script:HarnessWord.Selection.Range.Duplicate))
+                $conditions = $conditionsConstructor.Invoke(@($covers, [CorrectEqn.Core.Latex.LatexMacros]::Empty))
+                $arguments = [object[]]@($math, $conditions, $null, $false)
+                $null = $forget.Invoke($null, @())
+                $refusal = $readEquation.Invoke($null, $arguments)
+                Test-Equal $refusal $null "$source ReadEquation refusal"
+                Test-Equal $arguments[2] ($source + '\label{eq:a}') "$source initial text"
+            }
+            catch { $script:failures += "$source HARNESS ERROR: $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))" }
+            finally { $doc.Close([ref]0) }
+        }
+        return $null
     }
     # A7: equations without numbered rows.
     Unnumbered = {
@@ -294,16 +370,16 @@ $cases = [ordered]@{
                 if ($rows.Count -ne 1) { continue }
                 Test-Equal (Add-Label $rows[0] 'eq:t') $null "${kind}: AddLabel result"
                 Convert-Text $doc.Paragraphs.Item(2).Range '\eqref{eq:t}'
-                Test-Equal (Format-StoryText $doc.Paragraphs.Item(2).Range.Text) "see ($(Get-Italic 'A')) here$mark" "${kind}: reference"
+                Test-Equal (Format-StoryText $doc.Paragraphs.Item(2).Range.Text) "see (A) here$mark" "${kind}: reference"
                 $reopened = Save-AndReopen $doc
                 try {
                     $kept = Get-Bookmark $reopened 'CEq_eq_ct'
                     if ($null -eq $kept) { $script:failures += "${kind}: after reopening: bookmark missing" }
                     else {
                         Test-Equal $kept.Range.StoryType $storyType "${kind}: after reopening: story of the bookmark"
-                        Test-Equal $kept.Range.Text (Get-Italic 'A') "${kind}: after reopening: bookmark text"
+                        Test-Equal $kept.Range.Text 'A' "${kind}: after reopening: bookmark text"
                     }
-                    Test-Equal (Format-StoryText $reopened.Paragraphs.Item(2).Range.Text) "see ($(Get-Italic 'A')) here$mark" "${kind}: after reopening: reference"
+                    Test-Equal (Format-StoryText $reopened.Paragraphs.Item(2).Range.Text) "see (A) here$mark" "${kind}: after reopening: reference"
                 }
                 finally { $reopened.Close([ref]0) }
             }
@@ -343,7 +419,7 @@ $cases = [ordered]@{
         $doc = New-Document @('\begin{align}a\label{x}\\b\notag\\c\\d\end{align}', '\[ w \tag{C} \]', '\[ v \tag*{E} \]', '\[ u \tag*{(F)} \]', 'end')
         for ($i = 1; $i -le 4; $i++) { Convert-Paragraph $doc.Paragraphs.Item($i).Range }
         $rows = Get-Rows $doc.Range($doc.Paragraphs.Item(1).Range.Start, $doc.Paragraphs.Item(4).Range.End)
-        Test-Equal (($rows | ForEach-Object { $_.Number }) -join ',') "1,2,3,$(Get-Italic 'C'),$(Get-Italic 'E'),$(Get-Italic 'F')" 'numbers'
+        Test-Equal (($rows | ForEach-Object { $_.Number }) -join ',') "1,2,3,C,E,(F)" 'numbers'
         $starts = @($rows | ForEach-Object { $_.Start })
         Test-Equal ($starts -join ',') (($starts | Sort-Object) -join ',') 'document order'
         return $doc
@@ -352,7 +428,7 @@ $cases = [ordered]@{
     Anchors = {
         $layouts = @(
             @{ Id = 'A1'; Latex = '\begin{equation}x\label{eq:a}\end{equation}'; Anchors = @('Paragraph'); Types = '20,6'; Rows = '1 eq:a' },
-            @{ Id = 'A2'; Latex = '\[ x \tag{A} \]'; Anchors = @('Paragraph'); Types = '20,6'; Rows = "$(Get-Italic 'A') -" },
+            @{ Id = 'A2'; Latex = '\[ x \tag{A} \]'; Anchors = @('Paragraph'); Types = '20,6'; Rows = "A -" },
             @{ Id = 'A3'; Latex = '\begin{align}a\label{x}\\b\end{align}'; Anchors = @('Paragraph'); Types = '20,6'; Rows = '1 x, 2 -' },
             @{ Id = 'A4'; Latex = '\begin{equation}x\label{eq:a}\end{equation}'; Anchors = @('Start', 'End'); Types = '20,6,20'; Rows = '1 eq:a' },
             @{ Id = 'A5'; Latex = '\begin{equation}x\label{eq:a}\end{equation}'; Anchors = @('Start', 'Start'); Types = '20,6'; Rows = '1 eq:a' })
@@ -442,7 +518,7 @@ $cases = [ordered]@{
             $equation = $header.Range.Paragraphs.Item(2).Range.OMaths.Item(1)
             Test-Equal (Get-FunctionTypes $equation) '20,6' "A9: setup: functions ($(Get-Functions $equation))"
             $rows = Get-Rows $header.Range
-            Test-Equal ((@($rows) | ForEach-Object { "$($_.Number) $(if ($null -eq $_.Label) { '-' } else { $_.Label })" }) -join ', ') "$(Get-Italic 'H') -" 'A9: rows'
+            Test-Equal ((@($rows) | ForEach-Object { "$($_.Number) $(if ($null -eq $_.Label) { '-' } else { $_.Label })" }) -join ', ') "H -" 'A9: rows'
         }
         catch { $script:failures += "A9: HARNESS ERROR: $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))" }
         finally { $doc.Close([ref]0) }

@@ -292,7 +292,12 @@ public static partial class OmmlLatexWriter
         if (value == "&" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr")
             return @"\text{&}";
 
-        var result = new StringBuilder(@"\text{");
+        return @"\text{" + EscapeText(value) + "}";
+    }
+
+    private static string EscapeText(string value)
+    {
+        var result = new StringBuilder();
         for (var i = 0; i < value.Length; i++)
         {
             var c = value[i];
@@ -308,7 +313,7 @@ public static partial class OmmlLatexWriter
                 result.Append(c);
             }
         }
-        return result.Append('}').ToString();
+        return result.ToString();
     }
 
     private static string RunText(XElement run, Style styleContext, bool boxed = false, bool includeFont = true)

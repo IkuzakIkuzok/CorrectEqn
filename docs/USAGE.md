@@ -185,7 +185,12 @@ supported. After editing, update the fields in Word as needed (select all, then 
 
 Place the cursor in a converted equation, or select several equations, and press **Insert → LaTeX → Labels**
 to see each numbered row and its decoded label, such as `(2)  eq:energy`, in document order.
-Rows without a label appear as `(2)  (no label)`. Select one and press **Add Label...** (also Enter or
+Rows without a label appear as `(2)  (no label)`.
+
+A row is not listed when its number holds a fraction or another structure, or an ampersand or `#` on its own,
+such as `\tag{\&}`; such a number cannot take a label.
+
+Select a row without a label and press **Add Label...** (also Enter or
 double-click) to add a label, using the same rules as `\label`; one undo removes it.
 
 Select a row with a label and press **Rename Label...** to rename the label. The new name follows the same rules

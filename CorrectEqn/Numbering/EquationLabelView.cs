@@ -65,41 +65,66 @@ internal static class EquationLabelView
     private static NumberedRow? ReadRow(Word.OMath row, Word.Range equationRange)
     {
         var rowRange = row.Range;
-        var number = RangeAfterLastHash(rowRange);
+        var number = RangeAfterSeparator(row, rowRange);
         if (number is null) return null;
-        if (OverlapsMathObject(row, number)) return null;
-        if (!TryNarrowNumber(number)) return null;
+        if (OverlapsMathObject(row, number) || HoldsUndrawnText(row, number)) return null;
+        if (!TryNarrowNumber(row, number)) return null;
         var label = FindLabel(rowRange);
         return new NumberedRow(number.Text, label, number, equationRange);
     }
 
-    private static Word.Range? RangeAfterLastHash(Word.Range rowRange)
+    // Word's separator: the first # in a math text item of the row; normal-text items and boxes are never searched.
+    private static Word.Range? RangeAfterSeparator(Word.OMath row, Word.Range rowRange)
     {
-        var number = rowRange.Duplicate;
-        var start = -1;
-        // Use document positions: field codes are absent from Range.Text.
-        for (var position = rowRange.Start; position < rowRange.End; position++)
+        foreach (Word.OMathFunction part in row.Functions)
         {
-            number.SetRange(position, position + 1);
-            if (number.Text == "#") start = number.End;
+            if (part.Type != Word.WdOMathFunctionType.wdOMathFunctionText) continue;
+            var item = part.Range;
+            var number = item.Duplicate;
+            // Use document positions: field codes are absent from Range.Text.
+            for (var position = item.Start; position < item.End; position++)
+            {
+                number.SetRange(position, position + 1);
+                if (number.Text != "#") continue;
+                if (number.End == rowRange.End) return null;
+                number.SetRange(number.End, rowRange.End);
+                return number;
+            }
         }
-        if (start < 0 || start == rowRange.End) return null;
-        number.SetRange(start, rowRange.End);
-        return number;
+        return null;
+    }
+
+    // Word draws no # or & in a math text item after the separator.
+    private static bool HoldsUndrawnText(Word.OMath row, Word.Range number)
+    {
+        foreach (Word.OMathFunction part in row.Functions)
+        {
+            if (part.Type != Word.WdOMathFunctionType.wdOMathFunctionText) continue;
+            var item = part.Range;
+            var start = Math.Max(item.Start, number.Start);
+            var end = Math.Min(item.End, number.End);
+            if (start >= end) continue;
+            // Positions are relative to the story: Document.Range would address the main text.
+            var piece = number.Duplicate;
+            piece.SetRange(start, end);
+            var text = piece.Text;
+            if (text is not null && (text.IndexOf('#') >= 0 || text.IndexOf('&') >= 0)) return true;
+        }
+        return false;
     }
 
     private static bool OverlapsMathObject(Word.OMath row, Word.Range number)
     {
         foreach (Word.OMathFunction part in row.Functions)
         {
-            if (part.Type != Word.WdOMathFunctionType.wdOMathFunctionText
+            if (part.Type is not (Word.WdOMathFunctionType.wdOMathFunctionText or Word.WdOMathFunctionType.wdOMathFunctionNormalText)
                 && part.Range.Start < number.End && part.Range.End > number.Start)
                 return true;
         }
         return false;
     }
 
-    private static bool TryNarrowNumber(Word.Range number)
+    private static bool TryNarrowNumber(Word.OMath row, Word.Range number)
     {
         if (number.Fields.Count != 0)
         {
@@ -112,9 +137,21 @@ internal static class EquationLabelView
 
         var text = number.Text;
         if (string.IsNullOrEmpty(text)) return false;
-        if (text.Length > 2 && text.StartsWith("(", StringComparison.Ordinal) && text.EndsWith(")", StringComparison.Ordinal))
+        // Parentheses in normal text belong to a \tag* number.
+        if (text.Length > 2 && text.StartsWith("(", StringComparison.Ordinal) && text.EndsWith(")", StringComparison.Ordinal)
+            && InMathText(row, number.Start) && InMathText(row, number.End - 1))
             number.SetRange(number.Start + 1, number.End - 1);
         return true;
+    }
+
+    private static bool InMathText(Word.OMath row, int position)
+    {
+        foreach (Word.OMathFunction part in row.Functions)
+        {
+            if (part.Type == Word.WdOMathFunctionType.wdOMathFunctionText && part.Range.Start <= position && position < part.Range.End)
+                return true;
+        }
+        return false;
     }
 
     private static string? FindLabel(Word.Range rowRange)

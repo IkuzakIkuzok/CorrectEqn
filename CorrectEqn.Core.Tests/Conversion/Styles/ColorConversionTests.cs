@@ -250,7 +250,9 @@ public sealed class ColorConversionTests
         var xml = Convert(@"\color{red}\begin{align}a\tag{1}\\b\end{align}");
         Assert.Equal("ab", ColoredText(xml));
         Assert.All(Runs(xml), run => Assert.Equal(Text(run) is "a" or "b" ? "FF0000" : null, Color(run)));
-        Assert.Contains(Runs(xml), run => Text(run) == "(1)");
+        var row = xml.Descendants(M + "eqArr").Elements(M + "e").First();
+        Assert.Equal(["a", "#", "(", "1", ")"], Runs(row).Select(Text));
+        Assert.Single(Runs(row).ElementAt(3).Elements(M + "rPr").Elements(M + "nor"));
         Assert.NotEmpty(xml.Descendants(W + "instrText"));
     }
 

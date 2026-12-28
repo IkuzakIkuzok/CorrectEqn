@@ -591,9 +591,7 @@ public sealed class OmmlLatexWriterTests
         "\\begin{equation}\n  \\frac{a}{b}\\label{eq:frac}\n\\end{equation}")]
     [InlineData(@"\begin{gather}x\label{eq:z}\\y\label{eq:a}\end{gather}",
         "\\begin{gather}\n  x\\label{eq:z}\\\\\n  y\\label{eq:a}\n\\end{gather}")]
-    [InlineData(@"\begin{equation}x\#y\end{equation}",
-        "\\begin{equation}\n  x\\#y\n\\end{equation}")]
-    [InlineData(@"x\tag{A&B}\label{eq:t}")]
+    [InlineData(@"x\tag{A&B}\label{eq:t}", @"x\tag{A\&B}\label{eq:t}")]
     [InlineData(@"\begin{equation}\begin{split}a&=b\\c&=d\end{split}\label{eq:s}\end{equation}",
         "\\begin{equation}\n  \\begin{aligned}\n    a &= b\\\\\n    c &= d\n  \\end{aligned}\\label{eq:s}\n\\end{equation}")]
     [InlineData(@"\begin{align*}a&=b&c&=d\\&\le e\end{align*}",
@@ -611,6 +609,13 @@ public sealed class OmmlLatexWriterTests
     [InlineData(@"\begin{equation}x_{\begin{smallmatrix}a&b\\c&d\end{smallmatrix}}\end{equation}",
         "\\begin{equation}\n  x_{\\begin{matrix}\n    a & b\\\\\n    c & d\n  \\end{matrix}}\n\\end{equation}")]
     public void DisplayNumbering(string source, string? expected = null) => RoundTrip(source, MathMode.Display, expected ?? source);
+
+    [Fact] // W4
+    public void HashBeforeTheAutomaticNumberIsRefused()
+    {
+        var math = Convert(@"\begin{equation}x\#y\end{equation}", MathMode.Display);
+        Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+    }
 
     [Fact]
     public void WordSequenceWithLabelIgnoresTheDisplayedResult()
@@ -653,7 +658,7 @@ public sealed class OmmlLatexWriterTests
               </m:eqArr>
             </m:oMath>
             """);
-        Assert.Equal(@"a\tag{A}\label{eq:t}", OmmlLatexWriter.Write(math, MathMode.Display));
+        Assert.Equal(@"a\tag{$A$}\label{eq:t}", OmmlLatexWriter.Write(math, MathMode.Display));
     }
 
     [Theory]

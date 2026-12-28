@@ -44,7 +44,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private sealed class Row
     {
         internal readonly List<XElement> Content = [];
-        internal string? Tag;
+        internal List<XElement>? Tag;
+        internal int? TagBoxPosition;
         internal bool TagStar;
         internal string? Label;
         internal int LabelPosition;
@@ -442,7 +443,11 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         if (token is "&" or @"\\" or "$" or "#" or "") throw Error(LatexErrorKind.MisplacedToken, position);
         if (command is null) return [Character(token)];
         if (LatexSymbols.Characters.TryGetValue(command, out var character) || LatexSymbols.MathComp.TryGetValue(command, out character))
-            return ExplicitArrowSpaces(token) ? [Run("\u2004"), Symbol(command, character), Run("\u2004")] : [Symbol(command, character)];
+        {
+            var symbol = Symbol(command, character);
+            if (command is "&" or "#") symbol.AddAnnotation(new SymbolEscape(position));
+            return ExplicitArrowSpaces(token) ? [Run("\u2004"), symbol, Run("\u2004")] : [symbol];
+        }
         if (LatexSymbols.Nary.TryGetValue(command, out character)) return [Nary(command, character)];
         if (LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command)
             || command is "operatorname" or "operatornamewithlimits")

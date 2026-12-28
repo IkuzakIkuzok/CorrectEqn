@@ -52,7 +52,7 @@ $cases = [ordered]@{
     # With (1) already in the main text.
     NumberedAfterMain = @{ Lines = @('intro', $numbered, 'next'); Target = $numbered; MainEquation = 'First'; Expect = 'Display'; ExpectInNotes = $numbersOnlyInMain; ExpectOutside = $numbersOnlyInMain }
     # A tagged, labeled equation, then a reference to it from the main text.
-    Tagged          = @{ Lines = @('intro', '\[ y \tag{A}\label{eq:t} \]', 'next'); Target = '\[ y \tag{A}\label{eq:t} \]'; Expect = 'Display'; MainReference = '\eqref{eq:t}'; MainReferenceShows = '(' + [char]::ConvertFromUtf32(0x1D434) + ')' } # (A) in math italic, as the tag shows
+    Tagged          = @{ Lines = @('intro', '\[ y \tag{A}\label{eq:t} \]', 'next'); Target = '\[ y \tag{A}\label{eq:t} \]'; Expect = 'Display'; MainReference = '\eqref{eq:t}'; MainReferenceShows = '(A)' }
     Reference       = @{ Lines = @('see \eqref{eq:m} here'); Target = '\eqref{eq:m}'; MainEquation = 'First'; Expect = 'Reference' }
     PageReference   = @{ Lines = @('see \pageref{eq:m} here'); Target = '\pageref{eq:m}'; MainEquation = 'First'; Expect = 'Reference'; Page = $true }
     # Plain main text at the positions the reference has in its own story: shows whether the main text is written to.
@@ -64,7 +64,7 @@ $cases = [ordered]@{
     Error           = @{ Lines = @('see $\foo$ here'); Target = '$\foo$'; Expect = 'Refused:Unsupported command' }
     # At the end of the story's last paragraph: in a footnote or endnote, InsertXML there put the result outside the
     # note, and it was lost on saving (spec E11).
-    TaggedLast      = @{ Lines = @('intro', '\[ y \tag{A}\label{eq:t} \]'); Target = '\[ y \tag{A}\label{eq:t} \]'; Expect = 'DisplayAdded'; MainReference = '\eqref{eq:t}'; MainReferenceShows = '(' + [char]::ConvertFromUtf32(0x1D434) + ')' }
+    TaggedLast      = @{ Lines = @('intro', '\[ y \tag{A}\label{eq:t} \]'); Target = '\[ y \tag{A}\label{eq:t} \]'; Expect = 'DisplayAdded'; MainReference = '\eqref{eq:t}'; MainReferenceShows = '(A)' }
     ReferenceAtEnd  = @{ Lines = @('see \eqref{eq:m}'); Target = '\eqref{eq:m}'; MainEquation = 'First'; Expect = 'Reference'; AtEnd = $true }
     ErrorAtEnd      = @{ Lines = @('see $\foo$'); Target = '$\foo$'; Expect = 'Refused:Unsupported command' }
     # The harness answers No to the approximation question.

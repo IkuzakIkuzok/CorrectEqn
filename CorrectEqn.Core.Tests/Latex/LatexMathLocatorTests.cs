@@ -28,6 +28,21 @@ public sealed class LatexMathLocatorTests
     [InlineData("$a|$\uFFFC", 0, "$a$")]
     [InlineData(@"\|(x\)", 0, @"\(x\)")]
     [InlineData("$|$x$$", 0, "$$x$$")]
+    [InlineData(@"$$x\tag{$A|$}$$", 0, @"$$x\tag{$A$}$$")]
+    [InlineData(@"$$x|\tag{$A$}$$", 0, @"$$x\tag{$A$}$$")]
+    [InlineData(@"\[x\tag{$A$}|\]", 0, @"\[x\tag{$A$}\]")]
+    [InlineData(@"\[x\tag{$a$}\]|", 0, @"\[x\tag{$a$}\]")]
+    [InlineData(@"$$x\tag{a$\alpha$b}|$$", 0, @"$$x\tag{a$\alpha$b}$$")]
+    [InlineData(@"$$x\tag{{$A$}}|$$", 0, @"$$x\tag{{$A$}}$$")]
+    [InlineData(@"$$x\tag{\}$A$}|$$", 0, @"$$x\tag{\}$A$}$$")]
+    [InlineData(@"$$x\tag{$A$$B$}|$$", 0, @"$$x\tag{$A$$B$}$$")]
+    [InlineData(@"$$x\tag{$a$}$$ $$y\tag{$b|$}$$", 15, @"$$y\tag{$b$}$$")]
+    [InlineData(@"$$x\tag{$A$}$$ and $b|$", 19, @"$b$")]
+    [InlineData(@"$$x\\{$a|$}$$", 0, @"$$x\\{$a$}$$")]
+    [InlineData(@"$$a{|$$", 0, @"$$a{$$")]
+    [InlineData(@"\[a{|\]", 0, @"\[a{\]")]
+    [InlineData(@"$$x\tag{$$a$$}|$$", 11, @"$$}$$")]
+    [InlineData(@"$x\tag{$A$}|$", 9, @"$}$")]
     public void FindsExactDelimitedRange(string marked, int start, string expected)
     {
         var caret = marked.IndexOf('|');
@@ -61,6 +76,17 @@ public sealed class LatexMathLocatorTests
     [InlineData("|$a$")]
     [InlineData(@"\$x|\$")]
     [InlineData(@"$a\$|but no closer")]
+    [InlineData(@"$$x\{$a|$\}$$")]
+    [InlineData(@"\[x\{$a|$\}\]")]
+    [InlineData(@"$$a}{$b|$$")]
+    [InlineData(@"$$a{$b|$$")]
+    [InlineData(@"$$x\tag{$a}$$|")]
+    [InlineData(@"$$x\tag{$A$} y|")]
+    [InlineData(@"\[x\tag{$$A$$}|\]")]
+    [InlineData(@"\[x\tag{\]$A$}|\]")]
+    [InlineData(@"$a{$b|$")]
+    [InlineData(@"\(x{$a$}|\)")]
+    [InlineData("$$x\\tag{$A\uFFFC$}|$$")]
     public void RejectsMissingOrAmbiguousMath(string marked)
     {
         var caret = marked.IndexOf('|');
