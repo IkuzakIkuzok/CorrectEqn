@@ -1,0 +1,52 @@
+﻿N1 nor (a&b)
+  inserted: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[(a&b)]</m:e>
+  reopened: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[(a&b)]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>エラー! 参照元が見つかりません。</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N2 nor (#1)
+  inserted: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[(#1)]</m:e>
+  reopened: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[(#1)]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>エラー! 参照元が見つかりません。</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N3 nor (&)
+  inserted: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[(&)]</m:e>
+  reopened: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[(&)]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>エラー! 参照元が見つかりません。</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N4 tag* nor a&b
+  inserted: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[a&b]</m:e>
+  reopened: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[a&b]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>エラー! 参照元が見つかりません。</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N5 tag* nor #1
+  inserted: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[#1]</m:e>
+  reopened: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[#1]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>エラー! 参照元が見つかりません。</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N6 tag* nor & alone
+  inserted: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[&]</m:e>
+  reopened: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[&]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>エラー! 参照元が見つかりません。</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N7 nor (A)
+  inserted: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[(A)]</m:e>
+  reopened: bookmark False - | REF [U+30A8U+30E9U+30FC! U+53C2U+7167U+5143U+304CU+898BU+3064U+304BU+308AU+307EU+305BU+3093U+3002] | row <m:e>[x#]nor[(A)]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>エラー! 参照元が見つかりません。</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N8 ( BM[nor a&b] )
+  inserted: bookmark True [a&b] | REF [a&b] | row <m:e>[x#(]{BM CEq_e nor[a&b] BM}[)]</m:e>
+  reopened: bookmark True [a&b] | REF [a&b] | row <m:e>[x#(]{BM CEq_e nor[a&b] BM}[)]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>a&amp;b</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N9 ( BM[nor &] )
+  inserted: bookmark True [&] | REF [&] | row <m:e>[x#(]{BM CEq_e nor[&] BM}[)]</m:e>
+  reopened: bookmark True [&] | REF [&] | row <m:e>[x#(]{BM CEq_e nor[&] BM}[)]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>&amp;</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N10 ( BM[nor #] )
+  inserted: bookmark True [#] | REF [#] | row <m:e>[x#(]{BM CEq_e nor[#] BM}[)]</m:e>
+  reopened: bookmark True [#] | REF [#] | row <m:e>[x#(]{BM CEq_e nor[#] BM}[)]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>#</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N11 nor( BM[nor a&b] nor)
+  inserted: bookmark True [a&b] | REF [a&b] | row <m:e>[x#]nor[(]{BM CEq_e nor[a&b] BM}nor[)]</m:e>
+  reopened: bookmark True [a&b] | REF [a&b] | row <m:e>[x#]nor[(]{BM CEq_e nor[a&b] BM}nor[)]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>a&amp;b</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N12 ( BM[nor A] )
+  inserted: bookmark True [A] | REF [A] | row <m:e>[x#(]{BM CEq_e nor[A] BM}[)]</m:e>
+  reopened: bookmark True [A] | REF [A] | row <m:e>[x#(]{BM CEq_e nor[A] BM}[)]</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>A</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>
+N13 tag* BM[nor #1]
+  inserted: bookmark True [#1] | REF [#1] | row <m:e>[x#]{BM CEq_e nor[#1] BM}</m:e>
+  reopened: bookmark True [#1] | REF [#1] | row <m:e>[x#]{BM CEq_e nor[#1] BM}</m:e>
+  paragraphs in the document: 2; REF result XML: <w:body><w:p><w:r><w:t>#1</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1985" w:right="1701" w:bottom="1701" w:left="1701" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="720"/></w:sectPr></w:body>

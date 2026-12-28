@@ -1,0 +1,15 @@
+16:13:14 start prototype
+16:13:20 x\tag{A} 1.7 s
+16:13:20 x\tag{1} 0.5 s
+16:13:21 x\tag{1.2} 0.4 s
+16:13:21 x\tag{AB}\label{e} 0.6 s
+16:13:22 x\tag{$A$} 0.5 s
+16:13:22 x\tag{a$\alpha$b} 0.5 s
+16:13:23 x\tag{\&} 0.4 s
+16:13:23 x\tag{\#1} 0.6 s
+16:13:24 x\tag{a#b} 0.7 s
+16:13:25 x\tag*{B} 0.8 s
+16:13:25 x\tag{a\&b} 0.5 s
+16:13:26 \begin{equation}x\label{f}\end{equation} 0.8 s
+16:13:27 \begin{align}a&=b\tag{x\&y}\\c&=d\end{align} 0.7 s
+16:13:27 end prototype

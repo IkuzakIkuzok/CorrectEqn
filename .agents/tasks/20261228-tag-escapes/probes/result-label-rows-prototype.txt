@@ -1,0 +1,40 @@
+﻿== x\tag{A}
+  row 1 text [U+D835U+DC65#(A)] functions: 20 [U+D835U+DC65#(], 21 [A], 20 [)]
+  ReadRows: none
+== x\tag{1}
+  row 1 text [U+D835U+DC65#(1)] functions: 20 [U+D835U+DC65#(], 21 [1], 20 [)]
+  ReadRows: none
+== x\tag{1.2}
+  row 1 text [U+D835U+DC65#(1.2)] functions: 20 [U+D835U+DC65#(], 21 [1.2], 20 [)]
+  ReadRows: none
+== x\tag{AB}\label{e}
+  row 1 text [U+D835U+DC65#(AB)] functions: 20 [U+D835U+DC65#(], 21 [AB], 20 [)]
+  ReadRows: none
+== x\tag{$A$}
+  row 1 text [U+D835U+DC65#(U+D835U+DC34)] functions: 20 [U+D835U+DC65#(U+D835U+DC34)]
+  ReadRows: number [U+D835U+DC34] label -
+== x\tag{a$\alpha$b}
+  row 1 text [U+D835U+DC65#(aU+D835U+DEFCb)] functions: 20 [U+D835U+DC65#(], 21 [a], 20 [U+D835U+DEFC], 21 [b], 20 [)]
+  ReadRows: none
+== x\tag{\&}
+  row 1 text [U+D835U+DC65#(U+000D&U+000D)] functions: 20 [U+D835U+DC65#(], 3 [U+000D&U+000D], 20 [)]
+  ReadRows: none
+== x\tag{\#1}
+  row 1 text [U+D835U+DC65#(#1)] functions: 20 [U+D835U+DC65#(], 21 [#1], 20 [)]
+  ReadRows: none
+== x\tag{a#b}
+  row 1 text [U+D835U+DC65#(a#b)] functions: 20 [U+D835U+DC65#(], 21 [a#b], 20 [)]
+  ReadRows: none
+== x\tag*{B}
+  row 1 text [U+D835U+DC65#B] functions: 20 [U+D835U+DC65#], 21 [B]
+  ReadRows: none
+== x\tag{a\&b}
+  row 1 text [U+D835U+DC65#(a&b)] functions: 20 [U+D835U+DC65#(], 21 [a&b], 20 [)]
+  ReadRows: none
+== \begin{equation}x\label{f}\end{equation}
+  row 1 text [U+D835U+DC65#(1)] functions: 20 [U+D835U+DC65#(1)]
+  ReadRows: number [1] label f
+== \begin{align}a&=b\tag{x\&y}\\c&=d\end{align}
+  row 1 text [U+D835U+DC4E&=U+D835U+DC4F#(x&y)] functions: 20 [U+D835U+DC4E&=U+D835U+DC4F#(], 21 [x&y], 20 [)]
+  row 2 text [U+D835U+DC50&=U+D835U+DC51#(1)] functions: 20 [U+D835U+DC50&=U+D835U+DC51#(1)]
+  ReadRows: number [1] label -

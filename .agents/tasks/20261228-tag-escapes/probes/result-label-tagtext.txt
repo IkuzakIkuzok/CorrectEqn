@@ -1,0 +1,64 @@
+﻿# Part 1: converted sources
+== x\tag{A}
+  ReadRows: number [A] label -
+== x\tag{1}
+  ReadRows: number [1] label -
+== x\tag{1.2}
+  ReadRows: number [1.2] label -
+== x\tag{AB}\label{e}
+  ReadRows: number [AB] label e
+== x\tag*{B}
+  ReadRows: number [B] label -
+== x\tag*{(F)}
+  ReadRows: number [(F)] label -
+== x\tag{a$\alpha$b}
+  ReadRows: number [aU+D835U+DEFCb] label -
+== x\tag{$A$}
+  ReadRows: number [U+D835U+DC34] label -
+== x\tag{a\&b}
+  ReadRows: number [a&b] label -
+== x\tag{\#1}
+  ReadRows: number [#1] label -
+== x\tag{a#b}
+  ReadRows: number [a#b] label -
+== x\tag{\&}
+  ReadRows: none
+== \begin{equation}x\label{f}\end{equation}
+  ReadRows: number [1] label f
+== \begin{align}a&=b\tag{x\&y}\\c&=d\end{align}
+  ReadRows: number [x&y] label -
+  ReadRows: number [1] label -
+== x\#y\tag{1}
+  ReadRows: none
+# Part 2: main's OMML (one math run)
+== [x#(A)]
+  functions: 20 [U+D835U+DC65#(U+D835U+DC34)]
+  ReadRows: number [U+D835U+DC34] label -
+== [x#(a\&b)]
+  functions: 20 [U+D835U+DC65#(U+D835U+DC4E\&U+D835U+DC4F)]
+  ReadRows: none
+== [x#(\#1)]
+  functions: 20 [U+D835U+DC65#(\#1)]
+  ReadRows: none
+== [x#y#(1)]
+  functions: 20 [U+D835U+DC65#U+D835U+DC66#(1)]
+  ReadRows: none
+# Part 3: AddLabel, reference, read-back
+== x\tag{A}
+  ReadRows: number [A] label -
+  AddLabel: null
+  bookmark text [A]
+  reference paragraph [see (A) hereU+000D]
+  ReadEquation refusal: null; text [x\tag{A}\label{eq:a}]
+== x\tag{a$\alpha$b}
+  ReadRows: number [aU+D835U+DEFCb] label -
+  AddLabel: null
+  bookmark text [aU+D835U+DEFCb]
+  reference paragraph [see (aU+D835U+DEFCb) hereU+000D]
+  ReadEquation refusal: null; text [x\tag{a$\alpha$b}\label{eq:a}]
+== x\tag*{(F)}
+  ReadRows: number [(F)] label -
+  AddLabel: null
+  bookmark text [(F)]
+  reference paragraph [see ((F)) hereU+000D]
+  ReadEquation refusal: null; text [x\tag*{(F)}\label{eq:a}]

@@ -1,0 +1,12 @@
+Render of render-ampersands.tsv on the prototype (probes/prototype.diff), hidden Word via
+tools/render/Invoke-ConversionRender.ps1, 2026-12-28. Number text holds normal-text runs only (no boxes).
+Q1 x\tag{\&\&}        drawn: x, number (&&)
+Q2 x\tag*{\&\&}       drawn: x, number &&
+Q3 x\tag{\#\#}        drawn: x, number (##)
+Q4 x\tag*{\#\#}       drawn: x, number ##
+Q5 x\label{e}\tag{\&\&} drawn: x, number (&&)
+Q6 x\tag{\&\#}        drawn: x, number (&#)
+Q7 x\tag{ \& }        drawn: x, number ( & ) with both spaces
+Q8 align, \tag{\&\&} on the first row: a=b (&&), c=d (1)
+A normal-text run of two or more characters made only of & and # is drawn; only a run holding one & or # alone
+is not drawn (result-box-cases.txt, note-nor-ref.txt).

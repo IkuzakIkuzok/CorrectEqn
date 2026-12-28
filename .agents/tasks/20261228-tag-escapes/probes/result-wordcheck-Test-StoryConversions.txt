@@ -1,0 +1,3400 @@
+== Main / InlineSelected
+  target:       story 1, 15-20 [$x^2$]
+  messages:     (none)
+  story before: Body text.¶see $x^2$ here¶ (2 paragraphs)
+  story after:  Body text.¶see ¶??¶2¶ here¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 1, 21-21, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Main / InlineCaret
+  target:       story 1, 17-17 []
+  messages:     (none)
+  story before: Body text.¶see $x^2$ here¶ (2 paragraphs)
+  story after:  Body text.¶see ¶??¶2¶ here¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 1, 21-21, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Main / InlineAtEnd
+  target:       story 1, 15-20 [$x^2$]
+  messages:     (none)
+  story before: Body text.¶see $x^2$¶ (2 paragraphs)
+  story after:  Body text.¶see ¶??¶2¶¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 1, 21-21, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Main / InlineBeforeEquation
+  target:       story 1, 15-43 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before: Body text.¶see $\alpha+\beta+\gamma+\delta$ and ?? end¶ (2 paragraphs)
+  story after:  Body text.¶see ??+??+??+?? and ?? end¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 1, 26-26, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Main / DisplayWithNext
+  target:       story 1, 11-18 [\[a+b\]]
+  messages:     (none)
+  story before: Body text.¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:  Body text.¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 1, 17-17, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Main / DisplayLast
+  target:       story 1, 17-24 [\[a+b\]]
+  messages:     (none)
+  story before: Body text.¶intro¶\[a+b\]¶ (3 paragraphs)
+  story after:  Body text.¶intro¶??+??¶¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 1, 23-23, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== Main / DisplayMiddle
+  target:       story 1, 17-24 [\[a+b\]]
+  messages:     (none)
+  story before: Body text.¶intro¶\[a+b\]¶next¶ (4 paragraphs)
+  story after:  Body text.¶intro¶??+??¶next¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 1, 23-23, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Main / Numbered
+  target:       story 1, 11-56 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     (none)
+  story before: Body text.¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  Body text.¶¶??#(1)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(1)¶]
+  selection:    story 1, 47-47, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Main / NumberedSecond
+  target:       story 1, 17-62 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     (none)
+  story before: Body text.¶intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (4 paragraphs)
+  story after:  Body text.¶intro¶¶??#(1)¶¶next¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(1)¶]
+  selection:    story 1, 53-53, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Main / NumberedAfterMain
+  target:       story 1, 53-98 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     (none)
+  story before: ¶??#(1)¶¶Body text.¶intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (5 paragraphs)
+  story after:  ¶??#(1)¶¶Body text.¶intro¶¶??#(2)¶¶next¶ (5 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(1)¶] display:[¶??#(2)¶]
+  selection:    story 1, 89-89, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Main / Tagged
+  target:       story 1, 39-66 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: Body text.¶see \eqref{eq:t} here¶intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (5 paragraphs)
+  story after:  Body text.¶see \eqref{eq:t} here¶intro¶¶??#(A)¶¶next¶ (5 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 1, 48-48, in this story True, in this Main True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶intro¶¶??#(A)¶¶next¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== Main / Reference
+  target:       story 1, 51-63 [\eqref{eq:m}]
+  messages:     (none)
+  story before: ¶??#(1)¶¶Body text.¶see \eqref{eq:m} here¶ (3 paragraphs)
+  story after:  ¶??#(1)¶¶Body text.¶see (1) here¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(1)¶]
+  selection:    story 1, 90-90, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Main / PageReference
+  target:       story 1, 51-65 [\pageref{eq:m}]
+  messages:     (none)
+  story before: ¶??#(1)¶¶Body text.¶see \pageref{eq:m} here¶ (3 paragraphs)
+  story after:  ¶??#(1)¶¶Body text.¶see 1 here¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(1)¶]
+  selection:    story 1, 92-92, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Main / ReferenceAfterText
+  target:       story 1, 115-127 [\eqref{eq:m}]
+  messages:     (none)
+  story before: Body text that is long enough to cover the positions of the other stories.¶¶??#(1)¶¶see \eqref{eq:m} here¶ (3 paragraphs)
+  story after:  Body text that is long enough to cover the positions of the other stories.¶¶??#(1)¶¶see (1) here¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(1)¶]
+  selection:    story 1, 154-154, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Main / LabelTaken
+  target:       story 1, 53-80 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before: ¶??#(1)¶¶Body text.¶intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (5 paragraphs)
+  story after:  ¶??#(1)¶¶Body text.¶intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (5 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(1)¶]
+  selection:    story 1, 53-80, in this story True, in this Main True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== Main / ReferenceRenumbered
+  target:       story 1, 51-63 [\eqref{eq:m}]
+  messages:     (none)
+  story before: ¶??#(1)¶¶Body text.¶see \eqref{eq:m} here¶ (3 paragraphs)
+  story after:  ¶??#(1)¶¶Body text.¶see (1) here¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(1)¶]
+  selection:    story 1, 90-90, in this story True, in this Main True
+  one undo restores: True
+  after renumbering: (none) -> ¶??#(1)¶¶¶??#(2)¶¶Body text.¶see (2) here¶
+  reopened:     same
+  expected:     Reference
+== Main / Error
+  target:       story 1, 15-21 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: Body text.¶see $\foo$ here¶ (2 paragraphs)
+  story after:  Body text.¶see $\foo$ here¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 1, 15-21, in this story True, in this Main True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Main / TaggedLast
+  target:       story 1, 39-66 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: Body text.¶see \eqref{eq:t} here¶intro¶\[ y \tag{A}\label{eq:t} \]¶ (4 paragraphs)
+  story after:  Body text.¶see \eqref{eq:t} here¶intro¶¶??#(A)¶¶¶ (5 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 1, 48-48, in this story True, in this Main True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶intro¶¶??#(A)¶¶¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== Main / ReferenceAtEnd
+  target:       story 1, 51-63 [\eqref{eq:m}]
+  messages:     (none)
+  story before: ¶??#(1)¶¶Body text.¶see \eqref{eq:m}¶ (3 paragraphs)
+  story after:  ¶??#(1)¶¶Body text.¶see (1)¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(1)¶]
+  selection:    story 1, 90-90, in this story True, in this Main True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Main / ErrorAtEnd
+  target:       story 1, 15-21 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: Body text.¶see $\foo$¶ (2 paragraphs)
+  story after:  Body text.¶see $\foo$¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 1, 15-21, in this story True, in this Main True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Main / ApproxDeclinedAtEnd
+  target:       story 1, 15-29 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before: Body text.¶see $a\shortmid b$¶ (2 paragraphs)
+  story after:  Body text.¶see $a\shortmid b$¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 1, 15-29, in this story True, in this Main True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== Footnote / InlineSelected
+  target:       story 2, 6-11 [$x^2$]
+  messages:     (none)
+  story before:  see $x^2$ here¶ (1 paragraphs)
+  story after:   see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 2, 12-12, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footnote / InlineCaret
+  target:       story 2, 8-8 []
+  messages:     (none)
+  story before:  see $x^2$ here¶ (1 paragraphs)
+  story after:   see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 2, 12-12, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footnote / InlineAtEnd
+  target:       story 2, 6-11 [$x^2$]
+  messages:     (none)
+  story before:  see $x^2$¶ (1 paragraphs)
+  story after:   see ¶??¶2¶¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 2, 12-12, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footnote / InlineBeforeEquation
+  target:       story 2, 6-34 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before:  see $\alpha+\beta+\gamma+\delta$ and ?? end¶ (1 paragraphs)
+  story after:   see ??+??+??+?? and ?? end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 2, 17-17, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footnote / DisplayWithNext
+  target:       story 2, 2-9 [\[a+b\]]
+  messages:     CorrectEqn: Select the whole paragraph to convert a display equation. / \[?here?a+b\]
+  story before:  \[a+b\]¶next¶ (2 paragraphs)
+  story after:   \[a+b\]¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 2-9, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Select the whole paragraph
+== Footnote / DisplayLast
+  target:       story 2, 8-15 [\[a+b\]]
+  messages:     (none)
+  story before:  intro¶\[a+b\]¶ (2 paragraphs)
+  story after:   intro¶??+??¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 2, 14-14, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== Footnote / DisplayMiddle
+  target:       story 2, 8-15 [\[a+b\]]
+  messages:     (none)
+  story before:  intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:   intro¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 2, 14-14, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Footnote / Numbered
+  target:       story 2, 2-47 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Select the whole paragraph to convert a display equation. / ?here?\begin{equation}\lab
+  story before:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:   \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 2-47, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Select the whole paragraph
+== Footnote / NumberedSecond
+  target:       story 2, 8-53 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:   intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 8-53, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Footnote / NumberedAfterMain
+  target:       story 2, 8-53 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:   intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 8-53, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Footnote / Tagged
+  target:       story 2, 8-35 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before:  intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:   intro¶¶??#(A)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 2, 17-17, in this story True, in this Footnote True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== Footnote / Reference
+  target:       story 2, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:   see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 45-45, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footnote / PageReference
+  target:       story 2, 6-20 [\pageref{eq:m}]
+  messages:     (none)
+  story before:  see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:   see 1 here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 47-47, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footnote / ReferenceAfterText
+  target:       story 2, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:   see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 45-45, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footnote / LabelTaken
+  target:       story 2, 8-35 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:   intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 8-35, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== Footnote / ReferenceRenumbered
+  target:       story 2, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:   see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 45-45, in this story True, in this Footnote True
+  one undo restores: True
+  after renumbering: (none) ->  see (2) here¶
+  reopened:     same
+  expected:     Reference
+== Footnote / Error
+  target:       story 2, 6-12 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before:  see $\foo$ here¶ (1 paragraphs)
+  story after:   see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 6-12, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Footnote / TaggedLast
+  target:       story 2, 8-35 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before:  intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:   intro¶¶??#(A)¶¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 2, 17-17, in this story True, in this Footnote True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== Footnote / ReferenceAtEnd
+  target:       story 2, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m}¶ (1 paragraphs)
+  story after:   see (1)¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 45-45, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footnote / ErrorAtEnd
+  target:       story 2, 6-12 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before:  see $\foo$¶ (1 paragraphs)
+  story after:   see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 6-12, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Footnote / ApproxDeclinedAtEnd
+  target:       story 2, 6-20 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before:  see $a\shortmid b$¶ (1 paragraphs)
+  story after:   see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 6-20, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== Footnote2 / InlineSelected
+  target:       story 2, 6-11 [$x^2$]
+  messages:     (none)
+  story before:  see $x^2$ here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see ¶??¶2¶ here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 2, 12-12, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footnote2 / InlineCaret
+  target:       story 2, 8-8 []
+  messages:     (none)
+  story before:  see $x^2$ here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see ¶??¶2¶ here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 2, 12-12, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footnote2 / InlineAtEnd
+  target:       story 2, 6-11 [$x^2$]
+  messages:     (none)
+  story before:  see $x^2$¶ Sibling text.¶ (2 paragraphs)
+  story after:   see ¶??¶2¶¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 2, 12-12, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footnote2 / InlineBeforeEquation
+  target:       story 2, 6-34 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before:  see $\alpha+\beta+\gamma+\delta$ and ?? end¶ Sibling text.¶ (2 paragraphs)
+  story after:   see ??+??+??+?? and ?? end¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 2, 17-17, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footnote2 / DisplayWithNext
+  target:       story 2, 2-9 [\[a+b\]]
+  messages:     CorrectEqn: Select the whole paragraph to convert a display equation. / \[?here?a+b\]
+  story before:  \[a+b\]¶next¶ Sibling text.¶ (3 paragraphs)
+  story after:   \[a+b\]¶next¶ Sibling text.¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 2-9, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Select the whole paragraph
+== Footnote2 / DisplayLast
+  target:       story 2, 8-15 [\[a+b\]]
+  messages:     (none)
+  story before:  intro¶\[a+b\]¶ Sibling text.¶ (3 paragraphs)
+  story after:   intro¶??+??¶¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 2, 14-14, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== Footnote2 / DisplayMiddle
+  target:       story 2, 8-15 [\[a+b\]]
+  messages:     (none)
+  story before:  intro¶\[a+b\]¶next¶ Sibling text.¶ (4 paragraphs)
+  story after:   intro¶??+??¶next¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 2, 14-14, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Footnote2 / Numbered
+  target:       story 2, 2-47 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Select the whole paragraph to convert a display equation. / ?here?\begin{equation}\lab
+  story before:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (3 paragraphs)
+  story after:   \begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 2-47, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Select the whole paragraph
+== Footnote2 / NumberedSecond
+  target:       story 2, 8-53 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (4 paragraphs)
+  story after:   intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 8-53, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Footnote2 / NumberedAfterMain
+  target:       story 2, 8-53 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (4 paragraphs)
+  story after:   intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 8-53, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Footnote2 / Tagged
+  target:       story 2, 8-35 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before:  intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ Sibling text.¶ (4 paragraphs)
+  story after:   intro¶¶??#(A)¶¶next¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 2, 17-17, in this story True, in this Footnote True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== Footnote2 / Reference
+  target:       story 2, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see (1) here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 45-45, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footnote2 / PageReference
+  target:       story 2, 6-20 [\pageref{eq:m}]
+  messages:     (none)
+  story before:  see \pageref{eq:m} here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see 1 here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 47-47, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footnote2 / ReferenceAfterText
+  target:       story 2, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see (1) here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 45-45, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footnote2 / LabelTaken
+  target:       story 2, 8-35 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ Sibling text.¶ (4 paragraphs)
+  story after:   intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 8-35, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== Footnote2 / ReferenceRenumbered
+  target:       story 2, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see (1) here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 45-45, in this story True, in this Footnote True
+  one undo restores: True
+  after renumbering: (none) ->  see (2) here¶
+  reopened:     same
+  expected:     Reference
+== Footnote2 / Error
+  target:       story 2, 6-12 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before:  see $\foo$ here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see $\foo$ here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 6-12, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Footnote2 / TaggedLast
+  target:       story 2, 8-35 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before:  intro¶\[ y \tag{A}\label{eq:t} \]¶ Sibling text.¶ (3 paragraphs)
+  story after:   intro¶¶??#(A)¶¶¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 2, 17-17, in this story True, in this Footnote True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== Footnote2 / ReferenceAtEnd
+  target:       story 2, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m}¶ Sibling text.¶ (2 paragraphs)
+  story after:   see (1)¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 45-45, in this story True, in this Footnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footnote2 / ErrorAtEnd
+  target:       story 2, 6-12 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before:  see $\foo$¶ Sibling text.¶ (2 paragraphs)
+  story after:   see $\foo$¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 6-12, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Footnote2 / ApproxDeclinedAtEnd
+  target:       story 2, 6-20 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before:  see $a\shortmid b$¶ Sibling text.¶ (2 paragraphs)
+  story after:   see $a\shortmid b$¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 2, 6-20, in this story True, in this Footnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== Endnote / InlineSelected
+  target:       story 3, 6-11 [$x^2$]
+  messages:     (none)
+  story before:  see $x^2$ here¶ (1 paragraphs)
+  story after:   see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 3, 12-12, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Endnote / InlineCaret
+  target:       story 3, 8-8 []
+  messages:     (none)
+  story before:  see $x^2$ here¶ (1 paragraphs)
+  story after:   see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 3, 12-12, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Endnote / InlineAtEnd
+  target:       story 3, 6-11 [$x^2$]
+  messages:     (none)
+  story before:  see $x^2$¶ (1 paragraphs)
+  story after:   see ¶??¶2¶¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 3, 12-12, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Endnote / InlineBeforeEquation
+  target:       story 3, 6-34 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before:  see $\alpha+\beta+\gamma+\delta$ and ?? end¶ (1 paragraphs)
+  story after:   see ??+??+??+?? and ?? end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 3, 17-17, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Endnote / DisplayWithNext
+  target:       story 3, 2-9 [\[a+b\]]
+  messages:     CorrectEqn: Select the whole paragraph to convert a display equation. / \[?here?a+b\]
+  story before:  \[a+b\]¶next¶ (2 paragraphs)
+  story after:   \[a+b\]¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 2-9, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Select the whole paragraph
+== Endnote / DisplayLast
+  target:       story 3, 8-15 [\[a+b\]]
+  messages:     (none)
+  story before:  intro¶\[a+b\]¶ (2 paragraphs)
+  story after:   intro¶??+??¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 3, 14-14, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== Endnote / DisplayMiddle
+  target:       story 3, 8-15 [\[a+b\]]
+  messages:     (none)
+  story before:  intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:   intro¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 3, 14-14, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Endnote / Numbered
+  target:       story 3, 2-47 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Select the whole paragraph to convert a display equation. / ?here?\begin{equation}\lab
+  story before:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:   \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 2-47, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Select the whole paragraph
+== Endnote / NumberedSecond
+  target:       story 3, 8-53 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:   intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 8-53, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Endnote / NumberedAfterMain
+  target:       story 3, 8-53 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:   intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 8-53, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Endnote / Tagged
+  target:       story 3, 8-35 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before:  intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:   intro¶¶??#(A)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 3, 17-17, in this story True, in this Endnote True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== Endnote / Reference
+  target:       story 3, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:   see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 45-45, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Endnote / PageReference
+  target:       story 3, 6-20 [\pageref{eq:m}]
+  messages:     (none)
+  story before:  see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:   see 1 here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 47-47, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Endnote / ReferenceAfterText
+  target:       story 3, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:   see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 45-45, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Endnote / LabelTaken
+  target:       story 3, 8-35 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:   intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 8-35, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== Endnote / ReferenceRenumbered
+  target:       story 3, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:   see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 45-45, in this story True, in this Endnote True
+  one undo restores: True
+  after renumbering: (none) ->  see (2) here¶
+  reopened:     same
+  expected:     Reference
+== Endnote / Error
+  target:       story 3, 6-12 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before:  see $\foo$ here¶ (1 paragraphs)
+  story after:   see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 6-12, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Endnote / TaggedLast
+  target:       story 3, 8-35 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before:  intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:   intro¶¶??#(A)¶¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 3, 17-17, in this story True, in this Endnote True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== Endnote / ReferenceAtEnd
+  target:       story 3, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m}¶ (1 paragraphs)
+  story after:   see (1)¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 45-45, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Endnote / ErrorAtEnd
+  target:       story 3, 6-12 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before:  see $\foo$¶ (1 paragraphs)
+  story after:   see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 6-12, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Endnote / ApproxDeclinedAtEnd
+  target:       story 3, 6-20 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before:  see $a\shortmid b$¶ (1 paragraphs)
+  story after:   see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 6-20, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== Endnote2 / InlineSelected
+  target:       story 3, 6-11 [$x^2$]
+  messages:     (none)
+  story before:  see $x^2$ here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see ¶??¶2¶ here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 3, 12-12, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Endnote2 / InlineCaret
+  target:       story 3, 8-8 []
+  messages:     (none)
+  story before:  see $x^2$ here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see ¶??¶2¶ here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 3, 12-12, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Endnote2 / InlineAtEnd
+  target:       story 3, 6-11 [$x^2$]
+  messages:     (none)
+  story before:  see $x^2$¶ Sibling text.¶ (2 paragraphs)
+  story after:   see ¶??¶2¶¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 3, 12-12, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Endnote2 / InlineBeforeEquation
+  target:       story 3, 6-34 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before:  see $\alpha+\beta+\gamma+\delta$ and ?? end¶ Sibling text.¶ (2 paragraphs)
+  story after:   see ??+??+??+?? and ?? end¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 3, 17-17, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Endnote2 / DisplayWithNext
+  target:       story 3, 2-9 [\[a+b\]]
+  messages:     CorrectEqn: Select the whole paragraph to convert a display equation. / \[?here?a+b\]
+  story before:  \[a+b\]¶next¶ Sibling text.¶ (3 paragraphs)
+  story after:   \[a+b\]¶next¶ Sibling text.¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 2-9, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Select the whole paragraph
+== Endnote2 / DisplayLast
+  target:       story 3, 8-15 [\[a+b\]]
+  messages:     (none)
+  story before:  intro¶\[a+b\]¶ Sibling text.¶ (3 paragraphs)
+  story after:   intro¶??+??¶¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 3, 14-14, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== Endnote2 / DisplayMiddle
+  target:       story 3, 8-15 [\[a+b\]]
+  messages:     (none)
+  story before:  intro¶\[a+b\]¶next¶ Sibling text.¶ (4 paragraphs)
+  story after:   intro¶??+??¶next¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 3, 14-14, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Endnote2 / Numbered
+  target:       story 3, 2-47 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Select the whole paragraph to convert a display equation. / ?here?\begin{equation}\lab
+  story before:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (3 paragraphs)
+  story after:   \begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 2-47, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Select the whole paragraph
+== Endnote2 / NumberedSecond
+  target:       story 3, 8-53 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (4 paragraphs)
+  story after:   intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 8-53, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Endnote2 / NumberedAfterMain
+  target:       story 3, 8-53 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (4 paragraphs)
+  story after:   intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 8-53, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Endnote2 / Tagged
+  target:       story 3, 8-35 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before:  intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ Sibling text.¶ (4 paragraphs)
+  story after:   intro¶¶??#(A)¶¶next¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 3, 17-17, in this story True, in this Endnote True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== Endnote2 / Reference
+  target:       story 3, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see (1) here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 45-45, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Endnote2 / PageReference
+  target:       story 3, 6-20 [\pageref{eq:m}]
+  messages:     (none)
+  story before:  see \pageref{eq:m} here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see 1 here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 47-47, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Endnote2 / ReferenceAfterText
+  target:       story 3, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see (1) here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 45-45, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Endnote2 / LabelTaken
+  target:       story 3, 8-35 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ Sibling text.¶ (4 paragraphs)
+  story after:   intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 8-35, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== Endnote2 / ReferenceRenumbered
+  target:       story 3, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m} here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see (1) here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 45-45, in this story True, in this Endnote True
+  one undo restores: True
+  after renumbering: (none) ->  see (2) here¶
+  reopened:     same
+  expected:     Reference
+== Endnote2 / Error
+  target:       story 3, 6-12 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before:  see $\foo$ here¶ Sibling text.¶ (2 paragraphs)
+  story after:   see $\foo$ here¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 6-12, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Endnote2 / TaggedLast
+  target:       story 3, 8-35 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before:  intro¶\[ y \tag{A}\label{eq:t} \]¶ Sibling text.¶ (3 paragraphs)
+  story after:   intro¶¶??#(A)¶¶¶ Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 3, 17-17, in this story True, in this Endnote True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== Endnote2 / ReferenceAtEnd
+  target:       story 3, 6-18 [\eqref{eq:m}]
+  messages:     (none)
+  story before:  see \eqref{eq:m}¶ Sibling text.¶ (2 paragraphs)
+  story after:   see (1)¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 45-45, in this story True, in this Endnote True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Endnote2 / ErrorAtEnd
+  target:       story 3, 6-12 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before:  see $\foo$¶ Sibling text.¶ (2 paragraphs)
+  story after:   see $\foo$¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 6-12, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Endnote2 / ApproxDeclinedAtEnd
+  target:       story 3, 6-20 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before:  see $a\shortmid b$¶ Sibling text.¶ (2 paragraphs)
+  story after:   see $a\shortmid b$¶ Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 3, 6-20, in this story True, in this Endnote True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== TextBox / InlineSelected
+  target:       story 5, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 5, 10-10, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== TextBox / InlineCaret
+  target:       story 5, 6-6 []
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 5, 10-10, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== TextBox / InlineAtEnd
+  target:       story 5, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$¶ (1 paragraphs)
+  story after:  see ¶??¶2¶¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 5, 10-10, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== TextBox / InlineBeforeEquation
+  target:       story 5, 4-32 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before: see $\alpha+\beta+\gamma+\delta$ and ?? end¶ (1 paragraphs)
+  story after:  see ??+??+??+?? and ?? end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 5, 15-15, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== TextBox / DisplayWithNext
+  target:       story 5, 0-7 [\[a+b\]]
+  messages:     (none)
+  story before: \[a+b\]¶next¶ (2 paragraphs)
+  story after:  ??+??¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 5, 6-6, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== TextBox / DisplayLast
+  target:       story 5, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶ (2 paragraphs)
+  story after:  intro¶??+??¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 5, 12-12, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== TextBox / DisplayMiddle
+  target:       story 5, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:  intro¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 5, 12-12, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== TextBox / Numbered
+  target:       story 5, 0-45 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 0-45, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== TextBox / NumberedSecond
+  target:       story 5, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 6-51, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== TextBox / NumberedAfterMain
+  target:       story 5, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 6-51, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== TextBox / Tagged
+  target:       story 5, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:  intro¶¶??#(A)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 5, 15-15, in this story True, in this TextBox True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== TextBox / Reference
+  target:       story 5, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 43-43, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== TextBox / PageReference
+  target:       story 5, 4-18 [\pageref{eq:m}]
+  messages:     (none)
+  story before: see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:  see 1 here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 45-45, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== TextBox / ReferenceAfterText
+  target:       story 5, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 43-43, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== TextBox / LabelTaken
+  target:       story 5, 6-33 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before: intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 6-33, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== TextBox / ReferenceRenumbered
+  target:       story 5, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 43-43, in this story True, in this TextBox True
+  one undo restores: True
+  after renumbering: (none) -> see (2) here¶
+  reopened:     same
+  expected:     Reference
+== TextBox / Error
+  target:       story 5, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$ here¶ (1 paragraphs)
+  story after:  see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 4-10, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== TextBox / TaggedLast
+  target:       story 5, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:  intro¶¶??#(A)¶¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 5, 15-15, in this story True, in this TextBox True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== TextBox / ReferenceAtEnd
+  target:       story 5, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m}¶ (1 paragraphs)
+  story after:  see (1)¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 43-43, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== TextBox / ErrorAtEnd
+  target:       story 5, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$¶ (1 paragraphs)
+  story after:  see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 4-10, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== TextBox / ApproxDeclinedAtEnd
+  target:       story 5, 4-18 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before: see $a\shortmid b$¶ (1 paragraphs)
+  story after:  see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 4-18, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== TextBox2 / InlineSelected
+  target:       story 5, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 5, 10-10, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== TextBox2 / InlineCaret
+  target:       story 5, 6-6 []
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 5, 10-10, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== TextBox2 / InlineAtEnd
+  target:       story 5, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$¶ (1 paragraphs)
+  story after:  see ¶??¶2¶¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 5, 10-10, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== TextBox2 / InlineBeforeEquation
+  setup messages: CorrectEqn: No equation to convert was found at the cursor.
+  target:       story 5, 4-32 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before: see $\alpha+\beta+\gamma+\delta$ and $y$ end¶ (1 paragraphs)
+  story after:  see ??+??+??+?? and $y$ end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??]
+  selection:    story 5, 15-15, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== TextBox2 / DisplayWithNext
+  target:       story 5, 0-7 [\[a+b\]]
+  messages:     (none)
+  story before: \[a+b\]¶next¶ (2 paragraphs)
+  story after:  ??+??¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 5, 6-6, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== TextBox2 / DisplayLast
+  target:       story 5, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶ (2 paragraphs)
+  story after:  intro¶??+??¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 5, 12-12, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== TextBox2 / DisplayMiddle
+  target:       story 5, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:  intro¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 5, 12-12, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== TextBox2 / Numbered
+  target:       story 5, 0-45 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 0-45, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== TextBox2 / NumberedSecond
+  target:       story 5, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 6-51, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== TextBox2 / NumberedAfterMain
+  target:       story 5, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 6-51, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== TextBox2 / Tagged
+  target:       story 5, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:  intro¶¶??#(A)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 5, 15-15, in this story True, in this TextBox True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== TextBox2 / Reference
+  target:       story 5, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 43-43, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== TextBox2 / PageReference
+  target:       story 5, 4-18 [\pageref{eq:m}]
+  messages:     (none)
+  story before: see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:  see 1 here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 45-45, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== TextBox2 / ReferenceAfterText
+  target:       story 5, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 43-43, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== TextBox2 / LabelTaken
+  target:       story 5, 6-33 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before: intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 6-33, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== TextBox2 / ReferenceRenumbered
+  target:       story 5, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 43-43, in this story True, in this TextBox True
+  one undo restores: True
+  after renumbering: (none) -> see (2) here¶
+  reopened:     same
+  expected:     Reference
+== TextBox2 / Error
+  target:       story 5, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$ here¶ (1 paragraphs)
+  story after:  see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 4-10, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== TextBox2 / TaggedLast
+  target:       story 5, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:  intro¶¶??#(A)¶¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 5, 15-15, in this story True, in this TextBox True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== TextBox2 / ReferenceAtEnd
+  target:       story 5, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m}¶ (1 paragraphs)
+  story after:  see (1)¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 43-43, in this story True, in this TextBox True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== TextBox2 / ErrorAtEnd
+  target:       story 5, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$¶ (1 paragraphs)
+  story after:  see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 4-10, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== TextBox2 / ApproxDeclinedAtEnd
+  target:       story 5, 4-18 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before: see $a\shortmid b$¶ (1 paragraphs)
+  story after:  see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 5, 4-18, in this story True, in this TextBox True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== Header / InlineSelected
+  target:       story 7, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 7, 10-10, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Header / InlineCaret
+  target:       story 7, 6-6 []
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 7, 10-10, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Header / InlineAtEnd
+  target:       story 7, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$¶ (1 paragraphs)
+  story after:  see ¶??¶2¶¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 7, 10-10, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Header / InlineBeforeEquation
+  target:       story 7, 4-32 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before: see $\alpha+\beta+\gamma+\delta$ and ?? end¶ (1 paragraphs)
+  story after:  see ??+??+??+?? and ?? end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 7, 15-15, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Header / DisplayWithNext
+  target:       story 7, 0-7 [\[a+b\]]
+  messages:     (none)
+  story before: \[a+b\]¶next¶ (2 paragraphs)
+  story after:  ??+??¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 7, 6-6, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Header / DisplayLast
+  target:       story 7, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶ (2 paragraphs)
+  story after:  intro¶??+??¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 7, 12-12, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== Header / DisplayMiddle
+  target:       story 7, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:  intro¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 7, 12-12, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Header / Numbered
+  target:       story 7, 0-45 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 0-45, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Header / NumberedSecond
+  target:       story 7, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 6-51, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Header / NumberedAfterMain
+  target:       story 7, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 6-51, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Header / Tagged
+  target:       story 7, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:  intro¶¶??#(A)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 7, 15-15, in this story True, in this Header True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== Header / Reference
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Header / PageReference
+  target:       story 7, 4-18 [\pageref{eq:m}]
+  messages:     (none)
+  story before: see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:  see 1 here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 45-45, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Header / ReferenceAfterText
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Header / LabelTaken
+  target:       story 7, 6-33 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before: intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 6-33, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== Header / ReferenceRenumbered
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this Header True
+  one undo restores: True
+  after renumbering: (none) -> see (2) here¶
+  reopened:     same
+  expected:     Reference
+== Header / Error
+  target:       story 7, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$ here¶ (1 paragraphs)
+  story after:  see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 4-10, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Header / TaggedLast
+  target:       story 7, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:  intro¶¶??#(A)¶¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 7, 15-15, in this story True, in this Header True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== Header / ReferenceAtEnd
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m}¶ (1 paragraphs)
+  story after:  see (1)¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Header / ErrorAtEnd
+  target:       story 7, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$¶ (1 paragraphs)
+  story after:  see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 4-10, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Header / ApproxDeclinedAtEnd
+  target:       story 7, 4-18 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before: see $a\shortmid b$¶ (1 paragraphs)
+  story after:  see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 4-18, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== Header2 / InlineSelected
+  target:       story 7, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 7, 10-10, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Header2 / InlineCaret
+  target:       story 7, 6-6 []
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 7, 10-10, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Header2 / InlineAtEnd
+  target:       story 7, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$¶ (1 paragraphs)
+  story after:  see ¶??¶2¶¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 7, 10-10, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Header2 / InlineBeforeEquation
+  target:       story 7, 4-32 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before: see $\alpha+\beta+\gamma+\delta$ and ?? end¶ (1 paragraphs)
+  story after:  see ??+??+??+?? and ?? end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 7, 15-15, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Header2 / DisplayWithNext
+  target:       story 7, 0-7 [\[a+b\]]
+  messages:     (none)
+  story before: \[a+b\]¶next¶ (2 paragraphs)
+  story after:  ??+??¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 7, 6-6, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Header2 / DisplayLast
+  target:       story 7, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶ (2 paragraphs)
+  story after:  intro¶??+??¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 7, 12-12, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== Header2 / DisplayMiddle
+  target:       story 7, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:  intro¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 7, 12-12, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Header2 / Numbered
+  target:       story 7, 0-45 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 0-45, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Header2 / NumberedSecond
+  target:       story 7, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 6-51, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Header2 / NumberedAfterMain
+  target:       story 7, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 6-51, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Header2 / Tagged
+  target:       story 7, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:  intro¶¶??#(A)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 7, 15-15, in this story True, in this Header True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) hereSecond section.¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== Header2 / Reference
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Header2 / PageReference
+  target:       story 7, 4-18 [\pageref{eq:m}]
+  messages:     (none)
+  story before: see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:  see 1 here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 45-45, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Header2 / ReferenceAfterText
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Header2 / LabelTaken
+  target:       story 7, 6-33 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before: intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 6-33, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== Header2 / ReferenceRenumbered
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this Header True
+  one undo restores: True
+  after renumbering: (none) -> see (2) here¶
+  reopened:     same
+  expected:     Reference
+== Header2 / Error
+  target:       story 7, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$ here¶ (1 paragraphs)
+  story after:  see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 4-10, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Header2 / TaggedLast
+  target:       story 7, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:  intro¶¶??#(A)¶¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 7, 15-15, in this story True, in this Header True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) hereSecond section.¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== Header2 / ReferenceAtEnd
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m}¶ (1 paragraphs)
+  story after:  see (1)¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this Header True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Header2 / ErrorAtEnd
+  target:       story 7, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$¶ (1 paragraphs)
+  story after:  see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 4-10, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Header2 / ApproxDeclinedAtEnd
+  target:       story 7, 4-18 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before: see $a\shortmid b$¶ (1 paragraphs)
+  story after:  see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 4-18, in this story True, in this Header True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== HeaderLinked / InlineSelected
+  target:       story 7, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 7, 10-10, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== HeaderLinked / InlineCaret
+  target:       story 7, 6-6 []
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 7, 10-10, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== HeaderLinked / InlineAtEnd
+  target:       story 7, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$¶ (1 paragraphs)
+  story after:  see ¶??¶2¶¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 7, 10-10, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== HeaderLinked / InlineBeforeEquation
+  target:       story 7, 4-32 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before: see $\alpha+\beta+\gamma+\delta$ and ?? end¶ (1 paragraphs)
+  story after:  see ??+??+??+?? and ?? end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 7, 15-15, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== HeaderLinked / DisplayWithNext
+  target:       story 7, 0-7 [\[a+b\]]
+  messages:     (none)
+  story before: \[a+b\]¶next¶ (2 paragraphs)
+  story after:  ??+??¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 7, 6-6, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== HeaderLinked / DisplayLast
+  target:       story 7, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶ (2 paragraphs)
+  story after:  intro¶??+??¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 7, 12-12, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== HeaderLinked / DisplayMiddle
+  target:       story 7, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:  intro¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 7, 12-12, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== HeaderLinked / Numbered
+  target:       story 7, 0-45 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 0-45, in this story True, in this HeaderLinked True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== HeaderLinked / NumberedSecond
+  target:       story 7, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 6-51, in this story True, in this HeaderLinked True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== HeaderLinked / NumberedAfterMain
+  target:       story 7, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 6-51, in this story True, in this HeaderLinked True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== HeaderLinked / Tagged
+  target:       story 7, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:  intro¶¶??#(A)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 7, 15-15, in this story True, in this HeaderLinked True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) hereSecond section.¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== HeaderLinked / Reference
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== HeaderLinked / PageReference
+  target:       story 7, 4-18 [\pageref{eq:m}]
+  messages:     (none)
+  story before: see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:  see 1 here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 45-45, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== HeaderLinked / ReferenceAfterText
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== HeaderLinked / LabelTaken
+  target:       story 7, 6-33 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before: intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 6-33, in this story True, in this HeaderLinked True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== HeaderLinked / ReferenceRenumbered
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this HeaderLinked True
+  one undo restores: True
+  after renumbering: (none) -> see (2) here¶
+  reopened:     same
+  expected:     Reference
+== HeaderLinked / Error
+  target:       story 7, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$ here¶ (1 paragraphs)
+  story after:  see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 4-10, in this story True, in this HeaderLinked True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== HeaderLinked / TaggedLast
+  target:       story 7, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:  intro¶¶??#(A)¶¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 7, 15-15, in this story True, in this HeaderLinked True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) hereSecond section.¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== HeaderLinked / ReferenceAtEnd
+  target:       story 7, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m}¶ (1 paragraphs)
+  story after:  see (1)¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 43-43, in this story True, in this HeaderLinked True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== HeaderLinked / ErrorAtEnd
+  target:       story 7, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$¶ (1 paragraphs)
+  story after:  see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 4-10, in this story True, in this HeaderLinked True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== HeaderLinked / ApproxDeclinedAtEnd
+  target:       story 7, 4-18 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before: see $a\shortmid b$¶ (1 paragraphs)
+  story after:  see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 7, 4-18, in this story True, in this HeaderLinked True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== HeaderFirstPage / InlineSelected
+  target:       story 10, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 10, 10-10, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== HeaderFirstPage / InlineCaret
+  target:       story 10, 6-6 []
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 10, 10-10, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== HeaderFirstPage / InlineAtEnd
+  target:       story 10, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$¶ (1 paragraphs)
+  story after:  see ¶??¶2¶¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 10, 10-10, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== HeaderFirstPage / InlineBeforeEquation
+  target:       story 10, 4-32 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before: see $\alpha+\beta+\gamma+\delta$ and ?? end¶ (1 paragraphs)
+  story after:  see ??+??+??+?? and ?? end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 10, 15-15, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== HeaderFirstPage / DisplayWithNext
+  target:       story 10, 0-7 [\[a+b\]]
+  messages:     (none)
+  story before: \[a+b\]¶next¶ (2 paragraphs)
+  story after:  ??+??¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 10, 6-6, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== HeaderFirstPage / DisplayLast
+  target:       story 10, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶ (2 paragraphs)
+  story after:  intro¶??+??¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 10, 12-12, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== HeaderFirstPage / DisplayMiddle
+  target:       story 10, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:  intro¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 10, 12-12, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== HeaderFirstPage / Numbered
+  target:       story 10, 0-45 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 0-45, in this story True, in this HeaderFirstPage True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== HeaderFirstPage / NumberedSecond
+  target:       story 10, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 6-51, in this story True, in this HeaderFirstPage True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== HeaderFirstPage / NumberedAfterMain
+  target:       story 10, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 6-51, in this story True, in this HeaderFirstPage True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== HeaderFirstPage / Tagged
+  target:       story 10, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:  intro¶¶??#(A)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 10, 15-15, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== HeaderFirstPage / Reference
+  target:       story 10, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 43-43, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== HeaderFirstPage / PageReference
+  target:       story 10, 4-18 [\pageref{eq:m}]
+  messages:     (none)
+  story before: see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:  see 1 here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 45-45, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== HeaderFirstPage / ReferenceAfterText
+  target:       story 10, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 43-43, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== HeaderFirstPage / LabelTaken
+  target:       story 10, 6-33 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before: intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 6-33, in this story True, in this HeaderFirstPage True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== HeaderFirstPage / ReferenceRenumbered
+  target:       story 10, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 43-43, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  after renumbering: (none) -> see (2) here¶
+  reopened:     same
+  expected:     Reference
+== HeaderFirstPage / Error
+  target:       story 10, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$ here¶ (1 paragraphs)
+  story after:  see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 4-10, in this story True, in this HeaderFirstPage True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== HeaderFirstPage / TaggedLast
+  target:       story 10, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:  intro¶¶??#(A)¶¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 10, 15-15, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== HeaderFirstPage / ReferenceAtEnd
+  target:       story 10, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m}¶ (1 paragraphs)
+  story after:  see (1)¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 43-43, in this story True, in this HeaderFirstPage True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== HeaderFirstPage / ErrorAtEnd
+  target:       story 10, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$¶ (1 paragraphs)
+  story after:  see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 4-10, in this story True, in this HeaderFirstPage True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== HeaderFirstPage / ApproxDeclinedAtEnd
+  target:       story 10, 4-18 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before: see $a\shortmid b$¶ (1 paragraphs)
+  story after:  see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 10, 4-18, in this story True, in this HeaderFirstPage True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== Footer / InlineSelected
+  target:       story 9, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 9, 10-10, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footer / InlineCaret
+  target:       story 9, 6-6 []
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 9, 10-10, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footer / InlineAtEnd
+  target:       story 9, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$¶ (1 paragraphs)
+  story after:  see ¶??¶2¶¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 9, 10-10, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footer / InlineBeforeEquation
+  target:       story 9, 4-32 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before: see $\alpha+\beta+\gamma+\delta$ and ?? end¶ (1 paragraphs)
+  story after:  see ??+??+??+?? and ?? end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 9, 15-15, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footer / DisplayWithNext
+  target:       story 9, 0-7 [\[a+b\]]
+  messages:     (none)
+  story before: \[a+b\]¶next¶ (2 paragraphs)
+  story after:  ??+??¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 9, 6-6, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Footer / DisplayLast
+  target:       story 9, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶ (2 paragraphs)
+  story after:  intro¶??+??¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 9, 12-12, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== Footer / DisplayMiddle
+  target:       story 9, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:  intro¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 9, 12-12, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Footer / Numbered
+  target:       story 9, 0-45 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 0-45, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Footer / NumberedSecond
+  target:       story 9, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 6-51, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Footer / NumberedAfterMain
+  target:       story 9, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 6-51, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Footer / Tagged
+  target:       story 9, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:  intro¶¶??#(A)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 9, 15-15, in this story True, in this Footer True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== Footer / Reference
+  target:       story 9, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 43-43, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footer / PageReference
+  target:       story 9, 4-18 [\pageref{eq:m}]
+  messages:     (none)
+  story before: see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:  see 1 here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 45-45, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footer / ReferenceAfterText
+  target:       story 9, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 43-43, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footer / LabelTaken
+  target:       story 9, 6-33 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before: intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 6-33, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== Footer / ReferenceRenumbered
+  target:       story 9, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 43-43, in this story True, in this Footer True
+  one undo restores: True
+  after renumbering: (none) -> see (2) here¶
+  reopened:     same
+  expected:     Reference
+== Footer / Error
+  target:       story 9, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$ here¶ (1 paragraphs)
+  story after:  see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 4-10, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Footer / TaggedLast
+  target:       story 9, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:  intro¶¶??#(A)¶¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 9, 15-15, in this story True, in this Footer True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) here¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== Footer / ReferenceAtEnd
+  target:       story 9, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m}¶ (1 paragraphs)
+  story after:  see (1)¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 43-43, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footer / ErrorAtEnd
+  target:       story 9, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$¶ (1 paragraphs)
+  story after:  see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 4-10, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Footer / ApproxDeclinedAtEnd
+  target:       story 9, 4-18 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before: see $a\shortmid b$¶ (1 paragraphs)
+  story after:  see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 4-18, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== Footer2 / InlineSelected
+  target:       story 9, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 9, 10-10, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footer2 / InlineCaret
+  target:       story 9, 6-6 []
+  messages:     (none)
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see ¶??¶2¶ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 9, 10-10, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footer2 / InlineAtEnd
+  target:       story 9, 4-9 [$x^2$]
+  messages:     (none)
+  story before: see $x^2$¶ (1 paragraphs)
+  story after:  see ¶??¶2¶¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[¶??¶2¶]
+  selection:    story 9, 10-10, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footer2 / InlineBeforeEquation
+  target:       story 9, 4-32 [$\alpha+\beta+\gamma+\delta$]
+  messages:     (none)
+  story before: see $\alpha+\beta+\gamma+\delta$ and ?? end¶ (1 paragraphs)
+  story after:  see ??+??+??+?? and ?? end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    inline:[??+??+??+??] inline:[??]
+  selection:    story 9, 15-15, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Inline
+== Footer2 / DisplayWithNext
+  target:       story 9, 0-7 [\[a+b\]]
+  messages:     (none)
+  story before: \[a+b\]¶next¶ (2 paragraphs)
+  story after:  ??+??¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 9, 6-6, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Footer2 / DisplayLast
+  target:       story 9, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶ (2 paragraphs)
+  story after:  intro¶??+??¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 9, 12-12, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     DisplayAdded
+== Footer2 / DisplayMiddle
+  target:       story 9, 6-13 [\[a+b\]]
+  messages:     (none)
+  story before: intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:  intro¶??+??¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[??+??]
+  selection:    story 9, 12-12, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Display
+== Footer2 / Numbered
+  target:       story 9, 0-45 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 0-45, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Footer2 / NumberedSecond
+  target:       story 9, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 6-51, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Footer2 / NumberedAfterMain
+  target:       story 9, 6-51 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 6-51, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Automatic equation numbers can only be used in the main text
+== Footer2 / Tagged
+  target:       story 9, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:  intro¶¶??#(A)¶¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 9, 15-15, in this story True, in this Footer True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) hereSecond section.¶
+  reopened:     same
+  expected:     Display
+  FAIL: main-text reference does not show (??)
+== Footer2 / Reference
+  target:       story 9, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 43-43, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footer2 / PageReference
+  target:       story 9, 4-18 [\pageref{eq:m}]
+  messages:     (none)
+  story before: see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:  see 1 here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 45-45, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footer2 / ReferenceAfterText
+  target:       story 9, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 43-43, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footer2 / LabelTaken
+  target:       story 9, 6-33 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Label already used: eq:m
+  story before: intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 6-33, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Label already used: eq:m
+== Footer2 / ReferenceRenumbered
+  target:       story 9, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see (1) here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 43-43, in this story True, in this Footer True
+  one undo restores: True
+  after renumbering: (none) -> see (2) here¶
+  reopened:     same
+  expected:     Reference
+== Footer2 / Error
+  target:       story 9, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$ here¶ (1 paragraphs)
+  story after:  see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 4-10, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Footer2 / TaggedLast
+  target:       story 9, 6-33 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     (none)
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:  intro¶¶??#(A)¶¶¶ (3 paragraphs)
+  other stories changed: none
+  equations:    display:[¶??#(A)¶]
+  selection:    story 9, 15-15, in this story True, in this Footer True
+  one undo restores: True
+  main reference: (none) -> Body text.¶see (A) hereSecond section.¶
+  reopened:     same
+  expected:     DisplayAdded
+  FAIL: main-text reference does not show (??)
+== Footer2 / ReferenceAtEnd
+  target:       story 9, 4-16 [\eqref{eq:m}]
+  messages:     (none)
+  story before: see \eqref{eq:m}¶ (1 paragraphs)
+  story after:  see (1)¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 43-43, in this story True, in this Footer True
+  one undo restores: True
+  reopened:     same
+  expected:     Reference
+== Footer2 / ErrorAtEnd
+  target:       story 9, 4-10 [$\foo$]
+  messages:     CorrectEqn: Unsupported command: \foo / ?here?\foo
+  story before: see $\foo$¶ (1 paragraphs)
+  story after:  see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 4-10, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:Unsupported command
+== Footer2 / ApproxDeclinedAtEnd
+  target:       story 9, 4-18 [$a\shortmid b$]
+  messages:     CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \shortmid → \mid / Replace and convert? [answered No] | CorrectEqn: Unsupported command: \shortmid / a?here?\shortmid b
+  story before: see $a\shortmid b$¶ (1 paragraphs)
+  story after:  see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 9, 4-18, in this story True, in this Footer True
+  one undo restores: (document unchanged)
+  expected:     Refused:answered No
+== Comment / InlineSelected
+  target:       story 4, 5-10 [$x^2$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see $x^2$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-10, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / InlineCaret
+  target:       story 4, 7-7 []
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $x^2$ here¶ (1 paragraphs)
+  story after:  see $x^2$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-7, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / InlineAtEnd
+  target:       story 4, 5-10 [$x^2$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $x^2$¶ (1 paragraphs)
+  story after:  see $x^2$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-10, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / InlineBeforeEquation
+  setup messages: CorrectEqn: Conversion is not available in comments.
+  target:       story 4, 5-33 [$\alpha+\beta+\gamma+\delta$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $\alpha+\beta+\gamma+\delta$ and $y$ end¶ (1 paragraphs)
+  story after:  see $\alpha+\beta+\gamma+\delta$ and $y$ end¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-33, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / DisplayWithNext
+  target:       story 4, 1-8 [\[a+b\]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: \[a+b\]¶next¶ (2 paragraphs)
+  story after:  \[a+b\]¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 1-8, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / DisplayLast
+  target:       story 4, 7-14 [\[a+b\]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\[a+b\]¶ (2 paragraphs)
+  story after:  intro¶\[a+b\]¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-14, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / DisplayMiddle
+  target:       story 4, 7-14 [\[a+b\]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\[a+b\]¶next¶ (3 paragraphs)
+  story after:  intro¶\[a+b\]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-14, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / Numbered
+  target:       story 4, 1-46 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  story after:  \begin{equation}\label{eq:s} y \end{equation}¶next¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 1-46, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / NumberedSecond
+  target:       story 4, 7-52 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-52, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / NumberedAfterMain
+  target:       story 4, 7-52 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-52, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / Tagged
+  target:       story 4, 7-34 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{A}\label{eq:t} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-34, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / Reference
+  target:       story 4, 5-17 [\eqref{eq:m}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see \eqref{eq:m} here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-17, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / PageReference
+  target:       story 4, 5-19 [\pageref{eq:m}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see \pageref{eq:m} here¶ (1 paragraphs)
+  story after:  see \pageref{eq:m} here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-19, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / ReferenceAfterText
+  target:       story 4, 5-17 [\eqref{eq:m}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see \eqref{eq:m} here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-17, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / LabelTaken
+  target:       story 4, 7-34 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-34, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / ReferenceRenumbered
+  target:       story 4, 5-17 [\eqref{eq:m}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see \eqref{eq:m} here¶ (1 paragraphs)
+  story after:  see \eqref{eq:m} here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-17, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / Error
+  target:       story 4, 5-11 [$\foo$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $\foo$ here¶ (1 paragraphs)
+  story after:  see $\foo$ here¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-11, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / TaggedLast
+  target:       story 4, 7-34 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  story after:  intro¶\[ y \tag{A}\label{eq:t} \]¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-34, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / ReferenceAtEnd
+  target:       story 4, 5-17 [\eqref{eq:m}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see \eqref{eq:m}¶ (1 paragraphs)
+  story after:  see \eqref{eq:m}¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-17, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / ErrorAtEnd
+  target:       story 4, 5-11 [$\foo$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $\foo$¶ (1 paragraphs)
+  story after:  see $\foo$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-11, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment / ApproxDeclinedAtEnd
+  target:       story 4, 5-19 [$a\shortmid b$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $a\shortmid b$¶ (1 paragraphs)
+  story after:  see $a\shortmid b$¶ (1 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-19, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / InlineSelected
+  target:       story 4, 5-10 [$x^2$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $x^2$ here¶Sibling text.¶ (2 paragraphs)
+  story after:  see $x^2$ here¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-10, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / InlineCaret
+  target:       story 4, 7-7 []
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $x^2$ here¶Sibling text.¶ (2 paragraphs)
+  story after:  see $x^2$ here¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-7, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / InlineAtEnd
+  target:       story 4, 5-10 [$x^2$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $x^2$¶Sibling text.¶ (2 paragraphs)
+  story after:  see $x^2$¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-10, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / InlineBeforeEquation
+  setup messages: CorrectEqn: Conversion is not available in comments.
+  target:       story 4, 5-33 [$\alpha+\beta+\gamma+\delta$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $\alpha+\beta+\gamma+\delta$ and $y$ end¶Sibling text.¶ (2 paragraphs)
+  story after:  see $\alpha+\beta+\gamma+\delta$ and $y$ end¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-33, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / DisplayWithNext
+  target:       story 4, 1-8 [\[a+b\]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: \[a+b\]¶next¶Sibling text.¶ (3 paragraphs)
+  story after:  \[a+b\]¶next¶Sibling text.¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 1-8, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / DisplayLast
+  target:       story 4, 7-14 [\[a+b\]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\[a+b\]¶Sibling text.¶ (3 paragraphs)
+  story after:  intro¶\[a+b\]¶Sibling text.¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-14, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / DisplayMiddle
+  target:       story 4, 7-14 [\[a+b\]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\[a+b\]¶next¶Sibling text.¶ (4 paragraphs)
+  story after:  intro¶\[a+b\]¶next¶Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-14, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / Numbered
+  target:       story 4, 1-46 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: \begin{equation}\label{eq:s} y \end{equation}¶next¶Sibling text.¶ (3 paragraphs)
+  story after:  \begin{equation}\label{eq:s} y \end{equation}¶next¶Sibling text.¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 1-46, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / NumberedSecond
+  target:       story 4, 7-52 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶Sibling text.¶ (4 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-52, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / NumberedAfterMain
+  target:       story 4, 7-52 [\begin{equation}\label{eq:s} y \end{equation}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶Sibling text.¶ (4 paragraphs)
+  story after:  intro¶\begin{equation}\label{eq:s} y \end{equation}¶next¶Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-52, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / Tagged
+  target:       story 4, 7-34 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶next¶Sibling text.¶ (4 paragraphs)
+  story after:  intro¶\[ y \tag{A}\label{eq:t} \]¶next¶Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-34, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / Reference
+  target:       story 4, 5-17 [\eqref{eq:m}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see \eqref{eq:m} here¶Sibling text.¶ (2 paragraphs)
+  story after:  see \eqref{eq:m} here¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-17, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / PageReference
+  target:       story 4, 5-19 [\pageref{eq:m}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see \pageref{eq:m} here¶Sibling text.¶ (2 paragraphs)
+  story after:  see \pageref{eq:m} here¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-19, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / ReferenceAfterText
+  target:       story 4, 5-17 [\eqref{eq:m}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see \eqref{eq:m} here¶Sibling text.¶ (2 paragraphs)
+  story after:  see \eqref{eq:m} here¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-17, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / LabelTaken
+  target:       story 4, 7-34 [\[ y \tag{B}\label{eq:m} \]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\[ y \tag{B}\label{eq:m} \]¶next¶Sibling text.¶ (4 paragraphs)
+  story after:  intro¶\[ y \tag{B}\label{eq:m} \]¶next¶Sibling text.¶ (4 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-34, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / ReferenceRenumbered
+  target:       story 4, 5-17 [\eqref{eq:m}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see \eqref{eq:m} here¶Sibling text.¶ (2 paragraphs)
+  story after:  see \eqref{eq:m} here¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-17, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / Error
+  target:       story 4, 5-11 [$\foo$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $\foo$ here¶Sibling text.¶ (2 paragraphs)
+  story after:  see $\foo$ here¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-11, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / TaggedLast
+  target:       story 4, 7-34 [\[ y \tag{A}\label{eq:t} \]]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: intro¶\[ y \tag{A}\label{eq:t} \]¶Sibling text.¶ (3 paragraphs)
+  story after:  intro¶\[ y \tag{A}\label{eq:t} \]¶Sibling text.¶ (3 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 7-34, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / ReferenceAtEnd
+  target:       story 4, 5-17 [\eqref{eq:m}]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see \eqref{eq:m}¶Sibling text.¶ (2 paragraphs)
+  story after:  see \eqref{eq:m}¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-17, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / ErrorAtEnd
+  target:       story 4, 5-11 [$\foo$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $\foo$¶Sibling text.¶ (2 paragraphs)
+  story after:  see $\foo$¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-11, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== Comment2 / ApproxDeclinedAtEnd
+  target:       story 4, 5-19 [$a\shortmid b$]
+  messages:     CorrectEqn: Conversion is not available in comments.
+  story before: see $a\shortmid b$¶Sibling text.¶ (2 paragraphs)
+  story after:  see $a\shortmid b$¶Sibling text.¶ (2 paragraphs)
+  other stories changed: none
+  equations:    (none)
+  selection:    story 4, 5-19, in this story True, in this Comment True
+  one undo restores: (document unchanged)
+  expected:     Refused:Conversion is not available in comments
+== 315 cases, 26 failed: Main / Tagged, Main / TaggedLast, Footnote / Tagged, Footnote / TaggedLast, Footnote2 / Tagged, Footnote2 / TaggedLast, Endnote / Tagged, Endnote / TaggedLast, Endnote2 / Tagged, Endnote2 / TaggedLast, TextBox / Tagged, TextBox / TaggedLast, TextBox2 / Tagged, TextBox2 / TaggedLast, Header / Tagged, Header / TaggedLast, Header2 / Tagged, Header2 / TaggedLast, HeaderLinked / Tagged, HeaderLinked / TaggedLast, HeaderFirstPage / Tagged, HeaderFirstPage / TaggedLast, Footer / Tagged, Footer / TaggedLast, Footer2 / Tagged, Footer2 / TaggedLast

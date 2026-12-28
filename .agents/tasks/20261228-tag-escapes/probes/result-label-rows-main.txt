@@ -1,0 +1,41 @@
+﻿== x\tag{A}
+  row 1 text [U+D835U+DC65#(U+D835U+DC34)] functions: 20 [U+D835U+DC65#(U+D835U+DC34)]
+  ReadRows: number [U+D835U+DC34] label -
+== x\tag{1}
+  row 1 text [U+D835U+DC65#(1)] functions: 20 [U+D835U+DC65#(1)]
+  ReadRows: number [1] label -
+== x\tag{1.2}
+  row 1 text [U+D835U+DC65#(1.2)] functions: 20 [U+D835U+DC65#(1.2)]
+  ReadRows: number [1.2] label -
+== x\tag{AB}\label{e}
+  row 1 text [U+D835U+DC65#(U+D835U+DC34U+D835U+DC35)] functions: 20 [U+D835U+DC65#(U+D835U+DC34U+D835U+DC35)]
+  ReadRows: number [U+D835U+DC34U+D835U+DC35] label e
+== x\tag{$A$}
+  row 1 text [U+D835U+DC65#($U+D835U+DC34$)] functions: 20 [U+D835U+DC65#($U+D835U+DC34$)]
+  ReadRows: number [$U+D835U+DC34$] label -
+== x\tag{a$\alpha$b}
+  row 1 text [U+D835U+DC65#(U+D835U+DC4E$\U+D835U+DC4EU+D835U+DC59U+D835U+DC5DU+210EU+D835U+DC4E$U+D835U+DC4F)] functions: 20 [U+D835U+DC65#(U+D835U+DC4E$\U+D835U+DC4EU+D835U+DC59U+D835U+DC5DU+210EU+D835U+DC4E$U+D835U+DC4F)]
+  ReadRows: number [U+D835U+DC4E$\U+D835U+DC4EU+D835U+DC59U+D835U+DC5DU+210EU+D835U+DC4E$U+D835U+DC4F] label -
+== x\tag{\&}
+  row 1 text [U+D835U+DC65#(\&)] functions: 20 [U+D835U+DC65#(\&)]
+  ReadRows: number [\&] label -
+== x\tag{\#1}
+  row 1 text [U+D835U+DC65#(\#1)] functions: 20 [U+D835U+DC65#(\#1)]
+  ReadRows: number [1)] label -
+== x\tag{a#b}
+  row 1 text [U+D835U+DC65#(U+D835U+DC4E#U+D835U+DC4F)] functions: 20 [U+D835U+DC65#(U+D835U+DC4E#U+D835U+DC4F)]
+  ReadRows: number [U+D835U+DC4F)] label -
+== x\tag*{B}
+  row 1 text [U+D835U+DC65#U+D835U+DC35] functions: 20 [U+D835U+DC65#U+D835U+DC35]
+  ReadRows: number [U+D835U+DC35] label -
+== x\tag{a\&b}
+  row 1 text [U+D835U+DC65#(U+D835U+DC4E\&U+D835U+DC4F)] functions: 20 [U+D835U+DC65#(U+D835U+DC4E\&U+D835U+DC4F)]
+  ReadRows: number [U+D835U+DC4E\&U+D835U+DC4F] label -
+== \begin{equation}x\label{f}\end{equation}
+  row 1 text [U+D835U+DC65#(1)] functions: 20 [U+D835U+DC65#(1)]
+  ReadRows: number [1] label f
+== \begin{align}a&=b\tag{x\&y}\\c&=d\end{align}
+  row 1 text [U+D835U+DC4E&=U+D835U+DC4F#(U+D835U+DC65\&U+D835U+DC66)] functions: 20 [U+D835U+DC4E&=U+D835U+DC4F#(U+D835U+DC65\&U+D835U+DC66)]
+  row 2 text [U+D835U+DC50&=U+D835U+DC51#(1)] functions: 20 [U+D835U+DC50&=U+D835U+DC51#(1)]
+  ReadRows: number [U+D835U+DC65\&U+D835U+DC66] label -
+  ReadRows: number [1] label -

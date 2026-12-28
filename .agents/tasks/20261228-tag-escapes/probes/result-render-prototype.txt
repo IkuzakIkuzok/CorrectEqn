@@ -1,0 +1,21 @@
+Render of render-prototype.tsv on the prototype (probes/prototype.diff), 2026-12-28, tools/render/Invoke-ConversionRender.ps1
+(hidden Word). All 18 cases: one equation after insertion and after reopening, nothing missing (report-render-prototype.txt).
+Body | number as drawn:
+P1  align, \tag{1} and an automatic number   a = b | (1) ; c = d | (1)   the two numbers look the same (nor 1 and field 1)
+P2  x\tag{A}                x | (A)        upright
+P3  x\tag{$A$}              x | (A)        math italic
+P4  x\tag{a\&b}             x | (a&b)
+P5  x\tag{50\%}             x | (50%)
+P6  x\tag{\&}               x | (&)        boxed normal-text &
+P7  x\tag*{\#}              x | #          boxed normal-text #
+P8  x\tag{$\#$1}            x | (#1)       boxed math #, then normal text 1
+P9  x\tag{a$\alpha$b}       x | (a, math alpha, b)
+P10 align, \tag{x\&y}       a = b | (x&y) ; c = d | (1)   rows aligned at =
+P11 x\tag{a&b}              x | (a&b)
+P12 x\tag{#1}               x | (#1)
+P13 x\label{e}\tag{a\&b}    x | (a&b)
+P14 \text{a#b}\tag{1}       a#b | (1)      a # in a normal-text run of the body is not the separator
+P15 \text{a#b}=c            a#b = c
+P16 x\tag{1.2}              x | (1.2)
+P17 x\tag{$1.2$}            x | (1.2)      looks the same as P16
+P18 x\tag{\{x\} \$5 a\_b}   x | ({x} $5 a_b)
