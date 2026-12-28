@@ -126,8 +126,8 @@ try {
     Test-HarnessCase 'A1a' 'none' 'Caption: recorded'
 
     $now = [Diagnostics.Stopwatch]::GetTimestamp()
-    $early = $now - [Diagnostics.Stopwatch]::Frequency
-    $late = $now + [Diagnostics.Stopwatch]::Frequency
+    $early = $now - 60 * [Diagnostics.Stopwatch]::Frequency
+    $late = $now + 60 * [Diagnostics.Stopwatch]::Frequency
     $script:HarnessAutomation.DuringCall = @("$early`t`tCaption: early", "$late`t`tCaption: late")
     Test-HarnessCase 'A1b' 'ok' @('Caption: early', 'Caption: inside', 'Caption: late')
 
