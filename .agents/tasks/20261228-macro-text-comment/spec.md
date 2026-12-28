@@ -1,6 +1,6 @@
 # Read `%` in text arguments as a character when expanding macros
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261228-macro-text-comment
 - Branch: agents/macro-text-comment
 
@@ -15,6 +15,18 @@ Success: wherever the converter reads `%` in the input as written as a character
 with macros converts exactly as the same input with each macro call replaced by its expansion (a text command that a
 macro's expansion produces is outside this: 3.2, A20). Approximate conversion, which expands its approximation entries
 as macros, reads `%` the same way (A25, A26). Strict conversion with no macros is unchanged.
+
+Limitations of earlier specs that this task resolves (a Later note goes to each after the final validation and review):
+
+- `20261228-text-escapes` (issue #38), 3.3, the quoted paragraph of `docs/LATEX-REFERENCE.md`: "(when macros are
+  defined, write `\%` instead: a `%` there keeps macros later on the same line from being expanded)".
+- `20261228-text-escapes`, 5. Non-goals, the item "Macro expansion taking a `%` in a text argument as a comment (issue
+  #45); the reference paragraph of 3.3 tells users to write `\%` there when macros are defined."
+- `20261228-hash-in-rows` (issue #47), 5. Non-goals, the item "`\textbf` / `\textit` read-back (#44), `%` in macros
+  (#45), `\dots` (#34)": the `%` in macros part only.
+- `20261228-tag-escapes` (issue #43), 5. Non-goals, the item "Other text-mode commands in numbers (accents, `--`, `~` as
+  a space, `\ `); `%` as a comment there; issue #45": only the macro-expansion part that issue #45 names; a `%` in a
+  number stays a character, as that spec decided.
 
 ## 2. Requirements
 
@@ -32,6 +44,10 @@ as macros, reads `%` the same way (A25, A26). Strict conversion with no macros i
 - R6: Approximate conversion expands its approximation entries (`LatexMacros.WithApproximations`) with the same rule as
   user macros: `\text{a%b}\lhd` converts as `\text{a\%b}\lhd` does, with the same approximation list (A25, A26). On
   main it is refused (`UnsupportedCommand` at 10, `\lhd`).
+- R7: A text command, `\label` or `\tag` that the macro file defines (`\renewcommand`) is a macro call, not a text
+  command: its argument is read as the arguments of any macro call, as on main (A31–A34).
+- R8: The editor's structure-mode find and replace reads the text and the pattern through the same expansion, so text
+  that main could not read because of a `%` in a text argument is searched (A35, A36).
 
 ## 3. Design
 
@@ -58,6 +74,10 @@ No change.
    Inside a math part, expansion reads as in math (`%` starts a comment), and a text command there has a text argument
    by 1 again (`\tag{$\text{%}$}`).
 
+Items 1 and 2 apply in every mode: expansion does not know the mode, so an inline `\tag`, which the parser then refuses,
+has a text argument too, and the error the parser reports can differ from main's (`\tag{a%b}\y` with `\y[1]`, Inline:
+`MissingArgument` at 9 instead of main's `MisplacedToken` at 0; A37). Such input is refused in both builds.
+
 If a text command is not followed by `{` (after trivia), it has no text argument, as on main (`\text\foo` is still
 `MissingArgument` after expansion).
 
@@ -70,6 +90,8 @@ source position. It is never skipped as trivia when expansion reads a macro's ar
 
 - a text command that a macro's expansion produces is not given a text argument from the input
   (`\newcommand{\t}[1]{\text{#1}}`: in `\t{a%b}` the `%` is in a macro call's argument and starts a comment, as on main);
+- a command among those of items 1 and 2 that the macro file defines (for example `\renewcommand{\text}[1]{(#1)}`)
+  is expanded as a macro and has no text argument: `%` in its argument starts a comment, as on main (R7);
 - macro bodies in the definition file are read as on main (`%` starts a comment there, as in a LaTeX preamble);
 - a text argument inside a macro call's argument in the input is one (`\y{\text{a%b}}` with `\y[1]` = `(#1)` gives
   `(\text{a%b})`).
@@ -108,7 +130,7 @@ Examples (prototype `probes/prototype.diff.txt`; `probes/compare.ps1` on `probes
 - Relationship to existing code: `LatexMacros.Expand` tokenizes the input (`Tokenize`) and expands control words; the
   change is in how the input is tokenized. `DefinitionReader` (the macro file) is unchanged. `Expand` is called by
   `OmmlConverter` (strict and approximate conversion) and by `StructureReader.Record`, which reads the text and the
-  pattern for the editor's structure-mode find and replace (`LatexFind`); see Q3.
+  pattern for the editor's structure-mode find and replace (`LatexFind`); its results change with the expansion (R8).
 - README changes: none. LaTeX reference changes (R5), at `docs/LATEX-REFERENCE.md` line 78 and
   `docs/LATEX-REFERENCE.ja.md` line 78, each a deletion inside the paragraph:
   - English: "`%` is a character there, not a comment (when macros are defined, write `\%` instead: a `%` there keeps
@@ -122,7 +144,9 @@ Examples (prototype `probes/prototype.diff.txt`; `probes/compare.ps1` on `probes
 - Compatibility: net472 (Core). No change to the conversion without macros (R4).
 - Dependencies: none added.
 - Do not modify: `.githooks/`, `.claude/`, the add-in project (`CorrectEqn/`), `CorrectEqn.Update*`, `tools/`,
-  `docs/` other than the two lines of 3.3, past task specs under `.agents/tasks/`.
+  `docs/` other than the two lines of 3.3, past task specs under `.agents/tasks/`. (Codex changes no past spec.
+  After the final validation and review, Claude appends the Later notes of section 1 to the specs listed there, in a
+  commit of its own, as CLAUDE.md §8 allows; nothing else in those specs changes.)
 - Conventions: code and comments in English; `.editorconfig` and analyzers with `-warnaserror`; test files ASCII only
   (non-ASCII as `\uXXXX`).
 - Design rules (docs/DEVELOPMENT.md): the first design rule as stated in 3.3; Core references only the BCL; tests use
@@ -138,8 +162,10 @@ Examples (prototype `probes/prototype.diff.txt`; `probes/compare.ps1` on `probes
 
 - The editor's own scanners, which read `%` in a text argument as a comment: syntax colours (`LatexHighlight`), bracket
   matching (`BracketMatch`), brace completion, indent, completion, the scans of structure find in `LatexStructure`
-  (`HasComment`, `IsGroup`), command suggestions (`EquationCorrection`). See section 9. (Structure find reads the
-  text itself through `Expand`, which this task changes: 3.3, Q3.)
+  (`HasComment`, `IsGroup`), command suggestions (`EquationCorrection`). They are left for a new issue (section 9, Q1).
+  Because of `HasComment`, structure find finds no pattern that holds a `%` (`\text{%}` in `\text{%}x` has no match on
+  main, without macros); this stays. (Structure find reads the text itself through `Expand`, which this task changes:
+  R8.)
 - Reading `%` in text arguments as a comment in the converter (the other option of the issue).
 - Other arguments the parser reads raw (`\begin` / `\end` names, the column specification of `array`, `\cline`,
   colour models and values). A `%` there is refused with or without macros by strict conversion
@@ -164,7 +190,7 @@ All automated, in `CorrectEqn.Core.Tests` (a new test class under `Conversion/Ma
 
 "Same as" cases: convert the input with the definitions (`LatexMacros.Parse`) and the hand-expanded input with
 `LatexMacros.Empty`, in the mode given, with `OmmlConverter.Convert`, and compare the two results as XML text
-(`ToString()`), which must be equal. The "same as" cases are A1–A17, A27, A28 and A30. The results of A1–A17 are from
+(`ToString()`), which must be equal. The "same as" cases are A1–A17, A27, A28, A30 and A32 (A32 equal on main, as R7 keeps). The results of A1–A17 are from
 `probes/compare-prototype.txt` (prototype, all equal); on main (`probes/compare-main.txt`) A1–A16 differ and A17 is
 already equal. LF is a line feed.
 
@@ -203,10 +229,20 @@ T = `\newcommand{\t}[1]{\text{#1}}`.
 | A28 | F, Inline, `\text{\tag{$a%b$}}\foo` (a `\tag` inside a text argument is text) | same as `\text{\tag{$a%b$}}x` | R1 | Automated |
 | A29 | G, Display, `\tag{{$a%$}}\y` (the `$` inside the inner braces starts a math part, so `%$}}\y` is a comment) | `LatexConversionException`, `UnclosedDelimiter`, position 6, detail `$` | R2 | Automated |
 | A30 | G, Inline, `\text{\y%}\foo` (`\y` takes the `%` as its argument) | same as `\text{(%)}x` | R1 | Automated |
+| A31 | F + `\renewcommand{\text}[1]{(#1)}`, Inline, `\text{a%b}\foo` | `MissingArgument`, position 0, detail `\text` (as on main) | R7 | Automated |
+| A32 | As A31, `\text{a%b}` LF `}\foo` (the comment ends at the line feed) | same as `(a)x` (as on main) | R7 | Automated |
+| A33 | F + `\renewcommand{\tag}[1]{(#1)}`, Display, `\tag{a%b}\foo` | `MissingArgument`, position 0, detail `\tag` (as on main) | R7 | Automated |
+| A34 | F + `\renewcommand{\label}[1]{(#1)}`, Inline, `\label{a%b}\foo` | `MissingArgument`, position 0, detail `\label` (as on main) | R7 | Automated |
+| A35 | `LatexFind.Find`, Structure mode, match case, not whole paragraphs, F; text `\text{a%b}\foo`, pattern `\foo` | failure `None`, one match at 10, length 4 (main: `TextUnreadable` at 10) | R8 | Automated |
+| A36 | As A35 with `\newcommand{\z}[1]{#1}`; text `\text{\z{%}}x`, pattern `x` | failure `None`, one match at 12, length 1 (main: `TextUnreadable` at 6) | R8 | Automated |
+| A37 | G, Inline, `\tag{a%b}\y` | `MissingArgument`, position 9, detail `\y` (main: `MisplacedToken` at 0) | 3.2 | Automated |
 
 The error cases A18–A20 are from `probes/compare-prototype.txt` and are the same on main (`probes/compare-main.txt`);
 the details were read on the prototype (`null` for A19 and A20). A21 is in neither file: its result and the main
 result in its row were read on the prototype and on main by the spec review (`OmmlConverter.Convert`, Inline, F).
+A31–A34 and A37 are from `probes/cases-redefined.tsv` with `probes/compare.ps1` (A31–A34: main's results, which the
+prototype does not keep; A37: the prototype's result). A35 and A36 are from `probes/structure-find.ps1` on
+`probes/cases-structure.tsv` (S1, S3), on main and on the prototype.
 A25 and A26 are from `probes/approximate.ps1` (`probes/approximate-main-then-prototype.txt`: refused on main, the
 same as the escaped input on the prototype). A27 is from `probes/cases-rare.tsv` with `probes/compare.ps1`: equal on main
 and on the prototype (rerun by the spec review on both builds). A28–A30 were run by the spec review with
@@ -236,32 +272,8 @@ and the Word side are unchanged.
 
 ## 9. Open questions
 
-- Q1: The editor's syntax colours, bracket matching and the other editor scanners listed in section 5 read the `%` of
-  `\text{a%b}` as the start of a comment, while the conversion reads it as a character, with or without macros. On main
-  (`probes/editor-scanners.ps1`), for `\text{a%b}x` the syntax colours mark `%b}x` (to the end of the line) as a
-  comment and bracket matching finds no pair at the argument's `{` (it finds one for `\text{ab}x`). Options: A) leave them out of this task and
-  open a new issue for the editor (recommended: a different part of the code, with its own manual checks in the editor);
-  B) include them here.
-- Q2 (added by the spec review): a text command or `\tag` that the macro file redefines with `\renewcommand` (allowed for
-  built-in commands) is a macro call in the input. 3.2 item 1 and 2 ("the braced argument directly after `\text` … in
-  the input") do not say whether its argument is still a text argument. Run by the spec review with
-  F + `\renewcommand{\text}[1]{(#1)}`, Inline, `\text{a%b}\foo`: main gives `MissingArgument` at 0, `\text`; the
-  prototype converts it to `(a` only (the `%` passes into the expansion `(a%b)x` as a character, and the parser reads
-  `%b)x` there as a comment). The same with `\renewcommand{\tag}[1]{(#1)}` and `\tag{a%b}\foo` (Inline). Options:
-  A) a command that is defined as a macro has no text argument: its argument is read as a macro argument and `%`
-  starts a comment, as on main (add a case for each); B) it keeps its text argument (the prototype; the `%` then
-  reaches wherever the expansion puts it); C) as B, but refuse the input when such a `%` ends up outside a text
-  argument after expansion.
-- Q3 (added by the spec review): the editor's structure-mode find and replace reads the text and the pattern through
-  `StructureReader.Record`, which calls `Expand` (3.3), so it changes with this task. Run by the spec review with F,
-  `LatexFind.Find("\text{a%b}\foo", "\foo", Structure, not covering whole paragraphs)`: main fails with
-  `TextUnreadable` at 10 (`UnsupportedCommand`); the prototype reads the text and finds one match at 10, length 4.
-  Options: A) accept it as following the conversion, and add acceptance cases for structure find (expected values
-  from a prototype run), including a macro call whose expansion starts with a `%` character of a text argument
-  (`StructureReader.Builder` skips trivia with `LatexLexer.SkipTrivia` on the expanded text); B) keep structure find
-  as on main (needs a second tokenization, against structure find reading what the conversion reads).
-- Q4 (added by the spec review): 3.2 item 2 gives a `\tag` argument a text argument with no condition on the mode,
-  and `Expand` does not receive the mode, so a `\tag` that the parser refuses (Inline mode) also has one. Run by the
-  spec review with G, Inline, `\tag{a%b}\y`: main gives `MisplacedToken` at 0; the prototype gives `MissingArgument` at
-  9, `\y` (both refuse the input; the reported error differs). Options: A) every `\tag` argument in the input, in any
-  mode (the prototype; state it in 3.2 and add the case); B) only in Display mode (`Expand` needs the mode).
+-
+
+Decided with the human on 2026-12-29 (all option A): Q1, the editor's scanners are left for a new issue (section 5);
+Q2, a text command the macro file defines is a macro call (R7); Q3, structure find follows the expansion (R8); Q4, text
+arguments in every mode (3.2).

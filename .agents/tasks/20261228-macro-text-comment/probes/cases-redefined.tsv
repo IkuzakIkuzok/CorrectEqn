@@ -1,0 +1,6 @@
+B1	Inline	\newcommand{\foo}{x}\renewcommand{\text}[1]{(#1)}	\text{a%b}\foo	\text{a%b}\foo
+B2	Inline	\newcommand{\foo}{x}\renewcommand{\text}[1]{(#1)}	\text{a%b}<LF>}\foo	(a)x
+B3	Display	\newcommand{\foo}{x}\renewcommand{\tag}[1]{(#1)}	\tag{a%b}\foo	\tag{a%b}\foo
+B4	Inline	\newcommand{\foo}{x}\renewcommand{\label}[1]{(#1)}	\label{a%b}\foo	\label{a%b}\foo
+B5	Inline	\newcommand{\foo}{x}\newcommand{\y}[1]{(#1)}	\tag{a%b}\y	\tag{a%b}\y
+B6	Inline		\tag{a%b}x	\tag{a%b}x
