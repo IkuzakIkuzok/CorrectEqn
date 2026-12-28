@@ -161,7 +161,7 @@ public sealed class OmmlLatexWriterTests
     [InlineData(@"\begin{array}[t]{@{}lr@{}}a&b\\c&\end{array}",
         "\\begin{array}[t]{@{}lr@{}}\n  a & b\\\\\n  c &\n\\end{array}")]
     [InlineData(@"\begin{matrix}\& &\text{A&B}\\&x\end{matrix}",
-        "\\begin{matrix}\n  \\& & \\text{A&B}\\\\\n  & x\n\\end{matrix}")]
+        "\\begin{matrix}\n  \\& & \\text{A\\&B}\\\\\n  & x\n\\end{matrix}")]
     [InlineData(@"\begin{matrix}a\\{}\end{matrix}",
         "\\begin{matrix}\n  a\\\\\n  {}\n\\end{matrix}")]
     [InlineData(@"\begin{aligned}[b]a&<=b\\c&\leq=1\end{aligned}",

@@ -286,11 +286,36 @@ public static partial class OmmlLatexWriter
 
     private static string? Color(XElement run) => (string?)run.Element(W + "rPr")?.Element(W + "color")?.Attribute(W + "val");
 
+    private static string NormalText(XElement run, string value)
+    {
+        // Escaping a legacy unboxed ampersand here would add a box on reconversion.
+        if (value == "&" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr")
+            return @"\text{&}";
+
+        var result = new StringBuilder(@"\text{");
+        for (var i = 0; i < value.Length; i++)
+        {
+            var c = value[i];
+            if (c == '\\')
+            {
+                result.Append(@"\textbackslash");
+                if (i + 1 < value.Length && (LatexLexer.IsLetter(value[i + 1]) || value[i + 1] == ' '))
+                    result.Append("{}");
+            }
+            else
+            {
+                if (c is '&' or '%' or '$' or '#' or '_' or '{' or '}') result.Append('\\');
+                result.Append(c);
+            }
+        }
+        return result.Append('}').ToString();
+    }
+
     private static string RunText(XElement run, Style styleContext, bool boxed = false, bool includeFont = true)
     {
         var properties = run.Element(M + "rPr");
         var value = Child(run, "t").Value;
-        if (properties?.Element(M + "nor") is not null) return @"\text" + Braces(value);
+        if (properties?.Element(M + "nor") is not null) return NormalText(run, value);
         var style = Value(properties, "sty");
         var script = Value(properties, "scr");
         var result = new StringBuilder();

@@ -17,23 +17,40 @@ internal sealed partial class LatexParser
         var after = this.index;
         var start = after - raw.Length - 1;
         var content = new StringBuilder();
-        for (var i = 0; i < raw.Length; i++)
+        var escapedAmpersand = false;
+        for (var i = 0; i < raw.Length;)
         {
-            if (raw[i] == '\\' && raw.Substring(i).StartsWith(@"\label", StringComparison.Ordinal)
-                && (i + 6 == raw.Length || !LatexLexer.IsLetter(raw[i + 6])))
+            if (raw[i] != '\\')
             {
-                this.index = start + i + 6;
+                content.Append(raw[i++]);
+                continue;
+            }
+
+            var end = LatexLexer.ControlSequenceEnd(raw, i, raw.Length);
+            var command = raw.Substring(i, end - i);
+            if (command is @"\&" or @"\%" or @"\$" or @"\#" or @"\_" or @"\{" or @"\}")
+            {
+                content.Append(command[1]);
+                if (command == @"\&") escapedAmpersand = true;
+            }
+            else if (command == @"\textbackslash")
+            {
+                content.Append('\\');
+                while (end < raw.Length && raw[end] == ' ') end++;
+                if (end + 1 < raw.Length && raw[end] == '{' && raw[end + 1] == '}') end += 2;
+            }
+            else if (command == @"\label")
+            {
+                this.index = start + end;
                 ReadLabel(@"\label", start + i);
-                i = this.index - start - 1;
+                end = this.index - start;
             }
-            else
-            {
-                content.Append(raw[i]);
-                if (raw[i] == '\\' && i + 1 < raw.Length) content.Append(raw[++i]);
-            }
+            else content.Append(command);
+            i = end;
         }
         this.index = after;
         var text = Run(content.ToString());
+        if (escapedAmpersand && content.Length == 1) text.Add(new XAttribute(LiteralAmpersand, true));
         Properties(text).Add(E("nor"));
         if (token is @"\textbf" or @"\textit")
             text.Element(M + "rPr")!.AddAfterSelf(new XElement(W + "rPr", new XElement(W + (token == @"\textbf" ? "b" : "i"))));
