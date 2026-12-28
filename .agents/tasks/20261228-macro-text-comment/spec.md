@@ -177,6 +177,8 @@ Examples (prototype `probes/prototype.diff.txt`; `probes/compare.ps1` on `probes
 - Giving a text argument to a text command produced by a macro, or changing how the macro file is read (3.2).
 - Issue #44 (`\textbf` / `\textit` read back as `\text`).
 
+**Later note (2026-12-29)**: The first item of this list ("The editor's own scanners, which read `%` in a text argument as a comment: …") was resolved: the editor's scanners, structure find (its match test, replacement braces and item extents) and command correction now decide comments by the rule macro expansion uses, so structure find finds a pattern that holds such a `%` (`\text{%}` in `\text{%}x`: (0,8)), in task 20261229-editor-text-comment (issue #53).
+
 ## 6. Implementation freedom
 
 - Splitting and naming of private / internal types and methods, and the shape of the shared `LatexLexer` methods,
