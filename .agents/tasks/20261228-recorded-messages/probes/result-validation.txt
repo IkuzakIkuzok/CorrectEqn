@@ -1,0 +1,92 @@
+# Validation of 20261228-recorded-messages, 2026-12-28 (agents/recorded-messages, d63d4fe)
+# Lines of other processes are left out.
+
+## A6
+Test-EditorWindow did not finish within 1 s.
+
+## A5 (3 runs)
+62 passed, 0 failed
+0 foreground changes, 0 dialogs of the check
+62 passed, 0 failed
+0 foreground changes, 0 dialogs of the check
+62 passed, 0 failed
+0 foreground changes, 0 dialogs of the check
+
+## A7
+PASS: A1g
+PASS: none
+20:38:27.080 foreground check powershell(33292) [#32770] [Caption]
+20:38:27.087 dialog check powershell(33292) [#32770] [Caption]
+PASS: ok
+20:38:27.519 foreground check powershell(33292) [#32770] [Caption]
+20:38:27.535 dialog check powershell(33292) [#32770] [Caption]
+PASS: question
+20:38:27.942 foreground check powershell(33292) [#32770] [Caption]
+20:38:27.987 dialog check powershell(33292) [#32770] [Caption]
+PASS: multi-line
+20:38:28.142 foreground check powershell(33292) [#32770] [Caption]
+20:38:28.174 dialog check powershell(33292) [#32770] [Caption]
+PASS: stray
+20:38:28.360 foreground check powershell(33292) [#32770] [Caption]
+20:38:28.364 dialog check powershell(33292) [#32770] [Caption]
+20:38:28.501 foreground check powershell(33292) [#32770] [Caption]
+20:38:28.534 dialog check powershell(33292) [#32770] [Caption]
+PASS: stray-and-own
+PASS: throw
+20:38:28.785 foreground check powershell(33292) [#32770] [Caption]
+20:38:28.814 dialog check powershell(33292) [#32770] [Caption]
+PASS: paste
+PASS: A1a
+20:38:29.156 foreground check powershell(33292) [#32770] [Caption]
+20:38:29.162 dialog check powershell(33292) [#32770] [Caption]
+PASS: A1b
+PASS: A1c
+PASS: A1d
+20:38:29.437 foreground check powershell(33292) [#32770] [Caption]
+20:38:29.442 dialog check powershell(33292) [#32770] [Caption]
+PASS: A1e
+PASS: A1f
+PASS: A1h
+PASS: A1j
+PASS: A1k
+PASS: A1l
+PASS: stopped
+9 foreground changes, 9 dialogs of the check
+
+## A2 and A3 (Word checks through Watch-Foreground.ps1): time, check, exit code, duration, last line
+20:45:47 Test-StoryConversions exit 0 410s | 0 foreground changes, 0 dialogs of the check
+20:50:30 Test-TrackedRevisions exit 0 282s | 0 foreground changes, 0 dialogs of the check
+20:51:24 Test-LabelAddition exit 0 54s | 0 foreground changes, 0 dialogs of the check
+20:52:51 Test-LabelRename exit 0 86s | 0 foreground changes, 0 dialogs of the check
+20:53:07 Test-PageReferences exit 0 16s | 0 foreground changes, 0 dialogs of the check
+20:53:16 Test-SidesetDialog exit 0 9s | 0 foreground changes, 0 dialogs of the check
+20:53:34 Test-CaretShapeAnchors exit 0 17s | 0 foreground changes, 0 dialogs of the check
+20:54:16 Test-PasteLatex exit 0 41s | 0 foreground changes, 0 dialogs of the check
+20:54:44 Test-PasteReplace exit 0 27s | 0 foreground changes, 0 dialogs of the check
+20:54:58 Test-UnavailableDocuments exit 0 14s | 1 foreground changes, 0 dialogs of the check
+20:55:22 Test-EditorComments exit 0 24s | 0 foreground changes, 0 dialogs of the check
+20:55:49 Test-EditorConditions exit 0 26s | 0 foreground changes, 0 dialogs of the check
+20:56:20 Test-EditorReadBack exit 0 31s | 0 foreground changes, 0 dialogs of the check
+20:57:18 Test-EditorRestore exit 0 58s | 8 foreground changes, 0 dialogs of the check
+20:57:41 Test-PrimeSpacing exit 0 21s | 0 foreground changes, 0 dialogs of the check
+20:58:00 Test-TexLogo exit 0 19s | 0 foreground changes, 0 dialogs of the check
+20:58:20 Test-EditorReferences exit 0 19s | 0 foreground changes, 0 dialogs of the check
+20:58:59 Test-PasteAfterMath exit 0 38s | 0 foreground changes, 0 dialogs of the check
+20:59:34 Test-TrackedParagraphEnd exit 0 35s | 0 foreground changes, 0 dialogs of the check
+20:59:44 Test-ReadingLayoutDefault exit 0 10s | 0 foreground changes, 0 dialogs of the check
+
+## A3 check lines
+### Test-EditorRestore
+== E9
+20:56:43.686 foreground check WINWORD(37560) [OpusApp] [ï∂èë 9 - Word]
+20:56:45.242 foreground check WINWORD(37560) [OpusApp] [ï∂èë 10 - Word]
+20:56:45.461 foreground check WINWORD(37560) [OpusApp] [ï∂èë 9 - Word]
+20:56:45.821 foreground check WINWORD(37560) [OpusApp] [ï∂èë 10 - Word]
+20:56:45.913 foreground check WINWORD(37560) [OpusApp] [ï∂èë 9 - Word]
+== E20
+20:57:10.382 foreground check WINWORD(37560) [OpusApp] [Word]
+20:57:10.539 foreground check WINWORD(37560) [OpusApp] [ï∂èë 22 - Word]
+20:57:10.665 foreground check WINWORD(37560) [OpusApp] [ï∂èë 23 - Word]
+### Test-UnavailableDocuments
+== ReadMode
+20:54:52.211 foreground check WINWORD(35872) [OpusApp] [ï∂èë 3 - Word]
