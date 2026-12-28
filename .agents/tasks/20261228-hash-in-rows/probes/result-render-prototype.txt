@@ -1,0 +1,20 @@
+Render of render-prototype.tsv (tools/render/Invoke-ConversionRender.ps1, hidden Word, 2026-12-28) on the prototype
+(prototype.diff: \# and \text{\#} alone boxed directly in m:eqArr rows), read by eye from sheet0.png and sheet1.png.
+A first run before the \text{\#} part of prototype.diff drew H14, H15 and H22 without the #, as on main.
+
+H1 x\#y\tag{1}: body x#y, number (1).
+H2 \begin{equation}x\#y\end{equation}: body x#y, number (1).
+H3 align: rows a#b = c (1) and d = e (2), aligned at =.
+H4 gathered: x#y.
+H5 inline aligned: text before a#b = c text after.
+H6 \mathrm{a\#b} upright a#b = c; \textcolor{red}{d\#e} all red d#e = f; aligned at =.
+H7 ## = c and # := b = d, aligned at the second =.
+H8 #^2 (1); H9 fraction (a#b)/2 (1); H10 arrow with a#b above and x below; H11 {a#b  c (1); H12 a#b (1)
+  (structures: OMML as on main, drawn as on main).
+H13 inline a#b; H21 display a#b (no equation array, as on main).
+H14 \text{\#}\tag{1}: body #, number (1).
+H15 gathered \text{\#} \\ c: rows # and c.
+H16 \text{a#b}\tag{1}: a#b (1); H17 \operatorname{a\#b}\tag{1}: a#b (1) (as on main).
+H18 &# = c.
+H19 sqrt(#) (1); H20 (#) (1) (as on main).
+H22 aligned \text{\#}&=c: # = c.

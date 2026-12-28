@@ -1,0 +1,30 @@
+Inline	x\#y\tag{1}	main refuses
+Display	x\#y\tag{1}	refused: m:t
+Inline	\begin{equation}x\#y\end{equation}	main refuses
+Display	\begin{equation}x\#y\end{equation}	refused: w:fldChar
+Inline	\begin{gathered}x\#y\end{gathered}	refused: m:t
+Display	\begin{gathered}x\#y\end{gathered}	refused: m:t
+Inline	\begin{aligned}a\#b&=c\end{aligned}	refused: m:t
+Display	\begin{aligned}a\#b&=c\end{aligned}	refused: m:t
+Inline	\begin{aligned}\#\#&=c\end{aligned}	refused: m:r
+Display	\begin{aligned}\#\#&=c\end{aligned}	refused: m:r
+Inline	\begin{aligned}\text{\#}&=c\end{aligned}	-> \begin{aligned}\text{#} &= c\end{aligned}	same
+Display	\begin{aligned}\text{\#}&=c\end{aligned}	-> \begin{align*} LF   \text{#} &= c LF \end{align*}	same
+Inline	\begin{gathered}\text{\#}\end{gathered}	-> \begin{aligned}\text{#}\end{aligned}	same
+Display	\begin{gathered}\text{\#}\end{gathered}	-> \begin{gather*} LF   \text{#} LF \end{gather*}	same
+Inline	\text{\#}\tag{1}	main refuses
+Display	\text{\#}\tag{1}	-> \text{#}\tag{1}	same
+Inline	\begin{aligned}\text{a\#b}&=c\end{aligned}	-> \begin{aligned}\text{a\#b} &= c\end{aligned}	same
+Display	\begin{aligned}\text{a\#b}&=c\end{aligned}	-> \begin{align*} LF   \text{a\#b} &= c LF \end{align*}	same
+Inline	a\#b	-> a\#b	same
+Display	a\#b	-> a\#b	same
+Inline	\frac{a\#b}{2}\tag{1}	main refuses
+Display	\frac{a\#b}{2}\tag{1}	-> \frac{a\#b}{2}\tag{1}	same
+Inline	\begin{cases}a\#b&c\end{cases}	-> \begin{cases}a\#b & c\end{cases}	same
+Display	\begin{cases}a\#b&c\end{cases}	-> \begin{cases}a\#b & c\end{cases}	same
+Inline	\xrightarrow[x]{a\#b}	refused: m:t
+Display	\xrightarrow[x]{a\#b}	refused: m:t
+Inline	\begin{aligned}\&\#&=c\end{aligned}	refused: m:r
+Display	\begin{aligned}\&\#&=c\end{aligned}	refused: m:r
+Inline	\begin{aligned}\text{\&}&=c\end{aligned}	-> \begin{aligned}\text{\&} &= c\end{aligned}	same
+Display	\begin{aligned}\text{\&}&=c\end{aligned}	-> \begin{align*} LF   \text{\&} &= c LF \end{align*}	same

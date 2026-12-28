@@ -1,0 +1,23 @@
+﻿== x\#y\tag{1}
+  row 1 text [U+D835U+DC65U+000D#U+000DU+D835U+DC66#(1)] functions: 20 [U+D835U+DC65], 3 [U+000D#U+000D], 20 [U+D835U+DC66#(], 21 [1], 20 [)]
+  ReadRows: number [1] label -
+== x\#y\label{e}\tag{A}
+  row 1 text [U+D835U+DC65U+000D#U+000DU+D835U+DC66#(A)] functions: 20 [U+D835U+DC65], 3 [U+000D#U+000D], 20 [U+D835U+DC66#(], 21 [A], 20 [)]
+  ReadRows: number [A] label e
+== \begin{equation}x\#y\label{f}\end{equation}
+  row 1 text [U+D835U+DC65U+000D#U+000DU+D835U+DC66#(1)] functions: 20 [U+D835U+DC65], 3 [U+000D#U+000D], 20 [U+D835U+DC66#(1)]
+  ReadRows: number [1] label f
+== \begin{align}a\#b&=c\\d&=e\end{align}
+  row 1 text [U+D835U+DC4EU+000D#U+000DU+D835U+DC4F&=U+D835U+DC50#(1)] functions: 20 [U+D835U+DC4E], 3 [U+000D#U+000D], 20 [U+D835U+DC4F&=U+D835U+DC50#(1)]
+  row 2 text [U+D835U+DC51&=U+D835U+DC52#(2)] functions: 20 [U+D835U+DC51&=U+D835U+DC52#(2)]
+  ReadRows: number [1] label -
+  ReadRows: number [2] label -
+== \text{\#}\tag{2}
+  row 1 text [U+000D#U+000D#(2)] functions: 3 [U+000D#U+000D], 20 [#(], 21 [2], 20 [)]
+  ReadRows: number [2] label -
+== \#\#\tag{3}
+  row 1 text [U+000D#U+000DU+000D#U+000D#(3)] functions: 3 [U+000D#U+000D], 3 [U+000D#U+000D], 20 [#(], 21 [3], 20 [)]
+  ReadRows: number [3] label -
+== \frac{a\#b}{2}\tag{4}
+  row 1 text [U+000DU+D835U+DC4E#U+D835U+DC4FU+000D2U+000D#(4)] functions: 7 [U+000DU+D835U+DC4E#U+D835U+DC4FU+000D2U+000D], 20 [#(], 21 [4], 20 [)]
+  ReadRows: number [4] label -

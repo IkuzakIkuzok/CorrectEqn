@@ -1,0 +1,5 @@
+tools/word-checks/Test-LabelAddition.ps1 -Case TagText with label-addition-change.diff applied, on the prototype
+(prototype.diff, Release with test automation, hidden Word), 2026-12-28: "== 1 cases, 0 failed".
+So x\#y\tag{1} is listed with the number 1; AddLabel puts the bookmark around 1, \eqref gives "see (1) here", and the
+editor reads the equation as x\#y\tag{1}\label{eq:a}. The legacy row x#y#(1) (main's plain # run, as Word merges it)
+is not listed.

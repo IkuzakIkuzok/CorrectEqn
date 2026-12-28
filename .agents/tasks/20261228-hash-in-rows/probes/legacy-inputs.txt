@@ -1,0 +1,15 @@
+x\#y\tag{1}
+\begin{equation}x\#y\end{equation}
+\begin{gathered}x\#y\end{gathered}
+\begin{aligned}a\#b&=c\end{aligned}
+\begin{aligned}\#\#&=c\end{aligned}
+\begin{aligned}\text{\#}&=c\end{aligned}
+\begin{gathered}\text{\#}\end{gathered}
+\text{\#}\tag{1}
+\begin{aligned}\text{a\#b}&=c\end{aligned}
+a\#b
+\frac{a\#b}{2}\tag{1}
+\begin{cases}a\#b&c\end{cases}
+\xrightarrow[x]{a\#b}
+\begin{aligned}\&\#&=c\end{aligned}
+\begin{aligned}\text{\&}&=c\end{aligned}
