@@ -10,10 +10,12 @@
 
 Issue #53: the converter, and since task 20261228-macro-text-comment (issue #45) macro expansion too, read `%` in a
 text argument (`\text{a%b}`, `\label{…}`, the text of `\tag{…}`) as a character. The LaTeX editor's own scanners read
-it as the start of a comment, so after `\text{%}` the rest of the line is coloured as a comment, has no bracket pairs,
-completion, `\end` completion or indent between environment tags, cannot be found or replaced in structure mode, and
-gets no command correction. Structure find also measures item extents with the same rule, so a replacement that
-holds `\text{%}` in a script is skipped (`x^a`, `a` → `\text{%}`; found while writing this spec).
+it as the start of a comment, so after `\text{%}` the rest of the line is coloured as a comment and has no bracket
+pairs, completion, `\end` completion or indent between environment tags; a structure-mode pattern that holds such a
+`%` is never found; and an environment name after it gets no correction (command names are corrected at the places
+the converter reports, so `\text{%}\alhpa` is already corrected on main). Structure find also measures item extents
+with the same rule, so a replacement that holds `\text{%}` in a script is skipped (`x^a`, `a` → `\text{%}`; found
+while writing this spec).
 
 Success: every editor scanner decides what is a comment by one rule, the rule macro expansion uses.
 
@@ -26,7 +28,8 @@ Limitations of earlier specs this task resolves:
 ## 2. Requirements
 
 - R1: One rule in `CorrectEqn.Core/Latex/LatexLexer.cs` decides which `%` characters of a text start a comment
-  (3.2). Macro expansion (`LatexMacros`) and every scanner of 3.3 use it, and none of them keeps its own `%` test.
+  (3.2). Macro expansion (`LatexMacros`) and every scanner of 3.3 use it, and none of them keeps its own test of
+  whether a `%` starts a comment.
 - R2: In the scanners of 3.3, a `%` that does not start a comment by R1 is an ordinary character (3.3 says what that
   means for each scanner). A `%` that starts a comment behaves as on main.
 - R3: Structure find measures item extents (`StructureReader`) with R1 on the expanded text (3.3).
@@ -55,8 +58,9 @@ arguments", items 1 and 2, with its "Only the input text" rules, which expansion
 
 1. The braced argument directly after `\text`, `\textrm`, `\mbox`, `\textbf`, `\textit` or `\label` (whitespace and
    comments between the command and `{` skipped as `LatexLexer.SkipTrivia` does). It ends at its matching `}` by the
-   rule of `RawGroup` (`LatexLexer.RawGroupEnd`: a backslash and the next character are a pair, braces nest). Everything
-   in it is text, including a `\tag` or `$`.
+   rule of `RawGroup` (`LatexLexer.RawGroupEnd`: a backslash and the next character are a pair, braces nest). For this
+   rule everything in it is text, including a `\tag` or `$` (no `%` in it starts a comment; the scanners still see its
+   commands and brackets, section 5).
 2. The braced argument of `\tag` / `\tag*` (`LatexLexer.TagArgumentStart`), outside its math parts
    (`LatexLexer.TagTextEnd`): a `$` that is not part of a backslash pair starts a math part at any brace depth; the
    math part ends at the next `$` at the same brace depth, or where `LatexLexer.EndsTagMath` ends it. Inside a math
@@ -109,7 +113,8 @@ macros are read by the parser as text commands (R3).
   - `LatexHighlight.Scan`: a `%` gives a `Comment` span only when it starts a comment; another `%` is in no span.
   - `BracketMatch` (`Scan`, `DelimiterEnd`): only a `%` that starts a comment skips to the line end, both in the scan
     and when skipping trivia after `\left` / `\right` / `\middle`; another `%` is an ordinary character.
-  - `BraceCompletion.NeedsEnd`: `\begin` / `\end` are counted outside comments by the rule.
+  - `BraceCompletion.NeedsEnd`: `\begin` / `\end` are counted outside comments by the rule, applied to the text
+    `NeedsEnd` scans (the text with the typed `}` in place, as on main).
   - `EditorIndent.BetweenEnvironmentTags`: the `\begin` on the caret's line is refused only when it is in a comment by
     the rule. A position `p` is in a comment when a `%` that starts a comment lies before `p` on the same line (after
     the last line feed before `p`).
@@ -181,8 +186,11 @@ All cases are automated tests in `CorrectEqn.Core.Tests`, in the existing test f
 `LatexFindOptions(Structure, matchCase: true, coversWholeParagraphs: false, macros)`; correction uses
 `EquationSource.Read(text, () => false, macros).Correction`. Macros are `LatexMacros.Empty` unless the row says R,
 which is `LatexMacros.Parse(@"\renewcommand{\text}[1]{(#1)}")`. Every expected value comes from
-`probes/result-prototype.txt`; a row marked "(main)" has the same result on main and guards behaviour that must not
-change.
+`probes/result-prototype.txt`, except the selection lengths of A12, A14 and A15 and the name `alpha` of A16, which that
+file does not print (read from the same prototype build: every selection length is 0, and A16's only name is `alpha`).
+A31–A36 were added by the spec review; their inputs are in `probes/cases.tsv` under the same IDs. A "(main: …)" value
+comes from `probes/result-main.txt`. A row marked "(main)" has the same result on main
+and guards behaviour that must not change.
 
 | ID | Condition / input | Expected result | Requirement | Verification |
 |----|-------------------|-----------------|-------------|--------------|
@@ -215,7 +223,13 @@ change.
 | A27 | R, correction, `\begin{matrx}a\end{matrx}\text{%\end{matrx}` LF `}` (main) | original `matrx`, replacement `matrix`, positions exactly 7, 19, text `\begin{matrix}a\end{matrix}\text{%\end{matrx}` LF `}` | R4 | Automated |
 | A28 | R, `LatexFind.ReplaceAll`, text `x^a`, find `a`, replacement `{\text{%}` LF `}}` (main) | failure `None`; replaced 1, skipped 0; edit (2,1), edit text `{\text{%}` LF `}}` | R4 | Automated |
 | A29 | The whole `CorrectEqn.Core.Tests` suite, including `MacroTextCommentTests` (expansion) | all pass; no existing expectation changed | R1, R5 | Automated |
-| A30 | `tools/compare/Compare-ConversionOutputs.ps1 -Readers`, baseline main, candidate this branch | no differing case; exit code 0 (prototype: 5101 inputs, 45909 cases, 0 differ; the inputs of this table without LF added through `-InputList`: 5125 inputs, 46125 cases, 0 differ; the readers search only `x`, which no case here changes) | R5 | Automated (Claude) |
+| A30 | `tools/compare/Compare-ConversionOutputs.ps1 -Readers`, baseline main, candidate this branch | no differing case; exit code 0 (prototype: 5101 inputs, 45909 cases, 0 differ; the inputs of A1–A28 without LF added through `-InputList`: 5125 inputs, 46125 cases, 0 differ; the readers search only `x`, which no case here changes) | R5 | Automated (Claude) |
+| A31 | `LatexHighlight.Scan`, `\tag{a%b}x` | exactly `Command 0+4` (main: `Command 0+4`, `Comment 6+4`) | R2, 3.2 item 2 | Automated |
+| A32 | `LatexHighlight.Scan`, `\tag*{a%b}x` | exactly `Command 0+4` (main: `Command 0+4`, `Comment 7+4`) | R2, 3.2 item 2 | Automated |
+| A33 | `LatexHighlight.Scan`, `\label{a%b}x` | exactly `Command 0+6` (main: `Command 0+6`, `Comment 8+4`) | R2, 3.2 item 1 | Automated |
+| A34 | `LatexHighlight.Scan`, `\tag{a$b$%c}x` (text after a math part) | exactly `Command 0+4`, `Syntax 6+1`, `Syntax 8+1` (main: also `Comment 9+4`) | R2, 3.2 item 2 | Automated |
+| A35 | `LatexHighlight.Scan`, `\tag{$\text{%}$}x` (a text command in a math part) | exactly `Command 0+4`, `Syntax 5+1`, `Command 6+5`, `Syntax 14+1` (main: `Command 0+4`, `Syntax 5+1`, `Command 6+5`, `Comment 12+5`) | R2, 3.2 item 2 | Automated |
+| A36 | `BracketMatch.Find`, `\text{\left%` LF `(x|)}` (trivia after `\left`, `DelimiterEnd`) | open 13 length 1, close 15 length 1 (main: null) | R2 | Automated |
 
 ## 8. Validation
 
@@ -238,5 +252,17 @@ unchanged, and the editor's text box and window scripts cover the add-in's use o
 
 ## 9. Open questions
 
-- None. Decided with the human on 2026-12-29: the scanners of display aids apply the rule without macros, structure
+- Decided with the human on 2026-12-29: the scanners of display aids apply the rule without macros, structure
   find and correction with the session's macros (R4, option A).
+- Q1 (added by the spec review): a line broken by a CR alone. `LatexHighlight` ends a comment at CR or LF
+  (20261222-syntax-highlight 3.2: "line end" means `\n` or `\r`; test L6 `"%a\rb^"`), but the rule's comments run to
+  the next LF (`CommentEnd`), so a `%` after a lone CR inside such a comment is not a comment start. With the
+  prototype, `LatexHighlight.Scan("%a\r%b")` gives `Comment 0+2` only; main gives `Comment 0+2, Comment 3+2`
+  (CRLF is unaffected: `"%a\r\n%b"` gives both spans in both builds). This contradicts R5 ("every scanner's behaviour
+  on text with no `%` in a text argument" unchanged). The add-in passes the text box's `Text`, which uses LF line
+  breaks (`LatexTextBox` turns `\n` into CRLF only when copying), so the editor itself is not affected. Options:
+  A: accept the change for lone-CR text and state it as an exception in R5 (and add an acceptance row for
+  `"%a\r%b"` with the new result); B: `LatexHighlight` keeps main's behaviour for lone CRs (for example, the rule
+  is told that CR also ends a comment when the highlighter asks), with an acceptance row `"%a\r%b"` →
+  `Comment 0+2, Comment 3+2`; C: every scanner's rule ends comments at CR too (changes `BracketMatch` and the others
+  for lone-CR text, and differs from `CommentEnd`, which the converter uses).
