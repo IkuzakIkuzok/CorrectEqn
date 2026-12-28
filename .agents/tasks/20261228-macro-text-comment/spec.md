@@ -162,7 +162,7 @@ Examples (prototype `probes/prototype.diff.txt`; `probes/compare.ps1` on `probes
 
 - The editor's own scanners, which read `%` in a text argument as a comment: syntax colours (`LatexHighlight`), bracket
   matching (`BracketMatch`), brace completion, indent, completion, the scans of structure find in `LatexStructure`
-  (`HasComment`, `IsGroup`), command suggestions (`EquationCorrection`). They are left for a new issue (section 9, Q1).
+  (`HasComment`, `IsGroup`), command suggestions (`EquationCorrection`). They are left for issue #53 (section 9, Q1).
   Because of `HasComment`, structure find finds no pattern that holds a `%` (`\text{%}` in `\text{%}x` has no match on
   main, without macros); this stays. (Structure find reads the text itself through `Expand`, which this task changes:
   R8.)
@@ -274,6 +274,6 @@ and the Word side are unchanged.
 
 -
 
-Decided with the human on 2026-12-29 (all option A): Q1, the editor's scanners are left for a new issue (section 5);
+Decided with the human on 2026-12-29 (all option A): Q1, the editor's scanners are left for issue #53 (section 5);
 Q2, a text command the macro file defines is a macro call (R7); Q3, structure find follows the expansion (R8); Q4, text
 arguments in every mode (3.2).
