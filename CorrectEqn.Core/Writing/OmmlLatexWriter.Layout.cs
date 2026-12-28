@@ -17,9 +17,9 @@ public static partial class OmmlLatexWriter
     private static bool IsRelationPart(XElement node) => node.Name == M + "box" && Size(node) is null
         || IsArrow(node) || node.Name == M + "limLow" && node.Element(M + "e")?.Elements().Any(IsArrow) == true;
 
-    // Factorials and triangles have their own boxes, independent of relation correction.
+    // Factorials, triangles and literal ampersands have their own boxes, independent of relation correction.
     private static bool Independent(XElement node) =>
-        node.Name == M + "box" && node.Descendants(M + "r").FirstOrDefault()?.Value is "!" or "△";
+        node.Name == M + "box" && node.Descendants(M + "r").FirstOrDefault()?.Value is "!" or "△" or "&";
 
     private static bool SameRelation(XElement first, XElement next) =>
         IsRelationPart(next) && !Independent(first) && !Independent(next)

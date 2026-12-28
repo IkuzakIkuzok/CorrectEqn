@@ -114,6 +114,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             }
         }
         var result = Numbered(row) ? [EquationArray([row])] : row.Content;
+        BoxLiteralAmpersands(result);
         FinishLabels(result);
         return result;
     }
@@ -512,9 +513,25 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         return Run(token switch { "-" => "\u2212", "*" => "\u2217", "'" => "\u2032", "~" => "\u00a0", _ => token });
     }
 
+    // Unlike annotations, a temporary attribute survives copies of an arrow's lower label.
+    private static readonly XName LiteralAmpersand = "literalAmpersand";
+
+    private static void BoxLiteralAmpersands(List<XElement> result)
+    {
+        // Word treats & as an alignment point only in a run directly in an equation array row.
+        foreach (var mark in result.DescendantsAndSelf(M + "r").Attributes(LiteralAmpersand).ToList())
+        {
+            var run = mark.Parent!;
+            mark.Remove();
+            if (run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr")
+                run.ReplaceWith(E("box", E("e", new XElement(run))));
+        }
+    }
+
     private static XElement Symbol(string command, string character)
     {
         var run = Run(character);
+        if (command == "&") run.Add(new XAttribute(LiteralAmpersand, true));
         if (LatexSymbols.UppercaseGreek.Contains(command) || command is "tcohm" or "tcmu") Properties(run).Add(Val("sty", "p"));
         return run;
     }
