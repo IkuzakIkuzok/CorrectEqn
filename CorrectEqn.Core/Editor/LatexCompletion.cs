@@ -39,8 +39,7 @@ public static class LatexCompletion
         var environment = start >= begin.Length && string.CompareOrdinal(text, start - begin.Length, begin, 0, begin.Length) == 0;
         if (!environment && (start == selectionStart || start == 0 || text[start - 1] != '\\')) return null;
         if (IsEscaped(text, start - (environment ? begin.Length : 1))) return null;
-        for (var i = start - 1; i >= 0 && text[i] != '\n'; i--)
-            if (text[i] == '%' && !IsEscaped(text, i)) return null;
+        if (LatexLexer.InComment(text, start)) return null;
 
         var prefix = text.Substring(start, selectionStart - start);
         var names = new List<string>();

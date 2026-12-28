@@ -52,10 +52,11 @@ public static class BracketMatch
     private static List<Element> Scan(string text)
     {
         var elements = new List<Element>();
+        var comments = LatexLexer.CommentStarts(text);
         var i = 0;
         while (i < text.Length)
         {
-            if (text[i] == '%')
+            if (comments.Contains(i))
             {
                 i = LatexLexer.CommentEnd(text, i, text.Length);
                 continue;
@@ -67,7 +68,7 @@ public static class BracketMatch
                 var name = text.Substring(start + 1, i - start - 1);
                 if (name is "left" or "right" or "middle")
                 {
-                    var end = DelimiterEnd(text, i);
+                    var end = DelimiterEnd(text, i, comments);
                     if (end < 0) continue;
                     if (name != "middle") elements.Add(new Element(start, end, Kind.LeftRight, name == "left"));
                     i = end;
@@ -89,9 +90,9 @@ public static class BracketMatch
     }
 
     // As in LatexParser.ReadDelimiter, but leave an invalid delimiter for the scanner.
-    private static int DelimiterEnd(string text, int start)
+    private static int DelimiterEnd(string text, int start, HashSet<int> comments)
     {
-        var at = LatexLexer.SkipTrivia(text, start, text.Length);
+        var at = LatexLexer.SkipTrivia(text, start, text.Length, comments);
         if (at == text.Length) return -1;
         if (text[at] == '.' || LatexSymbols.SimpleDelimiters.Contains(text[at])) return at + 1;
         if (text[at] != '\\') return -1;

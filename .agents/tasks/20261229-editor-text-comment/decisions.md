@@ -1,0 +1,4 @@
+- [Codex] Used a per-scan `HashSet<int>` of comment starts (efficient position checks and reuse across scanner operations).
+- [Codex] Passed macro definitions through an internal `LatexMacros.Defines` method (preserves encapsulation).
+- [Codex] Normalized CR to LF during highlighting's comment scan only (preserves character offsets and existing CR behavior).
+- [Codex] Consolidated acceptance tests in one new file (keeps cross-scanner coverage together).

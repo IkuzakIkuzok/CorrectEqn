@@ -51,13 +51,14 @@ internal sealed class StructureSequence
     }
 }
 
-internal sealed class LatexStructure(StructureSequence body, MathMode mode)
+internal sealed class LatexStructure(StructureSequence body, MathMode mode, LatexMacros macros)
 {
     private StructureSequence Body { get; } = body;
     private MathMode Mode { get; } = mode;
 
     internal IReadOnlyList<TextSpan> Matches(string text, StructureSequence pattern)
     {
+        var comments = LatexLexer.CommentStarts(text, macros);
         var candidates = new List<TextSpan>();
         foreach (var sequence in this.Body.Descendants())
         {
@@ -67,7 +68,7 @@ internal sealed class LatexStructure(StructureSequence body, MathMode mode)
                 if (!sequence.MatchesAt(i, pattern)) continue;
                 var start = items[i].Start;
                 var end = items[i + pattern.Items.Count - 1].End;
-                if (!HasComment(text, start, end)) candidates.Add(new TextSpan(start, end - start));
+                if (!HasComment(comments, start, end)) candidates.Add(new TextSpan(start, end - start));
             }
         }
 
@@ -82,13 +83,11 @@ internal sealed class LatexStructure(StructureSequence body, MathMode mode)
         return matches.AsReadOnly();
     }
 
-    private static bool HasComment(string text, int start, int end)
+    private static bool HasComment(HashSet<int> comments, int start, int end)
     {
+        if (comments.Count == 0) return false;
         for (var i = start; i < end; i++)
-        {
-            if (text[i] == '%') return true;
-            if (text[i] == '\\') i = LatexLexer.ControlSequenceEnd(text, i, end) - 1;
-        }
+            if (comments.Contains(i)) return true;
         return false;
     }
 
@@ -138,19 +137,20 @@ internal sealed class LatexStructure(StructureSequence body, MathMode mode)
         if (value.Length == 0) return false;
         if (value[0] == '\\') return value.Length > 1 && LatexLexer.ControlSequenceEnd(value, 0, value.Length) == value.Length;
         return char.IsSurrogatePair(value, 0) ? value.Length == 2
-            : value.Length == 1 && value[0] is not ('{' or '}' or '%') && !char.IsWhiteSpace(value[0]);
+            : value.Length == 1 && value[0] is not ('{' or '}') && !LatexLexer.StartsComment(value[0], 0) && !char.IsWhiteSpace(value[0]);
     }
 
-    private static bool IsGroup(string value)
+    private bool IsGroup(string value)
     {
         if (value.Length < 2 || value[0] != '{') return false;
+        var comments = LatexLexer.CommentStarts(value, macros);
         var depth = 1;
         for (var i = 1; i < value.Length; i++)
         {
             switch (value[i])
             {
                 case '\\': i = LatexLexer.ControlSequenceEnd(value, i, value.Length) - 1; break;
-                case '%': i = LatexLexer.CommentEnd(value, i, value.Length); break;
+                case '%' when comments.Contains(i): i = LatexLexer.CommentEnd(value, i, value.Length); break;
                 case '{': depth++; break;
                 case '}': if (--depth == 0) return i == value.Length - 1; break;
             }

@@ -25,6 +25,7 @@ public static class LatexHighlight
     public static IReadOnlyList<HighlightSpan> Scan(string text)
     {
         ArgumentNullException.ThrowIfNull(text);
+        var comments = LatexLexer.CommentStarts(text, endAtCr: true);
         var spans = new List<HighlightSpan>();
         var i = 0;
         while (i < text.Length)
@@ -32,7 +33,7 @@ public static class LatexHighlight
             var start = i;
             switch (text[i++])
             {
-                case '%':
+                case '%' when comments.Contains(start):
                     while (i < text.Length && text[i] is not ('\r' or '\n')) i++;
                     spans.Add(new HighlightSpan(start, i - start, HighlightKind.Comment));
                     break;

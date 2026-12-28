@@ -25,7 +25,7 @@ internal static class StructureReader
         try
         {
             var body = Record(input, offset, options.Macros, reading.Kind == EquationReadingKind.Approximable);
-            return new LatexStructure(body!, input.Mode);
+            return new LatexStructure(body!, input.Mode, options.Macros);
         }
         catch (LatexConversionException error)
         {
@@ -100,6 +100,7 @@ internal static class StructureReader
 
     private sealed class Builder(string source, int offset, LatexMacros macros, string expanded, int[] positions)
     {
+        private readonly HashSet<int> comments = LatexLexer.CommentStarts(expanded);
         private readonly List<(LatexMacros.Call Call, int Start, int End)> regions = [];
         private readonly Dictionary<int, int> callEnds = [];
 
@@ -113,7 +114,7 @@ internal static class StructureReader
                 while (p < expanded.Length && positions[p] < call.Start) p++;
                 var start = p;
                 while (p < expanded.Length && positions[p] == call.Start) p++;
-                start = LatexLexer.SkipTrivia(expanded, start, p);
+                start = SkipTrivia(start, p);
                 this.regions.Add((call, start, LastTokenEnd(start, p)));
             }
             var sequence = Sequence(root.Children, root.Start, root.End);
@@ -126,6 +127,8 @@ internal static class StructureReader
             }
             return sequence;
         }
+
+        private int SkipTrivia(int start, int end) => LatexLexer.SkipTrivia(expanded, start, end, this.comments);
 
         private int LastTokenEnd(int start, int end) => FixedTokens(start, end, null);
 
@@ -156,7 +159,7 @@ internal static class StructureReader
                 else if (expanded[node.Start] == '\'')
                 {
                     // The converter can combine two primes into one glyph.
-                    for (var p = node.Start; p < node.End; p = LatexLexer.SkipTrivia(expanded, p + 1, node.End))
+                    for (var p = node.Start; p < node.End; p = SkipTrivia(p + 1, node.End))
                         items.Add((p, p + 1, new StructureItem(offset + positions[p], MapEnd(p + 1), "'")));
                 }
                 else
@@ -228,7 +231,7 @@ internal static class StructureReader
         private int FixedTokens(int start, int end, StringBuilder? syntax)
         {
             var last = start;
-            for (var i = LatexLexer.SkipTrivia(expanded, start, end); i < end; i = LatexLexer.SkipTrivia(expanded, last, end))
+            for (var i = SkipTrivia(start, end); i < end; i = SkipTrivia(last, end))
             {
                 last = TokenEnd(i, end);
                 syntax?.Append(expanded, i, last - i).Append('\0');

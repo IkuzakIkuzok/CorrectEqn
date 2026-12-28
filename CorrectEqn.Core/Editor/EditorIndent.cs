@@ -1,3 +1,4 @@
+using CorrectEqn.Core.Latex;
 using System;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -97,10 +98,7 @@ public static class EditorIndent
         var before = text.Substring(lineStart, selectionStart - lineStart);
         var begin = BeginWithArguments.Match(before);
         if (!begin.Success || IsEscaped(before, begin.Index)) return false;
-        for (var i = 0; i < begin.Index; i++)
-        {
-            if (before[i] == '%' && !IsEscaped(before, i)) return false;
-        }
+        if (LatexLexer.InComment(text, lineStart + begin.Index)) return false;
         var name = begin.Groups[1].Value + "}";
         return string.CompareOrdinal(text, selectionEnd + endPrefix.Length, name, 0, name.Length) == 0;
     }
