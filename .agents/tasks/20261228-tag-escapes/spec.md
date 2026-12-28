@@ -402,6 +402,8 @@ save, reopen and read back as above; `\tag{1}` and an automatic `(1)` look the s
 - Repairing numbers already in documents (R6 documents the rewrite).
 - Refactoring the parser, the boxing pass or the writer beyond what 3.2 needs.
 
+**Later note (2026-12-29)**: In the item "Other text-mode commands in numbers (…); `%` as a comment there; issue #45", the part issue #45 names was resolved: macro expansion reads a `%` in the text of `\tag{…}` as a character, as the converter does, in task 20261228-macro-text-comment (issue #45). A `%` in a number stays a character; it is still not read as a comment.
+
 ## 6. Implementation freedom
 
 - How the number nodes, the boxing mark and the label-check position are kept (reusing `LiteralAmpersand` or another
