@@ -1,0 +1,6 @@
+main:
+%a<CR>%b => Comment 0+2, Comment 3+2
+%a<CR><LF>%b => Comment 0+2, Comment 4+2
+prototype (before option B):
+%a<CR>%b => Comment 0+2
+%a<CR><LF>%b => Comment 0+2, Comment 4+2

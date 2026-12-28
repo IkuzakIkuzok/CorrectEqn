@@ -1,6 +1,6 @@
 # Read `%` in text arguments as a character in the LaTeX editor
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20261229-editor-text-comment
 - Branch: agents/editor-text-comment
 
@@ -78,7 +78,9 @@ apply, and no `%` there starts a comment (item 1). Text arguments are exactly th
    every such command opens one.
 
 A comment runs from its `%` to the next line feed (`LatexLexer.CommentEnd`), as on main; `LatexHighlight` keeps
-ending its comment span before the next CR or LF, as on main.
+ending its comment span before the next CR or LF, as on main. For `LatexHighlight` only, a CR also ends a comment
+when the rule reads the text, so a `%` after a lone CR starts a comment as on main (`%a` CR `%b`: two comments; A40;
+20261222-syntax-highlight 3.2, test L6). Every other scanner and expansion end comments at LF only, as on main.
 
 **Which scanner uses macros (R4).** Without macros: `LatexHighlight.Scan`, `BracketMatch.Find`, `BraceCompletion.Apply`,
 `EditorIndent.Enter`, `LatexCompletion.Find` (they have no macros today, and the add-in is unchanged). With the macros
@@ -192,8 +194,8 @@ All cases are automated tests in `CorrectEqn.Core.Tests`, in the existing test f
 which is `LatexMacros.Parse(@"\renewcommand{\text}[1]{(#1)}")`. Every expected value comes from
 `probes/result-prototype.txt`, except the selection lengths of A12, A14 and A15 and the name `alpha` of A16, which that
 file does not print (read from the same prototype build: every selection length is 0, and A16's only name is `alpha`).
-A31–A36 were added by the spec review and A37–A39 after the human's review; their inputs are in
-`probes/cases.tsv` under the same IDs. A "(main: …)" value
+A31–A36 were added by the spec review and A37–A40 after the human's review. The inputs of A31–A39 are in
+`probes/cases.tsv` under the same IDs; A40 is `probes/cr.ps1`, with its results in `probes/result-cr.txt`. A "(main: …)" value
 comes from `probes/result-main.txt`. A row marked "(main)" has the same result on main
 and guards behaviour that must not change.
 
@@ -238,6 +240,7 @@ and guards behaviour that must not change.
 | A37 | `LatexHighlight.Scan`, `a\%b%c` (main) | exactly `Command 1+2`, `Comment 4+2` | 3.2 (control sequences) | Automated |
 | A38 | `LatexHighlight.Scan`, `a\\%c` (main) | exactly `Command 1+2`, `Comment 3+2` | 3.2 (control sequences) | Automated |
 | A39 | `BracketMatch.Find`, `\%(|)` (main) | open 2 length 1, close 3 length 1 | 3.2 (control sequences) | Automated |
+| A40 | `LatexHighlight.Scan`, `%a` CR `%b` (CR is `\r`; main) | exactly `Comment 0+2`, `Comment 3+2` | R5, 3.2 (comment end) | Automated |
 
 ## 8. Validation
 
@@ -262,15 +265,6 @@ unchanged, and the editor's text box and window scripts cover the add-in's use o
 
 - Decided with the human on 2026-12-29: the scanners of display aids apply the rule without macros, structure
   find and correction with the session's macros (R4, option A).
-- Q1 (added by the spec review): a line broken by a CR alone. `LatexHighlight` ends a comment at CR or LF
-  (20261222-syntax-highlight 3.2: "line end" means `\n` or `\r`; test L6 `"%a\rb^"`), but the rule's comments run to
-  the next LF (`CommentEnd`), so a `%` after a lone CR inside such a comment is not a comment start. With the
-  prototype, `LatexHighlight.Scan("%a\r%b")` gives `Comment 0+2` only; main gives `Comment 0+2, Comment 3+2`
-  (CRLF is unaffected: `"%a\r\n%b"` gives both spans in both builds). This contradicts R5 ("every scanner's behaviour
-  on text with no `%` in a text argument" unchanged). The add-in passes the text box's `Text`, which uses LF line
-  breaks (`LatexTextBox` turns `\n` into CRLF only when copying), so the editor itself is not affected. Options:
-  A: accept the change for lone-CR text and state it as an exception in R5 (and add an acceptance row for
-  `"%a\r%b"` with the new result); B: `LatexHighlight` keeps main's behaviour for lone CRs (for example, the rule
-  is told that CR also ends a comment when the highlighter asks), with an acceptance row `"%a\r%b"` →
-  `Comment 0+2, Comment 3+2`; C: every scanner's rule ends comments at CR too (changes `BracketMatch` and the others
-  for lone-CR text, and differs from `CommentEnd`, which the converter uses).
+- Q1 (added by the spec review), decided with the human on 2026-12-29 (option B): a line broken by a CR alone.
+  `LatexHighlight` keeps main's behaviour (a CR also ends a comment for it: 3.2, A40); the other scanners and
+  expansion end comments at LF only, as on main.
