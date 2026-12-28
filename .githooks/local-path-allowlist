@@ -23,4 +23,5 @@ x:\;
 # LaTeX: a row break (\\) followed by commands, read as a UNC path
 \\Ln\end
 \\Ln-1\notag
+\\cd\end
 # The same, JSON-escaped in a test log

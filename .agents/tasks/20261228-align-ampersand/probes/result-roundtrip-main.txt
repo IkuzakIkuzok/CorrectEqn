@@ -1,0 +1,82 @@
+﻿Inline	a\&b	a\&b	same
+Display	a\&b	a\&b	same
+Inline	\&	\&	same
+Display	\&	\&	same
+Inline	a\;\&\;b	a\;\&\;b	same
+Display	a\;\&\;b	a\;\&\;b	same
+Inline	\&:=b	\&:=b	same
+Display	\&:=b	\&:=b	same
+Inline	1:\&	1:\&	same
+Display	1:\&	1:\&	same
+Inline	\&=b	\&=b	same
+Display	\&=b	\&=b	same
+Inline	a\&=b	a\&=b	same
+Display	a\&=b	a\&=b	same
+Inline	\&^2	\&^{2}	same
+Display	\&^2	\&^{2}	same
+Inline	x_\&	x_{\&}	same
+Display	x_\&	x_{\&}	same
+Inline	\&\&	\&\&	same
+Display	\&\&	\&\&	same
+Inline	\&!	\&!	same
+Display	\&!	\&!	same
+Inline	\mathrm{a\&b}	\mathrm{a\&b}	same
+Display	\mathrm{a\&b}	\mathrm{a\&b}	same
+Inline	\color{red}\&	\color[HTML]{FF0000}\&	same
+Display	\color{red}\&	\color[HTML]{FF0000}\&	same
+Inline	\left(\&\right)	\left(\&\right)	same
+Display	\left(\&\right)	\left(\&\right)	same
+Inline	\frac{\&}{2}	\frac{\&}{2}	same
+Display	\frac{\&}{2}	\frac{\&}{2}	same
+Inline	\begin{aligned}a\&b&=c\\dd&=e\end{aligned}	\begin{aligned} /   a & b\&=c\\ /   dd &= e / \end{aligned}	same
+Display	\begin{aligned}a\&b&=c\\dd&=e\end{aligned}	\begin{align*} /   a & b\&=c\\ /   dd &= e / \end{align*}	same
+Inline	\begin{aligned}a&=b\&c\\dd&=\&\end{aligned}	\begin{aligned} /   a &= b\&c\\ /   dd &= \& / \end{aligned}	same
+Display	\begin{aligned}a&=b\&c\\dd&=\&\end{aligned}	\begin{align*} /   a &= b\&c\\ /   dd &= \& / \end{align*}	same
+Inline	\begin{aligned}a\;\&\;b&=c\end{aligned}	\begin{aligned}a\; & \;b\&=c\end{aligned}	same
+Display	\begin{aligned}a\;\&\;b&=c\end{aligned}	\begin{align*} /   a\; & \;b\&=c / \end{align*}	same
+Inline	\begin{gathered}a\&b\\c\end{gathered}	\begin{aligned} /   a & b\\ /   c / \end{aligned}	same
+Display	\begin{gathered}a\&b\\c\end{gathered}	\begin{align*} /   a & b\\ /   c / \end{align*}	same
+Inline	\begin{cases}a\&b&c\end{cases}	\begin{cases}a\&b & c\end{cases}	same
+Display	\begin{cases}a\&b&c\end{cases}	\begin{cases}a\&b & c\end{cases}	same
+Inline	\begin{aligned}\&&=c\end{aligned}	\begin{aligned}& \&=c\end{aligned}	same
+Display	\begin{aligned}\&&=c\end{aligned}	\begin{align*} /   & \&=c / \end{align*}	same
+Inline	\begin{aligned}a&\&=c\end{aligned}	\begin{aligned}a & \&=c\end{aligned}	same
+Display	\begin{aligned}a&\&=c\end{aligned}	\begin{align*} /   a & \&=c / \end{align*}	same
+Inline	\begin{aligned}{a\&b}&=c\end{aligned}	\begin{aligned}a & b\&=c\end{aligned}	same
+Display	\begin{aligned}{a\&b}&=c\end{aligned}	\begin{align*} /   a & b\&=c / \end{align*}	same
+Inline	\begin{aligned}\mathrm{a\&b}&=c\end{aligned}	\begin{aligned}\mathrm{a\&b} &= c\end{aligned}	same
+Display	\begin{aligned}\mathrm{a\&b}&=c\end{aligned}	\begin{align*} /   \mathrm{a\&b} &= c / \end{align*}	same
+Inline	\begin{aligned}\textcolor{red}{a\&b}&=c\end{aligned}	\begin{aligned}\color[HTML]{FF0000}a\&b &= c\end{aligned}	same
+Display	\begin{aligned}\textcolor{red}{a\&b}&=c\end{aligned}	\begin{align*} /   \color[HTML]{FF0000}a\&b &= c / \end{align*}	same
+Inline	\begin{aligned}\mathbf{\&}&=c\end{aligned}	\begin{aligned}\mathbf{\&} &= c\end{aligned}	same
+Display	\begin{aligned}\mathbf{\&}&=c\end{aligned}	\begin{align*} /   \mathbf{\&} &= c / \end{align*}	same
+Inline	\begin{aligned}\color{red}a\&b&=c\end{aligned}	\begin{aligned}\color[HTML]{FF0000}a\&b &= c\end{aligned}	same
+Display	\begin{aligned}\color{red}a\&b&=c\end{aligned}	\begin{align*} /   \color[HTML]{FF0000}a\&b &= c / \end{align*}	same
+Inline	\begin{aligned}\&:=b&=c\end{aligned}	\begin{aligned}&:= b\&=c\end{aligned}	same
+Display	\begin{aligned}\&:=b&=c\end{aligned}	\begin{align*} /   &:= b\&=c / \end{align*}	same
+Inline	\begin{aligned}\&\&&=c\end{aligned}	\begin{aligned}& \&\&=c\end{aligned}	same
+Display	\begin{aligned}\&\&&=c\end{aligned}	\begin{align*} /   & \&\&=c / \end{align*}	same
+Inline	\begin{aligned}\&^2&=c\end{aligned}	\begin{aligned}\&^{2} &= c\end{aligned}	same
+Display	\begin{aligned}\&^2&=c\end{aligned}	\begin{align*} /   \&^{2} &= c / \end{align*}	same
+Inline	\begin{aligned}\frac{a\&b}{2}&=c\end{aligned}	\begin{aligned}\frac{a\&b}{2} &= c\end{aligned}	same
+Display	\begin{aligned}\frac{a\&b}{2}&=c\end{aligned}	\begin{align*} /   \frac{a\&b}{2} &= c / \end{align*}	same
+Inline	\begin{aligned}{\scriptstyle a\&b}&=c\end{aligned}	\begin{aligned}\scriptstyle a\&b &= c\end{aligned}	same
+Display	\begin{aligned}{\scriptstyle a\&b}&=c\end{aligned}	\begin{align*} /   \scriptstyle a\&b &= c / \end{align*}	same
+Inline	\begin{aligned}\text{a&b}&=c\end{aligned}	\begin{aligned}\text{a&b} &= c\end{aligned}	same
+Display	\begin{aligned}\text{a&b}&=c\end{aligned}	\begin{align*} /   \text{a&b} &= c / \end{align*}	same
+Inline	\begin{align}a\&b&=c\label{x}\\d&=e\end{align}	ERROR LatexConversionException: MisplacedToken at 0: 
+Display	\begin{align}a\&b&=c\label{x}\\d&=e\end{align}	\begin{align} /   a & b\&=c\label{x}\\ /   d &= e / \end{align}	same
+Inline	\begin{split}a\&b&=c\\d&=e\end{split}	\begin{aligned} /   a & b\&=c\\ /   d &= e / \end{aligned}	same
+Display	\begin{split}a\&b&=c\\d&=e\end{split}	\begin{align*} /   a & b\&=c\\ /   d &= e / \end{align*}	same
+Inline	\begin{multline}a\&b\\c\end{multline}	ERROR LatexConversionException: UnsupportedEnvironment at 0: multline
+Display	\begin{multline}a\&b\\c\end{multline}	ERROR LatexConversionException: UnsupportedEnvironment at 0: multline
+Inline	a\&b\tag{1}	ERROR LatexConversionException: MisplacedToken at 4: 
+Display	a\&b\tag{1}	\begin{align*} /   a & b\tag{1} / \end{align*}	same
+Inline	\xrightarrow[x]{a\&b}	\xrightarrow[x]{a\&b}	same
+Display	\xrightarrow[x]{a\&b}	\xrightarrow[x]{a\&b}	same
+Inline	\xrightarrow[a\&b]{x}	\xrightarrow[a\&b]{x}	same
+Display	\xrightarrow[a\&b]{x}	\xrightarrow[a\&b]{x}	same
+Inline	\begin{aligned}a\xrightarrow[x]{\&}b&=c\end{aligned}	\begin{aligned}a\xrightarrow[x]{\&}b &= c\end{aligned}	same
+Display	\begin{aligned}a\xrightarrow[x]{\&}b&=c\end{aligned}	\begin{align*} /   a\xrightarrow[x]{\&}b &= c / \end{align*}	same
+Inline	\begin{aligned}\begin{aligned}a\&b&=c\end{aligned}&=d\end{aligned}	\begin{aligned}\begin{aligned}a & b\&=c\end{aligned} &= d\end{aligned}	same
+Display	\begin{aligned}\begin{aligned}a\&b&=c\end{aligned}&=d\end{aligned}	\begin{align*} /   \begin{aligned}a & b\&=c\end{aligned} &= d / \end{align*}	same

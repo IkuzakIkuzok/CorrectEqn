@@ -1,0 +1,12 @@
+10:51:58 start
+10:52:02 harness started
+10:52:03 conversion [$$a:b$$]
+10:52:04 saving
+10:52:04 reopening
+10:52:05 conversion [$a:b$]
+10:52:06 saving
+10:52:08 reopening
+10:52:08 conversion [$a\&b$]
+10:52:08 saving
+10:52:10 reopening
+10:52:11 stopped

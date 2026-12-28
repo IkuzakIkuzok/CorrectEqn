@@ -1,0 +1,25 @@
+diff --git a/CorrectEqn.Core/Latex/LatexSymbols.cs b/CorrectEqn.Core/Latex/LatexSymbols.cs
+index ca2ba8c..aba3e73 100644
+--- a/CorrectEqn.Core/Latex/LatexSymbols.cs
++++ b/CorrectEqn.Core/Latex/LatexSymbols.cs
+@@ -466,6 +466,7 @@ internal static class LatexSymbols
+         ["#"] = "#",
+         ["%"] = "%",
+         ["&"] = "&",
++        ["probeplainamp"] = "&", // PROBE ONLY: the plain run of main
+         ["_"] = "_",
+         ["$"] = "$",
+     };
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index e0f9ff1..b82dfe3 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -251,7 +251,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             var color = this.activeColor;
+             var itemStyle = this.style;
+             var nodes = Atom();
+-            if (AlwaysBoxed(token)) nodes = [E("box", E("e", nodes))];
++            if (AlwaysBoxed(token) || token == @"\&") nodes = [E("box", E("e", nodes))]; // PROBE ONLY: candidate A
+             var itemIndex = result.Count;
+             AppendSequence(result, nodes);
+             if (!IsNonAtom(token)) items.Add(new SequenceItem(token, result, nodes, itemIndex, itemStyle, color));

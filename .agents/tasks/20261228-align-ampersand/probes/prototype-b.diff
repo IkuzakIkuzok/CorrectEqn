@@ -1,0 +1,55 @@
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index e0f9ff1..b2cd503 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -114,6 +114,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             }
+         }
+         var result = Numbered(row) ? [EquationArray([row])] : row.Content;
++        BoxLiteralAmpersands(result);
+         FinishLabels(result);
+         return result;
+     }
+@@ -512,9 +513,26 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+         return Run(token switch { "-" => "\u2212", "*" => "\u2217", "'" => "\u2032", "~" => "\u00a0", _ => token });
+     }
+ 
++    // Marks the run of \& so that it can be boxed where Word would take it as an alignment point.
++    private sealed class LiteralAmpersand
++    {
++        internal static readonly LiteralAmpersand Instance = new();
++    }
++
++    // Word takes every & in a math run directly in an equation array row as an alignment point.
++    private static void BoxLiteralAmpersands(List<XElement> result)
++    {
++        foreach (var row in result.SelectMany(node => node.DescendantsAndSelf(M + "eqArr")).SelectMany(array => array.Elements(M + "e")).ToList())
++        {
++            foreach (var run in row.Elements(M + "r").Where(run => run.Annotation<LiteralAmpersand>() is not null).ToList())
++                run.ReplaceWith(E("box", E("e", new XElement(run))));
++        }
++    }
++
+     private static XElement Symbol(string command, string character)
+     {
+         var run = Run(character);
++        if (command == "&") run.AddAnnotation(LiteralAmpersand.Instance);
+         if (LatexSymbols.UppercaseGreek.Contains(command) || command is "tcohm" or "tcmu") Properties(run).Add(Val("sty", "p"));
+         return run;
+     }
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+index 39fcbaf..ea31d76 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+@@ -17,9 +17,9 @@ public static partial class OmmlLatexWriter
+     private static bool IsRelationPart(XElement node) => node.Name == M + "box" && Size(node) is null
+         || IsArrow(node) || node.Name == M + "limLow" && node.Element(M + "e")?.Elements().Any(IsArrow) == true;
+ 
+-    // Factorials and triangles have their own boxes, independent of relation correction.
++    // Factorials, triangles and ampersands have their own boxes, independent of relation correction.
+     private static bool Independent(XElement node) =>
+-        node.Name == M + "box" && node.Descendants(M + "r").FirstOrDefault()?.Value is "!" or "△";
++        node.Name == M + "box" && node.Descendants(M + "r").FirstOrDefault()?.Value is "!" or "△" or "&";
+ 
+     private static bool SameRelation(XElement first, XElement next) =>
+         IsRelationPart(next) && !Independent(first) && !Independent(next)

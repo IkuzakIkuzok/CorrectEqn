@@ -1,0 +1,12 @@
+Inline	a\&b	-> a\&b
+Display	a\&b	-> a\&b
+Inline	\&	-> \&
+Display	\&	-> \&
+Inline	x^{a\&b}	-> x^{a\&b}
+Display	x^{a\&b}	-> x^{a\&b}
+Inline	\frac{\&}{2}	-> \frac{\&}{2}
+Display	\frac{\&}{2}	-> \frac{\&}{2}
+Inline	\begin{cases}a\&b&c\end{cases}	-> \begin{cases}a\&b & c\end{cases}
+Display	\begin{cases}a\&b&c\end{cases}	-> \begin{cases}a\&b & c\end{cases}
+Inline	a\;\&\;b	-> a\;\&\;b
+Display	a\;\&\;b	-> a\;\&\;b

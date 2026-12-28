@@ -1,0 +1,5 @@
+# Render samples for 20261228-align-ampersand (issue #37), main build: a plain & (main's \&) in a lone numbered row.
+T1	Display	a\&b\tag{1}
+T2	Display	\begin{equation}a\&b\tag{1}\end{equation}
+T3	Display	ab\tag{1}
+T4	Display	a\&b
