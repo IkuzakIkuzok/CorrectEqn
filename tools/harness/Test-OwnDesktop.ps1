@@ -10,6 +10,8 @@ $wordSleep = Join-Path $folder 'word-sleep.ps1'
 $wordFileSleep = Join-Path $folder 'word-file-sleep.ps1'
 $wordQuit = Join-Path $folder 'word-quit.ps1'
 $document = Join-Path $folder 'check.docx'
+# Word's owner file, left behind when O4 ends the fixture's Word.
+$owner = Join-Path $folder '~$check.docx'
 $none = '[desktop] No Word is left on a check desktop.'
 $failed = 0
 
@@ -390,7 +392,7 @@ try {
     Test-Case 'O13' { Test-Marker $PID "$PID $($start.AddHours(-1).ToString('o'))" 'Removed' }
 }
 finally {
-    foreach ($file in @($exit3, $ran, $sleep, $wordSleep, $wordFileSleep, $wordQuit, $document)) {
+    foreach ($file in @($exit3, $ran, $sleep, $wordSleep, $wordFileSleep, $wordQuit, $document, $owner)) {
         [IO.File]::Delete($file)
     }
     [IO.Directory]::Delete($folder)
