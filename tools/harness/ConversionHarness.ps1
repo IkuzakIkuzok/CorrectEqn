@@ -6,7 +6,7 @@ Runs the add-in's real conversion code against documents in a separate, hidden W
 Dot-source this file, then call Start-ConversionHarness, Invoke-Conversion and Stop-ConversionHarness.
 Build with -p:EnableTestAutomation=true. The harness loads the add-in in PowerShell for reflection and
 checks that Word loaded the same build. Conversions and pastes run inside Word through the automation entry.
-A watcher reads and answers message boxes in both processes (OK, or No unless AnswerYesNext was called).
+The watcher collects recorded messages and answers real dialogs in both processes (OK, or No unless AnswerYesNext was called).
 Word must not be running: the harness starts its own instance and quits it.
 
 .EXAMPLE
@@ -23,6 +23,9 @@ if (-not ('CorrectEqnHarness.DialogWatcher' -as [type])) {
     Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
@@ -43,10 +46,31 @@ namespace CorrectEqnHarness
         [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
         [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
 
-        private static readonly List<string> messages = new List<string>();
-        private static readonly List<string> defaults = new List<string>();
+        private sealed class Record
+        {
+            public long Ticks;
+            public int Source;
+            public string Line;
+            public string Button;
+
+            public static Record Parse(string value, int source)
+            {
+                var parts = (value ?? "").Split(new[] { '\t' }, 3);
+                long ticks;
+                if (parts.Length != 3 || parts[0].Any(c => c < '0' || c > '9')
+                    || !long.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out ticks)
+                    || (parts[1] != "" && parts[1] != "Yes" && parts[1] != "No" && parts[1] != "Unknown"))
+                    throw new FormatException("Invalid message record: " + value);
+                return new Record { Ticks = ticks, Source = source, Line = parts[2], Button = parts[1] };
+            }
+        }
+
+        private static readonly List<Record> messages = new List<Record>();
+        private static readonly List<Record> defaults = new List<Record>();
+        private static readonly List<Func<string[]>> sources = new List<Func<string[]>>();
         private static readonly Dictionary<IntPtr, bool> answers = new Dictionary<IntPtr, bool>();
-        private static int yesNext;
+        private static readonly string eventName = @"Local\CorrectEqnHarness-" + Guid.NewGuid().ToString("N");
+        private static readonly EventWaitHandle yesNext = new EventWaitHandle(false, EventResetMode.AutoReset, eventName);
         private static Thread thread;
         private static volatile bool running;
         private static long sweeps;
@@ -59,13 +83,53 @@ namespace CorrectEqnHarness
             thread.Start();
         }
 
-        public static void Stop() { running = false; }
-
-        public static void AnswerYesNext() { Interlocked.Exchange(ref yesNext, 1); }
-
-        public static string[] TakeDefaults()
+        public static void Stop()
         {
-            lock (messages) { var result = defaults.ToArray(); defaults.Clear(); return result; }
+            running = false;
+            lock (sources) sources.Clear();
+        }
+
+        public static string AnswerEventName { get { return eventName; } }
+
+        public static void AnswerYesNext() { yesNext.Set(); }
+
+        public static void AddRecorder(Func<string[]> take)
+        {
+            lock (sources) sources.Add(take);
+        }
+
+        private static void Add(Record record)
+        {
+            lock (messages)
+            {
+                messages.Add(record);
+                if (!String.IsNullOrEmpty(record.Button)) defaults.Add(record);
+            }
+        }
+
+        public static string[] Take() { return Drain(messages, r => r.Line); }
+        public static string[] TakeDefaults() { return Drain(defaults, r => r.Button); }
+
+        private static string[] Drain(List<Record> pending, Func<Record, string> select)
+        {
+            // Leave the watcher free to answer dialogs while calling into Word. Commit each
+            // record to both lists immediately, but clear neither if a later source fails.
+            lock (sources)
+            {
+                for (var i = 0; i < sources.Count; i++)
+                {
+                    var batch = sources[i]();
+                    if (batch == null) continue;
+                    foreach (var value in batch) Add(Record.Parse(value, i + 1));
+                }
+                lock (messages)
+                {
+                    // Stable sort, with source zero reserved for real dialogs.
+                    var result = pending.OrderBy(r => r.Ticks).ThenBy(r => r.Source).Select(select).ToArray();
+                    pending.Clear();
+                    return result;
+                }
+            }
         }
 
         private static string DefaultButton(IntPtr hwnd)
@@ -94,11 +158,6 @@ namespace CorrectEqnHarness
             return false;
         }
 
-        public static string[] Take()
-        {
-            lock (messages) { var result = messages.ToArray(); messages.Clear(); return result; }
-        }
-
         private static void Loop(uint wordPid)
         {
             var self = (uint)System.Diagnostics.Process.GetCurrentProcess().Id;
@@ -121,15 +180,17 @@ namespace CorrectEqnHarness
                     bool yes;
                     if (!answers.TryGetValue(hwnd, out yes))
                     {
-                        yes = no != IntPtr.Zero && Interlocked.Exchange(ref yesNext, 0) != 0;
+                        var ticks = Stopwatch.GetTimestamp();
+                        yes = no != IntPtr.Zero && yesNext.WaitOne(0);
                         answers.Add(hwnd, yes);
                         var answer = no == IntPtr.Zero ? "" : yes ? " [answered Yes]" : " [answered No]";
                         var button = no == IntPtr.Zero ? null : DefaultButton(hwnd);
-                        lock (messages)
+                        Add(new Record
                         {
-                            if (button != null) defaults.Add(button);
-                            messages.Add(title + ": " + text.ToString().Replace("\r", "").Replace("\n", " / ") + answer);
-                        }
+                            Ticks = ticks,
+                            Button = button,
+                            Line = title + ": " + text.ToString().Replace("\r", "").Replace("\n", " / ") + answer
+                        });
                     }
                     // Repeat the same BM_CLICK if the dialog is still open on the next sweep.
                     if (no != IntPtr.Zero) PostMessage(yes ? GetDlgItem(hwnd, 6) : no, 0x00F5, IntPtr.Zero, IntPtr.Zero);
@@ -175,6 +236,14 @@ function Start-ConversionHarness {
         $wordInterop = [Microsoft.Office.Interop.Word.Document].Assembly.Location
         $script:HarnessSnapshotsPath = Join-Path $env:TEMP ('CorrectEqnHarness-' + [guid]::NewGuid().ToString('N') + '.dll')
         Add-Type -Path (Join-Path $PSScriptRoot 'HarnessSnapshots.cs') -ReferencedAssemblies $wordInterop -OutputAssembly $script:HarnessSnapshotsPath
+        $eventName = [CorrectEqnHarness.DialogWatcher]::AnswerEventName
+        $script:HarnessAutomation.RecordMessages($eventName)
+        $recorder = $addin.GetType('CorrectEqn.Diagnostics.MessageRecorder', $true)
+        $flags = [Reflection.BindingFlags]'NonPublic,Static'
+        $recorder.GetMethod('Start', $flags).Invoke($null, @($eventName))
+        $script:HarnessRecorder = $recorder
+        [CorrectEqnHarness.DialogWatcher]::AddRecorder($recorder.GetMethod('Take', $flags).CreateDelegate([Func[string[]]]))
+        [CorrectEqnHarness.DialogWatcher]::AddRecorder({ $script:HarnessAutomation.TakeMessages() })
         [CorrectEqnHarness.DialogWatcher]::Start($wordProcesses[0].Id)
     }
     catch {
@@ -226,6 +295,10 @@ function Close-HarnessDocument($document) {
 
 function Stop-ConversionHarness {
     [CorrectEqnHarness.DialogWatcher]::Stop()
+    if ($null -ne $script:HarnessRecorder) {
+        $script:HarnessRecorder.GetMethod('Stop', [Reflection.BindingFlags]'NonPublic,Static').Invoke($null, $null)
+        $script:HarnessRecorder = $null
+    }
     if ($null -ne $script:HarnessAutomation) {
         [void][Runtime.InteropServices.Marshal]::ReleaseComObject($script:HarnessAutomation)
         $script:HarnessAutomation = $null

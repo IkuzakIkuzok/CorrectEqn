@@ -19,6 +19,8 @@ public interface ITestAutomation
     void Convert();
     bool Paste(string text);
     object Run(string assemblyPath, string typeName, string methodName, object[] arguments);
+    void RecordMessages(string answerEventName);
+    string[] TakeMessages();
 }
 
 [ComVisible(true)]
@@ -47,6 +49,10 @@ public sealed class TestAutomation : StandardOleMarshalObject, ITestAutomation
     public void Convert() => LatexSelectionConverter.Convert(this.application);
 
     public bool Paste(string text) => LatexSelectionConverter.Paste(this.application, text);
+
+    public void RecordMessages(string answerEventName) => MessageRecorder.Start(answerEventName);
+
+    public string[] TakeMessages() => MessageRecorder.Take();
 
     public object Run(string assemblyPath, string typeName, string methodName, object[] arguments)
     {

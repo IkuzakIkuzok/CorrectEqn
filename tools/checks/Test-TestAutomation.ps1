@@ -45,6 +45,7 @@ public static class TestAutomationCheck
         {
             { "CorrectEqn.Diagnostics.TestAutomation", assembly.GetType("CorrectEqn.Diagnostics.TestAutomation") != null },
             { "CorrectEqn.Diagnostics.ITestAutomation", assembly.GetType("CorrectEqn.Diagnostics.ITestAutomation") != null },
+            { "CorrectEqn.Diagnostics.MessageRecorder", assembly.GetType("CorrectEqn.Diagnostics.MessageRecorder") != null },
             { "CorrectEqn.ThisAddIn.RequestComAddInAutomationService", Declares(assembly, "CorrectEqn.ThisAddIn", "RequestComAddInAutomationService") },
             { "CorrectEqn.UI.UiStrings.UseForTests", Declares(assembly, "CorrectEqn.UI.UiStrings", "UseForTests") }
         };

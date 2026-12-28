@@ -77,6 +77,9 @@ dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
 ```
 
+`Test-ConversionHarness.ps1` shows real message boxes for a few seconds and may take the keyboard focus; do not type
+while it runs. `Test-EditorWindow.ps1` runs its window on a desktop of its own.
+
 The tests cover `CorrectEqn.Core` and `CorrectEqn.Update`. Behavior inside Word (insertion, undo, paragraph handling,
 equation numbers, rendering, the update flow) is checked by hand in Word; the manual checks of each task are listed in
 its spec under `.agents/tasks/`.
@@ -151,16 +154,19 @@ are placed in a box (`m:box`). The probes behind this are in [WORD-BEHAVIOR.md](
 ## Story conversion checks
 
 Close Word and build the add-in with `EnableTestAutomation=true`. This defines `TEST_AUTOMATION` in the add-in
-for either configuration. Check that the build contains the automation entry before running the scripts.
+for either configuration. Check that the build contains the automation entry and that its message recorder works
+before running the scripts.
 
 ```sh
 MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -p:EnableTestAutomation=true
 powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Present
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-MessageRecorder.ps1 -Configuration Release
 ```
 
 Each script starts its own hidden Word through `tools/harness/ConversionHarness.ps1` and runs conversions and pastes
 inside Word through the test automation entry. The harness refuses to start the checks if Word loaded a different
-build. It answers message boxes automatically in both Word and PowerShell. They may flash on screen.
+build. The add-in's messages are recorded instead of shown, in both Word and PowerShell, and the harness answers
+them: OK, or No unless `AnswerYesNext` was called. It still reads and answers any real dialog in either process.
 The harness reports messages shown outside a conversion or paste with the next call as `STRAY: …`, so a check
 that does not expect them fails.
 
@@ -414,9 +420,10 @@ means updating those paths and the scripts that call it.
 | `tools/checks/Test-DebugLog.ps1` | Checks that Release has no `DebugLog` calls and Debug has them (see Diagnostic log) |
 | `tools/checks/Test-InstallerRunning.ps1` | Checks that the updater detects a running process named VSTOInstaller |
 | `tools/checks/Test-TestAutomation.ps1` | Checks a built add-in for the presence or absence of the test automation entry |
+| `tools/checks/Test-MessageRecorder.ps1` | Checks the test automation build's message recorder without Word (see Story conversion checks) |
 | `tools/checks/Test-EditorTextBox.ps1` | Checks the LaTeX editor's text box (edits, undo and redo, blocked shortcuts, bracket highlight, syntax colours, plain copy, fonts and colours) in a hidden control of the built add-in |
-| `tools/checks/Test-EditorWindow.ps1` | Checks the LaTeX editor window's move to the error (status line click and F8) and the find panel's keys and actions in a hidden window of the built add-in |
-| `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word and answers message boxes |
+| `tools/checks/Test-EditorWindow.ps1` | Checks the LaTeX editor window's move to the error (status line click and F8) and the find panel's keys and actions in a hidden window of the built add-in, on a desktop of its own |
+| `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word, records the add-in's messages and answers message boxes |
 | `tools/harness/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
 | `tools/harness/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |
 | `tools/harness/FlatOpc.ps1` | Builds the Flat OPC package that `Range.InsertXML` takes, for the tools scripts |
@@ -449,6 +456,7 @@ means updating those paths and the scripts that call it.
 | `tools/probes/Test-FootnoteReferenceUndo.ps1` | Checks that one undo restores a label rename in footnotes, for references added three ways, fresh and reopened (`EnableTestAutomation` build; Word closed) |
 | `tools/probes/Probe-ReferenceRevisions.ps1` | Shows what renaming a label does to references and equations with tracked changes, and times finding them (`EnableTestAutomation` build; Word closed) |
 | `tools/probes/Watch-WordFocus.ps1` | Logs where Word's keyboard focus is while a CorrectEqn window opens and closes, in the running Word (`-Seconds`, `-Candidate`) |
+| `tools/probes/Watch-Foreground.ps1` | Runs a script and logs foreground changes and dialog windows, to find a check that takes the focus |
 | `tools/compare/Compare-ConversionOutputs.ps1` | Converts every test input with two Core DLLs and lists the differences (`-Baseline`, `-Candidate`, `-InputList`). `-Readers` also compares equation readings and structure searches |
 | `tools/compare/New-BracketInputs.ps1` | Writes random and deep bracket inputs for `Compare-ConversionOutputs.ps1 -InputList` |
 | `tools/compare/compare-doc-content.py` | Lists content of an old Markdown document that is missing from the documents it was split into |

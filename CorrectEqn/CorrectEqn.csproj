@@ -258,6 +258,7 @@
     <Compile Include="Commands\MacroFileCommand.cs" />
     <Compile Include="UI\UiStrings.cs" />
     <Compile Include="Diagnostics\TestAutomation.cs" />
+    <Compile Include="Diagnostics\MessageRecorder.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>

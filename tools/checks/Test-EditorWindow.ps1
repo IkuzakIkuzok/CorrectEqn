@@ -3,7 +3,9 @@
 param(
     [Parameter(Mandatory = $true)]
     [ValidateSet('Debug', 'Release')]
-    [string] $Configuration
+    [string] $Configuration,
+    [int] $TimeoutSeconds = 120,
+    [switch] $SimulateHang
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,6 +16,7 @@ Add-Type -ReferencedAssemblies System.Windows.Forms, System.Drawing, System.Core
 using CorrectEqn.Core.Editor;
 using CorrectEqn.Core.Latex;
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
@@ -21,6 +24,54 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
+
+public static class EditorCheckDesktop
+{
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr CreateDesktop(string name, IntPtr device, IntPtr mode, uint flags, uint access, IntPtr security);
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool SetThreadDesktop(IntPtr desktop);
+    [DllImport("user32.dll")]
+    private static extern bool CloseDesktop(IntPtr desktop);
+
+    public static int Run(string path, int timeoutSeconds, bool simulateHang)
+    {
+        var desktop = IntPtr.Zero;
+        var result = 1;
+        Thread thread = null;
+        try
+        {
+            var name = "CorrectEqnChecks-" + Guid.NewGuid().ToString("N");
+            const uint GenericAll = 0x10000000;
+            desktop = CreateDesktop(name, IntPtr.Zero, IntPtr.Zero, 0, GenericAll, IntPtr.Zero);
+            if (desktop == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
+            thread = new Thread(() =>
+            {
+                try
+                {
+                    if (!SetThreadDesktop(desktop)) throw new Win32Exception(Marshal.GetLastWin32Error());
+                    if (simulateHang)
+                    {
+                        using (var never = new ManualResetEvent(false)) never.WaitOne();
+                    }
+                    else result = new EditorWindowCheck(path).Run();
+                }
+                catch (Exception ex) { Console.WriteLine(ex); }
+            }) { IsBackground = true };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            if (thread.Join(TimeSpan.FromSeconds(timeoutSeconds))) return result;
+            Console.WriteLine("Test-EditorWindow did not finish within {0} s.", timeoutSeconds);
+        }
+        catch (Exception ex) { Console.WriteLine(ex); }
+        finally
+        {
+            // On timeout the background thread still owns the desktop until the process exits.
+            if (desktop != IntPtr.Zero && (thread == null || !thread.IsAlive)) CloseDesktop(desktop);
+        }
+        return 1;
+    }
+}
 
 public sealed class EditorWindowCheck
 {
@@ -1027,5 +1078,4 @@ public sealed class EditorWindowCheck
     }
 }
 '@
-$check = [EditorWindowCheck]::new((Join-Path $directory 'CorrectEqn.dll'))
-exit $check.Run()
+exit [EditorCheckDesktop]::Run((Join-Path $directory 'CorrectEqn.dll'), $TimeoutSeconds, $SimulateHang)
