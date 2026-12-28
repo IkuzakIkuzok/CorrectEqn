@@ -1,0 +1,15 @@
+\text{\&}
+\text{a\&b}
+\text{a\%b}
+\text{\textbackslash}
+\text{\alpha}
+\text{a%b}
+\text{a{b}c}
+\mbox{a%$\alpha{b}}
+\text{\\}
+\begin{aligned}\text{&}&=c\\dd&=e\end{aligned}
+\begin{aligned}\text{\&}&=c\\dd&=e\end{aligned}
+\begin{aligned}a\text{&}b&=c\end{aligned}
+\text{&}\tag{1}
+\begin{aligned}\text{a&b}&=c\end{aligned}
+\text{&}

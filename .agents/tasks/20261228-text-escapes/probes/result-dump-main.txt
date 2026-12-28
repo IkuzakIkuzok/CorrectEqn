@@ -1,0 +1,49 @@
+\text{\&}	r(\& nor)	\text{\&}	same
+\text{a\&b}	r(a\&b nor)	\text{a\&b}	same
+\text{\%}	r(\% nor)	\text{\%}	same
+\text{a\%b}	r(a\%b nor)	\text{a\%b}	same
+\text{\$5}	r(\$5 nor)	\text{\$5}	same
+\text{\{x\}}	r(\{x\} nor)	\text{\{x\}}	same
+\text{\_}	r(\_ nor)	\text{\_}	same
+\text{\#}	r(\# nor)	\text{\#}	same
+\text{\&\%\$\#\_\{\}}	r(\&\%\$\#\_\{\} nor)	\text{\&\%\$\#\_\{\}}	same
+\text{\textbackslash}	r(\textbackslash nor)	\text{\textbackslash}	same
+\text{a\textbackslash b}	r(a\textbackslash b nor)	\text{a\textbackslash b}	same
+\text{a\textbackslash  b}	r(a\textbackslash  b nor)	\text{a\textbackslash  b}	same
+\text{a\textbackslash{}b}	r(a\textbackslash{}b nor)	\text{a\textbackslash{}b}	same
+\text{a\textbackslash {}b}	r(a\textbackslash {}b nor)	\text{a\textbackslash {}b}	same
+\text{a\textbackslash{} b}	r(a\textbackslash{} b nor)	\text{a\textbackslash{} b}	same
+\text{a\textbackslash{x}}	r(a\textbackslash{x} nor)	\text{a\textbackslash{x}}	same
+\text{\textbackslashx}	r(\textbackslashx nor)	\text{\textbackslashx}	same
+\text{\textbackslash\&}	r(\textbackslash\& nor)	\text{\textbackslash\&}	same
+\text{dir\textbackslash{}temp}	r(dir\textbackslash{}temp nor)	\text{dir\textbackslash{}temp}	same
+\textrm{\&}	r(\& nor)	\text{\&}	same
+\mbox{a\%b}	r(a\%b nor)	\text{a\%b}	same
+\textbf{\#}	r(\# nor b)	\text{\#}	DIFFERENT
+\textit{\_}	r(\_ nor)	\text{\_}	DIFFERENT
+\text{a%b}	r(a%b nor)	\text{a%b}	same
+\text{50%}	r(50% nor)	\text{50%}	same
+\text{a{b}c}	r(a{b}c nor)	\text{a{b}c}	same
+\text{\alpha}	r(\alpha nor)	\text{\alpha}	same
+\text{\\}	r(\\ nor)	\text{\\}	same
+\text{a\ b}	r(a\ b nor)	\text{a\ b}	same
+\text{a~b}	r(a~b nor)	\text{a~b}	same
+\text{a^b}	r(a^b nor)	\text{a^b}	same
+\mbox{a%$\alpha{b}}	r(a%$\alpha{b} nor)	\text{a%$\alpha{b}}	same
+\text{\label{x}a\&b}	r(a\&b nor)	\text{a\&b}	same
+\begin{aligned}\text{\&}&=c\\dd&=e\end{aligned}	eqArr(e(r(\& nor) r(&) r(=) r(c)) e(r(d) r(d) r(&) r(=) r(e)))	\begin{align*} LF   \text{\&} &= c\\ LF   dd &= e LF \end{align*}	same
+\begin{aligned}a\text{\&}b&=c\\dd&=e\end{aligned}	eqArr(e(r(a) r(\& nor) r(b) r(&) r(=) r(c)) e(r(d) r(d) r(&) r(=) r(e)))	\begin{align*} LF   a\text{\&}b &= c\\ LF   dd &= e LF \end{align*}	same
+\begin{aligned}\textbf{\&}&=c\\dd&=e\end{aligned}	eqArr(e(r(\& nor b) r(&) r(=) r(c)) e(r(d) r(d) r(&) r(=) r(e)))	\begin{align*} LF   \text{\&} &= c\\ LF   dd &= e LF \end{align*}	DIFFERENT
+\begin{aligned}\mbox{\&}&=c\end{aligned}	eqArr(e(r(\& nor) r(&) r(=) r(c)))	\begin{align*} LF   \text{\&} &= c LF \end{align*}	same
+\begin{aligned}\text{\&}\text{b}&=c\end{aligned}	eqArr(e(r(\& nor) r(b nor) r(&) r(=) r(c)))	\begin{align*} LF   \text{\&b} &= c LF \end{align*}	DIFFERENT
+\begin{aligned}\text{&}&=c\end{aligned}	eqArr(e(r(& nor) r(&) r(=) r(c)))	\begin{align*} LF   \text{&} &= c LF \end{align*}	same
+\begin{aligned}\text{ \& }&=c\end{aligned}	eqArr(e(r( \&  nor) r(&) r(=) r(c)))	\begin{align*} LF   \text{ \& } &= c LF \end{align*}	same
+\begin{aligned}\text{\&\&}&=c\end{aligned}	eqArr(e(r(\&\& nor) r(&) r(=) r(c)))	\begin{align*} LF   \text{\&\&} &= c LF \end{align*}	same
+\begin{aligned}\text{a\&b}&=c\end{aligned}	eqArr(e(r(a\&b nor) r(&) r(=) r(c)))	\begin{align*} LF   \text{a\&b} &= c LF \end{align*}	same
+\begin{aligned}\frac{\text{\&}}{2}&=c\end{aligned}	eqArr(e(f(num(r(\& nor)) den(r(2))) r(&) r(=) r(c)))	\begin{align*} LF   \frac{\text{\&}}{2} &= c LF \end{align*}	same
+\begin{gathered}\text{\&}\\c\end{gathered}	eqArr(e(r(\& nor)) e(r(c)))	\begin{gather*} LF   \text{\&}\\ LF   c LF \end{gather*}	same
+\text{\&}\tag{1}	eqArr(e(r(\& nor) r(#) r((1))))	\text{\&}\tag{1}	same
+\begin{align}\text{\&}&=c\\d&=e\end{align}	eqArr(e(r(\& nor) r(&) r(=) r(c) r(#) r(() r() r( SEQ Equation \* ARABIC ) r() r(1) r() r())) e(r(d) r(&) r(=) r(e) r(#) r(() r() r( SEQ Equation \* ARABIC ) r() r(1) r() r())))	\begin{align} LF   \text{\&} &= c\\ LF   d &= e LF \end{align}	same
+\begin{cases}\text{\&}&c\end{cases}	d(e(m(mr(e(r(\& nor)) e(r(c))))))	\begin{cases}\text{\&} & c\end{cases}	same
+\xrightarrow[x]{\text{\&}}	limLow(e(groupChr(e(r(U+2003) eqArr(e(r(\& nor)) e(phant(e(r(x))))) r(U+2003)))) lim(r(x)))	\xrightarrow[x]{\text{\&}}	same
+\begin{aligned}\textcolor{red}{\text{\&}}&=c\end{aligned}	eqArr(e(r(\& nor) r(&) r(=) r(c)))	\begin{align*} LF   \color[HTML]{FF0000}\text{\&} &= c LF \end{align*}	same

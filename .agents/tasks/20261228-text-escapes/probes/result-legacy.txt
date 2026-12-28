@@ -1,0 +1,33 @@
+Main's OMML (save.ps1 with main 5efebc9 on legacy-inputs.txt, display) read back by legacy.ps1 with main and with prototype-b.diff, 2026-12-28.
+== main
+\text{\&}	\text{\&}
+\text{a\&b}	\text{a\&b}
+\text{a\%b}	\text{a\%b}
+\text{\textbackslash}	\text{\textbackslash}
+\text{\alpha}	\text{\alpha}
+\text{a%b}	\text{a%b}
+\text{a{b}c}	\text{a{b}c}
+\mbox{a%$\alpha{b}}	\text{a%$\alpha{b}}
+\text{\\}	\text{\\}
+\begin{aligned}\text{&}&=c\\dd&=e\end{aligned}	\begin{align*} LF   \text{&} &= c\\ LF   dd &= e LF \end{align*}
+\begin{aligned}\text{\&}&=c\\dd&=e\end{aligned}	\begin{align*} LF   \text{\&} &= c\\ LF   dd &= e LF \end{align*}
+\begin{aligned}a\text{&}b&=c\end{aligned}	\begin{align*} LF   a\text{&}b &= c LF \end{align*}
+\text{&}\tag{1}	\text{&}\tag{1}
+\begin{aligned}\text{a&b}&=c\end{aligned}	\begin{align*} LF   \text{a&b} &= c LF \end{align*}
+\text{&}	\text{&}
+== proto2
+\text{\&}	\text{\textbackslash\&}
+\text{a\&b}	\text{a\textbackslash\&b}
+\text{a\%b}	\text{a\textbackslash\%b}
+\text{\textbackslash}	\text{\textbackslash{}textbackslash}
+\text{\alpha}	\text{\textbackslash{}alpha}
+\text{a%b}	\text{a\%b}
+\text{a{b}c}	\text{a\{b\}c}
+\mbox{a%$\alpha{b}}	\text{a\%\$\textbackslash{}alpha\{b\}}
+\text{\\}	\text{\textbackslash\textbackslash}
+\begin{aligned}\text{&}&=c\\dd&=e\end{aligned}	\begin{align*} LF   \text{&} &= c\\ LF   dd &= e LF \end{align*}
+\begin{aligned}\text{\&}&=c\\dd&=e\end{aligned}	\begin{align*} LF   \text{\textbackslash\&} &= c\\ LF   dd &= e LF \end{align*}
+\begin{aligned}a\text{&}b&=c\end{aligned}	\begin{align*} LF   a\text{&}b &= c LF \end{align*}
+\text{&}\tag{1}	\text{&}\tag{1}
+\begin{aligned}\text{a&b}&=c\end{aligned}	\begin{align*} LF   \text{a\&b} &= c LF \end{align*}
+\text{&}	\text{\&}
