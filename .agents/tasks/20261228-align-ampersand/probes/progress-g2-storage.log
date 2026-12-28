@@ -1,0 +1,15 @@
+12:17:25 start
+12:17:30 harness started
+12:17:30 conversion [$$\begin{aligned}\mathrm{a\&b}&=c\\dd&=e\end{aligned}$$]
+12:17:32 saving
+12:17:32 reopening
+12:17:33 conversion [$$\begin{aligned}\textcolor{red}{a\&b}&=c\\dd&=e\end{aligned}$$]
+12:17:33 saving
+12:17:34 reopening
+12:17:34 conversion [$$\begin{aligned}\&:=b&=c\\dd&=e\end{aligned}$$]
+12:17:35 saving
+12:17:35 reopening
+12:17:35 conversion [$\begin{aligned}a\&b&=c\\dd&=e\end{aligned}$]
+12:17:36 saving
+12:17:36 reopening
+12:17:37 stopped

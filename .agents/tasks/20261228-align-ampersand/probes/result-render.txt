@@ -23,3 +23,9 @@ render-nested.tsv (main build, plain run for \&), 2026-12-28:
 render-numbered.tsv (main build), 2026-12-28:
 - T1 a\&b\tag{1} and T2 \begin{equation}a\&b\tag{1}\end{equation} (a lone numbered row, m:eqArr with maxDist 1):
   "ab" with no & drawn, number (1) at the right; T3 ab\tag{1} looks the same. T4 a\&b (no m:eqArr): "a&b".
+
+G1, render-check.tsv on the implementation build (935fc8c), 2026-12-28:
+- A1 aligned display, A2 aligned inline, A6 \mathrm: "a&b = c" over "dd = e", the & drawn, the two = in one column.
+- A3 align with two pairs: "a&b = c" / "dd = e" aligned at =, "x = y" / "z = w" aligned at =, numbers (1) (2).
+- A4 gathered: "a&b" over "c", both centred. A5 split with \;\&\;: "a & b = c" over "dd = e", aligned at =.
+- X1 \xrightarrow[x]{a\&b}: "a&b" above the arrow, x below; the same arrangement as X2 \xrightarrow[x]{ab}.
