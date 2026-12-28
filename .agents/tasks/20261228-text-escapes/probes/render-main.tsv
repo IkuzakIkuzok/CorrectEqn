@@ -1,0 +1,14 @@
+# Render on main (5efebc9) for 20261228-text-escapes (issue #38): which normal-text runs holding & are drawn in an
+# aligned row. On main the text of \text is verbatim, so an unescaped & gives a normal-text & run.
+M1	Display	\begin{aligned}\text{&}&=c\\dd&=e\end{aligned}
+M2	Display	\begin{aligned}\text{ & }&=c\\dd&=e\end{aligned}
+M3	Display	\begin{aligned}\text{& }&=c\\dd&=e\end{aligned}
+M4	Display	\begin{aligned}\text{&&}&=c\\dd&=e\end{aligned}
+M5	Display	\begin{aligned}\text{a&}&=c\\dd&=e\end{aligned}
+M6	Display	\begin{aligned}\textbf{&}&=c\\dd&=e\end{aligned}
+M7	Display	\begin{aligned}\text{&}\text{b}&=c\\dd&=e\end{aligned}
+M8	Display	\begin{aligned}a\text{&}b&=c\\dd&=e\end{aligned}
+M9	Inline	\begin{aligned}\text{&}&=c\\dd&=e\end{aligned}
+M10	Display	\begin{gathered}\text{&}\\c\end{gathered}
+M11	Display	\text{&}\tag{1}
+M12	Display	\text{&}

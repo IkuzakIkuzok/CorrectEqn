@@ -1,0 +1,13 @@
+# Render on the prototype (prototype.diff) for 20261228-text-escapes (issue #38): escapes in \text, and a
+# normal-text run holding only & boxed in an aligned row. Compare like with like: P1-P4 against M1-M5 on main.
+P1	Display	\begin{aligned}\text{\&}&=c\\dd&=e\end{aligned}
+P2	Inline	\begin{aligned}\text{\&}&=c\\dd&=e\end{aligned}
+P3	Display	\begin{aligned}\textbf{\&}&=c\\dd&=e\end{aligned}
+P4	Display	\begin{aligned}\text{\&}\text{b}&=c\\dd&=e\end{aligned}
+P5	Display	\begin{gathered}\text{\&}\\c\end{gathered}
+P6	Display	\text{\&}\tag{1}
+P7	Display	\text{\&}
+P8	Display	\begin{aligned}\text{a\&b}&=c\\dd&=e\end{aligned}
+P9	Display	\text{a\%b, \$5, \{x\}, \_, \#}
+P10	Display	\text{a%b, $5, {x}, _, #}
+P11	Display	\text{dir\textbackslash{}temp}

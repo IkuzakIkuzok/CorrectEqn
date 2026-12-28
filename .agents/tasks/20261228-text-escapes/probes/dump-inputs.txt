@@ -1,0 +1,49 @@
+\text{\&}
+\text{a\&b}
+\text{\%}
+\text{a\%b}
+\text{\$5}
+\text{\{x\}}
+\text{\_}
+\text{\#}
+\text{\&\%\$\#\_\{\}}
+\text{\textbackslash}
+\text{a\textbackslash b}
+\text{a\textbackslash  b}
+\text{a\textbackslash{}b}
+\text{a\textbackslash {}b}
+\text{a\textbackslash{} b}
+\text{a\textbackslash{x}}
+\text{\textbackslashx}
+\text{\textbackslash\&}
+\text{dir\textbackslash{}temp}
+\textrm{\&}
+\mbox{a\%b}
+\textbf{\#}
+\textit{\_}
+\text{a%b}
+\text{50%}
+\text{a{b}c}
+\text{\alpha}
+\text{\\}
+\text{a\ b}
+\text{a~b}
+\text{a^b}
+\mbox{a%$\alpha{b}}
+\text{\label{x}a\&b}
+\begin{aligned}\text{\&}&=c\\dd&=e\end{aligned}
+\begin{aligned}a\text{\&}b&=c\\dd&=e\end{aligned}
+\begin{aligned}\textbf{\&}&=c\\dd&=e\end{aligned}
+\begin{aligned}\mbox{\&}&=c\end{aligned}
+\begin{aligned}\text{\&}\text{b}&=c\end{aligned}
+\begin{aligned}\text{&}&=c\end{aligned}
+\begin{aligned}\text{ \& }&=c\end{aligned}
+\begin{aligned}\text{\&\&}&=c\end{aligned}
+\begin{aligned}\text{a\&b}&=c\end{aligned}
+\begin{aligned}\frac{\text{\&}}{2}&=c\end{aligned}
+\begin{gathered}\text{\&}\\c\end{gathered}
+\text{\&}\tag{1}
+\begin{align}\text{\&}&=c\\d&=e\end{align}
+\begin{cases}\text{\&}&c\end{cases}
+\xrightarrow[x]{\text{\&}}
+\begin{aligned}\textcolor{red}{\text{\&}}&=c\end{aligned}

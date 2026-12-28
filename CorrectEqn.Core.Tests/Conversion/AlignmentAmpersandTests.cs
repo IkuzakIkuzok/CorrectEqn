@@ -123,7 +123,7 @@ public sealed class AlignmentAmpersandTests
     [InlineData(@"\begin{aligned}{\scriptstyle a\&b}&=c\end{aligned}")]
     [InlineData(@"\begin{aligned}\left(a\&b\right)&=c\end{aligned}")]
     [InlineData(@"\begin{aligned}\sqrt{a\&b}&=c\end{aligned}")]
-    [InlineData(@"\begin{aligned}\text{a\&b}&=c\end{aligned}", @"a\&b")]
+    [InlineData(@"\begin{aligned}\text{a\&b}&=c\end{aligned}", "a&b")]
     [InlineData(@"\begin{aligned}\operatorname{a\&b}x&=c\end{aligned}", "a&b")]
     public void AmpersandsOutsideRowsOrInsideStructuresAreNotBoxed(string source, string expectedText = "&")
     {

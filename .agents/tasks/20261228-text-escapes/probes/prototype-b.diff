@@ -1,0 +1,116 @@
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs b/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
+index f0783ea..e4d7721 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
+@@ -1,4 +1,4 @@
+-using CorrectEqn.Core.Latex;
++﻿using CorrectEqn.Core.Latex;
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
+@@ -17,6 +17,7 @@ internal sealed partial class LatexParser
+         var after = this.index;
+         var start = after - raw.Length - 1;
+         var content = new StringBuilder();
++        var escapedAmpersand = false;
+         for (var i = 0; i < raw.Length; i++)
+         {
+             if (raw[i] == '\\' && raw.Substring(i).StartsWith(@"\label", StringComparison.Ordinal)
+@@ -26,6 +27,20 @@ internal sealed partial class LatexParser
+                 ReadLabel(@"\label", start + i);
+                 i = this.index - start - 1;
+             }
++            else if (raw[i] == '\\' && i + 1 < raw.Length && "&%$#_{}".IndexOf(raw[i + 1]) >= 0)
++            {
++                escapedAmpersand |= raw[i + 1] == '&';
++                content.Append(raw[++i]);
++            }
++            else if (raw[i] == '\\' && string.CompareOrdinal(raw, i, @"\textbackslash", 0, 14) == 0
++                && (i + 14 == raw.Length || !LatexLexer.IsLetter(raw[i + 14])))
++            {
++                content.Append('\\');
++                i += 14;
++                while (i < raw.Length && raw[i] == ' ') i++;
++                if (i + 1 < raw.Length && raw[i] == '{' && raw[i + 1] == '}') i += 2;
++                i--;
++            }
+             else
+             {
+                 content.Append(raw[i]);
+@@ -35,6 +50,8 @@ internal sealed partial class LatexParser
+         this.index = after;
+         var text = Run(content.ToString());
+         Properties(text).Add(E("nor"));
++        // PROTOTYPE: an & from \& alone in the text is boxed in an equation array row, as \& itself.
++        if (escapedAmpersand && content.ToString() == "&") text.Add(new XAttribute(LiteralAmpersand, true));
+         if (token is @"\textbf" or @"\textit")
+             text.Element(M + "rPr")!.AddAfterSelf(new XElement(W + "rPr", new XElement(W + (token == @"\textbf" ? "b" : "i"))));
+         return [text];
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index 8e77d98..53fef42 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -1,4 +1,4 @@
+-using CorrectEqn.Core.Latex;
++﻿using CorrectEqn.Core.Latex;
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
+@@ -514,7 +514,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     }
+ 
+     // Unlike annotations, a temporary attribute survives copies of an arrow's lower label.
+-    private static readonly XName LiteralAmpersand = "literalAmpersand";
++    internal static readonly XName LiteralAmpersand = "literalAmpersand";
+ 
+     private static void BoxLiteralAmpersands(List<XElement> result)
+     {
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+index cea4db2..20299d7 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+@@ -1,4 +1,4 @@
+-using CorrectEqn.Core.Latex;
++﻿using CorrectEqn.Core.Latex;
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
+@@ -290,7 +290,12 @@ public static partial class OmmlLatexWriter
+     {
+         var properties = run.Element(M + "rPr");
+         var value = Child(run, "t").Value;
+-        if (properties?.Element(M + "nor") is not null) return @"\text" + Braces(value);
++        if (properties?.Element(M + "nor") is not null)
++        {
++            // PROTOTYPE: an unboxed text & alone in a row comes from \text{&}; \text{\&} would be boxed.
++            var legacy = value == "&" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr";
++            return @"\text" + Braces(legacy ? value : EscapeText(value));
++        }
+         var style = Value(properties, "sty");
+         var script = Value(properties, "scr");
+         var result = new StringBuilder();
+@@ -314,6 +319,24 @@ public static partial class OmmlLatexWriter
+         return boxed || !includeFont ? result.ToString() : WithFont(result.ToString(), run);
+     }
+ 
++    // PROTOTYPE: special characters of text mode are written as escapes; a backslash as \textbackslash.
++    private static string EscapeText(string value)
++    {
++        var result = new StringBuilder();
++        for (var i = 0; i < value.Length; i++)
++        {
++            var c = value[i];
++            if ("&%$#_{}".IndexOf(c) >= 0) result.Append('\\').Append(c);
++            else if (c == '\\')
++            {
++                result.Append(@"\textbackslash");
++                if (i + 1 < value.Length && (LatexLexer.IsLetter(value[i + 1]) || value[i + 1] == ' ')) result.Append("{}");
++            }
++            else result.Append(c);
++        }
++        return result.ToString();
++    }
++
+     private static string WithFont(string text, XElement run)
+     {
+         var properties = run.Element(M + "rPr");

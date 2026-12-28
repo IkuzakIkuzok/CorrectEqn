@@ -1,0 +1,25 @@
+Render of render-main.tsv on main (5efebc9) and of render-prototype.tsv on the prototype, 2026-12-28: first on
+prototype.diff; again on prototype-b.diff after P11 was changed from a drive-like example to dir\textbackslash{}temp
+(the same result for P1-P10). Both with
+tools/render/Invoke-ConversionRender.ps1 (copied beside each build's CorrectEqn.Core.dll), read by eye.
+
+Main (normal-text runs holding & in alignment rows; \text is verbatim on main):
+- M1 \text{&} in an aligned row: the & is not drawn ("= c" over "dd = e", aligned).
+- M2 \text{ & }, M3 \text{& }: drawn ("& = c"). M4 \text{&&}: drawn ("&& = c"). M5 \text{a&}: drawn ("a& = c").
+- M6 \textbf{&}: not drawn. M7 \text{&}\text{b}: drawn ("&b = c").
+- M8 a\text{&}b: the & is not drawn ("ab = c").
+- M9 inline aligned \text{&}: not drawn. M10 gathered \text{&}\\c: first row empty, "c" below.
+- M11 \text{&}\tag{1}: not drawn, only "(1)". M12 \text{&} outside an array: drawn.
+So only a normal-text run whose whole text is "&", directly in an equation array row, is not drawn.
+
+Prototype (such a run in a propertyless m:box; escapes in \text), prototype-b.diff:
+- P1 display, P2 inline, P3 \textbf, P4 \text{\&}\text{b}, P5 gathered, P6 \tag{1}, P7 alone: the & is drawn, rows
+  aligned at their own &, "&b" in P4, "(1)" beside "&" in P6.
+- P8 \text{a\&b}: "a&b = c" over "dd = e".
+- P9 \text{a\%b, \$5, \{x\}, \_, \#} and P10 \text{a%b, $5, {x}, _, #}: both "a%b, $5, {x}, _, #", the same.
+- P11 \text{dir\textbackslash{}temp}: "dir", a yen sign, "temp" (the Japanese font draws U+005C as a yen sign).
+
+G1, render-prototype.tsv on the implementation build (d01ba46), 2026-12-28: the same as prototype-b.diff above.
+- P1-P7: the & is drawn; in P1-P4 and P8 the = of the first row is in the column of the = of "dd = e".
+- P4 "&b = c"; P5 "&" above "c"; P6 "&" with "(1)" at the right; P9 and P10 both "a%b, $5, {x}, _, #";
+  P11 "dir", a yen sign, "temp".
