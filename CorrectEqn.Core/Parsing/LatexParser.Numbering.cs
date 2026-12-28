@@ -64,7 +64,7 @@ internal sealed partial class LatexParser
             // Reuse the row boxing pass for both characters that Word hides on their own.
             if (run.Value is "&" or "#")
             {
-                run.SetAttributeValue(LiteralAmpersand, true);
+                run.SetAttributeValue(LiteralRowSeparator, true);
                 row.TagBoxPosition ??= position;
             }
             content.Add(run);
