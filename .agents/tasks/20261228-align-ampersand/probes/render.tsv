@@ -1,0 +1,18 @@
+# Render samples for 20261228-align-ampersand (issue #37), prototype build (prototype.diff): \& in an m:box (candidate A),
+# \text{&} as a normal-text run (candidate B), \probeplainamp as the plain run of main, and rows without & for reference.
+A1	Display	\begin{aligned}a\&b&=c\\dd&=e\end{aligned}
+B1	Display	\begin{aligned}a\text{&}b&=c\\dd&=e\end{aligned}
+P1	Display	\begin{aligned}a\probeplainamp b&=c\\dd&=e\end{aligned}
+R1	Display	\begin{aligned}ab&=c\\dd&=e\end{aligned}
+A2	Display	\begin{aligned}a\;\&\;b&=c\\dd&=e\end{aligned}
+P2	Display	\begin{aligned}a\;\probeplainamp\;b&=c\\dd&=e\end{aligned}
+A3	Display	\begin{align}a\&b&=c&x&=y\\dd&=e&z&=w\end{align}
+A4	Display	\begin{gathered}a\&b\\cd\end{gathered}
+A5	Display	\begin{split}a\&b&=c\\dd&=e\end{split}
+A6	Inline	\begin{aligned}a\&b&=c\\dd&=e\end{aligned}
+A7	Display	a\&b+c\&d
+P7	Display	a\probeplainamp b+c\probeplainamp d
+A8	Inline	a\&b+c\&d
+P8	Inline	a\probeplainamp b+c\probeplainamp d
+A9	Display	x_{a\&b}+\begin{cases}a\&b&c\end{cases}
+P9	Display	x_{a\probeplainamp b}+\begin{cases}a\probeplainamp b&c\end{cases}

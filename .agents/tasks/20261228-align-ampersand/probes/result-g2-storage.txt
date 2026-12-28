@@ -1,0 +1,16 @@
+﻿[$$\begin{aligned}\mathrm{a\&b}&=c\\dd&=e\end{aligned}$$] | paragraph [a&b&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{([a sty=p] box{boxPr{} ([& sty=p])} [b sty=p] [&=c]) ([dd&=e])} | stored eqArr{([a sty=p] box{boxPr{} ([& sty=p])} [b sty=p] [&=c]) ([dd&=e])} | reopened eqArr{([a sty=p] box{boxPr{} ([& sty=p])} [b sty=p] [&=c]) ([dd&=e])} | read back [\begin{align*}
+  \mathrm{a}\mathrm{\&}\mathrm{b} &= c\\
+  dd &= e
+\end{align*}]
+[$$\begin{aligned}\textcolor{red}{a\&b}&=c\\dd&=e\end{aligned}$$] | paragraph [U+D835U+DC4E&U+D835U+DC4F&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{([a color=FF0000] box{boxPr{} ([& color=FF0000])} [b color=FF0000] [&=c]) ([dd&=e])} | stored eqArr{([a color=FF0000] box{boxPr{} ([& color=FF0000])} [b color=FF0000] [&=c]) ([dd&=e])} | reopened eqArr{([a color=FF0000] box{boxPr{} ([& color=FF0000])} [b color=FF0000] [&=c]) ([dd&=e])} | read back [\begin{align*}
+  \color[HTML]{FF0000}a\color[HTML]{FF0000}\&\color[HTML]{FF0000}b &= c\\
+  dd &= e
+\end{align*}]
+[$$\begin{aligned}\&:=b&=c\\dd&=e\end{aligned}$$] | paragraph [&U+2004:=U+2004U+D835U+DC4F&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{(box{boxPr{} ([&])} [U+2004] box{boxPr{} ([:])} box{boxPr{} ([=])} [U+2004b&=c]) ([dd&=e])} | stored eqArr{(box{boxPr{} ([&])} [U+2004] box{boxPr{} ([:])} box{boxPr{} ([=])} [U+2004b&=c]) ([dd&=e])} | reopened eqArr{(box{boxPr{} ([&])} [U+2004] box{boxPr{} ([:])} box{boxPr{} ([=])} [U+2004b&=c]) ([dd&=e])} | read back [\begin{align*}
+  \&:=b &= c\\
+  dd &= e
+\end{align*}]
+[$\begin{aligned}a\&b&=c\\dd&=e\end{aligned}$] | paragraph [see U+D835U+DC4E&U+D835U+DC4F&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52 here] | inserted eqArr{([a] box{boxPr{} ([&])} [b&=c]) ([dd&=e])} | stored eqArr{([a] box{boxPr{} ([&])} [b&=c]) ([dd&=e])} | reopened eqArr{([a] box{boxPr{} ([&])} [b&=c]) ([dd&=e])} | read back [\begin{aligned}
+  a\&b &= c\\
+  dd &= e
+\end{aligned}]

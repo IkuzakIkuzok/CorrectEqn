@@ -1,0 +1,27 @@
+10:50:38 start
+10:50:43 harness started
+10:50:44 conversion [$$\begin{aligned}a\&b&=c\\dd&=e\end{aligned}$$]
+10:50:45 saving
+10:50:46 reopening
+10:50:47 conversion [$$\begin{aligned}a\text{&}b&=c\\dd&=e\end{aligned}$$]
+10:50:47 saving
+10:50:49 reopening
+10:50:50 conversion [$$\begin{aligned}a\probeplainamp b&=c\\dd&=e\end{aligned}$$]
+10:50:50 saving
+10:50:52 reopening
+10:50:53 conversion [$$\begin{aligned}a\;\&\;b&=c\\dd&=e\end{aligned}$$]
+10:50:53 saving
+10:50:55 reopening
+10:50:56 conversion [$$\begin{align}a\&b&=c&x&=y\\dd&=e&z&=w\end{align}$$]
+10:50:56 saving
+10:50:57 reopening
+10:50:57 conversion [$$\begin{split}a\&b&=c\\dd&=e\end{split}$$]
+10:50:58 saving
+10:51:00 reopening
+10:51:00 conversion [$\begin{aligned}a\&b&=c\\dd&=e\end{aligned}$]
+10:51:01 saving
+10:51:02 reopening
+10:51:02 conversion [$a\&b+c\&d$]
+10:51:03 saving
+10:51:05 reopening
+10:51:05 stopped

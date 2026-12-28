@@ -1,0 +1,9 @@
+# Render check G1 for 20261228-align-ampersand (issue #37): run on the implementation build.
+A1	Display	\begin{aligned}a\&b&=c\\dd&=e\end{aligned}
+A2	Inline	\begin{aligned}a\&b&=c\\dd&=e\end{aligned}
+A3	Display	\begin{align}a\&b&=c&x&=y\\dd&=e&z&=w\end{align}
+A4	Display	\begin{gathered}a\&b\\c\end{gathered}
+A5	Display	\begin{split}a\;\&\;b&=c\\dd&=e\end{split}
+A6	Display	\begin{aligned}\mathrm{a\&b}&=c\\dd&=e\end{aligned}
+X1	Display	\xrightarrow[x]{a\&b}
+X2	Display	\xrightarrow[x]{ab}

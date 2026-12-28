@@ -1,0 +1,25 @@
+# Render samples for 20261228-align-ampersand (issue #37), main build: is a plain & (main's \&) inside a structure in an
+# aligned row an alignment point? Each row 1 holds the & in the named place; row 2 (dd&=e) shows where the = column is.
+R0	Display	\begin{aligned}ab&=c\\dd&=e\end{aligned}
+D1	Display	\begin{aligned}a\&b&=c\\dd&=e\end{aligned}
+D2	Display	\begin{aligned}{a\&b}&=c\\dd&=e\end{aligned}
+D3	Display	\begin{aligned}\mathrm{a\&b}&=c\\dd&=e\end{aligned}
+D4	Display	\begin{aligned}\textcolor{red}{a\&b}&=c\\dd&=e\end{aligned}
+D5	Display	\begin{aligned}(a\&b)&=c\\dd&=e\end{aligned}
+N1	Display	\begin{aligned}\left(a\&b\right)&=c\\dd&=e\end{aligned}
+N2	Display	\begin{aligned}\frac{a\&b}{2}&=c\\dd&=e\end{aligned}
+N3	Display	\begin{aligned}x^{a\&b}&=c\\dd&=e\end{aligned}
+N4	Display	\begin{aligned}x_{a\&b}&=c\\dd&=e\end{aligned}
+N5	Display	\begin{aligned}{\scriptstyle a\&b}&=c\\dd&=e\end{aligned}
+N6	Display	\begin{aligned}\sin{a\&b}&=c\\dd&=e\end{aligned}
+N7	Display	\begin{aligned}\sum_{a\&b}x&=c\\dd&=e\end{aligned}
+N8	Display	\begin{aligned}\sqrt{a\&b}&=c\\dd&=e\end{aligned}
+N9	Display	\begin{aligned}\overline{a\&b}&=c\\dd&=e\end{aligned}
+N10	Display	\begin{aligned}\boxed{a\&b}&=c\\dd&=e\end{aligned}
+N11	Display	\begin{aligned}\underbrace{a\&b}_{c}&=c\\dd&=e\end{aligned}
+N12	Display	\begin{aligned}\hat{\&}&=c\\dd&=e\end{aligned}
+N13	Display	\begin{aligned}\begin{matrix}a\&b\end{matrix}&=c\\dd&=e\end{aligned}
+N14	Display	\begin{aligned}\overset{\&}{=}b&=c\\dd&=e\end{aligned}
+N15	Display	\begin{aligned}\operatorname{a\&b}&=c\\dd&=e\end{aligned}
+T1	Display	\begin{aligned}\text{a\&b}&=c\\dd&=e\end{aligned}
+T2	Display	\begin{aligned}\text{a&b}&=c\\dd&=e\end{aligned}

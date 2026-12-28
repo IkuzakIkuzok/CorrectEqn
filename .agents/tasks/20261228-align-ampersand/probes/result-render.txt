@@ -1,0 +1,31 @@
+Render checks for 20261228-align-ampersand (issue #37), read by eye from tools/render/Invoke-ConversionRender.ps1 sheets.
+A row "aligns" when its = is in the same column as the = of the row dd=e.
+
+render.tsv (prototype.diff build: \& in an m:box; \text{&} a normal-text run; \probeplainamp the plain run of main), 2026-12-28:
+- A1 aligned, a\&b in a box: "a&b = c" over "dd = e", aligned at =; the & is drawn.
+- B1 aligned, \text{&}: "ab = c" over "dd = e", aligned, but the & is not drawn at all.
+- P1 aligned, plain run (main): row 1 split at the &: "ab", a gap, "= c"; the rows are not aligned at =.
+- R1 aligned, no &: "ab = c" over "dd = e", aligned.
+- A2 \;\&\; in a box: "a & b = c" aligned; P2 plain run: "a  b  = c", split, not aligned.
+- A3 align with two pairs: both columns aligned, numbers (1) (2) at the right.
+- A4 gathered, A5 split, A6 inline aligned: the & drawn, rows aligned (A4: centred rows).
+- A7/P7 display a\&b+c\&d, A8/P8 inline, A9/P9 subscript and cases cell: the boxed & and the plain & look the same
+  (same glyph, same spacing).
+
+render-nested.tsv (main build, plain run for \&), 2026-12-28:
+- Split at the & (not aligned): D1 a\&b, D2 {a\&b}, D3 \mathrm{a\&b}, D4 \textcolor{red}{a\&b}, D5 (a\&b) with plain
+  parentheses: in each the & is not drawn and the row is split there.
+- Aligned at =, & drawn: N1 \left(a\&b\right), N2 \frac{a\&b}{2}, N3 x^{a\&b}, N4 x_{a\&b}, N5 {\scriptstyle a\&b},
+  N6 \sin{a\&b}, N7 \sum_{a\&b}x, N8 \sqrt{a\&b}, N9 \overline{a\&b}, N10 \boxed{a\&b}, N11 \underbrace{a\&b}_{c},
+  N12 \hat{\&}, N13 matrix cell, N14 \overset{\&}{=}b, N15 \operatorname{a\&b} (name text a&b).
+- Text runs: T1 \text{a\&b} (name text a\&b, backslash drawn as a yen sign) and T2 \text{a&b}: aligned, & drawn.
+
+render-numbered.tsv (main build), 2026-12-28:
+- T1 a\&b\tag{1} and T2 \begin{equation}a\&b\tag{1}\end{equation} (a lone numbered row, m:eqArr with maxDist 1):
+  "ab" with no & drawn, number (1) at the right; T3 ab\tag{1} looks the same. T4 a\&b (no m:eqArr): "a&b".
+
+G1, render-check.tsv on the implementation build (935fc8c), 2026-12-28:
+- A1 aligned display, A2 aligned inline, A6 \mathrm: "a&b = c" over "dd = e", the & drawn, the two = in one column.
+- A3 align with two pairs: "a&b = c" / "dd = e" aligned at =, "x = y" / "z = w" aligned at =, numbers (1) (2).
+- A4 gathered: "a&b" over "c", both centred. A5 split with \;\&\;: "a & b = c" over "dd = e", aligned at =.
+- X1 \xrightarrow[x]{a\&b}: "a&b" above the arrow, x below; the same arrangement as X2 \xrightarrow[x]{ab}.

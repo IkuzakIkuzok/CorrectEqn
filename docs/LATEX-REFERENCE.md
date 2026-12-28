@@ -57,6 +57,8 @@ Word spaces a few symbols differently from LaTeX, so the add-in corrects them: `
 
 `\iff`, `\implies`, and `\impliedby` include the spaces amsmath puts around their arrows, as `\;` does. In `align`, `align*`, and `aligned`, a `\quad` space separates the column pairs (`a &= b & c &= d`). In `align` and `align*`, LaTeX spreads the pairs across the line; Word shows them a `\quad` apart, or spreads them itself when the rows have equation numbers.
 
+In `align`, `align*`, `aligned`, `split`, `gather`, `gather*` and `gathered`, and in a display equation with a number or `\tag`, `\&` gives an ampersand and is not an alignment point. In equations converted there by earlier versions of CorrectEqn, such an ampersand was taken as an alignment point and was not shown; write the equation again in the LaTeX Editor.
+
 Brackets, letters, and digits written right after a function name such as `\sin` or `\lim` are spaced as in LaTeX: `\sin(-x)`, `\lim_{x\to0} f(x)`, and `\sin 2x` show no extra gap. In Word they become the function's argument; this only sets the spacing and does not say what the function applies to. In `\sin x, y`, Word still leaves a small gap before the comma.
 
 `\sfrac` and `\nicefrac` produce skewed fractions.

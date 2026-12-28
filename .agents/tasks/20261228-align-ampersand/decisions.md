@@ -1,0 +1,2 @@
+- [Codex] Used a temporary XML attribute to mark literal ampersands because it survives copied arrow labels. The final pass removes every marker before returning the output.
+- [Codex] Added exact XML comparisons, nested arrow-label coverage, and a writer test reproducing Word’s recorded merged-run representation.

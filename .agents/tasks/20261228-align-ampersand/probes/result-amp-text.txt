@@ -1,0 +1,3 @@
+﻿[$$a:b$$] | paragraph [U+D835U+DC4EU+2004:U+2004U+D835U+DC4F] | inserted [aU+2004] box{([:])} [U+2004b] | stored [aU+2004] box{([:])} [U+2004b] | reopened [aU+2004] box{([:])} [U+2004b] | read back [a:b]
+[$a:b$] | paragraph [see U+D835U+DC4EU+2004:U+2004U+D835U+DC4F here] | inserted [aU+2004] box{([:])} [U+2004b] | stored [aU+2004] box{([:])} [U+2004b] | reopened [aU+2004] box{([:])} [U+2004b] | read back [a:b]
+[$a\&b$] | paragraph [see U+D835U+DC4E&U+D835U+DC4F here] | inserted [a] box{([&])} [b] | stored [a] box{([&])} [b] | reopened [a] box{([&])} [b] | read back [a\&b]

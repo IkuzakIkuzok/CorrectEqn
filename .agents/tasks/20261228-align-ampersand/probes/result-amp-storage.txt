@@ -1,0 +1,26 @@
+﻿[$$\begin{aligned}a\&b&=c\\dd&=e\end{aligned}$$] | paragraph [U+D835U+DC4E&U+D835U+DC4F&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{([a] box{([&])} [b&=c]) ([dd&=e])} | stored eqArr{([a] box{([&])} [b&=c]) ([dd&=e])} | reopened eqArr{([a] box{([&])} [b&=c]) ([dd&=e])} | read back [\begin{align*}
+  a\&b &= c\\
+  dd &= e
+\end{align*}]
+[$$\begin{aligned}a\text{&}b&=c\\dd&=e\end{aligned}$$] | paragraph [U+D835U+DC4E&U+D835U+DC4F&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{([a] [& nor] [b&=c]) ([dd&=e])} | stored eqArr{([a] [& nor] [b&=c]) ([dd&=e])} | reopened eqArr{([a] [& nor] [b&=c]) ([dd&=e])} | read back [\begin{align*}
+  a\text{&}b &= c\\
+  dd &= e
+\end{align*}]
+[$$\begin{aligned}a\probeplainamp b&=c\\dd&=e\end{aligned}$$] | paragraph [U+D835U+DC4E&U+D835U+DC4F&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{([a&b&=c]) ([dd&=e])} | stored eqArr{([a&b&=c]) ([dd&=e])} | reopened eqArr{([a&b&=c]) ([dd&=e])} | read back [refused: m:t]
+[$$\begin{aligned}a\;\&\;b&=c\\dd&=e\end{aligned}$$] | paragraph [U+D835U+DC4EU+2004&U+2004U+D835U+DC4F&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{([aU+2004] box{([&])} [U+2004b&=c]) ([dd&=e])} | stored eqArr{([aU+2004] box{([&])} [U+2004b&=c]) ([dd&=e])} | reopened eqArr{([aU+2004] box{([&])} [U+2004b&=c]) ([dd&=e])} | read back [\begin{align*}
+  a\;\&\;b &= c\\
+  dd &= e
+\end{align*}]
+[$$\begin{align}a\&b&=c&x&=y\\dd&=e&z&=w\end{align}$$] | paragraph [U+D835U+DC4E&U+D835U+DC4F&=U+D835U+DC50U+2003&U+D835U+DC65&=U+D835U+DC66#(1)U+D835U+DC51U+D835U+DC51&=U+D835U+DC52U+2003&U+D835U+DC67&=U+D835U+DC64#(2)] | inserted eqArr{([a] box{([&])} [b&=c] [U+2003] [&x&=y#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [1 sty=p] [ sty=p] [)]) ([dd&=e] [U+2003] [&z&=w#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [2 sty=p] [ sty=p] [)])} | stored eqArr{([a] box{([&])} [b&=c] [U+2003] [&x&=y#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [1 sty=p] [ sty=p] [)]) ([dd&=e] [U+2003] [&z&=w#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [2 sty=p] [ sty=p] [)])} | reopened eqArr{([a] box{([&])} [b&=c] [U+2003] [&x&=y#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [1 sty=p] [ sty=p] [)]) ([dd&=e] [U+2003] [&z&=w#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [2 sty=p] [ sty=p] [)])} | read back [\begin{align}
+  a\&b &= c & x &= y\\
+  dd &= e & z &= w
+\end{align}]
+[$$\begin{split}a\&b&=c\\dd&=e\end{split}$$] | paragraph [U+D835U+DC4E&U+D835U+DC4F&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52] | inserted eqArr{([a] box{([&])} [b&=c]) ([dd&=e])} | stored eqArr{([a] box{([&])} [b&=c]) ([dd&=e])} | reopened eqArr{([a] box{([&])} [b&=c]) ([dd&=e])} | read back [\begin{align*}
+  a\&b &= c\\
+  dd &= e
+\end{align*}]
+[$\begin{aligned}a\&b&=c\\dd&=e\end{aligned}$] | paragraph [see U+D835U+DC4E&U+D835U+DC4F&=U+D835U+DC50U+D835U+DC51U+D835U+DC51&=U+D835U+DC52 here] | inserted eqArr{([a] box{([&])} [b&=c]) ([dd&=e])} | stored eqArr{([a] box{([&])} [b&=c]) ([dd&=e])} | reopened eqArr{([a] box{([&])} [b&=c]) ([dd&=e])} | read back [\begin{aligned}
+  a\&b &= c\\
+  dd &= e
+\end{aligned}]
+[$a\&b+c\&d$] | paragraph [see U+D835U+DC4E&U+D835U+DC4F+U+D835U+DC50&U+D835U+DC51 here] | inserted [a] box{([&])} [b+c] box{([&])} [d] | stored [a] box{([&])} [b+c] box{([&])} [d] | reopened [a] box{([&])} [b+c] box{([&])} [d] | read back [a\&b+c\&d]
