@@ -1,0 +1,36 @@
+P1: omaths 1; missing after insert: none
+P2: omaths 1; missing after insert: none
+P3: omaths 1; missing after insert: none
+P4: omaths 1; missing after insert: none
+P5: omaths 1; missing after insert: none
+P6: omaths 1; missing after insert: none
+P7: omaths 1; missing after insert: none
+P8: omaths 1; missing after insert: none
+P9: omaths 1; missing after insert: none
+P10: omaths 1; missing after insert: none
+P11: omaths 1; missing after insert: none
+P12: omaths 1; missing after insert: none
+P13: omaths 1; missing after insert: none
+P14: omaths 1; missing after insert: none
+P15: omaths 1; missing after insert: none
+P16: omaths 1; missing after insert: none
+P17: omaths 1; missing after insert: none
+P18: omaths 1; missing after insert: none
+P1 reopened: missing: none
+P2 reopened: missing: none
+P3 reopened: missing: none
+P4 reopened: missing: none
+P5 reopened: missing: none
+P6 reopened: missing: none
+P7 reopened: missing: none
+P8 reopened: missing: none
+P9 reopened: missing: none
+P10 reopened: missing: none
+P11 reopened: missing: none
+P12 reopened: missing: none
+P13 reopened: missing: none
+P14 reopened: missing: none
+P15 reopened: missing: none
+P16 reopened: missing: none
+P17 reopened: missing: none
+P18 reopened: missing: none

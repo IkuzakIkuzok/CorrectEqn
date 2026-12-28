@@ -1,0 +1,20 @@
+nor-ref.ps1, plain hidden Word, 2026-12-28. Results in result-nor-ref.txt, neq-<n>.png (equation right after
+insertion) and nref-<n>.png (reference paragraph, field unlinked). N1-N7 have no bookmark, so their REF shows
+"Error! Reference source not found." by design. The rows are unchanged after save and reopen in every case; Word does not
+merge a nor run with the math runs "x#(" before it.
+Drawn number (body x):
+N1  # nor(a&b)              (a&b)    upright, text font
+N2  # nor(#1)               (#1)
+N3  # nor(&)                (&)
+N4  # nor a&b   (tag*)      a&b
+N5  # nor #1    (tag*)      #1
+N6  # nor &     (tag*)      NOTHING: no number, and x moves left (the lone & is taken as an alignment point)
+N7  # nor(A)                (A)      upright (math run (A) is italic, T10 of result-render-main.txt)
+N8  #( BM[nor a&b] )        (a&b)    REF "a&b" as one plain run, paragraph left-aligned
+N9  #( BM[nor &] )          ()       the lone & is NOT drawn; REF "&" plain
+N10 #( BM[nor #] )          ()       the lone # is NOT drawn; REF "#" plain
+N11 nor( BM[nor a&b] nor)   (a&b)    REF "a&b"
+N12 #( BM[nor A] )          (A)      REF "A" plain (a math run gives U+1D434, K1 of result-bookmark-ref.txt)
+N13 # BM[nor #1]  (tag*)    #1       REF "#1"
+So a nor run holding & or # with other characters is drawn after the separator and gives a plain REF result; a nor run
+holding only & or only # directly in the row is not drawn, inside a bookmark or not.

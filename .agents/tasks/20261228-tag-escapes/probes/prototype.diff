@@ -1,0 +1,478 @@
+diff --git a/CorrectEqn.Core/Latex/LatexMathLocator.cs b/CorrectEqn.Core/Latex/LatexMathLocator.cs
+index 14561c3..5414b28 100644
+--- a/CorrectEqn.Core/Latex/LatexMathLocator.cs
++++ b/CorrectEqn.Core/Latex/LatexMathLocator.cs
+@@ -13,6 +13,10 @@ public static class LatexMathLocator
+ 
+         string? closer = null;
+         var start = 0;
++        // In display math, a lone dollar inside a group opens math inside the group (a \tag text); the next dollar
++        // closes it.
++        var depth = 0;
++        var inner = false;
+         for (var position = 0; position < text.Length;)
+         {
+             string? token = null;
+@@ -23,6 +27,11 @@ public static class LatexMathLocator
+                 if (text[position + 1] is '(' or '[' or ')' or ']')
+                     token = text.Substring(position, length);
+             }
++            else if (text[position] == '$' && closer is "$$" or @"\]" && (inner || depth > 0
++                && (position + 1 == text.Length || text[position + 1] != '$')))
++            {
++                inner = !inner;
++            }
+             else if (text[position] == '$')
+             {
+                 // A single-dollar math closes at the first dollar, even before another dollar.
+@@ -33,6 +42,14 @@ public static class LatexMathLocator
+             {
+                 return null;
+             }
++            else if (text[position] == '{' && closer is not null)
++            {
++                depth++;
++            }
++            else if (text[position] == '}' && closer is not null)
++            {
++                depth--;
++            }
+ 
+             if (token is not null)
+             {
+@@ -40,6 +57,8 @@ public static class LatexMathLocator
+                 {
+                     if (token is @"\)" or @"\]") return null;
+                     start = position;
++                    depth = 0;
++                    inner = false;
+                     closer = token switch { @"\(" => @"\)", @"\[" => @"\]", _ => token };
+                 }
+                 else
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Numbering.cs b/CorrectEqn.Core/Parsing/LatexParser.Numbering.cs
+index 93da2a2..eb7a47f 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Numbering.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Numbering.cs
+@@ -1,7 +1,9 @@
++using CorrectEqn.Core.Latex;
+ using CorrectEqn.Core.Numbering;
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
++using System.Text;
+ using System.Xml.Linq;
+ using static CorrectEqn.Core.Omml;
+ 
+@@ -35,13 +37,98 @@ internal sealed partial class LatexParser
+             if (row.Tag is not null) throw Error(LatexErrorKind.MisplacedToken, position);
+             var star = Peek() == "*";
+             if (star) Take();
+-            var tag = RawGroup(token);
+             row.TagStar = star;
+-            row.Tag = star ? tag : "(" + tag + ")";
++            row.Tag = TagContent(token, row);
+         }
+         else row.Suppress = true;
+     }
+ 
++    // The text of \tag is normal text with the escapes of \text; $...$ in it gives math runs.
++    // A run holding only & or # is not drawn in a row, so it is marked to be boxed.
++    private List<XElement> TagContent(string token, Row row)
++    {
++        if (Peek() != "{") throw Error(LatexErrorKind.MissingArgument, detail: token);
++        Take();
++        var start = this.index;
++        var content = new List<XElement>();
++        var text = new StringBuilder();
++        int? textMark = null;
++        var depth = 1;
++        void Mark(XElement run, int position)
++        {
++            run.SetAttributeValue(LiteralAmpersand, true);
++            if (row.TagBoxPosition is null || position < row.TagBoxPosition) row.TagBoxPosition = position;
++        }
++        void Flush()
++        {
++            if (text.Length == 0) return;
++            var run = Run(text.ToString());
++            Properties(run).Add(E("nor"));
++            if (text.ToString() is "&" or "#") Mark(run, textMark!.Value);
++            content.Add(run);
++            text.Clear();
++            textMark = null;
++        }
++        var saved = recorder;
++        recorder = null;
++        while (true)
++        {
++            if (this.index >= this.limit) throw Error(LatexErrorKind.UnbalancedGroup);
++            var c = this.source[this.index];
++            if (c == '\\')
++            {
++                var end = LatexLexer.ControlSequenceEnd(this.source, this.index, this.limit);
++                var command = this.source.Substring(this.index, end - this.index);
++                if (command is @"\&" or @"\%" or @"\$" or @"\#" or @"\_" or @"\{" or @"\}")
++                {
++                    if (command[1] is '&' or '#') textMark ??= this.index;
++                    text.Append(command[1]);
++                }
++                else if (command == @"\textbackslash")
++                {
++                    text.Append('\\');
++                    while (end < this.limit && this.source[end] == ' ') end++;
++                    if (end + 1 < this.limit && this.source[end] == '{' && this.source[end + 1] == '}') end += 2;
++                }
++                else text.Append(command);
++                this.index = end;
++                continue;
++            }
++            if (c == '$')
++            {
++                Flush();
++                var open = this.index++;
++                // Like the rest of the number, its math is not colored by an outer \color.
++                var color = this.activeColor;
++                this.activeColor = null;
++                var math = Sequence(() => Peek() is "$" or "}" or "");
++                this.activeColor = color;
++                if (Peek() != "$") throw Error(LatexErrorKind.UnclosedDelimiter, open, "$");
++                var close = this.index;
++                Take();
++                if (math.Any(node => node.Name != M + "r" || node.Element(M + "t") is null))
++                    throw Error(LatexErrorKind.MisplacedToken, open);
++                foreach (var run in math.Where(run => run.Value is "&" or "#"))
++                {
++                    var escape = this.source.IndexOf(run.Value == "&" ? @"\&" : @"\#", open, close - open, StringComparison.Ordinal);
++                    Mark(run, escape < 0 ? open : escape);
++                }
++                content.AddRange(math);
++                continue;
++            }
++            if (c == '{') depth++;
++            if (c == '}' && --depth == 0) break;
++            if (c is '&' or '#') textMark ??= this.index;
++            text.Append(c);
++            this.index++;
++        }
++        Flush();
++        this.index++;
++        recorder = saved;
++        recorder?.Raw(start - 1, this.index);
++        return content;
++    }
++
+     private XElement EquationArray(List<Row> rows, string? baseJc = null)
+         => E("eqArr", baseJc is not null || rows.Any(Numbered)
+             ? E("eqArrPr", baseJc is null ? null : Val("baseJc", baseJc), rows.Any(Numbered) ? Val("maxDist", "1") : null)
+@@ -60,14 +147,15 @@ internal sealed partial class LatexParser
+         result.Add(Run("#"));
+         if (row.Tag is not null)
+         {
+-            if (bookmarkName is null) result.Add(Run(row.Tag));
++            // A REF field to a bookmark holding a box draws a math zone in the body text.
++            if (bookmarkName is not null && row.TagBoxPosition is { } boxed) throw Error(LatexErrorKind.MisplacedToken, boxed);
++            List<XElement> number = row.Tag.Count == 0 && row.TagStar ? [Run("")] : row.Tag;
++            if (!row.TagStar) result.Add(Run("("));
++            if (bookmarkName is null) result.Add(number);
+             else
+-            {
+-                if (!row.TagStar) result.Add(Run("("));
+                 result.Add(new XElement(W + "bookmarkStart", new XAttribute(W + "name", bookmarkName)),
+-                    Run(row.TagStar ? row.Tag : row.Tag.Substring(1, row.Tag.Length - 2)), new XElement(W + "bookmarkEnd"));
+-                if (!row.TagStar) result.Add(Run(")"));
+-            }
++                    number, new XElement(W + "bookmarkEnd"));
++            if (!row.TagStar) result.Add(Run(")"));
+         }
+         else
+         {
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index 8e77d98..d953c83 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -44,7 +44,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     private sealed class Row
+     {
+         internal readonly List<XElement> Content = [];
+-        internal string? Tag;
++        internal List<XElement>? Tag;
++        internal int? TagBoxPosition;
+         internal bool TagStar;
+         internal string? Label;
+         internal int LabelPosition;
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+index d87817a..96df1fd 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+@@ -314,7 +314,7 @@ public static partial class OmmlLatexWriter
+         foreach (var row in source)
+         {
+             var content = row.Elements().ToList();
+-            var suffix = numbered ? ReadNumber(content, automatic) : "";
++            var suffix = numbered ? ReadNumber(content, automatic, rowStyle) : "";
+             // A lone tagged row needs no environment unless it has alignment markers.
+             if (singleTag && !content.Any(IsAlignmentRun)) return Sequence(content, style) + suffix;
+             // Word merges alignment markers with ordinary text. Each second &
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Numbering.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Numbering.cs
+index 729273a..7eca90e 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Numbering.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Numbering.cs
+@@ -1,6 +1,8 @@
+ using CorrectEqn.Core.Numbering;
++using System;
+ using System.Collections.Generic;
+ using System.Linq;
++using System.Text;
+ using System.Xml.Linq;
+ using static CorrectEqn.Core.Omml;
+ 
+@@ -50,42 +52,51 @@ public static partial class OmmlLatexWriter
+         }
+     }
+ 
+-    // After normalization the # and any opening parenthesis share a run with
+-    // ordinary row text. A bookmark around "(A)" preserves the star in \tag*{(A)}.
+-    private static string ReadNumber(List<XElement> content, bool automatic)
++    private static bool IsNormalText(XElement item) => item.Element(M + "rPr")?.Element(M + "nor") is not null;
++
++    private static bool IsMarkup(XElement item) =>
++        item.Name == W + "bookmarkStart" || item.Name == W + "bookmarkEnd" || item.Element(W + "fldChar") is not null;
++
++    // Word takes the first # in a math run directly in the row as the number separator. After
++    // normalization the # and any opening parenthesis share a run with ordinary row text.
++    // A bookmark around "(A)" preserves the star in \tag*{(A)}.
++    private static string ReadNumber(List<XElement> content, bool automatic, Style style)
+     {
+-        var mark = content.FindIndex(item => item.Name == W + "bookmarkStart" || item.Name == W + "bookmarkEnd"
+-            || item.Element(W + "fldChar") is not null);
+-        var index = (mark < 0 ? content.Count : mark) - 1;
+-        var run = index >= 0 ? content[index] : null;
+-        var hash = run?.Name == M + "r" && run.Elements().Count() == 1 ? run.Value.LastIndexOf('#') : -1;
+-        if (hash < 0)
++        var index = content.FindIndex(item => item.Name == M + "r" && item.Element(M + "t") is { } text
++            && !IsNormalText(item) && text.Value.IndexOf('#') >= 0);
++        if (index < 0)
+         {
+-            if (mark >= 0) throw Unsupported(content[mark].Element(W + "fldChar") ?? content[mark]);
++            if (content.FirstOrDefault(IsMarkup) is { } mark) throw Unsupported(mark.Element(W + "fldChar") ?? mark);
+             return automatic ? @"\notag" : "";
+         }
+ 
+-        var value = run!.Value;
+-        var tag = value.Substring(hash + 1);
++        var value = content[index].Value;
++        var hash = value.IndexOf('#');
+         var tail = content.GetRange(index + 1, content.Count - index - 1);
+         content.RemoveRange(index, content.Count - index);
+         if (hash > 0) content.Add(Run(value.Substring(0, hash)));
++        if (hash + 1 < value.Length) tail.Insert(0, Run(value.Substring(hash + 1)));
+ 
+-        if (tail.Count == 0)
++        var parenthesized = false;
++        if (tail.Count > 0 && tail[0] is { } open && open.Name == M + "r" && !IsNormalText(open) && open.Value.StartsWith("(", StringComparison.Ordinal)
++            && tail[tail.Count - 1] is { } close && close.Name == M + "r" && !IsNormalText(close) && close.Value.EndsWith(")", StringComparison.Ordinal)
++            && (open != close || open.Value.Length >= 2))
+         {
+-            return tag.Length >= 2 && tag[0] == '(' && tag[tag.Length - 1] == ')'
+-                ? @"\tag" + Braces(tag.Substring(1, tag.Length - 2)) : @"\tag*" + Braces(tag);
++            parenthesized = true;
++            if (open == close) tail[0] = Run(open.Value.Substring(1, open.Value.Length - 2));
++            else
++            {
++                tail[0] = Run(open.Value.Substring(1));
++                tail[tail.Count - 1] = Run(close.Value.Substring(0, close.Value.Length - 1));
++            }
++            tail.RemoveAll(item => item.Name == M + "r" && item.Element(M + "t")?.Value.Length == 0 && !IsNormalText(item)
++                && item.Element(W + "rPr") is null);
+         }
+ 
+-        var first = tail[0];
+-        var last = tail.Last();
+-        var parenthesized = tag == "(" && last.Name == M + "r" && last.Value == ")";
+-        if (parenthesized) tail.RemoveAt(tail.Count - 1);
+-        else if (tag.Length != 0) throw Unsupported(first.Element(W + "fldChar") ?? first);
+-
+         var label = "";
+-        if (first.Name == W + "bookmarkStart")
++        if (tail.Count > 0 && tail[0].Name == W + "bookmarkStart")
+         {
++            var first = tail[0];
+             var name = (string?)first.Attribute(W + "name") ?? "";
+             if (EquationLabels.LabelOf(name) is not { } decoded || tail.Count < 2 || tail.Last().Name != W + "bookmarkEnd")
+                 throw Unsupported(first);
+@@ -99,8 +110,34 @@ public static partial class OmmlLatexWriter
+             if (!parenthesized || tail.Count != 4) throw Unsupported(field);
+             return label;
+         }
+-        if (label.Length == 0 || tail.Count > 1 || tail.Count == 1 && tail[0].Name != M + "r")
+-            throw Unsupported(first);
+-        return (parenthesized ? @"\tag" : @"\tag*") + Braces(tail.Count == 0 ? "" : tail[0].Value) + label;
++        if (tail.FirstOrDefault(IsMarkup) is { } other) throw Unsupported(other.Element(W + "fldChar") ?? other);
++        return (parenthesized ? @"\tag" : @"\tag*") + Braces(NumberText(tail, style)) + label;
++    }
++
++    // Normal text keeps the escapes of \text; math runs are written between $ signs.
++    private static string NumberText(List<XElement> items, Style style)
++    {
++        var result = new StringBuilder();
++        var math = new List<XElement>();
++        void FlushMath()
++        {
++            if (math.Count == 0) return;
++            result.Append('$').Append(Sequence(math, style)).Append('$');
++            math.Clear();
++        }
++        foreach (var item in items)
++        {
++            var boxed = item.Name == M + "box" && item.Elements(M + "e").SingleOrDefault()?.Elements().SingleOrDefault() is { } inner
++                && inner.Name == M + "r" && inner.Value is "&" or "#" ? inner : null;
++            var run = boxed ?? item;
++            if (run.Name == M + "r" && IsNormalText(run) && run.Element(W + "rPr") is null)
++            {
++                FlushMath();
++                result.Append(EscapeText(run.Value));
++            }
++            else math.Add(boxed is null ? item : new XElement(boxed));
++        }
++        FlushMath();
++        return result.ToString();
+     }
+ }
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+index 6ae3a45..1169ae1 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+@@ -292,7 +292,12 @@ public static partial class OmmlLatexWriter
+         if (value == "&" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr")
+             return @"\text{&}";
+ 
+-        var result = new StringBuilder(@"\text{");
++        return @"\text{" + EscapeText(value) + "}";
++    }
++
++    private static string EscapeText(string value)
++    {
++        var result = new StringBuilder();
+         for (var i = 0; i < value.Length; i++)
+         {
+             var c = value[i];
+@@ -308,7 +313,7 @@ public static partial class OmmlLatexWriter
+                 result.Append(c);
+             }
+         }
+-        return result.Append('}').ToString();
++        return result.ToString();
+     }
+ 
+     private static string RunText(XElement run, Style styleContext, bool boxed = false, bool includeFont = true)
+diff --git a/CorrectEqn/Numbering/EquationLabelView.cs b/CorrectEqn/Numbering/EquationLabelView.cs
+index 754b254..e4b6443 100644
+--- a/CorrectEqn/Numbering/EquationLabelView.cs
++++ b/CorrectEqn/Numbering/EquationLabelView.cs
+@@ -65,41 +65,66 @@ internal static class EquationLabelView
+     private static NumberedRow? ReadRow(Word.OMath row, Word.Range equationRange)
+     {
+         var rowRange = row.Range;
+-        var number = RangeAfterLastHash(rowRange);
++        var number = RangeAfterSeparator(row, rowRange);
+         if (number is null) return null;
+-        if (OverlapsMathObject(row, number)) return null;
+-        if (!TryNarrowNumber(number)) return null;
++        if (OverlapsMathObject(row, number) || HoldsUndrawnText(row, number)) return null;
++        if (!TryNarrowNumber(row, number)) return null;
+         var label = FindLabel(rowRange);
+         return new NumberedRow(number.Text, label, number, equationRange);
+     }
+ 
+-    private static Word.Range? RangeAfterLastHash(Word.Range rowRange)
++    // Word's separator: the first # in a math text item of the row; normal-text items and boxes are never searched.
++    private static Word.Range? RangeAfterSeparator(Word.OMath row, Word.Range rowRange)
+     {
+-        var number = rowRange.Duplicate;
+-        var start = -1;
+-        // Use document positions: field codes are absent from Range.Text.
+-        for (var position = rowRange.Start; position < rowRange.End; position++)
++        foreach (Word.OMathFunction part in row.Functions)
+         {
+-            number.SetRange(position, position + 1);
+-            if (number.Text == "#") start = number.End;
++            if (part.Type != Word.WdOMathFunctionType.wdOMathFunctionText) continue;
++            var item = part.Range;
++            var number = item.Duplicate;
++            // Use document positions: field codes are absent from Range.Text.
++            for (var position = item.Start; position < item.End; position++)
++            {
++                number.SetRange(position, position + 1);
++                if (number.Text != "#") continue;
++                if (number.End == rowRange.End) return null;
++                number.SetRange(number.End, rowRange.End);
++                return number;
++            }
+         }
+-        if (start < 0 || start == rowRange.End) return null;
+-        number.SetRange(start, rowRange.End);
+-        return number;
++        return null;
++    }
++
++    // Word draws no # or & in a math text item after the separator.
++    private static bool HoldsUndrawnText(Word.OMath row, Word.Range number)
++    {
++        foreach (Word.OMathFunction part in row.Functions)
++        {
++            if (part.Type != Word.WdOMathFunctionType.wdOMathFunctionText) continue;
++            var item = part.Range;
++            var start = Math.Max(item.Start, number.Start);
++            var end = Math.Min(item.End, number.End);
++            if (start >= end) continue;
++            // Positions are relative to the story: Document.Range would address the main text.
++            var piece = number.Duplicate;
++            piece.SetRange(start, end);
++            var text = piece.Text;
++            if (text is not null && (text.IndexOf('#') >= 0 || text.IndexOf('&') >= 0)) return true;
++        }
++        return false;
+     }
+ 
+     private static bool OverlapsMathObject(Word.OMath row, Word.Range number)
+     {
+         foreach (Word.OMathFunction part in row.Functions)
+         {
+-            if (part.Type != Word.WdOMathFunctionType.wdOMathFunctionText
++            if (part.Type is not (Word.WdOMathFunctionType.wdOMathFunctionText or Word.WdOMathFunctionType.wdOMathFunctionNormalText)
+                 && part.Range.Start < number.End && part.Range.End > number.Start)
+                 return true;
+         }
+         return false;
+     }
+ 
+-    private static bool TryNarrowNumber(Word.Range number)
++    private static bool TryNarrowNumber(Word.OMath row, Word.Range number)
+     {
+         if (number.Fields.Count != 0)
+         {
+@@ -112,11 +137,23 @@ internal static class EquationLabelView
+ 
+         var text = number.Text;
+         if (string.IsNullOrEmpty(text)) return false;
+-        if (text.Length > 2 && text.StartsWith("(", StringComparison.Ordinal) && text.EndsWith(")", StringComparison.Ordinal))
++        // Parentheses in normal text belong to a \tag* number.
++        if (text.Length > 2 && text.StartsWith("(", StringComparison.Ordinal) && text.EndsWith(")", StringComparison.Ordinal)
++            && InMathText(row, number.Start) && InMathText(row, number.End - 1))
+             number.SetRange(number.Start + 1, number.End - 1);
+         return true;
+     }
+ 
++    private static bool InMathText(Word.OMath row, int position)
++    {
++        foreach (Word.OMathFunction part in row.Functions)
++        {
++            if (part.Type == Word.WdOMathFunctionType.wdOMathFunctionText && part.Range.Start <= position && position < part.Range.End)
++                return true;
++        }
++        return false;
++    }
++
+     private static string? FindLabel(Word.Range rowRange)
+     {
+         foreach (Word.Bookmark bookmark in rowRange.Bookmarks)

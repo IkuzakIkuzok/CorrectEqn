@@ -51,9 +51,11 @@ public sealed class AlignmentAmpersandTests
     public void TagCreatesAnEquationArrayOnlyInDisplayMath()
     {
         const string source = @"a\&b\tag{1}";
+        var number = Run("1");
+        number.AddFirst(new XElement(M + "rPr", new XElement(M + "nor")));
         var expected = new XElement(M + "eqArr",
             new XElement(M + "eqArrPr", new XElement(M + "maxDist", new XAttribute(M + "val", "1"))),
-            Row(Run("a"), Box(), Run("b"), Run("#"), Run("(1)")));
+            Row(Run("a"), Box(), Run("b"), Run("#"), Run("("), number, Run(")")));
         AssertXml(expected, Assert.Single(Math(Convert(source, MathMode.Display)).Elements()));
         var error = Assert.Throws<LatexConversionException>(() => Convert(source, MathMode.Inline));
         Assert.Equal(LatexErrorKind.MisplacedToken, error.Kind);

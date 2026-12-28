@@ -1,0 +1,15 @@
+16:12:42 start main
+16:12:50 x\tag{A} 2.5 s
+16:12:51 x\tag{1} 0.9 s
+16:12:52 x\tag{1.2} 0.9 s
+16:12:52 x\tag{AB}\label{e} 0.6 s
+16:12:53 x\tag{$A$} 0.9 s
+16:12:54 x\tag{a$\alpha$b} 0.9 s
+16:12:56 x\tag{\&} 1.5 s
+16:12:56 x\tag{\#1} 0.6 s
+16:12:57 x\tag{a#b} 0.5 s
+16:12:57 x\tag*{B} 0.5 s
+16:12:58 x\tag{a\&b} 0.6 s
+16:12:59 \begin{equation}x\label{f}\end{equation} 0.9 s
+16:13:00 \begin{align}a&=b\tag{x\&y}\\c&=d\end{align} 0.9 s
+16:13:00 end main

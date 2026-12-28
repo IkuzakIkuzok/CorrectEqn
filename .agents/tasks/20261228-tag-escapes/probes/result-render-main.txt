@@ -1,0 +1,15 @@
+Render of render-main.tsv on main (4db4d4b), 2026-12-28, tools/render/Invoke-ConversionRender.ps1 (hidden Word).
+All 12 cases: one equation after insertion and after reopening, nothing missing (report.txt).
+Body | number as drawn:
+T1  x\tag{a&b}                                   x | (ab)       the & is not drawn
+T2  x\tag{a\&b}                                  x | (a, yen sign, b)
+T3  x\tag{#1}                                    x | (1)        the # inside the number is not drawn
+T4  x\#y\tag{1}                                  x | y(1)       the first # is the separator: y moves into the number
+T5  \begin{align}a&=b\tag{x&y}\\c&=d\end{align}  a = b | (xy) ; c = d | (1)   rows aligned at =, the & of the number not drawn
+T6  x\tag{50%}                                   x | (50%)
+T7  x\tag{a_b}                                   x | (a_b)      a and b in math italic
+T8  x\tag{{x}}                                   x | ({x})
+T9  x\tag{$5}                                    x | ($5)
+T10 x\tag{A}                                     x | (A)        A in math italic
+T11 x\tag*{a&b}                                  x | ab
+T12 x\label{e}\tag{a&b}                          x | (ab)       the & inside the bookmark is not drawn either

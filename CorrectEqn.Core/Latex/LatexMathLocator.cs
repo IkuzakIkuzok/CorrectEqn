@@ -13,6 +13,8 @@ public static class LatexMathLocator
 
         string? closer = null;
         var start = 0;
+        var depth = 0;
+        var innerMath = false;
         for (var position = 0; position < text.Length;)
         {
             string? token = null;
@@ -25,13 +27,25 @@ public static class LatexMathLocator
             }
             else if (text[position] == '$')
             {
-                // A single-dollar math closes at the first dollar, even before another dollar.
-                length = closer != "$" && position + 1 < text.Length && text[position + 1] == '$' ? 2 : 1;
-                token = length == 2 ? "$$" : "$";
+                var pair = position + 1 < text.Length && text[position + 1] == '$';
+                // A lone dollar in a display group opens math (as in \tag). The next dollar closes it,
+                // even if followed by another dollar starting a new math part.
+                if (closer is "$$" or @"\]" && (innerMath || depth > 0 && !pair)) innerMath = !innerMath;
+                else
+                {
+                    // A single-dollar math closes at the first dollar, even before another dollar.
+                    length = closer != "$" && pair ? 2 : 1;
+                    token = length == 2 ? "$$" : "$";
+                }
             }
             else if (text[position] == Obstacle && closer is not null)
             {
                 return null;
+            }
+            else if (closer is "$$" or @"\]")
+            {
+                if (text[position] == '{') depth++;
+                if (text[position] == '}') depth--;
             }
 
             if (token is not null)
@@ -40,6 +54,8 @@ public static class LatexMathLocator
                 {
                     if (token is @"\)" or @"\]") return null;
                     start = position;
+                    depth = 0;
+                    innerMath = false;
                     closer = token switch { @"\(" => @"\)", @"\[" => @"\]", _ => token };
                 }
                 else

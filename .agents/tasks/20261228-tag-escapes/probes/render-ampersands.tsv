@@ -1,0 +1,10 @@
+# Render on the prototype (probes/prototype.diff) for 20261228-tag-escapes: number text made only of several & or #
+# (spec review round 1). A normal-text run holding only one & or # is not drawn (WORD-BEHAVIOR); these are not boxed.
+Q1	Display	x\tag{\&\&}
+Q2	Display	x\tag*{\&\&}
+Q3	Display	x\tag{\#\#}
+Q4	Display	x\tag*{\#\#}
+Q5	Display	x\label{e}\tag{\&\&}
+Q6	Display	x\tag{\&\#}
+Q7	Display	x\tag{ \& }
+Q8	Display	\begin{align}a&=b\tag{\&\&}\\c&=d\end{align}

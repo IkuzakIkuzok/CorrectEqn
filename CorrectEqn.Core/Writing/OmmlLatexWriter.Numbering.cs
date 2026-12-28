@@ -1,6 +1,8 @@
 using CorrectEqn.Core.Numbering;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Xml.Linq;
 using static CorrectEqn.Core.Omml;
 
@@ -50,42 +52,37 @@ public static partial class OmmlLatexWriter
         }
     }
 
-    // After normalization the # and any opening parenthesis share a run with
-    // ordinary row text. A bookmark around "(A)" preserves the star in \tag*{(A)}.
-    private static string ReadNumber(List<XElement> content, bool automatic)
+    private static bool IsNormalText(XElement item) => item.Element(M + "rPr")?.Element(M + "nor") is not null;
+
+    private static bool IsMarkup(XElement item) =>
+        item.Name == W + "bookmarkStart" || item.Name == W + "bookmarkEnd" || item.Element(W + "fldChar") is not null;
+
+    // Word takes the first # in a math run directly in the row as the number separator. After
+    // normalization the # and any opening parenthesis share a run with ordinary row text.
+    // A bookmark around "(A)" preserves the star in \tag*{(A)}.
+    private static string ReadNumber(List<XElement> content, bool automatic, Style style)
     {
-        var mark = content.FindIndex(item => item.Name == W + "bookmarkStart" || item.Name == W + "bookmarkEnd"
-            || item.Element(W + "fldChar") is not null);
-        var index = (mark < 0 ? content.Count : mark) - 1;
-        var run = index >= 0 ? content[index] : null;
-        var hash = run?.Name == M + "r" && run.Elements().Count() == 1 ? run.Value.LastIndexOf('#') : -1;
-        if (hash < 0)
+        var index = content.FindIndex(item => item.Name == M + "r" && item.Element(M + "t") is { } text
+            && !IsNormalText(item) && text.Value.IndexOf('#') >= 0);
+        if (index < 0)
         {
-            if (mark >= 0) throw Unsupported(content[mark].Element(W + "fldChar") ?? content[mark]);
+            if (content.FirstOrDefault(IsMarkup) is { } mark) throw Unsupported(mark.Element(W + "fldChar") ?? mark);
             return automatic ? @"\notag" : "";
         }
 
-        var value = run!.Value;
-        var tag = value.Substring(hash + 1);
+        var value = content[index].Value;
+        var hash = value.IndexOf('#');
         var tail = content.GetRange(index + 1, content.Count - index - 1);
         content.RemoveRange(index, content.Count - index);
         if (hash > 0) content.Add(Run(value.Substring(0, hash)));
+        if (hash + 1 < value.Length) tail.Insert(0, Run(value.Substring(hash + 1)));
 
-        if (tail.Count == 0)
-        {
-            return tag.Length >= 2 && tag[0] == '(' && tag[tag.Length - 1] == ')'
-                ? @"\tag" + Braces(tag.Substring(1, tag.Length - 2)) : @"\tag*" + Braces(tag);
-        }
-
-        var first = tail[0];
-        var last = tail.Last();
-        var parenthesized = tag == "(" && last.Name == M + "r" && last.Value == ")";
-        if (parenthesized) tail.RemoveAt(tail.Count - 1);
-        else if (tag.Length != 0) throw Unsupported(first.Element(W + "fldChar") ?? first);
+        var parenthesized = StripNumberParentheses(tail);
 
         var label = "";
-        if (first.Name == W + "bookmarkStart")
+        if (tail.Count > 0 && tail[0].Name == W + "bookmarkStart")
         {
+            var first = tail[0];
             var name = (string?)first.Attribute(W + "name") ?? "";
             if (EquationLabels.LabelOf(name) is not { } decoded || tail.Count < 2 || tail.Last().Name != W + "bookmarkEnd")
                 throw Unsupported(first);
@@ -99,8 +96,57 @@ public static partial class OmmlLatexWriter
             if (!parenthesized || tail.Count != 4) throw Unsupported(field);
             return label;
         }
-        if (label.Length == 0 || tail.Count > 1 || tail.Count == 1 && tail[0].Name != M + "r")
-            throw Unsupported(first);
-        return (parenthesized ? @"\tag" : @"\tag*") + Braces(tail.Count == 0 ? "" : tail[0].Value) + label;
+        if (tail.FirstOrDefault(IsMarkup) is { } other) throw Unsupported(other.Element(W + "fldChar") ?? other);
+        return (parenthesized ? @"\tag" : @"\tag*") + Braces(NumberText(tail, style)) + label;
+    }
+
+    private static bool StripNumberParentheses(List<XElement> number)
+    {
+        if (number.Count == 0) return false;
+        var first = number[0];
+        var last = number.Last();
+        if (first.Name != M + "r" || IsNormalText(first) || !first.Value.StartsWith("(", StringComparison.Ordinal)
+            || last.Name != M + "r" || IsNormalText(last) || !last.Value.EndsWith(")", StringComparison.Ordinal))
+            return false;
+
+        // Work on copies so the normalized equation remains intact for the reconversion check.
+        var open = new XElement(first);
+        var close = first == last ? open : new XElement(last);
+        Child(open, "t").Value = open.Value.Substring(1);
+        Child(close, "t").Value = close.Value.Substring(0, close.Value.Length - 1);
+        number[0] = open;
+        number[number.Count - 1] = close;
+        number.RemoveAll(item => item.Name == M + "r" && item.Element(M + "t")?.Value.Length == 0
+            && !IsNormalText(item) && item.Element(W + "rPr") is null);
+        return true;
+    }
+
+    // Normal text keeps the escapes of \text; math runs are written between $ signs.
+    private static string NumberText(List<XElement> items, Style style)
+    {
+        var result = new StringBuilder();
+        var math = new List<XElement>();
+        void FlushMath()
+        {
+            if (math.Count == 0) return;
+            result.Append('$').Append(Sequence(math, style)).Append('$');
+            math.Clear();
+        }
+        foreach (var item in items)
+        {
+            var run = item;
+            if (item.Name == M + "box" && item.Element(M + "e")?.Elements().FirstOrDefault() is { } inner
+                && !inner.ElementsAfterSelf().Any() && inner.Name == M + "r" && inner.Value is "&" or "#")
+                run = new XElement(inner);
+            if (run.Name != M + "r") throw Unsupported(item);
+            if (IsNormalText(run) && run.Element(W + "rPr") is null)
+            {
+                FlushMath();
+                result.Append(EscapeText(run.Value));
+            }
+            else math.Add(run);
+        }
+        FlushMath();
+        return result.ToString();
     }
 }

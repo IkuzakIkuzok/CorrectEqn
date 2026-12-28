@@ -1,0 +1,18 @@
+14:48:16 start
+14:48:18 case K1 (A) plain tag, reference
+14:48:20 done K1 (A) plain tag, reference
+14:48:20 case K2 (a box(&) b)
+14:48:20 done K2 (a box(&) b)
+14:48:20 case K3 (box(#)) alone
+14:48:21 done K3 (box(#)) alone
+14:48:21 case K4 (box(&)) alone
+14:48:22 done K4 (box(&)) alone
+14:48:22 case K5 (box(#) 1) box first
+14:48:22 done K5 (box(#) 1) box first
+14:48:22 case K6 (1 box(#)) box last
+14:48:23 done K6 (1 box(#)) box last
+14:48:23 case K7 tag* box(#) alone
+14:48:24 done K7 tag* box(#) alone
+14:48:24 case K8 tag* box(#) 1
+14:48:24 done K8 tag* box(#) 1
+14:48:24 stopped

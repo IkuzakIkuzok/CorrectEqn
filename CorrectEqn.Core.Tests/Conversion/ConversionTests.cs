@@ -365,7 +365,9 @@ public sealed class ConversionTests
     {
         var xml = Convert(@"E=mc^2 \tag{1.2}", MathMode.Display);
         var row = Assert.Single(One(xml, "eqArr").Elements(M + "e"));
-        Assert.Equal(["#", "(1.2)"], row.Elements().Reverse().Take(2).Reverse().Select(Text));
+        var suffix = row.Elements().Reverse().Take(4).Reverse().ToArray();
+        Assert.Equal(["#", "(", "1.2", ")"], suffix.Select(Text));
+        Assert.Single(suffix[2].Elements(M + "rPr").Elements(M + "nor"));
         Assert.Empty(xml.Descendants(W + "fldSimple"));
         Assert.Empty(xml.Descendants(W + "instrText"));
     }

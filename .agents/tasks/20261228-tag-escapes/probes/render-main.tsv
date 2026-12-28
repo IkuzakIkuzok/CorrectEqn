@@ -1,0 +1,14 @@
+# Render on main (4db4d4b) for 20261228-tag-escapes (issue #43): how Word draws an equation number whose text holds
+# & or # (or other signs) after the row's # separator. On main the text of \tag is verbatim.
+T1	Display	x\tag{a&b}
+T2	Display	x\tag{a\&b}
+T3	Display	x\tag{#1}
+T4	Display	x\#y\tag{1}
+T5	Display	\begin{align}a&=b\tag{x&y}\\c&=d\end{align}
+T6	Display	x\tag{50%}
+T7	Display	x\tag{a_b}
+T8	Display	x\tag{{x}}
+T9	Display	x\tag{$5}
+T10	Display	x\tag{A}
+T11	Display	x\tag*{a&b}
+T12	Display	x\label{e}\tag{a&b}

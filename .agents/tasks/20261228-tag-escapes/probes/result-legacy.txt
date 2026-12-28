@@ -1,0 +1,36 @@
+Equations converted by main (4db4d4b, save.ps1), read back (OmmlLatexWriter.Write, display) by main and by the prototype
+(probes/prototype.diff), 2026-12-28. Columns: input on main | read-back by main | read-back by the prototype.
+x\tag{1} | x\tag{1} | x\tag{$1$}
+x\tag{A} | x\tag{A} | x\tag{$A$}
+x\tag{a} | x\tag{a} | x\tag{$a$}
+x\tag{A1} | x\tag{A1} | x\tag{$A1$}
+x\tag{1a} | x\tag{1a} | x\tag{$1a$}
+x\tag{1-2} | x\tag{1?2} | x\tag{$1-2$}
+x\tag{1.2} | x\tag{1.2} | x\tag{$1.2$}
+x\tag{1'} | x\tag{1Åå} | x\tag{$1'$}
+x\tag{*} | x\tag{?} | x\tag{$*$}
+x\tag{\alpha} | x\tag{\alpha} | x\tag{$\backslash alpha$}
+x\tag{a\&b} | x\tag{a\&b} | REFUSED m:t
+x\tag{a&b} | x\tag{a&b} | REFUSED m:t
+x\tag{50\%} | x\tag{50\%} | x\tag{$50\backslash\%$}
+x\tag{50%} | x\tag{50%} | x\tag{$50\%$}
+x\tag{#1} | x\#(\tag*{1)} | REFUSED m:t
+x\tag{\#1} | x\#(\backslash\tag*{1)} | REFUSED m:t
+x\tag{a_b} | x\tag{a_b} | x\tag{$a\_b$}
+x\tag{\{x\}} | x\tag{\{x\}} | x\tag{$\backslash\{x\backslash\}$}
+x\tag{$5} | x\tag{$5} | x\tag{$\$5$}
+x\tag{\textbackslash} | x\tag{\textbackslash} | x\tag{$\backslash textbackslash$}
+x\tag{a b} | x\tag{a b} | x\tag{$a\ b$}
+x\tag{} | x\tag{} | x\tag{}
+x\tag*{A} | x\tag*{A} | x\tag*{$A$}
+x\tag*{(A)} | x\tag{A} | x\tag{$A$}
+x\tag*{} | x\tag*{} | x\tag*{}
+x\label{e}\tag{A} | x\tag{A}\label{e} | x\tag{$A$}\label{e}
+x\label{e}\tag{1-2} | x\tag{1?2}\label{e} | x\tag{$1-2$}\label{e}
+x\label{e}\tag{a\&b} | x\tag{a\&b}\label{e} | REFUSED m:oMath
+x\label{e}\tag*{B} | x\tag*{B}\label{e} | x\tag*{$B$}\label{e}
+x\#y\tag{1} | x\#y\tag{1} | REFUSED m:t
+\begin{align}a&=b\tag{A}\\c&=d\end{align} | \begin{align} LF   a &= b\tag{A}\\ LF   c &= d LF \end{align} | \begin{align} LF   a &= b\tag{$A$}\\ LF   c &= d LF \end{align}
+\begin{align}a&=b\tag{x\&y}\\c&=d\label{z}\end{align} | \begin{align} LF   a &= b\tag{x\&y}\\ LF   c &= d\label{z} LF \end{align} | REFUSED m:t
+\begin{equation}a=b\label{eq:a}\end{equation} | \begin{equation} LF   a=b\label{eq:a} LF \end{equation} | \begin{equation} LF   a=b\label{eq:a} LF \end{equation}
+\begin{gather}a\tag{2.1}\\b\notag\end{gather} | \begin{gather*} LF   a\tag{2.1}\\ LF   b LF \end{gather*} | \begin{gather*} LF   a\tag{$2.1$}\\ LF   b LF \end{gather*}

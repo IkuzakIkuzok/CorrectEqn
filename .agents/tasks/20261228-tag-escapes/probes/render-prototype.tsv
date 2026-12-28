@@ -1,0 +1,20 @@
+# Render on the prototype (probes/prototype.diff) for 20261228-tag-escapes (issues #43, #48): the number text as
+# normal text, $...$ in it as math runs, boxed lone & and #, and a normal-text # in the body of a numbered row.
+P1	Display	\begin{align}a&=b\tag{1}\\c&=d\end{align}
+P2	Display	x\tag{A}
+P3	Display	x\tag{$A$}
+P4	Display	x\tag{a\&b}
+P5	Display	x\tag{50\%}
+P6	Display	x\tag{\&}
+P7	Display	x\tag*{\#}
+P8	Display	x\tag{$\#$1}
+P9	Display	x\tag{a$\alpha$b}
+P10	Display	\begin{align}a&=b\tag{x\&y}\\c&=d\end{align}
+P11	Display	x\tag{a&b}
+P12	Display	x\tag{#1}
+P13	Display	x\label{e}\tag{a\&b}
+P14	Display	\text{a#b}\tag{1}
+P15	Display	\text{a#b}=c
+P16	Display	x\tag{1.2}
+P17	Display	x\tag{$1.2$}
+P18	Display	x\tag{\{x\} \$5 a\_b}

@@ -138,7 +138,7 @@ public sealed class TextEscapeTests
             new XElement(M + "r", new XElement(W + "instrText", new XAttribute(XNamespace.Xml + "space", "preserve"),
                 @" SEQ Equation \* ARABIC ")), Field("separate"), Run("1"), Field("end"), Run(")"));
 
-        AssertRows(Convert(@"\text{\&}\tag{1}", MathMode.Display), Row(Box(), Run("#"), Run("(1)")));
+        AssertRows(Convert(@"\text{\&}\tag{1}", MathMode.Display), Row(Box(), Run("#"), Run("("), Text("1"), Run(")")));
         AssertRows(Convert(@"\begin{align}\text{\&}&=c\\d&=e\end{align}", MathMode.Display),
             NumberedRow(Box(), "c"), NumberedRow(Run("d"), "e"));
     }

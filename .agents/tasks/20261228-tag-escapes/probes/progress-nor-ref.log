@@ -1,0 +1,28 @@
+14:49:58 start
+14:50:00 case N1 nor (a&b)
+14:50:02 done N1 nor (a&b)
+14:50:02 case N2 nor (#1)
+14:50:03 done N2 nor (#1)
+14:50:03 case N3 nor (&)
+14:50:03 done N3 nor (&)
+14:50:03 case N4 tag* nor a&b
+14:50:04 done N4 tag* nor a&b
+14:50:04 case N5 tag* nor #1
+14:50:05 done N5 tag* nor #1
+14:50:05 case N6 tag* nor & alone
+14:50:05 done N6 tag* nor & alone
+14:50:05 case N7 nor (A)
+14:50:06 done N7 nor (A)
+14:50:06 case N8 ( BM[nor a&b] )
+14:50:07 done N8 ( BM[nor a&b] )
+14:50:07 case N9 ( BM[nor &] )
+14:50:07 done N9 ( BM[nor &] )
+14:50:07 case N10 ( BM[nor #] )
+14:50:08 done N10 ( BM[nor #] )
+14:50:08 case N11 nor( BM[nor a&b] nor)
+14:50:09 done N11 nor( BM[nor a&b] nor)
+14:50:09 case N12 ( BM[nor A] )
+14:50:09 done N12 ( BM[nor A] )
+14:50:09 case N13 tag* BM[nor #1]
+14:50:10 done N13 tag* BM[nor #1]
+14:50:10 stopped

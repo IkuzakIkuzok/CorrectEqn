@@ -513,7 +513,7 @@ $cases = [ordered]@{
         Convert-Paragraph $doc.Footnotes.Item(1).Range.Paragraphs.Item(2).Range
         foreach ($label in 'eq:t', 'eq:p', 'eq:q', 'eq:f') { Convert-Text $doc.Paragraphs.Item(3).Range "\eqref{$label}" }
         Show-Setup $doc
-        Test-Equal (Format-StoryText $doc.Paragraphs.Item(3).Range.Text) "see ($(Get-Italic 'A')), (1), (2) and ($(Get-Italic 'B')) here$([char]0x00B6)" 'references before'
+        Test-Equal (Format-StoryText $doc.Paragraphs.Item(3).Range.Text) "see (A), (1), (2) and (B) here$([char]0x00B6)" 'references before'
         $expected = Get-Snapshot $doc
         $renames = @(
             @{ Range = $doc.Paragraphs.Item(1).Range; Old = 'eq:t'; New = 'eq:t2'; OldName = 'CEq_eq_ct'; NewName = 'CEq_eq_ct2' },
@@ -525,7 +525,7 @@ $cases = [ordered]@{
             $expected = Get-RenamedSnapshot $expected $rename.OldName $rename.NewName
             Test-Snapshot (Get-Snapshot $doc) $expected "after renaming $($rename.Old)"
         }
-        Test-Equal (Format-StoryText $doc.Paragraphs.Item(3).Range.Text) "see ($(Get-Italic 'A')), (1), (2) and ($(Get-Italic 'B')) here$([char]0x00B6)" 'references after'
+        Test-Equal (Format-StoryText $doc.Paragraphs.Item(3).Range.Text) "see (A), (1), (2) and (B) here$([char]0x00B6)" 'references after'
         return $doc
     }
     # Spec 20261220-anchor-label-rows A10: renaming the label of an anchored equation; undo; reopen.

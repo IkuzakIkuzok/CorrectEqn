@@ -1,0 +1,4 @@
+G1 of the spec (2026-12-28): tools/render/Invoke-ConversionRender.ps1 -Samples render-prototype.tsv on the
+implementation (8690753, Release with test automation). The OMML of all 18 cases (case0.xml ... case17.xml) is byte for
+byte the same as on the prototype, and the sheets draw P1-P18 as in result-render-prototype.txt: normal-text numbers
+upright, $A$ italic, boxed & and # drawn, \tag{1} beside the automatic (1) alike, \tag{1.2} and \tag{$1.2$} alike.

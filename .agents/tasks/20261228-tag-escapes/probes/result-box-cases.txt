@@ -1,0 +1,19 @@
+Hand-written OMML from box-cases.py, rendered in hidden Word with tools/render/Invoke-OmmlProbe.ps1 -UseExistingCases,
+2026-12-28. Structure after save and reopen (Word's ShowXml, run properties and empty m:boxPr left out; [..] is one
+m:r, {BM .. BM} a bookmark). Drawn: body | number.
+B1  x # (a box(&) b)               x | (a&b)      [x#(a] box([&]) [b)]                   # and ( merged into the body run
+B2  x # ( {BM a box(&) b BM} )     x | (a&b)      [x#(] {BM [a] box([&]) [b] BM} [)]     bookmark kept around the box
+B3  x # (box(#) 1)                 x | (#1)       [x#(] box([#]) [1)]
+B4  x box(#) y # (1)               x#y | (1)      [x] box([#]) [y#(1)]                   the boxed # is not a separator
+B5  align, number (x box(&) y)     a = b | (x&y) ; c = d | (2)   rows aligned at =; [a&=b#(x] box([&]) [y)]
+B6  x # a box(&) b  (tag*)         x | a&b        [x#a] box([&]) [b]
+B7  x # box(#) 1  (tag*)           x | #1         [x#] box([#]) [1]
+B8  x # (box(&))                   x | (&)        [x#(] box([&]) [)]
+B9  x # ( {BM box(#) BM} )         x | (#)        [x#(] box([#]) [)]                     the bookmark is DROPPED (start and end)
+B10 unnumbered row x box(#) y      x#y            [x] box([#]) [y]
+B11 unnumbered row x # y           xy             [x#y]                                   main's \begin{gathered}x\#y\end{gathered}: # not drawn
+B12 x # (a&b)                      x | (ab)       [x#(a&b)]                               main's \tag{a&b}
+
+Correction from bookmark-ref.ps1 (result-bookmark-ref.txt): B9 lost its bookmark only because B2 in the same document
+already used the name CEq_e (Word keeps the first of two bookmarks with one name). In a document of its own, a bookmark
+around a lone box is kept after insertion and after reopening (K3, K4, K7).

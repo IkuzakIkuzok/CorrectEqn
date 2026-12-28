@@ -1,0 +1,38 @@
+== Automatic
+== Undo
+== Align
+== Tags
+  FAIL: number of paragraph 1: [C], expected [??]
+  FAIL: text of CEq_eq_cw: [C], expected [??]
+  FAIL: number of paragraph 2: [E], expected [??]
+  FAIL: text of CEq_eq_ce: [E], expected [??]
+  FAIL: number of paragraph 3: [(F)], expected [??]
+  FAIL: text of CEq_eq_cu: [(F)], expected [??]
+  FAIL: character before CEq_eq_cu: [#], expected [(]
+  FAIL: references: [see (C) and (F) here÷], expected [see (??) and ?? here÷]
+== Unnumbered
+== Errors
+== Stories
+  FAIL: Footnote: reference: [see (A) here÷], expected [see (??) here÷]
+  FAIL: Footnote: after reopening: bookmark text: [A], expected [??]
+  FAIL: Footnote: after reopening: reference: [see (A) here÷], expected [see (??) here÷]
+  FAIL: Endnote: reference: [see (A) here÷], expected [see (??) here÷]
+  FAIL: Endnote: after reopening: bookmark text: [A], expected [??]
+  FAIL: Endnote: after reopening: reference: [see (A) here÷], expected [see (??) here÷]
+  FAIL: TextBox: reference: [see (A) here÷], expected [see (??) here÷]
+  FAIL: TextBox: after reopening: bookmark text: [A], expected [??]
+  FAIL: TextBox: after reopening: reference: [see (A) here÷], expected [see (??) here÷]
+  FAIL: Header: reference: [see (A) here÷], expected [see (??) here÷]
+  FAIL: Header: after reopening: bookmark text: [A], expected [??]
+  FAIL: Header: after reopening: reference: [see (A) here÷], expected [see (??) here÷]
+  FAIL: Footer: reference: [see (A) here÷], expected [see (??) here÷]
+  FAIL: Footer: after reopening: bookmark text: [A], expected [??]
+  FAIL: Footer: after reopening: reference: [see (A) here÷], expected [see (??) here÷]
+== Comment
+== WordParenthesized
+== Several
+  FAIL: numbers: [1,2,3,C,E,(F)], expected [1,2,3,??,??,??]
+== Anchors
+  FAIL: A2: rows of the document: [A -], expected [?? -]
+  FAIL: A9: rows: [H -], expected [?? -]
+== 11 cases, 4 failed: Tags, Stories, Several, Anchors

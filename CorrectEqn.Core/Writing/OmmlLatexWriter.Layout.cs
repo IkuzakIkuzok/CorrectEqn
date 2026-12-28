@@ -314,7 +314,7 @@ public static partial class OmmlLatexWriter
         foreach (var row in source)
         {
             var content = row.Elements().ToList();
-            var suffix = numbered ? ReadNumber(content, automatic) : "";
+            var suffix = numbered ? ReadNumber(content, automatic, rowStyle) : "";
             // A lone tagged row needs no environment unless it has alignment markers.
             if (singleTag && !content.Any(IsAlignmentRun)) return Sequence(content, style) + suffix;
             // Word merges alignment markers with ordinary text. Each second &

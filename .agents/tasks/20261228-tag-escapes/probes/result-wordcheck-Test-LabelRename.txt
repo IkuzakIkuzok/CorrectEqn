@@ -1,0 +1,15 @@
+== Rename
+== PageReference
+== Undo
+== Reopen
+== Invalid
+== Same
+== Tracking
+== Tracked
+== TrackedElsewhere
+== OtherFields
+== Kinds
+  FAIL: references before: [see (A), (1), (2) and (B) here÷], expected [see (??), (1), (2) and (??) here÷]
+  FAIL: references after: [see (A), (1), (2) and (B) here÷], expected [see (??), (1), (2) and (??) here÷]
+== Anchor
+== 12 cases, 1 failed: Kinds

@@ -1,0 +1,33 @@
+17:14:04 start
+17:14:07 harness started
+17:14:07 conversion [$$x\tag{A}$$]
+17:14:08 saving
+17:14:09 reopening
+17:14:09 conversion [$$x\tag{a\&b}$$]
+17:14:10 saving
+17:14:11 reopening
+17:14:11 conversion [$$x\tag{$A$}$$]
+17:14:11 saving
+17:14:12 reopening
+17:14:13 conversion [$$x\tag{\&}$$]
+17:14:13 saving
+17:14:14 reopening
+17:14:15 conversion [$$x\tag*{\#}$$]
+17:14:15 saving
+17:14:16 reopening
+17:14:16 conversion [$$x\tag{$\#$1}$$]
+17:14:17 saving
+17:14:18 reopening
+17:14:18 conversion [$$x\tag{a$\alpha$b}$$]
+17:14:18 saving
+17:14:19 reopening
+17:14:20 conversion [$$x\label{e}\tag{a\&b}$$]
+17:14:20 saving
+17:14:21 reopening
+17:14:22 conversion [$$\begin{align}a&=b\tag{x\&y}\\c&=d\end{align}$$]
+17:14:22 saving
+17:14:24 reopening
+17:14:24 conversion [$$x\tag{50\%}$$]
+17:14:25 saving
+17:14:26 reopening
+17:14:26 stopped

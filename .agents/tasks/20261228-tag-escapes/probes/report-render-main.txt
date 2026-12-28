@@ -1,0 +1,24 @@
+T1: omaths 1; missing after insert: none
+T2: omaths 1; missing after insert: none
+T3: omaths 1; missing after insert: none
+T4: omaths 1; missing after insert: none
+T5: omaths 1; missing after insert: none
+T6: omaths 1; missing after insert: none
+T7: omaths 1; missing after insert: none
+T8: omaths 1; missing after insert: none
+T9: omaths 1; missing after insert: none
+T10: omaths 1; missing after insert: none
+T11: omaths 1; missing after insert: none
+T12: omaths 1; missing after insert: none
+T1 reopened: missing: none
+T2 reopened: missing: none
+T3 reopened: missing: none
+T4 reopened: missing: none
+T5 reopened: missing: none
+T6 reopened: missing: none
+T7 reopened: missing: none
+T8 reopened: missing: none
+T9 reopened: missing: none
+T10 reopened: missing: none
+T11 reopened: missing: none
+T12 reopened: missing: none

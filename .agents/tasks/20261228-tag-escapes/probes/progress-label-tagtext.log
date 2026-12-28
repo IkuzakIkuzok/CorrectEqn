@@ -1,0 +1,48 @@
+16:24:43 start
+16:24:49 x\tag{A} 1.6 s
+16:24:49 x\tag{1} 0.6 s
+16:24:50 x\tag{1.2} 0.5 s
+16:24:50 x\tag{AB}\label{e} 0.6 s
+16:24:51 x\tag*{B} 0.5 s
+16:24:51 x\tag*{(F)} 0.5 s
+16:24:52 x\tag{a$\alpha$b} 0.6 s
+16:24:53 x\tag{$A$} 0.5 s
+16:24:53 x\tag{a\&b} 0.6 s
+16:24:54 x\tag{\#1} 0.7 s
+16:24:54 x\tag{a#b} 0.5 s
+16:24:55 x\tag{\&} 0.5 s
+16:24:55 \begin{equation}x\label{f}\end{equation} 0.6 s
+16:24:56 \begin{align}a&=b\tag{x\&y}\\c&=d\end{align} 0.6 s
+16:24:57 x\#y\tag{1} 0.5 s
+16:24:57 legacy x#(A) 0.4 s
+16:24:57 legacy x#(a\&b) 0.2 s
+16:24:58 legacy x#(\#1) 0.3 s
+16:24:58 legacy x#y#(1) 0.2 s
+16:24:59 part 3 x\tag{A} 1.3 s
+16:25:00 part 3 x\tag{a$\alpha$b} 1.0 s
+16:25:01 part 3 x\tag*{(F)} 0.9 s
+16:25:01 end
+16:25:28 start
+16:25:34 x\tag{A} 2.4 s
+16:25:35 x\tag{1} 0.8 s
+16:25:36 x\tag{1.2} 0.6 s
+16:25:36 x\tag{AB}\label{e} 0.7 s
+16:25:37 x\tag*{B} 0.6 s
+16:25:37 x\tag*{(F)} 0.6 s
+16:25:38 x\tag{a$\alpha$b} 0.7 s
+16:25:39 x\tag{$A$} 0.6 s
+16:25:39 x\tag{a\&b} 0.8 s
+16:25:40 x\tag{\#1} 0.5 s
+16:25:41 x\tag{a#b} 0.5 s
+16:25:41 x\tag{\&} 0.5 s
+16:25:42 \begin{equation}x\label{f}\end{equation} 0.6 s
+16:25:43 \begin{align}a&=b\tag{x\&y}\\c&=d\end{align} 1.2 s
+16:25:44 x\#y\tag{1} 0.7 s
+16:25:45 legacy x#(A) 1.1 s
+16:25:45 legacy x#(a\&b) 0.2 s
+16:25:45 legacy x#(\#1) 0.2 s
+16:25:45 legacy x#y#(1) 0.3 s
+16:25:47 part 3 x\tag{A} 1.5 s
+16:25:48 part 3 x\tag{a$\alpha$b} 1.4 s
+16:25:49 part 3 x\tag*{(F)} 0.9 s
+16:25:49 end

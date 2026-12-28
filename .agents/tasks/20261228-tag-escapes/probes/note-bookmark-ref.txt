@@ -1,0 +1,9 @@
+bookmark-ref.ps1, plain hidden Word, 2026-12-28. Results in result-bookmark-ref.txt and ref-<n>.png.
+- Every bookmark (K1-K8) exists after insertion and after reopening, with the row unchanged.
+- REF to a bookmark holding a box: Result.Text is the box's character between two U+000D ([U+000D # U+000D 1] for K5),
+  and the result's XML holds an m:oMathPara > m:oMath with an EMPTY m:box followed by the character as a w:r, among the
+  field's ordinary runs (K2-K8). REF to a plain tag (K1) gives one run with the math italic character (U+1D434).
+- ref-<n>.png, drawn after Fields.Item(1).Unlink() (a picture of the live field shows "Error! Reference source not
+  found." for every case, K1 included, because the picture updates the field in a copy without the bookmark): K1
+  "ref [A]" left-aligned; K2-K8 "ref [a&b]", "ref [#]", "ref [&]", "ref [#1]", "ref [1#]", "ref [#]", "ref [#1]",
+  each paragraph CENTERED like display math. Not checked: how the live (not unlinked) field is drawn in a visible Word.

@@ -1,0 +1,10 @@
+tag-editing.ps1 on the prototype, visible Word, steps by the human, 2026-12-28; log progress-tag-editing.log.
+Equation x\tag{AB}: row [x#(] [AB nor] [)], read back x\tag{AB}.
+- Ctrl+Home, End: the caret goes to offset 9 (the end of the equation, before the paragraph mark); one Left puts it
+  right after ")" (offset 8).
+- Typing C there: Word adds a math-italic C to the math run ")" -> [)C]; the number is drawn "(AB)C"; the read-back is
+  x\tag*{$($AB$)C$} (accepted: its reconversion gives the same OMML).
+- Backspace x3: deletes C, then ")", then B; the read-backs are x\tag{AB}, x\tag*{$($AB}, x\tag*{$($A} (all accepted).
+  The first Backspace logged the caret outside the equation for one sample, then it was back at offset 8.
+- Ctrl+Z x3: restores B, ")" and C in turn, with the read-backs above in reverse.
+So text typed after the closing parenthesis joins the math run, not the normal-text run; every edited state reads back.
