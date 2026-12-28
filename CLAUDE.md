@@ -12,6 +12,7 @@ Reply to the human in the language they use. Write everything committed to the r
 2. **Write the spec**: Copy `.agents/spec-template.md` to `.agents/tasks/<Task ID>/spec.md`.
    - Read `docs/DEVELOPMENT.md` and copy the rules that apply to this task into "4. Constraints".
      Codex does not read it, so the spec is the only way these rules reach the implementation.
+   - Check earlier specs for limitations this task is meant to resolve (§8).
    - Put every externally observable decision in "3. Design".
    - Write test cases in "7. Acceptance criteria" before implementation.
    - Write each manual case by the rules in the template's section 7. Before presenting the spec, walk every manual
@@ -52,7 +53,11 @@ Reply to the human in the language they use. Write everything committed to the r
 7. **Review**: Check the diff, the tests, and `codex-notes.md` (§3).
 8. **Fix loop**: Handle each issue according to the classification in §2. Send work back to Codex **at most 3 times**; beyond that, report to the human and stop.
    **Re-run Validation from scratch after every change, whether Claude fixed something directly or Codex re-implemented it.** Do not move on while it fails.
-9. **Report completion**: Report to the human in the format in §5 and stop. The human does the merge.
+9. **Report completion**: If any required manual checks remain, present them as described in §5 and wait for the results.
+   Handle failures according to §2 and the fix loop above. Once the final Validation (including all applicable
+   manual checks) has passed and the review is complete, add any Later notes (§8), then report to the human in the
+   format in §5 and stop.
+   The human does the merge.
 
 ## 2. Issue classification
 
@@ -107,15 +112,21 @@ Recommendation:      Which option and why
 Provisional work:    (category 4 only) Which assumptions were made and what proceeded on them
 ```
 
+### Manual checks before completion
+
+If any acceptance criteria require manual verification, give each one as its own Confirm or Task, as appropriate
+(Confirm when the expected result is fixed, Task when the tester reports what they observe), with the complete steps
+of its row (common start included), so that each can be answered and rerun on its own. Wait for the results before
+adding Later notes or issuing the completion report.
+
 ### Completion report
 
 - Summary of changes (a few lines per file)
-- Validation results (the last commands run and their results; if any acceptance criteria require manual verification, give each one as its own Confirm or Task, as appropriate
-  (Confirm when the expected result is fixed, Task when the tester reports what they observe), with the complete steps
-  of its row (common start included), so that each can be answered and rerun on its own)
+- Validation results (the last commands run and their results, including the results of any applicable manual checks)
 - Decisions made within the granted freedom (summary of `decisions.md`)
 - Number of round trips with Codex and the main reasons for sending work back
 - Concerns / suggested next steps (if any)
+- Later notes added to earlier specs, or the listed limitations that turned out not to be resolved (required when "1. Objective" lists any; omit otherwise)
 
 ## 6. Git rules
 
@@ -139,6 +150,19 @@ Provisional work:    (category 4 only) Which assumptions were made and what proc
 Stored in `.agents/tasks/<Task ID>/`.
 
 - `spec.md` — the spec (as Approved by the human)
+  - Specs already merged into `main` are historical records. Never edit or delete their existing text, including
+    any earlier Later notes, even when a limitation they describe is later resolved. For specs not yet merged,
+    follow the approval and change rules in §1 and §2.
+  - The only allowed change is a **Later note** appended directly below the paragraph it refers to.
+    For a limitation stated in a table or list, put the note immediately after that table or list and identify
+    the row or item it refers to without changing the existing Markdown structure.
+    Append additional notes for the same paragraph or block after the existing notes.
+    Use this format:
+    `**Later note (YYYY-MM-DD)**: <what changed> in task <Task ID> (issue #N).`
+    Reference the Task ID and issue, not a commit hash: work-branch commits may not survive the merge.
+    If there is no associated issue, omit `(issue #N)`.
+  - When writing a spec, search `.agents/tasks/` for known limitations, Non-goals, or held-off items that the new task is meant to resolve, and list them in "1. Objective". **Do not add Later notes at this stage.**
+  - Add a Later note only after the resolution is verified: the final Validation has passed (including all applicable UI tests and manual checks: each Confirm answered Affirm, and each Task result reported and judged to meet the acceptance criteria) and the review is complete. Add it in its own commit, just before the completion report, and list each note in the report. If a listed limitation turns out not to be resolved, add no note and say so in the report.
 - `review.md` — Claude's review findings (appended on each send-back)
 - `decisions.md` — decisions made within the granted freedom (one line each; Claude records Codex's decisions from its final report)
 - `codex-notes.md` — Codex's final reports, copied by Claude after each run
