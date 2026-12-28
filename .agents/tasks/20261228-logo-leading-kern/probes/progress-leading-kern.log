@@ -1,0 +1,23 @@
+﻿12:32:45    0.0s start
+12:32:48    2.8s document ready
+12:32:49    3.7s property spacing | 0.3s
+12:32:49    3.8s property position | 0.0s
+12:32:49    3.8s property size | 0.0s
+12:32:49    3.9s property scaling | 0.1s
+12:32:49    4.1s property kerning | 0.1s
+12:32:49    4.2s property bold | 0.1s
+12:32:49    4.3s property fittext | 0.1s
+12:32:50    4.3s place after a tab | 0.1s
+12:32:50    4.4s place after a manual line break | 0.1s
+12:32:50    4.6s place after a space (control) | 0.1s
+12:32:50    4.9s representation none | 0.1s
+12:32:50    5.0s representation kern on L | 0.1s
+12:32:50    5.3s representation U+200B | 0.1s
+12:32:51    5.4s representation U+2060 | 0.0s
+12:32:51    5.7s representation ADVANCE | 0.1s
+12:32:51    5.9s place table cell start | 0.1s
+12:32:51    6.3s place footnote start | 0.2s
+12:32:52    6.4s place header start | 0.1s
+12:32:52    6.8s place text box start | 0.1s
+12:32:52    7.1s place comment start | 0.2s
+12:32:52    7.3s stopped

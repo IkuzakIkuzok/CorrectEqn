@@ -1,0 +1,25 @@
+﻿property spacing | typed [a] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0 xml {a|spacing=-75} | next [L] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0
+property position | typed [a] sz 10.5 pos 2 sp 0 scale 100 kern 1 b 0 fit 0 xml {a|position=4} | next [L] sz 10.5 pos 2 sp 0 scale 100 kern 1 b 0 fit 0
+property size | typed [a] sz 7.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0 xml {a|sz=15} | next [L] sz 7.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0
+property scaling | typed [a] sz 10.5 pos 0 sp 0 scale 80 kern 1 b 0 fit 0 xml {a|w=80} | next [L] sz 10.5 pos 0 sp 0 scale 80 kern 1 b 0 fit 0
+property kerning | typed [a] sz 10.5 pos 0 sp 0 scale 100 kern 8 b 0 fit 0 xml {a|kern=16} | next [L] sz 10.5 pos 0 sp 0 scale 100 kern 8 b 0 fit 0
+property bold | typed [a] sz 10.5 pos 0 sp 0 scale 100 kern 1 b -1 fit 0 xml {a|b=} | next [L] sz 10.5 pos 0 sp 0 scale 100 kern 1 b -1 fit 0
+property fittext | typed [a] sz 10.5 pos 0 sp 0 scale 59 kern 0 b 0 fit 10 xml {a|w=59,kern=0,fitText=200} | next [L] sz 10.5 pos 0 sp 0 scale 59 kern 0 b 0 fit 10
+place after a tab | typed [a] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0 xml {a|} | next [L] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0
+place after a manual line break | typed [a] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0 xml {a|spacing=-75} | next [L] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0
+place after a space (control) | typed [a] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0 xml {a|} | next [L] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0
+representation none | text [LAxyzU+000D] fields 0 | A at 91.75 x at 99.25
+representation none | typed [a] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0 xml {a|} | next [L] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0
+representation kern on L | text [LAxyzU+000D] fields 0 | A at 88.1 x at 95.35
+representation kern on L | typed [a] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0 xml {a|spacing=-75} | next [L] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0
+representation U+200B | text [LU+200BAxyzU+000D] fields 0 | A at 91.75 x at 99.25
+representation U+200B | typed [a] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0 xml {a|} | next [L] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0
+representation U+2060 | text [LU+2060AxyzU+000D] fields 0 | A at 91.75 x at 99.25
+representation U+2060 | typed [a] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0 xml {a|} | next [L] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0
+representation ADVANCE | text [LU+0015AxyzU+000D] fields 1 | A at 88.7 x at 96.2
+representation ADVANCE | typed [a] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0 xml {a|} | next [L] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0
+place table cell start | typed [a] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0 xml {a|spacing=-75} | next [L] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0
+place footnote start | typed [L] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0 xml {L|spacing=-75} | next [x] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0
+place header start | typed [L] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0 xml {L|spacing=-75} | next [x] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0
+place text box start | typed [L] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0 xml {L|spacing=-75} | next [x] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0
+place comment start | typed [L] sz 10.5 pos 0 sp -3.75 scale 100 kern 1 b 0 fit 0 xml {L|spacing=-75} | next [x] sz 10.5 pos 0 sp 0 scale 100 kern 1 b 0 fit 0
