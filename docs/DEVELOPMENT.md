@@ -72,13 +72,13 @@ MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -warnaserror -nologo -
 powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
 powershell -ExecutionPolicy Bypass -File tools/checks/Test-EditorTextBox.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/checks/Test-EditorWindow.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/harness/Test-ConversionHarness.ps1
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/harness/Test-ConversionHarness.ps1
 dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
 ```
 
-`Test-ConversionHarness.ps1` shows real message boxes for a few seconds and may take the keyboard focus; do not type
-while it runs. `Test-EditorWindow.ps1` runs its window on a desktop of its own.
+`Test-ConversionHarness.ps1` shows real message boxes; `Invoke-OnOwnDesktop.ps1` runs it on a desktop
+of its own, where they cannot take the keyboard focus. `Test-EditorWindow.ps1` runs its window on a desktop of its own.
 
 The tests cover `CorrectEqn.Core` and `CorrectEqn.Update`. Behavior inside Word (insertion, undo, paragraph handling,
 equation numbers, rendering, the update flow) is checked by hand in Word; the manual checks of each task are listed in
@@ -171,27 +171,37 @@ The harness reports messages shown outside a conversion or paste with the next c
 that does not expect them fails.
 
 ```sh
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-StoryConversions.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-TrackedRevisions.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-LabelAddition.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-LabelRename.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PageReferences.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-SidesetDialog.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-CaretShapeAnchors.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PasteLatex.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PasteReplace.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-UnavailableDocuments.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorComments.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorConditions.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorReadBack.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorRestore.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PrimeSpacing.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-TexLogo.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-EditorReferences.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-PasteAfterMath.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-TrackedParagraphEnd.ps1 -Configuration Release
-powershell -ExecutionPolicy Bypass -File tools/word-checks/Test-ReadingLayoutDefault.ps1
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-StoryConversions.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-TrackedRevisions.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-LabelAddition.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-LabelRename.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-PageReferences.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-SidesetDialog.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-CaretShapeAnchors.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-PasteLatex.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-PasteReplace.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-UnavailableDocuments.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-EditorComments.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-EditorConditions.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-EditorReadBack.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-EditorRestore.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-PrimeSpacing.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-TexLogo.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-EditorReferences.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-PasteAfterMath.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-TrackedParagraphEnd.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-ReadingLayoutDefault.ps1
 ```
+
+`Invoke-OnOwnDesktop.ps1` starts each check on a desktop of its own, so neither its Word nor a message box can take
+the keyboard focus; a check run without it still can. When the check ends, the runner waits up to 60 s for the check's
+Word to quit, then ends a Word still left on that desktop and reports it, with any document Word will offer to recover
+in its next session; the check then counts as failed. It never ends a Word that has a window on the user's desktop.
+If the runner itself was stopped, the next run names the Word left behind; `Invoke-OnOwnDesktop.ps1 -CleanUp` ends it.
+When the runner cannot tell for certain that a Word is the check's, it leaves it running and reports why. The recovery
+line shows a document's full path, which can be one of yours: leave it out of issues and records.
+The runner itself starts even while Word runs, so scripts that start no Word, such as `Test-ConversionHarness.ps1`,
+run through it while Word is open. `tools/harness/Test-OwnDesktop.ps1` checks the runner (Word closed).
 
 Word keeps the view a document was last switched to for later sessions, the human's Word included. A check that
 switches a document to Read Mode closes it with `Close-HarnessDocument`, which turns Read Mode off first.
@@ -426,6 +436,8 @@ means updating those paths and the scripts that call it.
 | `tools/harness/ConversionHarness.ps1` | Runs the built converter in a hidden Word, records the add-in's messages and answers message boxes |
 | `tools/harness/HarnessSnapshots.cs` | State readers the Word checks run inside Word through the test automation entry |
 | `tools/harness/Test-ConversionHarness.ps1` | Checks the harness's dialog handling without Word |
+| `tools/harness/Invoke-OnOwnDesktop.ps1` | Runs a check on a desktop of its own and ends a Word it leaves behind (see Story conversion checks) |
+| `tools/harness/Test-OwnDesktop.ps1` | Checks `Invoke-OnOwnDesktop.ps1` with Word (Word closed) |
 | `tools/harness/FlatOpc.ps1` | Builds the Flat OPC package that `Range.InsertXML` takes, for the tools scripts |
 | `tools/word-checks/Test-StoryConversions.ps1` | Checks conversions across stories, sections and text boxes (see Story conversion checks) |
 | `tools/word-checks/Test-TrackedRevisions.ps1` | Checks conversions with tracked changes across markup views (see Story conversion checks) |

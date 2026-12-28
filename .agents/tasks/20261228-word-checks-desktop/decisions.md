@@ -1,0 +1,6 @@
+- [Codex] Used embedded C# for Windows API calls and process-handle management (Windows PowerShell 5.1 compatibility).
+- [Codex] Used a polled anonymous pipe with incremental OEM decoding (keeps timeout and interruption checks responsive).
+- [Codex] Used a cancellable `Console.CancelKeyPress` handler and a shared interruption flag (keeps cleanup on the runner thread).
+- [Codex] Generated fixture scripts in a unique temporary folder containing spaces and identified fixture Word processes through their window handles (exercises argument quoting and verifies process identity).
+- [Claude] `Owners` treats `EnumDesktopWindows` returning false with last error 0 as an empty desktop (probed: that is its result with no window; Codex's version failed every run), and skips a window destroyed during the enumeration instead of failing the listing.
+- [Claude] Test-OwnDesktop.ps1 deletes Word's owner file ~$check.docx left by O4 with the other temporary files.
