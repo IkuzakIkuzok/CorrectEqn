@@ -1,0 +1,9 @@
+\newcommand{\foo}{x}	\tag{a%b}\foo
+	\tag{a%b}x
+\newcommand{\foo}{x}	\tag*{a%b}\foo
+\newcommand{\foo}{x}	\tag{$a$%b}\foo
+\newcommand{\foo}{x}	\tag{$\text{%}$}\foo
+	\tag{$\text{%}$}x
+\newcommand{\foo}{x}	\tag{$a%b$}<LF>\foo
+	\tag{$a%b$}<LF>x
+\newcommand{\foo}{x}	\tag{a{%}b}\foo

@@ -1,0 +1,28 @@
+\newcommand{\foo}{x}	\text{a%b}\foo
+\newcommand{\foo}{x}	\text{a%b}<LF>\foo
+\newcommand{\foo}{x}	\text{a}\foo
+\newcommand{\foo}{x}	\text{a%b}x
+	\text{a%b}x
+\newcommand{\foo}{x}	\textbf{a%b}\foo
+\newcommand{\foo}{x}	\mbox{a%b}\foo
+\newcommand{\foo}{x}	\text{\foo%}\foo
+\newcommand{\foo}{x}	\text %c<LF>{a%b}\foo
+\newcommand{\foo}{x}	\text{a{%}b}\foo
+\newcommand{\foo}{x}	\text{a\%b}\foo
+\newcommand{\foo}{x}	\label{a%b}\foo
+\newcommand{\foo}{x}	\text{a%b<LF>}\foo
+\newcommand{\t}[1]{\text{#1}}	\t{a%b}<LF>}
+	\label{a%b}x
+	\text{\foo%}x
+	\text{a{%}b}x
+	\text %c<LF>{a%b}x
+	\textcolor{red}{a%b}x
+\newcommand{\foo}{x}	\textcolor{red}{a%b}\foo
+\newcommand{\foo}{x}	\begin{aligned}a%b<LF>\end{aligned}\foo
+\newcommand{\foo}{x}	\tag{a%b}\foo
+	\tag{a%b}x
+\newcommand{\foo}{x}	\operatorname{a%b}\foo
+\newcommand{\foo}{x}	\text{a%b}%c<LF>\foo
+\newcommand{\foo}{x}	\text\foo%b<LF>\foo
+\newcommand{\foo}{x}	\text{a\\%b}\foo
+	\text{a\\%b}x
