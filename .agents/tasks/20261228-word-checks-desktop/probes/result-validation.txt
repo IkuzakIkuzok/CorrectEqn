@@ -1,0 +1,47 @@
+Validation of 20261228-word-checks-desktop, 2026-12-28 (lines of other applications and recovery paths left out)
+
+format, build, Test-TestAutomation -Expect Absent: pass
+Test-EditorTextBox: 108 passed; Test-EditorWindow: 62 passed
+Core tests: 6266 passed; Update tests: 147 passed
+
+Test-OwnDesktop.ps1 (O1-O13), after the owner-file fix:
+PASS: O1
+PASS: O2
+PASS: O3
+PASS: O4
+PASS: O5
+PASS: O6
+PASS: O7
+PASS: O8
+PASS: O9
+PASS: O10
+PASS: O11
+PASS: O12
+PASS: O13
+First run before that fix: O1-O13 PASS, then the temporary folder could not be deleted (Word's ~$check.docx left by O4).
+
+W1 (Watch-Foreground + runner + Test-ConversionHarness): exit 0, 20 PASS, no FAIL
+0 foreground changes, 0 dialogs of the check
+Rerun through the runner alone after the fix: 20 PASS
+
+W2 (each Word check through Watch-Foreground + runner, test-automation build):
+Test-StoryConversions exit 0 390 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-TrackedRevisions exit 0 269 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-LabelAddition exit 0 53 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-LabelRename exit 0 82 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-PageReferences exit 0 17 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-SidesetDialog exit 0 10 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-CaretShapeAnchors exit 0 17 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-PasteLatex exit 0 41 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-PasteReplace exit 0 28 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-UnavailableDocuments exit 0 12 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-EditorComments exit 0 24 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-EditorConditions exit 0 26 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-EditorReadBack exit 0 31 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-EditorRestore exit 0 60 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-PrimeSpacing exit 0 23 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-TexLogo exit 0 24 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-EditorReferences exit 0 24 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-PasteAfterMath exit 0 48 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-TrackedParagraphEnd exit 0 42 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
+Test-ReadingLayoutDefault exit 0 12 s | 0 foreground changes, 0 dialogs of the check | ended 0 | psdialog 0
