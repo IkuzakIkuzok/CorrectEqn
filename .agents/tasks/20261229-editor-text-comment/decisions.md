@@ -2,3 +2,4 @@
 - [Codex] Passed macro definitions through an internal `LatexMacros.Defines` method (preserves encapsulation).
 - [Codex] Normalized CR to LF during highlighting's comment scan only (preserves character offsets and existing CR behavior).
 - [Codex] Consolidated acceptance tests in one new file (keeps cross-scanner coverage together).
+- [Claude] A16/A17 live in LatexCompletionTests and use its static vocabulary: building one from another class evicts the single-entry cache that test K2 checks.
