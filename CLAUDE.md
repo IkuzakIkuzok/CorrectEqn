@@ -8,7 +8,7 @@ Reply to the human in the language they use. Write everything committed to the r
 
 ## 1. Overview
 
-1. **Discuss**: Understand the human's request and ask about anything unclear.
+1. **Discuss**: Read the relevant code first to understand the intent and scope of the request, then ask about anything unclear.
 2. **Write the spec**: Copy `.agents/spec-template.md` to `.agents/tasks/<Task ID>/spec.md`.
    - Read `docs/DEVELOPMENT.md` and copy the rules that apply to this task into "4. Constraints".
      Codex does not read it, so the spec is the only way these rules reach the implementation.
@@ -33,20 +33,26 @@ Reply to the human in the language they use. Write everything committed to the r
        one that motivated the design: the result's structure (not only its text), the paragraph after the add-in's
        restore, saving and reopening, and editing it afterwards (caret movement, typing, Backspace); record what was
        probed in `docs/WORD-BEHAVIOR.md` before presenting the spec.
-3. **Wait for the go-ahead**: Present the spec to the human and stop. Once the human approves, set Status to `Approved`.
+3. **Independent spec review**: Before presenting the spec, invoke the `spec-reviewer` subagent.
+   - Pass **only the spec path**. Do not summarize your intent, the discussion, or what you think is risky;
+     the value of the review comes from the reviewer not knowing it.
+   - Read the spec again after the review; do not assume what changed.
+   - If the reviewer fixed anything, run a fresh `spec-reviewer` once more (at most 2 rounds in total).
+   - When presenting the spec, include the reviewers' "Fixed", "Open questions added", and "Not checked" sections.
+4. **Wait for the go-ahead**: Present the spec to the human and stop. Once the human approves, set Status to `Approved`.
    **Never invoke Codex before the spec is Approved.**
-4. **Delegate implementation**: Create the branch `agents/<slug>` following the Git rules in §6, then hand the spec to Codex (§4).
-5. **Validate**: Run "8. Validation" from the spec. On failure, handle it according to §2.
+5. **Delegate implementation**: Create the branch `agents/<slug>` following the Git rules in §6, then hand the spec to Codex (§4).
+6. **Validate**: Run "8. Validation" from the spec. On failure, handle it according to §2.
    - Run format, build, and the non-UI tests without asking.
    - **Never start the UI tests (`Category=UI`) on your own.** They open windows that take focus and read the real
      keyboard and mouse, so the human's input makes them fail. When they are due, tell the human to keep their hands off
      the keyboard and mouse for a generous estimate (well above the usual run time), then stop and wait for the go-ahead.
    - As soon as the UI run ends, pass or fail, first send a one-line message that the keyboard and mouse are free again,
      before analyzing results or writing the report.
-6. **Review**: Check the diff, the tests, and `codex-notes.md` (§3).
-7. **Fix loop**: Handle each issue according to the classification in §2. Send work back to Codex **at most 3 times**; beyond that, report to the human and stop.
+7. **Review**: Check the diff, the tests, and `codex-notes.md` (§3).
+8. **Fix loop**: Handle each issue according to the classification in §2. Send work back to Codex **at most 3 times**; beyond that, report to the human and stop.
    **Re-run Validation from scratch after every change, whether Claude fixed something directly or Codex re-implemented it.** Do not move on while it fails.
-8. **Report completion**: Report to the human in the format in §5 and stop. The human does the merge.
+9. **Report completion**: Report to the human in the format in §5 and stop. The human does the merge.
 
 ## 2. Issue classification
 
@@ -86,7 +92,7 @@ codex exec --sandbox workspace-write -o <scratchpad>/codex-report.md "Read AGENT
 - When sending work back, also pass the path to `review.md`.
 - Codex cannot see this conversation. Put everything it needs in spec.md / review.md.
 - Codex's own rules are in `AGENTS.md`.
-- Codex does not run the solution `MSBuild` command of "8. Validation" (AGENTS.md): signing needs the certificate store, which its sandbox cannot open. Claude runs it in step 5 of §1; a build error there that comes from Codex's code is category 1 or 2 like any other finding.
+- Codex does not run the solution `MSBuild` command of "8. Validation" (AGENTS.md): signing needs the certificate store, which its sandbox cannot open. Claude runs it in step 6 of §1; a build error there that comes from Codex's code is category 1 or 2 like any other finding.
 
 ## 5. Reporting to the human
 
@@ -123,7 +129,7 @@ Provisional work:    (category 4 only) Which assumptions were made and what proc
 
 ## 7. Safety checks
 
-- `.githooks/` (hook scripts and `local-path-allowlist`) and `.claude/settings.json` are owned by the human. Never add, remove, or change entries or checks on your own initiative.
+- `.githooks/` (hook scripts and `local-path-allowlist`), `.claude/agents/` and `.claude/settings.json` are owned by the human. Never add, remove, or change entries, checks or definitions on your own initiative.
 - An existing entry that looks similar is **not** precedent or approval. Each exception needs its own approval.
 - Do not disable, weaken, or bypass safety checks (hooks, analyzer settings and `-warnaserror`, tests), including through shell commands or configuration changes.
 - When a check flags something you believe is a false positive, stop and use `Propose:` with the exact string to allow, where it occurs, and why it is a false positive. Prefer fixing the content (relative path, placeholder) over adding an exception.
