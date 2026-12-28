@@ -45,3 +45,6 @@ A33 highlight | \label{a%b}x | null null => Command 0+6, Comment 8+4
 A34 highlight | \tag{a$b$%c}x | null null => Command 0+4, Syntax 6+1, Syntax 8+1, Comment 9+4
 A35 highlight | \tag{$\text{%}$}x | null null => Command 0+4, Syntax 5+1, Command 6+5, Comment 12+5
 A36 bracket | \text{\left%<LF>(x|)} | null null => none
+A37 highlight | a\%b%c | null null => Command 1+2, Comment 4+2
+A38 highlight | a\\%c | null null => Command 1+2, Comment 3+2
+A39 bracket | \%(|) | null null => pair 2+1 3+1

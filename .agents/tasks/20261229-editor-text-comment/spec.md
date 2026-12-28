@@ -51,9 +51,13 @@ No change. Every public signature of `LatexHighlight`, `BracketMatch`, `BraceCom
 
 ### 3.2 Behavioral contract
 
-**The comment rule (R1).** Given a text and, optionally, the macros in effect, a `%` starts a comment unless it lies
-in a text argument. Text arguments are exactly those of task 20261228-macro-text-comment, section 3.2, "Text
-arguments", items 1 and 2, with its "Only the input text" rules, which expansion applies today
+**The comment rule (R1).** Given a text and, optionally, the macros in effect, a `%` starts a comment unless it is
+part of a control sequence or lies in a text argument. The text is read from its start as `LatexLexer` reads tokens:
+a backslash and what `LatexLexer.ControlSequenceEnd` gives after it are one control sequence, so the `%` of `\%` is
+never a comment start, while after `\\` (a control sequence of its own) a `%` starts one (`a\%b%c`: the comment
+starts at 4; `a\\%c`: at 3; A37, A38). Inside a text argument the backslash pairs of `RawGroupEnd` and `TagTextEnd`
+apply, and no `%` there starts a comment (item 1). Text arguments are exactly those of task
+20261228-macro-text-comment, section 3.2, "Text arguments", items 1 and 2, with its "Only the input text" rules, which expansion applies today
 (`LatexMacros.TokenizeInput`):
 
 1. The braced argument directly after `\text`, `\textrm`, `\mbox`, `\textbf`, `\textit` or `\label` (whitespace and
@@ -188,7 +192,8 @@ All cases are automated tests in `CorrectEqn.Core.Tests`, in the existing test f
 which is `LatexMacros.Parse(@"\renewcommand{\text}[1]{(#1)}")`. Every expected value comes from
 `probes/result-prototype.txt`, except the selection lengths of A12, A14 and A15 and the name `alpha` of A16, which that
 file does not print (read from the same prototype build: every selection length is 0, and A16's only name is `alpha`).
-A31–A36 were added by the spec review; their inputs are in `probes/cases.tsv` under the same IDs. A "(main: …)" value
+A31–A36 were added by the spec review and A37–A39 after the human's review; their inputs are in
+`probes/cases.tsv` under the same IDs. A "(main: …)" value
 comes from `probes/result-main.txt`. A row marked "(main)" has the same result on main
 and guards behaviour that must not change.
 
@@ -230,6 +235,9 @@ and guards behaviour that must not change.
 | A34 | `LatexHighlight.Scan`, `\tag{a$b$%c}x` (text after a math part) | exactly `Command 0+4`, `Syntax 6+1`, `Syntax 8+1` (main: also `Comment 9+4`) | R2, 3.2 item 2 | Automated |
 | A35 | `LatexHighlight.Scan`, `\tag{$\text{%}$}x` (a text command in a math part) | exactly `Command 0+4`, `Syntax 5+1`, `Command 6+5`, `Syntax 14+1` (main: `Command 0+4`, `Syntax 5+1`, `Command 6+5`, `Comment 12+5`) | R2, 3.2 item 2 | Automated |
 | A36 | `BracketMatch.Find`, `\text{\left%` LF `(x|)}` (trivia after `\left`, `DelimiterEnd`) | open 13 length 1, close 15 length 1 (main: null) | R2 | Automated |
+| A37 | `LatexHighlight.Scan`, `a\%b%c` (main) | exactly `Command 1+2`, `Comment 4+2` | 3.2 (control sequences) | Automated |
+| A38 | `LatexHighlight.Scan`, `a\\%c` (main) | exactly `Command 1+2`, `Comment 3+2` | 3.2 (control sequences) | Automated |
+| A39 | `BracketMatch.Find`, `\%(|)` (main) | open 2 length 1, close 3 length 1 | 3.2 (control sequences) | Automated |
 
 ## 8. Validation
 

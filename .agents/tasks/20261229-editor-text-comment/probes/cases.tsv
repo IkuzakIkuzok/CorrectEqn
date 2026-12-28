@@ -45,3 +45,6 @@ A33	highlight	\label{a%b}x
 A34	highlight	\tag{a$b$%c}x
 A35	highlight	\tag{$\text{%}$}x
 A36	bracket	\text{\left%<LF>(x|)}
+A37	highlight	a\%b%c
+A38	highlight	a\\%c
+A39	bracket	\%(|)
