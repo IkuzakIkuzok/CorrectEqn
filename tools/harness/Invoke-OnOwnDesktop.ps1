@@ -73,6 +73,8 @@ public sealed class CheckDesktop
         ref StartupInfo startup, out ProcessInfo child);
     [DllImport("kernel32.dll")]
     private static extern int GetOEMCP();
+    [DllImport("kernel32.dll")]
+    private static extern void SetLastError(int error);
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool PeekNamedPipe(SafePipeHandle pipe, IntPtr buffer, int size, IntPtr read,
         out int available, IntPtr left);
@@ -237,19 +239,17 @@ public sealed class CheckDesktop
     private static HashSet<int> Owners(IntPtr desktop)
     {
         var owners = new HashSet<int>();
-        int error = 0;
+        // Probed: on a desktop with no window the call returns false and leaves the error at 0.
+        SetLastError(0);
         bool success = EnumDesktopWindows(desktop, (window, unused) =>
         {
             int pid;
-            if (GetWindowThreadProcessId(window, out pid) == 0)
-            {
-                error = Marshal.GetLastWin32Error();
-                return false;
-            }
-            owners.Add(pid);
+            // A window destroyed during the enumeration belongs to no process.
+            if (GetWindowThreadProcessId(window, out pid) != 0) owners.Add(pid);
             return true;
         }, IntPtr.Zero);
-        if (!success) throw new Win32Exception(error != 0 ? error : Marshal.GetLastWin32Error());
+        int error = Marshal.GetLastWin32Error();
+        if (!success && error != 0) throw new Win32Exception(error);
         return owners;
     }
 
