@@ -237,7 +237,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                 result.Add(Run("&"));
                 continue;
             }
-            if (token is @"\tag" or @"\notag" or @"\nonumber")
+            if (token is TagCommand or @"\notag" or @"\nonumber")
             {
                 recorder?.Begin(StructureRecorder.Kind.Item, this.index);
                 ReadNumberCommand(token, row);
@@ -431,6 +431,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         }
     }
 
+    internal static bool HasTextArgument(string token) =>
+        token is @"\text" or @"\textrm" or @"\mbox" or @"\textbf" or @"\textit" or @"\label";
+
     private List<XElement> PrimaryContent()
     {
         var token = Peek();
@@ -467,8 +470,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             " " => [Run(" ")],
             "color" => throw Error(LatexErrorKind.MisplacedToken, position, token),
             "textcolor" => TextColor(token, position),
-            "label" => ReadLabel(token, position),
-            "text" or "textrm" or "mbox" or "textbf" or "textit" => Text(token),
+            _ when HasTextArgument(token) => command == "label" ? ReadLabel(token, position) : Text(token),
             "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token, position),
             "ensuremath" => Argument(token),
             "bmod" or "pmod" or "mod" or "pod" => Modulo(command, token),
@@ -594,24 +596,11 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         if (Peek() != "{") throw Error(LatexErrorKind.MissingArgument, detail: command);
         Take();
         var start = this.index;
-        var depth = 1;
-        while (this.index < this.limit)
-        {
-            var c = this.source[this.index++];
-            if (c == '\\' && this.index < this.limit)
-            {
-                this.index++;
-                continue;
-            }
-            if (c == '{') depth++;
-            if (c == '}') depth--;
-            if (depth == 0)
-            {
-                recorder?.Raw(start - 1, this.index);
-                return this.source.Substring(start, this.index - start - 1);
-            }
-        }
-        throw Error(LatexErrorKind.UnbalancedGroup);
+        this.index = LatexLexer.RawGroupEnd(this.source, start, this.limit);
+        if (this.index == this.limit) throw Error(LatexErrorKind.UnbalancedGroup);
+        this.index++;
+        recorder?.Raw(start - 1, this.index);
+        return this.source.Substring(start, this.index - start - 1);
     }
 
     private static XElement Properties(XElement run)
