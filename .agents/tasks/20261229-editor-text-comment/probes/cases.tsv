@@ -1,0 +1,41 @@
+H1	highlight	\text{a%b}x
+H2	highlight	\text{a%b}x%c
+H3	highlight	\tag{$a%b$}<LF>x
+H4	highlight	\text{a%b<LF>%c
+H5	highlight	\textcolor{red}{a%b}x
+H6	highlight	\text %c<LF>{a%b}x
+H7	highlight	%\text{a<LF>%b}
+H8	highlight	\text{\tag{$a%b$}}x
+H9	highlight	\tag{{$a%$}}x
+H10	highlight	\text{a\%b}x%c
+B1	bracket	\text|{a%b}x
+B2	bracket	\text{a%b|}x
+B3	bracket	\left(\text{%}|\right)
+B4	bracket	\text{ab}|(x)
+C1	brace	\text{%}\begin{matrix|	}
+C2	brace	%\begin{matrix|	}
+I1	enter	\text{%}\begin{matrix}|\end{matrix}
+I2	enter	%\begin{matrix}|\end{matrix}
+I3	enter	\begin{matrix}|\end{matrix}
+L1	complete	\text{%}\alp|
+L2	complete	%\alp|
+L3	complete	\alp|
+F1	find	\text{%}x	\text{%}
+F2	find	\text{a%b}x	\text{a%b}
+F3	find	\text{a%b}x	x
+F4	find	x%c<LF>+y	x+y
+R1	replace	x^a	a	{\text{%}}
+R2	replace	x^a	a	{b}
+E1	correct	\begin{matrx}\text{%}a\end{matrx}
+E2	correct	\begin{matrx}a\end{matrx}
+M1	find	\text{a%b}<LF>}	\text{a%b}<LF>}		\renewcommand{\text}[1]{(#1)}
+M2	correct	\begin{matrx}a\end{matrx}\text{%\end{matrx}<LF>}			\renewcommand{\text}[1]{(#1)}
+M4	correct	\begin{matrx}a\end{matrx}\text{%\end{matrx}<LF>}
+M5	replace	x^a	a	{\text{%}<LF>}}	\renewcommand{\text}[1]{(#1)}
+E3	correct	\begin{matrx}a\end{matrx}\text{\end{matrx}}
+E4	correct	\begin{matrx}a\end{matrx}\text{\begin{matrx}}
+E5	correct	\begin{matrx}a\end{matrx}\label{\end{matrx}}
+R3	replace	x^a	a	\text{%}
+F5	find	x^{\text{%}}+y	x^{\text{%}}
+F6	find	\text{%}x	x
+H11	highlight	\text{\%}%c
