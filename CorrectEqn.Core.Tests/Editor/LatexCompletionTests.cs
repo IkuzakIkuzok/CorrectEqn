@@ -224,4 +224,17 @@ public sealed class LatexCompletionTests
         Assert.Throws<ArgumentOutOfRangeException>("caret", () => LatexCompletion.Accept(text, -1, context, "alpha"));
         Assert.Throws<ArgumentOutOfRangeException>("caret", () => LatexCompletion.Accept(text, 4, context, "alpha"));
     }
+
+    [Fact] // A16 of 20261229-editor-text-comment
+    public void OffersCompletionAfterPercentInText()
+    {
+        var context = LatexCompletion.Find(@"\text{%}\alp", 12, 0, vocabulary);
+        Assert.NotNull(context);
+        Assert.Equal(9, context.Start);
+        Assert.Equal("alp", context.Prefix);
+        Assert.Contains("alpha", context.Names);
+    }
+
+    [Fact] // A17 of 20261229-editor-text-comment
+    public void RefusesCompletionAfterComment() => Assert.Null(LatexCompletion.Find(@"%\alp", 5, 0, vocabulary));
 }

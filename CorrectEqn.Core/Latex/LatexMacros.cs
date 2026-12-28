@@ -33,6 +33,8 @@ public sealed class LatexMacros
 
     internal IEnumerable<string> Names => this.definitions.Keys;
 
+    internal bool Defines(string command) => this.definitions.ContainsKey(command);
+
     /// <summary>Compares the definitions by name and token text, independent of declaration order and source positions.</summary>
     public bool DefinesSameAs(LatexMacros other)
     {
@@ -403,59 +405,20 @@ public sealed class LatexMacros
         while (tokens.First is not null && tokens.First.Value.Trivia) tokens.RemoveFirst();
     }
 
-    private static IEnumerable<Token> Tokenize(string source)
+    // Keep tokenizing text contents so calls there still expand, including inside other calls.
+    private IEnumerable<Token> TokenizeInput(string source) => Tokenize(source, LatexLexer.CommentStarts(source, this));
+
+    private static IEnumerable<Token> Tokenize(string source, HashSet<int>? comments = null)
     {
         var index = 0;
-        while (index < source.Length) yield return ReadToken(source, ref index);
+        while (index < source.Length) yield return ReadToken(source, ref index, comments);
     }
 
-    // Only commands written in the input can introduce text. Keep tokenizing the
-    // contents so macro calls there still expand, including inside other calls.
-    private IEnumerable<Token> TokenizeInput(string source)
-    {
-        var index = 0;
-        var depth = 0;
-        var tagMath = new Stack<(int MathDepth, int TextDepth)>();
-        while (index < source.Length)
-        {
-            var token = ReadToken(source, ref index);
-            yield return token;
-            // A math part suspends the tag's text scan until its matching dollar.
-            int textDepth;
-            if (tagMath.Count > 0 && depth == tagMath.Peek().MathDepth && LatexLexer.EndsTagMath(token.Text))
-            {
-                textDepth = tagMath.Pop().TextDepth;
-                if (token.Text != "$") continue;
-            }
-            else
-            {
-                if (token.Text == "{") depth++;
-                if (token.Text == "}") depth--;
-                if (!token.ControlWord) continue;
-                var tag = token.Text == LatexParser.TagCommand;
-                if (!tag && !LatexParser.HasTextArgument(token.Text)) continue;
-                if (this.definitions.ContainsKey(token.Text)) continue;
-                var opening = tag ? LatexLexer.TagArgumentStart(source, index, source.Length, out _)
-                    : LatexLexer.SkipTrivia(source, index, source.Length);
-                if (opening == source.Length || source[opening] != '{') continue;
-                while (index <= opening) yield return ReadToken(source, ref index);
-                textDepth = tag ? 1 : 0;
-            }
-
-            var delimiter = textDepth == 0 ? LatexLexer.RawGroupEnd(source, index, source.Length)
-                : LatexLexer.TagTextEnd(source, index, source.Length, ref textDepth);
-            while (index < delimiter) yield return ReadToken(source, ref index, text: true);
-            if (index == source.Length) break;
-            if (source[index] == '$') tagMath.Push((depth, textDepth));
-            yield return ReadToken(source, ref index);
-        }
-    }
-
-    private static Token ReadToken(string source, ref int index, bool text = false)
+    private static Token ReadToken(string source, ref int index, HashSet<int>? comments)
     {
         var start = index++;
         var c = source[start];
-        var comment = c == '%' && !text;
+        var comment = LatexLexer.StartsComment(c, start, comments);
         if (c == '\\') index = LatexLexer.ControlSequenceEnd(source, start, source.Length);
         else if (comment) index = LatexLexer.CommentEnd(source, start, source.Length);
         else if (char.IsHighSurrogate(c) && index < source.Length && char.IsLowSurrogate(source[index])) index++;

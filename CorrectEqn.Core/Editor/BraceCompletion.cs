@@ -1,3 +1,4 @@
+using CorrectEqn.Core.Latex;
 using System;
 
 namespace CorrectEqn.Core.Editor;
@@ -77,21 +78,20 @@ public static class BraceCompletion
     private static bool NeedsEnd(string text, int opening, string begin, string end)
     {
         var balance = 0;
-        var inComment = false;
+        var comments = LatexLexer.CommentStarts(text);
         for (var i = 0; i < text.Length; i++)
         {
-            if (text[i] == '\n') inComment = false;
-            if (inComment)
+            if (comments.Contains(i))
             {
-                if (i == opening) return false;
+                var limit = LatexLexer.CommentEnd(text, i, text.Length);
+                if (i < opening && opening < limit) return false;
+                i = limit;
                 continue;
             }
-            if (text[i] == '%') inComment = true;
             if (text[i] != '\\') continue;
             if (string.CompareOrdinal(text, i, begin, 0, begin.Length) == 0) balance++;
             if (string.CompareOrdinal(text, i, end, 0, end.Length) == 0) balance--;
-            // The second character of \\ or \% cannot start a command or comment.
-            if (i + 1 < text.Length && text[i + 1] is '\\' or '%') i++;
+            if (i + 1 < text.Length && text[i + 1] == '\\') i++;
         }
         return balance > 0;
     }

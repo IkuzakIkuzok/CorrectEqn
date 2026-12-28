@@ -43,7 +43,7 @@ public sealed class EquationCorrection
         if (!command)
         {
             // A corrected begin would otherwise fail at its end before we could read the next begin.
-            foreach (var (begin, value, position) in EnvironmentNames(text))
+            foreach (var (begin, value, position) in EnvironmentNames(text, macros))
             {
                 if (begin || value != name) continue;
                 if (++endCount > Limit) return null;
@@ -63,7 +63,7 @@ public sealed class EquationCorrection
             reading = Read(text);
         }
         if (reading.Input?.Mode != first.Input?.Mode) return null;
-        if (!command && !CheckEnds(text, positions, endCount, name, suggested, Read)) return null;
+        if (!command && !CheckEnds(text, positions, endCount, name, suggested, macros, Read)) return null;
 
         positions.Sort();
         for (var i = 0; i < positions.Count; i++) positions[i] -= i * delta;
@@ -82,10 +82,10 @@ public sealed class EquationCorrection
     }
 
     private static bool CheckEnds(string text, List<int> positions, int endCount, string name, string suggested,
-        Func<string, EquationReading> read)
+        LatexMacros macros, Func<string, EquationReading> read)
     {
         var stack = new Stack<(string Name, int Position)>();
-        foreach (var (begin, value, position) in EnvironmentNames(text))
+        foreach (var (begin, value, position) in EnvironmentNames(text, macros))
         {
             if (begin)
             {
@@ -107,12 +107,13 @@ public sealed class EquationCorrection
         return stack.Count == 0 && endCount == 0;
     }
 
-    private static IEnumerable<(bool Begin, string Name, int Position)> EnvironmentNames(string text)
+    private static IEnumerable<(bool Begin, string Name, int Position)> EnvironmentNames(string text, LatexMacros macros)
     {
         var source = LatexText.Normalize(text);
+        var comments = LatexLexer.CommentStarts(source, macros);
         for (var i = 0; i < source.Length;)
         {
-            if (source[i] == '%')
+            if (comments.Contains(i))
             {
                 i = LatexLexer.CommentEnd(source, i, source.Length);
                 continue;

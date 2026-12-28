@@ -1,0 +1,435 @@
+diff --git a/CorrectEqn.Core/Editor/BraceCompletion.cs b/CorrectEqn.Core/Editor/BraceCompletion.cs
+index cf89ee4..196a620 100644
+--- a/CorrectEqn.Core/Editor/BraceCompletion.cs
++++ b/CorrectEqn.Core/Editor/BraceCompletion.cs
+@@ -1,3 +1,4 @@
++using CorrectEqn.Core.Latex;
+ using System;
+ 
+ namespace CorrectEqn.Core.Editor;
+@@ -78,6 +79,7 @@ public static class BraceCompletion
+     {
+         var balance = 0;
+         var inComment = false;
++        var comments = LatexLexer.CommentStarts(text);
+         for (var i = 0; i < text.Length; i++)
+         {
+             if (text[i] == '\n') inComment = false;
+@@ -86,7 +88,7 @@ public static class BraceCompletion
+                 if (i == opening) return false;
+                 continue;
+             }
+-            if (text[i] == '%') inComment = true;
++            if (text[i] == '%' && comments.Contains(i)) inComment = true;
+             if (text[i] != '\\') continue;
+             if (string.CompareOrdinal(text, i, begin, 0, begin.Length) == 0) balance++;
+             if (string.CompareOrdinal(text, i, end, 0, end.Length) == 0) balance--;
+diff --git a/CorrectEqn.Core/Editor/BracketMatch.cs b/CorrectEqn.Core/Editor/BracketMatch.cs
+index 3e49aa5..6540a84 100644
+--- a/CorrectEqn.Core/Editor/BracketMatch.cs
++++ b/CorrectEqn.Core/Editor/BracketMatch.cs
+@@ -52,10 +52,11 @@ public static class BracketMatch
+     private static List<Element> Scan(string text)
+     {
+         var elements = new List<Element>();
++        var comments = LatexLexer.CommentStarts(text);
+         var i = 0;
+         while (i < text.Length)
+         {
+-            if (text[i] == '%')
++            if (text[i] == '%' && comments.Contains(i))
+             {
+                 i = LatexLexer.CommentEnd(text, i, text.Length);
+                 continue;
+@@ -67,7 +68,7 @@ public static class BracketMatch
+                 var name = text.Substring(start + 1, i - start - 1);
+                 if (name is "left" or "right" or "middle")
+                 {
+-                    var end = DelimiterEnd(text, i);
++                    var end = DelimiterEnd(text, i, comments);
+                     if (end < 0) continue;
+                     if (name != "middle") elements.Add(new Element(start, end, Kind.LeftRight, name == "left"));
+                     i = end;
+@@ -89,9 +90,9 @@ public static class BracketMatch
+     }
+ 
+     // As in LatexParser.ReadDelimiter, but leave an invalid delimiter for the scanner.
+-    private static int DelimiterEnd(string text, int start)
++    private static int DelimiterEnd(string text, int start, HashSet<int> comments)
+     {
+-        var at = LatexLexer.SkipTrivia(text, start, text.Length);
++        var at = LatexLexer.SkipTrivia(text, start, text.Length, comments);
+         if (at == text.Length) return -1;
+         if (text[at] == '.' || LatexSymbols.SimpleDelimiters.Contains(text[at])) return at + 1;
+         if (text[at] != '\\') return -1;
+diff --git a/CorrectEqn.Core/Editor/EditorIndent.cs b/CorrectEqn.Core/Editor/EditorIndent.cs
+index ee426b5..faa633a 100644
+--- a/CorrectEqn.Core/Editor/EditorIndent.cs
++++ b/CorrectEqn.Core/Editor/EditorIndent.cs
+@@ -1,3 +1,4 @@
++using CorrectEqn.Core.Latex;
+ using System;
+ using System.Text;
+ using System.Text.RegularExpressions;
+@@ -97,10 +98,7 @@ public static class EditorIndent
+         var before = text.Substring(lineStart, selectionStart - lineStart);
+         var begin = BeginWithArguments.Match(before);
+         if (!begin.Success || IsEscaped(before, begin.Index)) return false;
+-        for (var i = 0; i < begin.Index; i++)
+-        {
+-            if (before[i] == '%' && !IsEscaped(before, i)) return false;
+-        }
++        if (LatexLexer.InComment(text, lineStart + begin.Index, LatexLexer.CommentStarts(text))) return false;
+         var name = begin.Groups[1].Value + "}";
+         return string.CompareOrdinal(text, selectionEnd + endPrefix.Length, name, 0, name.Length) == 0;
+     }
+diff --git a/CorrectEqn.Core/Editor/LatexCompletion.cs b/CorrectEqn.Core/Editor/LatexCompletion.cs
+index 8f015c4..fc95fad 100644
+--- a/CorrectEqn.Core/Editor/LatexCompletion.cs
++++ b/CorrectEqn.Core/Editor/LatexCompletion.cs
+@@ -39,8 +39,7 @@ public static class LatexCompletion
+         var environment = start >= begin.Length && string.CompareOrdinal(text, start - begin.Length, begin, 0, begin.Length) == 0;
+         if (!environment && (start == selectionStart || start == 0 || text[start - 1] != '\\')) return null;
+         if (IsEscaped(text, start - (environment ? begin.Length : 1))) return null;
+-        for (var i = start - 1; i >= 0 && text[i] != '\n'; i--)
+-            if (text[i] == '%' && !IsEscaped(text, i)) return null;
++        if (LatexLexer.InComment(text, start, LatexLexer.CommentStarts(text))) return null;
+ 
+         var prefix = text.Substring(start, selectionStart - start);
+         var names = new List<string>();
+diff --git a/CorrectEqn.Core/Editor/LatexHighlight.cs b/CorrectEqn.Core/Editor/LatexHighlight.cs
+index e813c99..3d90ca8 100644
+--- a/CorrectEqn.Core/Editor/LatexHighlight.cs
++++ b/CorrectEqn.Core/Editor/LatexHighlight.cs
+@@ -26,13 +26,14 @@ public static class LatexHighlight
+     {
+         ArgumentNullException.ThrowIfNull(text);
+         var spans = new List<HighlightSpan>();
++        var comments = LatexLexer.CommentStarts(text);
+         var i = 0;
+         while (i < text.Length)
+         {
+             var start = i;
+             switch (text[i++])
+             {
+-                case '%':
++                case '%' when comments.Contains(start):
+                     while (i < text.Length && text[i] is not ('\r' or '\n')) i++;
+                     spans.Add(new HighlightSpan(start, i - start, HighlightKind.Comment));
+                     break;
+diff --git a/CorrectEqn.Core/Editor/LatexStructure.cs b/CorrectEqn.Core/Editor/LatexStructure.cs
+index 706b6a9..ee31438 100644
+--- a/CorrectEqn.Core/Editor/LatexStructure.cs
++++ b/CorrectEqn.Core/Editor/LatexStructure.cs
+@@ -51,14 +51,16 @@ internal sealed class StructureSequence
+     }
+ }
+ 
+-internal sealed class LatexStructure(StructureSequence body, MathMode mode)
++internal sealed class LatexStructure(StructureSequence body, MathMode mode, System.Func<string, bool>? redefined = null)
+ {
++    private readonly System.Func<string, bool>? redefined = redefined;
+     private StructureSequence Body { get; } = body;
+     private MathMode Mode { get; } = mode;
+ 
+     internal IReadOnlyList<TextSpan> Matches(string text, StructureSequence pattern)
+     {
+         var candidates = new List<TextSpan>();
++        var comments = LatexLexer.CommentStarts(text, this.redefined);
+         foreach (var sequence in this.Body.Descendants())
+         {
+             var items = sequence.Items;
+@@ -67,7 +69,7 @@ internal sealed class LatexStructure(StructureSequence body, MathMode mode)
+                 if (!sequence.MatchesAt(i, pattern)) continue;
+                 var start = items[i].Start;
+                 var end = items[i + pattern.Items.Count - 1].End;
+-                if (!HasComment(text, start, end)) candidates.Add(new TextSpan(start, end - start));
++                if (!HasComment(text, start, end, comments)) candidates.Add(new TextSpan(start, end - start));
+             }
+         }
+ 
+@@ -82,11 +84,11 @@ internal sealed class LatexStructure(StructureSequence body, MathMode mode)
+         return matches.AsReadOnly();
+     }
+ 
+-    private static bool HasComment(string text, int start, int end)
++    private static bool HasComment(string text, int start, int end, HashSet<int> comments)
+     {
+         for (var i = start; i < end; i++)
+         {
+-            if (text[i] == '%') return true;
++            if (text[i] == '%' && comments.Contains(i)) return true;
+             if (text[i] == '\\') i = LatexLexer.ControlSequenceEnd(text, i, end) - 1;
+         }
+         return false;
+@@ -125,7 +127,7 @@ internal sealed class LatexStructure(StructureSequence body, MathMode mode)
+             && s.Items[0].Start == start && s.Items[0].End == end))
+         {
+             var trimmed = insert.Trim();
+-            if (!IsToken(trimmed) && !IsGroup(trimmed)) insert = "{" + insert + "}";
++            if (!IsToken(trimmed) && !IsGroup(trimmed, this.redefined)) insert = "{" + insert + "}";
+         }
+         var right = end < text.Length && LatexLexer.IsLetter(text[end]);
+         if ((insert.Length == 0 ? right : LatexLexer.IsLetter(insert[0])) && EndsInControlWord(text, start)) insert = " " + insert;
+@@ -141,16 +143,17 @@ internal sealed class LatexStructure(StructureSequence body, MathMode mode)
+             : value.Length == 1 && value[0] is not ('{' or '}' or '%') && !char.IsWhiteSpace(value[0]);
+     }
+ 
+-    private static bool IsGroup(string value)
++    private static bool IsGroup(string value, System.Func<string, bool>? redefined)
+     {
+         if (value.Length < 2 || value[0] != '{') return false;
+         var depth = 1;
++        var comments = LatexLexer.CommentStarts(value, redefined);
+         for (var i = 1; i < value.Length; i++)
+         {
+             switch (value[i])
+             {
+                 case '\\': i = LatexLexer.ControlSequenceEnd(value, i, value.Length) - 1; break;
+-                case '%': i = LatexLexer.CommentEnd(value, i, value.Length); break;
++                case '%' when comments.Contains(i): i = LatexLexer.CommentEnd(value, i, value.Length); break;
+                 case '{': depth++; break;
+                 case '}': if (--depth == 0) return i == value.Length - 1; break;
+             }
+diff --git a/CorrectEqn.Core/Editor/StructureReader.cs b/CorrectEqn.Core/Editor/StructureReader.cs
+index 094ce3a..156e01a 100644
+--- a/CorrectEqn.Core/Editor/StructureReader.cs
++++ b/CorrectEqn.Core/Editor/StructureReader.cs
+@@ -25,7 +25,7 @@ internal static class StructureReader
+         try
+         {
+             var body = Record(input, offset, options.Macros, reading.Kind == EquationReadingKind.Approximable);
+-            return new LatexStructure(body!, input.Mode);
++            return new LatexStructure(body!, input.Mode, name => System.Linq.Enumerable.Contains(options.Macros.Names, name));
+         }
+         catch (LatexConversionException error)
+         {
+@@ -100,6 +100,7 @@ internal static class StructureReader
+ 
+     private sealed class Builder(string source, int offset, LatexMacros macros, string expanded, int[] positions)
+     {
++        private readonly HashSet<int> comments = LatexLexer.CommentStarts(expanded);
+         private readonly List<(LatexMacros.Call Call, int Start, int End)> regions = [];
+         private readonly Dictionary<int, int> callEnds = [];
+ 
+@@ -113,7 +114,7 @@ internal static class StructureReader
+                 while (p < expanded.Length && positions[p] < call.Start) p++;
+                 var start = p;
+                 while (p < expanded.Length && positions[p] == call.Start) p++;
+-                start = LatexLexer.SkipTrivia(expanded, start, p);
++                start = LatexLexer.SkipTrivia(expanded, start, p, this.comments);
+                 this.regions.Add((call, start, LastTokenEnd(start, p)));
+             }
+             var sequence = Sequence(root.Children, root.Start, root.End);
+@@ -156,7 +157,7 @@ internal static class StructureReader
+                 else if (expanded[node.Start] == '\'')
+                 {
+                     // The converter can combine two primes into one glyph.
+-                    for (var p = node.Start; p < node.End; p = LatexLexer.SkipTrivia(expanded, p + 1, node.End))
++                    for (var p = node.Start; p < node.End; p = LatexLexer.SkipTrivia(expanded, p + 1, node.End, this.comments))
+                         items.Add((p, p + 1, new StructureItem(offset + positions[p], MapEnd(p + 1), "'")));
+                 }
+                 else
+@@ -228,7 +229,7 @@ internal static class StructureReader
+         private int FixedTokens(int start, int end, StringBuilder? syntax)
+         {
+             var last = start;
+-            for (var i = LatexLexer.SkipTrivia(expanded, start, end); i < end; i = LatexLexer.SkipTrivia(expanded, last, end))
++            for (var i = LatexLexer.SkipTrivia(expanded, start, end, this.comments); i < end; i = LatexLexer.SkipTrivia(expanded, last, end, this.comments))
+             {
+                 last = TokenEnd(i, end);
+                 syntax?.Append(expanded, i, last - i).Append('\0');
+diff --git a/CorrectEqn.Core/EquationCorrection.cs b/CorrectEqn.Core/EquationCorrection.cs
+index a690dbf..677ec30 100644
+--- a/CorrectEqn.Core/EquationCorrection.cs
++++ b/CorrectEqn.Core/EquationCorrection.cs
+@@ -43,7 +43,7 @@ public sealed class EquationCorrection
+         if (!command)
+         {
+             // A corrected begin would otherwise fail at its end before we could read the next begin.
+-            foreach (var (begin, value, position) in EnvironmentNames(text))
++            foreach (var (begin, value, position) in EnvironmentNames(text, macros))
+             {
+                 if (begin || value != name) continue;
+                 if (++endCount > Limit) return null;
+@@ -63,7 +63,7 @@ public sealed class EquationCorrection
+             reading = Read(text);
+         }
+         if (reading.Input?.Mode != first.Input?.Mode) return null;
+-        if (!command && !CheckEnds(text, positions, endCount, name, suggested, Read)) return null;
++        if (!command && !CheckEnds(text, positions, endCount, name, suggested, Read, macros)) return null;
+ 
+         positions.Sort();
+         for (var i = 0; i < positions.Count; i++) positions[i] -= i * delta;
+@@ -82,10 +82,10 @@ public sealed class EquationCorrection
+     }
+ 
+     private static bool CheckEnds(string text, List<int> positions, int endCount, string name, string suggested,
+-        Func<string, EquationReading> read)
++        Func<string, EquationReading> read, LatexMacros macros)
+     {
+         var stack = new Stack<(string Name, int Position)>();
+-        foreach (var (begin, value, position) in EnvironmentNames(text))
++        foreach (var (begin, value, position) in EnvironmentNames(text, macros))
+         {
+             if (begin)
+             {
+@@ -107,12 +107,13 @@ public sealed class EquationCorrection
+         return stack.Count == 0 && endCount == 0;
+     }
+ 
+-    private static IEnumerable<(bool Begin, string Name, int Position)> EnvironmentNames(string text)
++    private static IEnumerable<(bool Begin, string Name, int Position)> EnvironmentNames(string text, LatexMacros macros)
+     {
+         var source = LatexText.Normalize(text);
++        var comments = LatexLexer.CommentStarts(source, name => System.Linq.Enumerable.Contains(macros.Names, name));
+         for (var i = 0; i < source.Length;)
+         {
+-            if (source[i] == '%')
++            if (source[i] == '%' && comments.Contains(i))
+             {
+                 i = LatexLexer.CommentEnd(source, i, source.Length);
+                 continue;
+diff --git a/CorrectEqn.Core/Latex/LatexLexer.cs b/CorrectEqn.Core/Latex/LatexLexer.cs
+index c5b4b13..d1b4af9 100644
+--- a/CorrectEqn.Core/Latex/LatexLexer.cs
++++ b/CorrectEqn.Core/Latex/LatexLexer.cs
+@@ -1,3 +1,7 @@
++using CorrectEqn.Core.Parsing;
++using System;
++using System.Collections.Generic;
++
+ namespace CorrectEqn.Core.Latex;
+ 
+ internal static class LatexLexer
+@@ -19,6 +23,76 @@ internal static class LatexLexer
+         return start;
+     }
+ 
++    // PROTOTYPE: the % characters of source, as written, that start comments.
++    internal static HashSet<int> CommentStarts(string source, Func<string, bool>? redefined = null)
++    {
++        var comments = new HashSet<int>();
++        var index = 0;
++        var depth = 0;
++        var tagMath = new Stack<(int MathDepth, int TextDepth)>();
++        while (index < source.Length)
++        {
++            var token = Next(source, ref index, comments);
++            int textDepth;
++            if (tagMath.Count > 0 && depth == tagMath.Peek().MathDepth && EndsTagMath(token))
++            {
++                textDepth = tagMath.Pop().TextDepth;
++                if (token != "$") continue;
++            }
++            else
++            {
++                if (token == "{") depth++;
++                if (token == "}") depth--;
++                if (!(token.Length > 1 && token[0] == '\\' && IsLetter(token[1]))) continue;
++                var tag = token == LatexParser.TagCommand;
++                if (!tag && !LatexParser.HasTextArgument(token)) continue;
++                if (redefined?.Invoke(token) == true) continue;
++                var opening = tag ? TagArgumentStart(source, index, source.Length, out _) : SkipTrivia(source, index, source.Length);
++                if (opening == source.Length || source[opening] != '{') continue;
++                while (index <= opening) Next(source, ref index, comments);
++                textDepth = tag ? 1 : 0;
++            }
++            index = textDepth == 0 ? RawGroupEnd(source, index, source.Length) : TagTextEnd(source, index, source.Length, ref textDepth);
++            if (index == source.Length) break;
++            if (source[index] == '$') tagMath.Push((depth, textDepth));
++            Next(source, ref index, comments);
++        }
++        return comments;
++    }
++
++    private static string Next(string source, ref int index, HashSet<int> comments)
++    {
++        var start = index++;
++        var c = source[start];
++        if (c == '\\') index = ControlSequenceEnd(source, start, source.Length);
++        else if (c == '%')
++        {
++            comments.Add(start);
++            index = CommentEnd(source, start, source.Length);
++        }
++        else if (char.IsHighSurrogate(c) && index < source.Length && char.IsLowSurrogate(source[index])) index++;
++        return source.Substring(start, index - start);
++    }
++
++    // PROTOTYPE: whether position lies in a comment of the given set.
++    internal static bool InComment(string source, int position, HashSet<int> comments)
++    {
++        var line = position == 0 ? 0 : source.LastIndexOf('\n', position - 1) + 1;
++        for (var i = line; i < position; i++) if (comments.Contains(i)) return true;
++        return false;
++    }
++
++    internal static int SkipTrivia(string source, int start, int limit, HashSet<int> comments)
++    {
++        while (start < limit)
++        {
++            if (char.IsWhiteSpace(source[start])) start++;
++            else if (source[start] == '%' && comments.Contains(start)) start = CommentEnd(source, start, limit);
++            else break;
++        }
++        return start;
++    }
++
+     internal static int SkipTrivia(string source, int start, int limit)
+     {
+         while (start < limit)
+diff --git a/CorrectEqn.Core/Latex/LatexMacros.cs b/CorrectEqn.Core/Latex/LatexMacros.cs
+index 09c6b54..b8cf97a 100644
+--- a/CorrectEqn.Core/Latex/LatexMacros.cs
++++ b/CorrectEqn.Core/Latex/LatexMacros.cs
+@@ -409,46 +409,12 @@ public sealed class LatexMacros
+         while (index < source.Length) yield return ReadToken(source, ref index);
+     }
+ 
+-    // Only commands written in the input can introduce text. Keep tokenizing the
+-    // contents so macro calls there still expand, including inside other calls.
++    // PROTOTYPE: comments follow the shared rule.
+     private IEnumerable<Token> TokenizeInput(string source)
+     {
++        var comments = LatexLexer.CommentStarts(source, this.definitions.ContainsKey);
+         var index = 0;
+-        var depth = 0;
+-        var tagMath = new Stack<(int MathDepth, int TextDepth)>();
+-        while (index < source.Length)
+-        {
+-            var token = ReadToken(source, ref index);
+-            yield return token;
+-            // A math part suspends the tag's text scan until its matching dollar.
+-            int textDepth;
+-            if (tagMath.Count > 0 && depth == tagMath.Peek().MathDepth && LatexLexer.EndsTagMath(token.Text))
+-            {
+-                textDepth = tagMath.Pop().TextDepth;
+-                if (token.Text != "$") continue;
+-            }
+-            else
+-            {
+-                if (token.Text == "{") depth++;
+-                if (token.Text == "}") depth--;
+-                if (!token.ControlWord) continue;
+-                var tag = token.Text == LatexParser.TagCommand;
+-                if (!tag && !LatexParser.HasTextArgument(token.Text)) continue;
+-                if (this.definitions.ContainsKey(token.Text)) continue;
+-                var opening = tag ? LatexLexer.TagArgumentStart(source, index, source.Length, out _)
+-                    : LatexLexer.SkipTrivia(source, index, source.Length);
+-                if (opening == source.Length || source[opening] != '{') continue;
+-                while (index <= opening) yield return ReadToken(source, ref index);
+-                textDepth = tag ? 1 : 0;
+-            }
+-
+-            var delimiter = textDepth == 0 ? LatexLexer.RawGroupEnd(source, index, source.Length)
+-                : LatexLexer.TagTextEnd(source, index, source.Length, ref textDepth);
+-            while (index < delimiter) yield return ReadToken(source, ref index, text: true);
+-            if (index == source.Length) break;
+-            if (source[index] == '$') tagMath.Push((depth, textDepth));
+-            yield return ReadToken(source, ref index);
+-        }
++        while (index < source.Length) yield return ReadToken(source, ref index, !comments.Contains(index));
+     }
+ 
+     private static Token ReadToken(string source, ref int index, bool text = false)
