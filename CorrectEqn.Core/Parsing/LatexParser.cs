@@ -115,7 +115,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             }
         }
         var result = Numbered(row) ? [EquationArray([row])] : row.Content;
-        BoxLiteralAmpersands(result);
+        BoxLiteralRowSeparators(result);
         FinishLabels(result);
         return result;
     }
@@ -519,12 +519,12 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     }
 
     // Unlike annotations, a temporary attribute survives copies of an arrow's lower label.
-    private static readonly XName LiteralAmpersand = "literalAmpersand";
+    private static readonly XName LiteralRowSeparator = "literalRowSeparator";
 
-    private static void BoxLiteralAmpersands(List<XElement> result)
+    private static void BoxLiteralRowSeparators(List<XElement> result)
     {
-        // Word treats & as an alignment point only in a run directly in an equation array row.
-        foreach (var mark in result.DescendantsAndSelf(M + "r").Attributes(LiteralAmpersand).ToList())
+        // Directly in a row, Word can treat & as an alignment point and # as the number separator.
+        foreach (var mark in result.DescendantsAndSelf(M + "r").Attributes(LiteralRowSeparator).ToList())
         {
             var run = mark.Parent!;
             mark.Remove();
@@ -536,7 +536,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private static XElement Symbol(string command, string character)
     {
         var run = Run(character);
-        if (command == "&") run.Add(new XAttribute(LiteralAmpersand, true));
+        if (command is "&" or "#") run.Add(new XAttribute(LiteralRowSeparator, true));
         if (LatexSymbols.UppercaseGreek.Contains(command) || command is "tcohm" or "tcmu") Properties(run).Add(Val("sty", "p"));
         return run;
     }

@@ -1,0 +1,9 @@
+17:54:18 start prototype
+17:54:23 x\#y\tag{1} 2.1 s
+17:54:24 x\#y\label{e}\tag{A} 0.8 s
+17:54:25 \begin{equation}x\#y\label{f}\end{equation} 1.0 s
+17:54:26 \begin{align}a\#b&=c\\d&=e\end{align} 0.9 s
+17:54:27 \text{\#}\tag{2} 0.7 s
+17:54:28 \#\#\tag{3} 0.8 s
+17:54:28 \frac{a\#b}{2}\tag{4} 0.8 s
+17:54:28 end prototype

@@ -1,0 +1,30 @@
+17:53:20 start
+17:53:23 harness started
+17:53:24 conversion [$$x\#y\tag{1}$$]
+17:53:25 saving
+17:53:26 reopening
+17:53:26 conversion [$$\begin{equation}x\#y\end{equation}$$]
+17:53:26 saving
+17:53:28 reopening
+17:53:28 conversion [$$\begin{align}a\#b&=c\\dd&=e\end{align}$$]
+17:53:28 saving
+17:53:30 reopening
+17:53:30 conversion [$$\begin{gathered}x\#y\end{gathered}$$]
+17:53:30 saving
+17:53:31 reopening
+17:53:32 conversion [$$\begin{aligned}a\;\#\;b&=c\\\#\#&=d\end{aligned}$$]
+17:53:32 saving
+17:53:33 reopening
+17:53:34 conversion [$$\begin{aligned}\text{\#}&=c\\\text{a\#b}&=d\end{aligned}$$]
+17:53:34 saving
+17:53:34 reopening
+17:53:35 conversion [$$\text{\#}\tag{1}$$]
+17:53:35 saving
+17:53:36 reopening
+17:53:37 conversion [$\begin{aligned}a\#b&=c\end{aligned}$]
+17:53:37 saving
+17:53:38 reopening
+17:53:39 conversion [$$\frac{a\#b}{2}\tag{1}$$]
+17:53:39 saving
+17:53:40 reopening
+17:53:40 stopped

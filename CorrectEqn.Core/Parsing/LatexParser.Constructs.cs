@@ -17,7 +17,7 @@ internal sealed partial class LatexParser
         var after = this.index;
         var start = after - raw.Length - 1;
         var content = new StringBuilder();
-        var escapedAmpersand = false;
+        var escapedRowSeparator = false;
         for (var i = 0; i < raw.Length;)
         {
             if (raw[i] != '\\')
@@ -31,7 +31,7 @@ internal sealed partial class LatexParser
             if (command is @"\&" or @"\%" or @"\$" or @"\#" or @"\_" or @"\{" or @"\}")
             {
                 content.Append(command[1]);
-                if (command == @"\&") escapedAmpersand = true;
+                if (command is @"\&" or @"\#") escapedRowSeparator = true;
             }
             else if (command == @"\textbackslash")
             {
@@ -50,7 +50,7 @@ internal sealed partial class LatexParser
         }
         this.index = after;
         var text = Run(content.ToString());
-        if (escapedAmpersand && content.Length == 1) text.Add(new XAttribute(LiteralAmpersand, true));
+        if (escapedRowSeparator && content.Length == 1) text.Add(new XAttribute(LiteralRowSeparator, true));
         Properties(text).Add(E("nor"));
         if (token is @"\textbf" or @"\textit")
             text.Element(M + "rPr")!.AddAfterSelf(new XElement(W + "rPr", new XElement(W + (token == @"\textbf" ? "b" : "i"))));

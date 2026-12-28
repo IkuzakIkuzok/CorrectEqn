@@ -617,6 +617,26 @@ Editing in a visible Word with the human typing (`tag-editing.ps1`, `note-tag-ed
 | Prototype numbers through the add-in (`tag-storage.ps1`: normal text, `$A$`, boxed normal-text `&` and `#`, boxed math `#`, mixed text and math, a `\label` bookmark, `align` with an automatic number) | The structure after insertion, in `word/document.xml` and after reopening is the same; Word merges `#(` into the body run, and `$A$` into `x#(A)` | Every case reads back as its source | 2026-12-28, 20261228-tag-escapes |
 | Editing `x\tag{AB}` (normal-text `AB`) in a visible Word: End, Left, typing `C`; Backspace three times; Ctrl+Z three times | The caret stops right after `)`; the typed `C` joins the math run (`)C`, math italic). Backspace deletes `C`, `)`, `B`; Ctrl+Z restores them | Every edited state reads back (`x\tag*{$($AB$)C$}`, `x\tag*{$($AB}`) | 2026-12-28, 20261228-tag-escapes |
 
+## A literal `#` in an equation array row
+
+Checked for writing `\#` in equation array rows (task 20261228-hash-in-rows, issue #47); files in
+`.agents/tasks/20261228-hash-in-rows/probes/`. Rendering: `tools/render/Invoke-ConversionRender.ps1` with
+`render-prototype.tsv` (a prototype that boxes `\#` and `\text{\#}` directly in rows, `prototype.diff`), read by eye
+(`result-render-prototype.txt`). Storage and read-back through the conversion harness (`hash-storage.ps1`,
+`result-hash-storage.txt`); the Labels window's rows (`label-rows.ps1`, `result-label-rows-prototype.txt`); editing in
+a visible Word with the human typing (`hash-editing.ps1`). Main's
+plain `#` runs in rows are in the previous section.
+
+| Operation or state | What happens | Consequence | Checked |
+|---|---|---|---|
+| `#` alone in a math run in an `m:box` with no properties, directly in a row, from the converter: numbered (`x\#y\tag{1}`, `equation`, `align`) and unnumbered (`gathered`, `aligned` display and inline), with `m:sty p` or `w:color`, `U+2004` runs around it, two boxes side by side, before the boxed `:` and `=` of `:=`, next to a boxed `&`, in the upper label of `\xrightarrow` | Drawn; never the separator: the number after the row's own `#` is drawn as usual, and rows align at their `&` | The form for a literal `#` in a row | 2026-12-28, 20261228-hash-in-rows |
+| The same through the add-in, after insertion, in `word/document.xml` after saving, and after reopening | The structure is the same at each step; the box stays, and Word merges the runs after it (`y#(`, `b&=c#(`, `U+2004b&=c`). Every case reads back as its source | | 2026-12-28, 20261228-hash-in-rows |
+| A normal-text run holding only `#` directly in a row (`\text{\#}` on main: `\text{\#}\tag{1}`, `gathered`, `aligned`) | Not drawn, as for `&`; the number after the row's `#` is still drawn | | 2026-12-28, 20261228-hash-in-rows |
+| Such a run alone in an `m:box` with no properties (prototype; also `\text{\#}\tag{1}`) | Drawn, and kept through insertion, saving and reopening | The form for a normal-text `#` in a row | 2026-12-28, 20261228-hash-in-rows |
+| `#` inside a structure in a numbered row (`\frac`, `\sqrt`, `\left…\right`, a script base, `cases`, `matrix`, `\operatorname`), or in a normal-text run with other text (`\text{a#b}`) | Drawn and not the separator, as on main | Only direct runs of a row need a box | 2026-12-28, 20261228-hash-in-rows |
+| `OMath.Functions` and `EquationLabelView.ReadRows` (the Labels window) on rows with a boxed `#` in the body (`x\#y\tag{1}`, labelled `\tag{A}`, labelled `equation`, `align`, `\text{\#}\tag{2}`, `\#\#\tag{3}`) | The box is its own `wdOMathFunctionBox` (3), with U+000D on each side of `#` in its range text; the window lists each row with its number (`1`, `A`, `2`, `3`) and label | The window needs no change | 2026-12-28, 20261228-hash-in-rows |
+| Editing next to and inside the box (`x\#y\tag{1}` and a two-row `aligned` display, in a visible Word with the human typing: `hash-editing.ps1`, logs `progress-hash-editing-run1.log` and `-run2.log`) | From Ctrl+Home the first Right arrow enters the equation; the next ones stop after `x`, before the `#` in the box, after it, and after the box. A space and a letter typed after the box join the math run after it (` zy#(`): no build-up, the box and the number stay, and the row reads back (`x\#\ zy\tag{1}`). Typed before the `#` inside the box they go into the box (a second run, `z#`; with the IME on, the space is U+3000), which the read-back refuses (`U+3000 in m:t`). Backspace after the box or Delete inside it after the `#` first selects the whole box; the second press deletes it, leaving `xy#(1)` (read back `xy\tag{1}`). Ctrl+Z restores each change | Editing behaves as around the boxed `&`; a space after the box is safe | 2026-12-28, 20261228-hash-in-rows |
+
 ## Error underlines in the editor's text box
 
 Checked for underlining the live check's error in the LaTeX Editor's text box (`LatexTextBox`, `RICHEDIT50W`): in the

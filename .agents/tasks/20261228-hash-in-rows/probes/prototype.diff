@@ -1,0 +1,74 @@
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs b/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
+index 93203a7..3bfa2f3 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
+@@ -17,7 +17,7 @@ internal sealed partial class LatexParser
+         var after = this.index;
+         var start = after - raw.Length - 1;
+         var content = new StringBuilder();
+-        var escapedAmpersand = false;
++        var escapedSign = false;
+         for (var i = 0; i < raw.Length;)
+         {
+             if (raw[i] != '\\')
+@@ -31,7 +31,7 @@ internal sealed partial class LatexParser
+             if (command is @"\&" or @"\%" or @"\$" or @"\#" or @"\_" or @"\{" or @"\}")
+             {
+                 content.Append(command[1]);
+-                if (command == @"\&") escapedAmpersand = true;
++                if (command is @"\&" or @"\#") escapedSign = true;
+             }
+             else if (command == @"\textbackslash")
+             {
+@@ -50,7 +50,7 @@ internal sealed partial class LatexParser
+         }
+         this.index = after;
+         var text = Run(content.ToString());
+-        if (escapedAmpersand && content.Length == 1) text.Add(new XAttribute(LiteralAmpersand, true));
++        if (escapedSign && content.Length == 1) text.Add(new XAttribute(LiteralAmpersand, true));
+         Properties(text).Add(E("nor"));
+         if (token is @"\textbf" or @"\textit")
+             text.Element(M + "rPr")!.AddAfterSelf(new XElement(W + "rPr", new XElement(W + (token == @"\textbf" ? "b" : "i"))));
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index d7646c7..c6a9e1c 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -536,7 +536,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     private static XElement Symbol(string command, string character)
+     {
+         var run = Run(character);
+-        if (command == "&") run.Add(new XAttribute(LiteralAmpersand, true));
++        if (command is "&" or "#") run.Add(new XAttribute(LiteralAmpersand, true));
+         if (LatexSymbols.UppercaseGreek.Contains(command) || command is "tcohm" or "tcmu") Properties(run).Add(Val("sty", "p"));
+         return run;
+     }
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+index 96df1fd..4f1351e 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+@@ -19,7 +19,7 @@ public static partial class OmmlLatexWriter
+ 
+     // Factorials, triangles and literal ampersands have their own boxes, independent of relation correction.
+     private static bool Independent(XElement node) =>
+-        node.Name == M + "box" && node.Descendants(M + "r").FirstOrDefault()?.Value is "!" or "△" or "&";
++        node.Name == M + "box" && node.Descendants(M + "r").FirstOrDefault()?.Value is "!" or "△" or "&" or "#";
+ 
+     private static bool SameRelation(XElement first, XElement next) =>
+         IsRelationPart(next) && !Independent(first) && !Independent(next)
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+index 1169ae1..a12ce2b 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+@@ -288,9 +288,9 @@ public static partial class OmmlLatexWriter
+ 
+     private static string NormalText(XElement run, string value)
+     {
+-        // Escaping a legacy unboxed ampersand here would add a box on reconversion.
+-        if (value == "&" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr")
+-            return @"\text{&}";
++        // Escaping a legacy unboxed ampersand or hash here would add a box on reconversion.
++        if (value is "&" or "#" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr")
++            return @"\text{" + value + "}";
+ 
+         return @"\text{" + EscapeText(value) + "}";
+     }

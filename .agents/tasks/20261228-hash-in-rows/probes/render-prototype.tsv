@@ -1,0 +1,24 @@
+# Render on the prototype (\# boxed directly in m:eqArr rows) for 20261228-hash-in-rows (issue #47).
+# Structures, matrices, cases, inline math and normal text keep main's OMML; they show where Word takes # as a separator.
+H1	Display	x\#y\tag{1}
+H2	Display	\begin{equation}x\#y\end{equation}
+H3	Display	\begin{align}a\#b&=c\\d&=e\end{align}
+H4	Display	\begin{gathered}x\#y\end{gathered}
+H5	Inline	\begin{aligned}a\#b&=c\end{aligned}
+H6	Display	\begin{aligned}\mathrm{a\#b}&=c\\\textcolor{red}{d\#e}&=f\end{aligned}
+H7	Display	\begin{aligned}\#\#&=c\\\#:=b&=d\end{aligned}
+H8	Display	\#^2\tag{1}
+H9	Display	\frac{a\#b}{2}\tag{1}
+H10	Display	\xrightarrow[x]{a\#b}
+H11	Display	\begin{cases}a\#b&c\end{cases}\tag{1}
+H12	Display	\begin{matrix}a\#b\end{matrix}\tag{1}
+H13	Inline	a\#b
+H14	Display	\text{\#}\tag{1}
+H15	Display	\begin{gathered}\text{\#}\\c\end{gathered}
+H16	Display	\text{a#b}\tag{1}
+H17	Display	\operatorname{a\#b}\tag{1}
+H18	Display	\begin{aligned}\&\#&=c\end{aligned}
+H19	Display	\sqrt{\#}\tag{1}
+H20	Display	\left(\#\right)\tag{1}
+H21	Display	a\#b
+H22	Display	\begin{aligned}\text{\#}&=c\end{aligned}

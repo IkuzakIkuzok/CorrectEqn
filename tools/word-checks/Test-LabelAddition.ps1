@@ -260,10 +260,11 @@ $cases = [ordered]@{
             @{ Source = 'x\tag{\&}'; Numbers = @() },
             @{ Source = '\begin{equation}x\label{f}\end{equation}'; Numbers = @('1'); Label = 'f' },
             @{ Source = '\begin{align}a&=b\tag{x\&y}\\c&=d\end{align}'; Numbers = @('x&y', '1') },
-            @{ Source = 'x\#y\tag{1}'; Numbers = @() },
+            @{ Source = 'x\#y\tag{1}'; Numbers = @('1'); AddLabel = $true },
             @{ Legacy = 'x#(A)'; Numbers = @(Get-Italic 'A') },
             @{ Legacy = 'x#(a\&b)'; Numbers = @() },
-            @{ Legacy = 'x#(\#1)'; Numbers = @() }
+            @{ Legacy = 'x#(\#1)'; Numbers = @() },
+            @{ Legacy = 'x#y#(1)'; Numbers = @() }
         )
         foreach ($sample in $samples) {
             $source = if ($sample.Legacy) { $sample.Legacy } else { $sample.Source }

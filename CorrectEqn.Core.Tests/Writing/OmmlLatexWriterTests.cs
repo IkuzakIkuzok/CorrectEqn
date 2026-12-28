@@ -610,12 +610,9 @@ public sealed class OmmlLatexWriterTests
         "\\begin{equation}\n  x_{\\begin{matrix}\n    a & b\\\\\n    c & d\n  \\end{matrix}}\n\\end{equation}")]
     public void DisplayNumbering(string source, string? expected = null) => RoundTrip(source, MathMode.Display, expected ?? source);
 
-    [Fact] // W4
-    public void HashBeforeTheAutomaticNumberIsRefused()
-    {
-        var math = Convert(@"\begin{equation}x\#y\end{equation}", MathMode.Display);
-        Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
-    }
+    [Fact] // W1
+    public void HashBeforeTheAutomaticNumberRoundTrips() =>
+        RoundTrip(@"\begin{equation}x\#y\end{equation}", MathMode.Display, "\\begin{equation}\n  x\\#y\n\\end{equation}");
 
     [Fact]
     public void WordSequenceWithLabelIgnoresTheDisplayedResult()

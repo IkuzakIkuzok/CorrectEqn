@@ -288,9 +288,9 @@ public static partial class OmmlLatexWriter
 
     private static string NormalText(XElement run, string value)
     {
-        // Escaping a legacy unboxed ampersand here would add a box on reconversion.
-        if (value == "&" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr")
-            return @"\text{&}";
+        // Escaping a legacy unboxed ampersand or hash here would add a box on reconversion.
+        if (value is "&" or "#" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr")
+            return @"\text{" + value + "}";
 
         return @"\text{" + EscapeText(value) + "}";
     }
