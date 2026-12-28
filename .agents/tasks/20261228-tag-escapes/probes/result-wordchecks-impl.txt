@@ -1,0 +1,37 @@
+### tools/word-checks/Test-StoryConversions.ps1 exit 0 435 s
+== 315 cases, 0 failed
+### tools/word-checks/Test-TrackedRevisions.ps1 exit 0 311 s
+### tools/word-checks/Test-LabelAddition.ps1 exit 0 53 s
+== 12 cases, 0 failed
+### tools/word-checks/Test-LabelRename.ps1 exit 0 87 s
+== 12 cases, 0 failed
+### tools/word-checks/Test-PageReferences.ps1 exit 0 15 s
+== 7 cases, 0 failed
+### tools/word-checks/Test-SidesetDialog.ps1 exit 0 8 s
+### tools/word-checks/Test-CaretShapeAnchors.ps1 exit 0 18 s
+== 21 cases, 0 failed
+### tools/word-checks/Test-PasteLatex.ps1 exit 0 45 s
+== 41 cases, 0 failures
+### tools/word-checks/Test-PasteReplace.ps1 exit 0 28 s
+== 20 cases, 0 failures
+### tools/word-checks/Test-UnavailableDocuments.ps1 exit 0 11 s
+== 6 cases, 0 failures
+### tools/word-checks/Test-EditorComments.ps1 exit 0 24 s
+== 5 cases, 0 failed
+### tools/word-checks/Test-EditorConditions.ps1 exit 0 25 s
+== 11 cases, 0 failed
+### tools/word-checks/Test-EditorReadBack.ps1 exit 0 30 s
+== 12 cases, 0 failed
+### tools/word-checks/Test-EditorRestore.ps1 exit 0 56 s
+== 22 cases, 0 failed
+### tools/word-checks/Test-PrimeSpacing.ps1 exit 0 20 s
+== 16 cases, 0 failed
+### tools/word-checks/Test-TexLogo.ps1 exit 0 20 s
+== 10 cases, 0 failed
+### tools/word-checks/Test-EditorReferences.ps1 exit 0 20 s
+== 6 cases, 0 failed
+### tools/word-checks/Test-PasteAfterMath.ps1 exit 0 41 s
+== 18 cases, 0 failed
+### tools/word-checks/Test-TrackedParagraphEnd.ps1 exit 0 37 s
+== 13 cases, 0 failed
+### tools/word-checks/Test-ReadingLayoutDefault.ps1 exit 0 9 s

@@ -1,0 +1,13 @@
+﻿[$$x\tag{A}$$] | paragraph [U+D835U+DC65#(A)] | inserted eqArr{([x#(] [A nor] [)])} | stored eqArr{([x#(] [A nor] [)])} | reopened eqArr{([x#(] [A nor] [)])} | read back [x\tag{A}]
+[$$x\tag{a\&b}$$] | paragraph [U+D835U+DC65#(a&b)] | inserted eqArr{([x#(] [a&b nor] [)])} | stored eqArr{([x#(] [a&b nor] [)])} | reopened eqArr{([x#(] [a&b nor] [)])} | read back [x\tag{a\&b}]
+[$$x\tag{$A$}$$] | paragraph [U+D835U+DC65#(U+D835U+DC34)] | inserted eqArr{([x#(A)])} | stored eqArr{([x#(A)])} | reopened eqArr{([x#(A)])} | read back [x\tag{$A$}]
+[$$x\tag{\&}$$] | paragraph [U+D835U+DC65#(&)] | inserted eqArr{([x#(] box{boxPr{} ([& nor])} [)])} | stored eqArr{([x#(] box{boxPr{} ([& nor])} [)])} | reopened eqArr{([x#(] box{boxPr{} ([& nor])} [)])} | read back [x\tag{\&}]
+[$$x\tag*{\#}$$] | paragraph [U+D835U+DC65##] | inserted eqArr{([x#] box{boxPr{} ([# nor])})} | stored eqArr{([x#] box{boxPr{} ([# nor])})} | reopened eqArr{([x#] box{boxPr{} ([# nor])})} | read back [x\tag*{\#}]
+[$$x\tag{$\#$1}$$] | paragraph [U+D835U+DC65#(#1)] | inserted eqArr{([x#(] box{boxPr{} ([#])} [1 nor] [)])} | stored eqArr{([x#(] box{boxPr{} ([#])} [1 nor] [)])} | reopened eqArr{([x#(] box{boxPr{} ([#])} [1 nor] [)])} | read back [x\tag{$\#$1}]
+[$$x\tag{a$\alpha$b}$$] | paragraph [U+D835U+DC65#(aU+D835U+DEFCb)] | inserted eqArr{([x#(] [a nor] [U+03B1] [b nor] [)])} | stored eqArr{([x#(] [a nor] [U+03B1] [b nor] [)])} | reopened eqArr{([x#(] [a nor] [U+03B1] [b nor] [)])} | read back [x\tag{a$\alpha$b}]
+[$$x\label{e}\tag{a\&b}$$] | paragraph [U+D835U+DC65#(a&b)] | inserted eqArr{([x#(] {BM [a&b nor] BM} [)])} | stored eqArr{([x#(] {BM [a&b nor] BM} [)])} | reopened eqArr{([x#(] {BM [a&b nor] BM} [)])} | read back [x\tag{a\&b}\label{e}]
+[$$\begin{align}a&=b\tag{x\&y}\\c&=d\end{align}$$] | paragraph [U+D835U+DC4E&=U+D835U+DC4F#(x&y)U+D835U+DC50&=U+D835U+DC51#(1)] | inserted eqArr{([a&=b#(] [x&y nor] [)]) ([c&=d#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [1 sty=p] [ sty=p] [)])} | stored eqArr{([a&=b#(] [x&y nor] [)]) ([c&=d#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [1 sty=p] [ sty=p] [)])} | reopened eqArr{([a&=b#(] [x&y nor] [)]) ([c&=d#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [1 sty=p] [ sty=p] [)])} | read back [\begin{align}
+  a &= b\tag{x\&y}\\
+  c &= d
+\end{align}]
+[$$x\tag{50\%}$$] | paragraph [U+D835U+DC65#(50%)] | inserted eqArr{([x#(] [50% nor] [)])} | stored eqArr{([x#(] [50% nor] [)])} | reopened eqArr{([x#(] [50% nor] [)])} | read back [x\tag{50\%}]
