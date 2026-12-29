@@ -52,6 +52,7 @@ internal abstract class UiStrings
     internal abstract string EditorReplaceButton { get; }
     internal abstract string EditorEmptyReplacement { get; }
     internal abstract string EditorReferencedLabel { get; }
+    internal abstract string ReplaceKeepsLabelWhileTracking { get; }
     internal abstract string EditorMultipleEquations { get; }
     internal abstract string EditorTrackedEquation { get; }
     internal abstract string EditorCommentedEquation { get; }
@@ -251,6 +252,7 @@ internal abstract class UiStrings
         internal override string EditorReplaceButton => "置き換え (Ctrl+Enter)";
         internal override string EditorEmptyReplacement => "LaTeX を入力してください。";
         internal override string EditorReferencedLabel => "参照されているラベル {0} がなくなるため、置き換えられません。";
+        internal override string ReplaceKeepsLabelWhileTracking => "変更履歴の記録中は、ラベル {0} を残したまま置き換えられません。";
         internal override string EditorMultipleEquations => "複数の数式からなる段落は、エディタで編集できません。";
         internal override string EditorTrackedEquation => "変更履歴のある数式は、エディタで編集できません。";
         internal override string EditorCommentedEquation => "コメントが付いた数式は、エディタで編集できません。";
@@ -423,6 +425,7 @@ internal abstract class UiStrings
         internal override string EditorReplaceButton => "Replace (Ctrl+Enter)";
         internal override string EditorEmptyReplacement => "Type the LaTeX.";
         internal override string EditorReferencedLabel => "Cannot replace: the label {0} is referenced in the document.";
+        internal override string ReplaceKeepsLabelWhileTracking => "Cannot replace while changes are being tracked: the replacement keeps the label {0}.";
         internal override string EditorMultipleEquations => "A paragraph of several equations cannot be edited in the editor.";
         internal override string EditorTrackedEquation => "Equations with tracked changes cannot be edited in the editor.";
         internal override string EditorCommentedEquation => "Equations with comments cannot be edited in the editor.";
