@@ -97,6 +97,7 @@ internal static class ConversionTarget
     {
         if (range.Start == range.End || range.OMaths.Count != 0 || range.Fields.Count != 0
             || range.InlineShapes.Count != 0 || range.ShapeRange.Count != 0) return false;
+        if (range.StoryType == Word.WdStoryType.wdMainTextStory && range.Sections.Count > 1) return false;
         var insideCell = IsInsideOneCell(range);
         if (!insideCell && (range.Tables.Count != 0
             || range.Text?.IndexOf('\a') >= 0
@@ -132,8 +133,8 @@ internal static class ConversionTarget
     private const int MethodNotAvailable = unchecked((int)0x800A11FD);
 
     // The first checks of every conversion and insertion: the selection's story, and whether Word lets the add-in work
-    // on the document (TryReadTrackRevisions). Then trims an end-of-cell mark off the range. Returns the message to refuse
-    // with, or null; reads only and never changes the document.
+    // on the document (TryReadTrackRevisions). Then trims an end-of-cell mark or section break off the range.
+    // Returns the message to refuse with, or null. Reads only and never changes the document.
     internal static string CheckSelectionStory(Word.Range range, out bool tracking)
     {
         tracking = false;
@@ -148,6 +149,7 @@ internal static class ConversionTarget
             return UiStrings.Current.ConversionUnavailable;
         }
         TrimEndOfCellMark(range);
+        TrimSectionBreak(range);
         return null;
     }
 
@@ -183,8 +185,8 @@ internal static class ConversionTarget
     }
 
     // Checks that new content can be inserted at the selection, in place of the selected text or at the caret: a
-    // paste, or any other way of inserting. Trims an end-of-cell mark off the range, as a conversion does. Returns the
-    // message to refuse with, or null; reads only and never changes the document.
+    // paste, or any other way of inserting. Trims an end-of-cell mark or section break off the range, as a conversion
+    // does. Returns the message to refuse with, or null. Reads only and never changes the document.
     internal static string CheckInsertionTarget(Word.Range range, LatexOrigin origin) =>
         CheckInsertionTarget(range, origin, false, out _);
 
@@ -319,6 +321,16 @@ internal static class ConversionTarget
         var cell = CellAt(range, range.End - 1);
         if (cell is not null && range.End == cell.End && range.Start >= cell.Start)
             range.End = cell.End - 1;
+    }
+
+    internal static void TrimSectionBreak(Word.Range range)
+    {
+        var end = range.End;
+        if (range.Start == end || range.StoryType != Word.WdStoryType.wdMainTextStory) return;
+        var last = TrackedText.Slice(range, end - 1, end);
+        // A manual page break is also U+000C, but its paragraph ends in a separate mark.
+        if (last.Text == "\f" && last.Paragraphs[1].Range.End == end)
+            range.End = end - 1;
     }
 
     private static bool IsInsideOneCell(Word.Range range)
