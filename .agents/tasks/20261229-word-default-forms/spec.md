@@ -33,7 +33,8 @@ and so let test N3 (`\underbrace{a+b}_{n}`) pass on a form Word never returns.
 ## 2. Requirements
 
 - **R1 (function scripts and limits):** U+002D, U+002A and U+0027 in a math run read as U+2212, U+2217 and U+2032,
-  as in other math runs, when the run is in an `m:sub`, `m:sup` or `m:lim` inside an `m:fName`.
+  as in other math runs, when the run is in an `m:sub`, `m:sup` or `m:lim` inside an `m:fName`, unless it is in the
+  name of a function nested there (R2; 3.2 defines the operator name by the nearest `m:fName`).
   - Example: `\sin^{-1}x` and `\lim_{x\to-1}f(x)` read back from Word are written `\sin^{-1}x` and `\lim_{x\to-1}f(x)`.
 - **R2 (operator names unchanged):** The characters of the operator name itself are kept as they are. Neither the
   check nor the writing maps them.
@@ -116,19 +117,22 @@ back for its check, as today. So both always compare in the same form.
   - past task specs under `.agents/tasks/`.
 - **Conventions:**
   - Follow `.editorconfig` and the analyzers; the build uses `-warnaserror`.
-  - Write U+23DF as a `\uXXXX` escape with the Unicode name in a trailing comment (`// BOTTOM CURLY BRACKET`). This
-    follows the DEVELOPMENT.md design rule for characters that cannot be told apart by eye, as the existing U+2212
-    mapping does.
+  - Write U+23DF as a `\uXXXX` escape with the Unicode name in a trailing comment (`// BOTTOM CURLY BRACKET`).
+    DEVELOPMENT.md states this rule for lookup tables: "write characters that cannot be told apart by eye (combining
+    marks, look-alikes of other entries or of ASCII) as `\uXXXX` escapes with the Unicode name in a trailing comment".
+    U+23DF is a look-alike of U+23DE, and the existing U+2212 mapping in `Normalize` is written the same way.
 - **Design rules** (from DEVELOPMENT.md):
   - Core references no Office or VSTO assembly.
   - Code and comments are in English.
   - Check writer changes against equations read back from Word, not only against the converter's OMML. This is the
     Word check of section 7.
 - **Existing tests whose expectations change:** none.
-  - The full Core suite was run against the prototype together with the new test helper of section 7. All 6346 tests
-    passed: 6343 existing tests and three added cases.
-  - Against the current writer with the new helper, `WordAndConverterFormsHaveSameSpelling(Inline,
-    \underbrace{a+b}_{n})` fails. That is the case the old helper let pass. Its expected text does not change.
+  - The full Core suite was run on 2026-12-29 with the new test helper of section 7 and every case of N1–N6 added.
+    Against the prototype, all 6369 tests passed: the 6343 existing tests and 26 new ones.
+  - Against the current writer with the same tests, 23 fail. They are the 22 new cases that are refused today and the
+    existing `WordAndConverterFormsHaveSameSpelling(Inline, \underbrace{a+b}_{n})`, which the old helper let pass.
+    Its expected text does not change. The other new cases pass on both: the three added N2 cases and
+    `\left(a\middle/b\right)`.
 
 ## 5. Non-goals
 
@@ -138,6 +142,8 @@ back for its check, as today. So both always compare in the same form.
   20261222-word-math-normalization and this task's row).
 - Equations Word builds itself or that were edited by hand in Word.
 - Any change to conversion, to how the writer spells what it already writes, or to the add-in.
+- Refactoring `Normalize` or other writer code beyond the rules of 3.2, and changes to the tests' own `Normalize`
+  helper in `OmmlLatexWriterTests.cs` (its default list, which has no `m:sepChr`, stays as it is).
 
 ## 6. Implementation freedom
 
@@ -168,19 +174,25 @@ ways:
 - **Properties removed:** the following properties are removed when they have these values.
   - Removed today: `m:pos` `bot` from `m:barPr` and `m:groupChrPr`, and `m:vertJc` `top` from `m:groupChrPr`.
   - Added: `m:chr` U+23DF from `m:groupChrPr`, and `m:begChr` `(`, `m:sepChr` `|` and `m:endChr` `)` from `m:dPr`.
-- **Empty elements removed:** an `m:groupChrPr` or `m:dPr` left with no child is removed.
+- **Empty elements removed:** an `m:groupChrPr` or `m:dPr` left with no child is removed. (`probes/word-form.ps1`
+  removes only an empty `m:groupChrPr` and keeps an empty `m:dPr`; the writer's normalization removes empty property
+  elements either way, so the written text is the same.)
 
 In the tables of this section, `\|` inside a cell is the Markdown escape for the character `|`: `\middle\|` is
 `\middle|`. No case uses the command `\|`.
 
 "Both forms" below means that `Write(WordForm(equation), mode)` and `Write(equation, mode)` both return the expected
 text, where `equation` is the converter's `m:oMath` of the source. The cases N1–N4 extend the existing theory
-`WordAndConverterFormsHaveSameSpelling`.
+`WordAndConverterFormsHaveSameSpelling`; a case the theory already has (inline `\operatorname{a-b}x` and inline
+`\underbrace{a+b}_{n}`) stays as it is and is not added a second time (analyzer xUnit1025: "InlineData should be unique within the Theory it belongs to").
+"Today" is the current writer (c098bb5) on the new helper's Word form (`result-core-word-form-current.txt`). Today's
+helper leaves the runs under `m:fName`, `m:chr` and the `m:dPr` defaults in place, so on its form the current writer
+would pass N1–N4.
 
 | ID | Mode, source | Expected | Today | Req. |
 |----|--------------|----------|-------|------|
 | N1 | Inline `\sin^{-1}x`, `\log_{-1}x`, `\lim_{x\to-1}f(x)`, `\lim_{x\to0^{-}}f`, `\max_{x^{*}}f`, `\inf_{x'}f`, `\sin^{-1}_{-2}x`, `\operatorname{a-b}^{-1}x`; Display `\lim_{x\to-1}f(x)`, `\inf_{x'}f`, `\operatorname*{arg\,max}_{x\ge-1}f` | Both forms: `\sin^{-1}x`, `\log_{-1}x`, `\lim_{x\to-1}f(x)`, `\lim_{x\to0^{-}}f`, `\max_{x^{*}}f`, `\inf_{x'}f`, `\sin_{-2}^{-1}x`, `\operatorname{a-b}^{-1}x`; `\lim_{x\to-1}f(x)`, `\inf_{x'}f`, `\operatorname*{arg\,max}_{x\geq-1}f` | Word form refused (`U+002D` / `U+002A` / `U+0027 in m:t`) | R1, R2 |
-| N2 | Inline `\operatorname{a-b}x`, `\sin^{\operatorname{a-b}}x`, `\sin_{\text{e-mail}}x`, `\sin x-\cos x` | Both forms: the source text | Same | R2 |
+| N2 | Inline `\operatorname{a-b}x` (the existing case stays), `\sin^{\operatorname{a-b}}x`, `\sin_{\text{e-mail}}x`, `\sin x-\cos x` | Both forms: the source text | Same | R2 |
 | N3 | Inline `\underbrace{a+b}`, `\underbrace{a+b}_{2}`; Display `\underbrace{a+b}_{n}` (the existing inline `\underbrace{a+b}_{n}` case stays) | Both forms: the source text | Word form refused (`m:groupChr`) | R3 |
 | N4 | Inline `\left(a\middle\|b\right)`, `\left\{x\,\middle\|\,y\right\}`, `\left.a\middle\|b\right.`, `\left(a\middle/b\right)`; Display `\left(a\middle\|b\middle\|c\right)` | Both forms: the source text | The four `\middle\|` cases refused (`m:e` or `m:endChr`); `\middle/` already written | R4 |
 | N5 | The converter's `m:oMath` of inline `\underbrace{a+b}`, `\underbrace{a+b}_{2}` and display `\underbrace{a+b}_{n}`, each with only `m:chr` removed from its `m:groupChrPr` | `\underbrace{a+b}`, `\underbrace{a+b}_{2}`, `\underbrace{a+b}_{n}` | Refused (`m:groupChr`) | R3 |
@@ -219,7 +231,7 @@ The new cases use the script's existing `Test-ReadBack` and its expectations:
 
 | ID | Check | Expected | Req. |
 |----|-------|----------|------|
-| S1 | `writer-sweep.ps1` with the main build's Core (`<scratchpad>/main`) and with the final build's Core, each to its own file in `<scratchpad>`, compared line by line | Each converter-form column is equal in the two files. Every Word-form column of the final build equals its converter-form column, unless the converter form is refused. The Word-form columns that differ are exactly the 32 lines of `result-writer-sweep.txt` | R5 |
+| S1 | `writer-sweep.ps1` with the main build's Core (`<scratchpad>/main`) and with the final build's Core, each to its own file in `<scratchpad>`, compared line by line | Each converter-form column is equal in the two files. Every Word-form column of the final build equals its converter-form column, unless the converter form is refused. The Word-form columns that differ are the 32 lines of `result-writer-sweep.txt`, plus lines whose input is a string literal this task adds to `CorrectEqn.Core.Tests` (both runs read the inputs from the working tree, so the new N1–N6 sources are swept too); on each of those extra lines the main build's Word-form column is a refusal | R5 |
 
 ### Review case (Claude)
 
@@ -241,12 +253,14 @@ powershell -ExecutionPolicy Bypass -File .agents/tasks/20261229-word-default-for
 powershell -ExecutionPolicy Bypass -File .agents/tasks/20261229-word-default-forms/probes/writer-sweep.ps1 -Dll CorrectEqn.Core/bin/Release/net472/CorrectEqn.Core.dll -Out <scratchpad>/sweep-final.tsv
 MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -p:EnableTestAutomation=true
 powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Present
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-MessageRecorder.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-EditorReadBack.ps1 -Configuration Release
 MSBuild CorrectEqn.slnx -restore -p:Configuration=Release
 powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
 ```
 
 - Codex runs format, `dotnet test`, and nothing that needs MSBuild, Word or `<scratchpad>`.
+- The editor's text box and window scripts and the harness self-test are left out: the add-in does not change.
 - Claude runs the rest, with Word closed for the Word check.
   - Before the Word check, Claude asks the human for a standing task not to start Word until Claude reports the end.
   - The last two commands restore the normal add-in build.
