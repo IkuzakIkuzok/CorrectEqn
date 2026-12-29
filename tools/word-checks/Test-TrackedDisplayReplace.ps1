@@ -218,9 +218,9 @@ function Close-TestDocument {
 function Test-Reopen($test) {
     $before = Get-Snapshot
     $script:reopenPath = Join-Path ([IO.Path]::GetTempPath()) ("CorrectEqn-" + [guid]::NewGuid().ToString('N') + '.docx')
-    $doc.SaveAs2($reopenPath, 16)
+    $doc.SaveAs2([string]$reopenPath, 16)
     Close-TestDocument
-    $script:doc = $script:HarnessWord.Documents.Open($reopenPath)
+    $script:doc = $script:HarnessWord.Documents.Open([string]$reopenPath)
     $doc.ActiveWindow.View.RevisionsFilter.Markup = 2
     Test-Equal (Get-Snapshot) $before 'after saving and reopening'
     if ($test.Paste) {
