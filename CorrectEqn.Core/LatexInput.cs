@@ -19,6 +19,7 @@ public enum LatexErrorKind
     UnclosedDelimiter,
     DuplicateLabel, LabelTooLong,
     NestingLimit,
+    EmptyEquation,
 }
 
 public sealed class LatexConversionException : Exception

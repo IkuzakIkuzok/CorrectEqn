@@ -91,6 +91,31 @@ public sealed class LatexFindTests
     public void StructureSearch(string text, string find, params int[] spans) =>
         CheckMatches(text, find, Structure(), spans);
 
+    [Theory] // Empty output A7
+    [InlineData(@"\displaystyle", @"\displaystyle", 0, 13)]
+    [InlineData("{}", "{}", 0, 2)]
+    [InlineData(@"\label{e}", "e")]
+    public void StructureSearchAcceptsEmptyEquations(string text, string find, params int[] spans)
+    {
+        var options = new LatexFindOptions(LatexFindMode.Structure, matchCase: true, coversWholeParagraphs: false, LatexMacros.Empty);
+        CheckMatches(text, find, options, spans);
+    }
+
+    [Theory] // Empty output A8
+    [InlineData(@"\displaystyle x", 14)]
+    [InlineData("{x}", 1)]
+    public void StructureReplacementCanLeaveAnEmptyEquation(string text, int start)
+    {
+        var options = new LatexFindOptions(LatexFindMode.Structure, matchCase: true, coversWholeParagraphs: false, LatexMacros.Empty);
+        var result = LatexFind.ReplaceAll(text, "x", "", options);
+        Assert.Equal(LatexFindFailure.None, result.Failure);
+        Assert.Equal(1, result.Replaced);
+        Assert.Equal(0, result.Skipped);
+        Assert.Equal(start, result.Edit.Start);
+        Assert.Equal(1, result.Edit.Length);
+        Assert.Equal("", result.EditText);
+    }
+
     [Theory]
     [InlineData(@"\label{x}x", "x", 9, 1)]
     [InlineData(@"\begin{aligned}a&b\end{aligned}", "a&b", 15, 3)]

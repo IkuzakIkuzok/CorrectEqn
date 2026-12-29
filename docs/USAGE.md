@@ -26,6 +26,10 @@ or at the start of the paragraph after a display equation (an empty paragraph is
 One conversion is one undo step (“LaTeX → Equation” in Word's undo list). On an error, a message shows the reason and the
 place in the input (`⟨here⟩`), and the document is left unchanged.
 
+LaTeX that gives an empty equation is an error, since Word does not keep an empty equation: for example
+`$\displaystyle$`, `${}$`, `$\label{e}$` or a paragraph holding only `\notag`. An equation that holds only a space,
+such as `$\,$`, or an empty structure, such as `${}^{}$`, is converted.
+
 When an unsupported command or environment is one character away from a supported name (one character added, removed or
 changed, or two neighbouring characters swapped), the message suggests up to three such names, for example `\alhpa`
 (did you mean `\alpha`?). Names defined in `macros.tex` count.
