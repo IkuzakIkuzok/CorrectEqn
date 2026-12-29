@@ -5,6 +5,8 @@
 # Usage (Word closed): tools/harness/Invoke-OnOwnDesktop.ps1 <this script> -Bin <folder with CorrectEqn.dll> -Work <folder>
 param([Parameter(Mandatory = $true)][string]$Bin, [Parameter(Mandatory = $true)][string]$Work, [string[]]$Only = @())
 . (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'WordProbe.ps1')
+# powershell -File passes "-Only S1,S2" as one string.
+$Only = @($Only | ForEach-Object { $_ -split "," } | Where-Object { $_ })
 New-Item -ItemType Directory -Force $Work | Out-Null
 $Work = (Resolve-Path $Work).Path
 
@@ -135,5 +137,21 @@ try {
         New-Sections 'abc'; $h = $Doc.Sections.Item(2).Headers.Item(1).Range; $h.Text = '$x$ head'
         $r = $h.Duplicate; $r.SetRange($h.Start, $h.End); "header range sections $($r.Sections.Count)"
         $f = $Doc.Footnotes.Add($Doc.Range(1, 1)); $f.Range.Text = 'note'; "footnote range sections $($f.Range.Sections.Count)" }
+    Run 'S33 editor opening on a display equation paragraph with break' {
+        New-Sections '$$x^2$$'; Select-Range 0 ((First-End) - 1); Invoke-Convert; Get-Sections
+        Select-Range 0 (First-End)
+        $m = $Target.GetMethod('CheckEditorTarget', $BF); $args2 = [object[]]@($Word.Selection.Range.Duplicate, $null)
+        $refusal = $m.Invoke($null, $args2)
+        "refusal: [$refusal] equation: [$(if ($args2[1]) { "$($args2[1].Range.Start)-$($args2[1].Range.End) type $($args2[1].Type)" })]" }
+    Run 'S34 editor opening on a display equation paragraph with ordinary mark (control)' {
+        [void](New-Doc "`$`$x^2`$`$`rsecond"); Select-Range 0 7; Invoke-Convert
+        $p = $Doc.Paragraphs.Item(1).Range; Select-Range $p.Start $p.End
+        $m = $Target.GetMethod('CheckEditorTarget', $BF); $args2 = [object[]]@($Word.Selection.Range.Duplicate, $null)
+        $refusal = $m.Invoke($null, $args2)
+        "refusal: [$refusal] equation: [$(if ($args2[1]) { "$($args2[1].Range.Start)-$($args2[1].Range.End)" })]" }
+    Run 'S35 Ctrl+Home then Ctrl+Shift+Down (Selection.HomeKey 6, MoveDown 4 1 1)' {
+        New-Sections '$$x^2$$'; [void]$Word.Selection.HomeKey(6); [void]$Word.Selection.MoveDown(4, 1, 1)
+        "selection $($Word.Selection.Start)-$($Word.Selection.End) [$(Show $Word.Selection.Range)]"
+        Invoke-Convert; Get-State; Get-Sections }
 }
 finally { Stop-Probe }

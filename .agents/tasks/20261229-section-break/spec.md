@@ -42,8 +42,13 @@ break; this task covers the paragraph that ends in it.
 - **R3 (crossing a break refused):** A selection in the main text that spans two or more sections is not plain text.
   Conversion, Paste LaTeX and opening the LaTeX editor refuse it with the existing message "Select text only."
   (「文字列のみを選択してください。」). The document is not changed.
-- **R4 (no other change):** Selections that end in any other character, carets, the replacement of an existing
-  equation, and every story other than the main text behave as today.
+- **R4 (opening the editor on an equation's paragraph):** a selection of a display equation's whole paragraph that
+  ends in a section break (the equation plus the break) opens the LaTeX editor on that equation, as the selection of
+  the equation alone does. This follows from R1. Today it is refused with "Select text only.".
+  - A display equation's whole paragraph with an ordinary paragraph mark stays refused, as today (S34).
+  - By the code, a selection that ends at an end-of-cell mark is trimmed the same way before this check.
+- **R5 (no other change):** Selections that end in any other character, carets, the replacement of an existing
+  equation (apart from R4), and every story other than the main text behave as today.
 
 ## 3. Design
 
@@ -107,10 +112,10 @@ of the display or inline `x^2`: `` `r `` + U+1D465 + `` `r2`r ``.
 
 - **Add-in:** only `CorrectEqn/Conversion/ConversionTarget.cs` changes. `FlatOpcPackage`, `InsertionState` and
   `LatexSelectionConverter` do not change.
-- **Word check:** a new script `tools/word-checks/Test-SectionBreaks.ps1` with cases K1–K14 (section 7). It is built
+- **Word check:** a new script `tools/word-checks/Test-SectionBreaks.ps1` with cases K1–K16 (section 7). It is built
   like `Test-PrimeSpacing.ps1`:
   - the same comment-based help (synopsis "Checks that section breaks survive conversion, paste and editor
-    insertion in hidden Word (K1-K14).");
+    insertion in hidden Word (K1-K16).");
   - `-Configuration` and `-Case`;
   - `ConversionHarness.ps1`, `Invoke-Conversion` and `Invoke-Paste`, and `InsertFromEditor` with a constructed
     `EditorConditions`;
@@ -222,6 +227,8 @@ range themselves. For `InsertFromEditor` and `CheckEditorTarget`, the range is s
 | K12 | `abc` (S17) | Select 0–7; `Invoke-Paste 'x'` | Paste returns False; message `Select text only.`; text, selection (0–7) and sections as before | R3 |
 | K13 | `abc` (S27, S28) | Select 0–7, then `CheckEditorTarget` on a `Duplicate` of the selection; then select 0–4 and the same | First: returns `Select text only.`; second: returns null | R3, R1 |
 | K14 | `$$x^2$$` (S25) | Select 0–8; `Invoke-Conversion`; save as .docx (format 16) in a temporary folder, close, reopen; select the collapsed range at the equation's `Range.End`; `Selection.TypeText('t')`; `Selection.TypeBackspace()` | After reopening: text and sections as in the K1 result. After typing: section 1 ends at 9 and `Range(End − 1, End)` of section 1 is `\f`; 2 sections. After Backspace: text and sections as in the K1 result. The temporary file is deleted | R1 |
+| K15 | `$$x^2$$` (S33) | Select 0–7 (`$$x^2$$` alone); `Invoke-Conversion`; select 0–7 again (the equation and the break); `CheckEditorTarget` on a `Duplicate` of the selection, reading its `equation` out argument | Returns null; the equation's `Range` is 0–6 and its `Type` 0 | R4 |
+| K16 | `$$x^2$$` followed by `` `r `` and `second`, no section break (S34) | Select 0–7; `Invoke-Conversion`; select the first paragraph's whole range (0–7); `CheckEditorTarget` as in K15 | Returns `Select text only.`; the `equation` argument is null | R5 |
 
 - Messages are compared as `Test-PasteLatex.ps1` does: the line the harness records, caption included
   (`CorrectEqn: Select text only.` for "Message `Select text only.`"). K13 compares the string `CheckEditorTarget`
@@ -229,14 +236,14 @@ range themselves. For `InsertFromEditor` and `CheckEditorTarget`, the range is s
 - On main (`result-current.txt`): K1–K7, K12 and K14 fail (the sections become one); K8 and K9 fail after accepting
   all revisions (one section remains; K8 also has 3 revisions and an extra paragraph right after the conversion);
   K10 fails with the message "No LaTeX is selected." and the break still selected; K11 fails with the LaTeX error
-  "This symbol or command is not allowed here."; K13's first part returns null.
+  "This symbol or command is not allowed here."; K13's first part returns null; K15 returns `Select text only.` (`result-current-2.txt`). K16 passes on main.
 
 ### Review case (Claude)
 
 | ID | Check | Req. |
 |----|-------|------|
-| A1 | `TrimSectionBreak` checks exactly the conditions of 3.2 and runs after `TrimEndOfCellMark`. `IsPlainText` adds only the main-text `Sections.Count > 1` check. The two doc comments name the section break. The DEVELOPMENT.md and USAGE texts match 3.3 | R1–R4 |
-| A2 | Every existing Word check of DEVELOPMENT.md "Story conversion checks" and the Core and Update tests pass unchanged in section 8 (selections that end in other characters, carets, equation replacement, other stories) | R4 |
+| A1 | `TrimSectionBreak` checks exactly the conditions of 3.2 and runs after `TrimEndOfCellMark`. `IsPlainText` adds only the main-text `Sections.Count > 1` check. The two doc comments name the section break. The DEVELOPMENT.md and USAGE texts match 3.3 | R1–R5 |
+| A2 | Every existing Word check of DEVELOPMENT.md "Story conversion checks" and the Core and Update tests pass unchanged in section 8 (selections that end in other characters, carets, equation replacement, other stories) | R5 |
 
 ### Manual case
 
@@ -245,6 +252,11 @@ input mode to half-width alphanumeric (any way). Show the formatting marks (any 
 表示/非表示」).
 
 **Common end:** close Word without saving.
+
+Step 6 is the selection a user makes with the keyboard. Its COM equivalent (`Selection.HomeKey(6)`, then
+`Selection.MoveDown(4, 1, 1)`, a paragraph extended) selects 0–8, the text and the break; converting it on main leaves
+one section, and on the prototype both (S35, `result-current-2.txt`, `result-prototype-2.txt`). The break's label
+text was not read in the probe.
 
 | ID | Steps (after the common start) | Expected result | Req. | Verification |
 |----|--------------------------------|-----------------|------|--------------|
@@ -278,15 +290,4 @@ powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -C
 
 ## 9. Open questions
 
-- **Opening the editor on a display equation's whole paragraph that ends in a section break.** With 3.2, the
-  opening check (`CheckEditorTarget`) trims the break too. A selection of the equation plus the break (the paragraph's
-  range, 0–7 in S20; for an ordinary paragraph a triple click or a click in the left margin gives the equation plus
-  the mark, WORD-BEHAVIOR.md "Selecting a whole equation") then becomes the equation's exact range, and the editor
-  opens on the equation. Today, by the code, it is refused with "Select text only." (`range.End` is past the
-  equation's end, so `SelectionRefusal` runs and the range holds an equation), as the same selection with an ordinary
-  paragraph mark still is. This follows R1 ("the same selection without the break") but contradicts R4 ("the
-  replacement of an existing equation ... behave as today"). Neither behaviour was probed.
-  Options: (A) accept it, as the end-of-cell mark already does in a table cell: state it in R4 as an exception, probe
-  it, and add a K case (`CheckEditorTarget` on 0–7 after converting `$$x^2$$`: null and the equation); (B) keep
-  today's refusal: the opening check does not trim the break (a change to 3.2); (C) make an ordinary paragraph mark
-  behave the same (out of scope for this issue).
+-

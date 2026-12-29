@@ -1,0 +1,38 @@
+Word 16.0.20625
+== S20 replace a display equation in the paragraph (paste, paragraph selected)
+   selected 0-7 [$$x^2$$]
+   msg: []
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   selected 0-7 [<P>??<P>2<P><FF>]
+   paste returned True, msg: []
+   text=[<P>??<P>3<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (7489 ms)
+== S22 replace a display equation from the editor
+   selected 0-7 [$$x^2$$]
+   msg: []
+   selected 0-6 [<P>??<P>2<P>]
+   editor replace returned True, msg: []
+   text=[<P>??<P>3<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (4961 ms)
+== S33 editor opening on a display equation paragraph with break
+   selected 0-7 [$$x^2$$]
+   msg: []
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   selected 0-7 [<P>??<P>2<P><FF>]
+   refusal: [Select text only.] equation: []
+   (2543 ms)
+== S34 editor opening on a display equation paragraph with ordinary mark (control)
+   selected 0-7 [$$x^2$$]
+   msg: []
+   selected 0-7 [<P>??<P>2<P><P>]
+   refusal: [Select text only.] equation: []
+   (2185 ms)
+== S35 Ctrl+Home then Ctrl+Shift+Down (Selection.HomeKey 6, MoveDown 4 1 1)
+   selection 0-8 [$$x^2$$<FF>]
+   msg: []
+   text=[<P>??<P>2<P><P>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=1 [0-14 start=2 orient=0 header=H2]
+   (2255 ms)
+word exited: True
