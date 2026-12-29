@@ -234,6 +234,8 @@ Observed results that the Word check of section 7 pins are copied from the proto
   or `LatexSelectionConverter`; no refactoring of `InsertText` beyond the lines in 3.2.
 - No user guide or README change.
 
+**Later note (2026-12-30)**: the item on typing after a tracked inline replacement (A10): with the view kept in Simple Markup or No Markup, typed text is plain text outside the math zone; it joins the zone only when the view is switched between the replacement and the typing, with or without Track Changes. Found in task 20261230-tracked-inline-replace (issue #75); nothing to change.
+
 ## 6. Implementation freedom
 
 - Comment wording within 3.2's intent (the comments there may be used as given).
@@ -354,6 +356,8 @@ converted.
   (5-5); D48 and D49 fail with the unexpected-error message; D44, D45, D47 and D50–D57 give the values above.
 - D31 is All Markup only: in Simple Markup and No Markup, `Z` typed there joins the math zone, on main as in the
   prototype (WORD-BEHAVIOR.md; Non-goals).
+
+**Later note (2026-12-30)**: the D31 item: `Z` joined the math zone only because the probe switched the view before typing; with the view kept, Simple Markup and No Markup give plain text as well. Found in task 20261230-tracked-inline-replace (issue #75).
 
 ### Review case (Claude)
 
