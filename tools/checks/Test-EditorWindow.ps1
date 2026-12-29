@@ -1072,6 +1072,17 @@ public sealed class EditorWindowCheck
         });
         Check("W59", () => TypeAndCheck(typo, 0, 6, 11),
             EditorAppearanceSettings.Parse(@"{""errorUnderline"": ""green""}"));
+        Check("W60", () =>
+        {
+            SetAndWait(@"\displaystyle", "Line 1, character 1: This LaTeX gives an empty equation.");
+            input.Select(13, 0);
+            Expect(status.Cursor == Cursors.Hand, "Expected hand cursor");
+            Click();
+            ExpectSelection("Click", 0, 0);
+        });
+        Check("W61", () => TypeAndCheck(@"\displaystyle", 0, 13, 6));
+        Check("W62", () => SetAndWait(@"$\displaystlye$",
+            @"Line 1, character 2: Unsupported command: \displaystlye (did you mean \displaystyle?)"));
 
         Console.WriteLine("{0} passed, {1} failed", passed, failed);
         return failed == 0 ? 0 : 1;

@@ -1,0 +1,84 @@
+diff --git a/CorrectEqn.Core/EquationSource.cs b/CorrectEqn.Core/EquationSource.cs
+index c2f1aa3..6f70aae 100644
+--- a/CorrectEqn.Core/EquationSource.cs
++++ b/CorrectEqn.Core/EquationSource.cs
+@@ -2,6 +2,7 @@ using CorrectEqn.Core.Latex;
+ using CorrectEqn.Core.Numbering;
+ using System;
+ using System.Collections.Generic;
++using System.Linq;
+ using System.Xml.Linq;
+ 
+ namespace CorrectEqn.Core;
+@@ -93,11 +94,18 @@ public static class EquationSource
+         }
+ 
+         var attempt = ConversionAttempt.Run(input, macros);
+-        if (attempt.Strict is not null) return new EquationReading(input, offset, attempt.Strict);
++        if (attempt.Strict is not null)
++            return HasContent(attempt.Strict) ? new EquationReading(input, offset, attempt.Strict)
++                : new EquationReading(new LatexConversionException(LatexErrorKind.EmptyEquation, 0), text, macros, covers, input, offset);
+         var approximation = attempt.Approximate is { Approximations.Count: > 0 } ? attempt.Approximate : null;
++        if (approximation is not null && !HasContent(approximation.Paragraph))
++            return new EquationReading(new LatexConversionException(LatexErrorKind.EmptyEquation, 0), text, macros, covers, input, offset);
+         return new EquationReading(attempt.ApproximateError ?? attempt.StrictError!, text, macros, covers, input, offset, approximation);
+     }
+ 
++    private static bool HasContent(XElement paragraph) =>
++        paragraph.Descendants(Omml.M + "oMath").Any(math => math.Elements().Any(child => child.Name != Omml.M + "r" || child.Value.Length != 0));
++
+     public static (int Line, int Column) LineAndColumn(string text, int position)
+     {
+         ArgumentNullException.ThrowIfNull(text);
+diff --git a/CorrectEqn.Core/LatexInput.cs b/CorrectEqn.Core/LatexInput.cs
+index 7bc4fcd..ea8d2eb 100644
+--- a/CorrectEqn.Core/LatexInput.cs
++++ b/CorrectEqn.Core/LatexInput.cs
+@@ -19,6 +19,7 @@ public enum LatexErrorKind
+     UnclosedDelimiter,
+     DuplicateLabel, LabelTooLong,
+     NestingLimit,
++    EmptyEquation,
+ }
+ 
+ public sealed class LatexConversionException : Exception
+diff --git a/CorrectEqn/Conversion/LatexErrorText.cs b/CorrectEqn/Conversion/LatexErrorText.cs
+index 0f965b4..97b148d 100644
+--- a/CorrectEqn/Conversion/LatexErrorText.cs
++++ b/CorrectEqn/Conversion/LatexErrorText.cs
+@@ -80,6 +80,7 @@ internal static class LatexErrorText
+             },
+             LatexErrorKind.MacroExpansionLimit => UiStrings.Current.MacroExpansionLimit,
+             LatexErrorKind.NestingLimit => UiStrings.Current.NestingLimit,
++            LatexErrorKind.EmptyEquation => UiStrings.Current.EmptyEquation,
+             _ => exception.Message,
+         };
+ 
+diff --git a/CorrectEqn/UI/UiStrings.cs b/CorrectEqn/UI/UiStrings.cs
+index 8b571a8..f475673 100644
+--- a/CorrectEqn/UI/UiStrings.cs
++++ b/CorrectEqn/UI/UiStrings.cs
+@@ -157,6 +157,7 @@ internal abstract class UiStrings
+     internal abstract string DisplayWithShapeAnchor { get; }
+     internal abstract string MacroExpansionLimit { get; }
+     internal abstract string NestingLimit { get; }
++    internal abstract string EmptyEquation { get; }
+     internal abstract string ErrorPositionMarker { get; }
+     internal abstract string UnexpectedError { get; }
+     internal abstract string ApproximationIntro { get; }
+@@ -340,6 +341,7 @@ internal abstract class UiStrings
+         internal override string DisplayWithShapeAnchor => "図形のアンカーがある段落には別行立て数式を置けません。図形を別の段落に固定してから変換してください。";
+         internal override string MacroExpansionLimit => "マクロの展開が終わりません（自分自身を呼び出していませんか）。";
+         internal override string NestingLimit => "数式の入れ子が深すぎます。";
++        internal override string EmptyEquation => "この LaTeX は空の数式になります。";
+         internal override string ErrorPositionMarker => "⟨ここ⟩";
+         internal override string UnexpectedError => "変換中に予期しないエラーが発生しました。";
+         internal override string ApproximationIntro => "このままでは変換できませんが、次のように置き換えると変換できます。";
+@@ -513,6 +515,7 @@ internal abstract class UiStrings
+         internal override string DisplayWithShapeAnchor => "A display equation cannot be placed in a paragraph that holds a shape's anchor. Anchor the shape to another paragraph first.";
+         internal override string MacroExpansionLimit => "Macro expansion does not end (does a macro call itself?).";
+         internal override string NestingLimit => "The equation is nested too deeply.";
++        internal override string EmptyEquation => "This LaTeX gives an empty equation.";
+         internal override string ErrorPositionMarker => "⟨here⟩";
+         internal override string UnexpectedError => "An unexpected error occurred during conversion.";
+         internal override string ApproximationIntro => "This cannot be converted as written, but it can be with these replacements:";

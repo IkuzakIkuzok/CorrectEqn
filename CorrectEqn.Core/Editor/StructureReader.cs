@@ -11,7 +11,7 @@ internal static class StructureReader
 {
     internal static LatexStructure? ReadText(string text, LatexFindOptions options, out LatexFindResult? failure)
     {
-        var reading = EquationSource.Read(text, () => options.CoversWholeParagraphs, options.Macros);
+        var reading = EquationSource.ReadAllowingEmpty(text, () => options.CoversWholeParagraphs, options.Macros);
         failure = reading.Kind switch
         {
             EquationReadingKind.Reference or EquationReadingKind.Logo => new LatexFindResult(LatexFindFailure.NotAnEquation, 0, null),

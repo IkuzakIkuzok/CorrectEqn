@@ -80,6 +80,7 @@ internal static class LatexErrorText
             },
             LatexErrorKind.MacroExpansionLimit => UiStrings.Current.MacroExpansionLimit,
             LatexErrorKind.NestingLimit => UiStrings.Current.NestingLimit,
+            LatexErrorKind.EmptyEquation => UiStrings.Current.EmptyEquation,
             _ => exception.Message,
         };
 

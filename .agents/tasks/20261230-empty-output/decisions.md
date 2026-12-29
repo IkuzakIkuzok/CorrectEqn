@@ -1,0 +1,3 @@
+- [Codex] Shared `ReadCore` with an `allowEmpty` flag between both reading methods to preserve argument validation and existing conversion behavior.
+- [Codex] Used one private `IsEmptyEquation` check for strict and eligible approximate paragraphs, returning immediately upon finding text or a structure.
+- [Codex] Grouped the new tests by expected behavior, reusing existing assertion helpers where applicable.
