@@ -225,11 +225,15 @@ internal sealed class InsertionState
         // Word reports both ends of an equation at a caret, but only the end absorbs new text.
         // Reading WordOpenXML inside the custom record would split the undo step.
         var afterMath = this.start == this.end && range.OMaths.Cast<Word.OMath>().Any(math => math.Range.End == this.start);
-        var source = afterMath ? range.Paragraphs[1].Range.WordOpenXML : null;
+        // With Track Changes on, a cleared display equation stays as a deletion, and text written next to it would join its
+        // math zone.
+        var trackedMath = this.start != this.end && this.Document.TrackRevisions
+            && range.OMaths.Cast<Word.OMath>().Any(math => math.Type == Word.WdOMathType.wdOMathDisplay);
+        var source = afterMath || trackedMath ? range.Paragraphs[1].Range.WordOpenXML : null;
         application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
         this.recordOpen = true;
         this.insertionAttempted = true;
-        if (!afterMath)
+        if (!afterMath && !trackedMath)
         {
             PrepareReplacement(range);
             ClearReplacedMath(range);
@@ -291,7 +295,10 @@ internal sealed class InsertionState
     {
         var maths = this.inserted.OMaths;
         DebugLog.Write(() => $"InsertedEquation: OMath count {maths.Count}");
-        return maths.Count == 0 ? null : maths[maths.Count];
+        // With Track Changes on, a replaced equation stays in the range as a deletion after the new one.
+        for (var i = maths.Count; i >= 1; i--)
+            if (TrackedText.FinalPieces(maths[i].Range).Any()) return maths[i];
+        return null;
     }
 
     // Leaves the caret where writing continues (spec 20261211-caret-after-conversion).
@@ -365,8 +372,10 @@ internal sealed class InsertionState
     private IEnumerable<Word.Range> NextPieces(Word.Paragraph paragraph)
     {
         var start = paragraph.Range.End;
-        var length = StoryLength();
-        for (long size = 64; ; size *= 2)
+        // A range reaching the end-of-cell mark leaves out revisions from Range.Revisions (see WORD-BEHAVIOR.md).
+        var cell = ConversionTarget.CellAt(paragraph.Range, paragraph.Range.Start);
+        var length = cell is null ? StoryLength() : cell.End - 1;
+        for (long size = 64; start < length; size *= 2)
         {
             var end = (int)Math.Min(start + size, length);
             foreach (var piece in TrackedText.FinalPieces(StoryRange(start, end)))
@@ -374,8 +383,9 @@ internal sealed class InsertionState
                 yield return piece;
                 yield break;
             }
-            if (end == length) yield break;
+            if (end == length) break;
         }
+        if (cell is not null) yield return StoryRange(length, length);
     }
 
     private void SelectNextParagraph(Word.Paragraph paragraph)
@@ -391,6 +401,9 @@ internal sealed class InsertionState
         if (cell is not null) return paragraph.Range.End < cell.End;
         var next = NextPieces(paragraph).FirstOrDefault();
         if (next is null || ConversionTarget.CellAt(next, next.Start) is not null) return false;
+        // A left-out equation that ends where the next paragraph's text starts, such as a deleted equation before a note's
+        // final mark, would take typed text.
+        if (StoryRange(next.Start, next.Start).OMaths.Cast<Word.OMath>().Any(math => math.Range.End == next.Start)) return false;
         return this.hasNextParagraphInNote ?? true;
     }
 
