@@ -1,0 +1,58 @@
+diff --git a/CorrectEqn/Conversion/LatexSelectionConverter.cs b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+index 3650324..0838d30 100644
+--- a/CorrectEqn/Conversion/LatexSelectionConverter.cs
++++ b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+@@ -105,6 +105,7 @@ internal static class LatexSelectionConverter
+             var labels = EquationLabels.Of(paragraph);
+             if (HasLabelConflict(range, oldLabels, labels)) return false;
+             if (RemovesReferencedLabel(range.Document, oldLabels, labels)) return false;
++            if (KeepsLabelWhileTracking(range.Document, oldLabels, labels)) return false;
+ 
+             InsertEquation(application, range, paragraph, out insertion);
+             if (automatic || updateOld || replacing && labels.Count != 0)
+@@ -279,6 +280,17 @@ internal static class LatexSelectionConverter
+         return false;
+     }
+ 
++    // PROTOTYPE 20261229-tracked-label-replace
++    private static bool KeepsLabelWhileTracking(Word.Document document, string[] oldLabels, IReadOnlyList<string> labels)
++    {
++        if (oldLabels.Length == 0 || !document.TrackRevisions) return false;
++        var kept = oldLabels.FirstOrDefault(labels.Contains);
++        if (kept is null) return false;
++        DebugLog.Write(() => $"Refused: label kept while tracking: {kept}");
++        Messages.ShowError(string.Format(UiStrings.Current.ReplaceKeepsLabelWhileTracking, kept));
++        return true;
++    }
++
+     // Check the insertion target before loading the editor session's macros or the macro file.
+     private static bool TryResolvePasteTarget(Word.Range range, LatexOrigin origin, EditorConditions conditions,
+         out bool fromCaret, out LatexMacros macros, out Word.OMath equation)
+diff --git a/CorrectEqn/UI/UiStrings.cs b/CorrectEqn/UI/UiStrings.cs
+index 1fb75c4..8b571a8 100644
+--- a/CorrectEqn/UI/UiStrings.cs
++++ b/CorrectEqn/UI/UiStrings.cs
+@@ -52,6 +52,7 @@ internal abstract class UiStrings
+     internal abstract string EditorReplaceButton { get; }
+     internal abstract string EditorEmptyReplacement { get; }
+     internal abstract string EditorReferencedLabel { get; }
++    internal abstract string ReplaceKeepsLabelWhileTracking { get; }
+     internal abstract string EditorMultipleEquations { get; }
+     internal abstract string EditorTrackedEquation { get; }
+     internal abstract string EditorCommentedEquation { get; }
+@@ -251,6 +252,7 @@ internal abstract class UiStrings
+         internal override string EditorReplaceButton => "置き換え (Ctrl+Enter)";
+         internal override string EditorEmptyReplacement => "LaTeX を入力してください。";
+         internal override string EditorReferencedLabel => "参照されているラベル {0} がなくなるため、置き換えられません。";
++        internal override string ReplaceKeepsLabelWhileTracking => "変更履歴の記録中は、ラベル {0} を残したまま置き換えられません。";
+         internal override string EditorMultipleEquations => "複数の数式からなる段落は、エディタで編集できません。";
+         internal override string EditorTrackedEquation => "変更履歴のある数式は、エディタで編集できません。";
+         internal override string EditorCommentedEquation => "コメントが付いた数式は、エディタで編集できません。";
+@@ -423,6 +425,7 @@ internal abstract class UiStrings
+         internal override string EditorReplaceButton => "Replace (Ctrl+Enter)";
+         internal override string EditorEmptyReplacement => "Type the LaTeX.";
+         internal override string EditorReferencedLabel => "Cannot replace: the label {0} is referenced in the document.";
++        internal override string ReplaceKeepsLabelWhileTracking => "Cannot replace while changes are being tracked: the replacement keeps the label {0}.";
+         internal override string EditorMultipleEquations => "A paragraph of several equations cannot be edited in the editor.";
+         internal override string EditorTrackedEquation => "Equations with tracked changes cannot be edited in the editor.";
+         internal override string EditorCommentedEquation => "Equations with comments cannot be edited in the editor.";

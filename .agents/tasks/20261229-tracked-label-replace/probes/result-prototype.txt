@@ -1,0 +1,410 @@
+Word 16.0.20625
+17:55:34 start T1 editor keeps referenced label, accept
+== T1 editor keeps referenced label, accept
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=77-77
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   editor replace returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:a.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   unchanged: True
+   -- after AcceptAll and Fields.Update
+     tracking=False text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   (6748 ms)
+17:55:41 start T2 editor keeps referenced label, reject
+== T2 editor keeps referenced label, reject
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=77-77
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   editor replace returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:a.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   unchanged: True
+   -- after RejectAll and Fields.Update
+     tracking=False text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   (4190 ms)
+17:55:45 start T3 editor keeps referenced label, undo
+== T3 editor keeps referenced label, undo
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=77-77
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   editor replace returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:a.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   unchanged: True
+   undo once restores: False
+   -- after one undo
+     tracking=True text=[<P>??#(1)<P><P>see \ref{eq:a}.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   (4042 ms)
+17:55:49 start T4 paste keeps referenced label, accept
+== T4 paste keeps referenced label, accept
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=77-77
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   paste returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:a.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   unchanged: True
+   -- after AcceptAll and Fields.Update
+     tracking=False text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   (4218 ms)
+17:55:54 start T5 editor keeps unreferenced label, accept
+== T5 editor keeps unreferenced label, accept
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=36-36
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   editor replace returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:a.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   unchanged: True
+   -- after AcceptAll and Fields.Update
+     tracking=False text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   (3593 ms)
+17:55:57 start T6 paste keeps unreferenced label
+== T6 paste keeps unreferenced label
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=36-36
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   paste returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:a.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   unchanged: True
+   (3174 ms)
+17:56:00 start T7 editor new label eq:b, unreferenced, accept
+== T7 editor new label eq:b, unreferenced, accept
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=36-36
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P><P>??#(1)<P><P>end<P><P>] maths=2 paras=4 sel=76-76
+     bookmark CEq_eq_ca 41-69 [1]
+     bookmark CEq_eq_cb 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     revision type=1 0-36 [<P>??#(1)<P><P>]
+     revision type=2 36-72 [<P>??#(1)<P><P>]
+     revision type=1 75-76 [<P>]
+   unchanged: False
+   -- after AcceptAll and Fields.Update
+     tracking=False text=[<P>??#(1)<P><P>end<P><P>] maths=1 paras=3 sel=40-40
+     bookmark CEq_eq_cb 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   (6293 ms)
+17:56:07 start T8 editor new label eq:b, unreferenced, reject
+== T8 editor new label eq:b, unreferenced, reject
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=36-36
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P><P>??#(1)<P><P>end<P><P>] maths=2 paras=4 sel=76-76
+     bookmark CEq_eq_ca 41-69 [1]
+     bookmark CEq_eq_cb 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     revision type=1 0-36 [<P>??#(1)<P><P>]
+     revision type=2 36-72 [<P>??#(1)<P><P>]
+     revision type=1 75-76 [<P>]
+   unchanged: False
+   -- after RejectAll and Fields.Update
+     tracking=False text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=39-39
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   (6732 ms)
+17:56:13 start T9 editor drops unreferenced label, accept
+== T9 editor drops unreferenced label, accept
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=36-36
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P><P>??#(1)<P><P>end<P><P>] maths=2 paras=4 sel=76-76
+     bookmark CEq_eq_ca 41-69 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     revision type=1 0-36 [<P>??#(1)<P><P>]
+     revision type=2 36-72 [<P>??#(1)<P><P>]
+     revision type=1 75-76 [<P>]
+   unchanged: False
+   -- after AcceptAll and Fields.Update
+     tracking=False text=[<P>??#(1)<P><P>end<P><P>] maths=1 paras=3 sel=40-40
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   (6912 ms)
+17:56:20 start T10 editor drops referenced label
+== T10 editor drops referenced label
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=77-77
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   editor replace returned False, msg: [CorrectEqn: Cannot replace: the label eq:a is referenced in the document.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   unchanged: True
+   (3936 ms)
+17:56:24 start T11 tracking off, editor keeps referenced label
+== T11 tracking off, editor keeps referenced label
+   -- before
+     tracking=False text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=77-77
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=False text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=36-36
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   unchanged: True
+   (5019 ms)
+17:56:29 start T12 tracking off, paste keeps referenced label
+== T12 tracking off, paste keeps referenced label
+   -- before
+     tracking=False text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=77-77
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   paste returned True, msg: []
+   -- after replacement
+     tracking=False text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=36-36
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   unchanged: True
+   (5951 ms)
+17:56:35 start T13 editor, numbered equation without label
+== T13 editor, numbered equation without label
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=36-36
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P><P>??#(1)<P><P>end<P><P>] maths=2 paras=4 sel=76-76
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     revision type=1 0-36 [<P>??#(1)<P><P>]
+     revision type=2 36-72 [<P>??#(1)<P><P>]
+     revision type=1 75-76 [<P>]
+   unchanged: False
+   -- after AcceptAll and Fields.Update
+     tracking=False text=[<P>??#(1)<P><P>end<P><P>] maths=1 paras=3 sel=40-40
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   (6468 ms)
+17:56:42 start T14 editor, tag label kept
+== T14 editor, tag label kept
+   -- before
+     tracking=True text=[<P>??#(A)<P><P>see A.<P>] maths=1 paras=2 sel=50-50
+     bookmark CEq_eq_ct 5-6 [A]
+     field type=3 [ REF CEq_eq_ct \h \* CHARFORMAT ]=[A]
+   editor replace returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:t.]
+   -- after replacement
+     tracking=True text=[<P>??#(A)<P><P>see A.<P>] maths=1 paras=2 sel=0-8
+     bookmark CEq_eq_ct 5-6 [A]
+     field type=3 [ REF CEq_eq_ct \h \* CHARFORMAT ]=[A]
+   unchanged: True
+   -- after AcceptAll and Fields.Update
+     tracking=False text=[<P>??#(A)<P><P>see A.<P>] maths=1 paras=2 sel=0-8
+     bookmark CEq_eq_ct 5-6 [A]
+     field type=3 [ REF CEq_eq_ct \h \* CHARFORMAT ]=[A]
+   (3688 ms)
+17:56:45 start T15 editor, two labels kept in swapped order
+== T15 editor, two labels kept in swapped order
+   -- before
+     tracking=True text=[<P>??#(1)<P>??#(2)<P><P>end<P>] maths=1 paras=2 sel=70-70
+     bookmark CEq_eq_ca 5-33 [1]
+     bookmark CEq_eq_cb 39-67 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+   editor replace returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:a.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P>??#(2)<P><P>end<P>] maths=1 paras=2 sel=0-69
+     bookmark CEq_eq_ca 5-33 [1]
+     bookmark CEq_eq_cb 39-67 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+   unchanged: True
+   (3445 ms)
+17:56:49 start T16 editor, eq:a dropped unreferenced, eq:b kept
+== T16 editor, eq:a dropped unreferenced, eq:b kept
+   -- before
+     tracking=True text=[<P>??#(1)<P>??#(2)<P><P>end<P>] maths=1 paras=2 sel=70-70
+     bookmark CEq_eq_ca 5-33 [1]
+     bookmark CEq_eq_cb 39-67 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+   editor replace returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:b.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P>??#(2)<P><P>end<P>] maths=1 paras=2 sel=0-69
+     bookmark CEq_eq_ca 5-33 [1]
+     bookmark CEq_eq_cb 39-67 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+   unchanged: True
+   (3342 ms)
+17:56:52 start T17 editor, eq:a dropped referenced, eq:b kept
+== T17 editor, eq:a dropped referenced, eq:b kept
+   -- before
+     tracking=True text=[<P>??#(1)<P>??#(2)<P><P>see 1.<P>] maths=1 paras=2 sel=111-111
+     bookmark CEq_eq_ca 5-33 [1]
+     bookmark CEq_eq_cb 39-67 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   editor replace returned False, msg: [CorrectEqn: Cannot replace: the label eq:a is referenced in the document.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P>??#(2)<P><P>see 1.<P>] maths=1 paras=2 sel=0-69
+     bookmark CEq_eq_ca 5-33 [1]
+     bookmark CEq_eq_cb 39-67 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   unchanged: True
+   (4044 ms)
+17:56:56 start T18 editor, keep label, second equation
+== T18 editor, keep label, second equation
+   -- before
+     tracking=True text=[<P>??#(1)<P><P><P>??#(2)<P><P>see 2.<P>] maths=2 paras=3 sel=113-113
+     bookmark CEq_eq_ca 41-69 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[2]
+   editor replace returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:a.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P><P>??#(2)<P><P>see 2.<P>] maths=2 paras=3 sel=36-71
+     bookmark CEq_eq_ca 41-69 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[2]
+   unchanged: True
+   -- after AcceptAll and Fields.Update
+     tracking=False text=[<P>??#(1)<P><P><P>??#(2)<P><P>see 2.<P>] maths=2 paras=3 sel=36-71
+     bookmark CEq_eq_ca 41-69 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[2]
+   (7007 ms)
+17:57:03 start T20 editor, numbered equation without label, undo
+== T20 editor, numbered equation without label, undo
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>end<P>] maths=1 paras=2 sel=36-36
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P><P>??#(1)<P><P>end<P><P>] maths=2 paras=4 sel=76-76
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     revision type=1 0-36 [<P>??#(1)<P><P>]
+     revision type=2 36-72 [<P>??#(1)<P><P>]
+     revision type=1 75-76 [<P>]
+   unchanged: False
+   undo once restores: True
+   (6502 ms)
+17:57:10 start T21 tracking off, editor keeps referenced label, undo
+== T21 tracking off, editor keeps referenced label, undo
+   -- before
+     tracking=False text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=77-77
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=False text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=36-36
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   unchanged: True
+   undo once restores: True
+   (5333 ms)
+17:57:15 start T22 paste keeps referenced label, undo
+== T22 paste keeps referenced label, undo
+   -- before
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=77-77
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   paste returned False, msg: [CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label eq:a.]
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P>see 1.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   unchanged: True
+   undo once restores: False
+   -- after one undo
+     tracking=True text=[<P>??#(1)<P><P>see \ref{eq:a}.<P>] maths=1 paras=2 sel=0-35
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+   (4256 ms)
+17:57:19 start T19 paste reference over labelled unreferenced equation
+== T19 paste reference over labelled unreferenced equation
+   -- before
+     tracking=True text=[<P>??#(1)<P><P><P>??#(2)<P><P>end<P>] maths=2 paras=3 sel=72-72
+     bookmark CEq_eq_ca 5-33 [1]
+     bookmark CEq_eq_cb 41-69 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+   paste returned True, msg: []
+   -- after replacement
+     tracking=True text=[<P>??#(1)<P><P>1?<P>??#(2)<P><P>end<P>] maths=2 paras=3 sel=73-73
+     bookmark CEq_eq_ca 5-33 [1]
+     bookmark CEq_eq_cb 79-107 [2]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[2]
+     revision type=1 36-74 [1?]
+     revision type=3 71-72 [1]
+     revision type=2 74-109 [<P>??#(2)<P>]
+   unchanged: False
+   -- after AcceptAll and Fields.Update
+     tracking=False text=[<P>??#(1)<P><P>1?<P>end<P>] maths=2 paras=3 sel=73-73
+     bookmark CEq_eq_ca 5-33 [1]
+     field type=12 [ SEQ Equation \* ARABIC ]=[1]
+     field type=3 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1]
+   (6818 ms)
+word exited: True
