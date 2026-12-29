@@ -158,6 +158,8 @@ it; a comment on a whole sentence that contains the equation is kept by the repl
 If a comment on an equation is still being written (not yet posted), editing the equation in the editor can lose
 the comment's range: discard the draft comment, edit the equation, then add the comment again.
 
+While Track Changes is on, a replacement cannot keep any of the equation's labels; turn Track Changes off for such a replacement.
+
 Within the same Word session, opening the editor on the equation you inserted last from it shows the text as you
 wrote it, spaces and line breaks included, but only when the add-in can be sure the text belongs to that equation:
 the equation itself, the macro file and the equation's place (inline or on its own line) must not have changed since,
@@ -230,6 +232,8 @@ conversion's and restored with it.
 
 LaTeX with tracked changes is not converted while Track Changes is off, since the conversion would accept the
 changes. While Track Changes is on, nothing is converted in the Original view, which would not show the result.
+
+While Track Changes is on, an equation cannot be replaced from the LaTeX editor or by pasting if the replacement keeps any of its labels ([Editing an existing equation](#editing-an-existing-equation)).
 
 ## Macros
 

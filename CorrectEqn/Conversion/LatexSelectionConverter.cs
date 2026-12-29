@@ -105,6 +105,7 @@ internal static class LatexSelectionConverter
             var labels = EquationLabels.Of(paragraph);
             if (HasLabelConflict(range, oldLabels, labels)) return false;
             if (RemovesReferencedLabel(range.Document, oldLabels, labels)) return false;
+            if (KeepsLabelWhileTracking(range.Document, oldLabels, labels)) return false;
 
             InsertEquation(application, range, paragraph, out insertion);
             if (automatic || updateOld || replacing && labels.Count != 0)
@@ -274,6 +275,20 @@ internal static class LatexSelectionConverter
             if (labels.Contains(label) || !referenced.Contains(label)) continue;
             DebugLog.Write(() => $"Refused: referenced label would be removed: {label}");
             Messages.ShowError(string.Format(UiStrings.Current.EditorReferencedLabel, label));
+            return true;
+        }
+        return false;
+    }
+
+    // A tracked deletion retains its bookmarks, so Word would drop the same names from the replacement.
+    private static bool KeepsLabelWhileTracking(Word.Document document, string[] oldLabels, IReadOnlyList<string> labels)
+    {
+        if (oldLabels.Length == 0 || !document.TrackRevisions) return false;
+        foreach (var label in oldLabels)
+        {
+            if (!labels.Contains(label)) continue;
+            DebugLog.Write(() => $"Refused: label kept while tracking: {label}");
+            Messages.ShowError(string.Format(UiStrings.Current.ReplaceKeepsLabelWhileTracking, label));
             return true;
         }
         return false;
