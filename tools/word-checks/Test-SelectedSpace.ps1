@@ -249,7 +249,7 @@ $cases = [ordered]@{
         Test-Result $doc.Range(4, 8) $inline '1@4-6' '6-6' -Check {
             $space = $doc.Range(6, 7)
             Test-Equal $space.Text ' ' 'trailing space'
-            Test-Equal $space.Font.Bold -1 'bold trailing space'
+            Test-Equal ([int]$space.Font.Bold) -1 'bold trailing space'
         }
     }
     T28 = {
