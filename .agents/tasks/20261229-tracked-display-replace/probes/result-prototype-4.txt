@@ -1,0 +1,212 @@
+Word 16.0.20625
+19:25:56 start A10 editor inline, tracked, type, accept
+== A10 editor inline, tracked, type, accept
+   -- before
+     tracking=True paras=1 maths=1 sel=9-9 story=1
+     p1 0-15 [see {U+1D44E}+{U+1D44F} here<P>]
+     math 4-9 type=1 [{U+1D44E}+{U+1D44F}]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=11-11 story=1
+     p1 0-17 [see {U+1D450}{U+1D44E}+{U+1D44F} here<P>]
+     math 4-11 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+   -- after typing Z at the selection
+     tracking=True paras=1 maths=1 sel=12-12 story=1
+     p1 0-18 [see {U+1D450}{U+1D44E}+{U+1D44F}Z here<P>]
+     math 4-11 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+     revision type=1 11-12 [Z]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=1 maths=1 sel=6-6 story=1
+     p1 0-12 [see {U+1D450} here<P>]
+     math 4-6 type=1 [{U+1D450}]
+   (8998 ms)
+19:26:05 start B10 editor \ref over inline $b$, tracked, type, accept
+== B10 editor \ref over inline $b$, tracked, type, accept
+   -- before
+     tracking=True paras=2 maths=2 sel=42-42 story=1
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-48 [see {U+1D44F} here<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 40-42 type=1 [{U+1D44F}]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     bookmark CEq_eq_ca 5-33
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=2 maths=2 sel=77-77 story=1
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-85 [see 1{U+1D44F} here<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 77-79 type=1 [{U+1D44F}]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=3 code 41-74 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] resultMaths=0
+     revision type=1 40-77 [1]
+     revision type=3 75-76 [1]
+     revision type=2 77-79 [{U+1D44F}]
+     bookmark CEq_eq_ca 5-33
+   -- after typing Z at the selection
+     tracking=True paras=2 maths=2 sel=78-78 story=1
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-86 [see 1Z{U+1D44F} here<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 78-80 type=1 [{U+1D44F}]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=3 code 41-74 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] resultMaths=0
+     revision type=1 40-78 [1Z]
+     revision type=3 75-76 [1]
+     revision type=2 78-80 [{U+1D44F}]
+     bookmark CEq_eq_ca 5-33
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=2 maths=1 sel=77-77 story=1
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-83 [see 1 here<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=3 code 41-74 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] resultMaths=0
+     bookmark CEq_eq_ca 5-33
+   (7720 ms)
+19:26:13 start C1 editor \[\] in footnote, tracked, type, accept
+== C1 editor \[\] in footnote, tracked, type, accept
+   EXCEPTION このオブジェクトにプロパティ 'Text' が見つかりません。プロパティが存在し、設定可能であることを確認してください。 @ 100
+   (446 ms)
+19:26:13 start C2 paste \ref over \[y\] in footnote, tracked, type, accept
+== C2 paste \ref over \[y\] in footnote, tracked, type, accept
+   EXCEPTION このオブジェクトにプロパティ 'Text' が見つかりません。プロパティが存在し、設定可能であることを確認してください。 @ 100
+   (2282 ms)
+19:26:16 start C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+== C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+   EXCEPTION このオブジェクトにプロパティ 'Text' が見つかりません。プロパティが存在し、設定可能であることを確認してください。 @ 100
+   (2430 ms)
+19:26:18 start C4 editor \[\] in cell, tracked, type, accept
+== C4 editor \[\] in cell, tracked, type, accept
+   -- before
+     tracking=True paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D44E}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D44E}]
+     cell 1,1 5-9 [{U+1D44E}<P><P>{U+0007}]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=6 maths=2 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D450}<P>]
+     p3 8-11 [{U+1D44E}<P>]
+     p4 11-12 [<P>{U+0007}]
+     p5 12-13 [<P>{U+0007}]
+     p6 13-14 [<P>]
+     math 5-7 type=0 [{U+1D450}]
+     math 8-10 type=0 [{U+1D44E}]
+     revision type=1 5-8 [{U+1D450}<P>]
+     revision type=2 8-11 [{U+1D44E}<P>]
+     cell 1,1 5-12 [{U+1D450}<P>{U+1D44E}<P><P>{U+0007}]
+   -- after typing Z at the selection
+     tracking=True paras=6 maths=2 sel=10-10 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D450}<P>]
+     p3 8-13 [{U+1D44D}{U+1D44E}<P>]
+     p4 13-14 [<P>{U+0007}]
+     p5 14-15 [<P>{U+0007}]
+     p6 15-16 [<P>]
+     math 5-7 type=0 [{U+1D450}]
+     math 8-12 type=0 [{U+1D44D}{U+1D44E}]
+     revision type=1 5-10 [{U+1D450}<P>{U+1D44D}]
+     revision type=2 10-13 [{U+1D44E}<P>]
+     cell 1,1 5-14 [{U+1D450}<P>{U+1D44D}{U+1D44E}<P><P>{U+0007}]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D450}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D450}]
+     cell 1,1 5-9 [{U+1D450}<P><P>{U+0007}]
+   (8803 ms)
+19:26:27 start C5 paste \TeX over \[y\] in cell, tracked, type, accept
+== C5 paste \TeX over \[y\] in cell, tracked, type, accept
+   -- before
+     tracking=True paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D466}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D466}]
+     cell 1,1 5-9 [{U+1D466}<P><P>{U+0007}]
+   paste returned True, msg: []
+   -- after replacement
+     tracking=True paras=6 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-9 [TEX<P>]
+     p3 9-12 [{U+1D466}<P>]
+     p4 12-13 [<P>{U+0007}]
+     p5 13-14 [<P>{U+0007}]
+     p6 14-15 [<P>]
+     math 9-11 type=0 [{U+1D466}]
+     revision type=1 5-9 [TEX<P>]
+     revision type=3 5-6 [T]
+     revision type=3 6-7 [E]
+     revision type=2 9-12 [{U+1D466}<P>]
+     cell 1,1 5-13 [TEX<P>{U+1D466}<P><P>{U+0007}]
+   -- after typing Z at the selection
+     tracking=True paras=6 maths=1 sel=9-9 story=1
+     p1 0-5 [body<P>]
+     p2 5-10 [TEXZ<P>]
+     p3 10-13 [{U+1D466}<P>]
+     p4 13-14 [<P>{U+0007}]
+     p5 14-15 [<P>{U+0007}]
+     p6 15-16 [<P>]
+     math 10-12 type=0 [{U+1D466}]
+     revision type=1 5-10 [TEXZ<P>]
+     revision type=3 5-6 [T]
+     revision type=3 6-7 [E]
+     revision type=2 10-13 [{U+1D466}<P>]
+     cell 1,1 5-14 [TEXZ<P>{U+1D466}<P><P>{U+0007}]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=5 maths=0 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-9 [TEX<P>]
+     p3 9-10 [<P>{U+0007}]
+     p4 10-11 [<P>{U+0007}]
+     p5 11-12 [<P>]
+     cell 1,1 5-10 [TEX<P><P>{U+0007}]
+   (7355 ms)
+19:26:34 start B12 paste \TeX over inline $y$, tracked, type, accept
+== B12 paste \TeX over inline $y$, tracked, type, accept
+   -- before
+     tracking=True paras=1 maths=1 sel=6-6 story=1
+     p1 0-12 [see {U+1D466} here<P>]
+     math 4-6 type=1 [{U+1D466}]
+   paste returned True, msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=7-7 story=1
+     p1 0-15 [see TEX{U+1D466} here<P>]
+     math 7-9 type=1 [{U+1D466}]
+     revision type=1 4-7 [TEX]
+     revision type=3 4-5 [T]
+     revision type=3 5-6 [E]
+     revision type=2 7-9 [{U+1D466}]
+   -- after typing Z at the selection
+     tracking=True paras=1 maths=1 sel=8-8 story=1
+     p1 0-16 [see TEXZ{U+1D466} here<P>]
+     math 8-10 type=1 [{U+1D466}]
+     revision type=1 4-8 [TEXZ]
+     revision type=3 4-5 [T]
+     revision type=3 5-6 [E]
+     revision type=2 8-10 [{U+1D466}]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=1 maths=0 sel=7-7 story=1
+     p1 0-13 [see TEX here<P>]
+   (4359 ms)
+word exited: True

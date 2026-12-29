@@ -1,0 +1,23 @@
+21:10:31 Test-StoryConversions ... exit 1 (352 s) == 315 cases, 1 failed: TextBox / ReferenceAfterText
+21:16:24 Test-TrackedRevisions ... exit 1 (229 s) 7 failures
+21:20:13 Test-LabelAddition ... exit 0 (46 s) == 12 cases, 0 failed
+21:20:59 Test-LabelRename ... exit 0 (77 s) == 12 cases, 0 failed
+21:22:17 Test-PageReferences ... exit 0 (14 s) == 7 cases, 0 failed
+21:22:31 Test-SidesetDialog ... exit 0 (8 s) PASS: sideset dialog
+21:22:39 Test-CaretShapeAnchors ... exit 0 (14 s) == 21 cases, 0 failed
+21:22:54 Test-PasteLatex ... exit 0 (35 s) == 41 cases, 0 failures
+21:23:29 Test-PasteReplace ... exit 0 (24 s) == 20 cases, 0 failures
+21:23:53 Test-UnavailableDocuments ... exit 0 (10 s) == 6 cases, 0 failures
+21:24:03 Test-EditorComments ... exit 0 (21 s) == 5 cases, 0 failed
+21:24:24 Test-EditorConditions ... exit 0 (23 s) == 11 cases, 0 failed
+21:24:47 Test-EditorReadBack ... exit 0 (43 s) == 21 cases, 0 failed
+21:25:30 Test-EditorRestore ... exit 0 (53 s) == 22 cases, 0 failed
+21:26:23 Test-PrimeSpacing ... exit 0 (17 s) == 16 cases, 0 failed
+21:26:40 Test-TexLogo ... exit 0 (17 s) == 10 cases, 0 failed
+21:26:57 Test-EditorReferences ... exit 0 (18 s) == 6 cases, 0 failed
+21:27:15 Test-PasteAfterMath ... exit 0 (32 s) == 18 cases, 0 failed
+21:27:47 Test-TrackedParagraphEnd ... exit 0 (29 s) == 13 cases, 0 failed
+21:28:16 Test-SectionBreaks ... exit 0 (21 s) == 19 cases, 0 failed
+21:28:37 Test-TrackedLabelReplace ... exit 0 (25 s) == 14 cases, 0 failed
+21:29:02 Test-ReadingLayoutDefault ... exit 0 (9 s) Opened in Read Mode: False
+21:29:11 done

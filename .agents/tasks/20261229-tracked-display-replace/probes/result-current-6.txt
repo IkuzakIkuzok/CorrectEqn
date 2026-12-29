@@ -1,0 +1,17 @@
+Word 16.0.20625
+19:29:38 start C1 editor \[\] in footnote, tracked, type, accept
+== C1 editor \[\] in footnote, tracked, type, accept
+   note text [\[a\]] at 2-7
+   EXCEPTION Setup conversion of \[a\] : msg: [CorrectEqn: This symbol or command is not allowed here. / ?here? \[a] @ 107
+   (2231 ms)
+19:29:41 start C2 paste \ref over \[y\] in footnote, tracked, type, accept
+== C2 paste \ref over \[y\] in footnote, tracked, type, accept
+   note text [\[y\]] at 2-7
+   EXCEPTION Setup conversion of \[y\] : msg: [CorrectEqn: This symbol or command is not allowed here. / ?here? \[y] @ 107
+   (3354 ms)
+19:29:44 start C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+== C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+   note text [\[y\]<P>tail] at 2-12
+   EXCEPTION Setup conversion of \[y\] : msg: [CorrectEqn: This symbol or command is not allowed here. / ?here? \[y] @ 107
+   (3188 ms)
+word exited: True

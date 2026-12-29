@@ -1,0 +1,246 @@
+Word 16.0.20625
+19:31:56 start C1 editor \[\] in footnote, tracked, type, accept
+== C1 editor \[\] in footnote, tracked, type, accept
+   note text [\[a\]] at 2-7
+   EXCEPTION Setup conversion of \[a\] : msg: [CorrectEqn: Select the whole paragraph to convert a display equation. / \[?here?a\]] @ 108
+   (2079 ms)
+19:31:59 start C2 paste \ref over \[y\] in footnote, tracked, type, accept
+== C2 paste \ref over \[y\] in footnote, tracked, type, accept
+   note text [\[y\]] at 2-7
+   EXCEPTION Setup conversion of \[y\] : msg: [CorrectEqn: Select the whole paragraph to convert a display equation. / \[?here?y\]] @ 108
+   (3388 ms)
+19:32:02 start C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+== C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+   note text [\[y\]<P>tail] at 2-12
+   EXCEPTION Setup conversion of \[y\] : msg: [CorrectEqn: Select the whole paragraph to convert a display equation. / \[?here?y\]] @ 108
+   (3008 ms)
+19:32:05 start C4 editor \[\] in cell, tracked, type, accept
+== C4 editor \[\] in cell, tracked, type, accept
+   -- before
+     tracking=True paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D44E}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D44E}]
+     cell 1,1 5-9 [{U+1D44E}<P><P>{U+0007}]
+   editor replace returned False, msg: [CorrectEqn: An unexpected error occurred during conversion. / 範囲を編集することができません。]
+   -- after replacement
+     tracking=True paras=5 maths=1 sel=5-7 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D44E}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D44E}]
+     cell 1,1 5-9 [{U+1D44E}<P><P>{U+0007}]
+   -- after typing Z at the selection
+     tracking=True paras=5 maths=1 sel=9-9 story=1
+     p1 0-5 [body<P>]
+     p2 5-10 [{U+1D44E}{U+1D44D}<P>]
+     p3 10-11 [<P>{U+0007}]
+     p4 11-12 [<P>{U+0007}]
+     p5 12-13 [<P>]
+     math 5-9 type=0 [{U+1D44E}{U+1D44D}]
+     revision type=2 5-7 [{U+1D44E}]
+     revision type=1 7-9 [{U+1D44D}]
+     cell 1,1 5-11 [{U+1D44E}{U+1D44D}<P><P>{U+0007}]
+   backspace restores: False
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=5 maths=0 sel=5-5 story=1
+     p1 0-5 [body<P>]
+     p2 5-6 [<P>]
+     p3 6-7 [<P>{U+0007}]
+     p4 7-8 [<P>{U+0007}]
+     p5 8-9 [<P>]
+     cell 1,1 5-7 [<P><P>{U+0007}]
+   (8255 ms)
+19:32:13 start C8 editor \[\] alone in cell, tracked, type, accept
+== C8 editor \[\] alone in cell, tracked, type, accept
+   -- before
+     tracking=True paras=4 maths=1 sel=7-7 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D44E}<P>{U+0007}]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>]
+     math 5-7 type=0 [{U+1D44E}]
+     cell 1,1 5-8 [{U+1D44E}<P>{U+0007}]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=5 maths=1 sel=10-10 story=1
+     p1 0-5 [body<P>]
+     p2 5-10 [{U+1D450}{U+1D44E}<P>]
+     p3 10-11 [<P>{U+0007}]
+     p4 11-12 [<P>{U+0007}]
+     p5 12-13 [<P>]
+     math 5-9 type=0 [{U+1D450}{U+1D44E}]
+     revision type=1 5-7 [{U+1D450}]
+     revision type=2 7-9 [{U+1D44E}]
+     revision type=1 9-10 [<P>]
+     revision type=3 9-10 [<P>]
+     cell 1,1 5-11 [{U+1D450}{U+1D44E}<P><P>{U+0007}]
+   -- after typing Z at the selection
+     tracking=True paras=5 maths=1 sel=11-11 story=1
+     p1 0-5 [body<P>]
+     p2 5-10 [{U+1D450}{U+1D44E}<P>]
+     p3 10-12 [Z<P>{U+0007}]
+     p4 12-13 [<P>{U+0007}]
+     p5 13-14 [<P>]
+     math 5-9 type=0 [{U+1D450}{U+1D44E}]
+     revision type=1 5-7 [{U+1D450}]
+     revision type=2 7-9 [{U+1D44E}]
+     revision type=1 9-11 [<P>Z]
+     revision type=3 9-10 [<P>]
+     cell 1,1 5-12 [{U+1D450}{U+1D44E}<P>Z<P>{U+0007}]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D450}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D450}]
+     cell 1,1 5-9 [{U+1D450}<P><P>{U+0007}]
+   (9128 ms)
+19:32:22 start C9 editor \[\] in cell before text, tracked, type, accept
+== C9 editor \[\] in cell before text, tracked, type, accept
+   -- before
+     tracking=True paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D44E}<P>]
+     p3 8-13 [tail<P>{U+0007}]
+     p4 13-14 [<P>{U+0007}]
+     p5 14-15 [<P>]
+     math 5-7 type=0 [{U+1D44E}]
+     cell 1,1 5-13 [{U+1D44E}<P>tail<P>{U+0007}]
+   editor replace returned False, msg: [CorrectEqn: An unexpected error occurred during conversion. / 範囲を編集することができません。]
+   -- after replacement
+     tracking=True paras=5 maths=1 sel=5-7 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D44E}<P>]
+     p3 8-13 [tail<P>{U+0007}]
+     p4 13-14 [<P>{U+0007}]
+     p5 14-15 [<P>]
+     math 5-7 type=0 [{U+1D44E}]
+     cell 1,1 5-13 [{U+1D44E}<P>tail<P>{U+0007}]
+   -- after typing Z at the selection
+     tracking=True paras=5 maths=1 sel=9-9 story=1
+     p1 0-5 [body<P>]
+     p2 5-10 [{U+1D44E}{U+1D44D}<P>]
+     p3 10-15 [tail<P>{U+0007}]
+     p4 15-16 [<P>{U+0007}]
+     p5 16-17 [<P>]
+     math 5-9 type=0 [{U+1D44E}{U+1D44D}]
+     revision type=2 5-7 [{U+1D44E}]
+     revision type=1 7-9 [{U+1D44D}]
+     cell 1,1 5-15 [{U+1D44E}{U+1D44D}<P>tail<P>{U+0007}]
+   backspace restores: False
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=5 maths=0 sel=5-5 story=1
+     p1 0-5 [body<P>]
+     p2 5-6 [<P>]
+     p3 6-11 [tail<P>{U+0007}]
+     p4 11-12 [<P>{U+0007}]
+     p5 12-13 [<P>]
+     cell 1,1 5-11 [<P>tail<P>{U+0007}]
+   (7959 ms)
+19:32:30 start C10 paste \ref over \[y\] in cell, tracked, type, accept
+== C10 paste \ref over \[y\] in cell, tracked, type, accept
+   -- before
+     tracking=True paras=6 maths=2 sel=44-44 story=1
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-41 [body<P>]
+     p3 41-44 [{U+1D466}<P>]
+     p4 44-45 [<P>{U+0007}]
+     p5 45-46 [<P>{U+0007}]
+     p6 46-47 [<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 41-43 type=0 [{U+1D466}]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     cell 1,1 41-45 [{U+1D466}<P><P>{U+0007}]
+     bookmark CEq_eq_ca 5-33
+   paste returned True, msg: []
+   -- after replacement
+     tracking=True paras=6 maths=2 sel=78-78 story=1
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-41 [body<P>]
+     p3 41-82 [1{U+DC4B}{U+1D466}<P>]
+     p4 82-83 [<P>{U+0007}]
+     p5 83-84 [<P>{U+0007}]
+     p6 84-85 [<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 41-81 type=0 [1{U+DC4B}{U+1D466}]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=3 code 42-75 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] resultMaths=1
+     revision type=1 41-79 [1{U+DC4B}]
+     revision type=3 76-77 [1]
+     revision type=2 79-81 [{U+1D466}]
+     cell 1,1 41-83 [1{U+DC4B}{U+1D466}<P><P>{U+0007}]
+     bookmark CEq_eq_ca 5-33
+   -- after typing Z at the selection
+     tracking=True paras=6 maths=2 sel=80-80 story=1
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-41 [body<P>]
+     p3 41-84 [1{U+1D44D}{U+DC4B}{U+1D466}<P>]
+     p4 84-85 [<P>{U+0007}]
+     p5 85-86 [<P>{U+0007}]
+     p6 86-87 [<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 41-83 type=0 [1{U+1D44D}{U+DC4B}{U+1D466}]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=3 code 42-75 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] resultMaths=1
+     revision type=1 41-81 [1{U+1D44D}{U+DC4B}]
+     revision type=3 76-77 [1]
+     revision type=2 81-83 [{U+1D466}]
+     cell 1,1 41-85 [1{U+1D44D}{U+DC4B}{U+1D466}<P><P>{U+0007}]
+     bookmark CEq_eq_ca 5-33
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=6 maths=2 sel=78-78 story=1
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-41 [body<P>]
+     p3 41-80 [1{U+DC4B}<P>]
+     p4 80-81 [<P>{U+0007}]
+     p5 81-82 [<P>{U+0007}]
+     p6 82-83 [<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 41-79 type=0 [1{U+DC4B}]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=3 code 42-75 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] resultMaths=1
+     cell 1,1 41-81 [1{U+DC4B}<P><P>{U+0007}]
+     bookmark CEq_eq_ca 5-33
+   (9225 ms)
+19:32:39 start C11 editor \[\] alone in cell, off, type
+== C11 editor \[\] alone in cell, off, type
+   -- before
+     tracking=False paras=4 maths=1 sel=7-7 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D44E}<P>{U+0007}]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>]
+     math 5-7 type=0 [{U+1D44E}]
+     cell 1,1 5-8 [{U+1D44E}<P>{U+0007}]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=False paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D450}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D450}]
+     cell 1,1 5-9 [{U+1D450}<P><P>{U+0007}]
+   -- after typing Z at the selection
+     tracking=False paras=5 maths=1 sel=9-9 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D450}<P>]
+     p3 8-10 [Z<P>{U+0007}]
+     p4 10-11 [<P>{U+0007}]
+     p5 11-12 [<P>]
+     math 5-7 type=0 [{U+1D450}]
+     cell 1,1 5-10 [{U+1D450}<P>Z<P>{U+0007}]
+   backspace restores: True
+   (7645 ms)
+word exited: True

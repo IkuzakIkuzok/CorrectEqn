@@ -1,0 +1,236 @@
+== A1 editor numbered, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=72-72 maths=2 revs=2 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-76 end<P>
+   [after typing Z at the selection] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-77 Zend<P>
+   [after AcceptAll and Fields.Update] sel=36-36 maths=1 revs=0 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-40 end<P>
+== A2 paste numbered, tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=72-72 maths=2 revs=2 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-76 end<P>
+   [after typing Z at the selection] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-77 Zend<P>
+   [after AcceptAll and Fields.Update] sel=36-36 maths=1 revs=0 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-40 end<P>
+== A3 editor numbered, tracked, undo
+    editor replace returned True, msg: []
+    undo once restores: True
+   [after replacement] sel=72-72 maths=2 revs=2 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-76 end<P>
+== A4 editor numbered, tracked, reject
+    editor replace returned True, msg: []
+    reject restores: True
+   [after replacement] sel=72-72 maths=2 revs=2 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-76 end<P>
+   [after RejectAll and Fields.Update] sel=36-36 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-40 end<P>
+== A5 editor \[\], tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=6-6 maths=2 revs=2 :: 0-3 {U+1D450}<P> | 3-6 {U+1D44E}<P> | 6-10 end<P>
+   [after typing Z at the selection] sel=7-7 maths=2 revs=3 :: 0-3 {U+1D450}<P> | 3-6 {U+1D44E}<P> | 6-11 Zend<P>
+   [after AcceptAll and Fields.Update] sel=3-3 maths=1 revs=0 :: 0-3 {U+1D450}<P> | 3-7 end<P>
+== A6 editor \[\] last paragraph, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=13-13 maths=2 revs=2 :: 0-7 before<P> | 7-10 {U+1D450}<P> | 10-13 {U+1D44E}<P> | 13-14 <P>
+   [after typing Z at the selection] sel=14-14 maths=2 revs=3 :: 0-7 before<P> | 7-10 {U+1D450}<P> | 10-13 {U+1D44E}<P> | 13-15 Z<P>
+   [after AcceptAll and Fields.Update] sel=10-10 maths=1 revs=0 :: 0-7 before<P> | 7-10 {U+1D450}<P> | 10-11 <P>
+== A7 editor \[\] last paragraph, off, type
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=10-10 maths=1 revs=0 :: 0-7 before<P> | 7-10 {U+1D450}<P> | 10-11 <P>
+   [after typing Z at the selection] sel=11-11 maths=1 revs=0 :: 0-7 before<P> | 7-10 {U+1D450}<P> | 10-12 Z<P>
+== A8 editor numbered, off, type
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=36-36 maths=1 revs=0 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-40 end<P>
+   [after typing Z at the selection] sel=37-37 maths=1 revs=0 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-41 Zend<P>
+== A9 editor align, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=140-140 maths=2 revs=2 :: 0-70 <P>{U+1D450}#(1)<P>{U+1D451}#(2)<P><P> | 70-140 <P>{U+1D44E}#(1)<P>{U+1D44F}#(2)<P><P> | 140-144 end<P>
+   [after typing Z at the selection] sel=141-141 maths=2 revs=3 :: 0-70 <P>{U+1D450}#(1)<P>{U+1D451}#(2)<P><P> | 70-140 <P>{U+1D44E}#(1)<P>{U+1D44F}#(2)<P><P> | 140-145 Zend<P>
+   [after AcceptAll and Fields.Update] sel=70-70 maths=1 revs=0 :: 0-70 <P>{U+1D450}#(1)<P>{U+1D451}#(2)<P><P> | 70-74 end<P>
+== A10 editor inline, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=11-11 maths=1 revs=2 :: 0-17 see {U+1D450}{U+1D44E}+{U+1D44F} here<P>
+   [after typing Z at the selection] sel=12-12 maths=1 revs=3 :: 0-18 see {U+1D450}{U+1D44E}+{U+1D44F}Z here<P>
+   [after AcceptAll and Fields.Update] sel=6-6 maths=1 revs=0 :: 0-12 see {U+1D450} here<P>
+== A11 editor numbered, tracked, accept, reopen editor
+    editor replace returned True, msg: []
+    editor reading: refusal [] text [\begin{equation}{U+000A}  c{U+000A}\end{equation}] restored False
+   [after replacement] sel=72-72 maths=2 revs=2 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-76 end<P>
+   [after AcceptAll and Fields.Update] sel=36-36 maths=1 revs=0 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-40 end<P>
+== A12 editor numbered, off, reopen editor
+    editor replace returned True, msg: []
+    editor reading: refusal [] text [\begin{equation}  c  \end{equation}] restored True
+   [after replacement] sel=36-36 maths=1 revs=0 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-40 end<P>
+== A13 paste \[\] over numbered middle, tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=46-46 maths=2 revs=2 :: 0-7 before<P> | 7-10 {U+1D450}<P> | 10-46 <P>{U+1D44E}#(1)<P><P> | 46-50 end<P>
+   [after typing Z at the selection] sel=47-47 maths=2 revs=3 :: 0-7 before<P> | 7-10 {U+1D450}<P> | 10-46 <P>{U+1D44E}#(1)<P><P> | 46-51 Zend<P>
+   [after AcceptAll and Fields.Update] sel=10-10 maths=1 revs=0 :: 0-7 before<P> | 7-10 {U+1D450}<P> | 10-14 end<P>
+== B1 paste \ref over \[y\], tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-77 {U+1D466}<P> | 77-81 end<P>
+   [after typing Z at the selection] sel=74-74 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-75 1Z<P> | 75-78 {U+1D466}<P> | 78-82 end<P>
+   [after AcceptAll and Fields.Update] sel=73-73 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-78 end<P>
+== B2 paste \ref over \[y\], tracked, reject
+    paste returned True, msg: []
+    reject restores: True
+   [after replacement] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-77 {U+1D466}<P> | 77-81 end<P>
+   [after RejectAll and Fields.Update] sel=36-36 maths=2 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-39 {U+1D466}<P> | 39-43 end<P>
+== B3 paste \ref over \[y\], tracked, undo
+    paste returned True, msg: []
+    undo once restores: True
+   [after replacement] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-77 {U+1D466}<P> | 77-81 end<P>
+== B4 editor \ref over numbered labelled, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-110 <P>{U+1D466}#(2)<P><P> | 110-114 end<P>
+   [after typing Z at the selection] sel=74-74 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-75 1Z<P> | 75-111 <P>{U+1D466}#(2)<P><P> | 111-115 end<P>
+   [after AcceptAll and Fields.Update] sel=73-73 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-78 end<P>
+== B5 paste \eqref over \[y\], tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=75-75 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-76 (1)<P> | 76-79 {U+1D466}<P> | 79-83 end<P>
+   [after typing Z at the selection] sel=76-76 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-77 (1)Z<P> | 77-80 {U+1D466}<P> | 80-84 end<P>
+   [after AcceptAll and Fields.Update] sel=75-75 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-76 (1)<P> | 76-80 end<P>
+== B6 paste \pageref over \[y\], tracked, accept
+    paste returned True, msg: []
+   [after replacement] sel=77-77 maths=2 revs=2 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-78 1<P> | 78-81 {U+1D466}<P> | 81-85 end<P>
+   [after AcceptAll and Fields.Update] sel=77-77 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-78 1<P> | 78-82 end<P>
+== B7 paste \TeX over \[y\], tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=3-3 maths=1 revs=4 :: 0-4 TEX<P> | 4-7 {U+1D466}<P> | 7-11 end<P>
+   [after typing Z at the selection] sel=4-4 maths=1 revs=4 :: 0-5 TEXZ<P> | 5-8 {U+1D466}<P> | 8-12 end<P>
+   [after AcceptAll and Fields.Update] sel=3-3 maths=0 revs=0 :: 0-4 TEX<P> | 4-8 end<P>
+== B8 paste \TeX over \[y\], tracked, undo
+    paste returned True, msg: []
+    undo once restores: True
+   [after replacement] sel=3-3 maths=1 revs=4 :: 0-4 TEX<P> | 4-7 {U+1D466}<P> | 7-11 end<P>
+== B9 paste \ref over \[y\], off, type
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=73-73 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-78 end<P>
+   [after typing Z at the selection] sel=74-74 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-75 1Z<P> | 75-79 end<P>
+== B10 editor \ref over inline $b$, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=77-77 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-85 see 1{U+1D44F} here<P>
+   [after typing Z at the selection] sel=78-78 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-86 see 1Z{U+1D44F} here<P>
+   [after AcceptAll and Fields.Update] sel=77-77 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-83 see 1 here<P>
+== B11 paste \ref over \[y\] last paragraph, tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-77 {U+1D466}<P> | 77-78 <P>
+   [after typing Z at the selection] sel=74-74 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-75 1Z<P> | 75-78 {U+1D466}<P> | 78-79 <P>
+   [after AcceptAll and Fields.Update] sel=73-73 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-75 <P>
+== A14 editor numbered, tracked, reopen, type
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=72-72 maths=2 revs=2 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-76 end<P>
+   [after saving and reopening] sel=0-0 maths=2 revs=2 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-76 end<P>
+   [after typing Z at the selection] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-77 Zend<P>
+== B13 paste \ref over \[y\], tracked, reopen, type
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-77 {U+1D466}<P> | 77-81 end<P>
+   [after saving and reopening] sel=0-0 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-77 {U+1D466}<P> | 77-81 end<P>
+   [after typing Z at the selection] sel=74-74 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-75 1Z<P> | 75-78 {U+1D466}<P> | 78-82 end<P>
+== B14 editor \ref over numbered labelled, tracked, reject
+    editor replace returned True, msg: []
+    reject restores: True
+   [after replacement] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-110 <P>{U+1D466}#(2)<P><P> | 110-114 end<P>
+   [after RejectAll and Fields.Update] sel=36-36 maths=2 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-72 <P>{U+1D466}#(2)<P><P> | 72-76 end<P>
+== A15 editor numbered, tracked, held, reopen editor
+    editor replace returned True, msg: []
+    held: range 0-35 text [\begin{equation}  c  \end{equation}]
+    editor reading: refusal [Equations with tracked changes cannot be edited in the editor.] text [] restored False
+   [after replacement] sel=72-72 maths=2 revs=2 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-76 end<P>
+== A16 editor numbered, tracked, accept, held
+    editor replace returned True, msg: []
+    held: range 0-35 text [\begin{equation}  c  \end{equation}]
+    accepted
+    held: range 0-35 text [\begin{equation}  c  \end{equation}]
+   [after replacement] sel=72-72 maths=2 revs=2 :: 0-36 <P>{U+1D450}#(1)<P><P> | 36-72 <P>{U+1D44E}#(1)<P><P> | 72-76 end<P>
+== A17 editor inline, tracked, held, reopen editor
+    editor replace returned True, msg: []
+    held: range 4-14 text [$c  +d$]
+    editor reading: refusal [Equations with tracked changes cannot be edited in the editor.] text [] restored False
+   [after replacement] sel=14-14 maths=1 revs=2 :: 0-20 see {U+1D450}+{U+1D451}{U+1D44E}+{U+1D44F} here<P>
+== C1 editor \[\] in footnote, tracked, type, accept
+    note text [first<P>\[a\]] at 2-13
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=11-11 maths=0 revs=2 :: 0-6 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-11 {U+1D450}<P> | 11-14 {U+1D44E}<P>
+   [after typing Z at the selection] sel=13-13 maths=0 revs=2 :: 0-6 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-11 {U+1D450}<P> | 11-16 {U+1D44D}{U+1D44E}<P>
+   [after AcceptAll and Fields.Update] sel=11-11 maths=0 revs=0 :: 0-6 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-11 {U+1D450}<P> | 11-12 <P>
+== C2 paste \ref over \[y\] in footnote, tracked, type, accept
+    note text [first<P>\[y\]] at 2-13
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=45-45 maths=1 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-42 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-48 1{U+1D466}<P>
+   [after typing Z at the selection] sel=46-46 maths=1 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-42 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-49 1Z{U+1D466}<P>
+   [after AcceptAll and Fields.Update] sel=45-45 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-42 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-46 1<P>
+== C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+    note text [first<P>\[y\]<P>tail] at 2-18
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=45-45 maths=1 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-42 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-46 1<P> | 46-49 {U+1D466}<P> | 49-54 tail<P>
+   [after typing Z at the selection] sel=46-46 maths=1 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-42 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-47 1Z<P> | 47-50 {U+1D466}<P> | 50-55 tail<P>
+   [after AcceptAll and Fields.Update] sel=45-45 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-42 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-46 1<P> | 46-51 tail<P>
+== C4 editor \[\] in cell, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=11-11 maths=2 revs=2 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-11 {U+1D44E}<P> | 11-12 <P>{U+0007} | 12-13 <P>{U+0007} | 13-14 <P>
+   [after typing Z at the selection] sel=12-12 maths=2 revs=3 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-11 {U+1D44E}<P> | 11-13 Z<P>{U+0007} | 13-14 <P>{U+0007} | 14-15 <P>
+   [after AcceptAll and Fields.Update] sel=8-8 maths=1 revs=0 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-9 <P>{U+0007} | 9-10 <P>{U+0007} | 10-11 <P>
+== C5 paste \TeX over \[y\] in cell, tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=8-8 maths=1 revs=4 :: 0-5 body<P> | 5-9 TEX<P> | 9-12 {U+1D466}<P> | 12-13 <P>{U+0007} | 13-14 <P>{U+0007} | 14-15 <P>
+   [after typing Z at the selection] sel=9-9 maths=1 revs=4 :: 0-5 body<P> | 5-10 TEXZ<P> | 10-13 {U+1D466}<P> | 13-14 <P>{U+0007} | 14-15 <P>{U+0007} | 15-16 <P>
+   [after AcceptAll and Fields.Update] sel=8-8 maths=0 revs=0 :: 0-5 body<P> | 5-9 TEX<P> | 9-10 <P>{U+0007} | 10-11 <P>{U+0007} | 11-12 <P>
+== C6 editor \[\] in cell, off, type
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=8-8 maths=1 revs=0 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-9 <P>{U+0007} | 9-10 <P>{U+0007} | 10-11 <P>
+   [after typing Z at the selection] sel=9-9 maths=1 revs=0 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-10 Z<P>{U+0007} | 10-11 <P>{U+0007} | 11-12 <P>
+== C7 editor \[\] in cell, tracked, pieces after the new paragraph
+    editor replace returned True, msg: []
+    range 8-11 is 8-11, revisions 1, pieces []
+    range 8-12 is 8-12, revisions 2, pieces [8-12]
+    range 8-13 is 8-13, revisions 2, pieces [8-13]
+    range 8-72 is 8-14, revisions 2, pieces [8-14]
+    range 8-14 is 8-14, revisions 2, pieces [8-14]
+   [after replacement] sel=11-11 maths=2 revs=7 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-11 {U+1D44E}<P> | 11-12 <P>{U+0007} | 12-13 <P>{U+0007} | 13-14 <P>
+== C8 editor \[\] alone in cell, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=10-10 maths=1 revs=4 :: 0-5 body<P> | 5-10 {U+1D450}{U+1D44E}<P> | 10-11 <P>{U+0007} | 11-12 <P>{U+0007} | 12-13 <P>
+   [after typing Z at the selection] sel=11-11 maths=1 revs=4 :: 0-5 body<P> | 5-10 {U+1D450}{U+1D44E}<P> | 10-12 Z<P>{U+0007} | 12-13 <P>{U+0007} | 13-14 <P>
+   [after AcceptAll and Fields.Update] sel=8-8 maths=1 revs=0 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-9 <P>{U+0007} | 9-10 <P>{U+0007} | 10-11 <P>
+== C9 editor \[\] in cell before text, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=11-11 maths=2 revs=2 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-11 {U+1D44E}<P> | 11-16 tail<P>{U+0007} | 16-17 <P>{U+0007} | 17-18 <P>
+   [after typing Z at the selection] sel=12-12 maths=2 revs=3 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-11 {U+1D44E}<P> | 11-17 Ztail<P>{U+0007} | 17-18 <P>{U+0007} | 18-19 <P>
+   [after AcceptAll and Fields.Update] sel=8-8 maths=1 revs=0 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-13 tail<P>{U+0007} | 13-14 <P>{U+0007} | 14-15 <P>
+== C10 paste \ref over \[y\] in cell, tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=78-78 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-41 body<P> | 41-79 1<P> | 79-82 {U+1D466}<P> | 82-83 <P>{U+0007} | 83-84 <P>{U+0007} | 84-85 <P>
+   [after typing Z at the selection] sel=79-79 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-41 body<P> | 41-80 1Z<P> | 80-83 {U+1D466}<P> | 83-84 <P>{U+0007} | 84-85 <P>{U+0007} | 85-86 <P>
+   [after AcceptAll and Fields.Update] sel=78-78 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-41 body<P> | 41-79 1<P> | 79-80 <P>{U+0007} | 80-81 <P>{U+0007} | 81-82 <P>
+== C11 editor \[\] alone in cell, off, type
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=8-8 maths=1 revs=0 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-9 <P>{U+0007} | 9-10 <P>{U+0007} | 10-11 <P>
+   [after typing Z at the selection] sel=9-9 maths=1 revs=0 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-10 Z<P>{U+0007} | 10-11 <P>{U+0007} | 11-12 <P>
+== B12 paste \TeX over inline $y$, tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=7-7 maths=1 revs=4 :: 0-15 see TEX{U+1D466} here<P>
+   [after typing Z at the selection] sel=8-8 maths=1 revs=4 :: 0-16 see TEXZ{U+1D466} here<P>
+   [after AcceptAll and Fields.Update] sel=7-7 maths=0 revs=0 :: 0-13 see TEX here<P>
