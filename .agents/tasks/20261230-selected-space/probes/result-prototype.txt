@@ -1,0 +1,305 @@
+Word 16.0.20625
+== S1 trailing space
+   selected [$x$ ] 4-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65} here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[]
+     undo: True
+     restored: [see $x$ here<P>] revisions=0
+   (3062 ms)
+== S2 leading space
+   selected [ $x$] 3-7 revisions=0
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65} here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[]
+     undo: True
+     restored: [see $x$ here<P>] revisions=0
+   (1478 ms)
+== S3 both spaces
+   selected [ $x$ ] 3-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65} here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[]
+     undo: True
+     restored: [see $x$ here<P>] revisions=0
+   (1574 ms)
+== S4 two spaces each side
+   selected [  $x$  ] 3-10 revisions=0
+   msg: []
+   -- after conversion
+     text=[see  {U+D835}{U+DC65}  here<P>] maths=[1@5-7] paras=1 sel=7-7 revisions=[]
+     undo: True
+     restored: [see  $x$  here<P>] revisions=0
+   (1553 ms)
+== S5 tabs
+   selected [<TAB>$x$<TAB>] 3-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[see<TAB>{U+D835}{U+DC65}<TAB>here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[]
+     undo: True
+     restored: [see<TAB>$x$<TAB>here<P>] revisions=0
+   (1550 ms)
+== S6 ideographic spaces
+   selected [{U+3000}$x${U+3000}] 3-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[see{U+3000}{U+D835}{U+DC65}{U+3000}here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[]
+     undo: True
+     restored: [see{U+3000}$x${U+3000}here<P>] revisions=0
+   (1451 ms)
+== S7 no-break spaces
+   selected [{U+00A0}$x${U+00A0}] 3-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[see{U+00A0}{U+D835}{U+DC65}{U+00A0}here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[]
+     undo: True
+     restored: [see{U+00A0}$x${U+00A0}here<P>] revisions=0
+   (1482 ms)
+== S8 manual line break after
+   selected [$x$<BR>] 4-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65}<BR>here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[]
+     undo: True
+     restored: [see $x$<BR>here<P>] revisions=0
+   (1568 ms)
+== S9 paragraph mark after
+   selected [$x$<P>] 4-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65}<P>next<P>] maths=[1@4-6] paras=2 sel=6-6 revisions=[]
+     undo: True
+     restored: [see $x$<P>next<P>] revisions=0
+   (1406 ms)
+== S10 paragraph mark before
+   selected [<P>$x$] 5-9 revisions=0
+   msg: []
+   -- after conversion
+     text=[first<P>{U+D835}{U+DC65} next<P>] maths=[1@6-8] paras=2 sel=8-8 revisions=[]
+     undo: True
+     restored: [first<P>$x$ next<P>] revisions=0
+   (1716 ms)
+== S11 undelimited x with space
+   selected [x ] 4-6 revisions=0
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65} here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[]
+     undo: True
+     restored: [see x here<P>] revisions=0
+   (1652 ms)
+== S12 whole paragraph $x$ plus space
+   selected [$x$ ] 2-6 revisions=0
+   msg: []
+   -- after conversion
+     text=[a<P>{U+D835}{U+DC65} <P>b<P>] maths=[1@2-4] paras=3 sel=4-4 revisions=[]
+     undo: True
+     restored: [a<P>$x$ <P>b<P>] revisions=0
+   (1884 ms)
+== S12b whole paragraph $x$ plus space, only $x$ selected
+   selected [$x$] 2-5 revisions=0
+   msg: []
+   -- after conversion
+     text=[a<P>{U+D835}{U+DC65} <P>b<P>] maths=[1@2-4] paras=3 sel=4-4 revisions=[]
+     undo: True
+     restored: [a<P>$x$ <P>b<P>] revisions=0
+   (1888 ms)
+== S12c whole paragraph $x$ plus space, paragraph with its mark selected
+   selected [$x$ <P>] 2-7 revisions=0
+   msg: []
+   -- after conversion
+     text=[a<P>{U+D835}{U+DC65} <P>b<P>] maths=[1@2-4] paras=3 sel=4-4 revisions=[]
+     undo: True
+     restored: [a<P>$x$ <P>b<P>] revisions=0
+   (1943 ms)
+== S13 TeX logo with space
+   selected [\TeX ] 4-9 revisions=0
+   msg: []
+   -- after conversion
+     text=[see TEX here<P>] maths=[] paras=1 sel=7-7 revisions=[]
+     undo: True
+     restored: [see \TeX here<P>] revisions=0
+   (871 ms)
+== S14 \ref with space
+   msg: []
+   selected [\ref{a} ] 40-48 revisions=0
+   msg: []
+   -- after conversion
+     text=[<P>{U+D835}{U+DC65}#(1)<P><P>see 1 here<P>] maths=[0@0-35] paras=2 sel=73-73 revisions=[]
+     undo: True
+     restored: [<P>{U+D835}{U+DC65}#(1)<P><P>see \ref{a} here<P>] revisions=0
+   (2854 ms)
+== S15 tracked, trailing space
+   selected [$x$ ] 4-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65}$x$ here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[1@4-6[{U+D835}{U+DC65}],2@6-9[$x$]]
+     accepted: [see {U+D835}{U+DC65} here<P>]
+     undo: True
+     restored: [see $x$ here<P>] revisions=0
+   (1803 ms)
+== S16 tracked, deleted z after the space
+   selected [$x$ z] 4-9 revisions=1
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65}$x$ zhere<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[1@4-6[{U+D835}{U+DC65}],2@6-9[$x$],2@10-11[z]]
+     accepted: [see {U+D835}{U+DC65} here<P>]
+     undo: True
+     restored: [see $x$ zhere<P>] revisions=1
+   (2287 ms)
+== S16d revisions Word reports near a deleted z
+     range 4-7: 
+     range 4-8: 
+     range 5-7: 
+     range 7-8: 
+     range 9-13: 
+     selection range narrowed to 4-7: 
+     final pieces of 4-7: 4-7
+     selection 4-9 revisions: 2@8-9
+     final pieces of 4-9: 4-8[$x$ ]
+   (719 ms)
+== S16e tracked, deleted z between the LaTeX and the space
+   selected [$x$z ] 4-9 revisions=1
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65}$x$z here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[1@4-6[{U+D835}{U+DC65}],2@6-10[$x$z]]
+     accepted: [see {U+D835}{U+DC65} here<P>]
+     undo: True
+     restored: [see $x$z here<P>] revisions=1
+   (2337 ms)
+== S16f tracked, deleted z at the selection start, no white space
+   selected [z$x$] 4-8 revisions=1
+   msg: []
+   -- after conversion
+     text=[see z{U+D835}{U+DC65}$x$ here<P>] maths=[1@5-7] paras=1 sel=7-7 revisions=[2@4-5[z],1@5-7[{U+D835}{U+DC65}],2@7-10[$x$]]
+     accepted: [see {U+D835}{U+DC65} here<P>]
+     undo: True
+     restored: [see z$x$ here<P>] revisions=1
+   (2313 ms)
+== S17 tracked, inserted space after
+   selected [$x$ ] 4-8 revisions=1
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65}$x$ here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[1@4-6[{U+D835}{U+DC65}],2@6-9[$x$],1@9-10[ ]]
+     accepted: [see {U+D835}{U+DC65} here<P>]
+     undo: True
+     restored: [see $x$ here<P>] revisions=1
+   (2285 ms)
+== S18 table cell, whole cell with spaces
+   selected [ $x$ <P><C>] 0-6 revisions=0
+   msg: []
+   -- after conversion
+     text=[ {U+D835}{U+DC65} <P><C><P><C><P><C><P>] maths=[1@1-3] paras=4 sel=3-3 revisions=[]
+     undo: True
+     restored: [ $x$ <P><C><P><C><P><C><P>] revisions=0
+   (1835 ms)
+== S18b table cell, only $x$ selected
+   selected [$x$] 1-4 revisions=0
+   msg: []
+   -- after conversion
+     text=[ {U+D835}{U+DC65} <P><C><P><C><P><C><P>] maths=[1@1-3] paras=4 sel=3-3 revisions=[]
+   (1617 ms)
+== S19 footnote
+   selected [$x$ ]
+   msg: []
+     note=[see {U+D835}{U+DC65} here] maths=1 sel=8-8 noteStart=2
+     undo: True
+     note restored: [see $x$ here]
+   (2249 ms)
+== S20 error keeps the document
+   selected [$x^^$ ] 4-10 revisions=0
+   msg: [CorrectEqn: Missing argument: ^ / x^?here?^]
+   -- after conversion
+     text=[see $x^^$ here<P>] maths=[] paras=1 sel=4-10 revisions=[]
+     undo: True
+     restored: [<P>] revisions=0
+   (827 ms)
+== S21 hidden h inside the leading white space
+   selected [  $x$] 4-10 revisions=0
+   msg: []
+   -- after conversion
+     text=[see   {U+D835}{U+DC65} here<P>] maths=[1@7-9] paras=1 sel=9-9 revisions=[]
+     with hidden text shown: [see  h {U+D835}{U+DC65} here<P>]
+     undo: True
+     restored: [see   $x$ here<P>] revisions=0
+   (1791 ms)
+== S21b hidden h inside the trailing white space
+   selected [$x$  ] 4-10 revisions=0
+     Range(7, 8).Text: [ ]
+     Range(8, 9).Text: []
+     Range(9, 10).Text: [ ]
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65}  here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[]
+     with hidden text shown: [see {U+D835}{U+DC65} h here<P>]
+     undo: True
+     restored: [see $x$  here<P>] revisions=0
+   (1627 ms)
+== S21c hidden h right before the LaTeX
+   selected [$x$] 4-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65} here<P>] maths=[1@5-7] paras=1 sel=7-7 revisions=[]
+     with hidden text shown: [see h{U+D835}{U+DC65} here<P>]
+     undo: True
+     restored: [see $x$ here<P>] revisions=0
+   (1580 ms)
+== S22 bold space after the LaTeX
+   selected [$x$ ] 4-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65} here<P>] maths=[1@4-6] paras=1 sel=6-6 revisions=[]
+     at 6: [ ] bold=-1
+     at 7: [h] bold=0
+     undo: True
+     restored: [see $x$ here<P>] revisions=0
+   (1617 ms)
+== S23 refusal: undefined label with a space
+   selected [\ref{zz} ] 4-13 revisions=0
+   msg: [CorrectEqn: Label not found: zz]
+   -- after conversion
+     text=[see \ref{zz} here<P>] maths=[] paras=1 sel=4-13 revisions=[]
+     undo: True
+     restored: [<P>] revisions=0
+   (698 ms)
+== S24 tracked, paragraph mark before
+   selected [<P>$x$] 5-9 revisions=0
+   msg: []
+   -- after conversion
+     text=[first<P>{U+D835}{U+DC65}$x$ next<P>] maths=[1@6-8] paras=2 sel=8-8 revisions=[1@6-8[{U+D835}{U+DC65}],2@8-11[$x$]]
+     accepted: [first<P>{U+D835}{U+DC65} next<P>]
+     undo: True
+     restored: [first<P>$x$ next<P>] revisions=0
+   (1874 ms)
+== D1 display, whole paragraph with spaces and mark
+   selected [  \[x\]  <P>] 2-12 revisions=0
+   msg: []
+   -- after conversion
+     text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4] paras=3 sel=5-5 revisions=[]
+     undo: True
+     restored: [a<P>  \[x\]  <P>b<P>] revisions=0
+   (2046 ms)
+== D2 display, spaces outside the selection
+   selected [\[x\]] 4-9 revisions=0
+   msg: []
+   -- after conversion
+     text=[a<P>  {U+D835}{U+DC65}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 revisions=[]
+     undo: True
+     restored: [a<P>  \[x\]  <P>b<P>] revisions=0
+   (2338 ms)
+== D3 display, trailing space selected, no mark
+   selected [\[x\] ] 2-8 revisions=0
+   msg: []
+   -- after conversion
+     text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4] paras=3 sel=5-5 revisions=[]
+     undo: True
+     restored: [a<P>\[x\] <P>b<P>] revisions=0
+   (2213 ms)
+== D4 undelimited whole paragraph with space
+   selected [x ] 2-4 revisions=0
+   msg: []
+   -- after conversion
+     text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4] paras=3 sel=5-5 revisions=[]
+     undo: True
+     restored: [a<P>x <P>b<P>] revisions=0
+   (2140 ms)
+word exited: True

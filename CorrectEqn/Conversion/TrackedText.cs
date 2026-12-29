@@ -30,7 +30,11 @@ internal static class TrackedText
         {
             if (!LeftOut(revision)) continue;
             var part = revision.Range;
-            omitted.Add((Math.Max(position, part.Start), Math.Min(end, part.End)));
+            // Word can still report a nearby deletion after the range has been narrowed.
+            var start = part.Start;
+            var stop = part.End;
+            if (stop <= position || start >= end) continue;
+            omitted.Add((Math.Max(position, start), Math.Min(end, stop)));
         }
         foreach (var (start, stop) in omitted.OrderBy(item => item.Start))
         {
@@ -48,6 +52,34 @@ internal static class TrackedText
     }
 
     internal static string FinalText(Word.Range range) => string.Concat(FinalPieces(range).Select(PieceText));
+
+    // Walk Word positions because Range.Text leaves out hidden characters when they are not shown.
+    internal static void ExcludeOuterWhiteSpace(Word.Range range)
+    {
+        var pieces = FinalPieces(range).Select(piece => (piece.Start, piece.End)).ToArray();
+        if (FindStart() is not int start) return;
+        foreach (var (pieceStart, pieceEnd) in pieces.Reverse())
+        {
+            for (var p = pieceEnd - 1; p >= pieceStart; p--)
+            {
+                if (IsOuter(p)) continue;
+                range.SetRange(start, p + 1);
+                return;
+            }
+        }
+
+        int? FindStart()
+        {
+            foreach (var (pieceStart, pieceEnd) in pieces)
+            {
+                for (var p = pieceStart; p < pieceEnd; p++)
+                    if (!IsOuter(p)) return p;
+            }
+            return null;
+        }
+
+        bool IsOuter(int position) => string.IsNullOrWhiteSpace(Slice(range, position, position + 1).Text);
+    }
 
     // In All Markup Word still breaks paragraphs at deleted marks. In other views it may already
     // have joined them. Only cross a boundary when its mark belongs to an omitted revision.

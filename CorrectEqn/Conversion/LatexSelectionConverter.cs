@@ -97,10 +97,14 @@ internal static class LatexSelectionConverter
             var oldLabels = replacing ? ReadOldLabels(range) : [];
             var updateOld = replacing && (oldLabels.Length != 0 || range.Fields.Cast<Word.Field>().Any(EquationFields.IsEquationSequence));
             if (reading.Kind is EquationReadingKind.Reference or EquationReadingKind.Logo)
+            {
+                if (!paste) TrackedText.ExcludeOuterWhiteSpace(range);
                 return InsertReferenceOrLogo(application, range, origin, reading, oldLabels, updateOld, out insertion);
+            }
 
             var paragraph = GetEquationParagraph(ref reading, origin, ref context, out var correctedText);
             if (paragraph is null) return false;
+            if (!paste && !IsDisplay(paragraph)) TrackedText.ExcludeOuterWhiteSpace(range);
             if (!TryPrepareEquationRange(range, paragraph, origin, paste && fromCaret, out var automatic)) return false;
             var labels = EquationLabels.Of(paragraph);
             if (HasLabelConflict(range, oldLabels, labels)) return false;

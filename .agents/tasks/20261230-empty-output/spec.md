@@ -184,6 +184,8 @@ No other public or internal member is added or changed: these three (the enum me
   unchanged).
 - Issue #61 (a space selected with the LaTeX is deleted).
 
+**Later note (2026-12-30)**: The item "Issue #61 (a space selected with the LaTeX is deleted)." is resolved in task 20261230-selected-space (issue #61). A conversion of a selection whose result is an inline equation, a reference or a logo now keeps the white space selected around the LaTeX.
+
 ## 6. Implementation freedom
 
 - The name and form of the private empty-equation test, whether the two checks share a helper, and how `Read` and

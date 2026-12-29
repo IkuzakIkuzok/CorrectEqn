@@ -1,0 +1,4 @@
+- [Codex] Snapshot final-piece boundaries and scan individual Word positions from both ends (preserves hidden characters and excludes tracked deletions).
+- [Codex] Use the existing `!paste` condition at both insertion points (restricts narrowing to selection-origin conversions).
+- [Codex] Omit additional debug logging (existing conversion logging remains available).
+- [Codex] Share assertion helpers across the ordered Word cases and restore hidden-text settings in `finally` (reduces duplication and protects Word settings).
