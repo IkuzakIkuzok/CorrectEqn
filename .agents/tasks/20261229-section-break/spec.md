@@ -12,8 +12,9 @@ A paragraph that ends in a section break has the break as its mark: its last cha
 holds the settings of the section it ends (orientation, start type, headers). When the selection ends with that
 break, converting, pasting or inserting from the LaTeX editor replaces the break with the equation's paragraph, whose
 `w:pPr` is copied without `w:sectPr` (`FlatOpcPackage.Create`, task 20261210-paragraph-restore). No message is
-shown. The two sections become one, and the first takes the second's settings. A selection that crosses the break
-removes it the same way.
+shown. The two sections become one, and the first takes the second's settings. Pasting over a selection that crosses
+the break removes it the same way (S17); converting such a selection was refused in the probe only by the LaTeX error
+the break causes (S16), and the editor opens on it (S27).
 
 Probes in Word (`probes/section-break.ps1`) show the break is kept whenever it is outside the replaced range: with
 only the text selected, at a caret, and when an equation in such a paragraph is replaced. A prototype
@@ -70,8 +71,10 @@ internal static void TrimSectionBreak(Word.Range range)
 - **Where it runs:** `CheckSelectionStory` calls it right after `TrimEndOfCellMark(range)`, before it returns null.
   - Every conversion, paste and editor check goes through `CheckSelectionStory`, so the trimmed range is the one
     they check, read and replace.
-  - The editor reads `EditorConditions.CoversWholeParagraphs` from the untrimmed selection. The probe shows the same
-    result (S8, S28): covering a paragraph up to its break covers it up to its last character.
+  - The editor reads `EditorConditions.CoversWholeParagraphs` from the untrimmed selection. The value is the same as
+    for the trimmed range: `CoversWholeParagraphs` checks the text up to the paragraph's `End − 1`, the position of
+    the break. The probe's editor insertion over such a selection gives a display equation (S8; the probe could not
+    print the internal property itself), and the editor opens on it (S28).
   - The doc comments of `CheckSelectionStory` ("Then trims an end-of-cell mark off the range") and
     `CheckInsertionTarget` ("Trims an end-of-cell mark off the range, as a conversion does") name the section break
     too.
@@ -82,8 +85,8 @@ internal static void TrimSectionBreak(Word.Range range)
     `SelectionRefusal`, used by conversion, paste and the editor.
   - The caret search (`FindMathAtCaret`) also uses `IsPlainText`. Its range lies within one paragraph, so it never
     spans two sections.
-  - Probed: `Sections.Count` is 1 for a range that ends at the break, with or without it, and 2 for a range that
-    crosses it (S18, S32).
+  - Probed: `Sections.Count` is 1 for a range that ends at the break, with or without it (S18), 2 for a range that
+    crosses it (S16, S17), and 1 for a header's and a footnote's whole range (S32).
 - **Messages:** no new message. The refusal uses `UiStrings.SelectionNotPlainText` and the existing debug line
   "Refused: selection is not plain text".
 - **Logging:** no new debug line. The existing "Resolved: range …" line shows the trimmed range.
@@ -157,6 +160,8 @@ of the display or inline `x^2`: `` `r `` + U+1D465 + `` `r2`r ``.
 - Issue #61 (a space selected with the LaTeX is deleted) and issues #65–#68 (content controls).
 - `FlatOpcPackage.Create` keeps dropping `w:sectPr`: with the break outside the range, the replaced paragraph has none.
 - No new message for a selection that crosses a section break.
+- No other change in `ConversionTarget`: `TrimEndOfCellMark`, `FindMathAtCaret`, `CheckInsertionTarget` and the
+  other checks stay as they are (no merging of the two trims, no reordering of the existing checks).
 
 ## 6. Implementation freedom
 
@@ -178,6 +183,13 @@ Main's results are in `probes/result-current.txt`.
 - section 2's primary header unlinked (`LinkToPrevious` false), with text `H2`.
 
 Unless the row says otherwise, "section 2" keeps its default portrait orientation (0) and start type 2.
+"Track Changes on" means `Document.TrackRevisions = $true` set after the document is built, before the selection
+(as in the probe).
+
+**Operations** use the harness functions of 3.3 (`tools/harness/ConversionHarness.ps1`). "Select a–b;
+`Invoke-Conversion`" is `Invoke-Conversion` on `Document.Range(a, b)`; "Select a–b; `Invoke-Paste '<text>'`" is
+`Invoke-Paste` on that range with that text, and "Paste returns" is `$script:HarnessPasteResult`. Both select the
+range themselves. For `InsertFromEditor` and `CheckEditorTarget`, the range is selected first with `Range.Select()`.
 
 **Checked after each operation:**
 - the messages (none unless stated);
@@ -211,15 +223,20 @@ Unless the row says otherwise, "section 2" keeps its default portrait orientatio
 | K13 | `abc` (S27, S28) | Select 0–7, then `CheckEditorTarget` on a `Duplicate` of the selection; then select 0–4 and the same | First: returns `Select text only.`; second: returns null | R3, R1 |
 | K14 | `$$x^2$$` (S25) | Select 0–8; `Invoke-Conversion`; save as .docx (format 16) in a temporary folder, close, reopen; select the collapsed range at the equation's `Range.End`; `Selection.TypeText('t')`; `Selection.TypeBackspace()` | After reopening: text and sections as in the K1 result. After typing: section 1 ends at 9 and `Range(End − 1, End)` of section 1 is `\f`; 2 sections. After Backspace: text and sections as in the K1 result. The temporary file is deleted | R1 |
 
-- Messages are compared as `Test-PasteLatex.ps1` does: the text the harness records, without the caption.
-- On main, K1–K10 and K12 fail (the sections become one), and K11 fails with the LaTeX error "This symbol or command
-  is not allowed here." K13's first part returns null on main.
+- Messages are compared as `Test-PasteLatex.ps1` does: the line the harness records, caption included
+  (`CorrectEqn: Select text only.` for "Message `Select text only.`"). K13 compares the string `CheckEditorTarget`
+  returns, which has no caption.
+- On main (`result-current.txt`): K1–K7, K12 and K14 fail (the sections become one); K8 and K9 fail after accepting
+  all revisions (one section remains; K8 also has 3 revisions and an extra paragraph right after the conversion);
+  K10 fails with the message "No LaTeX is selected." and the break still selected; K11 fails with the LaTeX error
+  "This symbol or command is not allowed here."; K13's first part returns null.
 
 ### Review case (Claude)
 
 | ID | Check | Req. |
 |----|-------|------|
 | A1 | `TrimSectionBreak` checks exactly the conditions of 3.2 and runs after `TrimEndOfCellMark`. `IsPlainText` adds only the main-text `Sections.Count > 1` check. The two doc comments name the section break. The DEVELOPMENT.md and USAGE texts match 3.3 | R1–R4 |
+| A2 | Every existing Word check of DEVELOPMENT.md "Story conversion checks" and the Core and Update tests pass unchanged in section 8 (selections that end in other characters, carets, equation replacement, other stories) | R4 |
 
 ### Manual case
 
@@ -261,4 +278,15 @@ powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -C
 
 ## 9. Open questions
 
--
+- **Opening the editor on a display equation's whole paragraph that ends in a section break.** With 3.2, the
+  opening check (`CheckEditorTarget`) trims the break too. A selection of the equation plus the break (the paragraph's
+  range, 0–7 in S20; for an ordinary paragraph a triple click or a click in the left margin gives the equation plus
+  the mark, WORD-BEHAVIOR.md "Selecting a whole equation") then becomes the equation's exact range, and the editor
+  opens on the equation. Today, by the code, it is refused with "Select text only." (`range.End` is past the
+  equation's end, so `SelectionRefusal` runs and the range holds an equation), as the same selection with an ordinary
+  paragraph mark still is. This follows R1 ("the same selection without the break") but contradicts R4 ("the
+  replacement of an existing equation ... behave as today"). Neither behaviour was probed.
+  Options: (A) accept it, as the end-of-cell mark already does in a table cell: state it in R4 as an exception, probe
+  it, and add a K case (`CheckEditorTarget` on 0–7 after converting `$$x^2$$`: null and the equation); (B) keep
+  today's refusal: the opening check does not trim the break (a change to 3.2); (C) make an ordinary paragraph mark
+  behave the same (out of scope for this issue).
