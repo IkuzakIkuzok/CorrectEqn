@@ -1,0 +1,159 @@
+Word 16.0.20625, bin bin-main
+== 1 I \sin^{-1}x
+   word:      <oMath><func><fName><sSup><e><r><rPr><sty p8:val="p" /></rPr><t>sin</t></r></e><sup><r><t>-1</t></r></sup></sSup></fName><e><r><t>x</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   (3576 ms)
+== 2 I \log_{-1}x
+   word:      <oMath><func><fName><sSub><e><r><rPr><sty p8:val="p" /></rPr><t>log</t></r></e><sub><r><t>-1</t></r></sub></sSub></fName><e><r><t>x</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   (2031 ms)
+== 3 I \lim_{x\to-1}f(x)
+   word:      <oMath><func><fName><sSub><e><r><rPr><sty p8:val="p" /></rPr><t>lim</t></r></e><sub><r><t>x<U+(not shown: display bug of this run)>-1</t></r></sub></sSub></fName><e><r><t>f(x)</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   (2624 ms)
+== 4 D \lim_{x\to-1}f(x)
+   word:      <oMath><func><fName><limLow><e><r><rPr><sty p8:val="p" /></rPr><t>lim</t></r></e><lim><r><t>x<U+(not shown: display bug of this run)>-1</t></r></lim></limLow></fName><e><r><t>f(x)</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   (2995 ms)
+== 5 I \lim_{x\to0^{-}}f
+   word:      <oMath><func><fName><sSub><e><r><rPr><sty p8:val="p" /></rPr><t>lim</t></r></e><sub><r><t>x<U+(not shown: display bug of this run)></t></r><sSup><e><r><t>0</t></r></e><sup><r><t>-</t></r></sup></sSup></sub></sSub></fName><e><r><t>f</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   (2044 ms)
+== 6 I \max_{x^{*}}f
+   word:      <oMath><func><fName><sSub><e><r><rPr><sty p8:val="p" /></rPr><t>max</t></r></e><sub><sSup><e><r><t>x</t></r></e><sup><r><t>*</t></r></sup></sSup></sub></sSub></fName><e><r><t>f</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+002A in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+002A in m:t).
+   (2020 ms)
+== 7 I \inf_{x'}f
+   word:      <oMath><func><fName><sSub><e><r><rPr><sty p8:val="p" /></rPr><t>inf</t></r></e><sub><r><t>x'</t></r></sub></sSub></fName><e><r><t>f</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+0027 in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+0027 in m:t).
+   (1977 ms)
+== 8 D \inf_{x'}f
+   word:      <oMath><func><fName><limLow><e><r><rPr><sty p8:val="p" /></rPr><t>inf</t></r></e><lim><r><t>x'</t></r></lim></limLow></fName><e><r><t>f</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+0027 in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+0027 in m:t).
+   (3045 ms)
+== 9 D \operatorname*{arg\,max}_{x\ge-1}f
+   word:      <oMath><func><fName><limLow><e><r><rPr><sty p8:val="p" /></rPr><t>arg<U+(not shown: display bug of this run)>max</t></r></e><lim><r><t>x<U+(not shown: display bug of this run)>-1</t></r></lim></limLow></fName><e><r><t>f</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   (2926 ms)
+== 10 I \sin^{-1}_{-2}x
+   word:      <oMath><func><fName><sSubSup><e><r><rPr><sty p8:val="p" /></rPr><t>sin</t></r></e><sub><r><t>-2</t></r></sub><sup><r><t>-1</t></r></sup></sSubSup></fName><e><r><t>x</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   (2068 ms)
+== 11 I \operatorname{a-b}x
+   word:      <oMath><func><fName><r><rPr><sty p6:val="p" /></rPr><t>a-b</t></r></fName><e><r><t>x</t></r></e></func></oMath>
+   simulated form equal: True
+   read: \operatorname{a-b}x
+   replace unedited: returned True, messages [], m:oMath equal True, text equal True
+   reopened: m:oMath equal (bare) True, read: \operatorname{a-b}x
+   (2968 ms)
+== 12 I \operatorname{a-b}^{-1}x
+   word:      <oMath><func><fName><sSup><e><r><rPr><sty p8:val="p" /></rPr><t>a-b</t></r></e><sup><r><t>-1</t></r></sup></sSup></fName><e><r><t>x</t></r></e></func></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (U+002D in m:t).
+   (2009 ms)
+== 13 I \sin^{\operatorname{a-b}}x
+   word:      <oMath><func><fName><sSup><e><r><rPr><sty p8:val="p" /></rPr><t>sin</t></r></e><sup><func><fName><r><rPr><sty p10:val="p" /></rPr><t>a-b</t></r></fName><e /></func></sup></sSup></fName><e><r><t>x</t></r></e></func></oMath>
+   simulated form equal: True
+   read: \sin^{\operatorname{a-b}}x
+   replace unedited: returned True, messages [], m:oMath equal True, text equal True
+   reopened: m:oMath equal (bare) True, read: \sin^{\operatorname{a-b}}x
+   (3164 ms)
+== 14 I \sin_{\text{e-mail}}x
+   word:      <oMath><func><fName><sSub><e><r><rPr><sty p8:val="p" /></rPr><t>sin</t></r></e><sub><r><rPr><nor /></rPr><t>e-mail</t></r></sub></sSub></fName><e><r><t>x</t></r></e></func></oMath>
+   simulated form equal: True
+   read: \sin_{\text{e-mail}}x
+   replace unedited: returned True, messages [], m:oMath equal True, text equal True
+   reopened: m:oMath equal (bare) True, read: \sin_{\text{e-mail}}x
+   (3189 ms)
+== 15 I \sin x-\cos x
+   word:      <oMath><func><fName><r><rPr><sty p6:val="p" /></rPr><t>sin</t></r></fName><e><r><t>x</t></r></e></func><r><t>-</t></r><func><fName><r><rPr><sty p6:val="p" /></rPr><t>cos</t></r></fName><e><r><t>x</t></r></e></func></oMath>
+   simulated form equal: True
+   read: \sin x-\cos x
+   replace unedited: returned True, messages [], m:oMath equal True, text equal True
+   reopened: m:oMath equal (bare) True, read: \sin x-\cos x
+   (3203 ms)
+== 16 I \underbrace{a+b}
+   word:      <oMath><groupChr><e><r><t>a+b</t></r></e></groupChr></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (m:groupChr).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (m:groupChr).
+   (2002 ms)
+== 17 I \underbrace{a+b}_{2}
+   word:      <oMath><limLow><e><groupChr><e><r><t>a+b</t></r></e></groupChr></e><lim><r><t>2</t></r></lim></limLow></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (m:groupChr).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (m:groupChr).
+   (1942 ms)
+== 18 D \underbrace{a+b}_{n}
+   word:      <oMath><limLow><e><groupChr><e><r><t>a+b</t></r></e></groupChr></e><lim><r><t>n</t></r></lim></limLow></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (m:groupChr).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (m:groupChr).
+   (2893 ms)
+== 19 I \overbrace{a+b}^{n}
+   word:      <oMath><limUpp><e><groupChr><groupChrPr><chr p6:val="<U+(not shown: display bug of this run)>" /><pos p6:val="top" /><vertJc p6:val="bot" /></groupChrPr><e><r><t>a+b</t></r></e></groupChr></e><lim><r><t>n</t></r></lim></limUpp></oMath>
+   simulated form equal: True
+   read: \overbrace{a+b}^{n}
+   replace unedited: returned True, messages [], m:oMath equal True, text equal True
+   reopened: m:oMath equal (bare) True, read: \overbrace{a+b}^{n}
+   (3169 ms)
+== 20 I \left(a\middle|b\right)
+   word:      <oMath><d><e><r><t>a</t></r></e><e><r><t>b</t></r></e></d></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (m:e).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (m:e).
+   (1873 ms)
+== 21 I \left\{x\,\middle|\,y\right\}
+   word:      <oMath><d><dPr><begChr p4:val="{" /><endChr p4:val="}" /></dPr><e><r><t>x<U+(not shown: display bug of this run)></t></r></e><e><r><t><U+(not shown: display bug of this run)>y</t></r></e></d></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (m:endChr).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (m:endChr).
+   (2063 ms)
+== 22 D \left(a\middle|b\middle|c\right)
+   word:      <oMath><d><e><r><t>a</t></r></e><e><r><t>b</t></r></e><e><r><t>c</t></r></e></d></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (m:e).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (m:e).
+   (2963 ms)
+== 23 I \left.a\middle|b\right.
+   word:      <oMath><d><dPr><begChr p4:val="" /><endChr p4:val="" /></dPr><e><r><t>a</t></r></e><e><r><t>b</t></r></e></d></oMath>
+   simulated form equal: True
+   read: REFUSED: This equation cannot be written as LaTeX (m:endChr).
+   reopened: m:oMath equal (bare) True, read: REFUSED: This equation cannot be written as LaTeX (m:endChr).
+   (1898 ms)
+== 24 I \left(a\middle/b\right)
+   word:      <oMath><d><dPr><sepChr p4:val="/" /></dPr><e><r><t>a</t></r></e><e><r><t>b</t></r></e></d></oMath>
+   simulated form equal: True
+   read: \left(a\middle/b\right)
+   replace unedited: returned True, messages [], m:oMath equal True, text equal True
+   reopened: m:oMath equal (bare) True, read: \left(a\middle/b\right)
+   (3044 ms)
+== 25 I \left[a\middle\|b\right]
+   word:      <oMath><d><dPr><begChr p4:val="[" /><sepChr p4:val="<U+(not shown: display bug of this run)>" /><endChr p4:val="]" /></dPr><e><r><t>a</t></r></e><e><r><t>b</t></r></e></d></oMath>
+   simulated form equal: True
+   read: \left[a\middle\lVert b\right]
+   replace unedited: returned True, messages [], m:oMath equal True, text equal True
+   reopened: m:oMath equal (bare) True, read: \left[a\middle\lVert b\right]
+   (3100 ms)
+word exited: True

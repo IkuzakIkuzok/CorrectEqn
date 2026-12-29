@@ -1,0 +1,29 @@
+I \sin^{-1}x | converter: \sin^{-1}x | word: REFUSED U+002D in m:t
+I \log_{-1}x | converter: \log_{-1}x | word: REFUSED U+002D in m:t
+I \lim_{x\to-1}f(x) | converter: \lim_{x\to-1}f(x) | word: REFUSED U+002D in m:t
+D \lim_{x\to-1}f(x) | converter: \lim_{x\to-1}f(x) | word: REFUSED U+002D in m:t
+I \lim_{x\to0^{-}}f | converter: \lim_{x\to0^{-}}f | word: REFUSED U+002D in m:t
+I \max_{x^{*}}f | converter: \max_{x^{*}}f | word: REFUSED U+002A in m:t
+I \inf_{x'}f | converter: \inf_{x'}f | word: REFUSED U+0027 in m:t
+D \inf_{x'}f | converter: \inf_{x'}f | word: REFUSED U+0027 in m:t
+D \operatorname*{arg\,max}_{x\ge-1}f | converter: \operatorname*{arg\,max}_{x\geq-1}f | word: REFUSED U+002D in m:t
+I \sin^{-1}_{-2}x | converter: \sin_{-2}^{-1}x | word: REFUSED U+002D in m:t
+I \operatorname{a-b}^{-1}x | converter: \operatorname{a-b}^{-1}x | word: REFUSED U+002D in m:t
+I \operatorname{a-b}x | converter: \operatorname{a-b}x | word: \operatorname{a-b}x
+I \sin^{\operatorname{a-b}}x | converter: \sin^{\operatorname{a-b}}x | word: \sin^{\operatorname{a-b}}x
+I \sin_{\text{e-mail}}x | converter: \sin_{\text{e-mail}}x | word: \sin_{\text{e-mail}}x
+I \sin x-\cos x | converter: \sin x-\cos x | word: \sin x-\cos x
+I \underbrace{a+b} | converter: \underbrace{a+b} | word: REFUSED m:groupChr | chr only: REFUSED m:groupChr
+I \underbrace{a+b}_{2} | converter: \underbrace{a+b}_{2} | word: REFUSED m:groupChr | chr only: REFUSED m:groupChr
+D \underbrace{a+b}_{n} | converter: \underbrace{a+b}_{n} | word: REFUSED m:groupChr | chr only: REFUSED m:groupChr
+I \overbrace{a+b}^{n} | converter: \overbrace{a+b}^{n} | word: \overbrace{a+b}^{n} | chr only: REFUSED m:groupChr
+I \overbrace{a+b} | converter: \overbrace{a+b} | word: \overbrace{a+b} | chr only: REFUSED m:groupChr
+I a\xrightarrow{f}b | converter: a\xrightarrow{f}b | word: a\xrightarrow{f}b | chr only: REFUSED m:groupChr
+I \left(a\middle|b\right) | converter: \left(a\middle|b\right) | word: REFUSED m:e
+I \left\{x\,\middle|\,y\right\} | converter: \left\{x\,\middle|\,y\right\} | word: REFUSED m:endChr
+D \left(a\middle|b\middle|c\right) | converter: \left(a\middle|b\middle|c\right) | word: REFUSED m:e
+I \left.a\middle|b\right. | converter: \left.a\middle|b\right. | word: REFUSED m:endChr
+I \left(a\middle/b\right) | converter: \left(a\middle/b\right) | word: \left(a\middle/b\right)
+I \left[a\middle\|b\right] | converter: \left[a\middle\lVert b\right] | word: \left[a\middle\lVert b\right]
+I \left(a\right) | converter: \left(a\right) | word: \left(a\right)
+I \left|a\right| | converter: \left|a\right| | word: \left|a\right|

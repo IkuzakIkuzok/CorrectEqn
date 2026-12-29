@@ -1,0 +1,29 @@
+I \sin^{-1}x | converter: \sin^{-1}x | word: \sin^{-1}x
+I \log_{-1}x | converter: \log_{-1}x | word: \log_{-1}x
+I \lim_{x\to-1}f(x) | converter: \lim_{x\to-1}f(x) | word: \lim_{x\to-1}f(x)
+D \lim_{x\to-1}f(x) | converter: \lim_{x\to-1}f(x) | word: \lim_{x\to-1}f(x)
+I \lim_{x\to0^{-}}f | converter: \lim_{x\to0^{-}}f | word: \lim_{x\to0^{-}}f
+I \max_{x^{*}}f | converter: \max_{x^{*}}f | word: \max_{x^{*}}f
+I \inf_{x'}f | converter: \inf_{x'}f | word: \inf_{x'}f
+D \inf_{x'}f | converter: \inf_{x'}f | word: \inf_{x'}f
+D \operatorname*{arg\,max}_{x\ge-1}f | converter: \operatorname*{arg\,max}_{x\geq-1}f | word: \operatorname*{arg\,max}_{x\geq-1}f
+I \sin^{-1}_{-2}x | converter: \sin_{-2}^{-1}x | word: \sin_{-2}^{-1}x
+I \operatorname{a-b}^{-1}x | converter: \operatorname{a-b}^{-1}x | word: \operatorname{a-b}^{-1}x
+I \operatorname{a-b}x | converter: \operatorname{a-b}x | word: \operatorname{a-b}x
+I \sin^{\operatorname{a-b}}x | converter: \sin^{\operatorname{a-b}}x | word: \sin^{\operatorname{a-b}}x
+I \sin_{\text{e-mail}}x | converter: \sin_{\text{e-mail}}x | word: \sin_{\text{e-mail}}x
+I \sin x-\cos x | converter: \sin x-\cos x | word: \sin x-\cos x
+I \underbrace{a+b} | converter: \underbrace{a+b} | word: \underbrace{a+b} | chr only: \underbrace{a+b}
+I \underbrace{a+b}_{2} | converter: \underbrace{a+b}_{2} | word: \underbrace{a+b}_{2} | chr only: \underbrace{a+b}_{2}
+D \underbrace{a+b}_{n} | converter: \underbrace{a+b}_{n} | word: \underbrace{a+b}_{n} | chr only: \underbrace{a+b}_{n}
+I \overbrace{a+b}^{n} | converter: \overbrace{a+b}^{n} | word: \overbrace{a+b}^{n} | chr only: REFUSED m:chr
+I \overbrace{a+b} | converter: \overbrace{a+b} | word: \overbrace{a+b} | chr only: REFUSED m:chr
+I a\xrightarrow{f}b | converter: a\xrightarrow{f}b | word: a\xrightarrow{f}b | chr only: REFUSED m:vertJc
+I \left(a\middle|b\right) | converter: \left(a\middle|b\right) | word: \left(a\middle|b\right)
+I \left\{x\,\middle|\,y\right\} | converter: \left\{x\,\middle|\,y\right\} | word: \left\{x\,\middle|\,y\right\}
+D \left(a\middle|b\middle|c\right) | converter: \left(a\middle|b\middle|c\right) | word: \left(a\middle|b\middle|c\right)
+I \left.a\middle|b\right. | converter: \left.a\middle|b\right. | word: \left.a\middle|b\right.
+I \left(a\middle/b\right) | converter: \left(a\middle/b\right) | word: \left(a\middle/b\right)
+I \left[a\middle\|b\right] | converter: \left[a\middle\lVert b\right] | word: \left[a\middle\lVert b\right]
+I \left(a\right) | converter: \left(a\right) | word: \left(a\right)
+I \left|a\right| | converter: \left|a\right| | word: \left|a\right|
