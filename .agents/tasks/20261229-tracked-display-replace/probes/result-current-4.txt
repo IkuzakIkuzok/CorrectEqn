@@ -1,0 +1,103 @@
+Word 16.0.20625
+19:25:27 start C1 editor \[\] in footnote, tracked, type, accept
+== C1 editor \[\] in footnote, tracked, type, accept
+   EXCEPTION このオブジェクトにプロパティ 'Text' が見つかりません。プロパティが存在し、設定可能であることを確認してください。 @ 100
+   (1054 ms)
+19:25:28 start C2 paste \ref over \[y\] in footnote, tracked, type, accept
+== C2 paste \ref over \[y\] in footnote, tracked, type, accept
+   EXCEPTION このオブジェクトにプロパティ 'Text' が見つかりません。プロパティが存在し、設定可能であることを確認してください。 @ 100
+   (2269 ms)
+19:25:31 start C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+== C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+   EXCEPTION このオブジェクトにプロパティ 'Text' が見つかりません。プロパティが存在し、設定可能であることを確認してください。 @ 100
+   (2394 ms)
+19:25:33 start C4 editor \[\] in cell, tracked, type, accept
+== C4 editor \[\] in cell, tracked, type, accept
+   -- before
+     tracking=True paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D44E}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D44E}]
+     cell 1,1 5-9 [{U+1D44E}<P><P>{U+0007}]
+   editor replace returned False, msg: [CorrectEqn: An unexpected error occurred during conversion. / 範囲を編集することができません。]
+   -- after replacement
+     tracking=True paras=5 maths=1 sel=5-7 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D44E}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D44E}]
+     cell 1,1 5-9 [{U+1D44E}<P><P>{U+0007}]
+   -- after typing Z at the selection
+     tracking=True paras=5 maths=1 sel=9-9 story=1
+     p1 0-5 [body<P>]
+     p2 5-10 [{U+1D44E}{U+1D44D}<P>]
+     p3 10-11 [<P>{U+0007}]
+     p4 11-12 [<P>{U+0007}]
+     p5 12-13 [<P>]
+     math 5-9 type=0 [{U+1D44E}{U+1D44D}]
+     revision type=2 5-7 [{U+1D44E}]
+     revision type=1 7-9 [{U+1D44D}]
+     cell 1,1 5-11 [{U+1D44E}{U+1D44D}<P><P>{U+0007}]
+   backspace restores: False
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=5 maths=0 sel=5-5 story=1
+     p1 0-5 [body<P>]
+     p2 5-6 [<P>]
+     p3 6-7 [<P>{U+0007}]
+     p4 7-8 [<P>{U+0007}]
+     p5 8-9 [<P>]
+     cell 1,1 5-7 [<P><P>{U+0007}]
+   (9162 ms)
+19:25:42 start C5 paste \TeX over \[y\] in cell, tracked, type, accept
+== C5 paste \TeX over \[y\] in cell, tracked, type, accept
+   -- before
+     tracking=True paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D466}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D466}]
+     cell 1,1 5-9 [{U+1D466}<P><P>{U+0007}]
+   paste returned True, msg: []
+   -- after replacement
+     tracking=True paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-14 [{U+1D447}{U+1D438}{U+1D44B}{U+1D466}<P>]
+     p3 14-15 [<P>{U+0007}]
+     p4 15-16 [<P>{U+0007}]
+     p5 16-17 [<P>]
+     math 5-13 type=0 [{U+1D447}{U+1D438}{U+1D44B}{U+1D466}]
+     revision type=1 5-11 [{U+1D447}{U+1D438}{U+1D44B}]
+     revision type=3 5-7 [{U+1D447}]
+     revision type=2 11-13 [{U+1D466}]
+     cell 1,1 5-15 [{U+1D447}{U+1D438}{U+1D44B}{U+1D466}<P><P>{U+0007}]
+   -- after typing Z at the selection
+     tracking=True paras=5 maths=1 sel=10-10 story=1
+     p1 0-5 [body<P>]
+     p2 5-16 [{U+1D447}{U+D835}{U+1D44D}{U+DC38}{U+1D44B}{U+1D466}<P>]
+     p3 16-17 [<P>{U+0007}]
+     p4 17-18 [<P>{U+0007}]
+     p5 18-19 [<P>]
+     math 5-15 type=0 [{U+1D447}{U+D835}{U+1D44D}{U+DC38}{U+1D44B}{U+1D466}]
+     revision type=1 5-13 [{U+1D447}{U+D835}{U+1D44D}{U+DC38}{U+1D44B}]
+     revision type=3 5-7 [{U+1D447}]
+     revision type=2 13-15 [{U+1D466}]
+     cell 1,1 5-17 [{U+1D447}{U+D835}{U+1D44D}{U+DC38}{U+1D44B}{U+1D466}<P><P>{U+0007}]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-12 [{U+1D447}{U+1D438}{U+1D44B}<P>]
+     p3 12-13 [<P>{U+0007}]
+     p4 13-14 [<P>{U+0007}]
+     p5 14-15 [<P>]
+     math 5-11 type=0 [{U+1D447}{U+1D438}{U+1D44B}]
+     cell 1,1 5-13 [{U+1D447}{U+1D438}{U+1D44B}<P><P>{U+0007}]
+   (6359 ms)
+word exited: True

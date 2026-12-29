@@ -1,0 +1,95 @@
+== E1 convert \[a\] before deleted $b$, tracked, type, accept
+    convert: msg: []
+    backspace restores: True
+   [after replacement] sel=3-3 maths=2 revs=2 :: 0-3 {U+1D44E}<P> | 3-4 <P> | 4-10 \[a\]<P> | 10-18 {U+1D44F} here<P>
+   [after typing Z at the selection] sel=4-4 maths=2 revs=2 :: 0-3 {U+1D44E}<P> | 3-5 Z<P> | 5-11 \[a\]<P> | 11-19 {U+1D44F} here<P>
+   [after AcceptAll and Fields.Update] sel=3-3 maths=1 revs=0 :: 0-3 {U+1D44E}<P> | 3-4 <P> | 4-10  here<P>
+== E2 convert \[a\] before deleted $b$, off, type, accept
+    convert: msg: []
+    backspace restores: True
+   [after replacement] sel=3-3 maths=2 revs=1 :: 0-3 {U+1D44E}<P> | 3-4 <P> | 4-12 {U+1D44F} here<P>
+   [after typing Z at the selection] sel=4-4 maths=2 revs=1 :: 0-3 {U+1D44E}<P> | 3-5 Z<P> | 5-13 {U+1D44F} here<P>
+   [after AcceptAll and Fields.Update] sel=3-3 maths=1 revs=0 :: 0-3 {U+1D44E}<P> | 3-4 <P> | 4-10  here<P>
+== E3 paste \ref over $y$ alone, tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=73-73 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-77 {U+1D466}<P> | 77-81 end<P>
+   [after typing Z at the selection] sel=74-74 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-75 1Z<P> | 75-78 {U+1D466}<P> | 78-82 end<P>
+   [after AcceptAll and Fields.Update] sel=73-73 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-78 end<P>
+== E4 editor $c$ over $y$ alone, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=2-2 maths=2 revs=2 :: 0-3 {U+1D450}<P> | 3-6 {U+1D466}<P> | 6-10 end<P>
+   [after typing Z at the selection] sel=3-3 maths=2 revs=2 :: 0-4 {U+1D450}Z<P> | 4-7 {U+1D466}<P> | 7-11 end<P>
+   [after AcceptAll and Fields.Update] sel=2-2 maths=1 revs=0 :: 0-3 {U+1D450}<P> | 3-7 end<P>
+== E5 paste \ref over $y$ alone, off, type
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=73-73 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-74 1<P> | 74-78 end<P>
+   [after typing Z at the selection] sel=74-74 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-75 1Z<P> | 75-79 end<P>
+== E6 editor $c$ over $y$ alone, off, type
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=2-2 maths=1 revs=0 :: 0-3 {U+1D450}<P> | 3-7 end<P>
+   [after typing Z at the selection] sel=3-3 maths=1 revs=0 :: 0-4 {U+1D450}Z<P> | 4-8 end<P>
+== E7 paste \ref over $y$ alone in cell, tracked, type, accept
+    paste returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=78-78 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-41 body<P> | 41-81 1{U+1D466}<P>{U+0007} | 81-82 <P>{U+0007} | 82-83 <P>
+   [after typing Z at the selection] sel=79-79 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-41 body<P> | 41-82 1Z{U+1D466}<P>{U+0007} | 82-83 <P>{U+0007} | 83-84 <P>
+   [after AcceptAll and Fields.Update] sel=78-78 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-41 body<P> | 41-79 1<P>{U+0007} | 79-80 <P>{U+0007} | 80-81 <P>
+== E8 editor $c$ over $y$ alone in cell, tracked, type, accept
+    editor replace returned True, msg: []
+    backspace restores: True
+   [after replacement] sel=9-9 maths=1 revs=2 :: 0-5 body<P> | 5-10 {U+1D450}{U+1D466}<P>{U+0007} | 10-11 <P>{U+0007} | 11-12 <P>
+   [after typing Z at the selection] sel=10-10 maths=1 revs=3 :: 0-5 body<P> | 5-11 {U+1D450}{U+1D466}Z<P>{U+0007} | 11-12 <P>{U+0007} | 12-13 <P>
+   [after AcceptAll and Fields.Update] sel=7-7 maths=1 revs=0 :: 0-5 body<P> | 5-8 {U+1D450}<P>{U+0007} | 8-9 <P>{U+0007} | 9-10 <P>
+== F1 editor \[\] in cell, tracked, reject
+    editor replace returned True, msg: []
+    reject restores: True
+   [after replacement] sel=11-11 maths=2 revs=2 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-11 {U+1D44E}<P> | 11-12 <P>{U+0007} | 12-13 <P>{U+0007} | 13-14 <P>
+   [after RejectAll and Fields.Update] sel=8-8 maths=1 revs=0 :: 0-5 body<P> | 5-8 {U+1D44E}<P> | 8-9 <P>{U+0007} | 9-10 <P>{U+0007} | 10-11 <P>
+== F2 editor \[\] in cell, tracked, undo
+    editor replace returned True, msg: []
+    undo once restores: True
+   [after replacement] sel=11-11 maths=2 revs=2 :: 0-5 body<P> | 5-8 {U+1D450}<P> | 8-11 {U+1D44E}<P> | 11-12 <P>{U+0007} | 12-13 <P>{U+0007} | 13-14 <P>
+== F3 paste \TeX over \[y\] in cell, tracked, reject
+    paste returned True, msg: []
+    reject restores: True
+   [after replacement] sel=8-8 maths=1 revs=4 :: 0-5 body<P> | 5-9 TEX<P> | 9-12 {U+1D466}<P> | 12-13 <P>{U+0007} | 13-14 <P>{U+0007} | 14-15 <P>
+   [after RejectAll and Fields.Update] sel=5-5 maths=1 revs=0 :: 0-5 body<P> | 5-8 {U+1D466}<P> | 8-9 <P>{U+0007} | 9-10 <P>{U+0007} | 10-11 <P>
+== F4 paste \TeX over \[y\] in cell, tracked, undo
+    paste returned True, msg: []
+    undo once restores: True
+   [after replacement] sel=8-8 maths=1 revs=4 :: 0-5 body<P> | 5-9 TEX<P> | 9-12 {U+1D466}<P> | 12-13 <P>{U+0007} | 13-14 <P>{U+0007} | 14-15 <P>
+== F5 paste \ref over \[y\] in cell, tracked, reject
+    paste returned True, msg: []
+    reject restores: True
+   [after replacement] sel=78-78 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-41 body<P> | 41-79 1<P> | 79-82 {U+1D466}<P> | 82-83 <P>{U+0007} | 83-84 <P>{U+0007} | 84-85 <P>
+   [after RejectAll and Fields.Update] sel=41-41 maths=2 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-41 body<P> | 41-44 {U+1D466}<P> | 44-45 <P>{U+0007} | 45-46 <P>{U+0007} | 46-47 <P>
+== F6 paste \ref over \[y\] in cell, tracked, undo
+    paste returned True, msg: []
+    undo once restores: True
+   [after replacement] sel=78-78 maths=2 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-41 body<P> | 41-79 1<P> | 79-82 {U+1D466}<P> | 82-83 <P>{U+0007} | 83-84 <P>{U+0007} | 84-85 <P>
+== F7 editor \[\] in footnote, tracked, reject
+    note text [first<P>\[a\]] at 2-13
+    editor replace returned True, msg: []
+    reject restores: True
+   [after replacement] sel=11-11 maths=0 revs=3 :: 0-6 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-11 {U+1D450}<P> | 11-12 <P> | 12-15 {U+1D44E}<P>
+   [after RejectAll and Fields.Update] sel=8-8 maths=0 revs=0 :: 0-6 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-11 {U+1D44E}<P>
+== F8 editor \[\] in footnote, tracked, undo
+    note text [first<P>\[a\]] at 2-13
+    editor replace returned True, msg: []
+    undo once restores: True
+   [after replacement] sel=11-11 maths=0 revs=3 :: 0-6 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-11 {U+1D450}<P> | 11-12 <P> | 12-15 {U+1D44E}<P>
+== F9 paste \ref over \[y\] in footnote, tracked, reject
+    note text [first<P>\[y\]] at 2-13
+    paste returned True, msg: []
+    reject restores: True
+   [after replacement] sel=45-45 maths=1 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-42 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-48 1{U+1D466}<P>
+   [after RejectAll and Fields.Update] sel=8-8 maths=1 revs=0 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-42 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-11 {U+1D466}<P>
+== F10 paste \ref over \[y\] in footnote, tracked, undo
+    note text [first<P>\[y\]] at 2-13
+    paste returned True, msg: []
+    undo once restores: True
+   [after replacement] sel=45-45 maths=1 revs=3 :: 0-36 <P>{U+1D44E}#(1)<P><P> | 36-42 bod{U+0002}y<P> | 0-8 {U+0002} first<P> | 8-48 1{U+1D466}<P>

@@ -1,0 +1,71 @@
+Word 16.0.20625
+19:22:56 start A15 editor numbered, tracked, held, reopen editor
+== A15 editor numbered, tracked, held, reopen editor
+   -- before
+     tracking=True paras=2 maths=1 sel=36-36
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-40 [end<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=3 maths=2 sel=72-72
+     p1 0-36 [<P>{U+1D450}#(1)<P><P>]
+     p2 36-72 [<P>{U+1D44E}#(1)<P><P>]
+     p3 72-76 [end<P>]
+     math 0-35 type=0 [<P>{U+1D450}#(1)<P>]
+     math 36-71 type=0 [<P>{U+1D44E}#(1)<P>]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=12 code 42-66 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     revision type=1 0-36 [<P>{U+1D450}#(1)<P><P>]
+     revision type=2 36-72 [<P>{U+1D44E}#(1)<P><P>]
+   held: range 0-35 text [\begin{equation}  c  \end{equation}]
+     math 1 0-35: same range True, same math True
+     math 2 36-71: same range False, same math False
+   editor reading: refusal [Equations with tracked changes cannot be edited in the editor.] text [] restored False
+   (9983 ms)
+19:23:06 start A16 editor numbered, tracked, accept, held
+== A16 editor numbered, tracked, accept, held
+   -- before
+     tracking=True paras=2 maths=1 sel=36-36
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-40 [end<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=3 maths=2 sel=72-72
+     p1 0-36 [<P>{U+1D450}#(1)<P><P>]
+     p2 36-72 [<P>{U+1D44E}#(1)<P><P>]
+     p3 72-76 [end<P>]
+     math 0-35 type=0 [<P>{U+1D450}#(1)<P>]
+     math 36-71 type=0 [<P>{U+1D44E}#(1)<P>]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=12 code 42-66 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     revision type=1 0-36 [<P>{U+1D450}#(1)<P><P>]
+     revision type=2 36-72 [<P>{U+1D44E}#(1)<P><P>]
+   held: range 0-35 text [\begin{equation}  c  \end{equation}]
+     math 1 0-35: same range True, same math True
+     math 2 36-71: same range False, same math False
+   accepted
+   held: range 0-35 text [\begin{equation}  c  \end{equation}]
+     math 1 0-35: same range True, same math False
+   (6335 ms)
+19:23:12 start A17 editor inline, tracked, held, reopen editor
+== A17 editor inline, tracked, held, reopen editor
+   -- before
+     tracking=True paras=1 maths=1 sel=9-9
+     p1 0-15 [see {U+1D44E}+{U+1D44F} here<P>]
+     math 4-9 type=1 [{U+1D44E}+{U+1D44F}]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=14-14
+     p1 0-20 [see {U+1D450}+{U+1D451}{U+1D44E}+{U+1D44F} here<P>]
+     math 4-14 type=1 [{U+1D450}+{U+1D451}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-9 [{U+1D450}+{U+1D451}]
+     revision type=2 9-14 [{U+1D44E}+{U+1D44F}]
+   held: range 4-14 text [$c  +d$]
+     math 1 4-14: same range True, same math True
+   editor reading: refusal [Equations with tracked changes cannot be edited in the editor.] text [] restored False
+   (5288 ms)
+word exited: True

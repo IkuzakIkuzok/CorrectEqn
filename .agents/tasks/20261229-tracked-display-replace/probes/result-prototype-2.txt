@@ -1,0 +1,103 @@
+Word 16.0.20625
+19:19:36 start A14 editor numbered, tracked, reopen, type
+== A14 editor numbered, tracked, reopen, type
+   -- before
+     tracking=True paras=2 maths=1 sel=36-36
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-40 [end<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=3 maths=2 sel=72-72
+     p1 0-36 [<P>{U+1D450}#(1)<P><P>]
+     p2 36-72 [<P>{U+1D44E}#(1)<P><P>]
+     p3 72-76 [end<P>]
+     math 0-35 type=0 [<P>{U+1D450}#(1)<P>]
+     math 36-71 type=0 [<P>{U+1D44E}#(1)<P>]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=12 code 42-66 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     revision type=1 0-36 [<P>{U+1D450}#(1)<P><P>]
+     revision type=2 36-72 [<P>{U+1D44E}#(1)<P><P>]
+   -- after saving and reopening
+     tracking=True paras=3 maths=2 sel=0-0
+     p1 0-36 [<P>{U+1D450}#(1)<P><P>]
+     p2 36-72 [<P>{U+1D44E}#(1)<P><P>]
+     p3 72-76 [end<P>]
+     math 0-35 type=0 [<P>{U+1D450}#(1)<P>]
+     math 36-71 type=0 [<P>{U+1D44E}#(1)<P>]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=12 code 42-66 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     revision type=1 0-36 [<P>{U+1D450}#(1)<P><P>]
+     revision type=2 36-72 [<P>{U+1D44E}#(1)<P><P>]
+   -- after typing Z at the selection
+     tracking=True paras=3 maths=2 sel=73-73
+     p1 0-36 [<P>{U+1D450}#(1)<P><P>]
+     p2 36-72 [<P>{U+1D44E}#(1)<P><P>]
+     p3 72-77 [Zend<P>]
+     math 0-35 type=0 [<P>{U+1D450}#(1)<P>]
+     math 36-71 type=0 [<P>{U+1D44E}#(1)<P>]
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=12 code 42-66 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     revision type=1 0-36 [<P>{U+1D450}#(1)<P><P>]
+     revision type=2 36-72 [<P>{U+1D44E}#(1)<P><P>]
+     revision type=1 72-73 [Z]
+   backspace restores: True
+   (10705 ms)
+19:19:47 start B13 paste \ref over \[y\], tracked, reopen, type
+== B13 paste \ref over \[y\], tracked, reopen, type
+   -- before
+     tracking=True paras=3 maths=2 sel=39-39
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-39 [{U+1D466}<P>]
+     p3 39-43 [end<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 36-38 type=0 [{U+1D466}]
+     bookmark CEq_eq_ca 5-33
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+   paste returned True, msg: []
+   -- after replacement
+     tracking=True paras=4 maths=2 sel=73-73
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-74 [1<P>]
+     p3 74-77 [{U+1D466}<P>]
+     p4 77-81 [end<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 74-76 type=0 [{U+1D466}]
+     bookmark CEq_eq_ca 5-33
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=3 code 37-70 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] resultMaths=0
+     revision type=1 36-74 [1<P>]
+     revision type=3 71-72 [1]
+     revision type=2 74-77 [{U+1D466}<P>]
+   -- after saving and reopening
+     tracking=True paras=4 maths=2 sel=0-0
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-74 [1<P>]
+     p3 74-77 [{U+1D466}<P>]
+     p4 77-81 [end<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 74-76 type=0 [{U+1D466}]
+     bookmark CEq_eq_ca 5-33
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=3 code 37-70 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] resultMaths=0
+     revision type=1 36-74 [1<P>]
+     revision type=3 71-72 [1]
+     revision type=2 74-77 [{U+1D466}<P>]
+   -- after typing Z at the selection
+     tracking=True paras=4 maths=2 sel=74-74
+     p1 0-36 [<P>{U+1D44E}#(1)<P><P>]
+     p2 36-75 [1Z<P>]
+     p3 75-78 [{U+1D466}<P>]
+     p4 78-82 [end<P>]
+     math 0-35 type=0 [<P>{U+1D44E}#(1)<P>]
+     math 75-77 type=0 [{U+1D466}]
+     bookmark CEq_eq_ca 5-33
+     field type=12 code 6-30 [ SEQ Equation \* ARABIC ]=[1] resultMaths=1
+     field type=3 code 37-70 [ REF CEq_eq_ca \h \* CHARFORMAT ]=[1] resultMaths=0
+     revision type=1 36-75 [1Z<P>]
+     revision type=3 71-72 [1]
+     revision type=2 75-78 [{U+1D466}<P>]
+   backspace restores: True
+   (9144 ms)
+word exited: True

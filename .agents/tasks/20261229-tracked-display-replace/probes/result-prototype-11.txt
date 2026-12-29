@@ -1,0 +1,39 @@
+Word 16.0.20625
+21:09:11 start C12 editor \[\] in footnote, off, type, accept
+== C12 editor \[\] in footnote, off, type, accept
+   note text [first<P>\[a\]] at 2-13
+   -- before
+     tracking=False paras=1 maths=0 sel=11-11 story=2
+     p1 0-6 [bod{U+0002}y<P>]
+     footnote:
+     p1 0-8 [{U+0002} first<P>]
+     p2 8-11 [{U+1D44E}<P>]
+     math 8-10 type=0 [{U+1D44E}]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=False paras=1 maths=0 sel=11-11 story=2
+     p1 0-6 [bod{U+0002}y<P>]
+     footnote:
+     p1 0-8 [{U+0002} first<P>]
+     p2 8-11 [{U+1D450}<P>]
+     p3 11-12 [<P>]
+     math 8-10 type=0 [{U+1D450}]
+   -- after typing Z at the selection
+     tracking=False paras=1 maths=0 sel=12-12 story=2
+     p1 0-6 [bod{U+0002}y<P>]
+     footnote:
+     p1 0-8 [{U+0002} first<P>]
+     p2 8-11 [{U+1D450}<P>]
+     p3 11-13 [Z<P>]
+     math 8-10 type=0 [{U+1D450}]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=1 maths=0 sel=11-11 story=2
+     p1 0-6 [bod{U+0002}y<P>]
+     footnote:
+     p1 0-8 [{U+0002} first<P>]
+     p2 8-11 [{U+1D450}<P>]
+     p3 11-12 [<P>]
+     math 8-10 type=0 [{U+1D450}]
+   (9943 ms)
+word exited: True

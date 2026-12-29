@@ -1,0 +1,46 @@
+Word 16.0.20625
+19:27:59 start C1 editor \[\] in footnote, tracked, type, accept
+== C1 editor \[\] in footnote, tracked, type, accept
+   EXCEPTION Not found: \[a\] @ 91
+   (1160 ms)
+19:28:00 start C2 paste \ref over \[y\] in footnote, tracked, type, accept
+== C2 paste \ref over \[y\] in footnote, tracked, type, accept
+   EXCEPTION Not found: \[y\] @ 91
+   (2919 ms)
+19:28:03 start C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+== C3 paste \ref over \[y\] in footnote before text, tracked, type, accept
+   EXCEPTION Setup conversion of \[y\] : msg: [CorrectEqn: Select the whole paragraph to convert a display equation. / \[?here?y\]] @ 93
+   (3221 ms)
+19:28:06 start C6 editor \[\] in cell, off, type
+== C6 editor \[\] in cell, off, type
+   -- before
+     tracking=False paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D44E}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D44E}]
+     cell 1,1 5-9 [{U+1D44E}<P><P>{U+0007}]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=False paras=5 maths=1 sel=8-8 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D450}<P>]
+     p3 8-9 [<P>{U+0007}]
+     p4 9-10 [<P>{U+0007}]
+     p5 10-11 [<P>]
+     math 5-7 type=0 [{U+1D450}]
+     cell 1,1 5-9 [{U+1D450}<P><P>{U+0007}]
+   -- after typing Z at the selection
+     tracking=False paras=5 maths=1 sel=9-9 story=1
+     p1 0-5 [body<P>]
+     p2 5-8 [{U+1D450}<P>]
+     p3 8-10 [Z<P>{U+0007}]
+     p4 10-11 [<P>{U+0007}]
+     p5 11-12 [<P>]
+     math 5-7 type=0 [{U+1D450}]
+     cell 1,1 5-10 [{U+1D450}<P>Z<P>{U+0007}]
+   backspace restores: True
+   (7411 ms)
+word exited: True

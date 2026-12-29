@@ -1,0 +1,101 @@
+diff --git a/CorrectEqn/Conversion/InsertionState.cs b/CorrectEqn/Conversion/InsertionState.cs
+index 93f9cda..8f24eb9 100644
+--- a/CorrectEqn/Conversion/InsertionState.cs
++++ b/CorrectEqn/Conversion/InsertionState.cs
+@@ -225,11 +225,14 @@ internal sealed class InsertionState
+         // Word reports both ends of an equation at a caret, but only the end absorbs new text.
+         // Reading WordOpenXML inside the custom record would split the undo step.
+         var afterMath = this.start == this.end && range.OMaths.Cast<Word.OMath>().Any(math => math.Range.End == this.start);
+-        var source = afterMath ? range.Paragraphs[1].Range.WordOpenXML : null;
++        // PROTOTYPE 20261229-tracked-display-replace: with Track Changes on, a cleared equation stays as a deletion.
++        var trackedMath = this.start != this.end && this.Document.TrackRevisions
++            && range.OMaths.Cast<Word.OMath>().Any(math => math.Type == Word.WdOMathType.wdOMathDisplay);
++        var source = afterMath || trackedMath ? range.Paragraphs[1].Range.WordOpenXML : null;
+         application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
+         this.recordOpen = true;
+         this.insertionAttempted = true;
+-        if (!afterMath)
++        if (!afterMath && !trackedMath)
+         {
+             PrepareReplacement(range);
+             ClearReplacedMath(range);
+@@ -291,7 +294,10 @@ internal sealed class InsertionState
+     {
+         var maths = this.inserted.OMaths;
+         DebugLog.Write(() => $"InsertedEquation: OMath count {maths.Count}");
+-        return maths.Count == 0 ? null : maths[maths.Count];
++        // PROTOTYPE 20261229-tracked-display-replace: a replaced equation stays as a tracked deletion in the range.
++        for (var i = maths.Count; i >= 1; i--)
++            if (TrackedText.FinalPieces(maths[i].Range).Any()) return maths[i];
++        return null;
+     }
+ 
+     // Leaves the caret where writing continues (spec 20261211-caret-after-conversion).
+@@ -365,8 +371,10 @@ internal sealed class InsertionState
+     private IEnumerable<Word.Range> NextPieces(Word.Paragraph paragraph)
+     {
+         var start = paragraph.Range.End;
+-        var length = StoryLength();
+-        for (long size = 64; ; size *= 2)
++        // PROTOTYPE 20261229-tracked-display-replace: a range reaching the end-of-cell mark misses revisions.
++        var cell = ConversionTarget.CellAt(paragraph.Range, paragraph.Range.Start);
++        var length = cell is null ? StoryLength() : cell.End - 1;
++        for (long size = 64; start < length; size *= 2)
+         {
+             var end = (int)Math.Min(start + size, length);
+             foreach (var piece in TrackedText.FinalPieces(StoryRange(start, end)))
+@@ -374,8 +382,9 @@ internal sealed class InsertionState
+                 yield return piece;
+                 yield break;
+             }
+-            if (end == length) yield break;
++            if (end == length) break;
+         }
++        if (cell is not null) yield return StoryRange(length, length);
+     }
+ 
+     private void SelectNextParagraph(Word.Paragraph paragraph)
+@@ -391,6 +400,9 @@ internal sealed class InsertionState
+         if (cell is not null) return paragraph.Range.End < cell.End;
+         var next = NextPieces(paragraph).FirstOrDefault();
+         if (next is null || ConversionTarget.CellAt(next, next.Start) is not null) return false;
++        // PROTOTYPE 20261229-tracked-display-replace: a left-out equation ending where the next paragraph's text
++        // starts, such as a deleted equation before a note's final mark, would take typed text.
++        if (StoryRange(next.Start, next.Start).OMaths.Cast<Word.OMath>().Any(math => math.Range.End == next.Start)) return false;
+         return this.hasNextParagraphInNote ?? true;
+     }
+ 
+diff --git a/docs/WORD-BEHAVIOR.md b/docs/WORD-BEHAVIOR.md
+index 2bb31a2..e76154d 100644
+--- a/docs/WORD-BEHAVIOR.md
++++ b/docs/WORD-BEHAVIOR.md
+@@ -889,3 +889,29 @@ Changes was then turned on, and off again before `Revisions.AcceptAll` / `Reject
+ | Main: pasting `\ref{eq:a}` over the labelled numbered equation `\begin{equation}y\label{eq:b}\end{equation}`, Track Changes on (T19) | The field `1` stands before the deleted equation, followed by one more character outside ASCII in the inserted text (`1` + that character); after Accept All `Document.OMaths.Count` is 2, not 1, with that character still after the field | Not part of issue #58; not examined further | 2026-12-29, 20261229-tracked-label-replace |
+ | Main: removing a referenced label with Track Changes on (T10, T17), or replacing with Track Changes off (T11, T12, T21) | Refused with "Cannot replace: the label eq:a is referenced in the document." and unchanged; with Track Changes off the bookmark is created again on the new number and the reference shows `1`, one undo restores | — | 2026-12-29, 20261229-tracked-label-replace |
+ | Prototype: refusing, with Track Changes on, a replacement whose new equation keeps a label of the old one (the first kept label in the old equation's order is named) | Every case of the first two rows is refused with "Cannot replace while changes are being tracked: the replacement keeps the label eq:a." (`eq:t` for the tag); the call returns false and the document, its bookmarks, fields, revisions and Track Changes are unchanged. One undo then undoes the reference's conversion made before, so the refusal adds no undo step. Two labels kept in swapped order name `eq:a`; `eq:a` dropped (unreferenced) and `eq:b` kept name `eq:b`; `eq:a` dropped while referenced gives the existing referenced-label message. Every other row's case gives main's result | Fixes issue #58 by refusing | 2026-12-29, 20261229-tracked-label-replace |
++
++## Replacing a display equation with Track Changes on
++
++Checked on 2026-12-29 for issues #71 and #72 (task `20261229-tracked-display-replace`), in hidden Word 16.0.20625 on a
++desktop of its own, through the add-in's own `InsertFromEditor` (after `ReadEquation`) and `Paste` with the equation
++selected (`.agents/tasks/20261229-tracked-display-replace/probes/tracked-display-replace.ps1`), with test automation
++builds of main at d512f47 (`result-current*.txt`) and of the prototype `probes/prototype.diff.txt`
++(`result-prototype*.txt`; the last full run is `result-prototype-9.txt`, the note cases after the last prototype change
++`result-prototype-10.txt` and `-11.txt`). Each document was converted with Track Changes off, Track Changes was then
++turned on, and off again before `Revisions.AcceptAll` / `RejectAll` and `Fields.Update` (notes: their story's
++revisions and fields too). "Typing" is `Selection.TypeText('Z')` at the selection the add-in left, then
++`TypeBackspace`, which in every case gave back the document from before typing.
++
++| Construct or operation | What Word does | Consequence | Checked |
++|---|---|---|---|
++| Main: a display equation (numbered, `\[…\]` or `align`) in the body replaced by an equation, from the editor or by pasting, followed by a paragraph or last (A1–A6, A9, A13) | The new equation is inserted with its own paragraph mark, before the old one, which stays as one deletion of its paragraph, mark included. `InsertionState.InsertedEquation` takes the last equation of the inserted range, which is the deleted one; the caret step finds no next paragraph after it and adds an inserted empty paragraph at the end of the document (or of the text that followed), with the caret there. Typing goes there; Accept All keeps that empty paragraph | Issue #71 | 2026-12-29, 20261229-tracked-display-replace |
++| Main: the same replacement inside a table cell (C4, C9) | The call fails with the add-in's message for an unexpected error, with Word's text 「範囲を編集することができません。」, and the document is rolled back | Issue #71 in a cell; which call fails was not examined | 2026-12-29, 20261229-tracked-display-replace |
++| Main: a reference (`\ref`, `\eqref`, `\pageref`) or `\TeX` replacing a display equation, by pasting or from the editor, in the body, a cell or a note (B1, B4–B7, B11, C2, C3, C10) | The placeholder is typed with `Range.Text` after the equation is cleared; with Track Changes on the cleared equation stays (deleted) and the placeholder joins its math zone: `X` becomes U+1D44B, and the field replaces only its high surrogate, leaving U+DC4B after the field. The letters of `\TeX` become math italic. After Accept All the paragraph is still an `m:oMathPara` holding the field (`OMaths.Count` one too many) | Issue #72 | 2026-12-29, 20261229-tracked-display-replace |
++| Main and prototype: the same with Track Changes off, and an inline equation replaced with Track Changes on (A7, A8, A10, A12, B9, B10, B12, C6, C11) | Correct: the caret goes to the start of the next paragraph (display) or after the equation (inline); a reference or logo is plain text outside math | Unchanged by the fix | 2026-12-29, 20261229-tracked-display-replace |
++| Prototype: `InsertedEquation` takes the last equation of the inserted range with text outside left-out revisions | The caret goes to the start of the paragraph after the deleted equation (A1: 72 of `¶c#(1)¶¶`, deleted `¶a#(1)¶¶`, `end¶`); typing joins that paragraph's text; nothing is added; Accept All gives the result of the untracked replacement. One undo restores; Reject All gives the document from before; save and reopen keep it, and typing there afterwards works the same (A14) | Fixes issue #71 in the body | 2026-12-29, 20261229-tracked-display-replace |
++| `Range.Revisions` of a range that reaches the end-of-cell mark (C7) | After the tracked replacement in a cell (`c¶` inserted 5–8, `a¶` deleted 8–11, cell 5–12), `Range(8, 11).Revisions` lists the deletion; `Range(8, 12)` and every longer range report `Count` 2 but enumerate only the insertion 5–8, so `TrackedText.FinalPieces` sees no left-out text | Inside a cell, look for the next paragraph only up to the end-of-cell mark | 2026-12-29, 20261229-tracked-display-replace |
++| Prototype: also searching for the next paragraph only up to the end-of-cell mark (the cell's last paragraph start when nothing is found) | In a cell the caret goes to the paragraph after the deleted equation (C4: 11 in `c¶`, deleted `a¶`, `¶`; C9: before `tail`). A display equation alone in its cell (C8) is replaced as one math zone holding the new and the deleted equation, followed by an inserted paragraph with the caret, which Accept All gives as `c¶¶`, the same as with Track Changes off (C11) | Fixes issue #71 in a cell | 2026-12-29, 20261229-tracked-display-replace |
++| A display equation that is a note's last paragraph replaced by an equation with Track Changes on (C1) | The new equation gets its own paragraph; the deleted one stays in the note's last paragraph, before the note's final mark, which is not deleted. A caret at that paragraph's start or after the deleted equation types into the deleted equation's math zone (`Z` becomes part of the equation). Main adds no paragraph (why was not examined) and leaves the caret at 14, after the note's final mark, where typing makes a new paragraph; Accept All without typing gives the equation and one empty paragraph, as with Track Changes off (C12) | The caret needs a paragraph of its own | 2026-12-29, 20261229-tracked-display-replace |
++| Prototype: when left-out text that does not end with a paragraph mark shares the next paragraph, the caret step adds a paragraph as when there is no next paragraph (C1) | An inserted empty paragraph is added right after the new equation, with the caret; typing is plain text there. After Accept All the note has the equation and two empty paragraphs; with Track Changes off (C12, main and prototype alike) it has the equation and one | The extra paragraph remains only in this case | 2026-12-29, 20261229-tracked-display-replace |
++| Prototype: a reference or logo replacing a display equation with Track Changes on is inserted as a `w:p` run package with `InsertXML` (as after an inline equation), not typed with `Range.Text` | The reference's field or the logo is plain text in a paragraph of its own, followed by the deleted equation (B1: `1¶`, deleted `y¶`); in a note's last paragraph the deleted equation becomes inline after the field in the same paragraph (C2). Typing after it is plain text. Accept All gives the untracked result (`OMaths.Count` without the old equation, no math zone around the field); Reject All and one undo restore (B2, B3, B8, B14); save and reopen keep it (B13) | Fixes issue #72 | 2026-12-29, 20261229-tracked-display-replace |
++| Prototype and main: the editor's remembered source after a tracked replacement (A11, A15–A17) | While the revisions stand, the editor refuses the equation ("Equations with tracked changes cannot be edited in the editor."). Main remembers the deleted equation, whose range collapses on Accept All; the prototype remembers the new one, but after Accept All its `m:oMath` XML differs from the remembered one (the insertion marks are gone), so the source is not restored in either | Restoring the source after accepting is not part of the fix | 2026-12-29, 20261229-tracked-display-replace |
