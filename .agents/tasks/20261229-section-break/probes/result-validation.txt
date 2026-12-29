@@ -1,0 +1,65 @@
+# Validation of 20261229-section-break (spec section 8), 2026-12-29, branch agents/section-break at 18781da.
+# Word closed throughout; Word 16.0.20625.
+
+dotnet format CorrectEqn.slnx --verify-no-changes --severity info                    exit 0
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -warnaserror -nologo -v:m  exit 0, no warnings
+Test-TestAutomation.ps1 -Expect Absent                                               Test automation absent
+Test-EditorTextBox.ps1                                                               108 passed, 0 failed
+Test-EditorWindow.ps1                                                                62 passed, 0 failed
+Invoke-OnOwnDesktop.ps1 Test-ConversionHarness.ps1                                   exit 0, no FAIL
+dotnet test CorrectEqn.Core.Tests -c Release                                         6369 passed
+dotnet test CorrectEqn.Update.Tests -c Release                                       147 passed
+MSBuild ... -p:EnableTestAutomation=true                                             exit 0
+Test-TestAutomation.ps1 -Expect Present                                              Test automation present
+Test-MessageRecorder.ps1                                                             exit 0, no FAIL
+Invoke-OnOwnDesktop.ps1 Test-SectionBreaks.ps1                                       19 cases, 0 failed (29 s)
+Invoke-OnOwnDesktop.ps1 Test-StoryConversions.ps1		exit 0, == 315 cases, 0 failed (469 s)
+Invoke-OnOwnDesktop.ps1 Test-TrackedRevisions.ps1		exit 0, 0 failures (332 s)
+Invoke-OnOwnDesktop.ps1 Test-LabelAddition.ps1		exit 0, == 12 cases, 0 failed (59 s)
+Invoke-OnOwnDesktop.ps1 Test-LabelRename.ps1		exit 0, == 12 cases, 0 failed (89 s)
+Invoke-OnOwnDesktop.ps1 Test-PageReferences.ps1		exit 0, == 7 cases, 0 failed (19 s)
+Invoke-OnOwnDesktop.ps1 Test-SidesetDialog.ps1		exit 0, PASS: sideset dialog (10 s)
+Invoke-OnOwnDesktop.ps1 Test-CaretShapeAnchors.ps1		exit 0, == 21 cases, 0 failed (20 s)
+Invoke-OnOwnDesktop.ps1 Test-PasteLatex.ps1		exit 0, == 41 cases, 0 failures (49 s)
+Invoke-OnOwnDesktop.ps1 Test-PasteReplace.ps1		exit 0, == 20 cases, 0 failures (34 s)
+Invoke-OnOwnDesktop.ps1 Test-UnavailableDocuments.ps1		exit 0, == 6 cases, 0 failures (16 s)
+Invoke-OnOwnDesktop.ps1 Test-EditorComments.ps1		exit 0, == 5 cases, 0 failed (28 s)
+Invoke-OnOwnDesktop.ps1 Test-EditorConditions.ps1		exit 0, == 11 cases, 0 failed (29 s)
+Invoke-OnOwnDesktop.ps1 Test-EditorReadBack.ps1		exit 0, == 21 cases, 0 failed (55 s)
+Invoke-OnOwnDesktop.ps1 Test-EditorRestore.ps1		exit 0, == 22 cases, 0 failed (53 s)
+Invoke-OnOwnDesktop.ps1 Test-PrimeSpacing.ps1		exit 0, == 16 cases, 0 failed (21 s)
+Invoke-OnOwnDesktop.ps1 Test-TexLogo.ps1		exit 0, == 10 cases, 0 failed (20 s)
+Invoke-OnOwnDesktop.ps1 Test-EditorReferences.ps1		exit 0, == 6 cases, 0 failed (24 s)
+Invoke-OnOwnDesktop.ps1 Test-PasteAfterMath.ps1		exit 0, == 18 cases, 0 failed (46 s)
+Invoke-OnOwnDesktop.ps1 Test-TrackedParagraphEnd.ps1		exit 0, == 13 cases, 0 failed (37 s)
+Invoke-OnOwnDesktop.ps1 Test-ReadingLayoutDefault.ps1		exit 0, Opened in Read Mode: False (9 s)
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release                            exit 0
+Test-TestAutomation.ps1 -Expect Absent                                               Test automation absent
+
+M1 (manual, by the human, Japanese Word, normal build)                               Affirm
+
+Test validity: Test-SectionBreaks.ps1 run against main's add-in (0683d2a, test automation build in a scratch copy):
+== 19 cases, 16 failed: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10, K11, K12, K13, K14, K15, K19
+(K16, K17 and K18 pass on main, as the spec says; K19 stops with a harness error after its first failures.)
+
+Test-SectionBreaks.ps1 output:
+== K1
+== K2
+== K3
+== K4
+== K5
+== K6
+== K7
+== K8
+== K9
+== K10
+== K11
+== K12
+== K13
+== K14
+== K15
+== K16
+== K17
+== K18
+== K19
+== 19 cases, 0 failed
