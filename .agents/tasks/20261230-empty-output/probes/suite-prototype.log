@@ -1,0 +1,39 @@
+01:59:12 EditorTextBox ... exit 0 (3 s) 108 passed, 0 failed
+01:59:15 EditorWindow ... exit 0 (22 s) 62 passed, 0 failed
+01:59:38 ConversionHarness ... exit 0 (23 s) PASS: stopped
+02:00:01 BuildTestAutomation ... exit 0 (3 s)   CorrectEqn -> <repo>\CorrectEqn\bin\Release\CorrectEqn.dll
+02:00:04 TestAutomationPresent ... exit 0 (1 s) Test automation present: <repo>\CorrectEqn\bin\Release\CorrectEqn.dll
+02:00:05 MessageRecorder ... exit 0 (1 s) PASS: A9g
+02:00:06 Test-StoryConversions ... exit 0 (338 s) == 315 cases, 0 failed
+02:05:45 Test-TrackedRevisions ... exit 0 (225 s) 0 failures
+02:09:31 Test-LabelAddition ... exit 0 (45 s) == 12 cases, 0 failed
+02:10:16 Test-LabelRename ... exit 1 (77 s) == 12 cases, 2 failed: Tracked, OtherFields
+02:11:34 Test-PageReferences ... exit 0 (14 s) == 7 cases, 0 failed
+02:11:48 Test-SidesetDialog ... exit 0 (8 s) PASS: sideset dialog
+02:11:56 Test-CaretShapeAnchors ... exit 0 (15 s) == 21 cases, 0 failed
+02:12:11 Test-PasteLatex ... exit 0 (35 s) == 41 cases, 0 failures
+02:12:47 Test-PasteReplace ... exit 1 (24 s) == 20 cases, 1 failures
+02:13:11 Test-UnavailableDocuments ... exit 1 (10 s) == 6 cases, 1 failures
+02:13:21 Test-EditorComments ... exit 0 (21 s) == 5 cases, 0 failed
+02:13:42 Test-EditorConditions ... exit 0 (23 s) == 11 cases, 0 failed
+02:14:05 Test-EditorReadBack ... exit 0 (43 s) == 21 cases, 0 failed
+02:14:48 Test-EditorRestore ... exit 0 (53 s) == 22 cases, 0 failed
+02:15:42 Test-PrimeSpacing ... exit 1 (17 s) == 16 cases, 1 failed: P4
+02:15:59 Test-TexLogo ... exit 0 (17 s) == 10 cases, 0 failed
+02:16:16 Test-EditorReferences ... exit 0 (17 s) == 6 cases, 0 failed
+02:16:33 Test-PasteAfterMath ... exit 0 (32 s) == 18 cases, 0 failed
+02:17:05 Test-TrackedParagraphEnd ... exit 1 (29 s) == 13 cases, 7 failed: T1, T2, T3, T4, T5, T6, T12
+02:17:34 Test-SectionBreaks ... exit 1 (21 s) == 19 cases, 2 failed: K8, K9
+02:17:55 Test-TrackedLabelReplace ... exit 0 (24 s) == 14 cases, 0 failed
+02:18:20 Test-TrackedDisplayReplace ... exit 0 (112 s) == 57 cases, 0 failed
+02:20:12 Test-ReadingLayoutDefault ... exit 0 (10 s) Opened in Read Mode: False
+02:20:22 BuildNormal ... exit 0 (4 s)   CorrectEqn -> <repo>\CorrectEqn\bin\Release\CorrectEqn.dll
+02:20:27 TestAutomationAbsent ... exit 0 (0 s) Test automation absent: <repo>\CorrectEqn\bin\Release\CorrectEqn.dll
+02:20:27 done
+# Rerun of the six failed checks after the markup view of the Word profile was set back from Simple Markup to All Markup:
+02:24:47 Test-LabelRename exit 0 (79 s) == 12 cases, 0 failed
+02:25:11 Test-PasteReplace exit 0 (24 s) == 20 cases, 0 failures
+02:25:21 Test-UnavailableDocuments exit 0 (10 s) == 6 cases, 0 failures
+02:25:39 Test-PrimeSpacing exit 0 (17 s) == 16 cases, 0 failed
+02:26:08 Test-TrackedParagraphEnd exit 0 (29 s) == 13 cases, 0 failed
+02:26:29 Test-SectionBreaks exit 0 (21 s) == 19 cases, 0 failed

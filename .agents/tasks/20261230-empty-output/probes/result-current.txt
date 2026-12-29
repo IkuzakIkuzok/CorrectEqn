@@ -1,0 +1,442 @@
+Word 16.0.20625
+== I inline $\!$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [see $\!$ here<P>]
+   (2878 ms)
+== I inline $\displaystyle$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [see $\displaystyle$ here<P>]
+   (1297 ms)
+== I inline $\label{e}$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [see $\label{e}$ here<P>]
+   (1465 ms)
+== I inline ${}$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [see ${}$ here<P>]
+   (1353 ms)
+== I inline $\textstyle$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [see $\textstyle$ here<P>]
+   (1354 ms)
+== I inline $\color{red}$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [see $\color{red}$ here<P>]
+   (1375 ms)
+== I inline $\mathrm{}$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [see $\mathrm{}$ here<P>]
+   (1292 ms)
+== I inline ${}{}$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [see ${}{}$ here<P>]
+   (1294 ms)
+== I inline $\hfill$
+   msg: [CorrectEqn: No LaTeX is selected. / \hfill?here?]
+   -- after conversion
+     text=[see $\hfill$ here<P>] maths=0 [] paras=1 sel=4-12 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [<P>]
+   (624 ms)
+== I inline $\text{}$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [see $\text{}$ here<P>]
+   (1328 ms)
+== I inline $\mathrm{\text{}}$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [see $\mathrm{\text{}}$ here<P>]
+   (1318 ms)
+== I inline $\,$
+   msg: []
+   -- after conversion
+     text=[see {U+2009} here<P>] maths=1 [1@4-5] paras=1 sel=5-5 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t>?</m:t></m:r></m:oMath>
+     undo: True
+     restored: [see $\,$ here<P>]
+   (1530 ms)
+== I inline $\ $
+   msg: []
+   -- after conversion
+     text=[see   here<P>] maths=1 [1@4-5] paras=1 sel=5-5 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t xml:space="preserve"> </m:t></m:r></m:oMath>
+     undo: True
+     restored: [see $\ $ here<P>]
+   (1433 ms)
+== I inline $~$
+   msg: []
+   -- after conversion
+     text=[see {U+00A0} here<P>] maths=1 [1@4-5] paras=1 sel=5-5 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t>?</m:t></m:r></m:oMath>
+     undo: True
+     restored: [see $~$ here<P>]
+   (1345 ms)
+== I inline $\quad$
+   msg: []
+   -- after conversion
+     text=[see {U+2003} here<P>] maths=1 [1@4-5] paras=1 sel=5-5 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t>?</m:t></m:r></m:oMath>
+     undo: True
+     restored: [see $\quad$ here<P>]
+   (1599 ms)
+== I inline $\displaystyle\,$
+   msg: []
+   -- after conversion
+     text=[see {U+2009} here<P>] maths=1 [1@4-5] paras=1 sel=5-5 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t>?</m:t></m:r></m:oMath>
+     undo: True
+     restored: [see $\displaystyle\,$ here<P>]
+   (1388 ms)
+== I inline $\phantom{x}$
+   msg: []
+   -- after conversion
+     text=[see <P>{U+D835}{U+DC65}<P> here<P>] maths=1 [1@4-8] paras=1 sel=8-8 bookmarks=[] fields=0
+     xml: <m:oMath><m:phant><m:phantPr><m:show m:val="0"/></m:phantPr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:phant></m:oMath>
+     undo: True
+     restored: [see $\phantom{x}$ here<P>]
+   (1415 ms)
+== I inline $\vphantom{x}$
+   msg: []
+   -- after conversion
+     text=[see <P>{U+D835}{U+DC65}<P> here<P>] maths=1 [1@4-8] paras=1 sel=8-8 bookmarks=[] fields=0
+     xml: <m:oMath><m:phant><m:phantPr><m:show m:val="0"/><m:zeroWid m:val="1"/></m:phantPr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:phant></m:oMath>
+     undo: True
+     restored: [see $\vphantom{x}$ here<P>]
+   (1570 ms)
+== I inline $\mathstrut$
+   msg: []
+   -- after conversion
+     text=[see <P>(<P> here<P>] maths=1 [1@4-7] paras=1 sel=7-7 bookmarks=[] fields=0
+     xml: <m:oMath><m:phant><m:phantPr><m:show m:val="0"/><m:zeroWid m:val="1"/></m:phantPr><m:e><m:r><m:t>(</m:t></m:r></m:e></m:phant></m:oMath>
+     undo: True
+     restored: [see $\mathstrut$ here<P>]
+   (1488 ms)
+== I inline ${}^{}$
+   msg: []
+   -- after conversion
+     text=[see <P><P><P> here<P>] maths=1 [1@4-7] paras=1 sel=7-7 bookmarks=[] fields=0
+     xml: <m:oMath><m:sSup><m:sSupPr></m:sSupPr><m:e/><m:sup/></m:sSup></m:oMath>
+     undo: True
+     restored: [see ${}^{}$ here<P>]
+   (1414 ms)
+== I inline ${}_{}$
+   msg: []
+   -- after conversion
+     text=[see <P><P><P> here<P>] maths=1 [1@4-7] paras=1 sel=7-7 bookmarks=[] fields=0
+     xml: <m:oMath><m:sSub><m:sSubPr></m:sSubPr><m:e/><m:sub/></m:sSub></m:oMath>
+     undo: True
+     restored: [see ${}_{}$ here<P>]
+   (1448 ms)
+== I inline $\left.\right.$
+   msg: []
+   -- after conversion
+     text=[see <P><P> here<P>] maths=1 [1@4-6] paras=1 sel=6-6 bookmarks=[] fields=0
+     xml: <m:oMath><m:d><m:dPr><m:begChr m:val=""/><m:endChr m:val=""/></m:dPr><m:e/></m:d></m:oMath>
+     undo: True
+     restored: [see $\left.\right.$ here<P>]
+   (1372 ms)
+== I inline $\begin{aligned}\end{aligned}$
+   msg: []
+   -- after conversion
+     text=[see <P><P> here<P>] maths=1 [1@4-6] paras=1 sel=6-6 bookmarks=[] fields=0
+     xml: <m:oMath><m:eqArr><m:eqArrPr></m:eqArrPr><m:e/></m:eqArr></m:oMath>
+     undo: True
+     restored: [see $\begin{aligned}\end{aligned}$ here<P>]
+   (1432 ms)
+== I inline $\begin{matrix}\end{matrix}$
+   msg: []
+   -- after conversion
+     text=[see <P><P> here<P>] maths=1 [1@4-6] paras=1 sel=6-6 bookmarks=[] fields=0
+     xml: <m:oMath><m:m><m:mPr><m:mcs><m:mc><m:mcPr><m:count m:val="1"/><m:mcJc m:val="center"/></m:mcPr></m:mc></m:mcs></m:mPr><m:mr><m:e/></m:mr></m:m></m:oMath>
+     undo: True
+     restored: [see $\begin{matrix}\end{matrix}$ here<P>]
+   (1418 ms)
+== I inline $\mathrm{x}\!$
+   msg: []
+   -- after conversion
+     text=[see x here<P>] maths=1 [1@4-5] paras=1 sel=5-5 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:rPr><m:sty m:val="p"/></m:rPr><m:t>x</m:t></m:r></m:oMath>
+     undo: True
+     restored: [see $\mathrm{x}\!$ here<P>]
+   (1297 ms)
+== I inline $\label{e}x$
+   msg: []
+   -- after conversion
+     text=[see {U+D835}{U+DC65} here<P>] maths=1 [1@4-6] paras=1 sel=6-6 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t>x</m:t></m:r></m:oMath>
+     undo: True
+     restored: [see $\label{e}x$ here<P>]
+   (1516 ms)
+== I inline $\operatorname{}$
+   msg: []
+   -- after conversion
+     text=[see <P><P><P> here<P>] maths=1 [1@4-7] paras=1 sel=7-7 bookmarks=[] fields=0
+     xml: <m:oMath><m:func><m:funcPr></m:funcPr><m:fName/><m:e/></m:func></m:oMath>
+     undo: True
+     restored: [see $\operatorname{}$ here<P>]
+   (1432 ms)
+== I inline $\overset{}{}$
+   msg: []
+   -- after conversion
+     text=[see <P><P><P> here<P>] maths=1 [1@4-7] paras=1 sel=7-7 bookmarks=[] fields=0
+     xml: <m:oMath><m:limUpp><m:limUppPr></m:limUppPr><m:e/><m:lim/></m:limUpp></m:oMath>
+     undo: True
+     restored: [see $\overset{}{}$ here<P>]
+   (1386 ms)
+== I inline $\sqrt{}$
+   msg: []
+   -- after conversion
+     text=[see <P><P> here<P>] maths=1 [1@4-7] paras=1 sel=7-7 bookmarks=[] fields=0
+     xml: <m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e/></m:rad></m:oMath>
+     undo: True
+     restored: [see $\sqrt{}$ here<P>]
+   (1459 ms)
+== I inline $\frac{}{}$
+   msg: []
+   -- after conversion
+     text=[see <P><P><P> here<P>] maths=1 [1@4-7] paras=1 sel=7-7 bookmarks=[] fields=0
+     xml: <m:oMath><m:f><m:fPr></m:fPr><m:num/><m:den/></m:f></m:oMath>
+     undo: True
+     restored: [see $\frac{}{}$ here<P>]
+   (1399 ms)
+== D display \notag
+   msg: []
+   -- after conversion
+     text=[a<P><P>b<P>] maths=0 [] paras=3 sel=2-2 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [a<P>\notag<P>b<P>]
+   (1773 ms)
+== D display \nonumber
+   msg: []
+   -- after conversion
+     text=[a<P><P>b<P>] maths=0 [] paras=3 sel=2-2 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [a<P>\nonumber<P>b<P>]
+   (1590 ms)
+== D display \label{e}
+   msg: []
+   -- after conversion
+     text=[a<P><P>b<P>] maths=0 [] paras=3 sel=2-2 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [a<P>\label{e}<P>b<P>]
+   (1644 ms)
+== D display \[\displaystyle\]
+   msg: []
+   -- after conversion
+     text=[a<P><P>b<P>] maths=0 [] paras=3 sel=2-2 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [a<P>\[\displaystyle\]<P>b<P>]
+   (1704 ms)
+== D display \[\label{e}\]
+   msg: []
+   -- after conversion
+     text=[a<P><P>b<P>] maths=0 [] paras=3 sel=2-2 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [a<P>\[\label{e}\]<P>b<P>]
+   (1582 ms)
+== D display \[\,\]
+   msg: []
+   -- after conversion
+     text=[a<P>{U+2009}<P>b<P>] maths=1 [0@2-3] paras=3 sel=4-4 bookmarks=[] fields=0
+     xml: <m:oMathPara><m:oMath><m:r><m:t>?</m:t></m:r></m:oMath></m:oMathPara>
+     undo: True
+     restored: [a<P>\[\,\]<P>b<P>]
+   (2351 ms)
+== D display \[\text{}\]
+   msg: []
+   -- after conversion
+     text=[a<P><P>b<P>] maths=0 [] paras=3 sel=2-2 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [a<P>\[\text{}\]<P>b<P>]
+   (1621 ms)
+== D display \begin{align*}\end{align*}
+   msg: []
+   -- after conversion
+     text=[a<P><P><P><P>b<P>] maths=1 [0@2-4] paras=3 sel=5-5 bookmarks=[] fields=0
+     xml: <m:oMathPara><m:oMath><m:eqArr><m:eqArrPr></m:eqArrPr><m:e/></m:eqArr></m:oMath></m:oMathPara>
+     undo: True
+     restored: [a<P>\begin{align*}\end{align*}<P>b<P>]
+   (2255 ms)
+== D display \begin{equation*}\end{equation*}
+   msg: []
+   -- after conversion
+     text=[a<P><P>b<P>] maths=0 [] paras=3 sel=2-2 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [a<P>\begin{equation*}\end{equation*}<P>b<P>]
+   (1594 ms)
+== D display \begin{equation}\end{equation}
+   msg: []
+   -- after conversion
+     text=[a<P><P>#(1)<P><P>b<P>] maths=1 [0@2-35] paras=3 sel=36-36 bookmarks=[] fields=1
+     xml: <m:oMathPara><m:oMath><m:eqArr><m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr><m:e><m:r><m:t>#(</m:t></m:r><m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="begin"/></m:r><m:r><m:rPr><m:sty m:val="p"/></m:rPr><m:t xml:space="preserve"> SEQ Equation \* ARABIC </m:t></m:r><m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="separate"/></m:r><m:r><m:rPr><m:sty m:val="p"/></m:rPr><m:t>1</m:t></m:r><m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="end"/></m:r><m:r><m:t>)</m:t></m:r></m:e></m:eqArr></m:oMath></m:oMathPara>
+     undo: True
+     restored: [a<P>\begin{equation}\end{equation}<P>b<P>]
+   (2315 ms)
+== D display \[{}^{}\]
+   msg: []
+   -- after conversion
+     text=[a<P><P><P><P><P>b<P>] maths=1 [0@2-5] paras=3 sel=6-6 bookmarks=[] fields=0
+     xml: <m:oMathPara><m:oMath><m:sSup><m:sSupPr></m:sSupPr><m:e/><m:sup/></m:sSup></m:oMath></m:oMathPara>
+     undo: True
+     restored: [a<P>\[{}^{}\]<P>b<P>]
+   (2213 ms)
+== P paste $\!$ at a caret
+   paste returned True, msg: []
+   -- after insertion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+   (1076 ms)
+== P paste $\,$ at a caret
+   paste returned True, msg: []
+   -- after insertion
+     text=[see {U+2009} here<P>] maths=1 [1@4-5] paras=1 sel=5-5 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t>?</m:t></m:r></m:oMath>
+   (1130 ms)
+== E editor $\!$ at a caret
+   editor insert returned True, covers , msg: []
+   -- after insertion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+   (1042 ms)
+== E editor $\text{}$ at a caret
+   editor insert returned True, covers , msg: []
+   -- after insertion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+   (1042 ms)
+== E editor $\displaystyle$ with $a$ selected
+   msg: []
+   -- before
+     text=[see {U+D835}{U+DC4E} here<P>] maths=1 [1@4-6] paras=1 sel=6-6 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t>a</m:t></m:r></m:oMath>
+   editor insert returned True, covers , msg: []
+   -- after insertion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+   (2410 ms)
+== P paste $\displaystyle$ over the equation $a$
+   msg: []
+   -- before
+     text=[see {U+D835}{U+DC4E} here<P>] maths=1 [1@4-6] paras=1 sel=6-6 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t>a</m:t></m:r></m:oMath>
+   paste returned True, msg: []
+   -- after paste
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+   (2587 ms)
+== R editor opened on $a$, replaced with $\displaystyle$
+   msg: []
+   -- before
+     text=[see {U+D835}{U+DC4E} here<P>] maths=1 [1@4-6] paras=1 sel=6-6 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t>a</m:t></m:r></m:oMath>
+   editor replace returned True, msg: []
+   -- after replacement
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+   (2608 ms)
+== R editor opened on $a$, replaced with \text{}
+   msg: []
+   -- before
+     text=[see {U+D835}{U+DC4E} here<P>] maths=1 [1@4-6] paras=1 sel=6-6 bookmarks=[] fields=0
+     xml: <m:oMath><m:r><m:t>a</m:t></m:r></m:oMath>
+   editor replace returned True, msg: []
+   -- after replacement
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+   (2597 ms)
+== R editor opened on display \[x\], replaced with \notag
+   msg: []
+   -- before
+     text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=1 [0@2-4] paras=3 sel=5-5 bookmarks=[] fields=0
+     xml: <m:oMathPara><m:oMath><m:r><m:t>x</m:t></m:r></m:oMath></m:oMathPara>
+   editor replace returned True, msg: []
+   -- after replacement
+     text=[a<P><P>b<P>] maths=0 [] paras=3 sel=2-2 bookmarks=[] fields=0
+     xml: none
+   (3685 ms)
+== R editor opened on numbered \begin{equation}x\label{eq:a}\end{equation}, replaced with \[\label{eq:a}\]
+   msg: []
+   -- before
+     text=[a<P><P>{U+D835}{U+DC65}#(1)<P><P>b<P>] maths=1 [0@2-37] paras=3 sel=38-38 bookmarks=[CEq_eq_ca@7-35] fields=1
+     xml: <m:oMathPara><m:oMath><m:eqArr><m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr><m:e><m:r><m:t>x#(</m:t></m:r><w:bookmarkStart w:id="0" w:name="CEq_eq_ca"/><m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="begin"/></m:r><m:r><m:rPr><m:sty m:val="p"/></m:rPr><m:t xml:space="preserve"> SEQ Equation \* ARABIC </m:t></m:r><m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="separate"/></m:r><m:r><m:rPr><m:sty m:val="p"/></m:rPr><m:t>1</m:t></m:r><m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:fldChar w:fldCharType="end"/></m:r><w:bookmarkEnd w:id="0"/><m:r><m:t>)</m:t></m:r></m:e></m:eqArr></m:oMath></m:oMathPara>
+   editor replace returned True, msg: []
+   -- after replacement
+     text=[a<P><P>b<P>] maths=0 [] paras=3 sel=2-2 bookmarks=[] fields=0
+     xml: none
+   (3982 ms)
+== P paste \notag over the paragraph
+   paste returned True, msg: []
+   -- after paste
+     text=[a<P><P>b<P>] maths=0 [] paras=3 sel=2-2 bookmarks=[] fields=0
+     xml: none
+   (1593 ms)
+== I convert at the caret in $\displaystyle$
+   msg: []
+   -- after conversion
+     text=[see  here<P>] maths=0 [] paras=1 sel=4-4 bookmarks=[] fields=0
+     xml: none
+   (1440 ms)
+== I convert $\color{red}\hfill$ (approximation empty)
+   msg: [CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \hfill Å® (removed) / Replace and convert? [answered No] || CorrectEqn: Unsupported command: \hfill / \color{red}?here?\hfill]
+   -- after conversion
+     text=[see $\color{red}\hfill$ here<P>] maths=0 [] paras=1 sel=4-23 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [<P>]
+   (698 ms)
+== I convert $\hfill\,$ (approximation not empty)
+   msg: [CorrectEqn: This cannot be converted as written, but it can be with these replacements: /  / \hfill Å® (removed) / Replace and convert? [answered No] || CorrectEqn: Unsupported command: \hfill / ?here?\hfill\,]
+   -- after conversion
+     text=[see $\hfill\,$ here<P>] maths=0 [] paras=1 sel=4-14 bookmarks=[] fields=0
+     xml: none
+     undo: True
+     restored: [<P>]
+   (662 ms)
+word exited: True
