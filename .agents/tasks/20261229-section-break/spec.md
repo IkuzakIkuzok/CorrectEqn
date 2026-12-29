@@ -38,7 +38,8 @@ break; this task covers the paragraph that ends in it.
     by the same break.
 - **R2 (break alone):** A selection of only that break becomes a caret before it, as a selection of an end-of-cell
   mark alone does.
-  - Example: with `$$x^2$$` before the break, converting gives the display equation, as with the caret after `$$`.
+  - Example: with `$$x^2$$` before the break, converting gives the display equation, as with the caret after the
+    closing `$$` (position 7, just before the break).
 - **R3 (crossing a break refused):** A selection in the main text that spans two or more sections is not plain text.
   Conversion, Paste LaTeX and opening the LaTeX editor refuse it with the existing message "Select text only."
   (「文字列のみを選択してください。」). The document is not changed.
@@ -76,9 +77,10 @@ internal static void TrimSectionBreak(Word.Range range)
 - **Where it runs:** `CheckSelectionStory` calls it right after `TrimEndOfCellMark(range)`, before it returns null.
   - Every conversion, paste and editor check goes through `CheckSelectionStory`, so the trimmed range is the one
     they check, read and replace.
-  - The editor reads `EditorConditions.CoversWholeParagraphs` from the untrimmed selection. The value is the same as
-    for the trimmed range: `CoversWholeParagraphs` checks the text up to the paragraph's `End − 1`, the position of
-    the break. The probe's editor insertion over such a selection gives a display equation (S8; the probe could not
+  - When the editor opens on no equation, `LatexEditorCommand.ReadConditions` sets
+    `EditorConditions.CoversWholeParagraphs` from `ConversionTarget.CoversWholeParagraphs` of the untrimmed selection
+    (`Selection.Range.Duplicate`). The value is the same as for the trimmed range: `CoversWholeParagraphs` checks
+    the text up to the paragraph's `End − 1`, the position of the break. The probe's editor insertion over such a selection gives a display equation (S8; the probe could not
     print the internal property itself), and the editor opens on it (S28).
   - The doc comments of `CheckSelectionStory` ("Then trims an end-of-cell mark off the range") and
     `CheckInsertionTarget` ("Trims an end-of-cell mark off the range, as a conversion does") name the section break
@@ -148,15 +150,22 @@ of the display or inline `x^2`: `` `r `` + U+1D465 + `` `r2`r ``.
 - **Conventions:** follow `.editorconfig` and the analyzers; the build uses `-warnaserror`. Code and comments in
   English.
 - **Design rules** (from DEVELOPMENT.md):
-  - The add-in writes nothing to the document but its own content. Here it writes less: it no longer removes a
-    section break.
-  - Positions come from the converted range's own story (`Duplicate` + `SetRange`), never from document-level ranges.
+  - The add-in writes nothing to the document except the converted equation, the TeX and LaTeX logos, reference
+    fields, label bookmarks and CorrectEqn's own field codes and results (the full list is in DEVELOPMENT.md,
+    "Design rules"). Here it writes less: it no longer removes a section break.
+  - Conversion positions, inserted ranges, rollback selections, story lengths and paragraph counts must come from the
+    converted range's own story (`Duplicate` + `SetRange`, `Expand(wdStory)`), never from document-level ranges or
+    the first story of that type.
+  - A LaTeX editor session reads its conversion conditions once, when the editor opens: the macros and whether the
+    selection covers whole paragraphs (`EditorConditions`). This task does not change when or from what they are read.
   - To remove exactly a range, set `Range.Text = ""`, never `Range.Delete`. This task removes nothing new.
 - **Existing tests whose expectations change:** none expected.
   - Core does not change, so its tests are unaffected.
   - The existing Word checks select ranges that end before a paragraph's mark or at a `\r`, or carets. The only one
     that adds section breaks, `Test-StoryConversions.ps1` (`Header2`, `HeaderLinked`, `Footer2`), converts in the
-    second section's header and footer, and in a main-text range of one paragraph without its mark.
+    second section's header and footer, and in main-text ranges that lie inside one paragraph and do not reach its
+    mark (the first paragraph without its mark, a `Find` result); its setup conversion runs before the break is
+    added.
   - The full Word suite was not run against the prototype; the validation runs it on the implementation.
 
 ## 5. Non-goals
@@ -166,7 +175,8 @@ of the display or inline `x^2`: `` `r `` + U+1D465 + `` `r2`r ``.
 - `FlatOpcPackage.Create` keeps dropping `w:sectPr`: with the break outside the range, the replaced paragraph has none.
 - No new message for a selection that crosses a section break.
 - No other change in `ConversionTarget`: `TrimEndOfCellMark`, `FindMathAtCaret`, `CheckInsertionTarget` and the
-  other checks stay as they are (no merging of the two trims, no reordering of the existing checks).
+  other checks stay as they are, apart from the two doc comments named in 3.2 (no merging of the two trims, no
+  reordering of the existing checks).
 
 ## 6. Implementation freedom
 
@@ -175,8 +185,9 @@ of the display or inline `x^2`: `` `r `` + U+1D465 + `` `r2`r ``.
 
 ## 7. Acceptance criteria
 
-Expected values are copied from the prototype's run (`probes/result-prototype.txt`, probe case in parentheses).
-Main's results are in `probes/result-current.txt`.
+Expected values are copied from the prototype's runs (`probes/result-prototype.txt`; S33–S35 from
+`probes/result-prototype-2.txt`; probe case in parentheses). Main's results are in `probes/result-current.txt` and
+`probes/result-current-2.txt`.
 
 ### Word check (Automated, `tools/word-checks/Test-SectionBreaks.ps1`, run by Claude)
 
@@ -216,23 +227,25 @@ range themselves. For `InsertFromEditor` and `CheckEditorTarget`, the range is s
 | K1 | `$$x^2$$` (S1) | Select 0–8 (text and break); `Invoke-Conversion` | K1 result; undo restores | R1 |
 | K2 | `see $x^2$` (S2) | Select 4–10; `Invoke-Conversion` | Text `see ` + x² + `\f` + `second` + `` `r ``; 1 inline equation (`Type` 1); selection 10–10; sections [0–11 landscape `H1`] [11–18 portrait `H2`]; undo restores | R1 |
 | K3 | `abc` (S5) | Select 0–4; `Invoke-Paste '$$x^2$$'` | Paste returns True; K1 result; undo restores | R1 |
-| K4 | `abc` (S6) | Select 0–4; `Invoke-Paste '$x$'` | Text U+1D465 + `\f` + `second` + `` `r ``; 1 equation, `Type` 0; selection 2–2; sections [0–3 landscape `H1`] [3–10 portrait `H2`] | R1 |
+| K4 | `abc` (S6) | Select 0–4; `Invoke-Paste '$x$'` | Paste returns True; text U+1D465 + `\f` + `second` + `` `r ``; 1 equation, `Type` 0; selection 2–2; sections [0–3 landscape `H1`] [3–10 portrait `H2`] | R1 |
 | K5 | `abc` (S8) | Select 0–4; `InsertFromEditor` with `x^2`, replacing false, conditions (covers whole paragraphs true, `LatexMacros.Empty`) | Returns True; K1 result | R1 |
-| K6 | `abc` (S29) | Select 0–4; `Invoke-Paste '\TeX'` | Text `TEX` + `\f` + `second` + `` `r ``; no equation; selection 3–3; sections [0–4 landscape `H1`] [4–11 portrait `H2`] | R1 |
+| K6 | `abc` (S29) | Select 0–4; `Invoke-Paste '\TeX'` | Paste returns True; text `TEX` + `\f` + `second` + `` `r ``; no equation; selection 3–3; sections [0–4 landscape `H1`] [4–11 portrait `H2`] | R1 |
 | K7 | `$$x^2$$`, even-page break (type 4) (S14) | Select 0–8; `Invoke-Conversion` | K1 result, except section 2 has start 3 | R1 |
-| K8 | `$$x^2$$`, Track Changes on (S23) | Select 0–8; `Invoke-Conversion`; then `Revisions.AcceptAll()` | After conversion: text x² + `$$x^2$$` + `\f` + `second` + `` `r ``; 1 equation, `Type` 1; selection 14–14; 2 revisions; sections [0–14 landscape `H1`] [14–21 portrait `H2`]. After accepting: text and sections as in the K1 result, 1 equation, `Type` 0 | R1 |
-| K9 | `abc`, Track Changes on (S24) | Select 0–4; `Invoke-Paste '$x$'`; then `Revisions.AcceptAll()` | After paste: text U+1D465 + `abc` + `\f` + `second` + `` `r ``; 1 equation, `Type` 1; selection 2–2; sections [0–6 landscape `H1`] [6–13 portrait `H2`]. After accepting: text U+1D465 + `\f` + `second` + `` `r ``; sections [0–3 landscape `H1`] [3–10 portrait `H2`] | R1 |
+| K8 | `$$x^2$$`, Track Changes on (S23) | Select 0–8; `Invoke-Conversion`; then `Revisions.AcceptAll()` | After conversion: text x² + `$$x^2$$` + `\f` + `second` + `` `r ``; 1 equation, `Type` 1; selection 14–14; 2 revisions; sections [0–14 landscape `H1`] [14–21 portrait `H2`]. After accepting: text and sections as in the K1 result, 1 equation, `Type` 0, selection 7–7 | R1 |
+| K9 | `abc`, Track Changes on (S24) | Select 0–4; `Invoke-Paste '$x$'`; then `Revisions.AcceptAll()` | Paste returns True. After paste: text U+1D465 + `abc` + `\f` + `second` + `` `r ``; 1 equation, `Type` 1; selection 2–2; sections [0–6 landscape `H1`] [6–13 portrait `H2`]. After accepting: text U+1D465 + `\f` + `second` + `` `r ``; 1 equation, `Type` 0; selection 2–2; sections [0–3 landscape `H1`] [3–10 portrait `H2`] | R1 |
 | K10 | `$$x^2$$` (S15) | Select 7–8 (the break alone); `Invoke-Conversion` | K1 result | R2 |
 | K11 | `x` (S16) | Select 0 to `Content.End`; `Invoke-Conversion` | Message `Select text only.`; text, selection (0–9) and sections as before; no equation | R3 |
 | K12 | `abc` (S17) | Select 0–7; `Invoke-Paste 'x'` | Paste returns False; message `Select text only.`; text, selection (0–7) and sections as before | R3 |
 | K13 | `abc` (S27, S28) | Select 0–7, then `CheckEditorTarget` on a `Duplicate` of the selection; then select 0–4 and the same | First: returns `Select text only.`; second: returns null | R3, R1 |
-| K14 | `$$x^2$$` (S25) | Select 0–8; `Invoke-Conversion`; save as .docx (format 16) in a temporary folder, close, reopen; select the collapsed range at the equation's `Range.End`; `Selection.TypeText('t')`; `Selection.TypeBackspace()` | After reopening: text and sections as in the K1 result. After typing: section 1 ends at 9 and `Range(End − 1, End)` of section 1 is `\f`; 2 sections. After Backspace: text and sections as in the K1 result. The temporary file is deleted | R1 |
+| K14 | `$$x^2$$` (S25) | Select 0–8; `Invoke-Conversion`; save as .docx (format 16) in a temporary folder, close, reopen; select the collapsed range at the equation's `Range.End`; `Selection.TypeText('t')`; `Selection.TypeBackspace()` | After reopening: text and sections as in the K1 result, 1 equation, `Type` 0, selection 0–0. After typing: selection 8–8; section 1 ends at 9 and `Range(End − 1, End)` of section 1 is `\f`; 2 sections; the text is not compared (the probe did not read the two UTF-16 units Word stored for the typed `t`). After Backspace: text and sections as in the K1 result, selection 6–6. The temporary file is deleted | R1 |
 | K15 | `$$x^2$$` (S33) | Select 0–7 (`$$x^2$$` alone); `Invoke-Conversion`; select 0–7 again (the equation and the break); `CheckEditorTarget` on a `Duplicate` of the selection, reading its `equation` out argument | Returns null; the equation's `Range` is 0–6 and its `Type` 0 | R4 |
-| K16 | `$$x^2$$` followed by `` `r `` and `second`, no section break (S34) | Select 0–7; `Invoke-Conversion`; select the first paragraph's whole range (0–7); `CheckEditorTarget` as in K15 | Returns `Select text only.`; the `equation` argument is null | R5 |
+| K16 | `$$x^2$$` followed by `` `r `` and `second`, no section break (S34) | Select 0–7; `Invoke-Conversion`; select the first paragraph's whole range (0–7); `CheckEditorTarget` as in K15 | Returns `Select text only.`; the `equation` argument is null | R4, R5 |
 
 - Messages are compared as `Test-PasteLatex.ps1` does: the line the harness records, caption included
-  (`CorrectEqn: Select text only.` for "Message `Select text only.`"). K13 compares the string `CheckEditorTarget`
-  returns, which has no caption.
+  (`CorrectEqn: Select text only.` for "Message `Select text only.`"). K13 and K16 compare the string
+  `CheckEditorTarget` returns, which has no caption. `CheckEditorTarget` and `InsertFromEditor` run by reflection in
+  the check's own process, where `UiStrings` falls back to English (the note in `Test-PasteLatex.ps1`);
+  `Test-PasteReplace.ps1` also calls `UiStrings.UseForTests($false)` there, which the new check may do too.
 - On main (`result-current.txt`): K1–K7, K12 and K14 fail (the sections become one); K8 and K9 fail after accepting
   all revisions (one section remains; K8 also has 3 revisions and an extra paragraph right after the conversion);
   K10 fails with the message "No LaTeX is selected." and the break still selected; K11 fails with the LaTeX error
