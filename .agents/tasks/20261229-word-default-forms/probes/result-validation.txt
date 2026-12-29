@@ -1,0 +1,43 @@
+# Validation of 20261229-word-default-forms (spec section 8), 2026-12-29, branch agents/word-default-forms at 297ef41.
+# Word closed throughout; Word 16.0.20625. <scratchpad>/main holds CorrectEqn.Core.dll built in Release from c098bb5.
+
+dotnet format CorrectEqn.slnx --verify-no-changes --severity info                       exit 0
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -warnaserror -nologo -v:m     exit 0, no warnings
+Test-TestAutomation.ps1 -Configuration Release -Expect Absent                           Test automation absent
+dotnet test CorrectEqn.Core.Tests -c Release                                            6369 passed, 0 failed
+dotnet test CorrectEqn.Update.Tests -c Release                                          147 passed, 0 failed
+writer-sweep.ps1, main and final Core (S1)                                              5157 inputs, 6809 cases each
+  converter-form results that differ                                                    0
+  final Word-form result different from its converter-form result (converter writable)  0
+  Word-form results that differ                                                         62: the 32 lines of result-writer-sweep.txt (all 32 present)
+                                                                                        and 30 lines of string literals this task added, each refused on main
+MSBuild ... -p:EnableTestAutomation=true                                                exit 0
+Test-TestAutomation.ps1 -Configuration Release -Expect Present                          Test automation present
+Test-MessageRecorder.ps1 -Configuration Release                                         all PASS, exit 0
+Invoke-OnOwnDesktop.ps1 Test-EditorReadBack.ps1 -Configuration Release                  exit 0, "== 21 cases, 0 failed" (R1-R21), 55 s
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release                               exit 0
+Test-TestAutomation.ps1 -Configuration Release -Expect Absent                           Test automation absent
+
+Test-EditorReadBack.ps1 output:
+== R1
+== R2
+== R3
+== R4
+== R5
+== R6
+== R7
+== R8
+== R9
+== R10
+== R11
+== R12
+== R13
+== R14
+== R15
+== R16
+== R17
+== R18
+== R19
+== R20
+== R21
+== 21 cases, 0 failed
