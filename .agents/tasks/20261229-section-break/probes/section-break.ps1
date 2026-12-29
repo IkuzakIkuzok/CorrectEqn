@@ -153,5 +153,35 @@ try {
         New-Sections '$$x^2$$'; [void]$Word.Selection.HomeKey(6); [void]$Word.Selection.MoveDown(4, 1, 1)
         "selection $($Word.Selection.Start)-$($Word.Selection.End) [$(Show $Word.Selection.Range)]"
         Invoke-Convert; Get-State; Get-Sections }
+    # S36-S41: manual page breaks (not to be trimmed) and continuous section breaks (to be kept).
+    Run 'S36 page break typed into the text: convert text and break' {
+        [void](New-Doc ('$$x^2$$' + [char]12 + 'second')); Show-Break; "paras=$($Doc.Paragraphs.Count) sections=$($Doc.Sections.Count) text=[$(Show $Doc.Content)]"
+        Select-Range 0 8; Invoke-Convert; Get-State; Get-Sections }
+    Run 'S37 page break typed into the text: paste inline over text and break' {
+        [void](New-Doc ('abc' + [char]12 + 'second')); Select-Range 0 4; Invoke-Paste '$y$'; Get-State; Get-Sections }
+    Run 'S38 page break paragraph (InsertBreak 7): selection ending with the break character' {
+        [void](New-Doc '$$x^2$$'); $Doc.Range(7, 7).InsertBreak(7); $Doc.Range($Doc.Content.End - 1, $Doc.Content.End - 1).InsertAfter('second')
+        "paras=$($Doc.Paragraphs.Count) text=[$(Show $Doc.Content)]"
+        foreach ($p in @($Doc.Paragraphs)) { "  paragraph $($p.Range.Start)-$($p.Range.End) [$(Show $p.Range)]" }
+        $f = $Doc.Paragraphs.Item(2).Range.Start; Select-Range 0 ($f + 1); Invoke-Convert; Get-State; Get-Sections }
+    Run 'S39 page break paragraph: whole first paragraph and the page break paragraph' {
+        [void](New-Doc '$$x^2$$'); $Doc.Range(7, 7).InsertBreak(7); $Doc.Range($Doc.Content.End - 1, $Doc.Content.End - 1).InsertAfter('second')
+        Select-Range 0 $Doc.Paragraphs.Item(2).Range.End; Invoke-Convert; Get-State; Get-Sections }
+    Run 'S40 continuous break as InsertBreak(3) gives it' {
+        [void](New-Doc '$$x^2$$'); $Doc.Range(7, 7).InsertBreak(3); $Doc.Range($Doc.Content.End - 1, $Doc.Content.End - 1).InsertAfter('second')
+        Show-Break; Get-Sections; foreach ($s in @($Doc.Sections)) { "  start=$($s.PageSetup.SectionStart) left=$($s.PageSetup.LeftMargin)" } }
+    Run 'S41 continuous section, start set to 0, convert with the break, undo, save and reopen' {
+        [void](New-Doc '$$x^2$$'); $Doc.Range(7, 7).InsertBreak(3); $Doc.Range($Doc.Content.End - 1, $Doc.Content.End - 1).InsertAfter('second')
+        $Doc.Sections.Item(2).PageSetup.SectionStart = 0
+        $Doc.Sections.Item(1).PageSetup.LeftMargin = 144
+        $Doc.Sections.Item(1).Headers.Item(1).Range.Text = 'H1'
+        $Doc.Sections.Item(2).Headers.Item(1).LinkToPrevious = $false
+        $Doc.Sections.Item(2).Headers.Item(1).Range.Text = 'H2'
+        $show = { Get-Sections; foreach ($s in @($Doc.Sections)) { "  start=$($s.PageSetup.SectionStart) left=$($s.PageSetup.LeftMargin)" } }
+        & $show; $before = Get-Fingerprint
+        Select-Range 0 (First-End); Invoke-Convert; Get-State; & $show
+        Undo-Check $before; [void]$Doc.Redo(1); Get-State; & $show
+        $path = Join-Path $Work 's41.docx'; $Doc.SaveAs2([string]$path, 16); $Doc.Close([ref]0)
+        $script:Doc = $Word.Documents.Open($path); Get-State; & $show }
 }
 finally { Stop-Probe }
