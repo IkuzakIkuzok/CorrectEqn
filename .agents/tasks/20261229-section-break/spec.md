@@ -181,6 +181,8 @@ of the display or inline `x^2`: `` `r `` + U+1D465 + `` `r2`r ``.
   other checks stay as they are, apart from the two doc comments named in 3.2 (no merging of the two trims, no
   reordering of the existing checks).
 
+**Later note (2026-12-30)**: The item "Issue #61 (a space selected with the LaTeX is deleted) and issues #65–#68 (content controls)": the issue #61 part is resolved in task 20261230-selected-space (issue #61). A conversion of a selection whose result is an inline equation, a reference or a logo now keeps the white space selected around the LaTeX; issues #65–#68 are not affected.
+
 ## 6. Implementation freedom
 
 - The order of the conditions in `TrimSectionBreak`, and how the one-character range is made (within 3.2).
