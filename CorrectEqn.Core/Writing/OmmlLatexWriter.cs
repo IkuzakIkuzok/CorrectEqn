@@ -138,6 +138,17 @@ public static partial class OmmlLatexWriter
 
     private static string? Property(XElement node, string name) => Value(node.Element(M + (node.Name.LocalName + "Pr")), name);
 
+    private static bool IsOperatorName(XElement run)
+    {
+        foreach (var ancestor in run.Ancestors())
+        {
+            if (ancestor.Name.Namespace != M) continue;
+            if (ancestor.Name.LocalName == "fName") return true;
+            if (ancestor.Name.LocalName is "sub" or "sup" or "lim") return false;
+        }
+        return false;
+    }
+
     private static XElement Normalize(XElement source, MathMode mode)
     {
         var math = new XElement(source);
@@ -170,8 +181,12 @@ public static partial class OmmlLatexWriter
                 node.AddFirst(E("barPr", Val("pos", "bot")));
             if (node.Name == M + "barPr" && node.Element(M + "pos") is null)
                 node.AddFirst(Val("pos", "bot"));
+            const string bottomCurlyBracket = "\u23DF"; // BOTTOM CURLY BRACKET
+            if (node.Name == M + "groupChr" && node.Element(M + "groupChrPr") is null)
+                node.AddFirst(E("groupChrPr", Val("chr", bottomCurlyBracket), Val("pos", "bot"), Val("vertJc", "top")));
             if (node.Name == M + "groupChrPr")
             {
+                if (node.Element(M + "chr") is null) node.AddFirst(Val("chr", bottomCurlyBracket));
                 if (node.Element(M + "vertJc") is null) node.Add(Val("vertJc", "top"));
                 if (node.Element(M + "pos") is null) Child(node, "vertJc").AddBeforeSelf(Val("pos", "bot"));
             }
@@ -179,6 +194,7 @@ public static partial class OmmlLatexWriter
             {
                 ("radPr", "degHide") or ("naryPr", "subHide" or "supHide") => "0",
                 ("dPr", "begChr") => "(",
+                ("dPr", "sepChr") => "|",
                 ("dPr", "endChr") => ")",
                 ("naryPr", "chr") => "∫",
                 ("accPr", "chr") => "\u0302",
@@ -209,7 +225,7 @@ public static partial class OmmlLatexWriter
                 run.Remove();
                 continue;
             }
-            if (run.Element(M + "rPr")?.Element(M + "nor") is null && !run.Ancestors(M + "fName").Any())
+            if (run.Element(M + "rPr")?.Element(M + "nor") is null && !IsOperatorName(run))
             {
                 text.Value = text.Value
                     .Replace('-', '\u2212') // MINUS SIGN

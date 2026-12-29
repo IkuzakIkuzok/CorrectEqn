@@ -1,0 +1,49 @@
+--- CorrectEqn.Core/Writing/OmmlLatexWriter.cs	2026-12-28 19:24:51.111052300 +0900
++++ prototype/CorrectEqn.Core/Writing/OmmlLatexWriter.cs	2026-12-29 15:06:29.108843000 +0900
+@@ -170,8 +170,11 @@
+                 node.AddFirst(E("barPr", Val("pos", "bot")));
+             if (node.Name == M + "barPr" && node.Element(M + "pos") is null)
+                 node.AddFirst(Val("pos", "bot"));
++            if (node.Name == M + "groupChr" && node.Element(M + "groupChrPr") is null)
++                node.AddFirst(E("groupChrPr", Val("chr", "\u23DF"), Val("pos", "bot"), Val("vertJc", "top"))); // BOTTOM CURLY BRACKET
+             if (node.Name == M + "groupChrPr")
+             {
++                if (node.Element(M + "chr") is null) node.AddFirst(Val("chr", "\u23DF")); // BOTTOM CURLY BRACKET
+                 if (node.Element(M + "vertJc") is null) node.Add(Val("vertJc", "top"));
+                 if (node.Element(M + "pos") is null) Child(node, "vertJc").AddBeforeSelf(Val("pos", "bot"));
+             }
+@@ -180,6 +183,7 @@
+                 ("radPr", "degHide") or ("naryPr", "subHide" or "supHide") => "0",
+                 ("dPr", "begChr") => "(",
+                 ("dPr", "endChr") => ")",
++                ("dPr", "sepChr") => "|",
+                 ("naryPr", "chr") => "∫",
+                 ("accPr", "chr") => "\u0302",
+                 _ => null,
+@@ -209,7 +213,7 @@
+                 run.Remove();
+                 continue;
+             }
+-            if (run.Element(M + "rPr")?.Element(M + "nor") is null && !run.Ancestors(M + "fName").Any())
++            if (run.Element(M + "rPr")?.Element(M + "nor") is null && !InOperatorName(run))
+             {
+                 text.Value = text.Value
+                     .Replace('-', '\u2212') // MINUS SIGN
+@@ -234,6 +238,17 @@
+         return math;
+     }
+ 
++    // The name of a function, not its scripts or limits: no m:sub, m:sup or m:lim lies between the run and its m:fName.
++    private static bool InOperatorName(XElement run)
++    {
++        foreach (var ancestor in run.Ancestors())
++        {
++            if (ancestor.Name == M + "fName") return true;
++            if (ancestor.Name == M + "sub" || ancestor.Name == M + "sup" || ancestor.Name == M + "lim") return false;
++        }
++        return false;
++    }
++
+     private static Dictionary<string, string> Reverse(IReadOnlyDictionary<string, string> commands) =>
+         commands.GroupBy(pair => pair.Value).ToDictionary(group => group.Key, group => @"\" + group.First().Key);
+ 

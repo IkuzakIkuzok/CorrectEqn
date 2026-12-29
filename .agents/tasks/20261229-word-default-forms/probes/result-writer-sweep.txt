@@ -1,0 +1,37 @@
+# writer-sweep.ps1 with the current Core (c098bb5) and with the prototype (prototype.diff.txt).
+# Columns: mode, input, current Word-form result, prototype Word-form result (converter-form results are equal in all cases).
+cases 6769; converter-form results that differ: 0
+Word form refused, current: 32; prototype: 0
+prototype Word-form result different from its converter-form result (converter form writable): 0
+Display	\left(a\middle|b\right)	REFUSED m:e	\left(a\middle|b\right)
+Inline	\left(a\middle|b\right)	REFUSED m:e	\left(a\middle|b\right)
+Display	\ab(a\middle|b)	REFUSED m:e	\left(a\middle|b\right)
+Inline	\ab(a\middle|b)	REFUSED m:e	\left(a\middle|b\right)
+Display	\pab{a\middle|b}	REFUSED m:e	\left(a\middle|b\right)
+Inline	\pab{a\middle|b}	REFUSED m:e	\left(a\middle|b\right)
+Display	\left\langle a \middle\vert b \right\rangle	REFUSED m:endChr	\left\langle a\middle|b\right\rangle
+Inline	\left\langle a \middle\vert b \right\rangle	REFUSED m:endChr	\left\langle a\middle|b\right\rangle
+Display	\underbrace{a+b}_{n}	REFUSED m:groupChr	\underbrace{a+b}_{n}
+Inline	\underbrace{a+b}_{n}	REFUSED m:groupChr	\underbrace{a+b}_{n}
+Display	\left(a:\middle|:b\right)	REFUSED m:e	\left(a:\middle|:b\right)
+Inline	\left(a:\middle|:b\right)	REFUSED m:e	\left(a:\middle|:b\right)
+Display	\left(a,\middle|b\right)	REFUSED m:e	\left(a,\middle|b\right)
+Inline	\left(a,\middle|b\right)	REFUSED m:e	\left(a,\middle|b\right)
+Display	\left(x\color{red}\middle|y\right)z	REFUSED m:e	\left(x\middle|\color[HTML]{FF0000}y\right)z
+Inline	\left(x\color{red}\middle|y\right)z	REFUSED m:e	\left(x\middle|\color[HTML]{FF0000}y\right)z
+Display	\left(\color{red}x\middle|y\right)z	REFUSED m:e	\left(\color[HTML]{FF0000}x\middle|\color[HTML]{FF0000}y\right)z
+Inline	\left(\color{red}x\middle|y\right)z	REFUSED m:e	\left(\color[HTML]{FF0000}x\middle|\color[HTML]{FF0000}y\right)z
+Display	\left(\scriptstyle a\middle|b\right)	REFUSED m:e	\left(\scriptstyle a\middle|\scriptstyle b\right)
+Inline	\left(\scriptstyle a\middle|b\right)	REFUSED m:e	\left(\scriptstyle a\middle|\scriptstyle b\right)
+Display	\left. a \middle\vert b \right.	REFUSED m:endChr	\left.a\middle|b\right.
+Inline	\left. a \middle\vert b \right.	REFUSED m:endChr	\left.a\middle|b\right.
+Display	\left(x\middle|y\right)	REFUSED m:e	\left(x\middle|y\right)
+Inline	\left(x\middle|y\right)	REFUSED m:e	\left(x\middle|y\right)
+Display	\left( x \middle| y \right)	REFUSED m:e	\left(x\middle|y\right)
+Inline	\left( x \middle| y \right)	REFUSED m:e	\left(x\middle|y\right)
+Display	\underbrace{a+b}_{2}	REFUSED m:groupChr	\underbrace{a+b}_{2}
+Inline	\underbrace{a+b}_{2}	REFUSED m:groupChr	\underbrace{a+b}_{2}
+Display	\left\langle a\middle|b\right\rangle+\left.x\right|+\Bigl[x\Bigr]+\ab<a>+\pab{b}	REFUSED m:endChr	\left\langle a\middle|b\right\rangle+\left.x\right|+[x]+\left\langle a\right\rangle+\left(b\right)
+Inline	\left\langle a\middle|b\right\rangle+\left.x\right|+\Bigl[x\Bigr]+\ab<a>+\pab{b}	REFUSED m:endChr	\left\langle a\middle|b\right\rangle+\left.x\right|+[x]+\left\langle a\right\rangle+\left(b\right)
+Display	\overbrace{a+b}^n+\underbrace{a+b}_n+\overset a=+\stackrel b=+\underset c=	REFUSED m:groupChr	\overbrace{a+b}^{n}+\underbrace{a+b}_{n}+\overset{a}{=}+\overset{b}{=}+\underset{c}{=}
+Inline	\overbrace{a+b}^n+\underbrace{a+b}_n+\overset a=+\stackrel b=+\underset c=	REFUSED m:groupChr	\overbrace{a+b}^{n}+\underbrace{a+b}_{n}+\overset{a}{=}+\overset{b}{=}+\underset{c}{=}

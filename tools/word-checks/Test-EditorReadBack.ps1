@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R12).
+Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R21).
 
 .DESCRIPTION
 Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
@@ -104,6 +104,15 @@ $cases = [ordered]@{
     R10 = { Test-ReadBack $doc '\underline{\underline{x}_2}_2' '\underline{\underline{x}_{2}}_{2}' -Display }
     R11 = { Test-ReadBack $doc '\sum_{i}(-1)^i a_i' '\sum_{i}(-1)^{i}a_{i}' -Display }
     R12 = { Test-ReadBack $doc "x^{-1}+a*b+f'" -Display }
+    R13 = { Test-ReadBack $doc '\sin^{-1}x' }
+    R14 = { Test-ReadBack $doc '\lim_{x\to-1}f(x)' -Display }
+    R15 = { Test-ReadBack $doc '\max_{x^{*}}f' }
+    R16 = { Test-ReadBack $doc "\inf_{x'}f" }
+    R17 = { Test-ReadBack $doc '\operatorname{a-b}^{-1}x' }
+    R18 = { Test-ReadBack $doc '\underbrace{a+b}' }
+    R19 = { Test-ReadBack $doc '\underbrace{a+b}_{n}' -Display }
+    R20 = { Test-ReadBack $doc '\left(a\middle|b\right)' }
+    R21 = { Test-ReadBack $doc '\left\{x\,\middle|\,y\right\}' }
 }
 
 # powershell -File passes "-Case R1,R2" as one string.

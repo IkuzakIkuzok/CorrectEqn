@@ -307,8 +307,10 @@ public sealed class OmmlLatexWriterTests
         var math = new XElement(equation);
         foreach (var text in math.Descendants(M + "r").Elements(M + "t"))
         {
-            if (text.Parent!.Element(M + "rPr")?.Element(M + "nor") is not null || text.Ancestors(M + "fName").Any())
-                continue;
+            if (text.Parent!.Element(M + "rPr")?.Element(M + "nor") is not null) continue;
+            var scope = text.Ancestors().FirstOrDefault(a => a.Name.Namespace == M
+                && a.Name.LocalName is "fName" or "sub" or "sup" or "lim");
+            if (scope?.Name == M + "fName") continue;
             text.Value = text.Value
                 .Replace('\u2212', '-') // MINUS SIGN
                 .Replace('\u2217', '*') // ASTERISK OPERATOR
@@ -317,8 +319,11 @@ public sealed class OmmlLatexWriterTests
         foreach (var (parent, property, value) in new[]
         {
             ("barPr", "pos", "bot"), ("groupChrPr", "pos", "bot"), ("groupChrPr", "vertJc", "top"),
+            ("groupChrPr", "chr", "\u23DF"), // BOTTOM CURLY BRACKET
+            ("dPr", "begChr", "("), ("dPr", "sepChr", "|"), ("dPr", "endChr", ")"),
         })
             math.Descendants(M + parent).Elements(M + property).Where(p => (string?)p.Attribute(M + "val") == value).Remove();
+        math.Descendants().Where(p => (p.Name == M + "groupChrPr" || p.Name == M + "dPr") && !p.HasElements).Remove();
         return math;
     }
 
@@ -349,12 +354,54 @@ public sealed class OmmlLatexWriterTests
     [InlineData(MathMode.Inline, @"\text{a*b}")]
     [InlineData(MathMode.Inline, @"\text{it's}")]
     [InlineData(MathMode.Inline, @"\operatorname{a-b}x")]
+    [InlineData(MathMode.Inline, @"\sin^{-1}x")]
+    [InlineData(MathMode.Inline, @"\log_{-1}x")]
+    [InlineData(MathMode.Inline, @"\lim_{x\to-1}f(x)")]
+    [InlineData(MathMode.Inline, @"\lim_{x\to0^{-}}f")]
+    [InlineData(MathMode.Inline, @"\max_{x^{*}}f")]
+    [InlineData(MathMode.Inline, @"\inf_{x'}f")]
+    [InlineData(MathMode.Inline, @"\sin^{-1}_{-2}x", @"\sin_{-2}^{-1}x")]
+    [InlineData(MathMode.Inline, @"\operatorname{a-b}^{-1}x")]
+    [InlineData(MathMode.Display, @"\lim_{x\to-1}f(x)")]
+    [InlineData(MathMode.Display, @"\inf_{x'}f")]
+    [InlineData(MathMode.Display, @"\operatorname*{arg\,max}_{x\ge-1}f", @"\operatorname*{arg\,max}_{x\geq-1}f")]
+    [InlineData(MathMode.Inline, @"\sin^{\operatorname{a-b}}x")]
+    [InlineData(MathMode.Inline, @"\sin_{\text{e-mail}}x")]
+    [InlineData(MathMode.Inline, @"\sin x-\cos x")]
+    [InlineData(MathMode.Inline, @"\underbrace{a+b}")]
+    [InlineData(MathMode.Inline, @"\underbrace{a+b}_{2}")]
+    [InlineData(MathMode.Display, @"\underbrace{a+b}_{n}")]
+    [InlineData(MathMode.Inline, @"\left(a\middle|b\right)")]
+    [InlineData(MathMode.Inline, @"\left\{x\,\middle|\,y\right\}")]
+    [InlineData(MathMode.Inline, @"\left.a\middle|b\right.")]
+    [InlineData(MathMode.Inline, @"\left(a\middle/b\right)")]
+    [InlineData(MathMode.Display, @"\left(a\middle|b\middle|c\right)")]
     public void WordAndConverterFormsHaveSameSpelling(MathMode mode, string source, string? expected = null)
     {
         var equation = Convert(source, mode);
         var word = WordForm(equation);
         Assert.Equal(expected ?? source, OmmlLatexWriter.Write(word, mode));
         Assert.Equal(expected ?? source, OmmlLatexWriter.Write(equation, mode));
+    }
+
+    [Theory]
+    [InlineData(MathMode.Inline, @"\underbrace{a+b}")]
+    [InlineData(MathMode.Inline, @"\underbrace{a+b}_{2}")]
+    [InlineData(MathMode.Display, @"\underbrace{a+b}_{n}")]
+    public void MissingGroupCharacterMeansUnderbrace(MathMode mode, string source)
+    {
+        var equation = Convert(source, mode);
+        equation.Descendants(M + "groupChrPr").Elements(M + "chr").Single().Remove();
+        Assert.Equal(source, OmmlLatexWriter.Write(equation, mode));
+    }
+
+    [Fact]
+    public void OverbraceWithoutGroupCharacterIsRefused()
+    {
+        var equation = Convert(@"\overbrace{a+b}", MathMode.Inline);
+        equation.Descendants(M + "groupChrPr").Elements(M + "chr").Single().Remove();
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(equation, MathMode.Inline));
+        Assert.Equal("m:chr", error.Construct);
     }
 
     [Theory]

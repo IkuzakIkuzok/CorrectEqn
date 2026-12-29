@@ -530,7 +530,9 @@ means updating those paths and the scripts that call it.
   it never fails an insertion.
 - `OmmlLatexWriter` reads equations in the form `WordOpenXML` returns, not only as the converter writes them.
   Immediately after insertion, `WordOpenXML` returns U+002D, U+002A and U+0027 in math runs where the converter
-  wrote U+2212, U+2217 and U+2032, and leaves out default `m:pos` / `m:vertJc` values (see WORD-BEHAVIOR.md).
+  wrote U+2212, U+2217 and U+2032, the scripts and limits of a function name included, and leaves out default
+  properties: `m:pos` / `m:vertJc`, `m:chr` U+23DF (with it the whole `m:groupChrPr` of `\underbrace`), and
+  `m:begChr` / `m:sepChr` / `m:endChr` (see WORD-BEHAVIOR.md).
   The writer's normalization maps these forms back before checking and writing. Check writer changes against
   equations read back from Word, not only against the converter's OMML.
 - To remove exactly a given range in Word, text or paragraph marks, without changing the text around it, set
