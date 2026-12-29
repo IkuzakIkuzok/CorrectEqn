@@ -208,6 +208,8 @@ field's code and marks) and its paragraph mark.
   `InsertReferenceOrLogo` and `ConvertOrPaste` (apart from the one added line) stay as they are; no shared helper is
   drawn out of them for the new method. No other `UiStrings` entry changes.
 
+**Later note (2026-12-30)**: the Non-goals items on the empty paragraph after a tracked display replacement (T13, T20) and on the character left after a reference pasted over a numbered equation (T19) were resolved in task 20261229-tracked-display-replace (issues #71, #72).
+
 ## 6. Implementation freedom
 
 - The internal shape of `KeepsLabelWhileTracking` within 3.2 (the method name and signature are given).
@@ -277,6 +279,8 @@ refusal added no undo step: `Content.Text` then ends with `see \ref{eq:a}.` + ``
 - On main (`result-current.txt`): L1–L7 and L9 fail (no message, the call returns True); L8 and L10–L14 pass.
 - `InsertFromEditor` runs by reflection in the check's own process, where `UiStrings` falls back to English;
   `Test-PasteReplace.ps1` calls `UiStrings.UseForTests($false)` there, which the new check may do too.
+
+**Later note (2026-12-30)**: the item on L10–L12 ("replacing a display equation with Track Changes on also adds an empty last paragraph"): the paragraph is no longer added since task 20261229-tracked-display-replace (issue #71); L10–L12 passed unchanged there.
 
 ### Review case (Claude)
 
