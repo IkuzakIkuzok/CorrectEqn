@@ -1,6 +1,6 @@
 # Refuse a tracked replacement that keeps a label (issue #58)
 
-- Status: Draft
+- Status: Approved
 - Task ID: 20261229-tracked-label-replace
 - Branch: agents/tracked-label-replace
 
