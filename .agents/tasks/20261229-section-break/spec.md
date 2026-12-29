@@ -1,0 +1,264 @@
+# Keep a section break that ends the selection (issue #56)
+
+- Status: Draft
+- Task ID: 20261229-section-break
+- Branch: agents/section-break
+
+---
+
+## 1. Objective
+
+A paragraph that ends in a section break has the break as its mark: its last character is U+000C, and the break
+holds the settings of the section it ends (orientation, start type, headers). When the selection ends with that
+break, converting, pasting or inserting from the LaTeX editor replaces the break with the equation's paragraph, whose
+`w:pPr` is copied without `w:sectPr` (`FlatOpcPackage.Create`, task 20261210-paragraph-restore). No message is
+shown. The two sections become one, and the first takes the second's settings. A selection that crosses the break
+removes it the same way.
+
+Probes in Word (`probes/section-break.ps1`) show the break is kept whenever it is outside the replaced range: with
+only the text selected, at a caret, and when an equation in such a paragraph is replaced. A prototype
+(`probes/prototype.diff.txt`) leaves a final break out of the range and refuses a range that crosses a break. It keeps
+both sections in every case (`probes/result-current.txt`, `result-prototype.txt`; summary in `docs/WORD-BEHAVIOR.md`,
+"Paragraphs that end in a section break").
+
+Success means no conversion, paste or editor insertion removes a section break.
+
+No earlier spec lists this as a limitation. Task 20261210-paragraph-restore checked a paragraph *before* a section
+break; this task covers the paragraph that ends in it.
+
+## 2. Requirements
+
+- **R1 (final break kept):** When the selection's last character is a section break that ends its paragraph, the
+  break is left out of the range the add-in replaces. This applies to converting the selection, Paste LaTeX, and
+  inserting from the LaTeX editor.
+  - The result is that of the same selection without the break: the same text, equations, caret and revisions.
+  - Both sections keep their settings and their place.
+  - Example: `$$x^2$$` followed by the break, selected with the break and converted, gives a display equation followed
+    by the same break.
+- **R2 (break alone):** A selection of only that break becomes a caret before it, as a selection of an end-of-cell
+  mark alone does.
+  - Example: with `$$x^2$$` before the break, converting gives the display equation, as with the caret after `$$`.
+- **R3 (crossing a break refused):** A selection in the main text that spans two or more sections is not plain text.
+  Conversion, Paste LaTeX and opening the LaTeX editor refuse it with the existing message "Select text only."
+  (「文字列のみを選択してください。」). The document is not changed.
+- **R4 (no other change):** Selections that end in any other character, carets, the replacement of an existing
+  equation, and every story other than the main text behave as today.
+
+## 3. Design
+
+> Everything in this section is **Fixed**. Neither Codex nor Claude changes it without human approval.
+
+### 3.1 Public API
+
+No public API. Both changes are inside `CorrectEqn.Conversion.ConversionTarget` (internal).
+
+```csharp
+// Leaves a final section break out of a non-empty main-text range (R1, R2).
+internal static void TrimSectionBreak(Word.Range range)
+```
+
+### 3.2 Behavioral contract
+
+- **`TrimSectionBreak(range)`:** it does nothing unless all of these hold:
+  - the range is not empty;
+  - its story is the main text (`StoryType` `wdMainTextStory`);
+  - the one-character range `[End − 1, End)` (a `Duplicate` with `SetRange`) has `Text` `"\f"`;
+  - that character's `Paragraphs[1].Range.End` equals the range's `End`.
+
+  It then sets the range's `End` to `End − 1`. A manual page break is never trimmed: Word gives it a paragraph of its
+  own, ended by `\r` (WORD-BEHAVIOR.md).
+- **Where it runs:** `CheckSelectionStory` calls it right after `TrimEndOfCellMark(range)`, before it returns null.
+  - Every conversion, paste and editor check goes through `CheckSelectionStory`, so the trimmed range is the one
+    they check, read and replace.
+  - The editor reads `EditorConditions.CoversWholeParagraphs` from the untrimmed selection. The probe shows the same
+    result (S8, S28): covering a paragraph up to its break covers it up to its last character.
+  - The doc comments of `CheckSelectionStory` ("Then trims an end-of-cell mark off the range") and
+    `CheckInsertionTarget` ("Trims an end-of-cell mark off the range, as a conversion does") name the section break
+    too.
+- **`IsPlainText(range)`:** right after the existing first check, which returns false for an empty range or one
+  holding equations, fields or shapes, it also returns false when the range's story is the main text and
+  `range.Sections.Count > 1`.
+  - Each existing caller then refuses with "Select text only.", as for other non-text content:
+    `SelectionRefusal`, used by conversion, paste and the editor.
+  - The caret search (`FindMathAtCaret`) also uses `IsPlainText`. Its range lies within one paragraph, so it never
+    spans two sections.
+  - Probed: `Sections.Count` is 1 for a range that ends at the break, with or without it, and 2 for a range that
+    crosses it (S18, S32).
+- **Messages:** no new message. The refusal uses `UiStrings.SelectionNotPlainText` and the existing debug line
+  "Refused: selection is not plain text".
+- **Logging:** no new debug line. The existing "Resolved: range …" line shows the trimmed range.
+- **Exceptions, threading:** unchanged. `TrimSectionBreak` runs on Word's thread like the other checks. A COM error
+  from Word reaches the caller as from the other reads.
+
+Observed results that the Word check of section 7 pins (prototype, `result-prototype.txt`). x² stands for Word's text
+of the display or inline `x^2`: `` `r `` + U+1D465 + `` `r2`r ``.
+
+| Case (probe) | Text after | Equations | Caret | Sections after |
+|---|---|---|---|---|
+| Convert `$$x^2$$` + break, selection 0–8 (S1) | x² + `\f` + `second` + `` `r `` | 1 display | 7–7 | [0–7 landscape, H1] [7–14 portrait, H2] |
+| Convert `see $x^2$` + break, selection 4–10 (S2) | `see ` + x² + `\f` + `second` + `` `r `` | 1 inline | 10–10 | [0–11 landscape, H1] [11–18 portrait, H2] |
+| Paste `$x$` over `abc` + break, 0–4 (S6) | U+1D465 + `\f` + `second` + `` `r `` | 1 display | 2–2 | [0–3 landscape, H1] [3–10 portrait, H2] |
+| Paste `\TeX` over `abc` + break, 0–4 (S29) | `TEX` + `\f` + `second` + `` `r `` | 0 | 3–3 | [0–4 landscape, H1] [4–11 portrait, H2] |
+
+### 3.3 Structure
+
+- **Add-in:** only `CorrectEqn/Conversion/ConversionTarget.cs` changes. `FlatOpcPackage`, `InsertionState` and
+  `LatexSelectionConverter` do not change.
+- **Word check:** a new script `tools/word-checks/Test-SectionBreaks.ps1` with cases K1–K14 (section 7). It is built
+  like `Test-PrimeSpacing.ps1`:
+  - the same comment-based help (synopsis "Checks that section breaks survive conversion, paste and editor
+    insertion in hidden Word (K1-K14).");
+  - `-Configuration` and `-Case`;
+  - `ConversionHarness.ps1`, `Invoke-Conversion` and `Invoke-Paste`, and `InsertFromEditor` with a constructed
+    `EditorConditions`;
+  - one new document per case, `FAIL:` lines, the closing count line and exit code 1 on failure.
+- **`docs/DEVELOPMENT.md`:**
+  - In "Story conversion checks", add
+    `powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-SectionBreaks.ps1 -Configuration Release`
+    to the command block, after the `Test-TrackedParagraphEnd.ps1` line.
+  - In "Project layout", add a row after the `Test-TrackedParagraphEnd.ps1` row:
+    `` | `tools/word-checks/Test-SectionBreaks.ps1` | Checks that section breaks survive conversion, paste and editor insertion (see Story conversion checks) | ``
+- **`docs/WORD-BEHAVIOR.md`:** the probes are already recorded ("Paragraphs that end in a section break"). Codex does
+  not change it.
+- **User guide**, in "Limitations", bullet "Selections with non-text content": add one line after the line on table
+  cells.
+  - `docs/USAGE.md`: `A selection cannot cross a section break. A section break at the end of the selection is kept.`
+  - `docs/USAGE.ja.md`, after 「表のセル内の数式は変換できますが、セルをまたぐ範囲や表を含む範囲は変換できません。」:
+    `セクション区切りをまたぐ範囲は変換できません。範囲の最後にあるセクション区切りはそのまま残ります。`
+- **README:** no change.
+
+## 4. Constraints
+
+- **Compatibility:** no API, setting or message change.
+- **Dependencies:** none added.
+- **Do not modify:**
+  - `CorrectEqn.Core` (`FlatOpcPackage` included);
+  - the existing Word checks and the harness (`tools/harness/`);
+  - `docs/WORD-BEHAVIOR.md`;
+  - the probes and results under `.agents/tasks/` (this task's included);
+  - past task specs.
+- **Conventions:** follow `.editorconfig` and the analyzers; the build uses `-warnaserror`. Code and comments in
+  English.
+- **Design rules** (from DEVELOPMENT.md):
+  - The add-in writes nothing to the document but its own content. Here it writes less: it no longer removes a
+    section break.
+  - Positions come from the converted range's own story (`Duplicate` + `SetRange`), never from document-level ranges.
+  - To remove exactly a range, set `Range.Text = ""`, never `Range.Delete`. This task removes nothing new.
+- **Existing tests whose expectations change:** none expected.
+  - Core does not change, so its tests are unaffected.
+  - The existing Word checks select ranges that end before a paragraph's mark or at a `\r`, or carets. The only one
+    that adds section breaks, `Test-StoryConversions.ps1` (`Header2`, `HeaderLinked`, `Footer2`), converts in the
+    second section's header and footer, and in a main-text range of one paragraph without its mark.
+  - The full Word suite was not run against the prototype; the validation runs it on the implementation.
+
+## 5. Non-goals
+
+- Manual page breaks and column breaks inside a selection: they are text there and are replaced with it, as today.
+- Issue #61 (a space selected with the LaTeX is deleted) and issues #65–#68 (content controls).
+- `FlatOpcPackage.Create` keeps dropping `w:sectPr`: with the break outside the range, the replaced paragraph has none.
+- No new message for a selection that crosses a section break.
+
+## 6. Implementation freedom
+
+- The order of the conditions in `TrimSectionBreak`, and how the one-character range is made (within 3.2).
+- The structure of `Test-SectionBreaks.ps1` helpers (document setup, state reading), within 3.3.
+
+## 7. Acceptance criteria
+
+Expected values are copied from the prototype's run (`probes/result-prototype.txt`, probe case in parentheses).
+Main's results are in `probes/result-current.txt`.
+
+### Word check (Automated, `tools/word-checks/Test-SectionBreaks.ps1`, run by Claude)
+
+**Document of each case** (unless the row says otherwise), built as `New-Sections` in `probes/section-break.ps1`:
+- `Content.Text` = the case's text;
+- `InsertBreak` of the given type (2 = next page unless stated) at the end of that text;
+- `second` after the break;
+- section 1 `PageSetup.Orientation` 1 (landscape) and primary header `H1`;
+- section 2's primary header unlinked (`LinkToPrevious` false), with text `H2`.
+
+Unless the row says otherwise, "section 2" keeps its default portrait orientation (0) and start type 2.
+
+**Checked after each operation:**
+- the messages (none unless stated);
+- `Content.Text`;
+- the count and `OMath.Type` of `Document.OMaths`;
+- `Selection.Start` / `End`;
+- for each section: `Range.Start`, `Range.End`, `PageSetup.Orientation`, `PageSetup.SectionStart` and the primary
+  header's text without `\r`.
+
+"Sections as before" means the values read before the operation. **K1 result** means:
+- text x² + `\f` + `second` + `` `r `` (x² as in 3.2);
+- 1 display equation (`Type` 0), selection 7–7;
+- sections [0–7, landscape, start 2, `H1`] and [7–14, portrait, start 2, `H2`].
+
+"Undo restores" means `Document.Undo(1)` brings back the text and the sections read before the operation.
+
+| ID | Case (probe) | Operation | Expected | Req. |
+|----|--------------|-----------|----------|------|
+| K1 | `$$x^2$$` (S1) | Select 0–8 (text and break); `Invoke-Conversion` | K1 result; undo restores | R1 |
+| K2 | `see $x^2$` (S2) | Select 4–10; `Invoke-Conversion` | Text `see ` + x² + `\f` + `second` + `` `r ``; 1 inline equation (`Type` 1); selection 10–10; sections [0–11 landscape `H1`] [11–18 portrait `H2`]; undo restores | R1 |
+| K3 | `abc` (S5) | Select 0–4; `Invoke-Paste '$$x^2$$'` | Paste returns True; K1 result; undo restores | R1 |
+| K4 | `abc` (S6) | Select 0–4; `Invoke-Paste '$x$'` | Text U+1D465 + `\f` + `second` + `` `r ``; 1 equation, `Type` 0; selection 2–2; sections [0–3 landscape `H1`] [3–10 portrait `H2`] | R1 |
+| K5 | `abc` (S8) | Select 0–4; `InsertFromEditor` with `x^2`, replacing false, conditions (covers whole paragraphs true, `LatexMacros.Empty`) | Returns True; K1 result | R1 |
+| K6 | `abc` (S29) | Select 0–4; `Invoke-Paste '\TeX'` | Text `TEX` + `\f` + `second` + `` `r ``; no equation; selection 3–3; sections [0–4 landscape `H1`] [4–11 portrait `H2`] | R1 |
+| K7 | `$$x^2$$`, even-page break (type 4) (S14) | Select 0–8; `Invoke-Conversion` | K1 result, except section 2 has start 3 | R1 |
+| K8 | `$$x^2$$`, Track Changes on (S23) | Select 0–8; `Invoke-Conversion`; then `Revisions.AcceptAll()` | After conversion: text x² + `$$x^2$$` + `\f` + `second` + `` `r ``; 1 equation, `Type` 1; selection 14–14; 2 revisions; sections [0–14 landscape `H1`] [14–21 portrait `H2`]. After accepting: text and sections as in the K1 result, 1 equation, `Type` 0 | R1 |
+| K9 | `abc`, Track Changes on (S24) | Select 0–4; `Invoke-Paste '$x$'`; then `Revisions.AcceptAll()` | After paste: text U+1D465 + `abc` + `\f` + `second` + `` `r ``; 1 equation, `Type` 1; selection 2–2; sections [0–6 landscape `H1`] [6–13 portrait `H2`]. After accepting: text U+1D465 + `\f` + `second` + `` `r ``; sections [0–3 landscape `H1`] [3–10 portrait `H2`] | R1 |
+| K10 | `$$x^2$$` (S15) | Select 7–8 (the break alone); `Invoke-Conversion` | K1 result | R2 |
+| K11 | `x` (S16) | Select 0 to `Content.End`; `Invoke-Conversion` | Message `Select text only.`; text, selection (0–9) and sections as before; no equation | R3 |
+| K12 | `abc` (S17) | Select 0–7; `Invoke-Paste 'x'` | Paste returns False; message `Select text only.`; text, selection (0–7) and sections as before | R3 |
+| K13 | `abc` (S27, S28) | Select 0–7, then `CheckEditorTarget` on a `Duplicate` of the selection; then select 0–4 and the same | First: returns `Select text only.`; second: returns null | R3, R1 |
+| K14 | `$$x^2$$` (S25) | Select 0–8; `Invoke-Conversion`; save as .docx (format 16) in a temporary folder, close, reopen; select the collapsed range at the equation's `Range.End`; `Selection.TypeText('t')`; `Selection.TypeBackspace()` | After reopening: text and sections as in the K1 result. After typing: section 1 ends at 9 and `Range(End − 1, End)` of section 1 is `\f`; 2 sections. After Backspace: text and sections as in the K1 result. The temporary file is deleted | R1 |
+
+- Messages are compared as `Test-PasteLatex.ps1` does: the text the harness records, without the caption.
+- On main, K1–K10 and K12 fail (the sections become one), and K11 fails with the LaTeX error "This symbol or command
+  is not allowed here." K13's first part returns null on main.
+
+### Review case (Claude)
+
+| ID | Check | Req. |
+|----|-------|------|
+| A1 | `TrimSectionBreak` checks exactly the conditions of 3.2 and runs after `TrimEndOfCellMark`. `IsPlainText` adds only the main-text `Sections.Count > 1` check. The two doc comments name the section break. The DEVELOPMENT.md and USAGE texts match 3.3 | R1–R4 |
+
+### Manual case
+
+**Common start:** close Word. With the Office display language Japanese, start Word with a blank document. Set the
+input mode to half-width alphanumeric (any way). Show the formatting marks (any way, e.g. 「ホーム」 tab, 「編集記号の
+表示/非表示」).
+
+**Common end:** close Word without saving.
+
+| ID | Steps (after the common start) | Expected result | Req. | Verification |
+|----|--------------------------------|-----------------|------|--------------|
+| M1 | 1. Type `$$x^2$$` in the document. 2. In the ribbon, 「レイアウト」 tab, click 「区切り」, then 「次のページから」. 3. Type `second` (the caret is on page 2). 4. Press Ctrl+Home. 5. In the ribbon, 「レイアウト」 tab, click 「印刷の向き」, then 「横」. 6. Press Ctrl+Home, then Ctrl+Shift+↓. 7. In the ribbon, 「挿入」 tab, 「LaTeX」 group, click 「LaTeX → 数式」. | Before step 7: the selection highlight covers `$$x^2$$` and the line 「セクション区切り (次のページから)」. After step 7: no message box; page 1 holds the display equation x² followed by the line 「セクション区切り (次のページから)」; page 1 is wider than it is tall; `second` is on page 2, which is taller than it is wide. | R1 | Manual |
+
+## 8. Validation
+
+```sh
+dotnet format CorrectEqn.slnx --verify-no-changes --severity info
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -warnaserror -nologo -v:m
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-EditorTextBox.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-EditorWindow.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/harness/Test-ConversionHarness.ps1
+dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
+dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release -p:EnableTestAutomation=true
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Present
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-MessageRecorder.ps1 -Configuration Release
+# every command of DEVELOPMENT.md "Story conversion checks", Test-SectionBreaks.ps1 included
+MSBuild CorrectEqn.slnx -restore -p:Configuration=Release
+powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -Configuration Release -Expect Absent
+```
+
+- Codex runs format and `dotnet test`, and nothing that needs MSBuild or Word.
+- Claude runs the rest. Word must be closed for the Word checks.
+- Before `Test-EditorTextBox.ps1`, `Test-EditorWindow.ps1`, `Test-ConversionHarness.ps1` and the Word checks, Claude
+  asks the human for a standing task not to type and not to start Word until Claude reports the end.
+- The last two commands restore the normal add-in build.
+- M1 is run by the human on the normal build, after the automated validation.
+
+## 9. Open questions
+
+-
