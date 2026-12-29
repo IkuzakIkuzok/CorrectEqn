@@ -1,6 +1,6 @@
 # Read back function scripts, \underbrace and \middle| in Word's form (issues #57, #59)
 
-- Status: Draft
+- Status: Approved
 - Task ID: 20261229-word-default-forms
 - Branch: agents/word-default-forms
 
