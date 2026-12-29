@@ -1,0 +1,67 @@
+diff --git a/CorrectEqn/Conversion/LatexSelectionConverter.cs b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+index 12b83bb..67fadd4 100644
+--- a/CorrectEqn/Conversion/LatexSelectionConverter.cs
++++ b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+@@ -97,10 +97,14 @@ internal static class LatexSelectionConverter
+             var oldLabels = replacing ? ReadOldLabels(range) : [];
+             var updateOld = replacing && (oldLabels.Length != 0 || range.Fields.Cast<Word.Field>().Any(EquationFields.IsEquationSequence));
+             if (reading.Kind is EquationReadingKind.Reference or EquationReadingKind.Logo)
++            {
++                if (!paste) TrackedText.ExcludeOuterWhiteSpace(range);
+                 return InsertReferenceOrLogo(application, range, origin, reading, oldLabels, updateOld, out insertion);
++            }
+ 
+             var paragraph = GetEquationParagraph(ref reading, origin, ref context, out var correctedText);
+             if (paragraph is null) return false;
++            if (!paste && !IsDisplay(paragraph)) TrackedText.ExcludeOuterWhiteSpace(range);
+             if (!TryPrepareEquationRange(range, paragraph, origin, paste && fromCaret, out var automatic)) return false;
+             var labels = EquationLabels.Of(paragraph);
+             if (HasLabelConflict(range, oldLabels, labels)) return false;
+diff --git a/CorrectEqn/Conversion/TrackedText.cs b/CorrectEqn/Conversion/TrackedText.cs
+index 6d54bcf..7be0580 100644
+--- a/CorrectEqn/Conversion/TrackedText.cs
++++ b/CorrectEqn/Conversion/TrackedText.cs
+@@ -30,6 +30,8 @@ internal static class TrackedText
+         {
+             if (!LeftOut(revision)) continue;
+             var part = revision.Range;
++            // PROTOTYPE: Word can report a revision that does not overlap the range.
++            if (part.End <= position || part.Start >= end) continue;
+             omitted.Add((Math.Max(position, part.Start), Math.Min(end, part.End)));
+         }
+         foreach (var (start, stop) in omitted.OrderBy(item => item.Start))
+@@ -49,6 +51,34 @@ internal static class TrackedText
+ 
+     internal static string FinalText(Word.Range range) => string.Concat(FinalPieces(range).Select(PieceText));
+ 
++    // PROTOTYPE: shrink the range to its core. Walks positions one at a time from each end, so that hidden text, which
++    // Range.Text leaves out while it is not shown, is skipped like white space.
++    internal static void ExcludeOuterWhiteSpace(Word.Range range)
++    {
++        var pieces = FinalPieces(range).Select(piece => (piece.Start, piece.End)).ToList();
++        int? start = null, end = null;
++        foreach (var (pieceStart, pieceEnd) in pieces)
++        {
++            for (var p = pieceStart; p < pieceEnd && start is null; p++)
++                if (!IsOuter(p)) start = p;
++            if (start is not null) break;
++        }
++        for (var i = pieces.Count - 1; i >= 0 && end is null; i--)
++        {
++            for (var p = pieces[i].End - 1; p >= pieces[i].Start && end is null; p--)
++                if (!IsOuter(p)) end = p + 1;
++        }
++        if (start is null || end is null) return;
++        DebugLog.Write(() => $"Excluding outer white space: {range.Start}-{range.End} to {start}-{end}");
++        range.SetRange(start.Value, end.Value);
++
++        bool IsOuter(int position)
++        {
++            var text = Slice(range, position, position + 1).Text;
++            return string.IsNullOrEmpty(text) || text.All(char.IsWhiteSpace);
++        }
++    }
++
+     // In All Markup Word still breaks paragraphs at deleted marks. In other views it may already
+     // have joined them. Only cross a boundary when its mark belongs to an omitted revision.
+     internal static Word.Range FinalParagraphs(Word.Range range)
