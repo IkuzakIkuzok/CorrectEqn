@@ -185,7 +185,8 @@ In the tables of this section, `\|` inside a cell is the Markdown escape for the
 text, where `equation` is the converter's `m:oMath` of the source. The cases N1–N4 extend the existing theory
 `WordAndConverterFormsHaveSameSpelling`; a case the theory already has (inline `\operatorname{a-b}x` and inline
 `\underbrace{a+b}_{n}`) stays as it is and is not added a second time (analyzer xUnit1025: "InlineData should be unique within the Theory it belongs to").
-"Today" is the current writer (c098bb5) on the new helper's Word form (`result-core-word-form-current.txt`). Today's
+"Today" is the current writer (c098bb5) on the row's input: the new helper's Word form for N1–N4, the edited
+converter form for N5 and N6 (`result-core-word-form-current.txt`, its "chr only" column for N5 and N6). Today's
 helper leaves the runs under `m:fName`, `m:chr` and the `m:dPr` defaults in place, so on its form the current writer
 would pass N1–N4.
 
@@ -199,7 +200,7 @@ would pass N1–N4.
 | N6 | The converter's `m:oMath` of inline `\overbrace{a+b}` with only `m:chr` removed | `OmmlNotWritableException` with `Construct` `m:chr` (a missing `m:chr` is U+23DF, not ignored) | Refused with `m:groupChr` | R3, 3.2 |
 
 - The existing tests `MissingBarPropertiesMeanUnderline`, `OperatorNamePreservesMinusSign` and the refusal tests
-  for `^` and `~` pass unchanged (R5).
+  for `^` and `~` (`UnsupportedMathCharactersRemainLiteralInText`) pass unchanged (R5).
 
 ### Word check (Automated, `tools/word-checks/Test-EditorReadBack.ps1`, run by Claude)
 
@@ -225,7 +226,7 @@ The new cases use the script's existing `Test-ReadBack` and its expectations:
   `InsertFromEditor`; both insert the converter's output through `InsertionState`.
 - Today (`result-word-forms-current.txt`) all nine are refused. With the prototype all nine are read, and each
   unedited replacement keeps the `m:oMath` and the text.
-- R1–R12 pass unchanged.
+- The script's existing cases R1–R12 pass unchanged.
 
 ### Sweep (Automated, run by Claude)
 
@@ -262,6 +263,7 @@ powershell -ExecutionPolicy Bypass -File tools/checks/Test-TestAutomation.ps1 -C
 - Codex runs format, `dotnet test`, and nothing that needs MSBuild, Word or `<scratchpad>`.
 - The editor's text box and window scripts and the harness self-test are left out: the add-in does not change.
 - Claude runs the rest, with Word closed for the Word check.
+  - Before the sweeps, Claude puts `CorrectEqn.Core.dll` built in Release from `main` (c098bb5) in `<scratchpad>/main`.
   - Before the Word check, Claude asks the human for a standing task not to start Word until Claude reports the end.
   - The last two commands restore the normal add-in build.
 
