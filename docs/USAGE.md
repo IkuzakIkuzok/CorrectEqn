@@ -23,6 +23,9 @@ is inside or right after it.
 After a conversion the caret is placed where you continue writing: right after an inline equation or a reference,
 or at the start of the paragraph after a display equation (an empty paragraph is added when there is none).
 
+Spaces, tabs and line breaks selected before or after the LaTeX stay in the document; only the LaTeX is replaced.
+A display equation takes its whole paragraph, so for one the whole selection is replaced.
+
 One conversion is one undo step (“LaTeX → Equation” in Word's undo list). On an error, a message shows the reason and the
 place in the input (`⟨here⟩`), and the document is left unchanged.
 
