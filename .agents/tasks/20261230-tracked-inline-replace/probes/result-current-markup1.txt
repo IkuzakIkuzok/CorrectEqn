@@ -1,0 +1,297 @@
+Word 16.0.20625
+00:41:14 start G1 editor $c$ over $a+b$, tracked, type, accept
+== G1 editor $c$ over $a+b$, tracked, type, accept
+   -- before
+     tracking=True paras=1 maths=1 sel=9-9 story=1
+     p1 0-15 [see {U+1D44E}+{U+1D44F} here<P>]
+     math 4-9 type=1 [{U+1D44E}+{U+1D44F}]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=11-11 story=1
+     p1 0-17 [see {U+1D450}{U+1D44E}+{U+1D44F} here<P>]
+     math 4-11 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+   -- after typing Z at the selection
+     tracking=True paras=1 maths=1 sel=13-13 story=1
+     p1 0-19 [see {U+1D450}{U+1D44E}+{U+1D44F}{U+1D44D} here<P>]
+     math 4-13 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}{U+1D44D}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+     revision type=1 11-13 [{U+1D44D}]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=1 maths=1 sel=6-6 story=1
+     p1 0-12 [see {U+1D450} here<P>]
+     math 4-6 type=1 [{U+1D450}]
+   (7671 ms)
+00:41:22 start G2 paste $c$ over $a+b$, tracked, type, accept
+== G2 paste $c$ over $a+b$, tracked, type, accept
+   -- before
+     tracking=True paras=1 maths=1 sel=9-9 story=1
+     p1 0-15 [see {U+1D44E}+{U+1D44F} here<P>]
+     math 4-9 type=1 [{U+1D44E}+{U+1D44F}]
+   paste returned True, msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=11-11 story=1
+     p1 0-17 [see {U+1D450}{U+1D44E}+{U+1D44F} here<P>]
+     math 4-11 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+   -- after typing Z at the selection
+     tracking=True paras=1 maths=1 sel=13-13 story=1
+     p1 0-19 [see {U+1D450}{U+1D44E}+{U+1D44F}{U+1D44D} here<P>]
+     math 4-13 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}{U+1D44D}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+     revision type=1 11-13 [{U+1D44D}]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=1 maths=1 sel=6-6 story=1
+     p1 0-12 [see {U+1D450} here<P>]
+     math 4-6 type=1 [{U+1D450}]
+   (4557 ms)
+00:41:26 start G3 editor $c$ over $a+b$ at the end of its paragraph, tracked, type, accept
+== G3 editor $c$ over $a+b$ at the end of its paragraph, tracked, type, accept
+   -- before
+     tracking=True paras=2 maths=1 sel=9-9 story=1
+     p1 0-10 [see {U+1D44E}+{U+1D44F}<P>]
+     p2 10-14 [end<P>]
+     math 4-9 type=1 [{U+1D44E}+{U+1D44F}]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=3 maths=2 sel=6-6 story=1
+     p1 0-7 [see {U+1D450}<P>]
+     p2 7-13 [{U+1D44E}+{U+1D44F}<P>]
+     p3 13-17 [end<P>]
+     math 4-6 type=1 [{U+1D450}]
+     math 7-12 type=0 [{U+1D44E}+{U+1D44F}]
+     revision type=1 4-7 [{U+1D450}<P>]
+     revision type=2 7-13 [{U+1D44E}+{U+1D44F}<P>]
+   -- after typing Z at the selection
+     tracking=True paras=3 maths=2 sel=8-8 story=1
+     p1 0-9 [see {U+1D450}{U+1D44D}<P>]
+     p2 9-15 [{U+1D44E}+{U+1D44F}<P>]
+     p3 15-19 [end<P>]
+     math 4-8 type=1 [{U+1D450}{U+1D44D}]
+     math 9-14 type=0 [{U+1D44E}+{U+1D44F}]
+     revision type=1 4-9 [{U+1D450}{U+1D44D}<P>]
+     revision type=2 9-15 [{U+1D44E}+{U+1D44F}<P>]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=2 maths=1 sel=6-6 story=1
+     p1 0-7 [see {U+1D450}<P>]
+     p2 7-11 [end<P>]
+     math 4-6 type=1 [{U+1D450}]
+   (4736 ms)
+00:41:31 start G4 editor $c$ over $a+b$, off, type
+== G4 editor $c$ over $a+b$, off, type
+   -- before
+     tracking=False paras=1 maths=1 sel=9-9 story=1
+     p1 0-15 [see {U+1D44E}+{U+1D44F} here<P>]
+     math 4-9 type=1 [{U+1D44E}+{U+1D44F}]
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=False paras=1 maths=1 sel=6-6 story=1
+     p1 0-12 [see {U+1D450} here<P>]
+     math 4-6 type=1 [{U+1D450}]
+   -- after typing Z at the selection
+     tracking=False paras=1 maths=1 sel=8-8 story=1
+     p1 0-14 [see {U+1D450}{U+1D44D} here<P>]
+     math 4-8 type=1 [{U+1D450}{U+1D44D}]
+   backspace restores: True
+   (3789 ms)
+00:41:35 start G5 convert $a+b$ LaTeX, tracked, type, accept
+== G5 convert $a+b$ LaTeX, tracked, type, accept
+   -- before
+     tracking=True paras=1 maths=0 sel=0-0 story=1
+     p1 0-15 [see $a+b$ here<P>]
+   convert: msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=9-9 story=1
+     p1 0-20 [see {U+1D44E}+{U+1D44F}$a+b$ here<P>]
+     math 4-9 type=1 [{U+1D44E}+{U+1D44F}]
+     revision type=1 4-9 [{U+1D44E}+{U+1D44F}]
+     revision type=2 9-14 [$a+b$]
+   -- after typing Z at the selection
+     tracking=True paras=1 maths=1 sel=11-11 story=1
+     p1 0-22 [see {U+1D44E}+{U+1D44F}{U+1D44D}$a+b$ here<P>]
+     math 4-11 type=1 [{U+1D44E}+{U+1D44F}{U+1D44D}]
+     revision type=1 4-11 [{U+1D44E}+{U+1D44F}{U+1D44D}]
+     revision type=2 11-16 [$a+b$]
+   backspace restores: True
+   -- after AcceptAll and Fields.Update
+     tracking=False paras=1 maths=1 sel=9-9 story=1
+     p1 0-15 [see {U+1D44E}+{U+1D44F} here<P>]
+     math 4-9 type=1 [{U+1D44E}+{U+1D44F}]
+   (3210 ms)
+00:41:38 start G6-as-is caret strategy after editor replacement
+== G6-as-is caret strategy after editor replacement
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=11-11 story=1
+     p1 0-17 [see {U+1D450}{U+1D44E}+{U+1D44F} here<P>]
+     math 4-11 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+   -- caret by as-is
+     in markup: sel=11-11 selMaths=1 selType=1
+   -- after typing Z at the selection
+     tracking=True paras=1 maths=1 sel=13-13 story=1
+     p1 0-19 [see {U+1D450}{U+1D44E}+{U+1D44F}{U+1D44D} here<P>]
+     math 4-13 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}{U+1D44D}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+     revision type=1 11-13 [{U+1D44D}]
+   backspace restores: True
+   (4965 ms)
+00:41:43 start G6-end caret strategy after editor replacement
+== G6-end caret strategy after editor replacement
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=11-11 story=1
+     p1 0-17 [see {U+1D450}{U+1D44E}+{U+1D44F} here<P>]
+     math 4-11 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+   -- caret by end
+     in markup: sel=11-11 selMaths=1 selType=1
+   -- after typing Z at the selection
+     tracking=True paras=1 maths=1 sel=13-13 story=1
+     p1 0-19 [see {U+1D450}{U+1D44E}+{U+1D44F}{U+1D44D} here<P>]
+     math 4-13 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}{U+1D44D}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+     revision type=1 11-13 [{U+1D44D}]
+   backspace restores: True
+   (4581 ms)
+00:41:47 start G6-end+right caret strategy after editor replacement
+== G6-end+right caret strategy after editor replacement
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=11-11 story=1
+     p1 0-17 [see {U+1D450}{U+1D44E}+{U+1D44F} here<P>]
+     math 4-11 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+   -- caret by end+right
+     in markup: sel=11-11 selMaths=1 selType=1
+   -- after typing Z at the selection
+     tracking=True paras=1 maths=1 sel=13-13 story=1
+     p1 0-19 [see {U+1D450}{U+1D44E}+{U+1D44F}{U+1D44D} here<P>]
+     math 4-13 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}{U+1D44D}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+     revision type=1 11-13 [{U+1D44D}]
+   backspace restores: True
+   (4783 ms)
+00:41:52 start G6-after+left caret strategy after editor replacement
+== G6-after+left caret strategy after editor replacement
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=11-11 story=1
+     p1 0-17 [see {U+1D450}{U+1D44E}+{U+1D44F} here<P>]
+     math 4-11 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+   -- caret by after+left
+     in markup: sel=6-6 selMaths=1 selType=1
+   -- after typing Z at the selection
+     tracking=True paras=1 maths=1 sel=8-8 story=1
+     p1 0-19 [see {U+1D450}{U+1D44D}{U+1D44E}+{U+1D44F} here<P>]
+     math 4-13 type=1 [{U+1D450}{U+1D44D}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-8 [{U+1D450}{U+1D44D}]
+     revision type=2 8-13 [{U+1D44E}+{U+1D44F}]
+   backspace restores: True
+   (4738 ms)
+00:41:57 start G6-newend+right caret strategy after editor replacement
+== G6-newend+right caret strategy after editor replacement
+   editor replace returned True, msg: []
+   -- after replacement
+     tracking=True paras=1 maths=1 sel=11-11 story=1
+     p1 0-17 [see {U+1D450}{U+1D44E}+{U+1D44F} here<P>]
+     math 4-11 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+   -- caret by newend+right
+     in markup: sel=12-12 selMaths=0 selType=1
+   -- after typing Z at the selection
+     tracking=True paras=1 maths=1 sel=13-13 story=1
+     p1 0-18 [see {U+1D450}{U+1D44E}+{U+1D44F} Zhere<P>]
+     math 4-11 type=1 [{U+1D450}{U+1D44E}+{U+1D44F}]
+     revision type=1 4-6 [{U+1D450}]
+     revision type=2 6-11 [{U+1D44E}+{U+1D44F}]
+     revision type=1 12-13 [Z]
+   backspace restores: True
+   (4352 ms)
+00:42:01 start G7 hand replacement, new equation after the deleted one
+== G7 hand replacement, new equation after the deleted one
+   -- before
+     tracking=False paras=2 maths=1 sel=15-15 story=1
+     p1 0-15 [see {U+1D44E}+{U+1D44F} here<P>]
+     p2 15-16 [<P>]
+     math 4-9 type=1 [{U+1D44E}+{U+1D44F}]
+   -- after replacement
+     tracking=True paras=3 maths=1 sel=18-18 story=1
+     p1 0-12 [see {U+1D44E}+{U+1D44F}{U+1D450}<P>]
+     p2 12-18 [ here<P>]
+     p3 18-19 [<P>]
+     math 4-11 type=1 [{U+1D44E}+{U+1D44F}{U+1D450}]
+     revision type=2 4-9 [{U+1D44E}+{U+1D44F}]
+     revision type=1 9-12 [{U+1D450}<P>]
+   maths: 4-11
+   -- caret after the new equation, moved right
+     in markup: sel=11-11 selMaths=1 selType=1
+   -- after typing Z at the selection
+     tracking=True paras=3 maths=1 sel=13-13 story=1
+     p1 0-14 [see {U+1D44E}+{U+1D44F}{U+1D450}{U+1D44D}<P>]
+     p2 14-20 [ here<P>]
+     p3 20-21 [<P>]
+     math 4-13 type=1 [{U+1D44E}+{U+1D44F}{U+1D450}{U+1D44D}]
+     revision type=2 4-9 [{U+1D44E}+{U+1D44F}]
+     revision type=1 9-14 [{U+1D450}{U+1D44D}<P>]
+   backspace restores: True
+   -- after AcceptAll
+     tracking=False paras=3 maths=1 sel=6-6 story=1
+     p1 0-7 [see {U+1D450}<P>]
+     p2 7-13 [ here<P>]
+     p3 13-14 [<P>]
+     math 4-6 type=1 [{U+1D450}]
+   (4963 ms)
+00:42:06 start G8 hand replacement, new equation before the deleted one
+== G8 hand replacement, new equation before the deleted one
+   -- before
+     tracking=False paras=2 maths=1 sel=15-15 story=1
+     p1 0-15 [see {U+1D44E}+{U+1D44F} here<P>]
+     p2 15-16 [<P>]
+     math 4-9 type=1 [{U+1D44E}+{U+1D44F}]
+   -- after replacement
+     tracking=True paras=3 maths=2 sel=18-18 story=1
+     p1 0-7 [see {U+1D450}<P>]
+     p2 7-18 [{U+1D44E}+{U+1D44F} here<P>]
+     p3 18-19 [<P>]
+     math 4-6 type=1 [{U+1D450}]
+     math 7-12 type=1 [{U+1D44E}+{U+1D44F}]
+     revision type=1 4-7 [{U+1D450}<P>]
+     revision type=2 7-12 [{U+1D44E}+{U+1D44F}]
+   maths: 4-6, 7-12
+   -- caret after the new equation, moved right
+     in markup: sel=6-6 selMaths=1 selType=1
+   -- after typing Z at the selection
+     tracking=True paras=3 maths=2 sel=8-8 story=1
+     p1 0-9 [see {U+1D450}{U+1D44D}<P>]
+     p2 9-20 [{U+1D44E}+{U+1D44F} here<P>]
+     p3 20-21 [<P>]
+     math 4-8 type=1 [{U+1D450}{U+1D44D}]
+     math 9-14 type=1 [{U+1D44E}+{U+1D44F}]
+     revision type=1 4-9 [{U+1D450}{U+1D44D}<P>]
+     revision type=2 9-14 [{U+1D44E}+{U+1D44F}]
+   backspace restores: True
+   -- after AcceptAll
+     tracking=False paras=3 maths=1 sel=6-6 story=1
+     p1 0-7 [see {U+1D450}<P>]
+     p2 7-13 [ here<P>]
+     p3 13-14 [<P>]
+     math 4-6 type=1 [{U+1D450}]
+   (5215 ms)
+word exited: True
