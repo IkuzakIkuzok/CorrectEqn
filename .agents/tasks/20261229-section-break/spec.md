@@ -1,6 +1,6 @@
 # Keep a section break that ends the selection (issue #56)
 
-- Status: Draft
+- Status: Approved
 - Task ID: 20261229-section-break
 - Branch: agents/section-break
 
