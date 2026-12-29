@@ -256,6 +256,7 @@ When strict conversion fails, the add-in tries approximate conversion by the rul
 - **More than one equation per selection**: `$a$ and $b$` is not split into two equations; convert each one separately.
 - **Selections with non-text content**: equations, fields and shapes cannot be part of the selection.
   Math inside one table cell can be converted, but a selection cannot cross cell boundaries or contain a table.
+  A selection cannot cross a section break. A section break at the end of the selection is kept.
   A display equation cannot be converted in a paragraph that holds the anchor of a text box or other floating shape: Word cannot show display math there. Anchor the shape to another paragraph first.
 - **Whole-document conversion**: there is no command that finds and converts every `$…$` in a document.
 - **Original LaTeX**: the LaTeX you typed is not kept in the document. **LaTeX Editor** writes an existing

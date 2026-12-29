@@ -1,0 +1,55 @@
+Word 16.0.20625
+== S36 page break typed into the text: convert text and break
+   first paragraph 0-15, last char code 13, section 1 ends 15
+   paras=1 sections=1 text=[$$x^2$$<FF>second<P>]
+   selected 0-8 [$$x^2$$<FF>]
+   msg: [CorrectEqn: Select the whole paragraph to convert a display equation. / $$?here?x^2$$]
+   text=[$$x^2$$<FF>second<P>] maths=0 types= paras=1 sel=0-8
+   sections=1 [0-15 start=2 orient=0 header=]
+   (2174 ms)
+== S37 page break typed into the text: paste inline over text and break
+   selected 0-4 [abc<FF>]
+   paste returned True, msg: []
+   text=[??second<P>] maths=1 types=1 paras=1 sel=2-2
+   sections=1 [0-9 start=2 orient=0 header=]
+   (1681 ms)
+== S38 page break paragraph (InsertBreak 7): selection ending with the break character
+   paras=3 text=[$$x^2$$<P><FF><P>second<P>]
+     paragraph 0-8 [$$x^2$$<P>]
+     paragraph 8-10 [<FF><P>]
+     paragraph 10-17 [second<P>]
+   selected 0-9 [$$x^2$$<P><FF>]
+   msg: []
+   text=[<P>??<P>2<P><P>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=1 [0-14 start=2 orient=0 header=]
+   (2202 ms)
+== S39 page break paragraph: whole first paragraph and the page break paragraph
+   selected 0-10 [$$x^2$$<P><FF><P>]
+   msg: []
+   text=[<P>??<P>2<P><P>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=1 [0-14 start=2 orient=0 header=]
+   (2459 ms)
+== S40 continuous break as InsertBreak(3) gives it
+   first paragraph 0-8, last char code 12, section 1 ends 8
+   sections=2 [0-8 start=2 orient=0 header=] [8-15 start=0 orient=0 header=]
+     start=2 left=85.05
+     start=0 left=85.05
+   (594 ms)
+== S41 continuous section, start set to 0, convert with the break, undo, save and reopen
+   sections=2 [0-8 start=2 orient=0 header=H1] [8-15 start=0 orient=0 header=H2]
+     start=2 left=144
+     start=0 left=85.05
+   selected 0-8 [$$x^2$$<FF>]
+   msg: []
+   text=[<P>??<P>2<P><P>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=1 [0-14 start=0 orient=0 header=H2]
+     start=0 left=85.05
+   undo once restores: True
+   text=[<P>??<P>2<P><P>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=1 [0-14 start=0 orient=0 header=H2]
+     start=0 left=85.05
+   text=[<P>??<P>2<P><P>second<P>] maths=1 types=0 paras=2 sel=0-0
+   sections=1 [0-14 start=0 orient=0 header=H2]
+     start=0 left=85.05
+   (4112 ms)
+word exited: True

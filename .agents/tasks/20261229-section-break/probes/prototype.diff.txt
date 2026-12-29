@@ -1,0 +1,42 @@
+--- cur-src/CorrectEqn/Conversion/ConversionTarget.cs	2026-12-29 16:04:56.000000000 +0900
++++ src/CorrectEqn/Conversion/ConversionTarget.cs	2026-12-29 16:09:58.292842600 +0900
+@@ -1,4 +1,4 @@
+-using CorrectEqn.Core;
++﻿using CorrectEqn.Core;
+ using CorrectEqn.Core.Editor;
+ using CorrectEqn.Core.Latex;
+ using CorrectEqn.Core.Numbering;
+@@ -97,6 +97,8 @@
+     {
+         if (range.Start == range.End || range.OMaths.Count != 0 || range.Fields.Count != 0
+             || range.InlineShapes.Count != 0 || range.ShapeRange.Count != 0) return false;
++        // PROTOTYPE: a section break inside the selection.
++        if (range.Sections.Count > 1) return false;
+         var insideCell = IsInsideOneCell(range);
+         if (!insideCell && (range.Tables.Count != 0
+             || range.Text?.IndexOf('\a') >= 0
+@@ -148,6 +150,7 @@
+             return UiStrings.Current.ConversionUnavailable;
+         }
+         TrimEndOfCellMark(range);
++        TrimSectionBreak(range);
+         return null;
+     }
+ 
+@@ -321,6 +324,16 @@
+             range.End = cell.End - 1;
+     }
+ 
++    // PROTOTYPE: a selection that ends with a section break keeps the break out of the replaced range.
++    internal static void TrimSectionBreak(Word.Range range)
++    {
++        if (range.Start == range.End) return;
++        var last = range.Duplicate;
++        last.SetRange(range.End - 1, range.End);
++        if (last.Text != "\f" || last.Paragraphs[1].Range.End != range.End) return;
++        range.End = range.End - 1;
++    }
++
+     private static bool IsInsideOneCell(Word.Range range)
+     {
+         var first = CellAt(range, range.Start);

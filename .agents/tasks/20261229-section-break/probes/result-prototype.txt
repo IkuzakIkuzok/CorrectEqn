@@ -1,0 +1,225 @@
+Word 16.0.20625
+== S1 convert display, whole paragraph with break
+   first paragraph 0-8, last char code 12, section 1 ends 8
+   sections=2 [0-8 start=2 orient=1 header=H1] [8-15 start=2 orient=0 header=H2]
+   selected 0-8 [$$x^2$$<FF>]
+   msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   undo once restores: True
+   (5706 ms)
+== S2 convert inline, $ to break
+   selected 4-10 [$x^2$<FF>]
+   msg: []
+   text=[see <P>??<P>2<P><FF>second<P>] maths=1 types=1 paras=2 sel=10-10
+   sections=2 [0-11 start=2 orient=1 header=H1] [11-18 start=2 orient=0 header=H2]
+   undo once restores: True
+   (2045 ms)
+== S3 convert display, text only (control)
+   selected 0-7 [$$x^2$$]
+   msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (2857 ms)
+== S4 convert ordinary paragraph mark (control)
+   selected 0-8 [$$x^2$$<P>]
+   msg: []
+   text=[<P>??<P>2<P><P>second<P>] maths=1 types=0 paras=2 sel=7-7
+   (2151 ms)
+== S5 paste display over whole paragraph
+   selected 0-4 [abc<FF>]
+   paste returned True, msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   undo once restores: True
+   (3131 ms)
+== S6 paste inline over whole paragraph
+   selected 0-4 [abc<FF>]
+   paste returned True, msg: []
+   text=[??<FF>second<P>] maths=1 types=0 paras=2 sel=2-2
+   sections=2 [0-3 start=2 orient=1 header=H1] [3-10 start=2 orient=0 header=H2]
+   (2150 ms)
+== S7 paste body (no $) over whole paragraph
+   selected 0-4 [abc<FF>]
+   paste returned True, msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (2684 ms)
+== S8 editor insert over whole paragraph
+   selected 0-4 [abc<FF>]
+   editor insert returned True, covers , msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (3001 ms)
+== S9 paste display at caret in empty paragraph with break
+   first paragraph 0-1, last char code 12, section 1 ends 1
+   selected 0-0 []
+   paste returned True, msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (2136 ms)
+== S10 paste inline at caret before break
+   selected 3-3 []
+   paste returned True, msg: []
+   text=[abc??<FF>second<P>] maths=1 types=1 paras=2 sel=5-5
+   sections=2 [0-6 start=2 orient=1 header=H1] [6-13 start=2 orient=0 header=H2]
+   (1876 ms)
+== S11 paste display at caret before break
+   selected 3-3 []
+   paste returned False, msg: [CorrectEqn: To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph. / $$?here?x^2$$]
+   text=[abc<FF>second<P>] maths=0 types= paras=2 sel=3-3
+   sections=2 [0-4 start=2 orient=1 header=H1] [4-11 start=2 orient=0 header=H2]
+   (1210 ms)
+== S12 convert at caret, display
+   selected 3-3 []
+   msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (2556 ms)
+== S13 continuous break
+   first paragraph 0-8, last char code 12, section 1 ends 8
+   sections=2 [0-8 start=2 orient=1 header=H1] [8-15 start=2 orient=0 header=H2]
+   selected 0-8 [$$x^2$$<FF>]
+   msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (3099 ms)
+== S14 even page break
+   sections=2 [0-8 start=2 orient=1 header=H1] [8-15 start=3 orient=0 header=H2]
+   selected 0-8 [$$x^2$$<FF>]
+   msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=3 orient=0 header=H2]
+   (2563 ms)
+== S15 only the break selected
+   selected 7-8 [<FF>]
+   msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (2936 ms)
+== S16 selection across the break (convert)
+   selected 0-9 [x<FF>second<P>]
+   sections in range: 2
+   msg: [CorrectEqn: Select text only.]
+   text=[x<FF>second<P>] maths=0 types= paras=2 sel=0-9
+   sections=2 [0-2 start=2 orient=1 header=H1] [2-9 start=2 orient=0 header=H2]
+   (1165 ms)
+== S17 selection across the break (paste)
+   selected 0-7 [abc<FF>sec]
+   sections in range: 2
+   paste returned False, msg: [CorrectEqn: Select text only.]
+   text=[abc<FF>second<P>] maths=0 types= paras=2 sel=0-7
+   sections=2 [0-4 start=2 orient=1 header=H1] [4-11 start=2 orient=0 header=H2]
+   (545 ms)
+== S18 sections count of a range ending at the break
+   range 0-2 sections 1 text [ab]
+   range 0-3 sections 1 text [abc]
+   range 0-4 sections 1 text [abc<FF>]
+   last char paragraph end 4
+   (342 ms)
+== S19 manual page break at paragraph end (control)
+   paras=3 text=[abc<P><FF><P>second<P>]
+   first paragraph 0-4 [abc<P>]
+   selected 0-3 [abc]
+   paste returned True, msg: []
+   text=[<P>??<P>2<P><P><FF><P>second<P>] maths=1 types=0 paras=3 sel=7-7
+   sections=1 [0-16 start=2 orient=0 header=]
+   (1817 ms)
+== S20 replace a display equation in the paragraph (paste, paragraph selected)
+   selected 0-7 [$$x^2$$]
+   msg: []
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   selected 0-7 [<P>??<P>2<P><FF>]
+   paste returned True, msg: []
+   text=[<P>??<P>3<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (4902 ms)
+== S21 replace a display equation (paste, equation selected)
+   selected 0-7 [$$x^2$$]
+   msg: []
+   selected 0-6 [<P>??<P>2<P>]
+   paste returned True, msg: []
+   text=[<P>??<P>3<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (4897 ms)
+== S22 replace a display equation from the editor
+   selected 0-7 [$$x^2$$]
+   msg: []
+   selected 0-6 [<P>??<P>2<P>]
+   editor replace returned True, msg: []
+   text=[<P>??<P>3<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (4964 ms)
+== S23 tracked: convert display, whole paragraph
+   selected 0-8 [$$x^2$$<FF>]
+   msg: []
+   text=[<P>??<P>2<P>$$x^2$$<FF>second<P>] maths=1 types=1 paras=2 sel=14-14
+   sections=2 [0-14 start=2 orient=1 header=H1] [14-21 start=2 orient=0 header=H2]
+   revisions 2
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (3269 ms)
+== S24 tracked: paste inline over whole paragraph
+   selected 0-4 [abc<FF>]
+   paste returned True, msg: []
+   text=[??abc<FF>second<P>] maths=1 types=1 paras=2 sel=2-2
+   sections=2 [0-6 start=2 orient=1 header=H1] [6-13 start=2 orient=0 header=H2]
+   text=[??<FF>second<P>] maths=1 types=0 paras=2 sel=2-2
+   sections=2 [0-3 start=2 orient=1 header=H1] [3-10 start=2 orient=0 header=H2]
+   (2424 ms)
+== S25 save, reopen, edit after display
+   selected 0-8 [$$x^2$$<FF>]
+   msg: []
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=7-7
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=0-0
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   after equation: sel=6 next char code 12
+   text=[<P>??<P>2<P>??<FF>second<P>] maths=1 types=0 paras=2 sel=8-8
+   sections=2 [0-9 start=2 orient=1 header=H1] [9-16 start=2 orient=0 header=H2]
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=6-6
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   text=[<P>??<P>2<P><FF>second<P>] maths=1 types=0 paras=2 sel=0-6
+   sections=2 [0-7 start=2 orient=1 header=H1] [7-14 start=2 orient=0 header=H2]
+   (3699 ms)
+== S26 save, reopen, edit after inline
+   selected 4-10 [$x^2$<FF>]
+   msg: []
+   text=[see <P>??<P>2<P><FF>second<P>] maths=1 types=1 paras=2 sel=10-10
+   text=[see <P>??<P>2<P><FF>second<P>] maths=1 types=1 paras=2 sel=0-0
+   sections=2 [0-11 start=2 orient=1 header=H1] [11-18 start=2 orient=0 header=H2]
+   text=[see <P>??<P>2<P> ??<FF>second<P>] maths=1 types=1 paras=2 sel=13-13
+   sections=2 [0-14 start=2 orient=1 header=H1] [14-21 start=2 orient=0 header=H2]
+   (2668 ms)
+== S27 editor opening on a selection across the break
+   selected 0-7 [abc<FF>sec]
+   refusal: [Select text only.]
+   (637 ms)
+== S28 editor opening on a whole paragraph with break
+   selected 0-4 [abc<FF>]
+   refusal: []
+   (645 ms)
+== S29 paste \TeX over whole paragraph
+   selected 0-4 [abc<FF>]
+   paste returned True, msg: []
+   text=[TEX<FF>second<P>] maths=0 types= paras=2 sel=3-3
+   sections=2 [0-4 start=2 orient=1 header=H1] [4-11 start=2 orient=0 header=H2]
+   (1098 ms)
+== S30 convert \TeX, whole paragraph with break
+   selected 0-5 [\TeX<FF>]
+   msg: []
+   text=[TEX<FF>second<P>] maths=0 types= paras=2 sel=3-3
+   sections=2 [0-4 start=2 orient=1 header=H1] [4-11 start=2 orient=0 header=H2]
+   (997 ms)
+== S31 paste reference over whole paragraph
+   paste returned True, msg: []
+   sections=2 [0-40 start=2 orient=1 header=H1] [40-47 start=2 orient=0 header=H2]
+   selected 36-40 [abc<FF>]
+   paste returned True, msg: []
+   text=[<P>??#(1)<P><P>1<FF>second<P>] maths=1 types=0 paras=3 sel=73-73
+   sections=2 [0-74 start=2 orient=1 header=H1] [74-81 start=2 orient=0 header=H2]
+   (3471 ms)
+== S32 header story: selection Sections count
+   header range sections 1
+   footnote range sections 1
+   (455 ms)
+word exited: True
