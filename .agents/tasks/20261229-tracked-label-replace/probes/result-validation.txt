@@ -1,0 +1,34 @@
+Validation of 20261229-tracked-label-replace at 76aa603 (2026-12-29, Word 16.0.20625).
+Earlier steps: dotnet format --verify-no-changes: 0; MSBuild -warnaserror: 0; Test-TestAutomation Absent: pass; Core tests 6369 passed; Update tests 147 passed.
+
+18:27:08 EditorTextBox ... exit 0 (5 s) 108 passed, 0 failed
+18:27:14 EditorWindow ... exit 0 (24 s) 62 passed, 0 failed
+18:27:37 ConversionHarness ... exit 0 (24 s) PASS: stopped
+18:28:01 BuildTestAutomation ... exit 0 (3 s)   CorrectEqn -> <repo>/CorrectEqn/bin/Release/CorrectEqn.dll
+18:28:04 TestAutomationPresent ... exit 0 (1 s) Test automation present: <repo>/CorrectEqn/bin/Release/CorrectEqn.dll
+18:28:05 MessageRecorder ... exit 0 (1 s) PASS: A9g
+18:28:07 Test-StoryConversions ... exit 0 (439 s) == 315 cases, 0 failed
+18:35:27 Test-TrackedRevisions ... exit 0 (322 s) 0 failures
+18:40:50 Test-LabelAddition ... exit 0 (57 s) == 12 cases, 0 failed
+18:41:47 Test-LabelRename ... exit 0 (89 s) == 12 cases, 0 failed
+18:43:16 Test-PageReferences ... exit 0 (19 s) == 7 cases, 0 failed
+18:43:35 Test-SidesetDialog ... exit 0 (10 s) PASS: sideset dialog
+18:43:45 Test-CaretShapeAnchors ... exit 0 (19 s) == 21 cases, 0 failed
+18:44:05 Test-PasteLatex ... exit 0 (47 s) == 41 cases, 0 failures
+18:44:52 Test-PasteReplace ... exit 0 (34 s) == 20 cases, 0 failures
+18:45:26 Test-UnavailableDocuments ... exit 0 (11 s) == 6 cases, 0 failures
+18:45:37 Test-EditorComments ... exit 0 (27 s) == 5 cases, 0 failed
+18:46:05 Test-EditorConditions ... exit 0 (29 s) == 11 cases, 0 failed
+18:46:35 Test-EditorReadBack ... exit 0 (53 s) == 21 cases, 0 failed
+18:47:29 Test-EditorRestore ... exit 0 (68 s) == 22 cases, 0 failed
+18:48:37 Test-PrimeSpacing ... exit 0 (22 s) == 16 cases, 0 failed
+18:49:00 Test-TexLogo ... exit 0 (20 s) == 10 cases, 0 failed
+18:49:20 Test-EditorReferences ... exit 0 (22 s) == 6 cases, 0 failed
+18:49:42 Test-PasteAfterMath ... exit 0 (44 s) == 18 cases, 0 failed
+18:50:27 Test-TrackedParagraphEnd ... exit 0 (39 s) == 13 cases, 0 failed
+18:51:07 Test-SectionBreaks ... exit 0 (27 s) == 19 cases, 0 failed
+18:51:34 Test-TrackedLabelReplace ... exit 0 (33 s) == 14 cases, 0 failed
+18:52:08 Test-ReadingLayoutDefault ... exit 0 (10 s) Opened in Read Mode: False
+18:52:18 BuildNormal ... exit 0 (5 s)   CorrectEqn -> <repo>/CorrectEqn/bin/Release/CorrectEqn.dll
+18:52:24 TestAutomationAbsent ... exit 0 (0 s) Test automation absent: <repo>/CorrectEqn/bin/Release/CorrectEqn.dll
+18:52:24 done
