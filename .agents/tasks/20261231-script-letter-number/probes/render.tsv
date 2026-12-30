@@ -1,0 +1,21 @@
+# Render check for issue #60 (task 20261231-script-letter-number): each pair has the same characters, with and without
+# a math alphabet on the characters the writer's normalization takes out of it. id, Inline or Display, LaTeX.
+# P3a writes the thin space the converter adds after a plain comma (P3b), so both hold a, U+002C, U+2009, b.
+P1a	Inline	\mathbb{\in}x
+P1b	Inline	\in x
+P2a	Inline	\mathbb{A+B}
+P2b	Inline	\mathbb{A}+\mathbb{B}
+P3a	Inline	a\mathbb{,}\,b
+P3b	Inline	a,b
+P4a	Inline	\mathcal{(}x)
+P4b	Inline	(x)
+P5a	Inline	\mathbb{\to}x
+P5b	Inline	\to x
+P6a	Inline	\mathfrak{=}x
+P6b	Inline	=x
+P7a	Inline	\mathtt{-}x
+P7b	Inline	-x
+P8a	Display	\mathbb{\in}x
+P8b	Display	\in x
+P9a	Display	\mathcal{L(}x)
+P9b	Display	\mathcal{L}(x)

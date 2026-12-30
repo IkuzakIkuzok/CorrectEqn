@@ -212,6 +212,8 @@ public static partial class OmmlLatexWriter
         }
         math.Descendants().Where(e => e.Name.LocalName.EndsWith("Pr", StringComparison.Ordinal)
             && !e.HasAttributes && !e.Nodes().Any() && e.Parent?.Name.LocalName + "Pr" == e.Name.LocalName).Remove();
+        foreach (var run in math.Descendants(M + "r").Where(r => r.Element(M + "rPr")?.Element(M + "scr") is not null).ToList())
+            SplitMathAlphabetRun(run);
         XElement? first = null;
         var merged = new StringBuilder();
         foreach (var run in math.Descendants(M + "r").ToList())
@@ -248,6 +250,47 @@ public static partial class OmmlLatexWriter
         }
         if (first is not null && merged.Length > 0) Child(first, "t").Value += merged.ToString();
         return math;
+    }
+
+    // Word merges neighbouring punctuation and even the number separator into a math
+    // alphabet run. Restore them before merging runs with matching properties.
+    private static void SplitMathAlphabetRun(XElement run)
+    {
+        var properties = Child(run, "rPr");
+        if (properties.Element(M + "nor") is not null || properties.Element(M + "sty") is not null
+            || run.Element(M + "t") is not { } text || text.HasElements
+            || run.Elements().Any(e => e != text && e.Name != M + "rPr" && e.Name != W + "rPr")) return;
+
+        var value = text.Value;
+        bool KeepsAlphabet(int i) => char.IsLetterOrDigit(value, i)
+            || (value[i] == '.' && i > 0 && i + 1 < value.Length
+                && value[i - 1] is >= '0' and <= '9' && value[i + 1] is >= '0' and <= '9');
+
+        if (value.Length == 0) return;
+        var pieces = new List<XElement>();
+        var start = 0;
+        while (start < value.Length)
+        {
+            var keep = KeepsAlphabet(start);
+            var end = start;
+            do
+            {
+                end += char.IsSurrogatePair(value, end) ? 2 : 1;
+            } while (end < value.Length && KeepsAlphabet(end) == keep);
+            if (keep && start == 0 && end == value.Length) return;
+
+            var piece = new XElement(run);
+            Child(piece, "t").Value = value.Substring(start, end - start);
+            if (!keep)
+            {
+                var pieceProperties = Child(piece, "rPr");
+                pieceProperties.Elements(M + "scr").Remove();
+                if (!pieceProperties.HasAttributes && !pieceProperties.Nodes().Any()) pieceProperties.Remove();
+            }
+            pieces.Add(piece);
+            start = end;
+        }
+        run.ReplaceWith(pieces);
     }
 
     private static Dictionary<string, string> Reverse(IReadOnlyDictionary<string, string> commands) =>

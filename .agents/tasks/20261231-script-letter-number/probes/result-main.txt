@@ -1,0 +1,281 @@
+== N1 x\in\mathbb{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N2 x\in\mathbb{R}^{n}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=double-struck]R []n []#( [nor]1 [])
+    read: [x\in\mathbb{R}^{n}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [scr=double-struck]R []n []#( [nor]1 [])
+    read: [x\in\mathbb{R}^{n}\tag{1}]
+== N3 \mathcal{L}=0\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=script]L []=0#( [nor]1 [])
+    read: [\mathcal{L}=0\tag{1}]
+  after reopening:
+    runs: [scr=script]L []=0#( [nor]1 [])
+    read: [\mathcal{L}=0\tag{1}]
+== N4 x\in\mathbb{R},\tag{1}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R,#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R,#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N5 \begin{equation}x\in\mathbb{R}\label{e:1}\end{equation}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N6 \mathcal{L}\tag*{(A)}
+  insert: True 
+  after insertion:
+    runs: [scr=script]L# [nor](A)
+    read: REFUSED [This equation cannot be written as LaTeX (m:rPr).]
+  after reopening:
+    runs: [scr=script]L# [nor](A)
+    read: REFUSED [This equation cannot be written as LaTeX (m:rPr).]
+== N7 \mathfrak{g}\tag{B}
+  insert: True 
+  after insertion:
+    runs: [scr=fraktur]g#( [nor]B [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:rPr).]
+  after reopening:
+    runs: [scr=fraktur]g#( [nor]B [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:rPr).]
+== N8 \mathbb{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]R#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:rPr).]
+  after reopening:
+    runs: [scr=double-struck]R#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:rPr).]
+== N9 x\in\mathsf{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=sans-serif,sty=p]R []#( [nor]1 [])
+    read: [x\in\mathsf{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [scr=sans-serif,sty=p]R []#( [nor]1 [])
+    read: [x\in\mathsf{R}\tag{1}]
+== N10 x\in\mathtt{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=monospace]R#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []xÅ∏ [scr=monospace]R#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N11 x\in\mathbf{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [sty=b]R []#( [nor]1 [])
+    read: [x\in\mathbf{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [sty=b]R []#( [nor]1 [])
+    read: [x\in\mathbf{R}\tag{1}]
+== N12 x\in\mathrm{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [sty=p]R []#( [nor]1 [])
+    read: [x\in\mathrm{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [sty=p]R []#( [nor]1 [])
+    read: [x\in\mathrm{R}\tag{1}]
+== N13 x\in\mathit{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏R#( [nor]1 [])
+    read: [x\in R\tag{1}]
+  after reopening:
+    runs: []xÅ∏R#( [nor]1 [])
+    read: [x\in R\tag{1}]
+== N14 x\in\boldsymbol{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [sty=bi]R []#( [nor]1 [])
+    read: [x\in\boldsymbol{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [sty=bi]R []#( [nor]1 [])
+    read: [x\in\boldsymbol{R}\tag{1}]
+== N15 x\in\boldsymbol{\mathcal{R}}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=script,sty=bi]R []#( [nor]1 [])
+    read: [x\in\boldsymbol{\mathcal{R}}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [scr=script,sty=bi]R []#( [nor]1 [])
+    read: [x\in\boldsymbol{\mathcal{R}}\tag{1}]
+== N16 x\in\mathbb{RC}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏RC#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏RC#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N17 x\in\mathbb{R}\tag{$\mathbb{A}$}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#(A)
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#(A)
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N18 x\in\mathbb{R}\tag{(1)}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#( [nor](1) [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#( [nor](1) [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N19 x\in\mathbb{R}\tag*{}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N20 x=\text{a}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []x= [nor]a []#( [nor]1 [])
+    read: [x=\text{a}\tag{1}]
+  after reopening:
+    runs: []x= [nor]a []#( [nor]1 [])
+    read: [x=\text{a}\tag{1}]
+== N21 x\in\mathbb{1}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=double-struck]1#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []xÅ∏ [scr=double-struck]1#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N22 x\in\mathbb{R}\notag
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\mathbb{\in R}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\mathbb{\in R}]
+== N23 \begin{align}x&\in\mathbb{R}\label{a:1}\\y&\in\mathbb{C}\label{a:2}\end{align}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]&Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> []) []y [scr=double-struck]&Å∏C#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]2 [sty=p]<fld:end> [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []x [scr=double-struck]&Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> []) []y [scr=double-struck]&Å∏C#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]2 [sty=p]<fld:end> [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N24 \begin{align}x&\in\mathbb{R}\\y&=1\end{align}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]&Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> []) []y&=1#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]2 [sty=p]<fld:end> [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []x [scr=double-struck]&Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> []) []y&=1#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]2 [sty=p]<fld:end> [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N25 {\color{red}x}\tag{1}
+  insert: True 
+  after insertion:
+    runs: [w:color]x []#( [nor]1 [])
+    read: [\color[HTML]{FF0000}x\tag{1}]
+  after reopening:
+    runs: [w:color]x []#( [nor]1 [])
+    read: [\color[HTML]{FF0000}x\tag{1}]
+== N26 x\in\textcolor{red}{\mathbb{R}}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=double-struck,w:color]R []#( [nor]1 [])
+    read: [x\in\color[HTML]{FF0000}\mathbb{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [scr=double-struck,w:color]R []#( [nor]1 [])
+    read: [x\in\color[HTML]{FF0000}\mathbb{R}\tag{1}]
+== N27 \mathbb{A+B}\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]A+B#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:rPr).]
+  after reopening:
+    runs: [scr=double-struck]A+B#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:rPr).]
+== N28 \mathcal{L}(x)\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=script]L( []x)#( [nor]1 [])
+    read: [\mathcal{L(}x)\tag{1}]
+  after reopening:
+    runs: [scr=script]L( []x)#( [nor]1 [])
+    read: [\mathcal{L(}x)\tag{1}]
+== N29 x\in\mathbb{R}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\mathbb{\in R}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\mathbb{\in R}]
+== N30 \mathbb{\Gamma}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []É°#( [nor]1 [])
+    read: [\varGamma\tag{1}]
+  after reopening:
+    runs: []É°#( [nor]1 [])
+    read: [\varGamma\tag{1}]
+== N31 x\in\mathbb{R}\label{q}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#( [nor]1 [])
+    read: REFUSED [This equation cannot be written as LaTeX (m:t).]
+== N32 inline:x\in\mathbb{R}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\mathbb{\in R}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\mathbb{\in R}]
+== N33 inline:\mathcal{L}(x)
+  insert: True 
+  after insertion:
+    runs: [scr=script]L( []x)
+    read: [\mathcal{L(}x)]
+  after reopening:
+    runs: [scr=script]L( []x)
+    read: [\mathcal{L(}x)]
+== N34 inline:a,\mathbb{R},b
+  insert: True 
+  after insertion:
+    runs: []a [scr=double-struck],?R,? []b
+    read: [a\mathbb{,R,\,}b]
+  after reopening:
+    runs: []a [scr=double-struck],?R,? []b
+    read: [a\mathbb{,R,\,}b]
+== N35 inline:\mathbb{R}^n\to\mathbb{R}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]R []n [scr=double-struck]Å®R
+    read: [\mathbb{R}^{n}\mathbb{\to R}]
+  after reopening:
+    runs: [scr=double-struck]R []n [scr=double-struck]Å®R
+    read: [\mathbb{R}^{n}\mathbb{\to R}]
+done

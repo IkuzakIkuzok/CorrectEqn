@@ -1,0 +1,80 @@
+== W1 x\in\mathbb{R}\tag{1}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">x</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">∈</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">R</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">#</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">(</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><nor /></rPr><t xml:space="preserve">1</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">)</t></r>
+   merged:    <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">x</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">∈R#(</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><nor /></rPr><t xml:space="preserve">1</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">)</t></r>
+   write: x\in\mathbb{R}\tag{1}
+== W2 \mathcal{L}\tag*{(A)}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="script" /></rPr><t xml:space="preserve">L</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">#</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><nor /></rPr><t xml:space="preserve">(A)</t></r>
+   merged:    <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="script" /></rPr><t xml:space="preserve">L#</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><nor /></rPr><t xml:space="preserve">(A)</t></r>
+   write: \mathcal{L}\tag*{(A)}
+== W3 x\in\mathbb{R}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">x</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">∈</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">R</t></r>
+   merged:    <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">x</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">∈R</t></r>
+   write: x\in\mathbb{R}
+== W4 a,\mathbb{R},b
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">a</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">,</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve"> </t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">R</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">,</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve"> </t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">b</t></r>
+   merged:    <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">a</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">, R, </t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">b</t></r>
+   write: a,\mathbb{R},b
+== W11 \mathbb{é}+\mathcal{L}_{\mathbb{1}}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">é</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">+</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="script" /></rPr><t xml:space="preserve">L</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">1</t></r>
+   write: \mathbb{é}+\mathcal{L}_{\mathbb{1}}
+== W5 \mathcal{L}(x)
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="script" /></rPr><t xml:space="preserve">L</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">(</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">x</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">)</t></r>
+   merged:    <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="script" /></rPr><t xml:space="preserve">L(</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">x</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">)</t></r>
+   write: \mathcal{L}(x)
+== W6 \mathbb{R}^{n}\to\mathbb{R}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">R</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">n</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">→</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">R</t></r>
+   write: \mathbb{R}^{n}\to\mathbb{R}
+== W7 \mathbb{\in}x
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">∈</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">x</t></r>
+   write: \in x
+== W8 \mathbb{A+B}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">A</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">+</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">B</t></r>
+   write: \mathbb{A}+\mathbb{B}
+== W9 \mathbb{R}\tag{1}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">R</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">#</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">(</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><nor /></rPr><t xml:space="preserve">1</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">)</t></r>
+   write: \mathbb{R}\tag{1}
+== W10 {\color{red}\mathbb{R}},\tag{1}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><rPr xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><color p3:val="FF0000" /></rPr><t xml:space="preserve">R</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">,</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">#</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">(</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><nor /></rPr><t xml:space="preserve">1</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">)</t></r>
+   write: {\color[HTML]{FF0000}\mathbb{R}},\tag{1}
+== W12 {\color{red}\mathbb{A+B}}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><rPr xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><color p3:val="FF0000" /></rPr><t xml:space="preserve">A</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><rPr xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><color p3:val="FF0000" /></rPr><t xml:space="preserve">+</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><rPr xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><color p3:val="FF0000" /></rPr><t xml:space="preserve">B</t></r>
+   write: \color[HTML]{FF0000}\mathbb{A}+\mathbb{B}
+== W13 \mathbb{𝔄+B}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">𝔄</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">+</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">B</t></r>
+   write: \mathbb{𝔄}+\mathbb{B}
+== W14 \mathsf{a+b}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="sans-serif" /><sty p3:val="p" /></rPr><t xml:space="preserve">a</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="sans-serif" /><sty p3:val="p" /></rPr><t xml:space="preserve">+</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="sans-serif" /><sty p3:val="p" /></rPr><t xml:space="preserve">b</t></r>
+   write: \mathsf{a+b}
+== W15 \mathsf{\nabla}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="sans-serif" /><sty p3:val="p" /></rPr><t xml:space="preserve">∇</t></r>
+   write: \mathsf{\nabla}
+== W16 \boldsymbol{\mathsf{\nabla}}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="sans-serif" /><sty p3:val="b" /></rPr><t xml:space="preserve">∇</t></r>
+   write: \boldsymbol{\mathsf{\nabla}}
+== W17 \mathbf{\mathsf{\partial}}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="sans-serif" /><sty p3:val="p" /></rPr><t xml:space="preserve">∂</t></r>
+   write: \mathsf{\partial}
+== W18 x\in\mathbb{R}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">x</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">∈</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">R</t></r>
+   merged:    <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">x</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">∈R</t></r>
+   write: x\in\mathbb{R}
+== W19 \mathbb{1.5}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">1.5</t></r>
+   write: \mathbb{1.5}
+== W20 \mathtt{3.14}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="monospace" /></rPr><t xml:space="preserve">3.14</t></r>
+   write: \mathtt{3.14}
+== W21 \mathbb{1.}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">1.</t></r>
+   write: \mathbb{1}.
+== W22 \mathbb{.5}
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">.5</t></r>
+   write: .\mathbb{5}
+== W23 \mathbb{1}.
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">1</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">.</t></r>
+   merged:    <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">1.</t></r>
+   write: \mathbb{1}.
+== W24 \mathbb{1.5}.
+   converter: <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">1.5</t></r> <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><t xml:space="preserve">.</t></r>
+   merged:    <r xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><rPr><scr p3:val="double-struck" /></rPr><t xml:space="preserve">1.5.</t></r>
+   write: \mathbb{1.5}.
