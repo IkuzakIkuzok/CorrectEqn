@@ -1,0 +1,317 @@
+Word 16.0.20729
+== F1 REF field: 5 characters inside the code selected (the issue)
+     field type 3 code 11-30 [ REF _Ref249554258 ] result 31-36 [Intro]
+   selected 13-18 [EF _R] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal THROWS COMException 0x800A172A [オブジェクトが正しくありません。] at CorrectEqn.Conversion.ConversionTarget.IsPlainText(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 107 <- CorrectEqn.Conversion.ConversionTarget.SelectionRefusal(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 275
+     IsPlainText THROWS COMException 0x800A172A [オブジェクトが正しくありません。] at CorrectEqn.Conversion.ConversionTarget.IsPlainText(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 107
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [EF _R]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [0]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [6-38 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [6]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: An unexpected error occurred during conversion. / オブジェクトが正しくありません。]
+   -- after text=[Intro<P>textIntro<P>  \[x\]  <P>b<P>] maths=[] fields=1 sel=13-18
+   (2695 ms)
+== F2 REF field, field codes shown: 5 characters inside the code selected
+     field type 3 code 11-30 [ REF _Ref249554260 ] result 31-36 [Intro]
+   selected 13-18 [EF _R] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal -> [Select text only.]
+     IsPlainText -> [False]
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [EF _R]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [62740]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [6-38 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [6]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: Select text only.]
+   -- after text=[Intro<P>text{ REF _Ref249554260 }<P>  \[x\]  <P>b<P>] maths=[] fields=1 sel=13-18
+   (1384 ms)
+== F3 PAGE field: 3 characters inside the code selected
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   selected 6-9 [PAG] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal THROWS COMException 0x800A172A [オブジェクトが正しくありません。] at CorrectEqn.Conversion.ConversionTarget.IsPlainText(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 107 <- CorrectEqn.Conversion.ConversionTarget.SelectionRefusal(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 275
+     IsPlainText THROWS COMException 0x800A172A [オブジェクトが正しくありません。] at CorrectEqn.Conversion.ConversionTarget.IsPlainText(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 107
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [PAG]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [0]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [0-36 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [0]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: An unexpected error occurred during conversion. / オブジェクトが正しくありません。]
+   -- after text=[see 1 here<P>] maths=[] fields=1 sel=6-9
+   (957 ms)
+== F4 PAGE field, field codes shown: 3 characters inside the code selected
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   selected 6-9 [PAG] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal -> [Select text only.]
+     IsPlainText -> [False]
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [PAG]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [62738]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [0-36 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [0]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: Select text only.]
+   -- after text=[see { PAGE  \* MERGEFORMAT } here<P>] maths=[] fields=1 sel=6-9
+   (1129 ms)
+== F5 PAGE field: the whole code selected
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   selected 5-27 [ PAGE  \* MERGEFORMAT ] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal THROWS COMException 0x800A172A [オブジェクトが正しくありません。] at CorrectEqn.Conversion.ConversionTarget.IsPlainText(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 107 <- CorrectEqn.Conversion.ConversionTarget.SelectionRefusal(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 275
+     IsPlainText THROWS COMException 0x800A172A [オブジェクトが正しくありません。] at CorrectEqn.Conversion.ConversionTarget.IsPlainText(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 107
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [ PAGE  \* MERGEFORMAT ]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [0]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [0-36 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [0]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: An unexpected error occurred during conversion. / オブジェクトが正しくありません。]
+   -- after text=[see 1 here<P>] maths=[] fields=1 sel=5-27
+   (944 ms)
+== F6 PAGE field: from inside the code into the text after the field
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   selected 4-32 [1 h] Selection.Fields 1
+     CheckSelectionStory -> []
+     SelectionRefusal -> [Select text only.]
+     IsPlainText -> [False]
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [1 h]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [1]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [63025]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [0-36 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [0]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: Select text only.]
+   -- after text=[see 1 here<P>] maths=[] fields=1 sel=4-32
+   (892 ms)
+== F7 PAGE field: from the text before into the code
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   selected 1-30 [ee 1] Selection.Fields 1
+     CheckSelectionStory -> []
+     SelectionRefusal -> [Select text only.]
+     IsPlainText -> [False]
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [ee 1]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [1]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [63026]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [0-36 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [0]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: Select text only.]
+   -- after text=[see 1 here<P>] maths=[] fields=1 sel=1-30
+   (632 ms)
+== F8 PAGE field: caret inside the code, converted
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   selected 7-7 [AGE  \* MERGEFORMAT 1] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal -> [Select text only.]
+     IsPlainText -> [False]
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> []
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [62464]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [0-36 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [0]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: No equation to convert was found at the cursor.]
+   -- after text=[see 1 here<P>] maths=[] fields=1 sel=7-7
+   (814 ms)
+== F9 PAGE field: caret inside the code, field codes shown, converted
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   selected 7-7 [A] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal -> [Select text only.]
+     IsPlainText -> [False]
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> []
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [62464]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [0-36 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [0]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: No equation to convert was found at the cursor.]
+   -- after text=[see { PAGE  \* MERGEFORMAT } here<P>] maths=[] fields=1 sel=7-7
+   (829 ms)
+== F10 PAGE field: 3 characters inside the code selected, Paste LaTeX $y$
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   paste returned False, msg: [CorrectEqn: An unexpected error occurred during conversion. / オブジェクトが正しくありません。]
+   -- after text=[see 1 here<P>] maths=[] fields=1 sel=6-9
+   (450 ms)
+== F11 PAGE field: caret inside the code, Paste LaTeX $y$
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   paste returned False, msg: [CorrectEqn: Cannot paste inside an equation or a field.]
+   -- after text=[see 1 here<P>] maths=[] fields=1 sel=7-7
+   (285 ms)
+== F12 PAGE field: 3 characters inside the code selected, editor $y$
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   editor insert returned False, covers , msg: [CorrectEqn: An unexpected error occurred during conversion. / オブジェクトが正しくありません。]
+   -- after text=[see 1 here<P>] maths=[] fields=1 sel=6-9
+   (590 ms)
+== F13 PAGE field: the field result selected (control)
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   selected 28-29 [1] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal -> [Select text only.]
+     IsPlainText -> [False]
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [1]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [62763]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [0-36 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [0]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: Select text only.]
+   -- after text=[see 1 here<P>] maths=[] fields=1 sel=28-29
+   (1118 ms)
+== F14 REF field: the LaTeX in the next paragraph selected (control)
+     field type 3 code 11-30 [ REF _Ref249554270 ] result 31-36 [Intro]
+   selected 40-45 [\[x\]] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal -> []
+     IsPlainText -> [True]
+     CoversWholeParagraphs -> [True]
+     read { $r.Text } -> [\[x\]]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [62740]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [38-48 fields 0]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [38]
+     read { $r.Revisions.Count } -> [0]
+   msg: []
+   -- after text=[Intro<P>textIntro<P>  {U+D835}{U+DC65}  <P>b<P>] maths=[1@40-42] fields=1 sel=45-45
+   (3540 ms)
+== F15 PAGE field with its own code shown (Field.ShowCodes, as Shift+F9): 3 characters inside the code selected
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+   selected 6-9 [PAG] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal -> [Select text only.]
+     IsPlainText -> [False]
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [PAG]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [62738]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [0-36 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [0]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: Select text only.]
+   -- after text=[see { PAGE  \* MERGEFORMAT } here<P>] maths=[] fields=1 sel=6-9
+   (1363 ms)
+== F16 field codes shown, 3 characters inside the code selected, field codes hidden again
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+     ShowFieldCodes False
+   selected 6-9 [PAG] Selection.Fields 0
+     CheckSelectionStory -> []
+     SelectionRefusal THROWS COMException 0x800A172A [オブジェクトが正しくありません。] at CorrectEqn.Conversion.ConversionTarget.IsPlainText(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 107 <- CorrectEqn.Conversion.ConversionTarget.SelectionRefusal(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 275
+     IsPlainText THROWS COMException 0x800A172A [オブジェクトが正しくありません。] at CorrectEqn.Conversion.ConversionTarget.IsPlainText(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 107
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [PAG]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [0]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [0]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [0-36 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [0]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: An unexpected error occurred during conversion. / オブジェクトが正しくありません。]
+   -- after text=[see 1 here<P>] maths=[] fields=1 sel=6-9
+   (949 ms)
+== F17 PAGE field: 3 characters inside the code selected, the editor target check (as opening the editor)
+     field type 33 code 5-27 [ PAGE  \* MERGEFORMAT ] result 28-29 [1]
+     CheckEditorTarget THROWS COMException 0x800A172A [オブジェクトが正しくありません。] at CorrectEqn.Conversion.ConversionTarget.IsPlainText(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 107 <- CorrectEqn.Conversion.ConversionTarget.SelectionRefusal(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 275 <- CorrectEqn.Conversion.ConversionTarget.CheckInsertionTarget(Range range, LatexOrigin origin, Boolean opening, OMath& equation) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 201
+     CheckPasteTarget THROWS COMException 0x800A172A [オブジェクトが正しくありません。] at CorrectEqn.Conversion.ConversionTarget.IsPlainText(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 107 <- CorrectEqn.Conversion.ConversionTarget.SelectionRefusal(Range range) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 275 <- CorrectEqn.Conversion.ConversionTarget.CheckInsertionTarget(Range range, LatexOrigin origin, Boolean opening, OMath& equation) 場所 <repo>\CorrectEqn\Conversion\ConversionTarget.cs:行 201
+   (600 ms)
+== F18 REF field: the whole field from its start character to its end character selected
+     field type 3 code 11-30 [ REF _Ref249554276 ] result 31-36 [Intro]
+   selected 10-37 [Intro] Selection.Fields 1
+     CheckSelectionStory -> []
+     SelectionRefusal -> [Select text only.]
+     IsPlainText -> [False]
+     CoversWholeParagraphs -> [False]
+     read { $r.Text } -> [Intro]
+     read { $r.OMaths.Count } -> [0]
+     read { $r.Fields.Count } -> [1]
+     read { $r.InlineShapes.Count } -> [0]
+     read { $r.ShapeRange.Count } -> [0]
+     read { $r.Sections.Count } -> [1]
+     read { $r.Tables.Count } -> [0]
+     read { $r.WordOpenXML.Length } -> [62954]
+     read { $p = $r.Duplicate; [void]$p.Expand(4); "$($p.Start)-$($p.End) fields $($p.Fields.Count)" } -> [6-38 fields 1]
+     read { $r.Paragraphs.Item(1).Range.Start } -> [6]
+     read { $r.Revisions.Count } -> [0]
+   msg: [CorrectEqn: Select text only.]
+   -- after text=[Intro<P>textIntro<P>  \[x\]  <P>b<P>] maths=[] fields=1 sel=10-37
+   (834 ms)
+word exited: True
