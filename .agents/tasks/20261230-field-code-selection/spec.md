@@ -128,6 +128,8 @@ range that touches a field. No exception is caught: a range that touches no fiel
 - A more specific message for a selection in a field: the existing "Select text only." is kept.
 - Issue #80 and the content-control issues (#65–#68).
 
+**Later note (2026-12-31)**: the Non-goals item on issue #80: a main text with a page break that ends its paragraph is now refused with a message before any `Revisions` read in task 20261230-page-break-revisions (issue #80); the content-control issues are not affected.
+
 ## 6. Implementation freedom
 
 > Anything not externally observable belongs here by default. Record each decision as one line in decisions.md.
