@@ -1,0 +1,10 @@
+P1 size 3693x104 vs 3693x104, differing pixels 0
+P2 size 3693x104 vs 3693x104, differing pixels 0
+P3 size 3693x104 vs 3693x104, differing pixels 0
+P4 size 3693x104 vs 3693x104, differing pixels 0
+P5 size 3693x104 vs 3693x104, differing pixels 0
+P6 size 3693x104 vs 3693x104, differing pixels 0
+P7 size 3693x104 vs 3693x104, differing pixels 0
+P8 size 3553x151 vs 3553x151, differing pixels 0
+P9 size 3553x151 vs 3553x151, differing pixels 0
+control: P1a vs P2a differing pixels 5576; dark pixels in P1a 1780

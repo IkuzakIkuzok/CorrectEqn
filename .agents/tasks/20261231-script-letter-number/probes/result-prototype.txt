@@ -1,0 +1,393 @@
+== N1 x\in\mathbb{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#( [nor]1 [])
+    read: [x\in\mathbb{R}\tag{1}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#( [nor]1 [])
+    read: [x\in\mathbb{R}\tag{1}]
+== N2 x\in\mathbb{R}^{n}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=double-struck]R []n []#( [nor]1 [])
+    read: [x\in\mathbb{R}^{n}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [scr=double-struck]R []n []#( [nor]1 [])
+    read: [x\in\mathbb{R}^{n}\tag{1}]
+== N3 \mathcal{L}=0\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=script]L []=0#( [nor]1 [])
+    read: [\mathcal{L}=0\tag{1}]
+  after reopening:
+    runs: [scr=script]L []=0#( [nor]1 [])
+    read: [\mathcal{L}=0\tag{1}]
+== N4 x\in\mathbb{R},\tag{1}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R,#( [nor]1 [])
+    read: [x\in\mathbb{R},\tag{1}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R,#( [nor]1 [])
+    read: [x\in\mathbb{R},\tag{1}]
+== N5 \begin{equation}x\in\mathbb{R}\label{e:1}\end{equation}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> [])
+    read: [\begin{equation}
+  x\in\mathbb{R}\label{e:1}
+\end{equation}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> [])
+    read: [\begin{equation}
+  x\in\mathbb{R}\label{e:1}
+\end{equation}]
+== N6 \mathcal{L}\tag*{(A)}
+  insert: True 
+  after insertion:
+    runs: [scr=script]L# [nor](A)
+    read: [\mathcal{L}\tag*{(A)}]
+  after reopening:
+    runs: [scr=script]L# [nor](A)
+    read: [\mathcal{L}\tag*{(A)}]
+== N7 \mathfrak{g}\tag{B}
+  insert: True 
+  after insertion:
+    runs: [scr=fraktur]g#( [nor]B [])
+    read: [\mathfrak{g}\tag{B}]
+  after reopening:
+    runs: [scr=fraktur]g#( [nor]B [])
+    read: [\mathfrak{g}\tag{B}]
+== N8 \mathbb{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]R#( [nor]1 [])
+    read: [\mathbb{R}\tag{1}]
+  after reopening:
+    runs: [scr=double-struck]R#( [nor]1 [])
+    read: [\mathbb{R}\tag{1}]
+== N9 x\in\mathsf{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=sans-serif,sty=p]R []#( [nor]1 [])
+    read: [x\in\mathsf{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [scr=sans-serif,sty=p]R []#( [nor]1 [])
+    read: [x\in\mathsf{R}\tag{1}]
+== N10 x\in\mathtt{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=monospace]R#( [nor]1 [])
+    read: [x\in\mathtt{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [scr=monospace]R#( [nor]1 [])
+    read: [x\in\mathtt{R}\tag{1}]
+== N11 x\in\mathbf{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [sty=b]R []#( [nor]1 [])
+    read: [x\in\mathbf{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [sty=b]R []#( [nor]1 [])
+    read: [x\in\mathbf{R}\tag{1}]
+== N12 x\in\mathrm{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [sty=p]R []#( [nor]1 [])
+    read: [x\in\mathrm{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [sty=p]R []#( [nor]1 [])
+    read: [x\in\mathrm{R}\tag{1}]
+== N13 x\in\mathit{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏R#( [nor]1 [])
+    read: [x\in R\tag{1}]
+  after reopening:
+    runs: []xÅ∏R#( [nor]1 [])
+    read: [x\in R\tag{1}]
+== N14 x\in\boldsymbol{R}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [sty=bi]R []#( [nor]1 [])
+    read: [x\in\boldsymbol{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [sty=bi]R []#( [nor]1 [])
+    read: [x\in\boldsymbol{R}\tag{1}]
+== N15 x\in\boldsymbol{\mathcal{R}}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=script,sty=bi]R []#( [nor]1 [])
+    read: [x\in\boldsymbol{\mathcal{R}}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [scr=script,sty=bi]R []#( [nor]1 [])
+    read: [x\in\boldsymbol{\mathcal{R}}\tag{1}]
+== N16 x\in\mathbb{RC}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏RC#( [nor]1 [])
+    read: [x\in\mathbb{RC}\tag{1}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏RC#( [nor]1 [])
+    read: [x\in\mathbb{RC}\tag{1}]
+== N17 x\in\mathbb{R}\tag{$\mathbb{A}$}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#(A)
+    read: [x\in\mathbb{R}\tag{$\mathbb{A}$}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#(A)
+    read: [x\in\mathbb{R}\tag{$\mathbb{A}$}]
+== N18 x\in\mathbb{R}\tag{(1)}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#( [nor](1) [])
+    read: [x\in\mathbb{R}\tag{(1)}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#( [nor](1) [])
+    read: [x\in\mathbb{R}\tag{(1)}]
+== N19 x\in\mathbb{R}\tag*{}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#
+    read: [x\in\mathbb{R}\tag*{}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#
+    read: [x\in\mathbb{R}\tag*{}]
+== N20 x=\text{a}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []x= [nor]a []#( [nor]1 [])
+    read: [x=\text{a}\tag{1}]
+  after reopening:
+    runs: []x= [nor]a []#( [nor]1 [])
+    read: [x=\text{a}\tag{1}]
+== N21 x\in\mathbb{1}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=double-struck]1#( [nor]1 [])
+    read: [x\in\mathbb{1}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [scr=double-struck]1#( [nor]1 [])
+    read: [x\in\mathbb{1}\tag{1}]
+== N22 x\in\mathbb{R}\notag
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\in\mathbb{R}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\in\mathbb{R}]
+== N23 \begin{align}x&\in\mathbb{R}\label{a:1}\\y&\in\mathbb{C}\label{a:2}\end{align}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]&Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> []) []y [scr=double-struck]&Å∏C#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]2 [sty=p]<fld:end> [])
+    read: [\begin{align}
+  x &\in \mathbb{R}\label{a:1}\\
+  y &\in \mathbb{C}\label{a:2}
+\end{align}]
+  after reopening:
+    runs: []x [scr=double-struck]&Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> []) []y [scr=double-struck]&Å∏C#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]2 [sty=p]<fld:end> [])
+    read: [\begin{align}
+  x &\in \mathbb{R}\label{a:1}\\
+  y &\in \mathbb{C}\label{a:2}
+\end{align}]
+== N24 \begin{align}x&\in\mathbb{R}\\y&=1\end{align}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]&Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> []) []y&=1#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]2 [sty=p]<fld:end> [])
+    read: [\begin{align}
+  x &\in \mathbb{R}\\
+  y &= 1
+\end{align}]
+  after reopening:
+    runs: []x [scr=double-struck]&Å∏R#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]1 [sty=p]<fld:end> []) []y&=1#( [sty=p]<fld:begin> [sty=p] SEQ Equation \* ARABIC  [sty=p]<fld:separate> [sty=p,w:noProof]2 [sty=p]<fld:end> [])
+    read: [\begin{align}
+  x &\in \mathbb{R}\\
+  y &= 1
+\end{align}]
+== N25 {\color{red}x}\tag{1}
+  insert: True 
+  after insertion:
+    runs: [w:color]x []#( [nor]1 [])
+    read: [\color[HTML]{FF0000}x\tag{1}]
+  after reopening:
+    runs: [w:color]x []#( [nor]1 [])
+    read: [\color[HTML]{FF0000}x\tag{1}]
+== N26 x\in\textcolor{red}{\mathbb{R}}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []xÅ∏ [scr=double-struck,w:color]R []#( [nor]1 [])
+    read: [x\in\color[HTML]{FF0000}\mathbb{R}\tag{1}]
+  after reopening:
+    runs: []xÅ∏ [scr=double-struck,w:color]R []#( [nor]1 [])
+    read: [x\in\color[HTML]{FF0000}\mathbb{R}\tag{1}]
+== N27 \mathbb{A+B}\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]A+B#( [nor]1 [])
+    read: [\mathbb{A}+\mathbb{B}\tag{1}]
+  after reopening:
+    runs: [scr=double-struck]A+B#( [nor]1 [])
+    read: [\mathbb{A}+\mathbb{B}\tag{1}]
+== N28 \mathcal{L}(x)\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=script]L( []x)#( [nor]1 [])
+    read: [\mathcal{L}(x)\tag{1}]
+  after reopening:
+    runs: [scr=script]L( []x)#( [nor]1 [])
+    read: [\mathcal{L}(x)\tag{1}]
+== N29 x\in\mathbb{R}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\in\mathbb{R}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\in\mathbb{R}]
+== N30 \mathbb{\Gamma}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []É°#( [nor]1 [])
+    read: [\varGamma\tag{1}]
+  after reopening:
+    runs: []É°#( [nor]1 [])
+    read: [\varGamma\tag{1}]
+== N31 x\in\mathbb{R}\label{q}\tag{1}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R#( [nor]1 [])
+    read: [x\in\mathbb{R}\tag{1}\label{q}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R#( [nor]1 [])
+    read: [x\in\mathbb{R}\tag{1}\label{q}]
+== N32 inline:x\in\mathbb{R}
+  insert: True 
+  after insertion:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\in\mathbb{R}]
+  after reopening:
+    runs: []x [scr=double-struck]Å∏R
+    read: [x\in\mathbb{R}]
+== N33 inline:\mathcal{L}(x)
+  insert: True 
+  after insertion:
+    runs: [scr=script]L( []x)
+    read: [\mathcal{L}(x)]
+  after reopening:
+    runs: [scr=script]L( []x)
+    read: [\mathcal{L}(x)]
+== N34 inline:a,\mathbb{R},b
+  insert: True 
+  after insertion:
+    runs: []a [scr=double-struck],?R,? []b
+    read: [a,\mathbb{R},b]
+  after reopening:
+    runs: []a [scr=double-struck],?R,? []b
+    read: [a,\mathbb{R},b]
+== N35 inline:\mathbb{R}^n\to\mathbb{R}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]R []n [scr=double-struck]Å®R
+    read: [\mathbb{R}^{n}\to\mathbb{R}]
+  after reopening:
+    runs: [scr=double-struck]R []n [scr=double-struck]Å®R
+    read: [\mathbb{R}^{n}\to\mathbb{R}]
+== N36 \mathcal{L}2\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=script]L []2#( [nor]1 [])
+    read: [\mathcal{L}2\tag{1}]
+  after reopening:
+    runs: [scr=script]L []2#( [nor]1 [])
+    read: [\mathcal{L}2\tag{1}]
+== N37 \mathbb{R}\alpha\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]R []Éø#( [nor]1 [])
+    read: [\mathbb{R}\alpha\tag{1}]
+  after reopening:
+    runs: [scr=double-struck]R []Éø#( [nor]1 [])
+    read: [\mathbb{R}\alpha\tag{1}]
+== N38 \mathbb{R}x\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]R []x#( [nor]1 [])
+    read: [\mathbb{R}x\tag{1}]
+  after reopening:
+    runs: [scr=double-struck]R []x#( [nor]1 [])
+    read: [\mathbb{R}x\tag{1}]
+== N39 inline:\mathcal{L}2
+  insert: True 
+  after insertion:
+    runs: [scr=script]L []2
+    read: [\mathcal{L}2]
+  after reopening:
+    runs: [scr=script]L []2
+    read: [\mathcal{L}2]
+== N40 inline:\mathfrak{g}\beta
+  insert: True 
+  after insertion:
+    runs: [scr=fraktur]g []É¿
+    read: [\mathfrak{g}\beta]
+  after reopening:
+    runs: [scr=fraktur]g []É¿
+    read: [\mathfrak{g}\beta]
+== N41 inline:2\mathbb{R}
+  insert: True 
+  after insertion:
+    runs: []2 [scr=double-struck]R
+    read: [2\mathbb{R}]
+  after reopening:
+    runs: []2 [scr=double-struck]R
+    read: [2\mathbb{R}]
+== N42 inline:\alpha\mathbb{R}
+  insert: True 
+  after insertion:
+    runs: []Éø [scr=double-struck]R
+    read: [\alpha\mathbb{R}]
+  after reopening:
+    runs: []Éø [scr=double-struck]R
+    read: [\alpha\mathbb{R}]
+== N43 inline:\mathbb{1.5}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]1.5
+    read: [\mathbb{1.5}]
+  after reopening:
+    runs: [scr=double-struck]1.5
+    read: [\mathbb{1.5}]
+== N44 \mathtt{3.14}\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=monospace]3.14#( [nor]1 [])
+    read: [\mathtt{3.14}\tag{1}]
+  after reopening:
+    runs: [scr=monospace]3.14#( [nor]1 [])
+    read: [\mathtt{3.14}\tag{1}]
+== N45 \mathbb{1}.\tag{1}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]1.#( [nor]1 [])
+    read: [\mathbb{1}.\tag{1}]
+  after reopening:
+    runs: [scr=double-struck]1.#( [nor]1 [])
+    read: [\mathbb{1}.\tag{1}]
+== N46 inline:\mathbb{1}.x
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck]1. []x
+    read: [\mathbb{1}.x]
+  after reopening:
+    runs: [scr=double-struck]1. []x
+    read: [\mathbb{1}.x]
+== N47 inline:\mathbb{.5}
+  insert: True 
+  after insertion:
+    runs: [scr=double-struck].5
+    read: [.\mathbb{5}]
+  after reopening:
+    runs: [scr=double-struck].5
+    read: [.\mathbb{5}]
+done

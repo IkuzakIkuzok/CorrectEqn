@@ -1,0 +1,59 @@
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+index 6fcae96..1fcb76a 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+@@ -212,6 +212,7 @@ public static partial class OmmlLatexWriter
+         }
+         math.Descendants().Where(e => e.Name.LocalName.EndsWith("Pr", StringComparison.Ordinal)
+             && !e.HasAttributes && !e.Nodes().Any() && e.Parent?.Name.LocalName + "Pr" == e.Name.LocalName).Remove();
++        SplitScriptRuns(math);
+         XElement? first = null;
+         var merged = new StringBuilder();
+         foreach (var run in math.Descendants(M + "r").ToList())
+@@ -250,6 +251,46 @@ public static partial class OmmlLatexWriter
+         return math;
+     }
+ 
++    // PROTOTYPE (issue #60): Word merges characters that a math alphabet does not change into a neighbouring run
++    // with m:scr. Keep m:scr only on characters it changes, so both sides of the comparison split alike.
++    private static void SplitScriptRuns(XElement math)
++    {
++        foreach (var run in math.Descendants(M + "r").ToList())
++        {
++            var properties = run.Element(M + "rPr");
++            var script = properties?.Element(M + "scr");
++            if (script is null || properties!.Element(M + "nor") is not null || properties.Element(M + "sty") is not null
++                || run.Element(M + "t") is not { } text) continue;
++            var value = text.Value;
++            var pieces = new List<(string Text, bool Styled)>();
++            for (var i = 0; i < value.Length; i += char.IsSurrogatePair(value, i) ? 2 : 1)
++            {
++                // A decimal point between digits stays in the number, as the converter writes \mathbb{1.5} as one run.
++                var styled = char.IsLetterOrDigit(value, i)
++                    || (value[i] == '.' && i > 0 && i + 1 < value.Length && value[i - 1] is >= '0' and <= '9' && value[i + 1] is >= '0' and <= '9');
++                var character = value.Substring(i, char.IsSurrogatePair(value, i) ? 2 : 1);
++                if (pieces.Count > 0 && pieces[pieces.Count - 1].Styled == styled)
++                    pieces[pieces.Count - 1] = (pieces[pieces.Count - 1].Text + character, styled);
++                else pieces.Add((character, styled));
++            }
++            if (pieces.All(piece => piece.Styled)) continue;
++            foreach (var piece in pieces)
++            {
++                var copy = new XElement(run);
++                Child(copy, "t").Value = piece.Text;
++                if (!piece.Styled)
++                {
++                    var copyProperties = copy.Element(M + "rPr")!;
++                    copyProperties.Element(M + "scr")!.Remove();
++                    if (!copyProperties.HasElements) copyProperties.Remove();
++                }
++                run.AddBeforeSelf(copy);
++            }
++            run.Remove();
++        }
++    }
++
++
+     private static Dictionary<string, string> Reverse(IReadOnlyDictionary<string, string> commands) =>
+         commands.GroupBy(pair => pair.Value).ToDictionary(group => group.Key, group => @"\" + group.First().Key);
+ 

@@ -1,0 +1,29 @@
+02:24:43 Test-StoryConversions.ps1 335s: == 315 cases, 0 failed
+02:28:27 Test-TrackedRevisions.ps1 223s: 
+02:29:12 Test-LabelAddition.ps1 45s: == 12 cases, 0 failed
+02:30:30 Test-LabelRename.ps1 78s: == 12 cases, 0 failed
+02:30:44 Test-PageReferences.ps1 14s: == 7 cases, 0 failed
+02:30:52 Test-SidesetDialog.ps1 8s: 
+02:31:07 Test-CaretShapeAnchors.ps1 15s: == 21 cases, 0 failed
+02:31:42 Test-PasteLatex.ps1 35s: == 41 cases, 0 failures
+02:32:06 Test-PasteReplace.ps1 24s: == 20 cases, 0 failures
+02:32:16 Test-UnavailableDocuments.ps1 10s: == 6 cases, 0 failures
+02:32:36 Test-EditorComments.ps1 20s: == 5 cases, 0 failed
+02:33:01 Test-EditorConditions.ps1 25s: == 13 cases, 0 failed
+02:33:44 Test-EditorReadBack.ps1 43s: == 21 cases, 0 failed
+02:34:30 Test-EditorRestore.ps1 46s: == 22 cases, 0 failed
+02:34:48 Test-PrimeSpacing.ps1 17s: == 16 cases, 0 failed
+02:35:05 Test-TexLogo.ps1 17s: == 10 cases, 0 failed
+02:35:22 Test-EditorReferences.ps1 17s: == 6 cases, 0 failed
+02:35:54 Test-PasteAfterMath.ps1 32s: == 18 cases, 0 failed
+02:36:21 Test-TrackedParagraphEnd.ps1 27s: == 13 cases, 0 failed
+02:36:43 Test-SectionBreaks.ps1 21s: == 19 cases, 0 failed
+02:37:07 Test-TrackedLabelReplace.ps1 24s: == 14 cases, 0 failed
+02:38:59 Test-TrackedDisplayReplace.ps1 111s: == 57 cases, 0 failed
+02:39:37 Test-SelectedSpace.ps1 38s: == 78 cases, 0 failed
+02:39:47 Test-FieldCodeSelection.ps1 10s: == 11 cases, 0 failed
+02:40:02 Test-PageBreakParagraph.ps1 14s: == 21 cases, 0 failed
+02:40:11 Test-ReadingLayoutDefault.ps1 9s: 
+02:44:10 Test-TrackedRevisions.ps1 (rerun): 0 failures (the one line matching "fail" is that summary)
+02:44:18 Test-SidesetDialog.ps1 (rerun): 0 FAIL lines; last: PASS: sideset dialog
+02:44:27 Test-ReadingLayoutDefault.ps1 (rerun): 0 FAIL lines; last: Opened in Read Mode: False
