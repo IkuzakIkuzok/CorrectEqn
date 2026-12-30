@@ -1,0 +1,2 @@
+- [Codex] Use a one-line comment explaining why the field checks come before the XML read (Word's limitation).
+- [Codex] Share the field setup, selection, document, message and refusal assertion helpers across the cases of the new check.
