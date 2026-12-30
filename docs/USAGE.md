@@ -11,6 +11,14 @@ Conversion works in the main text, footnotes, endnotes, text boxes, headers and 
 Conversion is not available in comments, in Read Mode, or in documents whose editing is restricted to filling in forms.
 Automatic equation numbers are available only in the main text; use `\tag{…}` elsewhere.
 
+In content controls, equations can be placed only in rich text content controls whose contents can be edited. Elsewhere
+(plain text, drop-down list, date and other controls, locked contents) and in documents whose editing is restricted to
+comments or allows no changes, Word does not allow the insertion and a message says so. A selection that covers a whole
+rich text content control is converted into the control, which stays. A display equation cannot be placed in a content
+control that holds only its paragraph, because Word reads it as an inline equation when the document is opened again; a
+control over several paragraphs can hold display equations. While Track Changes is on, Paste LaTeX and the LaTeX Editor
+do not replace a selection that covers a whole content control.
+
 ## Converting LaTeX in the document
 
 1. Type the LaTeX in the document, e.g. `$\frac{a}{b}$` or `\begin{align} x &= 1 \end{align}`.

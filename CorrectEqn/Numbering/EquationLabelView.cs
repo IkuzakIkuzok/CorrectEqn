@@ -48,11 +48,35 @@ internal static class EquationLabelView
         foreach (Word.OMathFunction function in equation.Functions)
         {
             var type = function.Type;
-            if (type == Word.WdOMathFunctionType.wdOMathFunctionText && ContainsOnlyShapeAnchors(function.Range)) continue;
+            if (type == Word.WdOMathFunctionType.wdOMathFunctionText)
+            {
+                var range = function.Range;
+                if (ContainsOnlyShapeAnchors(range) || ContainsOnlyControlMarks(range)) continue;
+            }
             if (type != Word.WdOMathFunctionType.wdOMathFunctionEqArray || array is not null) return null;
             array = function;
         }
         return array;
+    }
+
+    // Word reports the marks of a control around an equation as text functions.
+    private static bool ContainsOnlyControlMarks(Word.Range range)
+    {
+        var start = range.Start;
+        var end = range.End;
+        if (start >= end || !string.IsNullOrEmpty(range.Text)) return false;
+        var marks = new HashSet<int>();
+        foreach (Word.ContentControl control in range.ContentControls)
+        {
+            var contents = control.Range;
+            marks.Add(contents.Start - 1);
+            marks.Add(contents.End);
+        }
+        for (var position = start; position < end; position++)
+        {
+            if (!marks.Contains(position)) return false;
+        }
+        return true;
     }
 
     private static bool ContainsOnlyShapeAnchors(Word.Range range)

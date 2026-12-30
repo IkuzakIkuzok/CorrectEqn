@@ -34,6 +34,13 @@ internal static class ConversionTarget
             var anchor = shape.Anchor;
             AddObstacle(anchor.Start, anchor.End);
         }
+        // Each control mark occupies one position but contributes no text.
+        foreach (Word.ContentControl control in paragraph.ContentControls)
+        {
+            var contents = control.Range;
+            AddObstacle(contents.Start - 1, contents.Start);
+            AddObstacle(contents.End, contents.End + 1);
+        }
         var merged = new List<(int Start, int End)>();
         foreach (var obstacle in obstacles.OrderBy(item => item.Start))
         {
