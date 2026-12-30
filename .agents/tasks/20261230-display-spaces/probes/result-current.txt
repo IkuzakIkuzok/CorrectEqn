@@ -1,0 +1,499 @@
+Word 16.0.20729
+ShowHidden at the start: False
+== A1 \[x\] selected, two spaces each side left
+   selected [\[x\]] 4-9 covers=True
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  \[x\]  <P>b<P>] revisions=0
+   (4056 ms)
+== A2 \[x\] selected, one trailing space left
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65} <P>b<P>] maths=[1@2-4] paras=3 sel=6-6 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>\[x\] <P>b<P>] revisions=0
+   (2782 ms)
+== A3 \[x\] selected, leading tab and ideographic space left
+   selected [\[x\]] 4-9 covers=True
+   msg: []
+   -- after
+     text=[a<P><TAB>{U+3000}{U+D835}{U+DC65}<P>b<P>] maths=[1@4-6] paras=3 sel=7-7 fields=0 revisions=[]
+     undo: True
+     restored: [a<P><TAB>{U+3000}\[x\]<P>b<P>] revisions=0
+   (2389 ms)
+== A4 $$x$$ selected, spaces left
+   selected [$$x$$] 4-9 covers=True
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  $$x$$  <P>b<P>] revisions=0
+   (2787 ms)
+== A5 equation environment selected, spaces left (numbered)
+   selected [\begin{equation}x\end{equation}] 4-35 covers=True
+   msg: []
+   -- after
+     text=[a<P>  <P>{U+D835}{U+DC65}#(1)<P>  <P>b<P>] maths=[1@4-39] paras=3 sel=42-42 fields=1 revisions=[]
+     undo: True
+     restored: [a<P>  \begin{equation}x\end{equation}  <P>b<P>] revisions=0
+   (2897 ms)
+== A6 undelimited x selected, spaces left
+   selected [x] 4-5 covers=True
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  x  <P>b<P>] revisions=0
+   (2832 ms)
+== A7 \[x\] selected with the paragraph mark, leading spaces left
+   selected [\[x\]<P>] 4-10 covers=True
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}<P>b<P>] maths=[1@4-6] paras=3 sel=7-7 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  \[x\]<P>b<P>] revisions=0
+   (2396 ms)
+== A8 align over two paragraphs, spaces left at both ends
+   selected [\begin{align}<P>x\\<P>y<P>\end{align}] 4-35 covers=True
+   msg: []
+   -- after
+     text=[a<P>  <P>{U+D835}{U+DC65}#(1)<P>{U+D835}{U+DC66}#(2)<P><P>  <P>b<P>] maths=[1@4-73] paras=4 sel=74-74 fields=2 revisions=[]
+     undo: True
+     restored: [a<P>  \begin{align}<P>x\\<P>y<P>\end{align}  <P>b<P>] revisions=0
+   (2851 ms)
+== A9 \[x\] alone, whole paragraph text selected (control)
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4] paras=3 sel=5-5 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>\[x\]<P>b<P>] revisions=0
+   (2440 ms)
+== A10 \[x\] at the start of the document, spaces left
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[  {U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=2 sel=7-7 fields=0 revisions=[]
+     undo: True
+     restored: [  \[x\]  <P>b<P>] revisions=0
+   (2298 ms)
+== A11 \[x\] at the end of the document, spaces left
+   selected [\[x\]] 4-9 covers=True
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}  <P><P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  \[x\]  <P>] revisions=0
+   (3037 ms)
+== A12 equation environment alone, whole paragraph text selected (control)
+   selected [\begin{equation}x\end{equation}] 2-33 covers=True
+   msg: []
+   -- after
+     text=[a<P><P>{U+D835}{U+DC65}#(1)<P><P>b<P>] maths=[0@2-37] paras=3 sel=38-38 fields=1 revisions=[]
+     undo: True
+     restored: [a<P>\begin{equation}x\end{equation}<P>b<P>] revisions=0
+   (2610 ms)
+== F1 page break inserted after \[x\] (InsertBreak), \[x\] selected
+     before: [a<P>\[x\]<P><FF><P><P>b<P>] paras=5
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}<P><FF><P><P>b<P>] maths=[0@2-4] paras=5 sel=5-5 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>\[x\]<P><FF><P><P>b<P>] revisions=0
+   (2546 ms)
+== C1 caret inside \[x\], spaces around
+   caret 6
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  \[x\]  <P>b<P>] revisions=0
+   (2646 ms)
+== C2 caret inside \[x\], alone (control)
+   caret 4
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4] paras=3 sel=5-5 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>\[x\]<P>b<P>] revisions=0
+   (2415 ms)
+== T1 tracked, \[x\] selected, spaces left
+   selected [\[x\]] 4-9 covers=True
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}\[x\]  <P>b<P>] maths=[1@4-6] paras=3 sel=14-14 fields=0 revisions=[1@4-6[{U+D835}{U+DC65}],2@6-11[\[x\]]]
+     accepted: [a<P>  {U+D835}{U+DC65}  <P>b<P>]
+     undo: True
+     restored: [a<P>  \[x\]  <P>b<P>] revisions=0
+   (2932 ms)
+== T2 tracked, caret inside \[x\], spaces around
+   caret 6
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}\[x\]  <P>b<P>] maths=[1@4-6] paras=3 sel=14-14 fields=0 revisions=[1@4-6[{U+D835}{U+DC65}],2@6-11[\[x\]]]
+     accepted: [a<P>  {U+D835}{U+DC65}  <P>b<P>]
+     undo: True
+     restored: [a<P>  \[x\]  <P>b<P>] revisions=0
+   (3127 ms)
+== T3 tracked, \[x\] alone, whole paragraph text selected (control)
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}<P>\[x\]<P>b<P>] maths=[0@2-4] paras=4 sel=11-11 fields=0 revisions=[1@2-5[{U+D835}{U+DC65}<P>],2@5-11[\[x\]<P>]]
+     accepted: [a<P>{U+D835}{U+DC65}<P>b<P>]
+     undo: True
+     restored: [a<P>\[x\]<P>b<P>] revisions=0
+   (2960 ms)
+== T4 tracked, \[x\] selected, tracked deletion " old" after it in the paragraph
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}\[x\] old<P>b<P>] maths=[1@2-4] paras=3 sel=14-14 fields=0 revisions=[1@2-4[{U+D835}{U+DC65}],2@4-13[\[x\] old]]
+     accepted: [a<P>{U+D835}{U+DC65}<P>b<P>]
+     undo: True
+     restored: [a<P>\[x\] old<P>b<P>] revisions=1
+   (3456 ms)
+== P1 paste \[y\] over x, spaces left
+   selected [x] 4-5 covers=True
+   paste returned True, msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC66}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  x  <P>b<P>] revisions=0
+   (2615 ms)
+== E1 editor \[y\] over x, spaces left
+   selected [x] 4-5 covers=True
+   editor insert returned True, covers , msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC66}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  x  <P>b<P>] revisions=0
+   (2787 ms)
+== E2 editor \[y\] over x, bookmark over the leading spaces
+   selected [x] 4-5 covers=True
+   editor insert returned True, covers , msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC66}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     bookmarks after: [lead@2-4]
+   (2779 ms)
+== P2 paste $y$ over x, spaces left (inline, control)
+   selected [x] 4-5 covers=True
+   paste returned True, msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC66}  <P>b<P>] maths=[1@4-6] paras=3 sel=6-6 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  x  <P>b<P>] revisions=0
+   (2174 ms)
+== R1 paste \[y\] over an inline equation with spaces left in its paragraph
+   selected [{U+D835}{U+DC65}] 4-6 covers=True
+   paste returned True, msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC66}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  {U+D835}{U+DC65}  <P>b<P>] revisions=0
+   (4276 ms)
+== R2 editor opened on an inline equation with spaces left in its paragraph, replaced unedited
+     covers , refusal [], text [x]
+     editor insert returned True, msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+   (4047 ms)
+== X1 table cell, \[x\] selected, spaces left
+   selected [\[x\]] 1-6 covers=True
+   msg: []
+   -- after
+     text=[ {U+D835}{U+DC65} <P><P><C><P><C><P><C><P>] maths=[1@1-3] paras=5 sel=5-5 fields=0 revisions=[]
+     undo: True
+     restored: [ \[x\] <P><C><P><C><P><C><P>] revisions=0
+   (2706 ms)
+== X3 table cell, \[x\] alone selected (control)
+   selected [\[x\]] 0-5 covers=True
+   msg: []
+   -- after
+     text=[{U+D835}{U+DC65}<P><P><C><P><C><P><C><P>] maths=[0@0-2] paras=5 sel=3-3 fields=0 revisions=[]
+     undo: True
+     restored: [\[x\]<P><C><P><C><P><C><P>] revisions=0
+   (2705 ms)
+== X2 footnote, \[x\] selected, spaces left
+   selected [\[x\]] covers=True
+   msg: []
+     note=[a<P>  {U+D835}{U+DC65}  <P>b] maths=[1@6-8] sel=11-11 noteStart=2
+     undo: True
+     note restored: [a<P>  \[x\]  <P>b]
+   (3518 ms)
+== H2 hidden h after \[x\], whole paragraph text selected, hidden text not shown (control)
+   selected [\[x\] ] 2-9 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4] paras=3 sel=5-5 fields=0 revisions=[]
+     with hidden text shown: [a<P>{U+D835}{U+DC65}<P>b<P>]
+     undo: True
+     restored: [a<P>\[x\] <P>b<P>] revisions=0
+   (2836 ms)
+== H3 hidden h after \[x\], hidden text shown (refusal expected)
+   selected [\[x\]] 2-7 covers=False
+   msg: [CorrectEqn: Select the whole paragraph to convert a display equation. / \[?here?x\]]
+   -- after
+     text=[a<P>\[x\] h<P>b<P>] maths=[] paras=3 sel=2-7 fields=0 revisions=[]
+   (1013 ms)
+== B1 bookmark over the trailing spaces, \[x\] selected
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     bookmark exists: True 2-6
+     undo: True
+     restored: [a<P>\[x\]  <P>b<P>] revisions=0
+     bookmark after undo: True 7-9
+   (2659 ms)
+== D1 bookmarks span (2-9), para (2-10), sel (3-5), end (9-9) in aﾂｶ\[x\]  ﾂｶb, \[x\] selected
+     bookmarks before: [end@9-9,para@2-10,sel@3-5,span@2-9]
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     bookmarks after: [end@6-6,para@2-7,span@2-6]
+     undo: True
+     restored: [a<P>\[x\]  <P>b<P>] revisions=0
+     bookmarks after undo: [end@9-9,para@2-10,sel@3-5,span@2-9]
+   (2818 ms)
+== D2 bookmarks para (2-10), sel (3-5), end (9-9), edge-start (2-2) only
+     bookmarks before: [end@11-11,para@2-12,sel@5-7,start@2-2]
+   selected [\[x\]] 4-9 covers=True
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     bookmarks after: [end@8-8,para@2-9,start@2-2]
+     undo: True
+     restored: [a<P>  \[x\]  <P>b<P>] revisions=0
+   (2751 ms)
+== D3 bookmarks para, sel, end only (no point at the paragraph start)
+   selected [\[x\]] 4-9 covers=True
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     bookmarks after: [end@8-8,para@2-9]
+     undo: True
+     restored: [a<P>  \[x\]  <P>b<P>] revisions=0
+     bookmarks after undo: [end@11-11,para@2-12,sel@5-7]
+   (2704 ms)
+== D12 bookmark over the three paragraphs (0-13) and one over \[x\] only (4-9), \[x\] selected
+   selected [\[x\]] 4-9 covers=True
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}  <P>b<P>] maths=[1@4-6] paras=3 sel=9-9 fields=0 revisions=[]
+     bookmarks after: [all@0-10]
+     undo: True
+     restored: [a<P>  \[x\]  <P>b<P>] revisions=0
+     bookmarks after undo: [all@0-13,latex@4-9]
+   (2749 ms)
+== D13 footnote, comment on the spaces after \[x\] in the footnote, and one on body text
+   EXCEPTION コメント、脚注および文末脚注は、本文にのみ追加できます｡ @ 275
+   (275 ms)
+== D14 footnote, comment on body text only, \[x\] selected in the footnote
+   selected [\[x\]] covers=True
+   msg: []
+     note=[a<P>{U+D835}{U+DC65}  <P>b] maths=[1@4-6] comments=1
+   (3501 ms)
+== D15 bookmark para (2-10) alone, \[x\] selected (2-7)
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     bookmarks after: [para@2-7]
+   (2521 ms)
+== D16 point bookmark at 9-9 in aﾂｶ  \[x\]ﾂｶb, \[x\] selected (4-9)
+   msg: []
+   -- after
+     text=[a<P>  {U+D835}{U+DC65}<P>b<P>] maths=[1@4-6] paras=3 sel=7-7 fields=0 revisions=[]
+     bookmarks after: []
+   (2241 ms)
+== D17 rich text content control around the paragraph text aﾂｶ\[x\]  ﾂｶb, \[x\] selected
+     control 3-10 text=[a<P>\[x\]  <P>b<P>]
+   selected [\[x\]] 3-8 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@3-5] paras=3 sel=9-9 fields=0 revisions=[]
+     controls 1
+   (2781 ms)
+== D18 hidden bookmark _Ref1 over the two spaces after \[x\] (7-9) in aﾂｶ\[x\]  ﾂｶb
+     ShowHidden False; msg: []; ShowHidden after: False
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     all bookmarks after: [_Ref1@2-6]
+     all bookmarks after undo: [_Ref1@7-9]
+     ShowHidden True; msg: []; ShowHidden after: True
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     all bookmarks after: [_Ref1@2-6]
+     all bookmarks after undo: [_Ref1@7-9]
+   (4814 ms)
+== D19 _GoBack at the end of the paragraph text (9-9) in aﾂｶ\[x\]  ﾂｶb
+     ShowHidden False; msg: []; ShowHidden after: False
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     all bookmarks after: [_GoBack@6-6]
+     all bookmarks after undo: [_GoBack@9-9]
+     ShowHidden True; msg: []; ShowHidden after: True
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     all bookmarks after: [_GoBack@6-6]
+     all bookmarks after undo: [_GoBack@9-9]
+   (4871 ms)
+== D20 hidden _Ref2 from the first paragraph into the spaces (1-8)
+     ShowHidden False; msg: []; ShowHidden after: False
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     all bookmarks after: [_Ref2@1-5]
+     all bookmarks after undo: [_Ref2@1-8]
+     ShowHidden True; msg: []; ShowHidden after: True
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     all bookmarks after: [_Ref2@1-5]
+     all bookmarks after undo: [_Ref2@1-8]
+   (4635 ms)
+== D21 hidden _Ref3 from the spaces into the last paragraph (8-11)
+     ShowHidden False; msg: []; ShowHidden after: False
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     all bookmarks after: [_Ref3@5-8]
+     all bookmarks after undo: [_Ref3@8-11]
+     ShowHidden True; msg: []; ShowHidden after: True
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     all bookmarks after: [_Ref3@5-8]
+     all bookmarks after undo: [_Ref3@8-11]
+   (4848 ms)
+== D22 hidden _Ref4 over the three paragraphs (0-11), both ends outside the extended range
+     ShowHidden False; msg: []; ShowHidden after: False
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     all bookmarks after: [_Ref4@0-8]
+     all bookmarks after undo: [_Ref4@0-11]
+     ShowHidden True; msg: []; ShowHidden after: True
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     all bookmarks after: [_Ref4@0-8]
+     all bookmarks after undo: [_Ref4@0-11]
+   (4743 ms)
+== D23 footnote aﾂｶ\[x\]  ﾂｶb with hidden _Ref5 over its two spaces
+     ShowHidden False; msg: []; ShowHidden after: False
+   -- after
+     text=[body{U+0002} text<P>] maths=[] paras=1 sel=9-9 fields=0 revisions=[]
+     all bookmarks after: [_Ref5@4-8]
+     all bookmarks after undo: [_Ref5@9-11]
+     ShowHidden True; msg: []; ShowHidden after: True
+   -- after
+     text=[body{U+0002} text<P>] maths=[] paras=1 sel=9-9 fields=0 revisions=[]
+     all bookmarks after: [_Ref5@4-8]
+     all bookmarks after undo: [_Ref5@9-11]
+     footnote text [a<P>\[x\]  <P>b]
+   (6250 ms)
+== D24 rich text content control over paragraphs 1-2 (Range 0-9 of aﾂｶ\[x\]  ﾂｶb), \[x\] selected
+     control 1-10 text=[a<P>\[x\]  <P>b<P>]
+   selected [\[x\]] 3-8 covers=True
+     paragraph ContentControls 1
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@3-5] paras=3 sel=9-9 fields=0 revisions=[]
+     controls 1 at 1-7
+   (3107 ms)
+== D25 rich text content control over paragraphs 2-3 (Range 2-11), \[x\] selected
+     control 3-12 text=[a<P>\[x\]  <P>b<P>]
+   selected [\[x\]] 3-8 covers=True
+     paragraph ContentControls 1
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@3-5] paras=3 sel=8-8 fields=0 revisions=[]
+     controls 1 at 3-9
+   (2839 ms)
+== D26 bookmark gone over c in b c, c deleted with Track Changes (then off), \[x\] selected in aﾂｶ\[x\]  ﾂｶb c
+   1
+     all bookmarks before: [gone@12-13]
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b c<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[2@9-10[c]]
+     all bookmarks after: [gone@9-10]
+   (2681 ms)
+== D27 hidden _Ref9 over c in b c, c deleted with Track Changes (then off), \[x\] selected
+   1
+     all bookmarks before: [_Ref9@12-13]
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b c<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[2@9-10[c]]
+     all bookmarks after: [_Ref9@9-10]
+   (2693 ms)
+== D28 bookmark gone over the two spaces, the spaces deleted with Track Changes (then off), \[x\] selected
+   1
+     all bookmarks before: [gone@7-9]
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[2@4-5[ ]]
+     all bookmarks after: [gone@2-6]
+   (2562 ms)
+== D4 point bookmark at the selection end (7-7), \[x\] selected
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     bookmarks after: [edge@2-2]
+   (2402 ms)
+== D5 comment on the spaces after \[x\]
+     scope 7-9
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=7-7 fields=0 revisions=[]
+     comments 1
+   (2492 ms)
+== D6 SET field (no visible result) in the spaces after \[x\]
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=20-20 fields=1 revisions=[]
+   (2807 ms)
+== D7 tracked deletion " old" after \[x\], Track Changes off at conversion
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65} old<P>b<P>] maths=[1@2-4] paras=3 sel=9-9 fields=0 revisions=[2@4-8[ old]]
+   (3022 ms)
+== D8 content control holding two spaces after \[x\]
+     control 8-10 text=[a<P>\[x\]  <P>b<P>]
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=9-9 fields=0 revisions=[]
+     controls 1
+   (2662 ms)
+== D9 tracked, spaces typed (tracked insertion) after \[x\]
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}\[x\]  <P>b<P>] maths=[1@2-4] paras=3 sel=12-12 fields=0 revisions=[1@2-4[{U+D835}{U+DC65}],2@4-9[\[x\]],1@9-11[  ]]
+   (3238 ms)
+== D10 paste \[y\] at the caret in a paragraph of two spaces (control)
+   paste returned True, msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC66}<P>b<P>] maths=[0@2-4] paras=3 sel=5-5 fields=0 revisions=[]
+     undo: True
+     restored: [a<P>  <P>b<P>] revisions=0
+   (1966 ms)
+== D11 paste \[y\] at the caret in a paragraph of a space, hidden h and a space, hidden text not shown
+     covers True
+   paste returned True, msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC66}<P>b<P>] maths=[0@2-4] paras=3 sel=5-5 fields=0 revisions=[]
+   (2235 ms)
+== H1 hidden h in the spaces after \[x\], hidden text not shown
+   selected [\[x\]] 2-7 covers=True
+   msg: []
+   -- after
+     text=[a<P>{U+D835}{U+DC65}  <P>b<P>] maths=[1@2-4] paras=3 sel=8-8 fields=0 revisions=[]
+     with hidden text shown: [a<P>{U+D835}{U+DC65} h <P>b<P>]
+     undo: True
+     restored: [a<P>\[x\]  <P>b<P>] revisions=0
+   (2933 ms)
+ShowHidden at the end: False
+word exited: True

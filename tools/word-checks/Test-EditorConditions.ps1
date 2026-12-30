@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks the LaTeX editor's opening and insertion conditions in hidden Word (W1-W9).
+Checks the LaTeX editor's opening and insertion conditions in hidden Word (W1-W11).
 
 .DESCRIPTION
 Creates every equation through InsertFromEditor with explicit conditions, independent of the user's macro file.
@@ -180,6 +180,36 @@ $cases = [ordered]@{
     W9 = {
         $doc.Content.Text = "see  here`rend"
         Test-Refusal $doc '\frac{a}{b}' '\renewcommand{\frac}[3]{#1#2#3}' 'Missing argument: \frac'
+    }
+    W10 = {
+        $doc.Content.Text = "a`r  x  `rb"
+        $doc.Range(4, 5).Select()
+        $insertion = Invoke-EditorInsertion '\[y\]' $false (New-Conditions $true '')
+        Test-Equal $insertion.Result $true 'InsertFromEditor result'
+        Test-Equal $insertion.Messages.Count 0 'message count'
+        $y = [char]::ConvertFromUtf32(0x1D466)
+        Test-Equal $doc.Content.Text "a`r$y`rb`r" 'document text'
+        Test-Equal $doc.OMaths.Count 1 'equation count'
+        $math = $doc.OMaths.Item(1)
+        Test-Equal ([int]$math.Type) 0 'equation type'
+        Test-Equal "$($math.Range.Start)-$($math.Range.End)" '2-4' 'equation range'
+        $selection = $script:HarnessWord.Selection
+        Test-Equal "$($selection.Start)-$($selection.End)" '5-5' 'selection'
+    }
+    W11 = {
+        $doc.Content.Text = "a`r  x  `rb"
+        $null = $doc.Bookmarks.Add('lead', $doc.Range(2, 4))
+        $doc.Range(4, 5).Select()
+        $insertion = Invoke-EditorInsertion '\[y\]' $false (New-Conditions $true '')
+        Test-Equal $insertion.Result $false 'InsertFromEditor result'
+        Test-Equal $insertion.Messages.Count 1 'message count'
+        Test-Equal $insertion.Messages[0] 'CorrectEqn: To insert a display equation, place the cursor in an empty paragraph or select the whole paragraph before opening the editor.' 'message'
+        Test-Equal $doc.Content.Text "a`r  x  `rb`r" 'document text'
+        Test-Equal $doc.OMaths.Count 0 'equation count'
+        $selection = $script:HarnessWord.Selection
+        Test-Equal "$($selection.Start)-$($selection.End)" '4-5' 'selection'
+        $lead = $doc.Bookmarks.Item('lead').Range
+        Test-Equal "$($lead.Start)-$($lead.End)" '2-4' 'lead bookmark'
     }
 }
 

@@ -105,7 +105,7 @@ internal static class LatexSelectionConverter
             var paragraph = GetEquationParagraph(ref reading, origin, ref context, out var correctedText);
             if (paragraph is null) return false;
             if (!paste && !IsDisplay(paragraph)) TrackedText.ExcludeOuterWhiteSpace(range);
-            if (!TryPrepareEquationRange(range, paragraph, origin, paste && fromCaret, out var automatic)) return false;
+            if (!TryPrepareEquationRange(range, paragraph, origin, paste && fromCaret, replacing, out var automatic)) return false;
             var labels = EquationLabels.Of(paragraph);
             if (HasLabelConflict(range, oldLabels, labels)) return false;
             if (RemovesReferencedLabel(range.Document, oldLabels, labels)) return false;
@@ -221,19 +221,31 @@ internal static class LatexSelectionConverter
     }
 
     private static bool TryPrepareEquationRange(Word.Range range, XElement paragraph, LatexOrigin origin,
-        bool pasteAtCaret, out bool automatic)
+        bool pasteAtCaret, bool replacing, out bool automatic)
     {
         if (IsDisplay(paragraph))
         {
             var paragraphs = TrackedText.FinalParagraphs(range);
-            if (pasteAtCaret)
-                range.SetRange(paragraphs.Start, paragraphs.End - 1);
             if (paragraphs.ShapeRange.Count != 0)
             {
                 DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");
                 Messages.ShowError(ShapeAnchorRefusal(origin));
                 automatic = false;
                 return false;
+            }
+            // Replace the remaining plain white space so the equation is alone in its paragraph.
+            // Refuse if extending the selection would discard anything else.
+            if (pasteAtCaret || !replacing)
+            {
+                var end = Math.Max(range.End, paragraphs.End - 1);
+                if (!ConversionTarget.OnlyWhiteSpaceOutside(range, paragraphs.Start, end))
+                {
+                    DebugLog.Write(() => "Refused: more than white space outside the selection in the display paragraphs");
+                    Messages.ShowError(WholeParagraphRefusal(origin));
+                    automatic = false;
+                    return false;
+                }
+                range.SetRange(paragraphs.Start, end);
             }
         }
         automatic = EquationFields.HasAutomaticNumber(paragraph);
@@ -364,6 +376,13 @@ internal static class LatexSelectionConverter
         DebugLog.Write(() => $"ReadEquation: mode {reading.Input.Mode}, approximation offered true, accepted {accepted}");
         return accepted;
     }
+
+    private static string WholeParagraphRefusal(LatexOrigin origin) => origin switch
+    {
+        LatexOrigin.Clipboard => UiStrings.Current.PasteDisplayRequiresWholeParagraph,
+        LatexOrigin.Editor => UiStrings.Current.EditorDisplayRequiresWholeParagraph,
+        _ => UiStrings.Current.DisplayRequiresWholeParagraph,
+    };
 
     private static string ShapeAnchorRefusal(LatexOrigin origin) => origin switch
     {

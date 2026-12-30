@@ -1,0 +1,27 @@
+18:34:03 EditorTextBox ... exit 0 (3 s) 108 passed, 0 failed
+18:34:06 TestAutomationPresent ... exit 0 (0 s) Test automation present: <repo>\bin\Release\CorrectEqn.dll
+18:34:07 Test-StoryConversions ... exit 0 (348 s) == 315 cases, 0 failed
+18:39:55 Test-TrackedRevisions ... exit 0 (240 s) 0 failures
+18:43:56 Test-LabelAddition ... exit 0 (47 s) == 12 cases, 0 failed
+18:44:44 Test-LabelRename ... exit 0 (82 s) == 12 cases, 0 failed
+18:46:06 Test-PageReferences ... exit 0 (15 s) == 7 cases, 0 failed
+18:46:21 Test-SidesetDialog ... exit 0 (8 s) PASS: sideset dialog
+18:46:29 Test-CaretShapeAnchors ... exit 0 (16 s) == 21 cases, 0 failed
+18:46:45 Test-PasteLatex ... exit 0 (37 s) == 41 cases, 0 failures
+18:47:22 Test-PasteReplace ... exit 0 (25 s) == 20 cases, 0 failures
+18:47:47 Test-UnavailableDocuments ... exit 0 (11 s) == 6 cases, 0 failures
+18:47:58 Test-EditorComments ... exit 0 (22 s) == 5 cases, 0 failed
+18:48:20 Test-EditorConditions ... exit 0 (24 s) == 11 cases, 0 failed
+18:48:44 Test-EditorReadBack ... exit 0 (45 s) == 21 cases, 0 failed
+18:49:29 Test-EditorRestore ... exit 0 (47 s) == 22 cases, 0 failed
+18:50:16 Test-PrimeSpacing ... exit 0 (18 s) == 16 cases, 0 failed
+18:50:34 Test-TexLogo ... exit 0 (18 s) == 10 cases, 0 failed
+18:50:53 Test-EditorReferences ... exit 0 (18 s) == 6 cases, 0 failed
+18:51:11 Test-PasteAfterMath ... exit 0 (33 s) == 18 cases, 0 failed
+18:51:44 Test-TrackedParagraphEnd ... exit 0 (30 s) == 13 cases, 0 failed
+18:52:14 Test-SectionBreaks ... exit 0 (22 s) == 19 cases, 0 failed
+18:52:37 Test-TrackedLabelReplace ... exit 0 (26 s) == 14 cases, 0 failed
+18:53:02 Test-TrackedDisplayReplace ... exit 0 (120 s) == 57 cases, 0 failed
+18:55:02 Test-SelectedSpace ... exit 0 (20 s) == 32 cases, 0 failed
+18:55:23 Test-ReadingLayoutDefault ... exit 0 (10 s) Opened in Read Mode: False
+18:55:32 done

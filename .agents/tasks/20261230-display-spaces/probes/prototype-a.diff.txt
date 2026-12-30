@@ -1,0 +1,31 @@
+diff --git a/CorrectEqn/Conversion/LatexSelectionConverter.cs b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+index 67fadd4..049a549 100644
+--- a/CorrectEqn/Conversion/LatexSelectionConverter.cs
++++ b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+@@ -105,7 +105,7 @@ internal static class LatexSelectionConverter
+             var paragraph = GetEquationParagraph(ref reading, origin, ref context, out var correctedText);
+             if (paragraph is null) return false;
+             if (!paste && !IsDisplay(paragraph)) TrackedText.ExcludeOuterWhiteSpace(range);
+-            if (!TryPrepareEquationRange(range, paragraph, origin, paste && fromCaret, out var automatic)) return false;
++            if (!TryPrepareEquationRange(range, paragraph, origin, paste && fromCaret, replacing, out var automatic)) return false;
+             var labels = EquationLabels.Of(paragraph);
+             if (HasLabelConflict(range, oldLabels, labels)) return false;
+             if (RemovesReferencedLabel(range.Document, oldLabels, labels)) return false;
+@@ -221,13 +221,16 @@ internal static class LatexSelectionConverter
+     }
+ 
+     private static bool TryPrepareEquationRange(Word.Range range, XElement paragraph, LatexOrigin origin,
+-        bool pasteAtCaret, out bool automatic)
++        bool pasteAtCaret, bool replacing, out bool automatic)
+     {
+         if (IsDisplay(paragraph))
+         {
+             var paragraphs = TrackedText.FinalParagraphs(range);
+             if (pasteAtCaret)
+                 range.SetRange(paragraphs.Start, paragraphs.End - 1);
++            // PROTOTYPE: take the white space left in the paragraphs too, so the equation is alone in its paragraph.
++            else if (!replacing)
++                range.SetRange(paragraphs.Start, Math.Max(range.End, paragraphs.End - 1));
+             if (paragraphs.ShapeRange.Count != 0)
+             {
+                 DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");

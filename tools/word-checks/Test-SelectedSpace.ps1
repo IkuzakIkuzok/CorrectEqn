@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that white space selected around LaTeX survives conversion in hidden Word (T1-T32).
+Checks that white space selected around LaTeX survives conversion, and that a display equation takes the plain white space left in its paragraph and refuses anything else there, in hidden Word (T1-T78).
 
 .DESCRIPTION
 Checks text, equations, the selection and Undo, including tracked changes and hidden text.
@@ -99,6 +99,138 @@ function Test-Hidden([int]$position, [int]$end, [string]$text, [string]$equation
     }
 }
 
+function Test-EquationRange($maths, [string]$expected) {
+    Test-Equal $maths.Count 1 'equations'
+    if ($maths.Count -eq 1) {
+        $math = $maths.Item(1)
+        Test-Equal "$([int]$math.Type)@$($math.Range.Start)-$($math.Range.End)" $expected 'equation'
+    }
+}
+
+function Test-PasteResult($range, [string]$source, [string]$text, [string]$equation, [string]$selection) {
+    $before = $doc.Content.Text
+    $messages = @(Invoke-Paste $range $source)
+    Test-Equal $script:HarnessPasteResult $true 'paste result'
+    Test-Equal $messages.Count 0 'paste message count'
+    Test-Equal $doc.Content.Text $text 'text'
+    Test-Equal $doc.Paragraphs.Count 3 'paragraphs'
+    Test-EquationRange $doc.OMaths $equation
+    Test-Selection $selection
+    $null = $doc.Undo(1)
+    Test-Equal $doc.Content.Text $before 'text after one Undo'
+}
+
+function Test-FootnoteDisplay([string]$source, [int]$offset, [switch]$bodyComment) {
+    $doc.Content.Text = 'body'
+    $note = $doc.Footnotes.Add($doc.Range(4, 4))
+    $note.Range.Text = $source
+    $start = $note.Range.Start
+    if ($bodyComment) { $null = $doc.Comments.Add($doc.Range(0, 2), 'body note') }
+    $range = $doc.Footnotes.Item(1).Range.Duplicate
+    $range.SetRange($start + $offset, $start + $offset + 5)
+    $before = $doc.Footnotes.Item(1).Range.Text
+    Test-Conversion $range
+    $result = $doc.Footnotes.Item(1).Range
+    Test-Equal $result.Text "a`r$x`rb" 'footnote text'
+    Test-EquationRange $result.OMaths "0@$($start + 2)-$($start + 4)"
+    Test-Selection "$($start + 5)-$($start + 5)"
+    if ($bodyComment) { Test-Equal $doc.Comments.Count 1 'comments' }
+    $null = $doc.Undo(1)
+    Test-Equal $doc.Footnotes.Item(1).Range.Text $before 'footnote text after one Undo'
+}
+
+function Test-HiddenRefusal([int]$position, [string]$visible, [scriptblock]$operation) {
+    $view = $script:HarnessWord.ActiveWindow.View
+    $showHidden = $view.ShowHiddenText
+    $showAll = $view.ShowAll
+    try {
+        $view.ShowHiddenText = $false
+        $view.ShowAll = $false
+        $shown = $doc.Content.Text
+        $doc.Range($position, $position + 1).Font.Hidden = $true
+        & $operation
+        Test-Equal $doc.Content.Text $visible 'visible text'
+        $view.ShowHiddenText = $true
+        try { Test-Equal $doc.Content.Text $shown 'text with hidden characters shown' }
+        finally { $view.ShowHiddenText = $false }
+    }
+    finally {
+        $view.ShowHiddenText = $showHidden
+        $view.ShowAll = $showAll
+    }
+}
+
+function Test-SingleRevision([string]$expected) {
+    Test-Equal $doc.Revisions.Count 1 'revisions'
+    if ($doc.Revisions.Count -eq 1) {
+        $revision = $doc.Revisions.Item(1)
+        $part = $revision.Range
+        Test-Equal "$([int]$revision.Type)@$($part.Start)-$($part.End)[$($part.Text)]" $expected 'revision'
+    }
+}
+
+function Test-Bookmark([string]$bookmark, [int]$start, [int]$end) {
+    Test-Equal $doc.Bookmarks.Exists($bookmark) $true "$bookmark exists"
+    $part = $doc.Bookmarks.Item($bookmark).Range
+    Test-Equal "$($part.Start)-$($part.End)" "$start-$end" "$bookmark range"
+}
+
+function Test-BookmarkRefusal($range, $bookmarks) {
+    foreach ($item in $bookmarks) {
+        $null = $doc.Bookmarks.Add($item[0], $doc.Range($item[1], $item[2]))
+    }
+    Test-Refusal $range $wholeParagraph
+    Test-Equal $doc.Bookmarks.Count $bookmarks.Count 'bookmarks'
+    foreach ($item in $bookmarks) { Test-Bookmark $item[0] $item[1] $item[2] }
+}
+
+function Test-BothBookmarkSettings([scriptblock]$operation) {
+    $initial = $doc.Bookmarks.ShowHidden
+    try {
+        foreach ($show in $false, $true) {
+            $doc.Bookmarks.ShowHidden = $show
+            & $operation
+            Test-Equal $doc.Bookmarks.ShowHidden $show 'ShowHidden'
+        }
+    }
+    finally { $doc.Bookmarks.ShowHidden = $initial }
+}
+
+function Test-HiddenBookmark([string]$bookmark, [int]$start, [int]$end, [scriptblock]$converted) {
+    $doc.Content.Text = "a`r\[x\]  `rb"
+    $null = $doc.Bookmarks.Add($bookmark, $doc.Range($start, $end))
+    Test-BothBookmarkSettings {
+        if ($converted) {
+            Test-Result $doc.Range(2, 7) $display '0@2-4' '5-5' -Paragraphs 3 -Check {
+                Test-Equal $doc.Bookmarks.ShowHidden $show 'ShowHidden before Undo'
+                & $converted
+            }
+        }
+        else { Test-Refusal $doc.Range(2, 7) $wholeParagraph }
+        Test-Bookmark $bookmark $start $end
+    }
+}
+
+function Test-ControlRefusal($range, [string]$expected) {
+    Test-Refusal $range $wholeParagraph
+    Test-Equal $doc.ContentControls.Count 1 'content controls'
+    $part = $doc.ContentControls.Item(1).Range
+    Test-Equal "$($part.Start)-$($part.End)" $expected 'content control range'
+    Test-Equal $doc.Content.Text "a`r\[x\]  `rb`r" 'text'
+}
+
+function Test-DeletedBookmark([string]$bookmark) {
+    $doc.Content.Text = "a`r\[x\]  `rb c"
+    $null = $doc.Bookmarks.Add($bookmark, $doc.Range(12, 13))
+    $doc.TrackRevisions = $true
+    $null = $doc.Range(12, 13).Delete()
+    $doc.TrackRevisions = $false
+    Test-Result $doc.Range(2, 7) "a`r$x`rb c`r" '0@2-4' '5-5' -Paragraphs 3 -Check {
+        Test-SingleRevision '2@7-8[c]'
+        Test-Bookmark $bookmark 7 8
+    }
+}
+
 $latex = '$x$'
 $x = [char]::ConvertFromUtf32(0x1D465)
 $ideographic = [char]0x3000
@@ -106,6 +238,9 @@ $nbsp = [char]0x00A0
 $inline = "see $x here`r"
 $tracked = "see $x$latex here`r"
 $changes = "1@4-6[$x],2@6-9[$latex]"
+$y = [char]::ConvertFromUtf32(0x1D466)
+$display = "a`r$x`rb`r"
+$wholeParagraph = 'CorrectEqn: Select the whole paragraph to convert a display equation.'
 $cases = [ordered]@{
     T1 = {
         $doc.Content.Text = 'see $x$ here'
@@ -273,6 +408,260 @@ $cases = [ordered]@{
     T32 = {
         $doc.Content.Text = 'see h$x$ here'
         Test-Hidden 4 8 $inline '1@5-7' '7-7' "see h$x here`r"
+    }
+    T33 = {
+        $doc.Content.Text = "a`r  \[x\]  `rb"
+        Test-Result $doc.Range(4, 9) $display '0@2-4' '5-5' -Paragraphs 3
+    }
+    T34 = {
+        $doc.Content.Text = "a`r`t$ideographic\[x\]`rb"
+        Test-Result $doc.Range(4, 9) $display '0@2-4' '5-5' -Paragraphs 3
+    }
+    T35 = {
+        $doc.Content.Text = "a`r\[x\] `rb"
+        Test-Result $doc.Range(2, 7) $display '0@2-4' '5-5' -Paragraphs 3
+    }
+    T36 = {
+        $doc.Content.Text = "a`r  " + '$$x$$' + "  `rb"
+        Test-Result $doc.Range(4, 9) $display '0@2-4' '5-5' -Paragraphs 3
+    }
+    T37 = {
+        $doc.Content.Text = "a`r  x  `rb"
+        Test-Result $doc.Range(4, 5) $display '0@2-4' '5-5' -Paragraphs 3
+    }
+    T38 = {
+        $doc.Content.Text = "a`r  \[x\]`rb"
+        Test-Result $doc.Range(4, 10) $display '0@2-4' '5-5' -Paragraphs 3
+    }
+    T39 = {
+        $doc.Content.Text = "a`r  \begin{equation}x\end{equation}  `rb"
+        Test-Result $doc.Range(4, 35) "a`r`r$x#(1)`r`rb`r" '0@2-37' '38-38' -Paragraphs 3 -Check {
+            Test-Equal $doc.Fields.Count 1 'fields'
+        }
+    }
+    T40 = {
+        $doc.Content.Text = "a`r  \begin{align}`rx\\`ry`r\end{align}  `rb"
+        Test-Result $doc.Range(4, 35) "a`r`r$x#(1)`r$y#(2)`r`rb`r" '0@2-71' '72-72' -Paragraphs 3 -Check {
+            Test-Equal $doc.Fields.Count 2 'fields'
+        }
+    }
+    T41 = {
+        $doc.Content.Text = "  \[x\]  `rb"
+        Test-Result $doc.Range(2, 7) "$x`rb`r" '0@0-2' '3-3' -Paragraphs 2
+    }
+    T42 = {
+        $doc.Content.Text = "a`r  \[x\]  "
+        Test-Result $doc.Range(4, 9) "a`r$x`r`r" '0@2-4' '5-5' -Paragraphs 3
+    }
+    T43 = {
+        $doc.Content.Text = "a`r  \[x\]  `rb"
+        Test-Result $doc.Range(6, 6) $display '0@2-4' '5-5' -Paragraphs 3
+    }
+    T44 = {
+        $doc.Content.Text = "a`r  \[x\]  `rb"
+        $doc.TrackRevisions = $true
+        Test-Result $doc.Range(4, 9) "a`r$x`r  \[x\]  `rb`r" '0@2-4' '15-15' -Paragraphs 4 `
+            -Revisions "1@2-5[$x`r],2@5-15[  \[x\]  `r]" -Accepted $display -UndoRevisions 0
+    }
+    T45 = {
+        $doc.Content.Text = "a`r\[x\] old`rb"
+        $doc.TrackRevisions = $true
+        $null = $doc.Range(7, 11).Delete()
+        Test-Refusal $doc.Range(2, 7) $wholeParagraph
+        Test-Equal $doc.Content.Text "a`r\[x\] old`rb`r" 'text'
+        Test-SingleRevision '2@7-11[ old]'
+    }
+    T46 = {
+        $table = $doc.Tables.Add($doc.Range(0, 0), 1, 2)
+        $table.Cell(1, 1).Range.Text = ' \[x\] '
+        Test-Result $doc.Range(1, 6) "$x`r`r`a`r`a`r`a`r" '0@0-2' '3-3' -Paragraphs 5
+    }
+    T47 = {
+        Test-FootnoteDisplay "a`r  \[x\]  `rb" 4
+    }
+    T48 = {
+        $doc.Content.Text = "a`r\[x\] h `rb"
+        Test-HiddenRefusal 8 "a`r\[x\]  `rb`r" {
+            Test-Refusal $doc.Range(2, 7) $wholeParagraph
+        }
+    }
+    T49 = {
+        $doc.Content.Text = "a`r\[x\]  `rb"
+        $null = $doc.Bookmarks.Add('spaces', $doc.Range(7, 9))
+        Test-Refusal $doc.Range(2, 7) $wholeParagraph
+        Test-Bookmark 'spaces' 7 9
+        Test-Equal ($doc.Undo(1)) $true 'Undo bookmark addition'
+        Test-Equal $doc.Bookmarks.Exists('spaces') $false 'spaces after Undo'
+        Test-Equal $doc.Content.Text "a`r\[x\]  `rb`r" 'text after one Undo'
+    }
+    T50 = {
+        $doc.Content.Text = "a`r  x  `rb"
+        Test-PasteResult $doc.Range(4, 5) '\[y\]' "a`r$y`rb`r" '0@2-4' '5-5'
+    }
+    T51 = {
+        $doc.Content.Text = "a`r  x  `rb"
+        Test-PasteResult $doc.Range(4, 5) '$y$' "a`r  $y  `rb`r" '1@4-6' '6-6'
+    }
+    T52 = {
+        $doc.Content.Text = "a`r  $latex  `rb"
+        Test-Conversion $doc.Range(4, 7)
+        Test-Equal $doc.Content.Text "a`r  $x  `rb`r" 'text before paste'
+        Test-EquationRange $doc.OMaths '1@4-6'
+        Test-PasteResult $doc.OMaths.Item(1).Range '\[y\]' "a`r  $y  `rb`r" '1@4-6' '9-9'
+    }
+    T53 = {
+        $doc.Content.Text = "a`r\[x\]  `rb"
+        Test-BookmarkRefusal $doc.Range(2, 7) @(('span', 2, 9), ('para', 2, 10), ('sel', 3, 5), ('end', 9, 9))
+    }
+    T54 = {
+        $doc.Content.Text = "a`r  \[x\]  `rb"
+        Test-BookmarkRefusal $doc.Range(4, 9) @(('para', 2, 12), ('sel', 5, 7), ('end', 11, 11))
+    }
+    T55 = {
+        $doc.Content.Text = "a`r\[x\]  `rb"
+        Test-BookmarkRefusal $doc.Range(2, 7) (,@('edge', 7, 7))
+    }
+    T56 = {
+        $doc.Content.Text = "a`r\[x\]  `rb"
+        $null = $doc.Comments.Add($doc.Range(7, 9), 'note')
+        Test-Refusal $doc.Range(2, 7) $wholeParagraph
+        Test-Equal $doc.Comments.Count 1 'comments'
+    }
+    T57 = {
+        $doc.Content.Text = "a`r\[x\]  `rb"
+        $null = $doc.Fields.Add($doc.Range(8, 8), (-1), 'SET v 1', $false)
+        Test-Refusal $doc.Range(2, 7) $wholeParagraph
+        Test-Equal $doc.Content.Text "a`r\[x\]  `rb`r" 'text'
+        Test-Equal $doc.Fields.Count 1 'fields'
+    }
+    T58 = {
+        $doc.Content.Text = "a`r\[x\] old`rb"
+        $doc.TrackRevisions = $true
+        $null = $doc.Range(7, 11).Delete()
+        $doc.TrackRevisions = $false
+        Test-Refusal $doc.Range(2, 7) $wholeParagraph
+        Test-SingleRevision '2@7-11[ old]'
+    }
+    T59 = {
+        $doc.Content.Text = "a`r\[x\]`rb"
+        $control = $doc.ContentControls.Add(1, $doc.Range(7, 7))
+        $control.Range.Text = '  '
+        Test-ControlRefusal $doc.Range(2, 7) '8-10'
+    }
+    T60 = {
+        $doc.Content.Text = "a`r\[x\]`rb"
+        $doc.TrackRevisions = $true
+        $doc.Range(7, 7).InsertAfter('  ')
+        Test-Refusal $doc.Range(2, 7) $wholeParagraph
+        Test-SingleRevision '1@7-9[  ]'
+    }
+    T61 = {
+        $doc.Content.Text = "a`r  `rb"
+        Test-PasteResult $doc.Range(3, 3) '\[y\]' "a`r$y`rb`r" '0@2-4' '5-5'
+    }
+    T62 = {
+        $doc.Content.Text = "a`r h `rb"
+        Test-HiddenRefusal 3 "a`r  `rb`r" {
+            $messages = @(Invoke-Paste $doc.Range(2, 2) '\[y\]')
+            Test-Equal $script:HarnessPasteResult $false 'paste result'
+            Test-Equal $messages.Count 1 'paste message count'
+            Test-Equal $messages[0] 'CorrectEqn: To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph.' 'paste message'
+            Test-Equal $doc.OMaths.Count 0 'equations'
+            Test-Selection '2-2'
+        }
+    }
+    T63 = {
+        $doc.Content.Text = "a`r  \[x\]  `rb"
+        $null = $doc.Bookmarks.Add('all', $doc.Range(0, 13))
+        $null = $doc.Bookmarks.Add('latex', $doc.Range(4, 9))
+        Test-Result $doc.Range(4, 9) $display '0@2-4' '5-5' -Paragraphs 3 -Check {
+            Test-Equal $doc.Bookmarks.Count 1 'bookmarks'
+            Test-Bookmark 'all' 0 6
+            Test-Equal $doc.Bookmarks.Exists('latex') $false 'latex bookmark'
+        }
+    }
+    T64 = {
+        Test-FootnoteDisplay "a`r\[x\]  `rb" 2 -BodyComment
+    }
+    T65 = {
+        $doc.Content.Text = "a`r\[x\]  `rb"
+        Test-BookmarkRefusal $doc.Range(2, 7) (,@('para', 2, 10))
+    }
+    T66 = {
+        $doc.Content.Text = "a`r  \[x\]`rb"
+        Test-BookmarkRefusal $doc.Range(4, 9) (,@('end', 9, 9))
+    }
+    T67 = {
+        $doc.Content.Text = "a`r\[x\]  `rb"
+        $control = $doc.ContentControls.Add(0, $doc.Range(2, 9))
+        $start = $control.Range.Start
+        Test-ControlRefusal $doc.Range($start, $start + 5) '3-10'
+    }
+    T68 = {
+        Test-HiddenBookmark '_Ref1' 7 9
+    }
+    T69 = {
+        Test-HiddenBookmark '_GoBack' 9 9 {
+            Test-Equal $doc.Bookmarks.Exists('_GoBack') $false '_GoBack after conversion'
+        }
+    }
+    T70 = {
+        Test-HiddenBookmark '_Ref2' 1 8
+    }
+    T71 = {
+        Test-HiddenBookmark '_Ref3' 8 11
+    }
+    T72 = {
+        Test-HiddenBookmark '_Ref4' 0 11 {
+            Test-Bookmark '_Ref4' 0 6
+        }
+    }
+    T73 = {
+        $doc.Content.Text = 'body text'
+        $note = $doc.Footnotes.Add($doc.Range(4, 4))
+        $note.Range.Text = "a`r\[x\]  `rb"
+        $start = $note.Range.Start
+        $spaces = $note.Range.Duplicate
+        $spaces.SetRange($start + 7, $start + 9)
+        $null = $doc.Bookmarks.Add('_Ref5', $spaces)
+        Test-BothBookmarkSettings {
+            $range = $note.Range.Duplicate
+            $range.SetRange($start + 2, $start + 7)
+            Test-Refusal $range $wholeParagraph
+            Test-Equal $note.Range.Text "a`r\[x\]  `rb" 'footnote text'
+            Test-Equal $note.Range.OMaths.Count 0 'footnote equations'
+            Test-Bookmark '_Ref5' ($start + 7) ($start + 9)
+        }
+    }
+    T74 = {
+        $doc.Content.Text = "a`r\[x\]  `rb"
+        $null = $doc.ContentControls.Add(0, $doc.Range(0, 9))
+        $paragraph = $doc.Paragraphs.Item(2).Range
+        $start = $paragraph.Start + $paragraph.Text.IndexOf('\[x\]', [StringComparison]::Ordinal)
+        Test-Equal $start 3 'LaTeX start'
+        Test-ControlRefusal $doc.Range($start, $start + 5) '1-10'
+    }
+    T75 = {
+        $doc.Content.Text = "a`r\[x\]  `rb"
+        $control = $doc.ContentControls.Add(0, $doc.Range(2, 11))
+        $start = $control.Range.Start
+        Test-ControlRefusal $doc.Range($start, $start + 5) '3-12'
+    }
+    T76 = {
+        Test-DeletedBookmark 'gone'
+    }
+    T77 = {
+        Test-DeletedBookmark '_Ref9'
+    }
+    T78 = {
+        $doc.Content.Text = "a`r\[x\]  `rb"
+        $null = $doc.Bookmarks.Add('gone', $doc.Range(7, 9))
+        $doc.TrackRevisions = $true
+        $null = $doc.Range(7, 9).Delete()
+        $doc.TrackRevisions = $false
+        Test-Refusal $doc.Range(2, 7) $wholeParagraph
+        Test-Bookmark 'gone' 7 9
+        Test-Equal $doc.Content.Text "a`r\[x\]  `rb`r" 'text'
     }
 }
 
