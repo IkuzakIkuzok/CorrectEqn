@@ -1,0 +1,27 @@
+== P72 Paragraph count test (Paragraphs.Count against paragraph marks in the text plus section breaks) on many constructs
+  mixed document with the hanging state: DIFFERENT: paragraphs 11, marks 10, sections 1; text 31 ms, Paragraphs.Count 6 ms, total 43 ms (55 ms)
+  plain: EQUAL: paragraphs 4, marks 4, sections 1; text 96 ms, Paragraphs.Count 4 ms, total 104 ms (106 ms)
+  tables: merged, nested, two paragraphs in a cell: EQUAL: paragraphs 18, marks 18, sections 1; text 33 ms, Paragraphs.Count 5 ms, total 43 ms (44 ms)
+  a hidden paragraph (mark hidden, not shown): EQUAL: paragraphs 19, marks 19, sections 1; text 15 ms, Paragraphs.Count 4 ms, total 22 ms (23 ms)
+  a table of contents field: EQUAL: paragraphs 6, marks 6, sections 1; text 35 ms, Paragraphs.Count 4 ms, total 43 ms (44 ms)
+== P75 Paragraph count test: display equation, footnote, text box, content control over two paragraphs, tracked deleted paragraph
+  display equation: EQUAL: paragraphs 4, marks 4, sections 1; text 31 ms, Paragraphs.Count 6 ms, total 43 ms (312 ms)
+  footnote: EQUAL: paragraphs 4, marks 4, sections 1; text 16 ms, Paragraphs.Count 3 ms, total 23 ms (157 ms)
+  text box: EQUAL: paragraphs 4, marks 4, sections 1; text 12 ms, Paragraphs.Count 5 ms, total 22 ms (225 ms)
+  content control: HANG (Word killed after 20000 ms) (20064 ms)
+== P76 Paragraph count test: section breaks, the find-and-replace state, the hanging states
+  continuous section break inside a paragraph: EQUAL: paragraphs 4, marks 3, sections 2; text 31 ms, Paragraphs.Count 5 ms, total 42 ms a<CR>x<FF>y<CR>b<CR> (204 ms)
+  next-page section break at the end: EQUAL: paragraphs 5, marks 3, sections 3; text 22 ms, Paragraphs.Count 4 ms, total 30 ms a<CR>x<FF>y<CR>b<FF><CR> (57 ms)
+  find-and-replace state (P7): DIFFERENT: paragraphs 4, marks 3, sections 1; text 37 ms, Paragraphs.Count 4 ms, total 46 ms (179 ms)
+  hanging state (P1): DIFFERENT: paragraphs 4, marks 3, sections 1; text 84 ms, Paragraphs.Count 4 ms, total 92 ms (334 ms)
+  hanging state (P69): DIFFERENT: paragraphs 5, marks 4, sections 1; text 89 ms, Paragraphs.Count 4 ms, total 99 ms (329 ms)
+  hanging state (P2): DIFFERENT: paragraphs 4, marks 3, sections 1; text 85 ms, Paragraphs.Count 3 ms, total 92 ms (329 ms)
+== P73 Paragraph count test time on 1000 and 10000 paragraphs
+  1000: EQUAL: paragraphs 1000, marks 1000, sections 1; text 50 ms, Paragraphs.Count 17 ms, total 76 ms (93 ms)
+  1000 again: EQUAL: paragraphs 1000, marks 1000, sections 1; text 14 ms, Paragraphs.Count 13 ms, total 34 ms (35 ms)
+  10000: EQUAL: paragraphs 10000, marks 10000, sections 1; text 127 ms, Paragraphs.Count 114 ms, total 261 ms (262 ms)
+  10000 again: EQUAL: paragraphs 10000, marks 10000, sections 1; text 97 ms, Paragraphs.Count 130 ms, total 237 ms (238 ms)
+== P74 The hanging state in the main text: Revisions of a footnote range
+  footnote Revisions.Count: HANG (Word killed after 20000 ms) (20077 ms)
+clipboard text restored
+done

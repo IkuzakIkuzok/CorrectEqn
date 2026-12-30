@@ -1,0 +1,16 @@
+== P69 Content.Text a<CR>x<CR><FF><CR>b (the page break after a paragraph mark)
+  doc paragraphs: [1 0-2 a<CR>] [2 2-4 x<CR>] [3 4-5 <FF>] [4 5-6 <CR>] [5 6-8 b<CR>] (139 ms)
+  doc text: a<CR>x<CR><FF><CR>b<CR> (3 ms)
+  story XML breaks: page br 1, sectPr 1, FF in text 1, XML 62888 characters in 52 ms (96 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20050 ms)
+== P70 Story XML page breaks of the hanging states P1 and P2, and of a docx x + break + y
+  P1 XML breaks: page br 1, sectPr 1, FF in text 1, XML 62813 characters in 61 ms (108 ms)
+  P2 XML breaks: page br 1, sectPr 1, FF in text 1, XML 62805 characters in 100 ms (117 ms)
+  open: opened (321 ms)
+  docx XML breaks: page br 1, sectPr 1, FF in text 1, XML 63090 characters in 99 ms (138 ms)
+== P71 Per-call times on 10000 paragraphs with 300 page breaks and a section break
+  insert 300 breaks and a section break: ok (28033 ms)
+  C# per-call times: breaks 301; text 19 ms (length 99495, story 99495, aligned True); Paragraphs.Count 10301 Sections.Count 2 100 ms; Range+Text 1110 ms, Paragraphs[1] 3454 ms, Sections[1] 3399 ms (8697 ms)
+  story XML breaks: page br 300, sectPr 2, FF in text 301, XML 1163440 characters in 627 ms (1509 ms)
+clipboard text restored
+done

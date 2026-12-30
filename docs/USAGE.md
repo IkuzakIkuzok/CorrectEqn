@@ -274,6 +274,7 @@ When strict conversion fails, the add-in tries approximate conversion by the rul
   Math inside one table cell can be converted, but a selection cannot cross cell boundaries or contain a table.
   A selection cannot cross a section break. A section break at the end of the selection is kept.
   A display equation cannot be converted in a paragraph that holds the anchor of a text box or other floating shape: Word cannot show display math there. Anchor the shape to another paragraph first.
+- **A page break that ends its paragraph**: plain text with a page break (form feed) followed by a line break, pasted into the document, can leave a paragraph that ends at the page break. Word stops responding when it reads tracked changes in such a document, so CorrectEqn refuses to convert, paste, open the LaTeX editor, insert from it or rename labels in it. Save the document, close it and open it again: Word repairs the paragraph when it opens the document.
 - **Whole-document conversion**: there is no command that finds and converts every `$…$` in a document.
 - **Original LaTeX**: the LaTeX you typed is not kept in the document. **LaTeX Editor** writes an existing
   equation back as LaTeX ([Editing an existing equation](#editing-an-existing-equation)), but the text may differ from

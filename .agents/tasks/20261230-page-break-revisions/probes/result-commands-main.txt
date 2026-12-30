@@ -1,0 +1,20 @@
+== C1 Convert a selection ($y$) in the paragraph after the page break
+  convert: HANG (Word killed after 20000 ms) (20077 ms)
+== C2 Convert at the caret inside $y$
+  convert: HANG (Word killed after 20000 ms) (20072 ms)
+== C3 Paste LaTeX $z$ at the end of the last paragraph
+  paste: HANG (Word killed after 20000 ms) (20082 ms)
+== C4 The editor target check at the caret (as when the editor opens), then InsertFromEditor of $z$ with fixed conditions
+  CheckEditorTarget: returned [], msg: [] (324 ms)
+  InsertFromEditor: HANG (Word killed after 20000 ms) (20074 ms)
+== C5 Convert $y$ in a footnote added before the page break appears in the main text
+  add a footnote: ok (154 ms)
+  add the page break: a<P>x<FF><P>see<P> (61 ms)
+  convert: HANG (Word killed after 20000 ms) (20076 ms)
+== C6 Rename the label of a numbered equation after the page break appears
+  paste a labelled equation: paste returned True, msg: [] (2998 ms)
+  add the page break: a<P>x<FF><P>see<P><P>??#(1)<P><P><P> (48 ms)
+  rename a to b: HANG (Word killed after 20000 ms) (20090 ms)
+== C7 Convert refused, then save, close, reopen and convert again
+  convert: HANG (Word killed after 20000 ms) (20085 ms)
+done

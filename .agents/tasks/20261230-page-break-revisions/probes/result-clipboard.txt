@@ -1,0 +1,33 @@
+== setup the empty .docx the docx cases start from, saved by Word
+  Word build: 16.0.20729 (9 ms)
+  add: ok (671 ms)
+  save empty.docx: ok (129 ms)
+  close: ok (56 ms)
+== P23 Clipboard text a<CRLF>x<FF><CRLF>b pasted with Selection.Paste
+  paste: ok (281 ms)
+  doc paragraphs: [1 0-2 a<CR>] [2 2-4 x<FF>] [3 4-5 <CR>] [4 5-7 b<CR>] (439 ms)
+  doc text: a<CR>x<FF><CR>b<CR> (6 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20051 ms)
+== P24 Clipboard text a<CRLF>x<FF><CRLF>b pasted with PasteSpecial as unformatted text
+  paste: ERROR 指定した種類のデータは使用できません。 (231 ms)
+  doc paragraphs: [1 0-1 <CR>] (345 ms)
+  doc text: <CR> (5 ms)
+  doc Range(0,1).Revisions.Count: 0 (24 ms)
+  doc Revisions.Count: 0 (53 ms)
+== P25 Clipboard text a<CRLF>x<FF><CRLF>b pasted with PasteAndFormat (keep text only)
+  paste: ok (203 ms)
+  doc paragraphs: [1 0-2 a<CR>] [2 2-4 x<FF>] [3 4-5 <CR>] [4 5-7 b<CR>] (396 ms)
+  doc text: a<CR>x<FF><CR>b<CR> (5 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20063 ms)
+== P26 Clipboard text a<LF>x<FF><LF>b (Unix line ends) pasted with Selection.Paste
+  paste: ok (266 ms)
+  doc paragraphs: [1 0-2 a<CR>] [2 2-4 x<FF>] [3 4-5 <CR>] [4 5-7 b<CR>] (503 ms)
+  doc text: a<CR>x<FF><CR>b<CR> (7 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20052 ms)
+== P27 Clipboard text x<FF><CRLF>y pasted with Selection.Paste between two paragraphs
+  paste: ok (191 ms)
+  doc paragraphs: [1 0-6 start<CR>] [2 6-8 x<FF>] [3 8-9 <CR>] [4 9-14 yend<CR>] (135 ms)
+  doc text: start<CR>x<FF><CR>yend<CR> (2 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20056 ms)
+clipboard text restored
+done

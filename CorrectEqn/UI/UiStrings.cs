@@ -133,6 +133,7 @@ internal abstract class UiStrings
     internal abstract string AutomaticNumberOutsideMainText { get; }
     internal abstract string ConversionInComment { get; }
     internal abstract string ConversionUnavailable { get; }
+    internal abstract string UnstablePageBreak { get; }
     internal abstract string LabelAlreadyUsed { get; }
     internal abstract string DuplicateLabel { get; }
     internal abstract string LabelTooLong { get; }
@@ -317,6 +318,7 @@ internal abstract class UiStrings
         internal override string AutomaticNumberOutsideMainText => @"自動の式番号は本文でのみ使えます。番号には \tag{…} を使うか、番号の付かない * 付きの環境を使ってください。";
         internal override string ConversionInComment => "コメント内では変換できません。";
         internal override string ConversionUnavailable => "コメントの入力中、閲覧モード、または編集の制限で「フォームへの入力」が設定された文書では変換できません。";
+        internal override string UnstablePageBreak => "この文書には、Word が応答しなくなることのある改ページがあります。文書を保存して閉じ、開き直してから、もう一度実行してください。";
         internal override string LabelAlreadyUsed => "ラベルは既に使われています: {0}";
         internal override string DuplicateLabel => "ラベルが重複しています: {0}";
         internal override string LabelTooLong => "ラベルが長すぎます（符号化後36文字まで）: {0}";
@@ -491,6 +493,7 @@ internal abstract class UiStrings
         internal override string AutomaticNumberOutsideMainText => @"Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.";
         internal override string ConversionInComment => "Conversion is not available in comments.";
         internal override string ConversionUnavailable => "Conversion is not available while a comment is being written, in Read Mode, or in a document whose editing is restricted to filling in forms.";
+        internal override string UnstablePageBreak => "This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.";
         internal override string LabelAlreadyUsed => "Label already used: {0}";
         internal override string DuplicateLabel => "Duplicate label: {0}";
         internal override string LabelTooLong => "Label is too long (maximum 36 encoded characters): {0}";

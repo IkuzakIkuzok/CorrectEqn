@@ -1,0 +1,50 @@
+== X11 Counts: an IF field whose code holds a paragraph mark
+  alone: DIFFERENT paragraphs 3 marks 4 sections 1 FF 0; text 24 story 52; walk False (41 ms), index False (21 ms) (345 ms)
+  hang at start: EQUAL paragraphs 6 marks 6 sections 1 FF 1; text 29 story 57; walk True (66 ms), index True (46 ms) (216 ms)
+  hang at end: EQUAL paragraphs 6 marks 6 sections 1 FF 1; text 28 story 56; walk True (50 ms), index True (50 ms) (192 ms)
+== X14 Counts: a two-paragraph align pasted by the add-in into an empty paragraph
+  alone: DIFFERENT paragraphs 4 marks 7 sections 1 FF 0; text 41 story 95; walk False (19 ms), index False (13 ms) (3178 ms)
+  hang at start: DIFFERENT paragraphs 7 marks 9 sections 1 FF 1; text 46 story 100; walk True (51 ms), index True (45 ms) (2692 ms)
+  hang at end: DIFFERENT paragraphs 7 marks 9 sections 1 FF 1; text 45 story 99; walk True (49 ms), index True (47 ms) (2387 ms)
+== X18 Counts: content controls: rich text over two paragraphs, and one around a table
+  alone: DIFFERENT paragraphs 9 marks 7 sections 1 FF 0; text 24 story 24; walk False (39 ms), index False (14 ms) (487 ms)
+  hang at start: DIFFERENT paragraphs 13 marks 10 sections 1 FF 1; text 30 story 30; walk True (76 ms), index True (58 ms) (358 ms)
+  hang at end: DIFFERENT paragraphs 12 marks 9 sections 1 FF 1; text 28 story 28; walk True (57 ms), index True (49 ms) (274 ms)
+== X25 IF field with a paragraph mark in its code: what the counts see, and which read hangs with the break at the end
+  field code and result: code [ IF 1 = 1 "yes<P>yes" "no" ] result [yes<P>yes] (59 ms)
+  text without codes: start<P>yes<P>yesmiddle<P>end<P> (36 ms)
+  paragraphs: [0-6] [6-48] [48-52] (30 ms)
+  insert the hanging text at the end: ok (10 ms)
+  story text: start<P>yes<P>yesmiddle<P>end<P>x<FF><P><P> (9 ms)
+  Paragraphs.Count: 6 (10 ms)
+  Sections.Count: 1 (17 ms)
+  HasUnstablePageBreak: True (78 ms)
+  HasUnstablePageBreakByIndex: True (46 ms)
+== X26 IF field and the hanging text at the start: counts equal; what a conversion does
+  insert the hanging text at the start: ok (28 ms)
+  paragraphs: [0-2] [2-4] [4-5] [5-11] [11-53] [53-65] (52 ms)
+  detect: EQUAL paragraphs 6 marks 6 sections 1 FF 1; text 37 story 65; walk True (82 ms), index True (49 ms) (214 ms)
+  convert $y$: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (124 ms)
+  Revisions.Count (hangs if the state is there): HANG (Word killed after 30000 ms) (30063 ms)
+== X28 Equal lengths but shifted positions: a one-row table before the break and a PAGE field after it (built first, the break last)
+  k=20 text minus story -4
+  k=21 text minus story -3
+  k=22 text minus story -2
+  k=23 text minus story -1
+  k=24 text minus story 0
+  insert the hanging text before the last paragraph: ok (31 ms)
+  lengths and the character at the text index: text 68 story 68; FF at text index 55, character there [M] (52 ms)
+  detect: DIFFERENT paragraphs 29 marks 28 sections 1 FF 1; text 68 story 68; walk True (88 ms), index True (55 ms) (183 ms)
+  convert $y$ typed at the end: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (128 ms)
+  state: text=[<P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C>mid<P>x<FF><P>tail1 here $y$<P>] maths=0 types= paras=29 sel=68-71 (137 ms)
+== X29 Times without the count test: 10000 paragraphs and 1, 20 or 100 page breaks from InsertBreak(7), then 20 numbered equations too
+  insert breaks up to 1: ok (800 ms)
+  1 breaks: EQUAL paragraphs 10001 marks 10001 sections 1 FF 1; text 98896 story 98896; walk False (1140 ms), index False (264 ms) (3738 ms)
+  insert breaks up to 20: ok (1455 ms)
+  20 breaks: EQUAL paragraphs 10020 marks 10020 sections 1 FF 20; text 98934 story 98934; walk False (2886 ms), index False (2084 ms) (6744 ms)
+  insert breaks up to 100: ok (9431 ms)
+  100 breaks: EQUAL paragraphs 10100 marks 10100 sections 1 FF 100; text 99094 story 99094; walk False (2816 ms), index False (2184 ms) (6846 ms)
+  paste 20 numbered equations: msg [] maths 20 (119284 ms)
+  100 breaks and 20 equations: DIFFERENT paragraphs 10120 marks 10220 sections 1 FF 100; text 99376 story 99916; walk False (2768 ms), index False (3065 ms) (8089 ms)
+  and the hanging text at the end: DIFFERENT paragraphs 10123 marks 10222 sections 1 FF 101; text 99380 story 99920; walk True (2837 ms), index True (2727 ms) (7563 ms)
+done

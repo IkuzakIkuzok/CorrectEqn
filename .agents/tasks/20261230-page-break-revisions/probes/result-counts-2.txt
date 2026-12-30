@@ -1,0 +1,35 @@
+== X25 IF field with a paragraph mark in its code: what the counts see, and which read hangs with the break at the end
+  field code and result: code [ IF 1 = 1 "yes<P>yes" "no" ] result [yes<P>yes] (70 ms)
+  text without codes: start<P>yes<P>yesmiddle<P>end<P> (40 ms)
+  paragraphs: [0-6] [6-48] [48-52] (50 ms)
+  insert the hanging text at the end: ok (19 ms)
+  story text: start<P>yes<P>yesmiddle<P>end<P>x<FF><P><P> (10 ms)
+  Paragraphs.Count: 6 (20 ms)
+  Sections.Count: 1 (25 ms)
+  HasUnstablePageBreak: False (47 ms)
+  HasUnstablePageBreakByIndex: False (31 ms)
+== X26 IF field and the hanging text at the start: counts equal; what a conversion does
+  insert the hanging text at the start: ok (45 ms)
+  paragraphs: [0-2] [2-4] [4-5] [5-11] [11-53] [53-65] (62 ms)
+  Revisions.Count (hangs if the state is there): HANG (Word killed after 30000 ms) (30050 ms)
+== X27 Where the add-in equation counts differ: a numbered equation and an align
+  \begin{equation}x\label{q}\end{equation}: msg [] paragraphs 3 marks 5 fields 1 tables 0; text [start<P><P>??#(1)<P><P>end<P>]; paragraphs [0-6] [6-42] [42-46] (194 ms)
+  \begin{equation*}x\end{equation*}: msg [] paragraphs 3 marks 3 fields 0 tables 0; text [start<P>??<P>end<P>]; paragraphs [0-6] [6-9] [9-13] (35 ms)
+  \begin{align*}a&=b\\c&=d\end{align*}: msg [] paragraphs 3 marks 6 fields 0 tables 0; text [start<P><P>??&=??<P>??&=??<P><P>end<P>]; paragraphs [0-6] [6-22] [22-26] (44 ms)
+  \begin{align}a&=b\\c&=d\end{align}: msg [] paragraphs 3 marks 6 fields 2 tables 0; text [start<P><P>??&=??#(1)<P>??&=??#(2)<P><P>end<P>]; paragraphs [0-6] [6-84] [84-88] (40 ms)
+== X28 Equal lengths but shifted positions: a one-row table before the break and a PAGE field after it (built first, the break last)
+  k=1 text minus story -23
+  k=2 text minus story -22
+  k=3 text minus story -21
+  k=4 text minus story -20
+  k=5 text minus story -19
+  k=6 text minus story -18
+  k=7 text minus story -17
+  k=8 text minus story -16
+  k=9 text minus story -15
+  k=10 text minus story -14
+  k=11 text minus story -13
+  k=12 text minus story -12
+  k=13 text minus story -11
+  k=14 text minus story -10
+done

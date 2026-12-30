@@ -149,9 +149,49 @@ internal static class ConversionTarget
             DebugLog.Write(() => "Refused: Word refuses TrackRevisions (error 4605)");
             return UiStrings.Current.ConversionUnavailable;
         }
+        if (HasUnstablePageBreak(range.Document))
+        {
+            DebugLog.Write(() => "Refused: a page break that ends its paragraph");
+            return UiStrings.Current.UnstablePageBreak;
+        }
         TrimEndOfCellMark(range);
         TrimSectionBreak(range);
         return null;
+    }
+
+    // Issue #80: a page break ending a paragraph in the main text can hang Word on a Revisions read in any story.
+    internal static bool HasUnstablePageBreak(Word.Document document)
+    {
+        var story = document.StoryRanges[Word.WdStoryType.wdMainTextStory];
+        story.TextRetrievalMode.IncludeHiddenText = true;
+        story.TextRetrievalMode.IncludeFieldCodes = false;
+        var text = story.Text ?? "";
+        if (text.IndexOf('\f') < 0) return false;
+
+        // Tables and field codes can shift text indexes away from Word positions even when the lengths match.
+        var start = story.Start;
+        var end = story.End;
+        var walker = document.Range(start, start);
+        object pageBreak = "\f";
+        while (true)
+        {
+            walker.MoveUntil(ref pageBreak);
+            var position = walker.Start;
+            if (position >= end) return false;
+            var character = document.Range(position, position + 1);
+            if (character.Text != "\f") return false;
+            if (EndsParagraphOnly(document, character, position)) return true;
+            walker.SetRange(position + 1, position + 1);
+        }
+    }
+
+    private static bool EndsParagraphOnly(Word.Document document, Word.Range paragraph, int position)
+    {
+        paragraph.Expand(Word.WdUnits.wdParagraph);
+        if (paragraph.End != position + 1) return false;
+        var section = document.Range(position, position + 1);
+        section.Expand(Word.WdUnits.wdSection);
+        return section.End != position + 1;
     }
 
     // Reads range.Document.TrackRevisions; false when Word refuses it with error 4605.

@@ -1,0 +1,12 @@
+== P67 The hanging state, Document.Revisions.Count read first (no range read)
+  Document.Revisions.Count: HANG (Word killed after 20000 ms) (20063 ms)
+== P68 C# hybrid detection time (text read, candidates not preceded by a paragraph mark, MoveUntil only on a mismatch): 1000 and 10000 paragraphs
+  1000 paragraphs, no breaks: breaks 0, candidates 0, MoveUntil calls 0;; text read 36 ms, total 36 ms (60 ms)
+  insert 20 breaks: ok (1420 ms)
+  1000 paragraphs, 20 breaks: breaks 20, candidates 0, MoveUntil calls 0;; text read 22 ms, total 22 ms (23 ms)
+  insert 300 breaks and a section break: ok (27730 ms)
+  10000 paragraphs, 301 breaks: breaks 301, candidates 1, MoveUntil calls 0;; text read 43 ms, total 91 ms (100 ms)
+  mixed document with the hanging state: breaks 1, candidates 1, MoveUntil calls 1; FLAG@71; text read 11 ms, total 63 ms (1096 ms)
+  hanging state: breaks 1, candidates 1, MoveUntil calls 0; FLAG@3; text read 89 ms, total 128 ms (371 ms)
+clipboard text restored
+done

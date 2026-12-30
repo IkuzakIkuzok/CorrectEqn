@@ -1,0 +1,29 @@
+== P64 MoveUntil walk over the mixed document and a document without page breaks (end behaviour)
+  walk mixed: breaks 1, checked 1; FLAG@71 STOPPED@72; 79 ms (102 ms)
+  walk none: breaks 0, checked 0; STOPPED@0; 101 ms (112 ms)
+== P65 MoveUntil walk detection on the hanging state, then Revisions
+  walk: breaks 1, checked 1; FLAG@3 STOPPED@4; 73 ms (86 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20047 ms)
+== P59 Repeat of P41: the hanging state, SaveAs2 first save, Revisions without other reads
+  SaveAs2 first: saved (142 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20057 ms)
+== P60 The hanging state, SaveAs2 first save, the paragraph of the page break read, then Revisions
+  SaveAs2 first: saved (142 ms)
+  paragraph of the FF: 4 (129 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20065 ms)
+== P61 The hanging state, Revisions read first with no other read
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20058 ms)
+== P62 The hanging state, 5 s of idle time (background repagination), then Revisions
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20069 ms)
+== P63 The hanging state, the paragraph of the page break read, 5 s idle, then Revisions
+  paragraph of the FF: 4 (149 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20065 ms)
+== P66 C# MoveUntil detection time: 10000 paragraphs with 51 and 301 breaks
+  no breaks: breaks 0, checked 0; STOPPED@0; 775 ms (839 ms)
+  insert 50 breaks: ok (7494 ms)
+  51 breaks: breaks 51, checked 1; STOPPED@93493; 989 ms (991 ms)
+  insert 250 more breaks: ok (24521 ms)
+  301 breaks: breaks 301, checked 1; STOPPED@96553; 2504 ms (2505 ms)
+  mixed document with the hanging state: breaks 1, checked 1; FLAG@71 STOPPED@72; 54 ms (1222 ms)
+clipboard text restored
+done

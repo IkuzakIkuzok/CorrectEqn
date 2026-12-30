@@ -1,4 +1,5 @@
 #nullable enable
+using CorrectEqn.Conversion;
 using CorrectEqn.Core;
 using CorrectEqn.Core.Numbering;
 using CorrectEqn.Diagnostics;
@@ -212,6 +213,7 @@ internal static class EquationLabelView
         var bookmarks = document.Bookmarks;
         if (bookmarks.Exists(name)) return string.Format(strings.LabelAlreadyUsed, label);
         if (document.TrackRevisions) return strings.RenameWhileTracking;
+        if (ConversionTarget.HasUnstablePageBreak(document)) return strings.UnstablePageBreak;
 
         // ReadRows obtained the label from a valid bookmark name.
         EquationLabels.TryGetBookmarkName(row.Label!, out var oldName);

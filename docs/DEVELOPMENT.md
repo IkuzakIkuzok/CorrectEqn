@@ -195,6 +195,7 @@ powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 t
 powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-TrackedDisplayReplace.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-SelectedSpace.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-FieldCodeSelection.ps1 -Configuration Release
+powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 -TimeoutSeconds 600 tools/word-checks/Test-PageBreakParagraph.ps1 -Configuration Release
 powershell -ExecutionPolicy Bypass -File tools/harness/Invoke-OnOwnDesktop.ps1 tools/word-checks/Test-ReadingLayoutDefault.ps1
 ```
 
@@ -468,6 +469,7 @@ means updating those paths and the scripts that call it.
 | `tools/word-checks/Test-TrackedDisplayReplace.ps1` | Checks replacements of display equations with Track Changes on (see Story conversion checks) |
 | `tools/word-checks/Test-SelectedSpace.ps1` | Checks that white space selected around the LaTeX stays after conversion, and that a display equation takes the plain white space left in its paragraph and refuses anything else there (see Story conversion checks) |
 | `tools/word-checks/Test-FieldCodeSelection.ps1` | Checks that a selection inside a field's code is refused as not plain text (see Story conversion checks) |
+| `tools/word-checks/Test-PageBreakParagraph.ps1` | Checks that a page break ending its paragraph is refused before Word hangs (see Story conversion checks) |
 | `tools/word-checks/Test-ReadingLayoutDefault.ps1` | Reports whether a new Word session opens a saved document in Read Mode (Word closed) |
 | `tools/render/Invoke-OmmlProbe.ps1`, `tools/render/omml-probe-cases.py` | Renders hand-written OMML in a hidden Word and checks what survives a save (see docs/OMML-COVERAGE.md) |
 | `tools/render/Invoke-ConversionRender.ps1`, `tools/render/samples/` | Converts LaTeX samples and renders them in a hidden Word (see Render checks) |

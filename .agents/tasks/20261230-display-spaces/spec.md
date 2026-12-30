@@ -195,6 +195,8 @@ start and end as the selection and `start`..`end` as the extended range:
   recorded), as for a whole-paragraph selection.
 - Exceptions, null handling, threading: unchanged.
 
+**Later note (2026-12-31)**: the bullet on manual page breaks above: a main text with a page break that ends its paragraph is now refused with a message before any `Revisions` read in task 20261230-page-break-revisions (issue #80).
+
 ### 3.3 Structure
 
 - `CorrectEqn/Conversion/LatexSelectionConverter.cs`: `TryPrepareEquationRange`, its call, and `WholeParagraphRefusal`
@@ -292,6 +294,8 @@ start and end as the selection and `start`..`end` as the extended range:
   (`Comments.Add` throws "comments, footnotes and endnotes can only be added in the main text", D13, K8), so the
   comment check matters for the main text; it reads the document's comments so that it does not throw for other
   stories.
+
+**Later note (2026-12-31)**: the Non-goals item on a paragraph that ends in a page break: such a main text is now refused with a message before any `Revisions` read in task 20261230-page-break-revisions (issue #80).
 
 ## 6. Implementation freedom
 
