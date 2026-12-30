@@ -194,6 +194,8 @@ internal static void ExcludeOuterWhiteSpace(Word.Range range)
 - No other use of the `FinalPieces` fix: callers keep their logic.
 - Hidden text inside the LaTeX, or hidden text shown on screen: the readers see what `Range.Text` gives, as today.
 
+**Later note (2026-12-30)**: The item "A display LaTeX selected without the white space around it in its paragraph" is resolved: a display equation now takes the plain white space left in its paragraph, and the conversion is refused when anything else lies there, in task 20261230-display-spaces (issue #78).
+
 ## 6. Implementation freedom
 
 - The form of the loops in `ExcludeOuterWhiteSpace`, whether it logs (`DebugLog.Write`), and how the two calls are
