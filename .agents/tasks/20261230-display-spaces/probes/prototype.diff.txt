@@ -1,0 +1,134 @@
+diff --git a/CorrectEqn/Conversion/ConversionTarget.cs b/CorrectEqn/Conversion/ConversionTarget.cs
+index 0aa60ac..57b1063 100644
+--- a/CorrectEqn/Conversion/ConversionTarget.cs
++++ b/CorrectEqn/Conversion/ConversionTarget.cs
+@@ -344,6 +344,66 @@ internal static class ConversionTarget
+         return last is not null && first.Start == last.Start && first.End == last.End;
+     }
+ 
++    // PROTOTYPE: true when start..end outside the selection holds only visible white space with no revision, and no
++    // bookmark, comment or content control has an end in start..end outside the selection (the display insertion would
++    // remove or move it).
++    internal static bool OnlyWhiteSpaceOutside(Word.Range selection, int start, int end)
++    {
++        var before = start < selection.Start;
++        var after = selection.End < end;
++        if (!before && !after) return true;
++        if (before && !Plain(start, selection.Start) || after && !Plain(selection.End, end)) return false;
++        var paragraphs = TrackedText.FinalParagraphs(selection);
++        // Bookmarks are named from the story's XML, which lists hidden ones whatever Bookmarks.ShowHidden says and ones
++        // that cross the paragraphs; _GoBack is only Word's mark of the last edit.
++        foreach (var name in BookmarkNames(selection))
++        {
++            if (name == "_GoBack") continue;
++            object index = name;
++            var item = selection.Document.Bookmarks.get_Item(ref index).Range;
++            if (item.StoryType == selection.StoryType && Touches(item)) return false;
++        }
++        // Range.Comments throws for a range of a footnote story; the document's comments name their story.
++        foreach (Word.Comment comment in selection.Document.Comments)
++        {
++            var scope = comment.Scope;
++            if (scope.StoryType == selection.StoryType && Touches(scope)) return false;
++        }
++        foreach (Word.ContentControl control in paragraphs.ContentControls)
++            if (Touches(control.Range)) return false;
++        return true;
++
++        bool Plain(int from, int to)
++        {
++            for (var p = from; p < to; p++)
++            {
++                var text = TrackedText.Slice(selection, p, p + 1).Text;
++                if (string.IsNullOrEmpty(text) || !string.IsNullOrWhiteSpace(text)) return false;
++            }
++            foreach (Word.Revision revision in TrackedText.Slice(selection, from, to).Revisions)
++            {
++                var part = revision.Range;
++                if (part.Start < to && part.End > from) return false;
++            }
++            return true;
++        }
++
++        // An item inside the selection goes with the selection anyway, apart from a point at one of its ends.
++        bool Touches(Word.Range item) => (Extended(item.Start) || Extended(item.End)) && !Selected(item.Start, item.End);
++        bool Selected(int from, int to) => from >= selection.Start && to <= selection.End
++            && !(from == to && (from == selection.Start || from == selection.End));
++        bool Extended(int position) => position >= start && position <= end;
++    }
++
++    private static IEnumerable<string> BookmarkNames(Word.Range range)
++    {
++        var story = range.Duplicate;
++        story.WholeStory();
++        var w = OpenXmlNamespaces.WordprocessingML;
++        return XElement.Parse(story.WordOpenXML).Descendants(w + "bookmarkStart")
++            .Select(start => (string)start.Attribute(w + "name")).Where(name => name is not null).Distinct().ToList();
++    }
++
+     internal static bool CoversWholeParagraphs(Word.Range range)
+     {
+         var paragraphs = TrackedText.FinalParagraphs(range);
+diff --git a/CorrectEqn/Conversion/LatexSelectionConverter.cs b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+index 67fadd4..89bcd1a 100644
+--- a/CorrectEqn/Conversion/LatexSelectionConverter.cs
++++ b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+@@ -105,7 +105,7 @@ internal static class LatexSelectionConverter
+             var paragraph = GetEquationParagraph(ref reading, origin, ref context, out var correctedText);
+             if (paragraph is null) return false;
+             if (!paste && !IsDisplay(paragraph)) TrackedText.ExcludeOuterWhiteSpace(range);
+-            if (!TryPrepareEquationRange(range, paragraph, origin, paste && fromCaret, out var automatic)) return false;
++            if (!TryPrepareEquationRange(range, paragraph, origin, paste && fromCaret, replacing, out var automatic)) return false;
+             var labels = EquationLabels.Of(paragraph);
+             if (HasLabelConflict(range, oldLabels, labels)) return false;
+             if (RemovesReferencedLabel(range.Document, oldLabels, labels)) return false;
+@@ -221,13 +221,11 @@ internal static class LatexSelectionConverter
+     }
+ 
+     private static bool TryPrepareEquationRange(Word.Range range, XElement paragraph, LatexOrigin origin,
+-        bool pasteAtCaret, out bool automatic)
++        bool pasteAtCaret, bool replacing, out bool automatic)
+     {
+         if (IsDisplay(paragraph))
+         {
+             var paragraphs = TrackedText.FinalParagraphs(range);
+-            if (pasteAtCaret)
+-                range.SetRange(paragraphs.Start, paragraphs.End - 1);
+             if (paragraphs.ShapeRange.Count != 0)
+             {
+                 DebugLog.Write(() => "Refused: display math in a paragraph with a shape anchor");
+@@ -235,6 +233,20 @@ internal static class LatexSelectionConverter
+                 automatic = false;
+                 return false;
+             }
++            // PROTOTYPE: take the white space left in the paragraphs too, so the equation is alone in its paragraph,
++            // but only when nothing else would be removed with it.
++            if (pasteAtCaret || !replacing)
++            {
++                var end = Math.Max(range.End, paragraphs.End - 1);
++                if (!ConversionTarget.OnlyWhiteSpaceOutside(range, paragraphs.Start, end))
++                {
++                    DebugLog.Write(() => "Refused: more than white space outside the selection in the display paragraphs");
++                    Messages.ShowError(WholeParagraphRefusal(origin));
++                    automatic = false;
++                    return false;
++                }
++                range.SetRange(paragraphs.Start, end);
++            }
+         }
+         automatic = EquationFields.HasAutomaticNumber(paragraph);
+         if (range.StoryType != Word.WdStoryType.wdMainTextStory && automatic)
+@@ -365,6 +377,13 @@ internal static class LatexSelectionConverter
+         return accepted;
+     }
+ 
++    private static string WholeParagraphRefusal(LatexOrigin origin) => origin switch
++    {
++        LatexOrigin.Clipboard => UiStrings.Current.PasteDisplayRequiresWholeParagraph,
++        LatexOrigin.Editor => UiStrings.Current.EditorDisplayRequiresWholeParagraph,
++        _ => UiStrings.Current.DisplayRequiresWholeParagraph,
++    };
++
+     private static string ShapeAnchorRefusal(LatexOrigin origin) => origin switch
+     {
+         LatexOrigin.Clipboard => UiStrings.Current.PasteDisplayWithShapeAnchor,

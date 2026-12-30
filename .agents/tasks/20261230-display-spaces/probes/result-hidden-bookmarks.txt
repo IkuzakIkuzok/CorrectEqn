@@ -1,0 +1,99 @@
+Word 16.0.20729
+ShowHidden at start: False
+== G1 typed a / "  \[x\]  " / b in order, saved and reopened, \[x\] selected
+     bookmarks typed, not saved: []  (paragraph ends: 2,12,14)
+     bookmarks after save: []  (paragraph ends: 2,12,14)
+     bookmarks after reopen: []  (paragraph ends: 2,12,14)
+     ShowHidden=False: selected 4-9
+     msg: []
+     after text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4]
+     undone text=[a<P>  \[x\]  <P>b<P>] maths=[]
+     ShowHidden=True: selected 4-9
+     msg: []
+     after text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4]
+     undone text=[a<P>  \[x\]  <P>b<P>] maths=[]
+   (6279 ms)
+== G2 typed a / (empty) / b, then "  \[x\]  " typed last into the empty paragraph, saved and reopened
+     bookmarks after save: []  (paragraph ends: 2,12,14)
+     bookmarks after reopen: []  (paragraph ends: 2,12,14)
+     ShowHidden=False: selected 4-9
+     msg: []
+     after text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4]
+     undone text=[a<P>  \[x\]  <P>b<P>] maths=[]
+     ShowHidden=True: selected 4-9
+     msg: []
+     after text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4]
+     undone text=[a<P>  \[x\]  <P>b<P>] maths=[]
+   (5075 ms)
+== G3 as G2, then after reopening "c" typed at the end and saved and reopened again
+     bookmarks after save: []  (paragraph ends: 2,12,14)
+     bookmarks after reopen: []  (paragraph ends: 2,12,14)
+     bookmarks typed c, not saved: []  (paragraph ends: 2,12,15)
+     bookmarks after save: []  (paragraph ends: 2,12,15)
+     bookmarks after reopen: []  (paragraph ends: 2,12,15)
+     ShowHidden=False: selected 4-9
+     msg: []
+     after text=[a<P>{U+D835}{U+DC65}<P>bc<P>] maths=[0@2-4]
+     undone text=[a<P>  \[x\]  <P>bc<P>] maths=[]
+     ShowHidden=True: selected 4-9
+     msg: []
+     after text=[a<P>{U+D835}{U+DC65}<P>bc<P>] maths=[0@2-4]
+     undone text=[a<P>  \[x\]  <P>bc<P>] maths=[]
+   (5653 ms)
+== G4 as G2, the caret placed inside \[x\] after reopening, converted with ShowHidden true
+     bookmarks after save: []  (paragraph ends: 2,12,14)
+     bookmarks after reopen: []  (paragraph ends: 2,12,14)
+     caret 6: msg: []
+     after text=[a<P>{U+D835}{U+DC65}<P>b<P>] maths=[0@2-4]
+   (3103 ms)
+== G5 heading Intro; cross-reference to it (_Ref) typed after "text"; table of contents (_Toc) at the end
+     bookmarks after cross-reference: [_Ref249549424@0-5]  (paragraph ends: 6,38,48,50)
+     bookmarks after table of contents: [_Ref249549424@0-5,_Toc249549425@0-5]  (paragraph ends: 6,38,48,50,104,106)
+     document text=[Intro<P>textIntro<P>  \[x\]  <P>b<P>Intro<TAB>1<P><P>] maths=[]
+     ShowHidden=False: heading Range.Bookmarks count 0
+     heading WordOpenXML bookmarkStart names: [_Ref249549424,_Toc249549425]
+     Bookmarks.Item(_Ref249549424) with ShowHidden false: 0-5
+     Bookmarks.Item(_Toc249549425) with ShowHidden false: 0-5
+     ShowHidden=False: selected 40-45
+     msg: []
+     after text=[Intro<P>textIntro<P>{U+D835}{U+DC65}<P>b<P>Intro<TAB>1<P><P>] maths=[0@38-40]
+     undone text=[Intro<P>textIntro<P>  \[x\]  <P>b<P>Intro<TAB>1<P><P>] maths=[]
+     ShowHidden=True: selected 40-45
+     msg: []
+     after text=[Intro<P>textIntro<P>{U+D835}{U+DC65}<P>b<P>Intro<TAB>1<P><P>] maths=[0@38-40]
+     undone text=[Intro<P>textIntro<P>  \[x\]  <P>b<P>Intro<TAB>1<P><P>] maths=[]
+   (5861 ms)
+== G7 as G5 without the TOC, 18-23 selected (inside the REF field after "text")
+     selected [ef249] 18-23 fields 0
+     msg: [CorrectEqn: An unexpected error occurred during conversion. / オブジェクトが正しくありません。]
+     after text=[Intro<P>textIntro<P>  \[x\]  <P>b<P>] maths=[]
+   (402 ms)
+== G6 _GoBack by other saves: Save after a typed change, WordBasic FileSave, the Save As dialog executed
+     bookmarks after Save: []  (paragraph ends: 2,13,15)
+   
+     bookmarks after WordBasic FileSave: []  (paragraph ends: 2,14,16)
+     bookmarks after Save As dialog: []  (paragraph ends: 2,15,17)
+     bookmarks after reopen: []  (paragraph ends: 2,15,17)
+     _GoBack in the reopened document's XML: False
+   (841 ms)
+== G8 hidden bookmarks crossing the paragraph of aﾂｶ  \[x\]  ﾂｶb: which XML names them
+     added _Ref1 0-4
+     added _Ref2 9-13
+     added _Ref3 0-13
+     added _GoBack 11-11
+     ShowHidden=False: Document.Bookmarks 0, paragraph 2 Range.Bookmarks 0
+     paragraph 2 (2-12) XML: [_GoBack]
+     whole story XML: [_Ref1,_Ref3,_Ref2,_GoBack]
+     Item(_Ref1) with ShowHidden false: 0-4
+     Item(_Ref2) with ShowHidden false: 9-13
+     Item(_Ref3) with ShowHidden false: 0-13
+     Item(_GoBack) with ShowHidden false: 11-11
+   (354 ms)
+== G9 whole story XML in a footnote and in a text box
+     footnote story 2 0-19: [_Ref5]
+     text box story 5 0-14: [_Ref7]
+   (716 ms)
+== G10 cost of the whole story XML: 3000 paragraphs, 300 equations, 300 hidden bookmarks
+     characters 267093, XML 678423 characters, names 300: 356 ms (from another process)
+   (19646 ms)
+word exited: True

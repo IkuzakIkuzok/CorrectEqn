@@ -1,0 +1,48 @@
+Word 16.0.20729
+== K1 bookmarks around the spaces
+   before area 7-9: bookmarks=[span@2-9,para@2-10,part@6-8,inside@7-9,edge@7-7,point@8-8,one@8-9] comments=0 controls=0 fields=0 revisions=0
+     all bookmarks: [span@2-9,para@2-10,part@6-8,inside@7-9,edge@7-7,point@8-8,one@8-9,end@9-9] comments=0 controls=0 fields=0
+     positions: 7=[32] 8=[32]
+     replaced 2-9: text=[a<P>y<P>b<P>]
+     after: [para@2-4,end@2-2]
+   (1367 ms)
+== K2 hidden bookmark (_Hidden) inside the spaces
+     ShowHidden=False
+   before area 7-9: bookmarks=[] comments=0 controls=0 fields=0 revisions=0
+     all bookmarks: [] comments=0 controls=0 fields=0
+     positions: 7=[32] 8=[32]
+     with ShowHidden: area=[_Hidden@7-9]
+   (320 ms)
+== K7 scope of Bookmarks.ShowHidden: set on one document, read on another (restored after)
+     set on first: first=True second=True
+     new document after it: True
+     restored: first=False second=False
+   (848 ms)
+== K8 comment on text in a text box
+     Comments.Add throws: コメント、脚注および文末脚注は、本文にのみ追加できます｡
+   (361 ms)
+== K9 Bookmarks.Exists and Item for hidden names with ShowHidden false
+     ShowHidden=False Count=0
+     _Ref1: Exists=True Item=7-9
+     _GoBack: Exists=True Item=9-9
+     _None: Exists=False Item=throws: 指定されたコレクションのメンバーは存在しません。
+   (187 ms)
+== K3 comment on the spaces
+     text=[a<P>\[x\]  <P>b<P>]
+     scope 7-9
+     comments in scope range: 1; in 2-7: 0
+     replaced 2-2: comments=0 text=[a<P>y<P>b<P>]
+   (229 ms)
+== K4 content control on the spaces
+     control 8-37 text=[a<P>\[x\]ここをクリックまたはタップしてテキストを入力してください。  <P>b<P>] paras=3
+     covers for \[x\] selected: False
+   (593 ms)
+== K5 field with an empty result in the spaces
+     text=[a<P>\[x\]  <P>b<P>] fields=1 result=[1]
+     para 2 2-23; covers for \[x\]: True
+     positions: 2=[92] 3=[91] 4=[120] 5=[92] 6=[93] 7=[32] 8=[] 9=[32] 10=[83] 11=[69] 12=[84] 13=[32] 14=[118] 15=[32] 16=[49] 17=[32] 18=[] 19=[49] 20=[] 21=[32] 22=[13]
+   (647 ms)
+== K6 tracked deletion in the spaces, Track Changes off at conversion
+     text=[a<P>\[x\] old <P>b<P>] revisions=1; covers for \[x\]: True
+   (606 ms)
+word exited: True
