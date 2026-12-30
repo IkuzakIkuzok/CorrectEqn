@@ -1,0 +1,103 @@
+Word 16.0.20729
+== V1
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   changed=True
+   caret 7-7 parentCC=rich
+   typed z:
+   text=[see ??z here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] '??z'
+   backspace:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   backspace again:
+   text=[see ここに数式を入力します。 here¶] maths=1 [5-19 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-19] 'ここに数式を入力します。'
+   caret 6-18
+== V2
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   caret 9-9 parentCC=rich
+   typed z:
+   text=[see ??+1z here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '??+1z'
+   backspace:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   backspace again:
+   text=[see ??+ here¶] maths=1 [5-8 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] '??+'
+   caret 8-8
+== V3
+   messages: result=True
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   changed=True
+   caret 38-38 parentCC=none
+   typed z:
+   text=[¶??#(1)¶¶z¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   backspace:
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   backspace again:
+   text=[¶??#(1)¶¶] maths=1 [0-37 type=0 parentCC=none] paras=1
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   caret 36-36
+== V4
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   caret 9-9 parentCC=rich
+   typed z:
+   text=[see ??+1z here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '??+1z'
+   backspace:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   backspace again:
+   text=[see ??+ here¶] maths=1 [5-8 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] '??+'
+   caret 8-8
+== V5
+   -- paste
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   changed=True
+   reopened:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   -- convert
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   changed=True
+   reopened:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+== V6
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=True [5-7] '??'
+   changed=True
+== V7
+   messages: result=True
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=True [5-7] '??'
+   changed=True
+== V8
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control that does not accept it, or editing of the document is restricted.
+   text=[see $x$ here¶] maths=0  paras=1
+   controls=0 
+   changed=False
+== V9
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control that does not accept it, or editing of the document is restricted.
+   text=[see $x$ here¶] maths=0  paras=1
+   controls=0 
+   changed=False
+done

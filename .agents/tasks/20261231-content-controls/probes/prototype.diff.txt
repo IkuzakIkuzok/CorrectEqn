@@ -1,0 +1,258 @@
+diff --git a/CorrectEqn/Conversion/ConversionTarget.cs b/CorrectEqn/Conversion/ConversionTarget.cs
+index 1ccafb1..ae24aef 100644
+--- a/CorrectEqn/Conversion/ConversionTarget.cs
++++ b/CorrectEqn/Conversion/ConversionTarget.cs
+@@ -34,6 +34,13 @@ internal static class ConversionTarget
+             var anchor = shape.Anchor;
+             AddObstacle(anchor.Start, anchor.End);
+         }
++        // PROTOTYPE (issue #66): a content control's start and end markers take a position each but no text.
++        foreach (Word.ContentControl control in paragraph.ContentControls)
++        {
++            var contents = control.Range;
++            AddObstacle(contents.Start - 1, contents.Start);
++            AddObstacle(contents.End, contents.End + 1);
++        }
+         var merged = new List<(int Start, int End)>();
+         foreach (var obstacle in obstacles.OrderBy(item => item.Start))
+         {
+diff --git a/CorrectEqn/Conversion/InsertionState.cs b/CorrectEqn/Conversion/InsertionState.cs
+index f9e8cad..f6e7b36 100644
+--- a/CorrectEqn/Conversion/InsertionState.cs
++++ b/CorrectEqn/Conversion/InsertionState.cs
+@@ -7,6 +7,7 @@ using CorrectEqn.UI;
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
++using System.Runtime.InteropServices;
+ using System.Xml.Linq;
+ using Word = Microsoft.Office.Interop.Word;
+ 
+@@ -54,7 +55,22 @@ internal sealed class InsertionState
+             || this.storyType == Word.WdStoryType.wdEndnotesStory) && this.hasNextParagraphInNote == false;
+     }
+ 
+-    internal void Insert(Word.Application application, Word.Range range, string package, bool display)
++    // PROTOTYPE (issues #65): Word's refusals of an insertion at this place.
++    private static readonly int[] RefusalCodes = [unchecked((int)0x800A1801), unchecked((int)0x800A17EC), unchecked((int)0x800A11FD)];
++
++    private static void Refusable(Action insert)
++    {
++        try { insert(); }
++        catch (COMException exception) when (RefusalCodes.Contains(exception.ErrorCode))
++        {
++            throw new InsertionRefusedException(UiStrings.Current.InsertionRefused, exception);
++        }
++    }
++
++    internal void Insert(Word.Application application, Word.Range range, string package, bool display) =>
++        Refusable(() => InsertCore(application, range, package, display));
++
++    private void InsertCore(Word.Application application, Word.Range range, string package, bool display)
+     {
+         var lastParagraph = LastFinalParagraph(range);
+         var needsTemporaryParagraph = NeedsTemporaryParagraph(lastParagraph);
+@@ -252,7 +268,10 @@ internal sealed class InsertionState
+         return this.start;
+     }
+ 
+-    internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
++    internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style) =>
++        Refusable(() => InsertReferenceCore(application, range, name, style));
++
++    private void InsertReferenceCore(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
+     {
+         DebugLog.Write(() => $"InsertReference: bookmark {name}, style {style}");
+         var parenthesized = style == EquationReferenceStyle.Parenthesized;
+@@ -270,7 +289,10 @@ internal sealed class InsertionState
+         DebugLog.Write(() => $"InsertReference: caret {application.Selection.Start}-{application.Selection.End}");
+     }
+ 
+-    internal void InsertLogo(Word.Application application, Word.Range range, TexLogo logo)
++    internal void InsertLogo(Word.Application application, Word.Range range, TexLogo logo) =>
++        Refusable(() => InsertLogoCore(application, range, logo));
++
++    private void InsertLogoCore(Word.Application application, Word.Range range, TexLogo logo)
+     {
+         // Only the characters are needed until Word has applied the replacement's inherited font.
+         var first = InsertText(application, range, string.Concat(logo.Letters(2).Select(letter => letter.Character)));
+diff --git a/CorrectEqn/Conversion/LatexSelectionConverter.cs b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+index e216a14..b0d0f62 100644
+--- a/CorrectEqn/Conversion/LatexSelectionConverter.cs
++++ b/CorrectEqn/Conversion/LatexSelectionConverter.cs
+@@ -123,6 +123,12 @@ internal static class LatexSelectionConverter
+         {
+             ReportConversionError(exception, context, origin);
+         }
++        catch (InsertionRefusedException exception)
++        {
++            DebugLog.Exception(exception);
++            DebugLog.Write(() => "Refused: Word refused the insertion");
++            ReportInsertionFailure(application, insertion, exception, exception.Message);
++        }
+         catch (Exception exception)
+         {
+             DebugLog.Exception(exception);
+@@ -164,6 +170,11 @@ internal static class LatexSelectionConverter
+         if (reading.Kind == EquationReadingKind.Reference && !TryResolveReference(range, reading.Reference, out name)) return false;
+         if (RemovesReferencedLabel(range.Document, oldLabels, Array.Empty<string>())) return false;
+ 
++        if (CoveredControl(range) is { } control)
++        {
++            RefuseTrackedCoveredControl(range);
++            range.SetRange(control.Range.Start, control.Range.End);
++        }
+         insertion = new InsertionState(range);
+         if (reading.Kind == EquationReadingKind.Reference)
+             insertion.InsertReference(application, range, name, reading.Reference.Style);
+@@ -278,8 +289,42 @@ internal static class LatexSelectionConverter
+         out InsertionState insertion)
+     {
+         var package = FlatOpcPackage.Create(paragraph, range.Paragraphs[1].Range.WordOpenXML);
++        var display = IsDisplay(paragraph);
++        if (CoveredControl(range) is { } control)
++        {
++            // Word reads a display equation alone in such a control as an inline one when the document is reopened.
++            var holdsDisplay = control.Range.OMaths.Count > 0 && control.Range.OMaths[1].Type == Word.WdOMathType.wdOMathDisplay;
++            DebugLog.Write(() => $"Covered control: display {display}, holds display {holdsDisplay}");
++            if (display && !holdsDisplay) throw new InsertionRefusedException(UiStrings.Current.DisplayInContentControl);
++            RefuseTrackedCoveredControl(range);
++            range.SetRange(control.Range.Start, control.Range.End);
++        }
+         insertion = new InsertionState(range);
+-        insertion.Insert(application, range, package, IsDisplay(paragraph));
++        insertion.Insert(application, range, package, display);
++    }
++
++    // PROTOTYPE (issue #68): a range that covers a control's markers and nothing else but a final paragraph mark
++    // is narrowed to the control's contents, so that the control stays.
++    // PROTOTYPE (Q3): Reject All does not restore a tracked replacement of a control's whole contents cleanly.
++    private static void RefuseTrackedCoveredControl(Word.Range range)
++    {
++        if (range.Document.TrackRevisions) throw new InsertionRefusedException(UiStrings.Current.CoveredControlTracked);
++    }
++
++    private static Word.ContentControl CoveredControl(Word.Range range)
++    {
++        foreach (Word.ContentControl control in range.ContentControls)
++        {
++            var contents = control.Range;
++            if (contents.Start - 1 != range.Start || contents.End + 1 > range.End) continue;
++            var after = range.Duplicate;
++            after.SetRange(contents.End + 1, range.End);
++            var rest = after.Text ?? "";
++            if (rest != "" && rest != "\r") continue;
++            DebugLog.Write(() => $"CoveredControl: {range.Start}-{range.End}, contents {contents.Start}-{contents.End}, type {control.Type}, rest [{rest.Length}]");
++            return control;
++        }
++        return null;
+     }
+ 
+     private static bool RemovesReferencedLabel(Word.Document document, string[] oldLabels, IReadOnlyList<string> labels)
+@@ -405,9 +450,10 @@ internal static class LatexSelectionConverter
+         return paragraph.Element(m + "oMathPara") is not null;
+     }
+ 
+-    private static void ReportInsertionFailure(Word.Application application, InsertionState insertion, Exception exception)
++    private static void ReportInsertionFailure(Word.Application application, InsertionState insertion, Exception exception,
++        string refusal = null)
+     {
+-        var message = Messages.Unexpected(exception);
++        var message = refusal ?? Messages.Unexpected(exception);
+         try
+         {
+             insertion?.Rollback(application);
+diff --git a/CorrectEqn/CorrectEqn.csproj b/CorrectEqn/CorrectEqn.csproj
+index 9da46e2..9e05e00 100644
+--- a/CorrectEqn/CorrectEqn.csproj
++++ b/CorrectEqn/CorrectEqn.csproj
+@@ -248,6 +248,7 @@
+     <Compile Include="Conversion\LatexSelectionConverter.cs" />
+     <Compile Include="Conversion\TrackedText.cs" />
+     <Compile Include="Conversion\ConversionTarget.cs" />
++    <Compile Include="Conversion\InsertionRefusedException.cs" />
+     <Compile Include="Conversion\InsertionState.cs" />
+     <Compile Include="Numbering\EquationFields.cs" />
+     <Compile Include="Conversion\LatexErrorText.cs" />
+diff --git a/CorrectEqn/Numbering/EquationLabelView.cs b/CorrectEqn/Numbering/EquationLabelView.cs
+index ce398b3..aaaa75f 100644
+--- a/CorrectEqn/Numbering/EquationLabelView.cs
++++ b/CorrectEqn/Numbering/EquationLabelView.cs
+@@ -48,13 +48,30 @@ internal static class EquationLabelView
+         foreach (Word.OMathFunction function in equation.Functions)
+         {
+             var type = function.Type;
+-            if (type == Word.WdOMathFunctionType.wdOMathFunctionText && ContainsOnlyShapeAnchors(function.Range)) continue;
++            if (type == Word.WdOMathFunctionType.wdOMathFunctionText
++                && (ContainsOnlyShapeAnchors(function.Range) || ContainsOnlyControlMarkers(function.Range))) continue;
+             if (type != Word.WdOMathFunctionType.wdOMathFunctionEqArray || array is not null) return null;
+             array = function;
+         }
+         return array;
+     }
+ 
++    // PROTOTYPE (issue #67): a content control around the equation adds a text function for each of its markers.
++    private static bool ContainsOnlyControlMarkers(Word.Range range)
++    {
++        if (!string.IsNullOrEmpty(range.Text) || range.End <= range.Start) return false;
++        var markers = new HashSet<int>();
++        foreach (Word.ContentControl control in range.ContentControls)
++        {
++            var contents = control.Range;
++            markers.Add(contents.Start - 1);
++            markers.Add(contents.End);
++        }
++        for (var position = range.Start; position < range.End; position++)
++            if (!markers.Contains(position)) return false;
++        return true;
++    }
++
+     private static bool ContainsOnlyShapeAnchors(Word.Range range)
+     {
+         if (range.Text is not null) return false;
+diff --git a/CorrectEqn/UI/UiStrings.cs b/CorrectEqn/UI/UiStrings.cs
+index 4fa0074..3336473 100644
+--- a/CorrectEqn/UI/UiStrings.cs
++++ b/CorrectEqn/UI/UiStrings.cs
+@@ -134,6 +134,9 @@ internal abstract class UiStrings
+     internal abstract string ConversionInComment { get; }
+     internal abstract string ConversionUnavailable { get; }
+     internal abstract string UnstablePageBreak { get; }
++    internal abstract string InsertionRefused { get; }
++    internal abstract string DisplayInContentControl { get; }
++    internal abstract string CoveredControlTracked { get; }
+     internal abstract string LabelAlreadyUsed { get; }
+     internal abstract string DuplicateLabel { get; }
+     internal abstract string LabelTooLong { get; }
+@@ -318,6 +321,9 @@ internal abstract class UiStrings
+         internal override string AutomaticNumberOutsideMainText => @"自動の式番号は本文でのみ使えます。番号には \tag{…} を使うか、番号の付かない * 付きの環境を使ってください。";
+         internal override string ConversionInComment => "コメント内では変換できません。";
+         internal override string ConversionUnavailable => "コメントの入力中、閲覧モード、または編集の制限で「フォームへの入力」が設定された文書では変換できません。";
++        internal override string InsertionRefused => "Word がこの場所への挿入を許可していません。受け付けないコンテンツ コントロールの中か、編集が制限された文書です。";
++        internal override string CoveredControlTracked => "変更履歴の記録中は、コンテンツ コントロール全体を囲む範囲を変換できません。変更履歴の記録をオフにしてから、もう一度実行してください。";
++        internal override string DisplayInContentControl => "段落 1 つだけを囲むコンテンツ コントロールの中には、別行立て数式を置けません。Word は文書を開き直したときにインライン数式として読み込みます。コンテンツ コントロールを削除するか、インライン数式として書いてください。";
+         internal override string UnstablePageBreak => "この文書には、Word が応答しなくなることのある改ページがあります。文書を保存して閉じ、開き直してから、もう一度実行してください。";
+         internal override string LabelAlreadyUsed => "ラベルは既に使われています: {0}";
+         internal override string DuplicateLabel => "ラベルが重複しています: {0}";
+@@ -493,6 +499,9 @@ internal abstract class UiStrings
+         internal override string AutomaticNumberOutsideMainText => @"Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.";
+         internal override string ConversionInComment => "Conversion is not available in comments.";
+         internal override string ConversionUnavailable => "Conversion is not available while a comment is being written, in Read Mode, or in a document whose editing is restricted to filling in forms.";
++        internal override string InsertionRefused => "Word does not allow inserting here: the place is in a content control that does not accept it, or editing of the document is restricted.";
++        internal override string CoveredControlTracked => "A range that covers a whole content control cannot be converted while Track Changes is on. Turn Track Changes off and try again.";
++        internal override string DisplayInContentControl => "A display equation cannot be placed in a content control that holds only its paragraph: Word reads it as an inline equation when the document is opened again. Remove the content control, or write the LaTeX as an inline equation.";
+         internal override string UnstablePageBreak => "This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.";
+         internal override string LabelAlreadyUsed => "Label already used: {0}";
+         internal override string DuplicateLabel => "Duplicate label: {0}";
+diff --git a/CorrectEqn/Conversion/InsertionRefusedException.cs b/CorrectEqn/Conversion/InsertionRefusedException.cs
+new file mode 100644
+index 0000000..e6f404c
+--- /dev/null
++++ b/CorrectEqn/Conversion/InsertionRefusedException.cs
+@@ -0,0 +1,6 @@
++using System;
++
++namespace CorrectEqn.Conversion;
++
++// PROTOTYPE (issues #65, #68): Word refuses an insertion at the place (content control, restricted editing).
++internal sealed class InsertionRefusedException(string message, Exception inner = null) : Exception(message, inner);

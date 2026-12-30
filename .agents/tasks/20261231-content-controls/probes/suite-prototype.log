@@ -1,0 +1,28 @@
+04:53:03 CoreTests ... exit 0 (43 s) 成功!   -失敗:     0、合格:  6447、スキップ:     0、合計:  6447、期間: 28 s - CorrectEqn.Core.Tests.dll (net472)
+04:53:46 Test-StoryConversions ... exit 0 (345 s) == 315 cases, 0 failed
+04:59:31 Test-TrackedRevisions ... exit 0 (224 s) 0 failures
+05:03:15 Test-LabelAddition ... exit 0 (45 s) == 12 cases, 0 failed
+05:04:00 Test-LabelRename ... exit 0 (77 s) == 12 cases, 0 failed
+05:05:17 Test-PageReferences ... exit 0 (14 s) == 7 cases, 0 failed
+05:05:31 Test-SidesetDialog ... exit 0 (8 s) PASS: sideset dialog
+05:05:39 Test-CaretShapeAnchors ... exit 0 (14 s) == 21 cases, 0 failed
+05:05:54 Test-PasteLatex ... exit 0 (35 s) == 41 cases, 0 failures
+05:06:30 Test-PasteReplace ... exit 0 (23 s) == 20 cases, 0 failures
+05:06:53 Test-UnavailableDocuments ... exit 1 (11 s) == 6 cases, 1 failures
+05:07:04 Test-EditorComments ... exit 0 (20 s) == 5 cases, 0 failed
+05:07:25 Test-EditorConditions ... exit 0 (25 s) == 13 cases, 0 failed
+05:07:50 Test-EditorReadBack ... exit 0 (97 s) == 51 cases, 0 failed
+05:09:27 Test-EditorRestore ... exit 0 (40 s) == 22 cases, 0 failed
+05:10:07 Test-PrimeSpacing ... exit 0 (17 s) == 16 cases, 0 failed
+05:10:24 Test-TexLogo ... exit 0 (17 s) == 10 cases, 0 failed
+05:10:42 Test-EditorReferences ... exit 0 (17 s) == 6 cases, 0 failed
+05:10:59 Test-PasteAfterMath ... exit 0 (32 s) == 18 cases, 0 failed
+05:11:31 Test-TrackedParagraphEnd ... exit 0 (28 s) == 13 cases, 0 failed
+05:12:00 Test-SectionBreaks ... exit 0 (21 s) == 19 cases, 0 failed
+05:12:21 Test-TrackedLabelReplace ... exit 0 (24 s) == 14 cases, 0 failed
+05:12:46 Test-TrackedDisplayReplace ... exit 0 (113 s) == 57 cases, 0 failed
+05:14:39 Test-SelectedSpace ... exit 0 (38 s) == 78 cases, 0 failed
+05:15:17 Test-FieldCodeSelection ... exit 0 (11 s) == 11 cases, 0 failed
+05:15:28 Test-PageBreakParagraph ... exit 0 (15 s) == 21 cases, 0 failed
+05:15:43 Test-ReadingLayoutDefault ... exit 0 (9 s) Opened in Read Mode: False
+05:15:52 done

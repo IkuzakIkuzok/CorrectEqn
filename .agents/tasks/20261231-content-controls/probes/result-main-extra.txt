@@ -1,0 +1,183 @@
+Word 16.0.20729
+== S2
+   controls=1 group lockC=True lockCC=False [1-15] 'see $x+1$ here'
+   paragraph 0-17 textLength=15 paragraphCC=1
+   0:'' 1:'s' 2:'e' 3:'e' 4:' ' 5:'$' 6:'x' 7:'+' 8:'1' 9:'$' 10:' ' 11:'h' 12:'e' 13:'r' 14:'e' 15:'' 16:'¶'
+== K5
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 group lockC=True lockCC=False [1-15] 'see $x+1$ here'
+   changed=False
+== L4
+   controls=1 group lockC=True lockCC=False [1-36] '¶??#(1)¶'
+   rows=0
+   function type=20 range=0-1 text=[] rangeCC=1 shapes=0
+   function type=6 range=1-36 text=[¶??#(1)¶] rangeCC=0 shapes=0
+   function type=20 range=36-37 text=[] rangeCC=1 shapes=0
+== E3
+   messages: CorrectEqn: An unexpected error occurred during conversion. / この選択範囲は保護されているため、編集できません。
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 group lockC=True lockCC=False [1-15] 'see $x+1$ here'
+   changed=False
+== G1
+   group on one failed: 選択が正しくありません。
+   group on two failed: 選択が正しくありません。
+== G2
+   selection group ok
+   controls=1 group lockC=True lockCC=False [1-15] 'see $x+1$ here'
+   0:'' 1:'s' 2:'e' 3:'e' 4:' ' 5:'$' 6:'x' 7:'+' 8:'1' 9:'$' 10:' ' 11:'h' 12:'e' 13:'r' 14:'e' 15:'' 16:'¶'
+== B0
+   messages: (none)
+   text=[??+1¶¶] maths=1 [0-4 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B13
+   messages: (none)
+   text=[??+1¶next¶] maths=1 [0-4 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B14
+   messages: (none)
+   text=[??+1¶next¶] maths=1 [0-4 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B15
+   messages: CorrectEqn: An unexpected error occurred during conversion. / XML マークアップは指定した場所に挿入できません。
+   text=[see x+1 here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-8] 'x+1'
+   changed=False
+== B16
+   messages: (none)
+   text=[see TEX here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'TEX'
+   changed=True
+== B17
+   messages: (none)
+   text=[¶??#(1)¶¶see 1 here¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [41-74] '1'
+   changed=True
+== E15
+   messages: CorrectEqn: An unexpected error occurred during conversion. / この選択範囲は保護されているため、編集できません。
+   text=[see x+1 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=True [5-8] 'x+1'
+   changed=False
+== E16
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=True [5-9] '??+1'
+   changed=True
+== E17
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   after one undo:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   id same=True
+== E18
+   messages: (none)
+   text=[see ?? here¶] maths=1 [4-6 type=1 parentCC=none] paras=1
+   controls=0 
+   changed=True
+   after one undo:
+   text=[see x+1 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'x+1'
+   id same=True
+== E19
+   messages: CorrectEqn: An unexpected error occurred during conversion. / このコマンドは使用できません。
+   text=[¶??#(1)¶¶see \ref{a} here¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=1 plain lockC=False lockCC=False [41-48] '\ref{a}'
+   changed=False
+== F1
+   control [7-10] story=2
+   messages: (none)
+   footnote=[see ?? here] maths=1 controls=0
+== F2
+   controls=1 rich lockC=False lockCC=False [1-4] 'x+1'
+   cell 0-6
+   messages: (none)
+   text=[??+1¶¶?¶?¶?¶] maths=1 [0-4 type=0 parentCC=none] paras=5
+   controls=0 
+   changed=True
+== F3
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see $x+1$ here??¶?¶] maths=0  paras=4
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   changed=False
+   messages: (none)
+   text=[see ?? here¶?¶?¶?¶] maths=1 [4-6 type=1 parentCC=none] paras=4
+   controls=0 
+   changed=True
+== X1
+   text=[??+1¶¶] maths=1 [0-4 type=0 parentCC=none] paras=2
+   body: <w:body><w:p w:rsidR="00904EDA" w:rsidRPr="0009154E" w:rsidRDefault="00904EDA" w:rsidP="00904EDA"><m:oMathPara><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></m:oMathPara></w:p><w:p w:rsidR="00022884" w:rsidRDefault="00022884" /></w:body>
+== X2
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="0031119A" w:rsidRPr="00581A57" w:rsidRDefault="0031119A" w:rsidP="0031119A"><m:oMathPara><m:oMath><m:eqArr><m:eqArrPr><m:maxDist m:val="1" /><m:ctrlPr></m:ctrlPr></m:eqArrPr><m:e><m:r><m:t>a#(</m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:fldChar w:fldCharType="begin" /></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t xml:space="preserve"> SEQ Equation \* ARABIC </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:fldChar w:fldCharType="separate" /></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>1</m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:fldChar w:fldCharType="end" /></m:r><m:r><m:t>)</m:t></m:r></m:e></m:eqArr></m:oMath></m:oMathPara></w:p></w:sdtContent></w:sdt><w:p w:rsidR="00FF1A4F" w:rsidRDefault="00FF1A4F" /></w:body>
+== X3
+   type set
+   text=[??+1¶¶] maths=1 [0-4 type=0 parentCC=none] paras=2
+   controls=0 
+   body: <w:body><w:p w:rsidR="00C47B74" w:rsidRPr="000D791A" w:rsidRDefault="00C47B74" w:rsidP="00C47B74"><m:oMathPara><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></m:oMathPara></w:p><w:p w:rsidR="005D56EE" w:rsidRDefault="005D56EE" /></w:body>
+== X4
+   text=[??+1¶¶] maths=1 [0-6 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-5] '??+1'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="001E73B1" w:rsidRPr="007F0733" w:rsidRDefault="001E73B1" w:rsidP="001E73B1"><m:oMathPara><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></m:oMathPara></w:p></w:sdtContent></w:sdt><w:p w:rsidR="003B700D" w:rsidRDefault="003B700D" /></w:body>
+== X5
+   text=[??+1¶¶] maths=1 [0-6 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-5] '??+1'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="0083047F" w:rsidRPr="00624AEF" w:rsidRDefault="0083047F" w:rsidP="0083047F"><m:oMathPara><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></m:oMathPara></w:p></w:sdtContent></w:sdt><w:p w:rsidR="003C0BD2" w:rsidRDefault="003C0BD2" /></w:body>
+== X10
+   into empty doc:
+   text=[??+1¶¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   controls=1 rich lockC=False lockCC=False [1-5] '??+1'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="00F1361A" w:rsidRPr="00D943DD" w:rsidRDefault="00F1361A" w:rsidP="00F1361A"><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:p></w:sdtContent></w:sdt><w:p w:rsidR="00C5009F" w:rsidRDefault="00C5009F" /></w:body>
+   over a paragraph:
+   text=[??+1¶¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   controls=1 rich lockC=False lockCC=False [1-5] '??+1'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="00E95D1D" w:rsidRPr="00D943DD" w:rsidRDefault="00E95D1D" w:rsidP="00E95D1D"><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:p></w:sdtContent></w:sdt><w:p w:rsidR="00AF0167" w:rsidRDefault="00AF0167" /></w:body>
+== X13
+   after OMaths.Add type=1
+   built
+   text=[??+1¶] maths=1 [1-5 type=1 parentCC=rich] paras=1
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="002468F2" w:rsidRDefault="00614867"><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:p></w:sdtContent></w:sdt></w:body>
+   type set
+   text=[???+1?¶] maths=1 [2-6 type=0 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [1-7] '???+1?'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="00FA0D22" w:rsidRDefault="0050661A"><w:r><w:br /></w:r><m:oMathPara><m:oMath><m:r><m:t>x+1</m:t></m:r><m:r><w:br /></m:r></m:oMath></m:oMathPara></w:p></w:sdtContent></w:sdt></w:body>
+== X16
+   paragraph:
+   text=[??+1¶¶] maths=1 [0-6 type=0 parentCC=none] paras=2
+   saved has oMathPara=True sdt=True
+   reopened:
+   text=[??+1¶¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   math:
+   text=[??+1¶¶] maths=1 [0-6 type=0 parentCC=none] paras=2
+   saved has oMathPara=True sdt=True
+   reopened:
+   text=[??+1¶¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   numbered:
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   saved has oMathPara=True sdt=True
+   reopened:
+   text=[¶??#(1)¶¶¶] maths=1 [1-36 type=1 parentCC=rich] paras=2
+   rows=1
+== X17
+   controls=1 rich lockC=False lockCC=False [1-17] 'before¶x+1¶after'
+   text=[before¶??+1¶after¶] maths=1 [8-12 type=0 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-18] 'before¶??+1¶after'
+   rows=0
+   reopened:
+   text=[before¶??+1¶after¶] maths=1 [8-12 type=0 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-18] 'before¶??+1¶after'
+   rows=0
+   controls=1 rich lockC=False lockCC=False [1-54] 'before¶\begin{equation}a\label{a}\end{equation}¶after'
+   text=[before¶¶??#(1)¶¶after¶] maths=1 [8-43 type=0 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-49] 'before¶¶??#(1)¶¶after'
+   rows=1
+   reopened:
+   text=[before¶¶??#(1)¶¶after¶] maths=1 [8-43 type=0 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-49] 'before¶¶??#(1)¶¶after'
+   rows=1
+done

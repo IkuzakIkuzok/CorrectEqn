@@ -1,0 +1,196 @@
+Word 16.0.20729
+== T1
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   revisions=2
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   original control present=1 revisions=0
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   revisions=2
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 revisions=1
+== T2
+   -- accept
+   messages: (none)
+   text=[see ??x+1 here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   changed=True
+   revisions=2
+   text=[see ??x+1 here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   after accept all:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   original control present=1 revisions=0
+   -- reject
+   messages: (none)
+   text=[see ??x+1 here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   changed=True
+   revisions=2
+   text=[see ??x+1 here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。x+1 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 revisions=1
+== T3
+   -- accept
+   messages: result=False || CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label a.
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   changed=False
+   revisions=0
+   rows=1
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   after accept all:
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   original control present=1 revisions=0
+   rows=1
+   -- reject
+   messages: result=False || CorrectEqn: Cannot replace while changes are being tracked: the replacement keeps the label a.
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   changed=False
+   revisions=0
+   rows=1
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   after reject all:
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   original control present=1 revisions=0
+   rows=1
+== T4
+   messages: CorrectEqn: A display equation cannot be placed in a content control that holds only its paragraph: Word reads it as an inline equation when the document is opened again. Remove the content control, or write the LaTeX as an inline equation.
+   text=[x+1¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-4] 'x+1'
+   changed=False
+   revisions=0
+== T5
+   -- accept
+   messages: (none)
+   text=[¶??#(1)¶¶see 1\ref{a} here¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [41-81] '1\ref{a}'
+   changed=True
+   revisions=3
+   text=[¶??#(1)¶¶see 1\ref{a} here¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [41-81] '1\ref{a}'
+   after accept all:
+   text=[¶??#(1)¶¶see 1 here¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [41-74] '1'
+   original control present=1 revisions=0
+   -- reject
+   messages: (none)
+   text=[¶??#(1)¶¶see 1\ref{a} here¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [41-81] '1\ref{a}'
+   changed=True
+   revisions=3
+   text=[¶??#(1)¶¶see 1\ref{a} here¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [41-81] '1\ref{a}'
+   after reject all:
+   text=[¶??#(1)¶¶see \ref{a} here¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [41-48] '\ref{a}'
+   original control present=1 revisions=0
+== T6
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   revisions=2
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   original control present=1 revisions=0
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   revisions=2
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 revisions=1
+== P1
+   controls=1 rich lockC=False lockCC=False [1-30] 'ここをクリックまたはタップしてテキストを入力してください。'
+   messages: CorrectEqn: To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph.
+   text=[ここをクリックまたはタップしてテキストを入力してください。¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-30] 'ここをクリックまたはタップしてテキストを入力してください。'
+   changed=False
+== P2
+   messages: (none)
+   text=[??¶] maths=1 [1-3 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [1-3] '??'
+   changed=True
+== P3
+   messages: CorrectEqn: To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph.
+   text=[ここをクリックまたはタップしてテキストを入力してください。¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-30] 'ここをクリックまたはタップしてテキストを入力してください。'
+   changed=False
+== P4
+   messages: result=False || CorrectEqn: To insert a display equation, place the cursor in an empty paragraph or select the whole paragraph before opening the editor.
+   text=[ここをクリックまたはタップしてテキストを入力してください。¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-30] 'ここをクリックまたはタップしてテキストを入力してください。'
+   changed=False
+== P5
+   messages: result=False || CorrectEqn: To insert a display equation, place the cursor in an empty paragraph or select the whole paragraph before opening the editor.
+   text=[ここをクリックまたはタップしてテキストを入力してください。¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-30] 'ここをクリックまたはタップしてテキストを入力してください。'
+   changed=False
+== P6
+   messages: result=True
+   text=[??¶] maths=1 [1-3 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [1-3] '??'
+   changed=True
+== P7
+   controls=1 rich lockC=False lockCC=False [3-32] 'ここをクリックまたはタップしてテキストを入力してください。'
+   messages: CorrectEqn: To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph. / \[?here?x\]
+   text=[a¶ここをクリックまたはタップしてテキストを入力してください。b¶] maths=0  paras=2
+   controls=1 rich lockC=False lockCC=False [3-32] 'ここをクリックまたはタップしてテキストを入力してください。'
+   changed=False
+== P8
+   controls=1 rich lockC=False lockCC=False [1-6] '\[x\]'
+   messages: CorrectEqn: Select the whole paragraph to convert a display equation.
+   text=[\[x\]¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-6] '\[x\]'
+   changed=False
+   messages: CorrectEqn: Select the whole paragraph to convert a display equation.
+   text=[\[x\]¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-6] '\[x\]'
+   changed=False
+== M1
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   id same=True tag=tag1 title=title1 appearance=1 color=255
+== M2
+   messages: result=True
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   changed=True
+   id same=True tag=tag1 title=title1
+done

@@ -1,0 +1,56 @@
+Word 16.0.20729
+== E15
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control or in a part of the document whose editing is restricted.
+   text=[see x+1 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=True [5-8] 'x+1'
+   changed=False
+== E16
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=True [5-9] '??+1'
+   changed=True
+== E17
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   after one undo:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   id same=True
+== E18
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   changed=True
+   after one undo:
+   text=[see x+1 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'x+1'
+   id same=True
+== E19
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control or in a part of the document whose editing is restricted.
+   text=[¶??#(1)¶¶see \ref{a} here¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=1 plain lockC=False lockCC=False [41-48] '\ref{a}'
+   changed=False
+== F1
+   control [7-10] story=2
+   messages: (none)
+   footnote=[see ?? here] maths=1 controls=1
+   control [7-9] '??' maths in control=1
+== F2
+   controls=1 rich lockC=False lockCC=False [1-4] 'x+1'
+   cell 0-6
+   messages: CorrectEqn: A display equation cannot be kept in a content control around a single paragraph: Word reads it as an inline equation when the document is opened again.
+   text=[x+1??¶?¶] maths=0  paras=4
+   controls=1 rich lockC=False lockCC=False [1-4] 'x+1'
+   changed=False
+== F3
+   messages: (none)
+   text=[see ??+1 here??¶?¶] maths=1 [5-9 type=1 parentCC=rich] paras=4
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   messages: CorrectEqn: Select text only.
+   text=[see ??+1 here??¶?¶] maths=1 [5-9 type=1 parentCC=rich] paras=4
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=False
+done

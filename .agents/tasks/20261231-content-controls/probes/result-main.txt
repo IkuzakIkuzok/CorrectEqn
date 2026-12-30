@@ -1,0 +1,240 @@
+== S1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   paragraph 0-17 textLength=15 paragraphCC=1
+   0:'s' 1:'e' 2:'e' 3:' ' 4:'' 5:'$' 6:'x' 7:'+' 8:'1' 9:'$' 10:'' 11:' ' 12:'h' 13:'e' 14:'r' 15:'e' 16:'¶'
+== S2
+   ERROR:  選択が正しくありません。 (line 26)
+== S3
+   controls=1 plain lockC=False lockCC=False [1-5] 'name'
+   paragraph 0-22 textLength=20 paragraphCC=1
+   0:'' 1:'n' 2:'a' 3:'m' 4:'e' 5:'' 6:' ' 7:'s' 8:'e' 9:'e' 10:' ' 11:'$' 12:'x' 13:'+' 14:'1' 15:'$' 16:' ' 17:'h' 18:'e' 19:'r' 20:'e' 21:'¶'
+== S4
+   controls=2 rich lockC=False lockCC=False [1-17] 'see $x+1$ here' | rich lockC=False lockCC=False [6-11] '$x+1$'
+   paragraph 0-19 textLength=15 paragraphCC=2
+   0:'' 1:'s' 2:'e' 3:'e' 4:' ' 5:'' 6:'$' 7:'x' 8:'+' 9:'1' 10:'$' 11:'' 12:' ' 13:'h' 14:'e' 15:'r' 16:'e' 17:'' 18:'¶'
+== S5
+   caret 4 parentCC=none rangeCC=0
+   caret 5 parentCC=rich rangeCC=0
+   caret 10 parentCC=rich rangeCC=0
+   caret 11 parentCC=none rangeCC=0
+   range 3-10 text=[ $x+1$] parentCC=none rangeCC=1
+   range 4-9 text=[$x+1] parentCC=none rangeCC=1
+   range 5-9 text=[$x+1] parentCC=rich rangeCC=0
+   range 4-8 text=[$x+] parentCC=none rangeCC=1
+   range 3-9 text=[ $x+1] parentCC=none rangeCC=1
+== K1
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [4-8 type=1 parentCC=none] paras=1
+   controls=0 
+   changed=True
+== K2
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   changed=False
+== K3
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[name see $x+1$ here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [1-5] 'name'
+   changed=False
+== K4
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see $x+1$ here name¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [16-20] 'name'
+   changed=False
+== K5
+   ERROR:  選択が正しくありません。 (line 26)
+== K6
+   messages: (none)
+   text=[name¶see ??+1 here¶] maths=1 [11-15 type=1 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-5] 'name'
+   changed=True
+== K7
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [7-13] '+1$ he'
+   changed=False
+== K8
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=True lockCC=False [5-10] '$x+1$'
+   changed=False
+== K9
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-10] '$x+1$'
+   changed=False
+== K10
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [6-9] 'x+1'
+   changed=False
+== K11
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [7-8] '+'
+   changed=False
+== K12
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see \ref{a} here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-4] 'see'
+   changed=False
+== L1
+   rows=1
+   function type=6 range=0-35 text=[¶??#(1)¶] rangeCC=0 shapes=0
+== L2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   0:'' 1:'¶' 2:'?' 3:'?' 4:'#' 5:'(' 6:'' 7:' ' 8:'S' 9:'E' 10:'Q' 11:' ' 12:'E' 13:'q' 14:'u' 15:'a' 16:'t' 17:'i' 18:'o' 19:'n' 20:' ' 21:'\' 22:'*' 23:' ' 24:'A' 25:'R' 26:'A' 27:'B' 28:'I' 29:'C' 30:' ' 31:'' 32:'1' 33:'' 34:')' 35:'¶' 36:'' 37:'¶' 38:'¶'
+   rows=0
+   function type=20 range=0-1 text=[] rangeCC=1 shapes=0
+   function type=6 range=1-36 text=[¶??#(1)¶] rangeCC=0 shapes=0
+   function type=20 range=36-37 text=[] rangeCC=1 shapes=0
+== L3
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   0:'' 1:'¶' 2:'?' 3:'?' 4:'#' 5:'(' 6:'' 7:' ' 8:'S' 9:'E' 10:'Q' 11:' ' 12:'E' 13:'q' 14:'u' 15:'a' 16:'t' 17:'i' 18:'o' 19:'n' 20:' ' 21:'\' 22:'*' 23:' ' 24:'A' 25:'R' 26:'A' 27:'B' 28:'I' 29:'C' 30:' ' 31:'' 32:'1' 33:'' 34:')' 35:'¶' 36:'' 37:'¶' 38:'¶'
+   rows=0
+   function type=20 range=0-1 text=[] rangeCC=1 shapes=0
+   function type=6 range=1-36 text=[¶??#(1)¶] rangeCC=0 shapes=0
+   function type=20 range=36-37 text=[] rangeCC=1 shapes=0
+== L4
+   ERROR:  選択が正しくありません。 (line 26)
+== L5
+   controls=1 rich lockC=False lockCC=False [1-70] '¶??#(1)¶??#(2)¶'
+   rows=0
+   function type=20 range=0-1 text=[] rangeCC=1 shapes=0
+   function type=6 range=1-70 text=[¶??#(1)¶??#(2)¶] rangeCC=0 shapes=0
+   function type=20 range=70-71 text=[] rangeCC=1 shapes=0
+== B1
+   selection=0-6 parentCC=none rangeCC=1
+   messages: (none)
+   text=[??+1¶¶] maths=1 [0-4 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B2
+   selection=0-6 parentCC=none rangeCC=1
+   messages: (none)
+   text=[??+1¶¶] maths=1 [0-4 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B3
+   selection=4-11 parentCC=none rangeCC=1
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+== B4
+   selection=0-6 parentCC=none rangeCC=1
+   text=[abc¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-4] 'abc'
+== B5
+   selection=4-11 parentCC=none rangeCC=1
+   text=[see abc here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'abc'
+== B6
+   messages: CorrectEqn: Select the whole paragraph to convert a display equation.
+   text=[x+1¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-4] 'x+1'
+   changed=False
+== B7
+   selection=0-5 parentCC=none rangeCC=1
+   messages: (none)
+   text=[??+1¶¶] maths=1 [0-4 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B8
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   equation range 0-37
+   messages: result=True
+   text=[¶??#(1)¶¶¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B9
+   controls=1 rich lockC=True lockCC=False [1-36] '¶??#(1)¶'
+   messages: result=True
+   text=[¶??#(1)¶¶¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B10
+   selection=4-9 parentCC=none rangeCC=1
+   messages: (none)
+   text=[see ?? here¶] maths=1 [4-6 type=1 parentCC=none] paras=1
+   controls=0 
+   changed=True
+== B11
+   messages: CorrectEqn: This symbol or command is not allowed here. / see ?here?$x+1$
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   changed=False
+== B12
+   messages: (none)
+   text=[??+1??¶¶] maths=1 [0-6 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== E1
+   messages: CorrectEqn: An unexpected error occurred during conversion. / XML マークアップは指定した場所に挿入できません。
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-10] '$x+1$'
+   changed=False
+== E2
+   messages: CorrectEqn: An unexpected error occurred during conversion. / この選択範囲は保護されているため、編集できません。
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=True lockCC=False [5-10] '$x+1$'
+   changed=False
+== E3
+   ERROR:  選択が正しくありません。 (line 26)
+== E4
+   messages: CorrectEqn: An unexpected error occurred during conversion. / この選択範囲は保護されているため、編集できません。
+   text=[x+1¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=True [1-4] 'x+1'
+   changed=False
+== E5
+   messages: CorrectEqn: An unexpected error occurred during conversion. / このコマンドは使用できません。
+   text=[¶??#(1)¶¶¶see \ref{a} here¶] maths=1 [0-35 type=0 parentCC=none] paras=3
+   controls=1 plain lockC=False lockCC=False [42-49] '\ref{a}'
+   changed=False
+== E6
+   messages: CorrectEqn: An unexpected error occurred during conversion. / この選択範囲は保護されているため、編集できません。
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=0 
+   changed=False
+== E7
+   messages: CorrectEqn: An unexpected error occurred during conversion. / この選択範囲は保護されているため、編集できません。
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=0 
+   changed=False
+== E8
+   messages: CorrectEqn: An unexpected error occurred during conversion. / XML マークアップは指定した場所に挿入できません。
+   text=[see ここをクリックまたはタップしてテキストを入力してください。 here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   changed=False
+== E9
+   messages: CorrectEqn: An unexpected error occurred during conversion. / この選択範囲は保護されているため、編集できません。
+   text=[see ここをクリックまたはタップしてテキストを入力してください。 here¶] maths=0  paras=1
+   controls=1 rich lockC=True lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   changed=False
+== E10
+   messages: result=False || CorrectEqn: An unexpected error occurred during conversion. / XML マークアップは指定した場所に挿入できません。
+   text=[see ここをクリックまたはタップしてテキストを入力してください。 here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   changed=False
+== E11
+   messages: CorrectEqn: An unexpected error occurred during conversion. / XML マークアップは指定した場所に挿入できません。
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 date lockC=False lockCC=False [5-10] '$x+1$'
+   changed=False
+== E12
+   messages: CorrectEqn: An unexpected error occurred during conversion. / XML マークアップは指定した場所に挿入できません。
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 combo lockC=False lockCC=False [5-10] '$x+1$'
+   changed=False
+== E13
+   messages: (none)
+   text=[see TEX here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-8] 'TEX'
+   changed=True
+== E14
+   messages: CorrectEqn: No equation to convert was found at the cursor.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-10] '$x+1$'
+   changed=False
+done
