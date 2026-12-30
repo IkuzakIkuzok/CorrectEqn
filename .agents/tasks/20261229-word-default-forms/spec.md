@@ -145,6 +145,8 @@ back for its check, as today. So both always compare in the same form.
 - Refactoring `Normalize` or other writer code beyond the rules of 3.2, and changes to the tests' own `Normalize`
   helper in `OmmlLatexWriterTests.cs` (its default list, which has no `m:sepChr`, stays as it is).
 
+**Later note (2026-12-31)**: The first item (issue #60, a math alphabet letter merged with `#(`) is resolved: the writer's normalization keeps `m:scr` only on letters, digits and a decimal point between digits of a run without `m:sty`, in task 20261231-script-letter-number (issue #60).
+
 ## 6. Implementation freedom
 
 - Where in `Normalize` the new rules go, within 3.2, and the helper names.
