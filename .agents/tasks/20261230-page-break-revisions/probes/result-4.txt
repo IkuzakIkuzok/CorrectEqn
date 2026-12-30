@@ -1,0 +1,50 @@
+== P42 Candidate detection on the Content.Text state, then Save (not SaveAs2), then again
+  detect: page or section breaks 1; FLAG@3; text read 39 ms, total 211 ms (228 ms)
+  Save: saved (48 ms)
+  detect after save: page or section breaks 1; FLAG@3; text read 5 ms, total 17 ms (17 ms)
+  doc paragraphs: [1 0-2 a<CR>] [2 2-4 x<FF>] [3 4-5 <CR>] [4 5-7 b<CR>] (50 ms)
+  doc text: a<CR>x<FF><CR>b<CR> (2 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20066 ms)
+== P43 Candidate detection on a TypeText state between paragraphs, then Save, then again
+  detect: page or section breaks 1; FLAG@7; text read 22 ms, total 183 ms (211 ms)
+  Save: saved (43 ms)
+  detect after save: page or section breaks 1; FLAG@7; text read 6 ms, total 19 ms (19 ms)
+  doc paragraphs: [1 0-6 start<CR>] [2 6-8 x<FF>] [3 8-9 <CR>] [4 9-14 yend<CR>] (48 ms)
+  doc text: start<CR>x<FF><CR>yend<CR> (2 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20067 ms)
+== P44 Candidate detection on the find-and-replace state (P7), then Save, then again
+  detect: page or section breaks 1; FLAG@3; text read 20 ms, total 170 ms (178 ms)
+  Save: saved (41 ms)
+  detect after save: page or section breaks 1; FLAG@3; text read 5 ms, total 16 ms (16 ms)
+  doc paragraphs: [1 0-2 a<CR>] [2 2-4 x<FF>] [3 4-5 <CR>] [4 5-7 b<CR>] (51 ms)
+  doc text: a<CR>x<FF><CR>b<CR> (2 ms)
+  doc Range(0,1).Revisions.Count: 0 (24 ms)
+  doc Revisions.Count: 0 (56 ms)
+== P45 Candidate detection with a page break from InsertBreak(7) and a next-page section break from InsertBreak(2) (no flag expected)
+  detect: page or section breaks 2; ; text read 19 ms, total 86 ms (97 ms)
+  doc Range(0,1).Revisions.Count: 0 (18 ms)
+  doc Revisions.Count: 0 (89 ms)
+== P46 Candidate detection with a PAGE field (codes hidden), hidden text, a footnote, a table, an inline equation and a content control before the hanging state
+  doc paragraphs: [1 0-36 see 1 here<CR>] [2 36-44 hid den<CR>] [3 44-50 foot<CR>] [4 50-51 <CR><CELL>] [5 51-52 <CR><CELL>] [6 52-53 <CR><CELL>] [7 53-61 ???????<CR>] [8 61-67 ctl<CR>] [9 67-72 endx<FF>] [10 72-73 <CR>] [11 73-75 y<CR>] (103 ms)
+  doc text: see 1 here<CR>hid den<CR>foot<CR><CR><CELL><CR><CELL><CR><CELL>???????<CR>ctl<CR>endx<FF><CR>y<CR> (3 ms)
+  lengths: Content 0-75, Text length 51 (13 ms)
+  detect: page or section breaks 1; MISMATCH@47[t]; text read 14 ms, total 31 ms (36 ms)
+  doc Range(0,1).Revisions.Count: 0 (23 ms)
+  doc Revisions.Count: 0 (79 ms)
+== P47 The hanging string typed into a text box: Revisions of the document
+  InsertAfter in the box: box<CR>x<FF><CR>y<CR> (61 ms)
+  box paragraphs: [0-4 box<CR>] [4-6 x<FF>] [6-7 <CR>] [7-9 y<CR>] (141 ms)
+  doc Range(0,1).Revisions.Count: 0 (25 ms)
+  doc Revisions.Count: 0 (82 ms)
+== P48 The hanging string in the primary header: Revisions of the document
+  InsertAfter in the header: head<CR>x<FF><CR>y<CR> (81 ms)
+  doc Range(0,1).Revisions.Count: 0 (30 ms)
+  doc Revisions.Count: 0 (33 ms)
+== P49 Detection time: 10000 paragraphs, 50 page breaks from InsertBreak(7) and one section break
+  no breaks: page or section breaks 0; ; text read 210 ms, total 1039 ms (1059 ms)
+  insert breaks: ok (7423 ms)
+  50 page breaks, 1 section break: page or section breaks 51; ; text read 49 ms, total 1657 ms (1658 ms)
+  doc Range(0,1).Revisions.Count: 0 (185 ms)
+  doc Revisions.Count: 0 (92 ms)
+clipboard text restored
+done

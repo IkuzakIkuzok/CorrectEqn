@@ -1,0 +1,92 @@
+== C1 Convert a selection ($y$) in the paragraph after the page break
+  convert: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (137 ms)
+  state: text=[a<P>x<FF><P>see $y$ here<P>] maths=0 types= paras=4 sel=9-12 (171 ms)
+== C2 Convert at the caret inside $y$
+  convert: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (127 ms)
+  state: text=[a<P>x<FF><P>see $y$ here<P>] maths=0 types= paras=4 sel=10-10 (143 ms)
+== C3 Paste LaTeX $z$ at the end of the last paragraph
+  paste: paste returned False, msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (131 ms)
+  state: text=[a<P>x<FF><P>see<P>] maths=0 types= paras=4 sel=8-8 (200 ms)
+== C4 The editor target check at the caret (as when the editor opens), then InsertFromEditor of $z$ with fixed conditions
+  CheckEditorTarget: returned [This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.], equation null: True, msg: [] (222 ms)
+  InsertFromEditor: returned False, msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (80 ms)
+  state: text=[a<P>x<FF><P>see<P>] maths=0 types= paras=4 sel=8-8 (91 ms)
+== C5 Convert $y$ in a footnote added before the page break appears in the main text
+  add a footnote: ok (166 ms)
+  add the page break: a<P>x<FF><P>see<P> (38 ms)
+  convert: sel [$y$] msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (224 ms)
+  footnote text: n $y$ (9 ms)
+== C6 Rename the label of a numbered equation after the page break appears
+  paste a labelled equation: paste returned True, msg: [] (3090 ms)
+  add the page break: a<P>x<FF><P>see<P><P>??#(1)<P><P><P> (38 ms)
+  rename a to b: rows 1, label [a], rename returned [This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (425 ms)
+  bookmarks: CEq_a (36 ms)
+== C7 Convert refused, then save, close, reopen and convert again
+  convert: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (130 ms)
+  save and close: ok (77 ms)
+  reopen: a<P>x<FF><P>see $y$ here<P> (311 ms)
+  paragraph 2: 2-5 [x<FF><P>] (31 ms)
+  convert again: msg: [] (1836 ms)
+  state: text=[a<P>x<FF><P>see ?? here<P>] maths=1 types=1 paras=3 sel=11-11 (197 ms)
+  Revisions.Count: 0 (28 ms)
+== C8 Control: page breaks from InsertBreak(7) and a next-page section break, convert $y$
+  text: a<P>x<P><FF><P><P>y<FF><P>see $y$ here<P> (41 ms)
+  convert: msg: [] (2201 ms)
+  state: text=[a<P>x<P><FF><P><P>y<FF><P>see ?? here<P>] maths=1 types=1 paras=7 sel=16-16 (57 ms)
+== C9 The find-and-replace state (P7): convert $y$
+  text: a<P>x<FF><P>see $y$ here<P> (28 ms)
+  convert: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (111 ms)
+  state: text=[a<P>x<FF><P>see $y$ here<P>] maths=0 types= paras=4 sel=9-12 (131 ms)
+== C10 Control: page breaks from a docx (x + break + y in one paragraph), convert $y$
+  text: a<P>x<FF>q<P>see $y$ here<P> (24 ms)
+  convert: msg: [] (1876 ms)
+  state: text=[a<P>x<FF>q<P>see ?? here<P>] maths=1 types=1 paras=3 sel=12-12 (151 ms)
+== C11 HasUnstablePageBreak times: 1000 and 10000 paragraphs, without and with page breaks from InsertBreak(7)
+  1000 paragraphs, no breaks: False in 55 ms (70 ms)
+  1000 paragraphs, insert 20 breaks: ok (1430 ms)
+  1000 paragraphs, 20 breaks: False in 289 ms (291 ms)
+  1000 paragraphs, 20 breaks, again: False in 280 ms (281 ms)
+  10000 paragraphs, no breaks: False in 153 ms (153 ms)
+  10000 paragraphs, insert 20 breaks: ok (3355 ms)
+  10000 paragraphs, 20 breaks: False in 959 ms (959 ms)
+  10000 paragraphs, 20 breaks, again: False in 939 ms (939 ms)
+== C12 A page break right after a paragraph mark (P69 shape): convert $y$
+  paragraphs: [0-2 a<P>] [2-4 x<P>] [4-5 <FF>] [5-6 <P>] [6-19 see $y$ here<P>] (93 ms)
+  convert: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (119 ms)
+  state: text=[a<P>x<P><FF><P>see $y$ here<P>] maths=0 types= paras=5 sel=10-13 (192 ms)
+== C13 x<FF>y in one call (P2 shape): convert $y$
+  paragraphs: [0-2 a<P>] [2-4 x<FF>] [4-6 y<P>] [6-19 see $y$ here<P>] (69 ms)
+  convert: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (111 ms)
+  state: text=[a<P>x<FF>y<P>see $y$ here<P>] maths=0 types= paras=4 sel=10-13 (144 ms)
+== C14 Control: a continuous section break inside a paragraph, convert $y$
+  text: a<P>x<FF>y<P>see $y$ here<P> (23 ms)
+  convert: msg: [] (2364 ms)
+  state: text=[a<P>x<FF>y<P>see ?? here<P>] maths=1 types=1 paras=4 sel=12-12 sections=2 (69 ms)
+== C15 Misaligned text: a PAGE field (codes hidden), hidden text, a footnote and a table before the page break; convert $y$ and HasUnstablePageBreak
+  add the page break before the last paragraph: see 1 here<P>hid den<P>foot<P><P><C><P><C><P><C>x<FF><P>see $y$ here<P> (60 ms)
+  lengths: story 0-69, text 47 (24 ms)
+  paragraph of the break: 53-55 [x<FF>] (15 ms)
+  HasUnstablePageBreak: True in 58 ms (69 ms)
+  convert: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (132 ms)
+  state: text=[see 1 here<P>hid den<P>foot<P><P><C><P><C><P><C>x<FF><P>see $y$ here<P>] maths=0 types= paras=9 sel=60-63 (115 ms)
+== C16 Misaligned text as C15 without the page break state (a docx-shape break, counts equal): convert $y$
+  text: see 1 here<P>hid den<P>x<FF>q<P>see $y$ here<P> (22 ms)
+  HasUnstablePageBreak: False (58 ms)
+  convert: msg: [] (1864 ms)
+  state: text=[see 1 here<P>hid den<P>x<FF>q<P>see ?? here<P>] maths=1 types=1 paras=4 sel=54-54 (208 ms)
+== C17 An IF field whose code holds a paragraph mark, then the hanging text at the start (paragraph counts equal): convert $y$
+  insert the hanging text at the start: ok (38 ms)
+  paragraphs: [0-2] [2-4] [4-5] [5-11] [11-53] [53-65] (84 ms)
+  counts: paragraphs 6 marks 6 sections 1 (75 ms)
+  convert: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (124 ms)
+  state: text=[a<P>x<FF><P>start<P>yes<P>yesmiddle<P>see $y$ end<P>] maths=0 types= paras=6 sel=57-60 (166 ms)
+== C18 Equal lengths but shifted positions (a 1-by-24 table first, a PAGE field in the last paragraph), then x<FF><CR> before the last paragraph: convert $y$
+  insert the hanging text before the last paragraph: ok (20 ms)
+  lengths and the character at the text index: text 72 story 72; FF at text index 55, character there [M] (55 ms)
+  convert: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (124 ms)
+  state: text=[<P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C>mid<P>x<FF><P>tail1 here $y$<P>] maths=0 types= paras=29 sel=68-71 (169 ms)
+== C19 A field whose code holds x<FF><CR> (no page break in the text): convert $y$
+  code: [ IF 1 = 2 "yes" "no" x<FF><P> ] paragraphs 3 (63 ms)
+  convert: msg: [] (2254 ms)
+  state: text=[start<P>nomiddle<P>see ?? end<P>] maths=1 types=1 paras=3 sel=49-49 (215 ms)
+done

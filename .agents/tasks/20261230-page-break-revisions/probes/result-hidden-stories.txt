@@ -1,0 +1,56 @@
+== K1 Hidden text: the hanging document, then paragraph 2 and the empty paragraph after it made hidden
+  hide 2-5: ok (105 ms)
+  shown hidden text (read only): ShowHidden , ShowAll False (3146 ms)
+  hidden flags: paragraph 2 hidden -1, paragraph 3 hidden -1 (140 ms)
+  paragraphs: [0-2 a<P>] [2-4 x<FF>] [4-5 <P>] [5-18 see $y$ here<P>] (70 ms)
+  MoveUntil walk: 3[<FF>] 4[<P>] 5[s] (199 ms)
+  HasUnstablePageBreak: True (66 ms)
+  Revisions.Count (hangs if the state is there): HANG (Word killed after 30000 ms) (30067 ms)
+== K2 Hidden text: x<FF><CR> inserted in one call inside a hidden paragraph
+  hide paragraph 2 and insert: inserted hidden -1: a<P>hix<FF><P>d<P>see $y$ here<P> (273 ms)
+  shown hidden text (read only): ShowHidden , ShowAll False (2636 ms)
+  hidden flags: paragraph 2 hidden -1, paragraph 3 hidden -1 (11 ms)
+  paragraphs: [0-2 a<P>] [2-6 hix<FF>] [6-7 <P>] [7-9 d<P>] [9-22 see $y$ here<P>] (58 ms)
+  MoveUntil walk: 5[<FF>] 6[<P>] 7[d] (246 ms)
+  HasUnstablePageBreak: True (70 ms)
+  Revisions.Count (hangs if the state is there): 0 (18 ms)
+== S1 Hanging text in a footnote: document Revisions.Count
+  write the footnote: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-4] [4-6] [6-7] [7-20] (358 ms)
+  Document.Revisions.Count: 0 (16 ms)
+== S2 Hanging text in a footnote: the footnote range Revisions.Count
+  write the footnote: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-4] [4-6] [6-7] [7-20] (296 ms)
+  story Revisions.Count: 0 (76 ms)
+== S3 Hanging text in a footnote: convert $y$ in the main text
+  write the footnote: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-4] [4-6] [6-7] [7-20] (315 ms)
+  HasUnstablePageBreak: False (37 ms)
+  convert: sel [ se] msg: [] (1884 ms)
+== S4 Hanging text in a footnote: convert $y$ in the footnote
+  write the footnote: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-4] [4-6] [6-7] [7-20] (302 ms)
+  convert: sel [$y$] msg: [] (3093 ms)
+== S5 Hanging text in a endnote: document Revisions.Count
+  write the endnote: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-4] [4-6] [6-7] [7-20] (336 ms)
+  Document.Revisions.Count: 0 (16 ms)
+== S6 Hanging text in a endnote: the endnote range Revisions.Count
+  write the endnote: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-4] [4-6] [6-7] [7-20] (306 ms)
+  story Revisions.Count: 0 (86 ms)
+== S7 Hanging text in a endnote: convert $y$ in the main text
+  write the endnote: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-4] [4-6] [6-7] [7-20] (315 ms)
+  HasUnstablePageBreak: False (37 ms)
+  convert: sel [ se] msg: [] (2014 ms)
+== S8 Hanging text in a endnote: convert $y$ in the endnote
+  write the endnote: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-4] [4-6] [6-7] [7-20] (334 ms)
+  convert: sel [$y$] msg: [] (3098 ms)
+== S9 Hanging text in a comment: document Revisions.Count
+  write the comment: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-3] [3-5] [5-6] [6-19] (366 ms)
+  Document.Revisions.Count: 0 (19 ms)
+== S10 Hanging text in a comment: the comment range Revisions.Count
+  write the comment: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-3] [3-5] [5-6] [6-19] (297 ms)
+  story Revisions.Count: 0 (77 ms)
+== S11 Hanging text in a comment: convert $y$ in the main text
+  write the comment: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-3] [3-5] [5-6] [6-19] (246 ms)
+  HasUnstablePageBreak: False (58 ms)
+  convert: sel [see] msg: [] (1969 ms)
+== S12 Hanging text in a comment: convert $y$ in the comment
+  write the comment: [n<P>x<FF><P>see $y$ here] paragraphs 4: [0-3] [3-5] [5-6] [6-19] (249 ms)
+  convert: sel [$y$] msg: [CorrectEqn: Conversion is not available in comments.] (342 ms)
+done

@@ -1,0 +1,140 @@
+== X1 Counts: a 2x2 table
+  alone: EQUAL paragraphs 8 marks 8 sections 1 FF 0; text 22 story 16; walk False (36 ms), index False (14 ms) (335 ms)
+  hang at start: DIFFERENT paragraphs 11 marks 10 sections 1 FF 1; text 27 story 21; walk True (46 ms), index True (42 ms) (177 ms)
+  hang at end: DIFFERENT paragraphs 11 marks 10 sections 1 FF 1; text 26 story 20; walk True (35 ms), index True (43 ms) (158 ms)
+== X2 Counts: a nested table
+  alone: EQUAL paragraphs 11 marks 11 sections 1 FF 0; text 28 story 19; walk False (35 ms), index False (13 ms) (420 ms)
+  hang at start: DIFFERENT paragraphs 14 marks 13 sections 1 FF 1; text 33 story 24; walk True (34 ms), index True (43 ms) (199 ms)
+  hang at end: DIFFERENT paragraphs 14 marks 13 sections 1 FF 1; text 32 story 23; walk True (35 ms), index True (31 ms) (186 ms)
+== X3 Counts: a 3x3 table with merged cells
+  alone: EQUAL paragraphs 13 marks 13 sections 1 FF 0; text 32 story 21; walk False (40 ms), index False (12 ms) (583 ms)
+  hang at start: DIFFERENT paragraphs 16 marks 15 sections 1 FF 1; text 37 story 26; walk True (34 ms), index True (28 ms) (315 ms)
+  hang at end: DIFFERENT paragraphs 16 marks 15 sections 1 FF 1; text 36 story 25; walk True (33 ms), index True (28 ms) (306 ms)
+== X4 Counts: a table at the end of the document
+  alone: EQUAL paragraphs 9 marks 9 sections 1 FF 0; text 26 story 20; walk False (39 ms), index False (25 ms) (347 ms)
+  hang at start: DIFFERENT paragraphs 12 marks 11 sections 1 FF 1; text 31 story 25; walk True (45 ms), index True (39 ms) (174 ms)
+  hang at end: DIFFERENT paragraphs 12 marks 11 sections 1 FF 1; text 30 story 24; walk True (35 ms), index True (29 ms) (154 ms)
+== X5 Counts: a table followed directly by a next-page section break
+  alone: EQUAL paragraphs 9 marks 8 sections 2 FF 1; text 23 story 17; walk False (59 ms), index False (39 ms) (514 ms)
+  hang at start: DIFFERENT paragraphs 12 marks 10 sections 2 FF 2; text 28 story 22; walk True (31 ms), index True (28 ms) (160 ms)
+  hang at end: DIFFERENT paragraphs 12 marks 10 sections 2 FF 2; text 27 story 21; walk True (44 ms), index True (43 ms) (192 ms)
+== X6 Counts: a next-page section break at the end of paragraph 1
+  alone: EQUAL paragraphs 4 marks 3 sections 2 FF 1; text 18 story 18; walk False (58 ms), index False (27 ms) (486 ms)
+  hang at start: DIFFERENT paragraphs 7 marks 5 sections 2 FF 2; text 23 story 23; walk True (33 ms), index True (26 ms) (137 ms)
+  hang at end: DIFFERENT paragraphs 7 marks 5 sections 2 FF 2; text 22 story 22; walk True (44 ms), index True (35 ms) (160 ms)
+== X7 Counts: a continuous section break inside paragraph 2
+  alone: EQUAL paragraphs 4 marks 3 sections 2 FF 1; text 18 story 18; walk False (58 ms), index False (25 ms) (464 ms)
+  hang at start: DIFFERENT paragraphs 7 marks 5 sections 2 FF 2; text 23 story 23; walk True (32 ms), index True (24 ms) (135 ms)
+  hang at end: DIFFERENT paragraphs 7 marks 5 sections 2 FF 2; text 22 story 22; walk True (47 ms), index True (43 ms) (176 ms)
+== X8 Counts: an even-page section break and an odd-page one
+  alone: EQUAL paragraphs 5 marks 3 sections 3 FF 2; text 19 story 19; walk False (72 ms), index False (38 ms) (487 ms)
+  hang at start: DIFFERENT paragraphs 8 marks 5 sections 3 FF 3; text 24 story 24; walk True (32 ms), index True (35 ms) (165 ms)
+  hang at end: DIFFERENT paragraphs 8 marks 5 sections 3 FF 3; text 23 story 23; walk True (79 ms), index True (51 ms) (236 ms)
+== X9 Counts: two section breaks in a row
+  alone: EQUAL paragraphs 5 marks 3 sections 3 FF 2; text 19 story 19; walk False (73 ms), index False (39 ms) (490 ms)
+  hang at start: DIFFERENT paragraphs 8 marks 5 sections 3 FF 3; text 24 story 24; walk True (49 ms), index True (26 ms) (166 ms)
+  hang at end: DIFFERENT paragraphs 8 marks 5 sections 3 FF 3; text 23 story 23; walk True (59 ms), index True (58 ms) (201 ms)
+== X10 Counts: a hidden paragraph (its mark hidden)
+  alone: EQUAL paragraphs 3 marks 3 sections 1 FF 0; text 17 story 17; walk False (37 ms), index False (13 ms) (326 ms)
+  hang at start: DIFFERENT paragraphs 6 marks 5 sections 1 FF 1; text 22 story 22; walk True (52 ms), index True (34 ms) (154 ms)
+  hang at end: DIFFERENT paragraphs 6 marks 5 sections 1 FF 1; text 21 story 21; walk True (33 ms), index True (23 ms) (127 ms)
+== X11 Counts: an IF field whose code holds a paragraph mark
+  alone: DIFFERENT paragraphs 3 marks 4 sections 1 FF 0; text 24 story 52; walk False (37 ms), index False (13 ms) (355 ms)
+  hang at start: EQUAL paragraphs 6 marks 6 sections 1 FF 1; text 29 story 57; walk True (36 ms), index True (30 ms) (173 ms)
+  hang at end: HANG (Word killed after 60000 ms) (60061 ms)
+  CASE ERROR: RPC サーバーを利用できません。 (HRESULT からの例外:0x800706BA) (line 68)
+== X12 Counts: a table of contents
+  alone: EQUAL paragraphs 5 marks 5 sections 1 FF 0; text 31 story 108; walk False (36 ms), index False (14 ms) (432 ms)
+  hang at start: DIFFERENT paragraphs 8 marks 7 sections 1 FF 1; text 36 story 113; walk True (34 ms), index True (30 ms) (210 ms)
+  hang at end: HANG (Word killed after 60000 ms) (60066 ms)
+  CASE ERROR: RPC サーバーを利用できません。 (HRESULT からの例外:0x800706BA) (line 68)
+== X13 Counts: a display equation
+  alone: EQUAL paragraphs 3 marks 3 sections 1 FF 0; text 23 story 23; walk False (36 ms), index False (12 ms) (379 ms)
+  hang at start: DIFFERENT paragraphs 6 marks 5 sections 1 FF 1; text 28 story 28; walk True (33 ms), index True (26 ms) (130 ms)
+  hang at end: DIFFERENT paragraphs 6 marks 5 sections 1 FF 1; text 27 story 27; walk True (37 ms), index True (26 ms) (152 ms)
+== X14 Counts: a two-paragraph align pasted by the add-in into an empty paragraph
+  alone: DIFFERENT paragraphs 4 marks 7 sections 1 FF 0; text 41 story 95; walk False (16 ms), index False (14 ms) (2952 ms)
+  hang at start: DIFFERENT paragraphs 7 marks 9 sections 1 FF 1; text 46 story 100; walk True (32 ms), index True (27 ms) (2426 ms)
+  hang at end: DIFFERENT paragraphs 7 marks 9 sections 1 FF 1; text 45 story 99; walk True (28 ms), index True (30 ms) (2227 ms)
+== X15 Counts: a numbered equation pasted by the add-in
+  alone: DIFFERENT paragraphs 4 marks 6 sections 1 FF 0; text 26 story 53; walk False (17 ms), index False (12 ms) (2784 ms)
+  hang at start: DIFFERENT paragraphs 7 marks 8 sections 1 FF 1; text 31 story 58; walk True (30 ms), index True (28 ms) (2169 ms)
+  hang at end: DIFFERENT paragraphs 7 marks 8 sections 1 FF 1; text 30 story 57; walk True (29 ms), index True (27 ms) (2134 ms)
+== X16 Counts: tracked: an inserted paragraph mark and a deleted one
+  alone: EQUAL paragraphs 4 marks 4 sections 1 FF 0; text 18 story 18; walk False (36 ms), index False (13 ms) (359 ms)
+  hang at start: DIFFERENT paragraphs 7 marks 6 sections 1 FF 1; text 23 story 23; walk True (37 ms), index True (25 ms) (258 ms)
+  hang at end: HANG (Word killed after 60000 ms) (60072 ms)
+  CASE ERROR: RPC サーバーを利用できません。 (HRESULT からの例外:0x800706BA) (line 68)
+== X17 Counts: tracked: a deleted table row
+  alone: EQUAL paragraphs 11 marks 11 sections 1 FF 0; text 28 story 19; walk False (36 ms), index False (13 ms) (459 ms)
+  hang at start: DIFFERENT paragraphs 14 marks 13 sections 1 FF 1; text 33 story 24; walk True (36 ms), index True (29 ms) (242 ms)
+  hang at end: DIFFERENT paragraphs 14 marks 13 sections 1 FF 1; text 32 story 23; walk True (35 ms), index True (29 ms) (213 ms)
+== X18 Counts: content controls: rich text over two paragraphs, and one around a table
+  alone: DIFFERENT paragraphs 9 marks 7 sections 1 FF 0; text 24 story 24; walk False (35 ms), index False (12 ms) (452 ms)
+  hang at start: DIFFERENT paragraphs 13 marks 10 sections 1 FF 1; text 30 story 30; walk True (35 ms), index True (24 ms) (281 ms)
+  hang at end: DIFFERENT paragraphs 12 marks 9 sections 1 FF 1; text 28 story 28; walk True (33 ms), index True (23 ms) (213 ms)
+== X19 Counts: a frame around paragraph 2
+  alone: EQUAL paragraphs 3 marks 3 sections 1 FF 0; text 17 story 17; walk False (37 ms), index False (12 ms) (310 ms)
+  hang at start: DIFFERENT paragraphs 6 marks 5 sections 1 FF 1; text 22 story 22; walk True (44 ms), index True (24 ms) (193 ms)
+  hang at end: DIFFERENT paragraphs 6 marks 5 sections 1 FF 1; text 21 story 21; walk True (35 ms), index True (24 ms) (145 ms)
+== X20 Counts: a column break (U+000E) inside paragraph 2
+  alone: EQUAL paragraphs 4 marks 4 sections 1 FF 0; text 19 story 19; walk False (35 ms), index False (14 ms) (430 ms)
+  hang at start: DIFFERENT paragraphs 7 marks 6 sections 1 FF 1; text 24 story 24; walk True (35 ms), index True (26 ms) (145 ms)
+  hang at end: DIFFERENT paragraphs 7 marks 6 sections 1 FF 1; text 23 story 23; walk True (34 ms), index True (26 ms) (140 ms)
+== X21 Counts: a footnote with two paragraphs, a text box with two paragraphs and a comment
+  alone: EQUAL paragraphs 3 marks 3 sections 1 FF 0; text 18 story 19; walk False (35 ms), index False (13 ms) (666 ms)
+  hang at start: DIFFERENT paragraphs 6 marks 5 sections 1 FF 1; text 23 story 24; walk True (36 ms), index True (31 ms) (289 ms)
+  hang at end: DIFFERENT paragraphs 6 marks 5 sections 1 FF 1; text 22 story 23; walk True (34 ms), index True (30 ms) (343 ms)
+== X22 Counts: page breaks from InsertBreak(7) at the start of paragraph 2 and at the end
+  alone: EQUAL paragraphs 6 marks 6 sections 1 FF 2; text 22 story 22; walk False (65 ms), index False (32 ms) (530 ms)
+  hang at start: DIFFERENT paragraphs 9 marks 8 sections 1 FF 3; text 27 story 27; walk True (33 ms), index True (28 ms) (153 ms)
+  hang at end: DIFFERENT paragraphs 9 marks 8 sections 1 FF 3; text 26 story 26; walk True (54 ms), index True (40 ms) (187 ms)
+== X24 Detection times of both variants: 10000 paragraphs with the hanging break at the end, and with 300 page breaks too
+  hang at end: DIFFERENT paragraphs 10003 marks 10002 sections 1 FF 1; text 98898 story 98898; walk True (1005 ms), index True (201 ms) (3709 ms)
+  insert 300 breaks: ok (26774 ms)
+  300 breaks and the hang at end: DIFFERENT paragraphs 10303 marks 10302 sections 1 FF 301; text 99498 story 99498; walk True (3458 ms), index True (2638 ms) (7902 ms)
+  find-and-replace state in 10000 paragraphs, no other break: DIFFERENT paragraphs 10002 marks 10001 sections 1 FF 1; text 98897 story 98897; walk True (824 ms), index True (194 ms) (4634 ms)
+== X25 IF field with a paragraph mark in its code: what the counts see, and which read hangs with the break at the end
+  field code and result: code [ IF 1 = 1 "yes<P>yes" "no" ] result [yes<P>yes] (63 ms)
+  text without codes: start<P>yes<P>yesmiddle<P>end<P> (40 ms)
+  paragraphs: [0-6] [6-48] [48-52] (46 ms)
+  insert the hanging text at the end: ok (18 ms)
+  story text: start<P>yes<P>yesmiddle<P>end<P>x<FF><P><P> (11 ms)
+  Paragraphs.Count: 6 (18 ms)
+  Sections.Count: 1 (24 ms)
+  HasUnstablePageBreak: True (63 ms)
+  HasUnstablePageBreakByIndex: True (39 ms)
+== X26 IF field and the hanging text at the start: counts equal; what a conversion does
+  insert the hanging text at the start: ok (29 ms)
+  paragraphs: [0-2] [2-4] [4-5] [5-11] [11-53] [53-65] (44 ms)
+  detect: EQUAL paragraphs 6 marks 6 sections 1 FF 1; text 37 story 65; walk True (51 ms), index True (29 ms) (156 ms)
+  convert $y$: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (144 ms)
+  Revisions.Count (hangs if the state is there): HANG (Word killed after 30000 ms) (30053 ms)
+== X28 Equal lengths but shifted positions: a one-row table before the break and a PAGE field after it (built first, the break last)
+  k=20 text minus story -4
+  k=21 text minus story -3
+  k=22 text minus story -2
+  k=23 text minus story -1
+  k=24 text minus story 0
+  insert the hanging text before the last paragraph: ok (35 ms)
+  lengths and the character at the text index: text 68 story 68; FF at text index 55, character there [M] (51 ms)
+  detect: DIFFERENT paragraphs 29 marks 28 sections 1 FF 1; text 68 story 68; walk True (65 ms), index True (35 ms) (141 ms)
+  convert $y$ typed at the end: msg: [CorrectEqn: This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.] (110 ms)
+  state: text=[<P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C><P><C>mid<P>x<FF><P>tail1 here $y$<P>] maths=0 types= paras=29 sel=68-71 (135 ms)
+== X30 Repeated detection and cheaper paragraph reads: 10000 paragraphs, 100 page breaks from InsertBreak(7)
+  insert 100 breaks: ok (11572 ms)
+  detect, try 1: EQUAL paragraphs 10100 marks 10100 sections 1 FF 100; text 99094 story 99094; walk False (1662 ms), index False (902 ms) (4373 ms)
+  detect, try 2: EQUAL paragraphs 10100 marks 10100 sections 1 FF 100; text 99094 story 99094; walk False (1613 ms), index False (971 ms) (4359 ms)
+  detect, try 3: EQUAL paragraphs 10100 marks 10100 sections 1 FF 100; text 99094 story 99094; walk False (1657 ms), index False (851 ms) (4469 ms)
+  Paragraphs[1].Range.End for each break: 0 end there, 679 ms (681 ms)
+  Paragraphs.First.Range.End for each break: 0 end there, 631 ms (632 ms)
+  Expand(wdParagraph) for each break: 0 end there, 178 ms (179 ms)
+  Range.Text of each break only: 100 are U+000C, 159 ms (161 ms)
+  and the hanging text at the end, Expand on it: char [<FF>], paragraph 99094-99096, break at 99095 (29 ms)
+  detect: DIFFERENT paragraphs 10103 marks 10102 sections 1 FF 101; text 99098 story 99098; walk True (1450 ms), index True (763 ms) (4129 ms)
+== X31 Detection times on 1000 paragraphs with 10 page breaks, repeated
+  insert 10 breaks: ok (926 ms)
+  detect, try 1: EQUAL paragraphs 1010 marks 1010 sections 1 FF 10; text 8913 story 8913; walk False (193 ms), index False (133 ms) (645 ms)
+  detect, try 2: EQUAL paragraphs 1010 marks 1010 sections 1 FF 10; text 8913 story 8913; walk False (176 ms), index False (107 ms) (479 ms)
+  detect, try 3: EQUAL paragraphs 1010 marks 1010 sections 1 FF 10; text 8913 story 8913; walk False (171 ms), index False (114 ms) (466 ms)
+done

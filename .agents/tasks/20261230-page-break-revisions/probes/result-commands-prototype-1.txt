@@ -1,0 +1,39 @@
+== C1 Convert a selection ($y$) in the paragraph after the page break
+  convert: msg: [CorrectEqn: This document has a page break that makes Word stop responding when its tracked changes are read. Save the document, close it and open it again, then try again.] (201 ms)
+  state: text=[a<P>x<FF><P>see $y$ here<P>] maths=0 types= paras=4 sel=9-12 (159 ms)
+== C2 Convert at the caret inside $y$
+  convert: msg: [CorrectEqn: This document has a page break that makes Word stop responding when its tracked changes are read. Save the document, close it and open it again, then try again.] (173 ms)
+  state: text=[a<P>x<FF><P>see $y$ here<P>] maths=0 types= paras=4 sel=10-10 (140 ms)
+== C3 Paste LaTeX $z$ at the end of the last paragraph
+  paste: paste returned False, msg: [CorrectEqn: This document has a page break that makes Word stop responding when its tracked changes are read. Save the document, close it and open it again, then try again.] (181 ms)
+  state: text=[a<P>x<FF><P>see<P>] maths=0 types= paras=4 sel=8-8 (191 ms)
+== C4 The editor target check at the caret, then the editor insertion of $z$
+  CheckEditorTarget: returned [This document has a page break that makes Word stop responding when its tracked changes are read. Save the document, close it and open it again, then try again.], msg: [] (262 ms)
+  editor insert: HANG (Word killed after 20000 ms) (20089 ms)
+  CASE TIMEOUT: C5 did not finish within 180 s
+== C5 Convert $y$ in a footnote while the main text has the page break
+== C6 Rename the label of a numbered equation after the page break appears
+  paste a labelled equation: paste returned False, msg: [CorrectEqn: To paste a display equation, place the cursor in an empty paragraph or select the whole paragraph. / ?here?\begin{equation}x\la] (453 ms)
+  add the page break: a<P>x<FF><P>see<P> (63 ms)
+  rename a to b: ERROR 指定されたコレクションのメンバーは存在しません。 (36 ms)
+  bookmarks:  (17 ms)
+== C7 Convert refused, then save, close, reopen and convert again
+  convert: msg: [CorrectEqn: This document has a page break that makes Word stop responding when its tracked changes are read. Save the document, close it and open it again, then try again.] (176 ms)
+  save and close: ok (63 ms)
+  reopen: a<P>x<FF><P>see $y$ here<P> (245 ms)
+  convert again: msg: [] (1784 ms)
+  state: text=[a<P>x<FF><P>see ?? here<P>] maths=1 types=1 paras=3 sel=11-11 (181 ms)
+  Revisions.Count: 0 (44 ms)
+== C8 Control: page breaks from InsertBreak(7) and a next-page section break, convert $y$
+  text: a<P>x<P><FF><P><P>y<FF><P>see $y$ here<P> (31 ms)
+  convert: msg: [] (2190 ms)
+  state: text=[a<P>x<P><FF><P><P>y<FF><P>see ?? here<P>] maths=1 types=1 paras=7 sel=16-16 (96 ms)
+== C9 The find-and-replace state (P7): convert $y$
+  text: a<P>x<FF><P>see $y$ here<P> (25 ms)
+  convert: msg: [CorrectEqn: This document has a page break that makes Word stop responding when its tracked changes are read. Save the document, close it and open it again, then try again.] (140 ms)
+  state: text=[a<P>x<FF><P>see $y$ here<P>] maths=0 types= paras=4 sel=9-12 (127 ms)
+== C10 Control: page breaks from a docx (x + break + y in one paragraph), convert $y$
+  text: a<P>x<FF>q<P>see $y$ here<P> (21 ms)
+  convert: msg: [] (1818 ms)
+  state: text=[a<P>x<FF>q<P>see ?? here<P>] maths=1 types=1 paras=3 sel=12-12 (179 ms)
+done

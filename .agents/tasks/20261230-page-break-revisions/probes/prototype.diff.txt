@@ -1,0 +1,98 @@
+diff --git a/CorrectEqn/Conversion/ConversionTarget.cs b/CorrectEqn/Conversion/ConversionTarget.cs
+index 165451d..61881c7 100644
+--- a/CorrectEqn/Conversion/ConversionTarget.cs
++++ b/CorrectEqn/Conversion/ConversionTarget.cs
+@@ -149,11 +149,53 @@ internal static class ConversionTarget
+             DebugLog.Write(() => "Refused: Word refuses TrackRevisions (error 4605)");
+             return UiStrings.Current.ConversionUnavailable;
+         }
++        if (HasUnstablePageBreak(range.Document))
++        {
++            DebugLog.Write(() => "Refused: a page break that ends its paragraph");
++            return UiStrings.Current.UnstablePageBreak;
++        }
+         TrimEndOfCellMark(range);
+         TrimSectionBreak(range);
+         return null;
+     }
+ 
++    // PROTOTYPE (issue #80): a page break that ends its paragraph makes every Revisions read and Find hang Word.
++    internal static bool HasUnstablePageBreak(Word.Document document)
++    {
++        var story = document.StoryRanges[Word.WdStoryType.wdMainTextStory];
++        story.TextRetrievalMode.IncludeHiddenText = true;
++        story.TextRetrievalMode.IncludeFieldCodes = false;
++        var text = story.Text ?? "";
++        if (text.IndexOf('\f') < 0) return false;
++        return WalkPageBreaks(document, story);
++    }
++
++    // PROTOTYPE: every U+000C of the story's range, found with MoveUntil from its start.
++    private static bool WalkPageBreaks(Word.Document document, Word.Range story)
++    {
++        var end = story.End;
++        var walker = document.Range(story.Start, story.Start);
++        object pageBreak = "\f";
++        while (true)
++        {
++            walker.MoveUntil(ref pageBreak);
++            var position = walker.Start;
++            if (position >= end || document.Range(position, position + 1).Text != "\f") return false;
++            if (IsUnstable(document, position)) return true;
++            walker.SetRange(position + 1, position + 1);
++        }
++    }
++
++    private static bool IsUnstable(Word.Document document, int position)
++    {
++        var paragraph = document.Range(position, position + 1);
++        paragraph.Expand(Word.WdUnits.wdParagraph);
++        if (paragraph.End != position + 1) return false;
++        var section = document.Range(position, position + 1);
++        section.Expand(Word.WdUnits.wdSection);
++        return section.End != position + 1;
++    }
++
+     // Reads range.Document.TrackRevisions; false when Word refuses it with error 4605.
+     //
+     // Word refuses this property with error 4605 while a comment card is selected, including a new comment that is
+diff --git a/CorrectEqn/Numbering/EquationLabelView.cs b/CorrectEqn/Numbering/EquationLabelView.cs
+index e4b6443..46fe282 100644
+--- a/CorrectEqn/Numbering/EquationLabelView.cs
++++ b/CorrectEqn/Numbering/EquationLabelView.cs
+@@ -212,6 +212,7 @@ internal static class EquationLabelView
+         var bookmarks = document.Bookmarks;
+         if (bookmarks.Exists(name)) return string.Format(strings.LabelAlreadyUsed, label);
+         if (document.TrackRevisions) return strings.RenameWhileTracking;
++        if (CorrectEqn.Conversion.ConversionTarget.HasUnstablePageBreak(document)) return strings.UnstablePageBreak;
+ 
+         // ReadRows obtained the label from a valid bookmark name.
+         EquationLabels.TryGetBookmarkName(row.Label!, out var oldName);
+diff --git a/CorrectEqn/UI/UiStrings.cs b/CorrectEqn/UI/UiStrings.cs
+index f475673..3f22ccd 100644
+--- a/CorrectEqn/UI/UiStrings.cs
++++ b/CorrectEqn/UI/UiStrings.cs
+@@ -133,6 +133,7 @@ internal abstract class UiStrings
+     internal abstract string AutomaticNumberOutsideMainText { get; }
+     internal abstract string ConversionInComment { get; }
+     internal abstract string ConversionUnavailable { get; }
++    internal abstract string UnstablePageBreak { get; }
+     internal abstract string LabelAlreadyUsed { get; }
+     internal abstract string DuplicateLabel { get; }
+     internal abstract string LabelTooLong { get; }
+@@ -316,6 +317,7 @@ internal abstract class UiStrings
+         internal override string ReferenceUndefined => "ラベルが見つかりません: {0}";
+         internal override string AutomaticNumberOutsideMainText => @"自動の式番号は本文でのみ使えます。番号には \tag{…} を使うか、番号の付かない * 付きの環境を使ってください。";
+         internal override string ConversionInComment => "コメント内では変換できません。";
++        internal override string UnstablePageBreak => "この文書には、Word が応答しなくなることのある改ページがあります。文書を保存して閉じ、開き直してから、もう一度実行してください。";
+         internal override string ConversionUnavailable => "コメントの入力中、閲覧モード、または編集の制限で「フォームへの入力」が設定された文書では変換できません。";
+         internal override string LabelAlreadyUsed => "ラベルは既に使われています: {0}";
+         internal override string DuplicateLabel => "ラベルが重複しています: {0}";
+@@ -490,6 +492,7 @@ internal abstract class UiStrings
+         internal override string ReferenceUndefined => "Label not found: {0}";
+         internal override string AutomaticNumberOutsideMainText => @"Automatic equation numbers can only be used in the main text. Use \tag{…} for a number, or a starred environment for none.";
+         internal override string ConversionInComment => "Conversion is not available in comments.";
++        internal override string UnstablePageBreak => "This document has a page break that can make Word stop responding. Save the document, close it and open it again, then try again.";
+         internal override string ConversionUnavailable => "Conversion is not available while a comment is being written, in Read Mode, or in a document whose editing is restricted to filling in forms.";
+         internal override string LabelAlreadyUsed => "Label already used: {0}";
+         internal override string DuplicateLabel => "Duplicate label: {0}";

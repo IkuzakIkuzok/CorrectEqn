@@ -1,0 +1,63 @@
+== P28 Detection on the Content.Text state: find ^m, then the paragraph and section ends of each match
+  find ^m: HANG (Word killed after 20000 ms) (20065 ms)
+== P29 Detection on the find-and-replace state (P7)
+  find ^m: [3-4 <FF> paragraph 2-4 section end 7 ENDS PARAGRAPH] (1 in 240 ms) (247 ms)
+  doc Range(0,1).Revisions.Count: 0 (30 ms)
+  doc Revisions.Count: 0 (77 ms)
+== P30 Detection with a page break from InsertBreak(7) and a next-page section break from InsertBreak(2)
+  doc paragraphs: [1 0-2 a<CR>] [2 2-4 x<CR>] [3 4-6 <FF><CR>] [4 6-7 <CR>] [5 7-9 y<FF>] [6 9-10 <CR>] [7 10-12 b<CR>] (81 ms)
+  doc text: a<CR>x<CR><FF><CR><CR>y<FF><CR>b<CR> (5 ms)
+  find ^m: [4-5 <FF> paragraph 4-6 section end 9] (1 in 122 ms) (123 ms)
+  doc Range(0,1).Revisions.Count: 0 (29 ms)
+  doc Revisions.Count: 0 (38 ms)
+== P31 Paragraph XML of the hanging (P1) state
+  paragraph 2 WordOpenXML body: <w:p><w:r><w:t>x</w:t></w:r></w:p> (163 ms)
+  doc Range(0,1).Revisions.Count: HANG (Word killed after 20000 ms) (20066 ms)
+== P32 Paragraph XML of the find-and-replace (P7) state
+  paragraph 2 WordOpenXML body: <w:p><w:r><w:t>x</w:t></w:r></w:p> (190 ms)
+  doc Range(0,1).Revisions.Count: 0 (28 ms)
+  doc Revisions.Count: 0 (28 ms)
+== P33 Detection time: 3000 paragraphs with 50 page breaks from InsertBreak(7), and with none
+  no breaks: find: 0 matches in 236 ms (253 ms)
+  insert 50 breaks: ok (3518 ms)
+  50 breaks: find: 50 matches in 1980 ms (1981 ms)
+  Revisions.Count: 0 (52 ms)
+== P34 Repair: the hanging state typed with TypeText, then one Undo
+  doc paragraphs: [1 0-6 start<CR>] [2 6-8 x<FF>] [3 8-9 <CR>] [4 9-14 yend<CR>] (134 ms)
+  doc text: start<CR>x<FF><CR>yend<CR> (3 ms)
+  Undo(1): True (16 ms)
+  doc paragraphs: [1 0-6 start<CR>] [2 6-10 end<CR>] (18 ms)
+  doc text: start<CR>end<CR> (1 ms)
+  doc Range(0,1).Revisions.Count: 0 (20 ms)
+  doc Revisions.Count: 0 (36 ms)
+== P35 Repair: delete the page break (2-4 x<FF>, the FF at 3)
+  delete FF: 1 (30 ms)
+  doc paragraphs: [1 0-2 a<CR>] [2 2-4 x<CR>] [3 4-6 b<CR>] (129 ms)
+  doc text: a<CR>x<CR>b<CR> (2 ms)
+  doc Range(0,1).Revisions.Count: 0 (19 ms)
+  doc Revisions.Count: 0 (32 ms)
+== P36 Repair: delete the empty paragraph after the page break (4-5)
+  delete paragraph mark: 1 (29 ms)
+  doc paragraphs: HANG (Word killed after 20000 ms) (20061 ms)
+== P37 Repair: delete the page break and insert one with InsertBreak(7) at 3
+  delete FF: 1 (22 ms)
+  InsertBreak: ok (125 ms)
+  doc paragraphs: [1 0-2 a<CR>] [2 2-4 x<CR>] [3 4-6 <FF><CR>] [4 6-7 <CR>] [5 7-9 b<CR>] (123 ms)
+  doc text: a<CR>x<CR><FF><CR><CR>b<CR> (3 ms)
+  doc Range(0,1).Revisions.Count: 0 (18 ms)
+  doc Revisions.Count: 0 (75 ms)
+== P38 Word operation on the hanging state: TrackRevisions set to true
+  TrackRevisions = true: True (33 ms)
+  type z with tracking on: ok (25 ms)
+  doc paragraphs: [1 0-3 za<CR>] [2 3-5 x<FF>] [3 5-6 <CR>] [4 6-8 b<CR>] (133 ms)
+  doc text: za<CR>x<FF><CR>b<CR> (3 ms)
+== P39 Word operation on the hanging state: Revisions.AcceptAll
+  AcceptAll: HANG (Word killed after 20000 ms) (20067 ms)
+== P40 Word operation on the hanging state: the vertical Reviewing Pane (SplitSpecial 20)
+  SplitSpecial: 0 (181 ms)
+== P41 Word operation on the hanging state: save as docx, then read Revisions of the document still open
+  save: saved (137 ms)
+  Revisions.Count of the saved, still open document: 0 (18 ms)
+  quit error: null 値の式ではメソッドを呼び出せません。
+clipboard text restored
+done

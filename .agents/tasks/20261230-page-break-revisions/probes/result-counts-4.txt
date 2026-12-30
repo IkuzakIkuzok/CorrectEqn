@@ -1,0 +1,17 @@
+== X30 Repeated detection and cheaper paragraph reads: 10000 paragraphs, 100 page breaks from InsertBreak(7)
+  insert 100 breaks: ok (11876 ms)
+  detect, try 1: EQUAL paragraphs 10100 marks 10100 sections 1 FF 100; text 99094 story 99094; walk False (2837 ms), index False (2086 ms) (6845 ms)
+  detect, try 2: EQUAL paragraphs 10100 marks 10100 sections 1 FF 100; text 99094 story 99094; walk False (2669 ms), index False (2009 ms) (6720 ms)
+  detect, try 3: EQUAL paragraphs 10100 marks 10100 sections 1 FF 100; text 99094 story 99094; walk False (2806 ms), index False (1992 ms) (6707 ms)
+  Paragraphs[1].Range.End for each break: 0 end there, 818 ms (829 ms)
+  Paragraphs.First.Range.End for each break: 0 end there, 572 ms (581 ms)
+  Expand(wdParagraph) for each break: 0 end there, 220 ms (231 ms)
+  Range.Text of each break only: 100 are U+000C, 198 ms (206 ms)
+  and the hanging text at the end, Expand on it: char [<FF>], paragraph 99094-99096, break at 99095 (54 ms)
+  detect: DIFFERENT paragraphs 10103 marks 10102 sections 1 FF 101; text 99098 story 99098; walk True (2494 ms), index True (1861 ms) (6444 ms)
+== X31 Detection times on 1000 paragraphs with 10 page breaks, repeated
+  insert 10 breaks: ok (966 ms)
+  detect, try 1: EQUAL paragraphs 1010 marks 1010 sections 1 FF 10; text 8913 story 8913; walk False (385 ms), index False (227 ms) (1079 ms)
+  detect, try 2: EQUAL paragraphs 1010 marks 1010 sections 1 FF 10; text 8913 story 8913; walk False (315 ms), index False (262 ms) (775 ms)
+  detect, try 3: EQUAL paragraphs 1010 marks 1010 sections 1 FF 10; text 8913 story 8913; walk False (299 ms), index False (201 ms) (704 ms)
+done
