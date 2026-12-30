@@ -1,0 +1,4 @@
+- [Codex] Check individual positions and revisions before reading document items, so that a refusal comes early.
+- [Codex] Use local functions for the white space and boundary checks, and a separate private helper for the story's bookmark names.
+- [Codex] Share new PowerShell helpers across the related cases, keeping assertions consistent, without changing existing helpers.
+- [Codex] Document in a code comment why the range extension takes white space and refuses other content.
