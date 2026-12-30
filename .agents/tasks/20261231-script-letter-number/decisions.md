@@ -1,0 +1,2 @@
+- [Codex] Used `SplitMathAlphabetRun` with a local character classifier and a list of cloned runs (preserves properties and document order).
+- [Codex] Used `MergeRunsAsWord` and two parameterized test methods (separates simulated Word merges from unchanged converter output).
