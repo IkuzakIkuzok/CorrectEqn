@@ -60,6 +60,11 @@ a space or other text between equations that should stay separate.
 A display equation occupies its own paragraph, so it must be converted by selecting the whole paragraph (or
 paragraphs). The paragraph's style and formatting are kept.
 
+A display equation also replaces the spaces, tabs and line breaks left in its paragraph outside the selection, so
+that the equation is alone in its paragraph. This holds for converting, pasting and inserting from the LaTeX
+editor. When anything else is left there, such as hidden text, a field, a bookmark, a comment or a tracked change,
+the display equation is not inserted and a message asks you to select the whole paragraph.
+
 ## Pasting LaTeX
 
 To insert LaTeX written elsewhere, copy it and press **Insert → LaTeX → Paste LaTeX**. The LaTeX on the clipboard

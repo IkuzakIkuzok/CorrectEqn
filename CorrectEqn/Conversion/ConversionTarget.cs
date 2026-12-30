@@ -344,6 +344,72 @@ internal static class ConversionTarget
         return last is not null && first.Start == last.Start && first.End == last.End;
     }
 
+    internal static bool OnlyWhiteSpaceOutside(Word.Range selection, int start, int end)
+    {
+        var selectedStart = selection.Start;
+        var selectedEnd = selection.End;
+        if (start == selectedStart && end == selectedEnd) return true;
+        if (start < selectedStart && !IsPlain(start, selectedStart)) return false;
+        if (selectedEnd < end && !IsPlain(selectedEnd, end)) return false;
+
+        var storyType = selection.StoryType;
+        var document = selection.Document;
+        foreach (var name in StoryBookmarkNames(selection))
+        {
+            if (name == "_GoBack") continue;
+            object index = name;
+            var bookmark = document.Bookmarks.get_Item(ref index).Range;
+            if (bookmark.StoryType == storyType && BlocksExtension(bookmark)) return false;
+        }
+        // Range.Comments throws in footnotes. Check the story of each comment's scope instead.
+        foreach (Word.Comment comment in document.Comments)
+        {
+            var scope = comment.Scope;
+            if (scope.StoryType == storyType && BlocksExtension(scope)) return false;
+        }
+        foreach (Word.ContentControl control in TrackedText.FinalParagraphs(selection).ContentControls)
+            if (BlocksExtension(control.Range)) return false;
+        return true;
+
+        bool IsPlain(int from, int to)
+        {
+            // Reading the whole part at once would skip hidden characters.
+            for (var p = from; p < to; p++)
+            {
+                var text = TrackedText.Slice(selection, p, p + 1).Text;
+                if (string.IsNullOrEmpty(text) || !string.IsNullOrWhiteSpace(text)) return false;
+            }
+            foreach (Word.Revision revision in TrackedText.Slice(selection, from, to).Revisions)
+            {
+                var range = revision.Range;
+                if (range.Start < to && range.End > from) return false;
+            }
+            return true;
+        }
+
+        bool BlocksExtension(Word.Range item)
+        {
+            var from = item.Start;
+            var to = item.End;
+            if (!InExtendedRange(from) && !InExtendedRange(to)) return false;
+            // A point at either edge can survive replacing just the selection.
+            if (from == to && (from == selectedStart || from == selectedEnd)) return true;
+            return from < selectedStart || to > selectedEnd;
+        }
+
+        bool InExtendedRange(int position) => start <= position && position <= end;
+    }
+
+    // The whole story's XML includes hidden bookmarks and those crossing a paragraph boundary.
+    private static IEnumerable<string> StoryBookmarkNames(Word.Range selection)
+    {
+        var story = selection.Duplicate;
+        story.WholeStory();
+        var w = OpenXmlNamespaces.WordprocessingML;
+        return XElement.Parse(story.WordOpenXML).Descendants(w + "bookmarkStart")
+            .Attributes(w + "name").Select(attribute => attribute.Value).Distinct();
+    }
+
     internal static bool CoversWholeParagraphs(Word.Range range)
     {
         var paragraphs = TrackedText.FinalParagraphs(range);
