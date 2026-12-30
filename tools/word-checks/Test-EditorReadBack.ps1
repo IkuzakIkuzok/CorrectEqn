@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R21).
+Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R51).
 
 .DESCRIPTION
 Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
@@ -56,7 +56,7 @@ function Test-ReadBack($doc, [string]$source, [string]$expected = $source, [swit
     if ($Display) {
         $doc.Content.Text = "`rend"
         $doc.Range(0, 0).Select()
-        $delimiter = '$$'
+        $delimiter = if ($source.StartsWith('\begin', [StringComparison]::Ordinal)) { '' } else { '$$' }
     }
     else {
         $doc.Content.Text = "see  here`rend"
@@ -113,6 +113,36 @@ $cases = [ordered]@{
     R19 = { Test-ReadBack $doc '\underbrace{a+b}_{n}' -Display }
     R20 = { Test-ReadBack $doc '\left(a\middle|b\right)' }
     R21 = { Test-ReadBack $doc '\left\{x\,\middle|\,y\right\}' }
+    R22 = { Test-ReadBack $doc 'x\in\mathbb{R}\tag{1}' -Display }
+    R23 = { Test-ReadBack $doc '\mathcal{L}\tag*{(A)}' -Display }
+    R24 = { Test-ReadBack $doc '\mathfrak{g}\tag{B}' -Display }
+    R25 = { Test-ReadBack $doc 'x\in\mathbb{R},\tag{1}' -Display }
+    R26 = { Test-ReadBack $doc 'x\in\mathtt{R}\tag{1}' -Display }
+    R27 = { Test-ReadBack $doc 'x\in\mathbb{1}\tag{1}' -Display }
+    R28 = { Test-ReadBack $doc 'x\in\mathbb{R}\tag{$\mathbb{A}$}' -Display }
+    R29 = { Test-ReadBack $doc 'x\in\mathbb{R}\tag*{}' -Display }
+    R30 = { Test-ReadBack $doc '\begin{equation}x\in\mathbb{R}\label{e:1}\end{equation}' "\begin{equation}`n  x\in\mathbb{R}\label{e:1}`n\end{equation}" -Display }
+    R31 = { Test-ReadBack $doc '\begin{align}x&\in\mathbb{R}\\y&=1\end{align}' "\begin{align}`n  x &\in \mathbb{R}\\`n  y &= 1`n\end{align}" -Display }
+    R32 = { Test-ReadBack $doc '\mathbb{A+B}\tag{1}' '\mathbb{A}+\mathbb{B}\tag{1}' -Display }
+    R33 = { Test-ReadBack $doc '\mathcal{L}(x)\tag{1}' -Display }
+    R34 = { Test-ReadBack $doc 'x\in\mathbb{R}' }
+    R35 = { Test-ReadBack $doc '\mathcal{L}(x)' }
+    R36 = { Test-ReadBack $doc 'a,\mathbb{R},b' }
+    R37 = { Test-ReadBack $doc '\mathbb{R}^{n}\to\mathbb{R}' }
+    R38 = { Test-ReadBack $doc '\mathbb{\in}x' '\in x' }
+    R39 = { Test-ReadBack $doc '\mathcal{L}2\tag{1}' -Display }
+    R40 = { Test-ReadBack $doc '\mathbb{R}\alpha\tag{1}' -Display }
+    R41 = { Test-ReadBack $doc '\mathbb{R}x\tag{1}' -Display }
+    R42 = { Test-ReadBack $doc '\mathcal{L}2' }
+    R43 = { Test-ReadBack $doc '\mathfrak{g}\beta' }
+    R44 = { Test-ReadBack $doc '2\mathbb{R}' }
+    R45 = { Test-ReadBack $doc '\alpha\mathbb{R}' }
+    R46 = { Test-ReadBack $doc 'x\in\mathbb{R}' -Display }
+    R47 = { Test-ReadBack $doc '\mathbb{1.5}' }
+    R48 = { Test-ReadBack $doc '\mathtt{3.14}\tag{1}' -Display }
+    R49 = { Test-ReadBack $doc '\mathbb{1}.\tag{1}' -Display }
+    R50 = { Test-ReadBack $doc '\mathbb{1}.x' }
+    R51 = { Test-ReadBack $doc '\mathbb{.5}' '.\mathbb{5}' }
 }
 
 # powershell -File passes "-Case R1,R2" as one string.

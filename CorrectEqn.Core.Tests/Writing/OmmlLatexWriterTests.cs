@@ -384,6 +384,52 @@ public sealed class OmmlLatexWriterTests
         Assert.Equal(expected ?? source, OmmlLatexWriter.Write(equation, mode));
     }
 
+    private static void MergeRunsAsWord(XElement equation, int first, int last, int keep)
+    {
+        var runs = equation.Descendants(M + "r").ToList();
+        var span = runs.GetRange(first, last - first + 1);
+        runs[keep].Element(M + "t")!.Value = string.Concat(span.Select(run => run.Element(M + "t")!.Value));
+        span.Where(run => run != runs[keep]).Remove();
+    }
+
+    [Theory]
+    [InlineData(MathMode.Display, @"x\in\mathbb{R}\tag{1}", 1, 4, 2)]
+    [InlineData(MathMode.Display, @"\mathcal{L}\tag*{(A)}", 0, 1, 0)]
+    [InlineData(MathMode.Inline, @"x\in\mathbb{R}", 1, 2, 2)]
+    [InlineData(MathMode.Inline, @"a,\mathbb{R},b", 1, 5, 3)]
+    [InlineData(MathMode.Inline, @"\mathcal{L}(x)", 0, 1, 0)]
+    [InlineData(MathMode.Display, @"x\in\mathbb{R}", 1, 2, 2)]
+    [InlineData(MathMode.Inline, @"\mathbb{1}.", 0, 1, 0)]
+    [InlineData(MathMode.Inline, @"\mathbb{1.5}.", 0, 1, 0)]
+    public void MathAlphabetMergedByWordReadsBackAsSource(MathMode mode, string source, int first, int last, int keep)
+    {
+        var equation = Convert(source, mode);
+        MergeRunsAsWord(equation, first, last, keep);
+        Assert.Equal(source, OmmlLatexWriter.Write(equation, mode));
+    }
+
+    [Theory]
+    [InlineData(MathMode.Inline, @"\mathbb{\in}x", @"\in x")]
+    [InlineData(MathMode.Inline, @"\mathbb{A+B}", @"\mathbb{A}+\mathbb{B}")]
+    [InlineData(MathMode.Inline, @"\mathbb{é}+\mathcal{L}_{\mathbb{1}}")]
+    [InlineData(MathMode.Inline, @"\mathbb{R}^{n}\to\mathbb{R}")]
+    [InlineData(MathMode.Display, @"\mathbb{R}\tag{1}")]
+    [InlineData(MathMode.Display, @"{\color{red}\mathbb{R}},\tag{1}", @"{\color[HTML]{FF0000}\mathbb{R}},\tag{1}")]
+    [InlineData(MathMode.Inline, @"{\color{red}\mathbb{A+B}}", @"\color[HTML]{FF0000}\mathbb{A}+\mathbb{B}")]
+    [InlineData(MathMode.Inline, @"\mathbb{𝔄+B}", @"\mathbb{𝔄}+\mathbb{B}")]
+    [InlineData(MathMode.Inline, @"\mathsf{a+b}")]
+    [InlineData(MathMode.Inline, @"\mathsf{\nabla}")]
+    [InlineData(MathMode.Inline, @"\boldsymbol{\mathsf{\nabla}}")]
+    [InlineData(MathMode.Inline, @"\mathbf{\mathsf{\partial}}", @"\mathsf{\partial}")]
+    [InlineData(MathMode.Inline, @"\mathbb{1.5}")]
+    [InlineData(MathMode.Display, @"\mathtt{3.14}")]
+    [InlineData(MathMode.Inline, @"\mathbb{1.}", @"\mathbb{1}.")]
+    [InlineData(MathMode.Inline, @"\mathbb{.5}", @".\mathbb{5}")]
+    public void MathAlphabetSpelling(MathMode mode, string source, string? expected = null)
+    {
+        Assert.Equal(expected ?? source, OmmlLatexWriter.Write(Convert(source, mode), mode));
+    }
+
     [Theory]
     [InlineData(MathMode.Inline, @"\underbrace{a+b}")]
     [InlineData(MathMode.Inline, @"\underbrace{a+b}_{2}")]
