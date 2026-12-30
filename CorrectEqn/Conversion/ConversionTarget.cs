@@ -103,10 +103,6 @@ internal static class ConversionTarget
             || range.Text?.IndexOf('\a') >= 0
             || CellAt(range, range.Start) is not null
             || CellAt(range, range.End - 1) is not null)) return false;
-        var w = OpenXmlNamespaces.WordprocessingML;
-        var xml = XElement.Parse(range.WordOpenXML);
-        if (xml.Descendants(w + "body").Descendants().Any(element => element.Name == w + "drawing"
-            || element.Name == w + "pict" || element.Name == w + "object")) return false;
         // Word's range collections can omit a field or table when only part of it is
         // selected. Inspect its enclosing paragraphs as well, using range intersection.
         var paragraphs = range.Duplicate;
@@ -117,6 +113,11 @@ internal static class ConversionTarget
             if (!insideCell && table.Range.Start < range.End && table.Range.End > range.Start) return false;
         foreach (Word.OMath math in paragraphs.OMaths)
             if (math.Range.Start < range.End && math.Range.End > range.Start) return false;
+        // Check fields first because Word cannot return XML for a range inside a hidden field code.
+        var w = OpenXmlNamespaces.WordprocessingML;
+        var xml = XElement.Parse(range.WordOpenXML);
+        if (xml.Descendants(w + "body").Descendants().Any(element => element.Name == w + "drawing"
+            || element.Name == w + "pict" || element.Name == w + "object")) return false;
         return range.Text is not null;
     }
 
