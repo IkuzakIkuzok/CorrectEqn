@@ -314,8 +314,23 @@ public static partial class OmmlLatexWriter
         var operand = Sequence(Child(node, "e"), style);
         var function = Join(command + scripts, style.Groups.Group(operand));
         if (run is null) return function;
-        var font = Value(run.Element(M + "rPr"), "sty");
-        if (font is "b" or "bi") function = @"\boldsymbol" + Braces(function);
-        return Colored(function, Color(run), style);
+        return Colored(WithFunctionFont(function, node, run), Color(run), style);
+    }
+
+    private static string WithFunctionFont(string function, XElement node, XElement name)
+    {
+        var properties = name.Element(M + "rPr");
+        if (Value(properties, "scr") is not null) return WithFont(function, name);
+
+        // Names are upright by default. Prefer \boldsymbol for a bold name only when it
+        // can also cover the limits, scripts and operand without adding bold to them.
+        return Value(properties, "sty") switch
+        {
+            null or "p" => function,
+            "bi" => @"\boldsymbol" + Braces(@"\mathit" + Braces(function)),
+            "b" when node.Descendants(M + "r").All(r => r == name || IsNormalText(r)
+                || Value(r.Element(M + "rPr"), "sty") is "b" or "bi") => @"\boldsymbol" + Braces(function),
+            _ => WithFont(function, name),
+        };
     }
 }

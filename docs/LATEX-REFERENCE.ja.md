@@ -73,7 +73,7 @@ Word では一部の記号の空白が LaTeX と異なるため、アドイン�
 
 `mathcomp` の記号 `\tcohm` と `\tcmu` は立体のオーム記号（U+2126）とマイクロ記号（U+00B5）、`\tcperthousand`・`\tcpertenthousand`・`\tccelsius`（`\tccentigrade`）・`\tcdegree` はパーミル記号（U+2030）・パーミリアド記号（U+2031）・セルシウス度記号（U+2103）・度記号（U+00B0）です。数式を LaTeX に戻したときは、コマンドではなくこれらの文字になります（オーム記号とマイクロ記号は `\mathrm{…}` の中）。
 
-数式を LaTeX に戻したとき、`\mathbb{…}`・`\mathcal{…}`・`\mathfrak{…}`・`\mathtt{…}` の中には文字・数字と数字の間の小数点だけが入り、それ以外の文字はこれらのコマンドの外に書かれます（これらの書体では形が変わらないため）。たとえば `\mathbb{A+B}` は `\mathbb{A}+\mathbb{B}`、`\mathbb{\in}x` は `\in x` になります。`\boldsymbol{…}`・`\bm{…}` の中と `\mathsf{…}` には当てはまりません。
+数式を LaTeX に戻したとき、`\mathbb{…}`・`\mathcal{…}`・`\mathfrak{…}`・`\mathtt{…}` の中には文字・数字と数字の間の小数点だけが入り、それ以外の文字はこれらのコマンドの外に書かれます（これらの書体では形が変わらないため）。たとえば `\mathbb{A+B}` は `\mathbb{A}+\mathbb{B}`、`\mathbb{\in}x` は `\in x` になります。`\boldsymbol{…}`・`\bm{…}` の中と `\mathsf{…}` には当てはまりません。これらの書体で名前を書いた関数は、関数全体がコマンドの中に入ります。たとえば `\mathcal{\sin x}` は `\mathcal{\sin\mathcal{x}}` になります。
 
 `\liminf`・`\limsup` と amsmath の `\injlim`・`\projlim` は、名前の中に細いスペース（U+2009）を含む関数名「lim inf」「lim sup」「inj lim」「proj lim」です。以前の版の CorrectEqn で変換した数式はスペースのない「liminf」「limsup」のままで、LaTeX に戻すと `\operatorname*{liminf}`（上下限が名前の横にある場合は `\operatorname{liminf}`）になり、見た目は変わりません。上下限の位置を変えずに新しい見た目にするには、LaTeX エディタで `\operatorname*{liminf}` を `\liminf` に、`\operatorname{liminf}` を `\liminf\nolimits` に書き直してください（`limsup` も同様です）。`\Hat \Check \Tilde \Acute \Grave \Dot \Ddot \Breve \Bar \Vec` は `\hat` … `\vec` と同じアクセントで、`\hdots` は `\ldots` と同じです。数式を LaTeX に戻したときは、小文字のアクセントと `\dots` になります。
 
@@ -82,6 +82,8 @@ Word では一部の記号の空白が LaTeX と異なるため、アドイン�
 `\text{…}`・`\textrm{…}`・`\mbox{…}`・`\textbf{…}`・`\textit{…}` の引数では、`\& \% \$ \# \_ \{ \}` はその文字に、`\textbackslash` はバックスラッシュになります。`\&` で書いたアンパサンドと `\#` で書いた `#` は、上で `\&` について挙げた環境の中でも表示されます。そのほかは書いたとおりに残ります。`%` はコメントではなく文字になります。`\alpha` などのコマンドもバックスラッシュを含めて書いたとおりに残ります。以前の版の CorrectEqn で変換した数式では、これらのエスケープがバックスラッシュ付きのまま残っています（「a\&b」など）。LaTeX に戻すと、バックスラッシュは `\textbackslash` になり（`\text{a\textbackslash\&b}`）、見た目は変わりません。意図した見た目にするには、LaTeX エディタで本来の形に書き直してください（例: `\text{a\textbackslash\&b}` を `\text{a\&b}` に）。
 
 `\tag{…}` と `\tag*{…}` の引数も同じように読み取ります。上のエスケープはその文字になり、`$` 以外は書いたとおりに残ります。`$` で囲んだ部分は、LaTeX と同じく数式になります。`\tag{A}` は立体の A、`\tag{$A$}` は斜体の A です。`$` の間には、文字・数字・記号と空白のコマンドを書けます。`\mathrm{d}` や `\mathbf{A}` のような数式の書体や、色も指定できます。分数・添字・根号・アクセント・`\left…\right`、`\scriptstyle` のような大きさのコマンド、`\sin` のような関数は書けません。`\label` の付いた数式では、`\tag{\&}`・`\tag{\&$A$}` や `$` の間に書いたもの（`\tag{$\#$1}`）のように、アンパサンドや `#` が単独で入る番号は書けません。Word が参照でそれを表示できないためです。以前の版の CorrectEqn で変換した数式では番号が数式なので、LaTeX に戻すと `$` で囲まれ（`\tag{$1$}`）、見た目は変わりません。アンパサンドや `#` を含む番号は LaTeX に戻せません。番号を新しい見た目にするには、LaTeX エディタで書き直してください（例: `\tag{$1$}` を `\tag{1}` に）。
+
+数式を LaTeX に戻したとき、太字のテキストは `\textbf{…}`、斜体のテキストは `\textit{…}` になります。Word で太字や斜体を設定したテキストも同じです。太字かつ斜体のテキストは LaTeX に戻せないため、それを含む数式は LaTeX エディタで開けません。
 
 `\overbracket`・`\underbracket`・`\overparen`・`\underparen` にも、`\overbrace`・`\underbrace` と同様に、上に置く括弧には `^`、下に置く括弧には `_` で注釈を付けられます。
 

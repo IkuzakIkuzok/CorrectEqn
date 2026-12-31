@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R51).
+Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R69).
 
 .DESCRIPTION
 Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
@@ -91,6 +91,30 @@ function Test-ReadBack($doc, [string]$source, [string]$expected = $source, [swit
     Test-Equal ([Xml.Linq.XNode]::DeepEquals($before.Math, $after.Math)) $true 'unchanged m:oMath'
 }
 
+function Test-FormattedReadBack($doc, [string]$source, [string]$action, $expected, $refusal) {
+    $doc.Content.Text = "see  here`rend"
+    $doc.Range(4, 4).Select()
+    $insertion = Invoke-EditorInsertion ('$' + $source + '$') $false (New-Conditions $false)
+    if ($insertion.Result -ne $true -or $insertion.Messages) {
+        throw "Setup: inserting [$source] returned $($insertion.Result), messages [$($insertion.Messages -join ' | ')]"
+    }
+    $math = $doc.OMaths.Item(1).Range
+    $start = $math.Text.IndexOf('ab')
+    $characters = $doc.Range($math.Start + $start, $math.Start + $start + 2)
+    switch ($action) {
+        '+bold' { $characters.Font.Bold = -1 }
+        '+italic' { $characters.Font.Italic = -1 }
+        '+bolditalic' { $characters.Font.Bold = -1; $characters.Font.Italic = -1 }
+    }
+    $equation = $doc.OMaths.Item(1)
+    $equation.Range.Select()
+    $arguments = [object[]]@($equation, (New-Conditions $false), $null, $false)
+    $null = $addin.GetType('CorrectEqn.Editor.LastEditorInsertion').GetMethod('Forget', $flags).Invoke($null, @())
+    $actual = $script:ReadEquation.Invoke($null, $arguments)
+    Test-Equal $actual $refusal 'ReadEquation refusal'
+    Test-Equal $arguments[2] $expected 'initial text'
+}
+
 $cases = [ordered]@{
     R1 = { Test-ReadBack $doc 'a-b' }
     R2 = { Test-ReadBack $doc 'x^{-1}' }
@@ -143,6 +167,24 @@ $cases = [ordered]@{
     R49 = { Test-ReadBack $doc '\mathbb{1}.\tag{1}' -Display }
     R50 = { Test-ReadBack $doc '\mathbb{1}.x' }
     R51 = { Test-ReadBack $doc '\mathbb{.5}' '.\mathbb{5}' }
+    R52 = { Test-ReadBack $doc 'X_n \underset{n\to\infty}{\xrightarrow{d}} X' 'X_{n}\underset{n\to\infty}{\xrightarrow{d}}X' }
+    R53 = { Test-ReadBack $doc '\boldsymbol{x := -1}' '\boldsymbol{x\;}\boldsymbol{:=-}\boldsymbol{1}' }
+    R54 = { Test-ReadBack $doc '\mathbf{x \xrightarrow{T} -x}' '\mathbf{x\;}\mathbf{\xrightarrow{\mathbf{T}}-}\mathbf{x}' }
+    R55 = { Test-ReadBack $doc 'A \xrightarrow{f}^{x} = B' 'A\xrightarrow{f}^{x}=B' }
+    R56 = { Test-ReadBack $doc 'A \xrightarrow{f}_{*} \cong B' 'A\xrightarrow{f}_{*}\cong B' }
+    R57 = { Test-ReadBack $doc 'A \xrightarrow[b]{a}^{x} = B' 'A\xrightarrow[b]{a}^{x}=B' -Display }
+    R58 = { Test-ReadBack $doc '\mathbf{\det \mathcal{A}}' '\mathbf{\det\mathcal{A}}' }
+    R59 = { Test-ReadBack $doc '\mathcal{\sin}' }
+    R60 = { Test-ReadBack $doc '\mathbb{\limsup x}' '\mathbb{\limsup\mathbb{x}}' }
+    R61 = { Test-ReadBack $doc '\boldsymbol{\mathit{\sin x}}' '\boldsymbol{\mathit{\sin\boldsymbol{x}}}' }
+    R62 = { Test-ReadBack $doc '\boldsymbol{\sin x}' '\boldsymbol{\sin\boldsymbol{x}}' }
+    R63 = { Test-ReadBack $doc '\textbf{ab}' }
+    R64 = { Test-ReadBack $doc '\textit{ab}' }
+    R65 = { Test-ReadBack $doc '\text{a}\textbf{b}' }
+    R66 = { Test-ReadBack $doc '\color{red}\textbf{ab}' '\color[HTML]{FF0000}\textbf{ab}' }
+    R67 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+bold' 'x\textbf{ab}y' $null }
+    R68 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+italic' 'x\textit{ab}y' $null }
+    R69 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+bolditalic' $null 'This equation cannot be written as LaTeX (w:i).' }
 }
 
 # powershell -File passes "-Case R1,R2" as one string.
