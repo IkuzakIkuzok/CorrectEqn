@@ -394,7 +394,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         if (token is "" or "}" or @"\end" or @"\right" or "&" or @"\\" or "^" or "_")
             throw Error(LatexErrorKind.MissingArgument, detail: command);
         recorder?.Begin(StructureRecorder.Kind.Argument, this.index);
-        var content = Primary();
+        var content = Primary(bareArgument: token != "{");
         recorder?.End(this.index);
         return AlwaysBoxed(token) ? [E("box", E("e", content))] : content;
     }
@@ -409,7 +409,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         return content;
     }
 
-    private List<XElement> Primary()
+    private List<XElement> Primary(bool bareArgument = false)
     {
         var position = this.index;
         if (this.nesting == MaxNesting) throw Error(LatexErrorKind.NestingLimit, position);
@@ -428,7 +428,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         {
             var color = this.activeColor;
             var primary = recorder?.Begin(StructureRecorder.Kind.Item, position);
-            var content = PrimaryContent();
+            var content = PrimaryContent(bareArgument);
             recorder?.EndPrimary(primary!, this.index);
             ApplyColor(content, color);
             OmmlNesting.MarkSource(content, position);
@@ -443,7 +443,14 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     internal static bool HasTextArgument(string token) =>
         token is @"\text" or @"\textrm" or @"\mbox" or @"\textbf" or @"\textit" or @"\label";
 
-    private List<XElement> PrimaryContent()
+    private bool TryGetSymbol(string command, out string character, bool bareArgument = false)
+    {
+        if (command == "dots" && !bareArgument && LatexDots.UseCentredDots(this.source, this.index, this.limit))
+            command = "cdots";
+        return LatexSymbols.Characters.TryGetValue(command, out character) || LatexSymbols.MathComp.TryGetValue(command, out character);
+    }
+
+    private List<XElement> PrimaryContent(bool bareArgument = false)
     {
         var token = Peek();
         var command = PeekCommand();
@@ -454,7 +461,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         if (token is "}" or @"\end" or @"\right" or @"\middle") throw Error(LatexErrorKind.UnbalancedGroup, position);
         if (token is "&" or @"\\" or "$" or "#" or "") throw Error(LatexErrorKind.MisplacedToken, position);
         if (command is null) return [Character(token)];
-        if (LatexSymbols.Characters.TryGetValue(command, out var character) || LatexSymbols.MathComp.TryGetValue(command, out character))
+        if (TryGetSymbol(command, out var character, bareArgument))
         {
             var symbol = Symbol(command, character);
             if (command is "&" or "#") symbol.AddAnnotation(new SymbolEscape(position));

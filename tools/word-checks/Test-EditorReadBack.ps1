@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R86).
+Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R95).
 
 .DESCRIPTION
 Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
@@ -202,6 +202,15 @@ $cases = [ordered]@{
     R84 = { Test-ReadBack $doc '\color{red}\begin{aligned}a&=b\tag{1}\end{aligned}' "\color[HTML]{FF0000}\begin{align*}`n  \color[HTML]{FF0000}a & \color[HTML]{FF0000}=b\tag{1}`n\end{align*}" -Display }
     R85 = { Test-ReadBack $doc '\begin{smallmatrix}a\begin{smallmatrix}b\end{smallmatrix}\end{smallmatrix}' }
     R86 = { Test-ReadBack $doc '\scriptstyle a\begin{smallmatrix}b\end{smallmatrix}' }
+    R87 = { Test-ReadBack $doc 'a+\ldots+b' }
+    R88 = { Test-ReadBack $doc 'a_1+\dots+a_n' 'a_{1}+\cdots+a_{n}' }
+    R89 = { Test-ReadBack $doc 'x_1,\dots,x_n' 'x_{1},\dots,x_{n}' }
+    R90 = { Test-ReadBack $doc '{a\dots}+b' 'a\ldots+b' }
+    R91 = { Test-ReadBack $doc 'a\ldots\boldsymbol{+}b' }
+    R92 = { Test-ReadBack $doc '\operatorname{a\ldots+b}x' }
+    R93 = { Test-ReadBack $doc '\mathrm{a\ldots=b}' }
+    R94 = { Test-ReadBack $doc '\ldots\sum_i b' '\ldots\sum_{i}b' }
+    R95 = { Test-ReadBack $doc 'a\ldots-b' }
 }
 
 # powershell -File passes "-Case R1,R2" as one string.
