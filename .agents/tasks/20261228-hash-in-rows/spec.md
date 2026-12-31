@@ -255,6 +255,8 @@ unreadable, as for `&`; Backspace and Delete select the whole box before deletin
 
 **Later note (2026-12-31)**: In the item "`\textbf` / `\textit` read-back (#44), `%` in macros (#45), `\dots` (#34)", the `\textbf` / `\textit` read-back part was resolved in task 20261231-writer-roundtrip-gaps (issue #44).
 
+**Later note (2027-01-01)**: In the item "`\textbf` / `\textit` read-back (#44), `%` in macros (#45), `\dots` (#34)", the `\dots` part was resolved in task 20270101-amsmath-dots (issue #34).
+
 ## 6. Implementation freedom
 
 - How the runs are marked (the existing `LiteralAmpersand` attribute or a renamed one), as long as the mark never
