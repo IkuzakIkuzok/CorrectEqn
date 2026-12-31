@@ -1,0 +1,52 @@
+Core prototype (agents/display-trailing-text, prototype.diff.txt): core-roundtrip.ps1 on core-cases.txt, LatexInputReader.Read(text, true) then Convert, write back and convert again
+ERR [\begin{equation}x=1\end{equation}.] DisplayEnvironmentNotAlone at 33
+ERR [\begin{equation}x=1\end{equation} .] DisplayEnvironmentNotAlone at 34
+ERR [\begin{equation}x=1\end{equation},\quad] DisplayEnvironmentNotAlone at 33
+ERR [a\begin{equation}x=1\end{equation}] DisplayEnvironmentNotAlone at 1
+ERR [\begin{equation*}x=1\end{equation*}.] DisplayEnvironmentNotAlone at 35
+ERR [\begin{align}a\\b\end{align}.] DisplayEnvironmentNotAlone at 28
+ERR [\begin{align*}a\\b\end{align*}.] DisplayEnvironmentNotAlone at 30
+ERR [\begin{gather}a\end{gather}.] DisplayEnvironmentNotAlone at 27
+ERR [\begin{gather*}a\end{gather*}.] DisplayEnvironmentNotAlone at 29
+ERR [\begin{equation}a\end{equation}\begin{equation}b\end{equation}] DisplayEnvironmentNotAlone at 31
+ERR [\frac{\begin{equation}a\end{equation}}{2}] DisplayEnvironmentNotAlone at 6
+ERR [\frac{\begin{align*}a\end{align*}}{2}] DisplayEnvironmentNotAlone at 6
+ERR [{\begin{equation}a\end{equation}}] DisplayEnvironmentNotAlone at 1
+ERR [\textcolor{red}{\begin{equation}a\end{equation}}] DisplayEnvironmentNotAlone at 16
+ERR [\left(\begin{equation}a\end{equation}\right)] DisplayEnvironmentNotAlone at 6
+ERR [\begin{equation}\begin{align}a\end{align}\end{equation}] DisplayEnvironmentNotAlone at 16
+ERR [\begin{equation}a\end{equation}\label{x}] DisplayEnvironmentNotAlone at 31
+ERR [\begin{equation}a\end{equation}\,] DisplayEnvironmentNotAlone at 31
+ERR [\begin{equation}a\end{equation}\\] DisplayEnvironmentNotAlone at 31
+ERR [\begin{equation}a\tag{A}\end{equation}.] DisplayEnvironmentNotAlone at 38
+ERR [\color{red}x\begin{equation}a\end{equation}] DisplayEnvironmentNotAlone at 12
+ERR [\[\begin{equation}a\end{equation}.\]] DisplayEnvironmentNotAlone at 31
+OK [\begin{equation}x=1\end{equation}] -> [\begin{equation}   x=1 \end{equation}] same=True
+OK [\begin{equation}x=1.\end{equation}] -> [\begin{equation}   x=1. \end{equation}] same=True
+OK [\begin{equation}a\end{equation}%c] -> [\begin{equation}   a \end{equation}] same=True
+OK [  \begin{equation}a\end{equation}  ] -> [\begin{equation}   a \end{equation}] same=True
+OK [\color{red}\begin{align}a\tag{1}\\b\end{align}] -> [\begin{gather}   \color[HTML]{FF0000}a\tag{1}\\   \color[HTML]{FF0000}b \end{gather}] same=False
+OK [\color[HTML]{FF0000} \color{blue}\begin{equation}a\end{equation}] -> [\begin{equation}   \color[HTML]{0000FF}a \end{equation}] same=False
+OK [$$\begin{equation}a\end{equation}$$] -> [\begin{equation}   a \end{equation}] same=True
+OK [\[\begin{align}a\\b\end{align}\]] -> [\begin{gather}   a\\   b \end{gather}] same=True
+OK [\begin{aligned}a\\b\end{aligned}.] -> [\begin{aligned}   a\\   b \end{aligned}.] same=True
+OK [\begin{equation}\begin{aligned}a\\b\end{aligned}\end{equation}] -> [\begin{equation}   \begin{aligned}     a\\     b   \end{aligned} \end{equation}] same=True
+ERR [\begin{equation}a\foo\end{equation}.] UnsupportedCommand at 17
+ERR [\begin{equation}a\end{equation}\foo] DisplayEnvironmentNotAlone at 31
+ERR [\begin{equation}a\end{equation}x] DisplayEnvironmentNotAlone at 31
+
+core-macros.ps1 (bodies in Display mode)
+OK  [%c\n\begin{equation}a\end{equation}]
+ERR [\begin{equation}a\end{equation}%c\n.] DisplayEnvironmentNotAlone at 34
+ERR [\eq{a}.] DisplayEnvironmentNotAlone at 6
+ERR [x\eq{a}] DisplayEnvironmentNotAlone at 1
+OK  [\eq{a}]
+OK  [\red\begin{equation}a\end{equation}]
+OK  [\begin{equation}a\end{equation}\empty]
+approx OK 1
+approx ERR [x\begin{multline}a\end{multline}] DisplayEnvironmentNotAlone at 1
+approx ERR [\begin{multline}a\end{multline}x] DisplayEnvironmentNotAlone at 31
+approx ERR [\frac{\begin{multline}a\end{multline}}{2}] DisplayEnvironmentNotAlone at 6
+approx ERR [\frac{\begin{multline}a\end{multline}}{\begin{multline}b\end{multline}}] DisplayEnvironmentNotAlone at 6
+strict ERR [x\begin{multline}a\end{multline}] UnsupportedEnvironment at 1
+inline ERR [x\begin{equation}a\end{equation}] MisplacedToken at 1

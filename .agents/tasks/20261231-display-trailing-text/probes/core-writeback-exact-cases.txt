@@ -1,0 +1,8 @@
+\begin{aligned}a&=b\\c&=d\end{aligned}.
+\begin{aligned}a\\b\end{aligned}.
+x\begin{aligned}a&=b&c&=d\end{aligned}
+\begin{aligned}a&=b\end{aligned},\quad y
+\frac{\begin{aligned}a&=b\\c\end{aligned}}{2}
+\begin{align*}a&=b\\c&=d\end{align*}
+\begin{gather*}a\\b\end{gather*}
+\begin{equation}x=1.\end{equation}

@@ -1,0 +1,122 @@
+diff --git a/CorrectEqn.Core/LatexInput.cs b/CorrectEqn.Core/LatexInput.cs
+index ea8d2eb..937c056 100644
+--- a/CorrectEqn.Core/LatexInput.cs
++++ b/CorrectEqn.Core/LatexInput.cs
+@@ -20,6 +20,7 @@ public enum LatexErrorKind
+     DuplicateLabel, LabelTooLong,
+     NestingLimit,
+     EmptyEquation,
++    DisplayEnvironmentNotAlone,
+ }
+ 
+ public sealed class LatexConversionException : Exception
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
+index 0ef7837..63a1764 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
+@@ -18,6 +18,12 @@ internal sealed partial class LatexParser
+         if (!multline && !LatexSymbols.Environments.Contains(name)) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
+         if (this.mode == MathMode.Inline && (multline || LatexSymbols.DisplayEnvironments.Contains(name)))
+             throw Error(LatexErrorKind.MisplacedToken, position);
++        // PROTOTYPE #64: a display environment must be the whole equation.
++        var wholeEquation = multline || LatexSymbols.DisplayEnvironments.Contains(name);
++        if (wholeEquation && (this.topLevelStart < 0 || this.topLevelStart > position || !System.Text.RegularExpressions.Regex.IsMatch(
++                this.source.Substring(this.topLevelStart, position - this.topLevelStart),
++                @"^(?:\\color\s*(?:\[[^\]]*\])?\s*\{[^{}]*\}|\s|%[^\n]*(?:\n|$))*$")))
++            throw Error(LatexErrorKind.DisplayEnvironmentNotAlone, position);
+         if (multline) this.parserApproximations.Add((position, @"\begin{" + name + "}"));
+         string? baseJc = null;
+         if (name is "aligned" or "gathered" or "array")
+@@ -95,6 +101,14 @@ internal sealed partial class LatexParser
+         recorder?.End(this.index);
+         Take();
+         if (RawGroup(@"\end") != name) throw Error(LatexErrorKind.UnbalancedGroup);
++        if (wholeEquation)
++        {
++            var saved = this.index;
++            Skip();
++            var after = this.index;
++            this.index = saved;
++            if (after != this.source.Length) throw Error(LatexErrorKind.DisplayEnvironmentNotAlone, after);
++        }
+         if (matrix)
+         {
+             if (name == "cases") return [Cases(matrixRows)];
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index 1d5211a..679bba0 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -33,6 +33,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     private readonly List<(int Position, Approximation Entry, LatexErrorKind Error, string Detail)> styleApproximations = [];
+     private readonly List<(int Position, string Command)> parserApproximations = [];
+     private Row? numberingRow;
++    private int topLevelStart = -1; // PROTOTYPE #64
+     private readonly List<Row> labelRows = [];
+ 
+     // The token at peekedIndex, cached so that repeated Peek() calls at one position create no new strings.
+@@ -69,6 +70,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+         }
+         Skip();
+         if (this.index == this.source.Length) throw Error(LatexErrorKind.Empty);
++        this.topLevelStart = this.index;
+         var row = new Row();
+         this.numberingRow = this.mode == MathMode.Display ? row : null;
+         row.Content.AddRange(Sequence(() => this.index == this.source.Length, row));
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+index 73240a7..5131a33 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+@@ -300,9 +300,11 @@ public static partial class OmmlLatexWriter
+     private static string EquationArray(XElement node, Style style)
+     {
+         var options = VerticalPosition(node);
+-        var display = node.Parent?.Name == M + "oMath" && style.Display && options.Length == 0;
++        // PROTOTYPE #64: a display environment is written only for an array that is the whole equation.
++        var display = node.Parent?.Name == M + "oMath" && style.Display && options.Length == 0
++            && !node.Parent.Elements().Skip(1).Any();
+         var numbered = Property(node, "maxDist") == "1";
+-        if (numbered && (!display || node.Parent!.Elements().Skip(1).Any())) throw Unsupported(node);
++        if (numbered && !display) throw Unsupported(node);
+         var source = node.Elements(M + "e").ToArray();
+         var automatic = numbered && source.Any(row => row.Elements(M + "r").Elements(W + "fldChar").Any());
+         var singleTag = numbered && !automatic && source.Length == 1;
+diff --git a/CorrectEqn/Conversion/LatexErrorText.cs b/CorrectEqn/Conversion/LatexErrorText.cs
+index 97b148d..3674d85 100644
+--- a/CorrectEqn/Conversion/LatexErrorText.cs
++++ b/CorrectEqn/Conversion/LatexErrorText.cs
+@@ -72,6 +72,7 @@ internal static class LatexErrorText
+             LatexErrorKind.InvalidDelimiter => UiStrings.Current.InvalidDelimiter,
+             LatexErrorKind.DoubleScript => UiStrings.Current.DoubleScript,
+             LatexErrorKind.MisplacedToken => UiStrings.Current.MisplacedToken,
++            LatexErrorKind.DisplayEnvironmentNotAlone => UiStrings.Current.DisplayEnvironmentNotAlone,
+             LatexErrorKind.DisplayRequiresWholeParagraph => origin switch
+             {
+                 LatexOrigin.Clipboard => UiStrings.Current.PasteDisplayRequiresWholeParagraph,
+diff --git a/CorrectEqn/UI/UiStrings.cs b/CorrectEqn/UI/UiStrings.cs
+index b70b424..d3a1242 100644
+--- a/CorrectEqn/UI/UiStrings.cs
++++ b/CorrectEqn/UI/UiStrings.cs
+@@ -154,6 +154,7 @@ internal abstract class UiStrings
+     internal abstract string InvalidDelimiter { get; }
+     internal abstract string DoubleScript { get; }
+     internal abstract string MisplacedToken { get; }
++    internal abstract string DisplayEnvironmentNotAlone { get; }
+     internal abstract string RevisionsWithTrackingOff { get; }
+     internal abstract string RevisionsInOriginalView { get; }
+     internal abstract string RevisionsNotSupported { get; }
+@@ -342,6 +343,7 @@ internal abstract class UiStrings
+         internal override string InvalidDelimiter => "区切り記号として使えない文字です。";
+         internal override string DoubleScript => "上付き・下付きが二重になっています。{} で囲んでください。";
+         internal override string MisplacedToken => "この位置には書けない記号・コマンドです。";
++        internal override string DisplayEnvironmentNotAlone => "別行立ての環境（equation、align、gather、multline）は数式全体として書いてください。環境の前後にほかの数式は書けません。ピリオドやコンマは環境の中、\\end{…} の前に書きます。";
+         internal override string RevisionsWithTrackingOff => "変換する LaTeX に変更履歴があります。このまま変換すると、それらの変更を承諾したことになります。変更履歴の記録をオンにするか、先に変更を承諾または元に戻してください。";
+         internal override string RevisionsInOriginalView => "変更履歴の記録がオンで、「初版」の表示になっています。この表示では変換した数式が見えません。「シンプルな変更履歴/コメント」など変更後の内容が見える表示に切り替えてから変換してください。";
+         internal override string RevisionsNotSupported => "変換できない種類の変更履歴が LaTeX にあります。先に変更を承諾または元に戻してください。";
+@@ -520,6 +522,7 @@ internal abstract class UiStrings
+         internal override string InvalidDelimiter => "This character cannot be used as a delimiter.";
+         internal override string DoubleScript => "Double superscript or subscript. Enclose one of them in {}.";
+         internal override string MisplacedToken => "This symbol or command is not allowed here.";
++        internal override string DisplayEnvironmentNotAlone => "A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \\end{…}.";
+         internal override string RevisionsWithTrackingOff => "The LaTeX has tracked changes, and converting it now would accept them. Turn on Track Changes, or accept or reject the changes first.";
+         internal override string RevisionsInOriginalView => "Track Changes is on and the Original view is shown, where the converted equation would not be visible. Switch to a view that shows the changes (for example Simple Markup) and convert again.";
+         internal override string RevisionsNotSupported => "The LaTeX has a kind of tracked change that cannot be converted. Accept or reject it first.";

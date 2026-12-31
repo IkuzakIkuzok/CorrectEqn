@@ -1,0 +1,19 @@
+core-writeback-exact.ps1 on core-writeback-exact-cases.txt
+-- main 679e16b Core
+[\begin{aligned}a&=b\\c&=d\end{aligned}.] -> "\begin{align*}\n  a &= b\\\n  c &= d\n\end{align*}." same=True
+[\begin{aligned}a\\b\end{aligned}.] -> "\begin{gather*}\n  a\\\n  b\n\end{gather*}." same=True
+[x\begin{aligned}a&=b&c&=d\end{aligned}] -> "x\begin{align*}\n  a &= b & c &= d\n\end{align*}" same=True
+[\begin{aligned}a&=b\end{aligned},\quad y] -> "\begin{align*}\n  a &= b\n\end{align*},\quad y" same=True
+[\frac{\begin{aligned}a&=b\\c\end{aligned}}{2}] -> "\frac{\begin{aligned}\n  a &= b\\\n  c\n\end{aligned}}{2}" same=True
+[\begin{align*}a&=b\\c&=d\end{align*}] -> "\begin{align*}\n  a &= b\\\n  c &= d\n\end{align*}" same=True
+[\begin{gather*}a\\b\end{gather*}] -> "\begin{gather*}\n  a\\\n  b\n\end{gather*}" same=True
+[\begin{equation}x=1.\end{equation}] -> "\begin{equation}\n  x=1.\n\end{equation}" same=True
+-- prototype Core
+[\begin{aligned}a&=b\\c&=d\end{aligned}.] -> "\begin{aligned}\n  a &= b\\\n  c &= d\n\end{aligned}." same=True
+[\begin{aligned}a\\b\end{aligned}.] -> "\begin{aligned}\n  a\\\n  b\n\end{aligned}." same=True
+[x\begin{aligned}a&=b&c&=d\end{aligned}] -> "x\begin{aligned}a &= b & c &= d\end{aligned}" same=True
+[\begin{aligned}a&=b\end{aligned},\quad y] -> "\begin{aligned}a &= b\end{aligned},\quad y" same=True
+[\frac{\begin{aligned}a&=b\\c\end{aligned}}{2}] -> "\frac{\begin{aligned}\n  a &= b\\\n  c\n\end{aligned}}{2}" same=True
+[\begin{align*}a&=b\\c&=d\end{align*}] -> "\begin{align*}\n  a &= b\\\n  c &= d\n\end{align*}" same=True
+[\begin{gather*}a\\b\end{gather*}] -> "\begin{gather*}\n  a\\\n  b\n\end{gather*}" same=True
+[\begin{equation}x=1.\end{equation}] -> "\begin{equation}\n  x=1.\n\end{equation}" same=True

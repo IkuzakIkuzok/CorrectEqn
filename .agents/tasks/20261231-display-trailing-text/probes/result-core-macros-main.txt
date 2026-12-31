@@ -1,0 +1,15 @@
+core-macros.ps1 (bodies in Display mode) on main 679e16b Core
+OK  [%c\n\begin{equation}a\end{equation}]
+OK  [\begin{equation}a\end{equation}%c\n.]
+OK  [\eq{a}.]
+OK  [x\eq{a}]
+OK  [\eq{a}]
+OK  [\red\begin{equation}a\end{equation}]
+OK  [\begin{equation}a\end{equation}\empty]
+approx OK 1
+approx OK [x\begin{multline}a\end{multline}]
+approx OK [\begin{multline}a\end{multline}x]
+approx OK [\frac{\begin{multline}a\end{multline}}{2}]
+approx OK [\frac{\begin{multline}a\end{multline}}{\begin{multline}b\end{multline}}]
+strict ERR [x\begin{multline}a\end{multline}] UnsupportedEnvironment at 1
+inline ERR [x\begin{equation}a\end{equation}] MisplacedToken at 1

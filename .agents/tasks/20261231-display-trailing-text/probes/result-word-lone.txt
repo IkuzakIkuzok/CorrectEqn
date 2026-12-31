@@ -1,0 +1,16 @@
+word-readback.ps1 with main 679e16b Core on word-lone-cases.txt (arrays that are the whole equation), then core-writeback-word.ps1 with main's and the prototype's Core
+Word 16.0.20729
+[\begin{align*}a&=b\\c&=d\end{align*}] OMaths=1 type=0 saved word-1.xml
+[\begin{gather*}a\\b\end{gather*}] OMaths=1 type=0 saved word-2.xml
+[\begin{align}a&=b\\c&=d\end{align}] OMaths=1 type=0 saved word-3.xml
+[\begin{equation}x=1\end{equation}] OMaths=1 type=0 saved word-4.xml
+-- main writer
+[\begin{align*}a&=b\\c&=d\end{align*}] -> [\begin{align*}   a &= b\\   c &= d \end{align*}] converts again: p
+[\begin{gather*}a\\b\end{gather*}] -> [\begin{gather*}   a\\   b \end{gather*}] converts again: p
+[\begin{align}a&=b\\c&=d\end{align}] -> [\begin{align}   a &= b\\   c &= d \end{align}] converts again: p
+[\begin{equation}x=1\end{equation}] -> [\begin{equation}   x=1 \end{equation}] converts again: p
+-- prototype writer
+[\begin{align*}a&=b\\c&=d\end{align*}] -> [\begin{align*}   a &= b\\   c &= d \end{align*}] converts again: p
+[\begin{gather*}a\\b\end{gather*}] -> [\begin{gather*}   a\\   b \end{gather*}] converts again: p
+[\begin{align}a&=b\\c&=d\end{align}] -> [\begin{align}   a &= b\\   c &= d \end{align}] converts again: p
+[\begin{equation}x=1\end{equation}] -> [\begin{equation}   x=1 \end{equation}] converts again: p

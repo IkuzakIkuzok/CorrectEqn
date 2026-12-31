@@ -1,0 +1,15 @@
+core-reading.ps1 on core-reading-cases.txt
+-- main 679e16b Core
+[\begin{multline}a\end{multline}.] kind=Approximable error=UnsupportedEnvironment at 0
+[\begin{multline}a\\b\end{multline}] kind=Approximable error=UnsupportedEnvironment at 0
+[\begin{equation}a\end{equation}\hfill] kind=Approximable error=UnsupportedCommand at 31
+[\vspace{1pt}\begin{equation}a\end{equation}] kind=Approximable error=UnsupportedCommand at 0
+[\begin{equation}x=1\end{equation}.] kind=Equation
+[\begin{equation}x=1\end{equation}] kind=Equation
+-- prototype Core
+[\begin{multline}a\end{multline}.] kind=Error error=DisplayEnvironmentNotAlone at 31
+[\begin{multline}a\\b\end{multline}] kind=Approximable error=UnsupportedEnvironment at 0
+[\begin{equation}a\end{equation}\hfill] kind=Approximable error=DisplayEnvironmentNotAlone at 31
+[\vspace{1pt}\begin{equation}a\end{equation}] kind=Approximable error=UnsupportedCommand at 0
+[\begin{equation}x=1\end{equation}.] kind=Error error=DisplayEnvironmentNotAlone at 33
+[\begin{equation}x=1\end{equation}] kind=Equation

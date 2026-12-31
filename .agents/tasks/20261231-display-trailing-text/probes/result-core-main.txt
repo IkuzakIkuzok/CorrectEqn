@@ -1,0 +1,36 @@
+main 679e16b Core (current behaviour): core-roundtrip.ps1 on core-cases.txt
+OK [\begin{equation}x=1\end{equation}.] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\begin{equation}x=1\end{equation} .] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\begin{equation}x=1\end{equation},\quad] -> WRITE/RECONVERT FAIL w:fldChar
+OK [a\begin{equation}x=1\end{equation}] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\begin{equation*}x=1\end{equation*}.] -> [x=1.] same=True
+OK [\begin{align}a\\b\end{align}.] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\begin{align*}a\\b\end{align*}.] -> [\begin{gather*}   a\\   b \end{gather*}.] same=True
+OK [\begin{gather}a\end{gather}.] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\begin{gather*}a\end{gather*}.] -> [\begin{gather*}   a \end{gather*}.] same=True
+OK [\begin{equation}a\end{equation}\begin{equation}b\end{equation}] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\frac{\begin{equation}a\end{equation}}{2}] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\frac{\begin{align*}a\end{align*}}{2}] -> [\frac{\begin{aligned}a\end{aligned}}{2}] same=True
+OK [{\begin{equation}a\end{equation}}] -> [\begin{equation}   a \end{equation}] same=True
+OK [\textcolor{red}{\begin{equation}a\end{equation}}] -> [\begin{equation}   \color[HTML]{FF0000}a \end{equation}] same=False
+OK [\left(\begin{equation}a\end{equation}\right)] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\begin{equation}\begin{align}a\end{align}\end{equation}] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\begin{equation}a\end{equation}\label{x}] -> [\begin{equation}   a \end{equation}] same=True
+OK [\begin{equation}a\end{equation}\,] -> WRITE/RECONVERT FAIL w:fldChar
+ERR [\begin{equation}a\end{equation}\\] MisplacedToken at 31
+OK [\begin{equation}a\tag{A}\end{equation}.] -> WRITE/RECONVERT FAIL m:eqArr
+OK [\color{red}x\begin{equation}a\end{equation}] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\[\begin{equation}a\end{equation}.\]] -> WRITE/RECONVERT FAIL w:fldChar
+OK [\begin{equation}x=1\end{equation}] -> [\begin{equation}   x=1 \end{equation}] same=True
+OK [\begin{equation}x=1.\end{equation}] -> [\begin{equation}   x=1. \end{equation}] same=True
+OK [\begin{equation}a\end{equation}%c] -> [\begin{equation}   a \end{equation}] same=True
+OK [  \begin{equation}a\end{equation}  ] -> [\begin{equation}   a \end{equation}] same=True
+OK [\color{red}\begin{align}a\tag{1}\\b\end{align}] -> [\begin{gather}   \color[HTML]{FF0000}a\tag{1}\\   \color[HTML]{FF0000}b \end{gather}] same=False
+OK [\color[HTML]{FF0000} \color{blue}\begin{equation}a\end{equation}] -> [\begin{equation}   \color[HTML]{0000FF}a \end{equation}] same=False
+OK [$$\begin{equation}a\end{equation}$$] -> [\begin{equation}   a \end{equation}] same=True
+OK [\[\begin{align}a\\b\end{align}\]] -> [\begin{gather}   a\\   b \end{gather}] same=True
+OK [\begin{aligned}a\\b\end{aligned}.] -> [\begin{gather*}   a\\   b \end{gather*}.] same=True
+OK [\begin{equation}\begin{aligned}a\\b\end{aligned}\end{equation}] -> [\begin{equation}   \begin{aligned}     a\\     b   \end{aligned} \end{equation}] same=True
+ERR [\begin{equation}a\foo\end{equation}.] UnsupportedCommand at 17
+ERR [\begin{equation}a\end{equation}\foo] UnsupportedCommand at 31
+OK [\begin{equation}a\end{equation}x] -> WRITE/RECONVERT FAIL w:fldChar

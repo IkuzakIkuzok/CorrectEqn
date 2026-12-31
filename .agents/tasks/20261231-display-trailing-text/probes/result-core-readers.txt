@@ -1,0 +1,37 @@
+core-readers.ps1
+== main 679e16b Core
+-- strict conversion (LatexInputReader.Read(text, true), Convert)
+ERR [\begin{equation}\textstyle\sum_i a\end{equation}.] UnsupportedCommand at 16
+ERR [\textstyle\sum_i a\begin{equation}b\end{equation}] UnsupportedCommand at 0
+ERR [\begin{equation}a\end{equation}\hfill] UnsupportedCommand at 31
+ERR [\begin{equation}\textstyle\sum_i a\end{equation}\hfill] UnsupportedCommand at 48
+-- EquationSource.Read(text, () => true, Empty): kind, error, suggestions, correction
+[\begin{equation}\alhpa\end{equation}.] kind=Error error=UnsupportedCommand at 16 suggestions=[\alpha] correction=\alhpa -> \alpha
+[\begin{equaton}x\end{equaton}.] kind=Error error=UnsupportedEnvironment at 0 suggestions=[equation] correction=equaton -> equation
+[\begin{equation}a\end{equation}\alhpa] kind=Error error=UnsupportedCommand at 31 suggestions=[\alpha] correction=\alhpa -> \alpha
+[\begin{equation}\alhpa\end{equation}] kind=Error error=UnsupportedCommand at 16 suggestions=[\alpha] correction=\alhpa -> \alpha
+-- LatexFind.Find(text, find, Structure, matchCase, whole paragraphs, Empty)
+[\begin{equation}x=1\end{equation}.] find [x] failure=None at 0 matches=1
+[\begin{equation}x=1\end{equation}] find [\begin{equation}x=1\end{equation}.] failure=None at 0 matches=0
+[\begin{equation}x=1\end{equation}] find [x] failure=None at 0 matches=1
+-- writer on a numbered array with a sibling run <m:r><m:t>.</m:t></m:r>
+[\begin{equation}x=1\end{equation}]+. -> OmmlNotWritableException Construct=w:fldChar
+[\begin{equation}a\tag{A}\end{equation}]+. -> OmmlNotWritableException Construct=m:eqArr
+== prototype Core
+-- strict conversion (LatexInputReader.Read(text, true), Convert)
+ERR [\begin{equation}\textstyle\sum_i a\end{equation}.] DisplayEnvironmentNotAlone at 48
+ERR [\textstyle\sum_i a\begin{equation}b\end{equation}] DisplayEnvironmentNotAlone at 18
+ERR [\begin{equation}a\end{equation}\hfill] DisplayEnvironmentNotAlone at 31
+ERR [\begin{equation}\textstyle\sum_i a\end{equation}\hfill] DisplayEnvironmentNotAlone at 48
+-- EquationSource.Read(text, () => true, Empty): kind, error, suggestions, correction
+[\begin{equation}\alhpa\end{equation}.] kind=Error error=UnsupportedCommand at 16 suggestions=[\alpha] correction=null
+[\begin{equaton}x\end{equaton}.] kind=Error error=UnsupportedEnvironment at 0 suggestions=[equation] correction=null
+[\begin{equation}a\end{equation}\alhpa] kind=Error error=DisplayEnvironmentNotAlone at 31 suggestions=[] correction=null
+[\begin{equation}\alhpa\end{equation}] kind=Error error=UnsupportedCommand at 16 suggestions=[\alpha] correction=\alhpa -> \alpha
+-- LatexFind.Find(text, find, Structure, matchCase, whole paragraphs, Empty)
+[\begin{equation}x=1\end{equation}.] find [x] failure=TextUnreadable at 33 error=DisplayEnvironmentNotAlone matches=0
+[\begin{equation}x=1\end{equation}] find [\begin{equation}x=1\end{equation}.] failure=FindUnreadable at 33 error=DisplayEnvironmentNotAlone matches=0
+[\begin{equation}x=1\end{equation}] find [x] failure=None at 0 matches=1
+-- writer on a numbered array with a sibling run <m:r><m:t>.</m:t></m:r>
+[\begin{equation}x=1\end{equation}]+. -> OmmlNotWritableException Construct=w:fldChar
+[\begin{equation}a\tag{A}\end{equation}]+. -> OmmlNotWritableException Construct=m:eqArr
