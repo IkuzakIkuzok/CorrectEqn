@@ -7,6 +7,7 @@ using CorrectEqn.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Xml.Linq;
 using Word = Microsoft.Office.Interop.Word;
 
@@ -54,7 +55,22 @@ internal sealed class InsertionState
             || this.storyType == Word.WdStoryType.wdEndnotesStory) && this.hasNextParagraphInNote == false;
     }
 
-    internal void Insert(Word.Application application, Word.Range range, string package, bool display)
+    private static void HandleWordRefusals(Action insert)
+    {
+        try
+        {
+            insert();
+        }
+        catch (COMException exception) when (unchecked((uint)exception.ErrorCode) is 0x800A1801 or 0x800A17EC or 0x800A11FD)
+        {
+            throw new InsertionRefusedException(UiStrings.Current.InsertionRefused, exception);
+        }
+    }
+
+    internal void Insert(Word.Application application, Word.Range range, string package, bool display) =>
+        HandleWordRefusals(() => InsertCore(application, range, package, display));
+
+    private void InsertCore(Word.Application application, Word.Range range, string package, bool display)
     {
         var lastParagraph = LastFinalParagraph(range);
         var needsTemporaryParagraph = NeedsTemporaryParagraph(lastParagraph);
@@ -252,7 +268,10 @@ internal sealed class InsertionState
         return this.start;
     }
 
-    internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
+    internal void InsertReference(Word.Application application, Word.Range range, string name, EquationReferenceStyle style) =>
+        HandleWordRefusals(() => InsertReferenceCore(application, range, name, style));
+
+    private void InsertReferenceCore(Word.Application application, Word.Range range, string name, EquationReferenceStyle style)
     {
         DebugLog.Write(() => $"InsertReference: bookmark {name}, style {style}");
         var parenthesized = style == EquationReferenceStyle.Parenthesized;
@@ -270,7 +289,10 @@ internal sealed class InsertionState
         DebugLog.Write(() => $"InsertReference: caret {application.Selection.Start}-{application.Selection.End}");
     }
 
-    internal void InsertLogo(Word.Application application, Word.Range range, TexLogo logo)
+    internal void InsertLogo(Word.Application application, Word.Range range, TexLogo logo) =>
+        HandleWordRefusals(() => InsertLogoCore(application, range, logo));
+
+    private void InsertLogoCore(Word.Application application, Word.Range range, TexLogo logo)
     {
         // Only the characters are needed until Word has applied the replacement's inherited font.
         var first = InsertText(application, range, string.Concat(logo.Letters(2).Select(letter => letter.Character)));

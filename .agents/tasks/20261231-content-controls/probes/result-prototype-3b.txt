@@ -1,0 +1,144 @@
+Word 16.0.20729
+== T1
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   revisions=2
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   original control present=1 revisions=0
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   revisions=2
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 revisions=1
+     left revision type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+== T7
+   -- accept
+   messages: result=True
+   text=[¶??#(1)¶¶¶??#(1)¶¶¶] maths=2 [0-36 type=0 parentCC=none] [37-73 type=0 parentCC=none] paras=3
+   controls=1 rich lockC=False lockCC=False [1-72] '¶??#(1)¶¶¶??#(1)¶'
+   changed=True
+   revisions=2
+   text=[¶??#(1)¶¶¶??#(1)¶¶¶] maths=2 [0-36 type=0 parentCC=none] [37-73 type=0 parentCC=none] paras=3
+   controls=1 rich lockC=False lockCC=False [1-72] '¶??#(1)¶¶¶??#(1)¶'
+   after accept all:
+   text=[¶??#(1)¶¶¶¶] maths=2 [0-36 type=0 parentCC=none] [37-38 type=0 parentCC=none] paras=3
+   controls=1 rich lockC=False lockCC=False [1-37] '¶??#(1)¶¶'
+   original control present=1 revisions=0
+   rows=1
+   -- reject
+   messages: result=True
+   text=[¶??#(1)¶¶¶??#(1)¶¶¶] maths=2 [0-36 type=0 parentCC=none] [37-73 type=0 parentCC=none] paras=3
+   controls=1 rich lockC=False lockCC=False [1-72] '¶??#(1)¶¶¶??#(1)¶'
+   changed=True
+   revisions=2
+   text=[¶??#(1)¶¶¶??#(1)¶¶¶] maths=2 [0-36 type=0 parentCC=none] [37-73 type=0 parentCC=none] paras=3
+   controls=1 rich lockC=False lockCC=False [1-72] '¶??#(1)¶¶¶??#(1)¶'
+   after reject all:
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   original control present=1 revisions=0
+   rows=1
+== T8
+   -- accept (Word types Z over the contents)
+   revisions=2
+   text=[see $x+1$Z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '$x+1$Z'
+   after accept all:
+   text=[see Z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-6] 'Z'
+   original control present=1 revisions=0
+   -- reject (Word types Z over the contents)
+   revisions=2
+   text=[see $x+1$Z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '$x+1$Z'
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   original control present=1 revisions=0
+== T9
+   -- accept (contents selected)
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   revisions=2
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   original control present=1 revisions=0
+   -- reject (contents selected)
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   revisions=2
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 revisions=1
+     left revision type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+== T10
+   -- accept (Word types Z over the control with its marks)
+   revisions=2
+   text=[see $x+1$Z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '$x+1$Z'
+   after accept all:
+   text=[see Z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-6] 'Z'
+   original control present=1 revisions=0
+   -- reject (Word types Z over the control with its marks)
+   revisions=2
+   text=[see $x+1$Z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '$x+1$Z'
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   original control present=1 revisions=0
+done
+Word 16.0.20729
+== T11
+   -- accept (no control)
+   messages: result=True
+   text=[¶??#(1)¶¶¶??#(1)¶¶¶] maths=2 [0-35 type=0 parentCC=none] [36-71 type=0 parentCC=none] paras=3
+   controls=0 
+   changed=True
+   revisions=2
+   text=[¶??#(1)¶¶¶??#(1)¶¶¶] maths=2 [0-35 type=0 parentCC=none] [36-71 type=0 parentCC=none] paras=3
+   controls=0 
+   after accept all:
+   text=[¶??#(1)¶¶¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=0 
+   original control present=0 revisions=0
+   rows=1
+   -- reject (no control)
+   messages: result=True
+   text=[¶??#(1)¶¶¶??#(1)¶¶¶] maths=2 [0-35 type=0 parentCC=none] [36-71 type=0 parentCC=none] paras=3
+   controls=0 
+   changed=True
+   revisions=2
+   text=[¶??#(1)¶¶¶??#(1)¶¶¶] maths=2 [0-35 type=0 parentCC=none] [36-71 type=0 parentCC=none] paras=3
+   controls=0 
+   after reject all:
+   text=[¶??#(1)¶¶¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=0 
+   original control present=0 revisions=0
+   rows=1
+done

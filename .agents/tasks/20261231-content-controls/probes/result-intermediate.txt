@@ -1,0 +1,128 @@
+# Intermediate prototypes (not kept). 1) Covered control narrowed to its contents for every insertion (B cases of the
+# first run); 2) display: package wrapped in the control's w:sdt (X6, X7 first lines); 3) display: control re-added around the
+# equation's paragraph with Title, Tag, Appearance, Color, Temporary copied (X7-X9, X14, X15).
+## 1) narrowing
+== B0
+   messages: (none)
+   text=[??+1¶¶] maths=1 [0-4 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B1
+   selection=0-6 parentCC=none rangeCC=1
+   messages: (none)
+   text=[??+1¶¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   controls=1 rich lockC=False lockCC=False [1-5] '??+1'
+   changed=True
+== B2
+   selection=0-6 parentCC=none rangeCC=1
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control or in a part of the document whose editing is restricted.
+   text=[x+1¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [1-4] 'x+1'
+   changed=False
+== B3
+   selection=4-11 parentCC=none rangeCC=1
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+== B7
+   selection=0-5 parentCC=none rangeCC=1
+   messages: (none)
+   text=[??+1¶¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   controls=1 rich lockC=False lockCC=False [1-5] '??+1'
+   changed=True
+== B8
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   equation range 0-37
+   messages: result=True
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   changed=True
+== B9
+   controls=1 rich lockC=True lockCC=False [1-36] '¶??#(1)¶'
+   messages: result=False || CorrectEqn: Word does not allow inserting here: the place is in a content control or in a part of the document whose editing is restricted.
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=True lockCC=False [1-36] '¶??#(1)¶'
+   changed=False
+== B10
+   selection=4-9 parentCC=none rangeCC=1
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   changed=True
+== B11
+   messages: CorrectEqn: This symbol or command is not allowed here. / see ?here?$x+1$
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   changed=False
+== B12
+   messages: (none)
+   text=[??+1??¶¶] maths=1 [0-6 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B13
+   messages: (none)
+   text=[??+1¶next¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   controls=1 rich lockC=False lockCC=False [1-5] '??+1'
+   changed=True
+== B14
+   messages: (none)
+   text=[??+1¶next¶] maths=1 [0-4 type=0 parentCC=none] paras=2
+   controls=0 
+   changed=True
+== B15
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control or in a part of the document whose editing is restricted.
+   text=[see x+1 here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-8] 'x+1'
+   changed=False
+== B16
+   messages: (none)
+   text=[see TEX here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'TEX'
+   changed=True
+== B17
+   messages: (none)
+   text=[¶??#(1)¶¶see 1 here¶] maths=1 [0-35 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [41-74] '1'
+   changed=True
+done
+## 2) package wrapped in the control's w:sdt (sdtPr copied, showingPlcHdr removed)
+== X7
+   text=[??+1¶¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   controls=1 rich lockC=False lockCC=False [1-5] '??+1'
+   id same=True tag=tag1 title=title1
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p ...><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:p></w:sdtContent></w:sdt><w:p ... /></w:body>
+== B8
+   text=[¶??#(1)¶¶¶] maths=1 [1-36 type=1 parentCC=rich] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+(B1, B7, B13, X8, X9: the same, type=1 inside the control)
+## 3) control re-added around the display equation's paragraph
+== B1
+   messages: (none)
+   text=[??+1¶¶] maths=1 [0-6 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-5] '??+1'
+== X7
+   id same=False tag=tag1 title=title1
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p ...><m:oMathPara><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></m:oMathPara></w:p></w:sdtContent></w:sdt><w:p ... /></w:body>
+== X9
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   rows=1
+== X14
+   text=[??+1¶next¶] maths=1 [0-6 type=0 parentCC=none] paras=2
+   after undo:
+   text=[x+1¶next¶] maths=0  paras=2
+   controls=1 rich lockC=False lockCC=False [1-4] 'x+1'
+   id same=True tag=tag1
+   after redo:
+   text=[??+1¶next¶] maths=1 [0-6 type=0 parentCC=none] paras=2
+== X15
+   text=[??+1¶next¶] maths=1 [0-6 type=0 parentCC=none] paras=2
+   reopened:
+   text=[??+1¶next¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p ...><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:p></w:sdtContent></w:sdt><w:p ...><w:r><w:t>next</w:t></w:r></w:p></w:body>
+   typed +y at 4:
+   text=[??++??1¶next¶] maths=1 [1-8 type=1 parentCC=rich] paras=2
+   backspace:
+   text=[??++1¶next¶] maths=1 [1-6 type=1 parentCC=rich] paras=2
+   caret moves: 1,1,3,4,5,6,6,7

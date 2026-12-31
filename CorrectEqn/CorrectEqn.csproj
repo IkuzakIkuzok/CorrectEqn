@@ -248,6 +248,7 @@
     <Compile Include="Conversion\LatexSelectionConverter.cs" />
     <Compile Include="Conversion\TrackedText.cs" />
     <Compile Include="Conversion\ConversionTarget.cs" />
+    <Compile Include="Conversion\InsertionRefusedException.cs" />
     <Compile Include="Conversion\InsertionState.cs" />
     <Compile Include="Numbering\EquationFields.cs" />
     <Compile Include="Conversion\LatexErrorText.cs" />

@@ -1,0 +1,71 @@
+Word 16.0.20729
+== Q1
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   revisions=2
+   after one undo:
+   track=True
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+== Q2
+   messages: CorrectEqn: A range that covers a whole content control cannot be converted while Track Changes is on. Turn Track Changes off and try again.
+   text=[see x+1 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'x+1'
+   changed=False
+   revisions=0
+== Q3
+   messages: result=False || CorrectEqn: A range that covers a whole content control cannot be converted while Track Changes is on. Turn Track Changes off and try again.
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   changed=False
+   revisions=0
+== Q4
+   messages: CorrectEqn: A display equation cannot be placed in a content control that holds only its paragraph: Word reads it as an inline equation when the document is opened again. Remove the content control, or write the LaTeX as an inline equation.
+   text=[x+1¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-4] 'x+1'
+   changed=False
+   revisions=0
+== Q5
+   messages: (none)
+   text=[see TEX\TeX here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-12] 'TEX\TeX'
+   changed=True
+   revisions=5
+== Q6
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control that does not accept it, or editing of the document is restricted.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-10] '$x+1$'
+   changed=False
+   revisions=0
+== Q7
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+   revisions=2
+== B3
+   selection=4-11 parentCC=none rangeCC=1
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   changed=True
+== B10
+   selection=4-9 parentCC=none rangeCC=1
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   changed=True
+== B8
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   equation range 0-37
+   messages: result=True
+   text=[¶??#(1)¶¶¶] maths=1 [0-37 type=0 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-36] '¶??#(1)¶'
+   changed=True
+== R1
+   messages: (none)
+   text=[see TEX here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-8] 'TEX'
+   changed=True
+done

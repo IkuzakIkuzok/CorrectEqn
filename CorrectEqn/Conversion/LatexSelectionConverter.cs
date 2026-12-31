@@ -123,10 +123,15 @@ internal static class LatexSelectionConverter
         {
             ReportConversionError(exception, context, origin);
         }
+        catch (InsertionRefusedException exception)
+        {
+            DebugLog.Exception(exception);
+            ReportInsertionFailure(application, insertion, exception.Message);
+        }
         catch (Exception exception)
         {
             DebugLog.Exception(exception);
-            ReportInsertionFailure(application, insertion, exception);
+            ReportInsertionFailure(application, insertion, Messages.Unexpected(exception));
         }
         finally
         {
@@ -164,6 +169,7 @@ internal static class LatexSelectionConverter
         if (reading.Kind == EquationReadingKind.Reference && !TryResolveReference(range, reading.Reference, out name)) return false;
         if (RemovesReferencedLabel(range.Document, oldLabels, Array.Empty<string>())) return false;
 
+        NarrowToCoveredControl(range, display: false);
         insertion = new InsertionState(range);
         if (reading.Kind == EquationReadingKind.Reference)
             insertion.InsertReference(application, range, name, reading.Reference.Style);
@@ -278,8 +284,37 @@ internal static class LatexSelectionConverter
         out InsertionState insertion)
     {
         var package = FlatOpcPackage.Create(paragraph, range.Paragraphs[1].Range.WordOpenXML);
+        var display = IsDisplay(paragraph);
+        NarrowToCoveredControl(range, display);
         insertion = new InsertionState(range);
-        insertion.Insert(application, range, package, IsDisplay(paragraph));
+        insertion.Insert(application, range, package, display);
+    }
+
+    // Preserve the outermost control when the range covers both marks and at most a final paragraph mark.
+    private static void NarrowToCoveredControl(Word.Range range, bool display)
+    {
+        foreach (Word.ContentControl control in range.ContentControls)
+        {
+            var contents = control.Range;
+            if (contents.Start - 1 != range.Start || contents.End + 1 > range.End) continue;
+            var after = range.Duplicate;
+            after.SetRange(contents.End + 1, range.End);
+            if (after.Text is not (null or "" or "\r")) continue;
+
+            // Word reopens a new display equation alone in this control as an inline equation.
+            if (display)
+            {
+                var equations = contents.OMaths;
+                if (equations.Count == 0 || equations[1].Type != Word.WdOMathType.wdOMathDisplay)
+                    throw new InsertionRefusedException(UiStrings.Current.DisplayInContentControl);
+            }
+            // Reject All cannot reliably restore a tracked replacement of the whole control.
+            if (range.Document.TrackRevisions)
+                throw new InsertionRefusedException(UiStrings.Current.CoveredControlTracked);
+
+            range.SetRange(contents.Start, contents.End);
+            return;
+        }
     }
 
     private static bool RemovesReferencedLabel(Word.Document document, string[] oldLabels, IReadOnlyList<string> labels)
@@ -405,9 +440,8 @@ internal static class LatexSelectionConverter
         return paragraph.Element(m + "oMathPara") is not null;
     }
 
-    private static void ReportInsertionFailure(Word.Application application, InsertionState insertion, Exception exception)
+    private static void ReportInsertionFailure(Word.Application application, InsertionState insertion, string message)
     {
-        var message = Messages.Unexpected(exception);
         try
         {
             insertion?.Rollback(application);

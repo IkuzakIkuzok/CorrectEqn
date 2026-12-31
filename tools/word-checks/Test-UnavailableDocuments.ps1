@@ -18,7 +18,7 @@ $source = 'see $x$ here'
 $italicX = [char]::ConvertFromUtf32(0x1D465)
 $unavailable = 'Conversion is not available while a comment is being written, in Read Mode, or in a document whose editing is restricted to filling in forms.'
 $original = 'Track Changes is on and the Original view is shown, where the converted equation would not be visible. Switch to a view that shows the changes (for example Simple Markup) and convert again.'
-$unexpected = 'CorrectEqn: An unexpected error occurred during conversion. / '
+$insertionRefused = 'Word does not allow inserting here: the place is in a content control that does not accept it, or editing of the document is restricted.'
 $cases = [ordered]@{
     Plain              = {}
     FormsProtected     = { $doc.Protect(2) }
@@ -26,6 +26,7 @@ $cases = [ordered]@{
     TrackingOn         = { $doc.TrackRevisions = $true }
     TrackingOnOriginal = { $doc.TrackRevisions = $true; $view.RevisionsFilter.View = 1 }
     CommentsProtected  = { $doc.Protect(1) }
+    ReadOnlyProtected  = { $doc.Protect(3) }
 }
 if (-not $Case) { $Case = @($cases.Keys) }
 
@@ -70,20 +71,12 @@ try {
             else {
                 if ($after -cne $before) { $failures += 'text changed' }
                 if ($messages.Count -ne 1) { $failures += "messages $($messages.Count), expected 1" }
-                if ($name -eq 'CommentsProtected') {
-                    foreach ($message in $messages) {
-                        if (-not $message.StartsWith($unexpected) -or -not $message.Substring($unexpected.Length).Trim()) {
-                            $failures += 'expected an unexpected error followed by the Word message'
-                        }
-                        if ($message.Contains($unavailable)) { $failures += 'unexpected ConversionUnavailable message' }
-                    }
-                }
-                else {
-                    $expected = if ($name -eq 'TrackingOnOriginal') { $original } else { $unavailable }
-                    if ($messages.Count -eq 1 -and $messages[0] -cne "CorrectEqn: $expected") { $failures += "expected CorrectEqn: $expected" }
-                    if ($maths -ne 0) { $failures += "equations $maths, expected 0" }
-                    if ($name -in 'FormsProtected', 'ReadMode' -and $revisions -ne 0) { $failures += "revisions $revisions, expected 0" }
-                }
+                $expected = if ($name -in 'CommentsProtected', 'ReadOnlyProtected') { $insertionRefused }
+                    elseif ($name -eq 'TrackingOnOriginal') { $original }
+                    else { $unavailable }
+                if ($messages.Count -eq 1 -and $messages[0] -cne "CorrectEqn: $expected") { $failures += "expected CorrectEqn: $expected" }
+                if ($maths -ne 0) { $failures += "equations $maths, expected 0" }
+                if ($name -in 'FormsProtected', 'ReadMode' -and $revisions -ne 0) { $failures += "revisions $revisions, expected 0" }
             }
         }
         catch { $failures += "THROWN: $($_.Exception.Message)" }
