@@ -179,6 +179,8 @@ Examples (prototype `probes/prototype.diff.txt`; `probes/compare.ps1` on `probes
 
 **Later note (2026-12-29)**: The first item of this list ("The editor's own scanners, which read `%` in a text argument as a comment: …") was resolved: the editor's scanners, structure find (its match test, replacement braces and item extents) and command correction now decide comments by the rule macro expansion uses, so structure find finds a pattern that holds such a `%` (`\text{%}` in `\text{%}x`: (0,8)), in task 20261229-editor-text-comment (issue #53).
 
+**Later note (2026-12-31)**: The item "Issue #44 (`\textbf` / `\textit` read back as `\text`)." was resolved in task 20261231-writer-roundtrip-gaps (issue #44).
+
 ## 6. Implementation freedom
 
 - Splitting and naming of private / internal types and methods, and the shape of the shared `LatexLexer` methods,

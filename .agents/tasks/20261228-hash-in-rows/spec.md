@@ -149,6 +149,8 @@ Read-back (prototype; every case converts back to the same OMML; LF is U+000A):
 (The split `\mathrm{…}` and `\color[HTML]` spellings are the writer's existing spelling around a box, as for `\&`.
 `\textbf{\#}` reads back as `\text{\#}`, losing the bold, as every `\textbf` does today: issue #44, a non-goal.)
 
+**Later note (2026-12-31)**: Bold and italic text reads back as `\textbf` / `\textit`, so `\textbf{\#}` reads back as `\textbf{\#}`, in task 20261231-writer-roundtrip-gaps (issue #44).
+
 Word stores the box unchanged and merges the runs after it (`probes/result-hash-storage.txt`): `x\#y\tag{1}` reopens as
 `r(x) box(e(r(#))) r(y#() r(1 nor) r())` and `\begin{aligned}a\#b&=c\end{aligned}` as `r(a) box(e(r(#))) r(b&=c)`;
 both read back as their source.
@@ -250,6 +252,8 @@ unreadable, as for `&`; Backspace and Delete select the whole box before deletin
   relation-correction boxes.
 
 **Later note (2026-12-29)**: In the item "`\textbf` / `\textit` read-back (#44), `%` in macros (#45), `\dots` (#34)", the `%` in macros part was resolved in task 20261228-macro-text-comment (issue #45).
+
+**Later note (2026-12-31)**: In the item "`\textbf` / `\textit` read-back (#44), `%` in macros (#45), `\dots` (#34)", the `\textbf` / `\textit` read-back part was resolved in task 20261231-writer-roundtrip-gaps (issue #44).
 
 ## 6. Implementation freedom
 

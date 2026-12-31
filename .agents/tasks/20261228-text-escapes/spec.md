@@ -32,6 +32,8 @@ documents stay readable.
 - R5: The LaTeX reference (English and Japanese) describes the escapes and how to repair equations converted by earlier
   versions.
 
+**Later note (2026-12-31)**: The exception in R4 (a run from `\textbf` / `\textit` reading back as `\text`) no longer holds: such runs read back as `\textbf` / `\textit` from task 20261231-writer-roundtrip-gaps (issue #44).
+
 ## 3. Design
 
 ### 3.1 Public API
@@ -134,6 +136,8 @@ A box holding such a run (`m:box`/`m:e`/run) is written as the run inside it, `\
 relation correction (task 20261228-align-ampersand) and needs no change.
 
 `\textbf` / `\textit` still read back as `\text` (issue #44, a non-goal).
+
+**Later note (2026-12-31)**: `\textbf` / `\textit` read back as `\textbf` / `\textit` from task 20261231-writer-roundtrip-gaps (issue #44).
 
 Read-back of converted inputs (prototype: the Display rows other than `matrix` from `probes/result-dump-b.txt`; the
 Inline rows and the `matrix` row from `probes/dump.ps1` on the prototype, with `-Mode Inline` and `-Mode Display`; each
@@ -262,6 +266,8 @@ rows (drawn), storage after insertion, saving and reopening, and editing next to
 - Refactoring `Text`, the boxing pass or the writer beyond what 3.2 needs.
 
 **Later note (2026-12-29)**: The item "Macro expansion taking a `%` in a text argument as a comment (issue #45)" was resolved, and the reference no longer tells users to write `\%` there, in task 20261228-macro-text-comment (issue #45).
+
+**Later note (2026-12-31)**: The item "`\textbf` / `\textit` reading back as `\text` (issue #44)." was resolved in task 20261231-writer-roundtrip-gaps (issue #44).
 
 ## 6. Implementation freedom
 
