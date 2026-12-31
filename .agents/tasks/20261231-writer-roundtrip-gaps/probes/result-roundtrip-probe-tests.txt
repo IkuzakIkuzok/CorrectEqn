@@ -1,0 +1,1 @@
+TmpSpecProbeTests (roundtrip-probe-tests.cs.txt) with prototype-test-helper.diff.txt applied: 65 passed, 0 failed (dotnet test -c Release, 2026-12-31).

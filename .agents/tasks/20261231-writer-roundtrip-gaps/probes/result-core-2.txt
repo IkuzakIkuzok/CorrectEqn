@@ -1,0 +1,33 @@
+# core-write.ps1 on core-cases-2.txt with main 1240a03 and the prototype (line breaks in the written text shown as spaces).
+## main
+OK [$$\boldsymbol{\lim_{\text{a b}}}$$] -> [\boldsymbol{\lim_{\text{a b}}}]
+OK [$$\begin{aligned}\textbf{\#}&=c\\d&=e\end{aligned}$$] -> [\begin{align*}   \text{\#} &= c\\   d &= e \end{align*}]
+OK [$$x\tag{$\textbf{b}$}$$] -> [x\tag{b}]
+OK [$\textit{a\&b}$] -> [\text{a\&b}]
+OK [$\textbf{a}\textbf{b}$] -> [\text{ab}]
+OK [$\mathbf{\text{ab}\textit{cd}}$] -> [\text{abcd}]
+OK [$$\begin{array}{lc}a&\xrightarrow{x}^{y} b\end{array}$$] -> [\enspace\begin{array}{@{}lc@{}}a & {\xrightarrow{x}}^{y}\;b\end{array}\enspace]
+OK [$\textcolor{blue}{\xrightarrow{(}}^{\cong}$] -> [{\color[HTML]{0000FF}\xrightarrow{\color[HTML]{0000FF}(}}^{\cong}]
+WRITE FAIL [$\mathbf{A\xrightarrow{f}^{x}=B}$] m:box
+WRITE FAIL [$\mathit{\sin \mathrm{\liminf}}$] m:sty
+OK [$\mathsf{\xleftarrow{\lim_{x}}}$] -> [\mathsf{\xleftarrow{\lim_{\mathsf{x}}}}]
+OK [$\mathrm{\text{ab}\textit{cd}}_{+}$] -> [\text{abcd}_{+}]
+OK [$a\quad\mathbb{\xrightarrow{x}_{x}}$] -> [a\quad{\xrightarrow{\mathbb{x}}}_{\mathbb{x}}]
+WRITE FAIL [$\mathcal{\lim_{n+1} a}$] m:scr
+OK [$A \mathbf{\xrightarrow{f}}^{x} = B$] -> [A\mathbf{\xrightarrow{\mathbf{f}}}^{x}=B]
+## proto
+OK [$$\boldsymbol{\lim_{\text{a b}}}$$] -> [\boldsymbol{\lim_{\text{a b}}}]
+OK [$$\begin{aligned}\textbf{\#}&=c\\d&=e\end{aligned}$$] -> [\begin{align*}   \textbf{\#} &= c\\   d &= e \end{align*}]
+OK [$$x\tag{$\textbf{b}$}$$] -> [x\tag{$\textbf{b}$}]
+OK [$\textit{a\&b}$] -> [\textit{a\&b}]
+OK [$\textbf{a}\textbf{b}$] -> [\textbf{ab}]
+OK [$\mathbf{\text{ab}\textit{cd}}$] -> [\text{ab}\textit{cd}]
+OK [$$\begin{array}{lc}a&\xrightarrow{x}^{y} b\end{array}$$] -> [\enspace\begin{array}{@{}lc@{}}a &\xrightarrow {x}^{y}b\end{array}\enspace]
+OK [$\textcolor{blue}{\xrightarrow{(}}^{\cong}$] -> [{\color[HTML]{0000FF}\xrightarrow{\color[HTML]{0000FF}(}}^{\cong}]
+WRITE FAIL [$\mathbf{A\xrightarrow{f}^{x}=B}$] m:box
+WRITE FAIL [$\mathit{\sin \mathrm{\liminf}}$] m:sty
+OK [$\mathsf{\xleftarrow{\lim_{x}}}$] -> [\mathsf{\xleftarrow{\mathsf{\lim_{\mathsf{x}}}}}]
+OK [$\mathrm{\text{ab}\textit{cd}}_{+}$] -> [{\text{ab}\textit{cd}}_{+}]
+OK [$a\quad\mathbb{\xrightarrow{x}_{x}}$] -> [a\quad{\xrightarrow{\mathbb{x}}_{\mathbb{x}}}]
+OK [$\mathcal{\lim_{n+1} a}$] -> [\mathcal{\lim_{\mathcal{n}+\mathcal{1}}\mathcal{a}}]
+OK [$A \mathbf{\xrightarrow{f}}^{x} = B$] -> [A\mathbf{\xrightarrow{\mathbf{f}}}^{x}=B]

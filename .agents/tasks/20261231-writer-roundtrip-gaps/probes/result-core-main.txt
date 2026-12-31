@@ -1,0 +1,79 @@
+# core-write.ps1 on core-cases.txt with main 1240a03.
+WRITE FAIL [$X_n \underset{n\to\infty}{\xrightarrow{d}} X$] m:e
+OK [$\overset{h}{\xrightarrow{f}}$] -> [\overset{h}{\xrightarrow{f}}] same=True
+WRITE FAIL [$\boldsymbol{x := -1}$] m:t
+WRITE FAIL [$\mathbf{x \xrightarrow{T} -x}$] m:t
+WRITE FAIL [$A \xrightarrow{f}^{x} = B$] m:box
+WRITE FAIL [$A \xrightarrow{f}_{*} \cong B$] m:box
+WRITE FAIL [$\mathbf{\det \mathcal{A}}$] m:rPr
+WRITE FAIL [$\mathcal{\sin}$] m:scr
+OK [$\sin x$] -> [\sin x] same=True
+OK [$\mathbf{\sin} x$] -> [\boldsymbol{\sin}x] same=True
+OK [$\mathbf{\sin x}$] -> [\boldsymbol{\sin\mathbf{x}}] same=True
+OK [$\boldsymbol{\sin x}$] -> [\boldsymbol{\sin\boldsymbol{x}}] same=True
+OK [$\boldsymbol{\sin} x$] -> [\boldsymbol{\sin}x] same=True
+OK [$\mathbf{\sin}\mathcal{A}$] -> [\boldsymbol{\sin}\mathcal{A}] same=True
+WRITE FAIL [$\mathbf{\det \mathrm{A}}$] m:sty
+OK [$\mathbf{\det A}$] -> [\boldsymbol{\det\mathbf{A}}] same=True
+OK [$\mathbf{\det} A$] -> [\boldsymbol{\det}A] same=True
+OK [$\mathbf{\det}\, A$] -> [\boldsymbol{\det}\,A] same=True
+WRITE FAIL [$\mathcal{\sin x}$] m:scr
+WRITE FAIL [$\mathcal{\sin} x$] m:scr
+OK [$\mathrm{\sin}$] -> [\sin] same=True
+WRITE FAIL [$\mathit{\sin}$] m:sty
+WRITE FAIL [$\mathit{\sin x}$] m:sty
+WRITE FAIL [$\mathsf{\sin x}$] m:scr
+WRITE FAIL [$\mathtt{\sin}$] m:scr
+WRITE FAIL [$\mathbb{\sin}$] m:scr
+WRITE FAIL [$\mathfrak{\sin}$] m:scr
+WRITE FAIL [$\boldsymbol{\mathcal{\sin}}$] m:scr
+OK [$\mathbf{\lim_{n} a}$] -> [\boldsymbol{\lim_{\mathbf{n}}\mathbf{a}}] same=True
+WRITE FAIL [$\mathcal{\lim_{n} a}$] m:scr
+OK [$\mathbf{\operatorname{foo} x}$] -> [\boldsymbol{\operatorname{foo}\mathbf{x}}] same=True
+WRITE FAIL [$\mathcal{\operatorname{foo} x}$] m:scr
+WRITE FAIL [$\mathsf{\operatorname*{foo}_x y}$] m:scr
+OK [$\mathbf{\sin^2 x}$] -> [\boldsymbol{\sin^{\mathbf{2}}\mathbf{x}}] same=True
+WRITE FAIL [$\mathcal{\sin^2 x}$] m:scr
+WRITE FAIL [$\color{red}\mathcal{\sin x}$] m:scr
+WRITE FAIL [$\mathcal{\color{red}\sin x}$] m:scr
+OK [$\mathbf{\sin \mathbf{x}}$] -> [\boldsymbol{\sin\mathbf{x}}] same=True
+OK [$\boldsymbol{\sin \mathbf{x}}$] -> [\boldsymbol{\sin\mathbf{x}}] same=True
+OK [$\mathbf{\sin \boldsymbol{x}}$] -> [\boldsymbol{\sin\boldsymbol{x}}] same=True
+OK [$\mathbf{\sin} \boldsymbol{x}$] -> [\boldsymbol{\sin}\boldsymbol{x}] same=True
+WRITE FAIL [$\mathbf{\sin \mathit{x}}$] m:sty
+WRITE FAIL [$\mathbf{\sin\mathnormal{x}}$] m:sty
+WRITE FAIL [$\mathcal{\sin \mathnormal{x}}$] m:scr
+OK [$\boldsymbol{\sin\mathcal{A}}$] -> [\boldsymbol{\sin\boldsymbol{\mathcal{A}}}] same=True
+WRITE FAIL [$\mathbf{\sin\mathcal{A}}$] m:rPr
+WRITE FAIL [$\mathcal{\sin}x$] m:scr
+OK [$\mathrm{\sin x}$] -> [\sin\mathrm{x}] same=True
+OK [$\boldsymbol{\sin \mathit{x}}$] -> [\boldsymbol{\sin\boldsymbol{x}}] same=True
+OK [$\xrightarrow[b]{a}$] -> [\xrightarrow[b]{a}] same=True
+WRITE FAIL [$A \xrightarrow[b]{a}^{x} = B$] m:box
+OK [$A \xrightarrow[b]{a} = B$] -> [A\xrightarrow[b]{a}=B] same=True
+OK [$\underset{c}{\xrightarrow[b]{a}}$] -> [\underset{c}{\xrightarrow[b]{a}}] same=True
+WRITE FAIL [$A \underset{n}{\xrightarrow{d}} = B$] m:e
+OK [$A \xrightarrow{f}^{x} B$] -> [A\;{\xrightarrow{f}}^{x}\;B] same=True
+WRITE FAIL [$A \xrightarrow{f}_{y}^{x} = B$] m:box
+OK [$A =^{x} \xrightarrow{f} B$] -> [A=^{x}\xrightarrow{f}B] same=True
+WRITE FAIL [$A \xrightarrow{f}^{x} - B$] m:t
+WRITE FAIL [$A \xleftarrow{f}_{*} \cong B$] m:box
+OK [$\textbf{ab}$] -> [\text{ab}] same=False
+OK [$\textit{ab}$] -> [\text{ab}] same=False
+OK [$\color{red}\textbf{a}$] -> [\color[HTML]{FF0000}\text{a}] same=False
+OK [$\text{a}\textbf{b}$] -> [\text{ab}] same=False
+WRITE FAIL [$\mathsf{\sin}$] m:scr
+OK [$\mathsf{x}$] -> [\mathsf{x}] same=True
+WRITE FAIL [$\mathcal{\liminf}$] m:scr
+WRITE FAIL [$\mathcal{\liminf_n a}$] m:scr
+WRITE FAIL [$\mathbb{\limsup x}$] m:scr
+WRITE FAIL [$\mathcal{\operatorname{a-b}}$] m:scr
+WRITE FAIL [$\mathcal{\operatorname{a-b} x}$] m:scr
+WRITE FAIL [$\mathfrak{\projlim}$] m:scr
+WRITE FAIL [$\mathtt{\operatorname{f(x)}}$] m:scr
+WRITE FAIL [$\mathcal{\operatorname{a b}}$] m:scr
+WRITE FAIL [$\boldsymbol{\mathit{\operatorname*{bar}}}\,$] m:sty
+WRITE FAIL [$\boldsymbol{\mathit{\sin x}}$] m:sty
+WRITE FAIL [$\mathit{\sin \mathrm{\liminf }}$] m:sty
+WRITE FAIL [$\mathit{\sin \mathbb{=^{x}}}$] m:sty
+WRITE FAIL [$\mathnormal{\operatorname{foo}\mathfrak{\,:}}$] m:sty

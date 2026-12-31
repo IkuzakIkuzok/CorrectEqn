@@ -1,0 +1,79 @@
+# core-write.ps1 on core-cases.txt with the prototype (prototype.diff.txt).
+OK [$X_n \underset{n\to\infty}{\xrightarrow{d}} X$] -> [X_{n}\underset{n\to\infty}{\xrightarrow{d}}X] same=True
+OK [$\overset{h}{\xrightarrow{f}}$] -> [\overset{h}{\xrightarrow{f}}] same=True
+OK [$\boldsymbol{x := -1}$] -> [\boldsymbol{x\;}\boldsymbol{:=-}\boldsymbol{1}] same=True
+OK [$\mathbf{x \xrightarrow{T} -x}$] -> [\mathbf{x\;}\mathbf{\xrightarrow{\mathbf{T}}-}\mathbf{x}] same=True
+OK [$A \xrightarrow{f}^{x} = B$] -> [A\xrightarrow{f}^{x}=B] same=True
+OK [$A \xrightarrow{f}_{*} \cong B$] -> [A\xrightarrow{f}_{*}\cong B] same=True
+OK [$\mathbf{\det \mathcal{A}}$] -> [\mathbf{\det\mathcal{A}}] same=True
+OK [$\mathcal{\sin}$] -> [\mathcal{\sin}] same=True
+OK [$\sin x$] -> [\sin x] same=True
+OK [$\mathbf{\sin} x$] -> [\boldsymbol{\sin}x] same=True
+OK [$\mathbf{\sin x}$] -> [\boldsymbol{\sin\mathbf{x}}] same=True
+OK [$\boldsymbol{\sin x}$] -> [\boldsymbol{\sin\boldsymbol{x}}] same=True
+OK [$\boldsymbol{\sin} x$] -> [\boldsymbol{\sin}x] same=True
+OK [$\mathbf{\sin}\mathcal{A}$] -> [\boldsymbol{\sin}\mathcal{A}] same=True
+OK [$\mathbf{\det \mathrm{A}}$] -> [\mathbf{\det\mathrm{A}}] same=True
+OK [$\mathbf{\det A}$] -> [\boldsymbol{\det\mathbf{A}}] same=True
+OK [$\mathbf{\det} A$] -> [\boldsymbol{\det}A] same=True
+OK [$\mathbf{\det}\, A$] -> [\boldsymbol{\det}\,A] same=True
+OK [$\mathcal{\sin x}$] -> [\mathcal{\sin\mathcal{x}}] same=True
+OK [$\mathcal{\sin} x$] -> [\mathcal{\sin}x] same=True
+OK [$\mathrm{\sin}$] -> [\sin] same=True
+OK [$\mathit{\sin}$] -> [\mathit{\sin}] same=True
+OK [$\mathit{\sin x}$] -> [\mathit{\sin\mathit{x}}] same=True
+OK [$\mathsf{\sin x}$] -> [\mathsf{\sin\mathsf{x}}] same=True
+OK [$\mathtt{\sin}$] -> [\mathtt{\sin}] same=True
+OK [$\mathbb{\sin}$] -> [\mathbb{\sin}] same=True
+OK [$\mathfrak{\sin}$] -> [\mathfrak{\sin}] same=True
+OK [$\boldsymbol{\mathcal{\sin}}$] -> [\boldsymbol{\mathcal{\sin}}] same=True
+OK [$\mathbf{\lim_{n} a}$] -> [\boldsymbol{\lim_{\mathbf{n}}\mathbf{a}}] same=True
+OK [$\mathcal{\lim_{n} a}$] -> [\mathcal{\lim_{\mathcal{n}}\mathcal{a}}] same=True
+OK [$\mathbf{\operatorname{foo} x}$] -> [\boldsymbol{\operatorname{foo}\mathbf{x}}] same=True
+OK [$\mathcal{\operatorname{foo} x}$] -> [\mathcal{\operatorname{foo}\mathcal{x}}] same=True
+OK [$\mathsf{\operatorname*{foo}_x y}$] -> [\mathsf{\operatorname{foo}_{\mathsf{x}}\mathsf{y}}] same=True
+OK [$\mathbf{\sin^2 x}$] -> [\boldsymbol{\sin^{\mathbf{2}}\mathbf{x}}] same=True
+OK [$\mathcal{\sin^2 x}$] -> [\mathcal{\sin^{\mathcal{2}}\mathcal{x}}] same=True
+OK [$\color{red}\mathcal{\sin x}$] -> [\color[HTML]{FF0000}\mathcal{\sin\color[HTML]{FF0000}\mathcal{x}}] same=True
+OK [$\mathcal{\color{red}\sin x}$] -> [\color[HTML]{FF0000}\mathcal{\sin\color[HTML]{FF0000}\mathcal{x}}] same=True
+OK [$\mathbf{\sin \mathbf{x}}$] -> [\boldsymbol{\sin\mathbf{x}}] same=True
+OK [$\boldsymbol{\sin \mathbf{x}}$] -> [\boldsymbol{\sin\mathbf{x}}] same=True
+OK [$\mathbf{\sin \boldsymbol{x}}$] -> [\boldsymbol{\sin\boldsymbol{x}}] same=True
+OK [$\mathbf{\sin} \boldsymbol{x}$] -> [\boldsymbol{\sin}\boldsymbol{x}] same=True
+OK [$\mathbf{\sin \mathit{x}}$] -> [\mathbf{\sin\mathit{x}}] same=True
+OK [$\mathbf{\sin\mathnormal{x}}$] -> [\mathbf{\sin\mathit{x}}] same=True
+OK [$\mathcal{\sin \mathnormal{x}}$] -> [\mathcal{\sin\mathit{x}}] same=True
+OK [$\boldsymbol{\sin\mathcal{A}}$] -> [\boldsymbol{\sin\boldsymbol{\mathcal{A}}}] same=True
+OK [$\mathbf{\sin\mathcal{A}}$] -> [\mathbf{\sin\mathcal{A}}] same=True
+OK [$\mathcal{\sin}x$] -> [\mathcal{\sin}x] same=True
+OK [$\mathrm{\sin x}$] -> [\sin\mathrm{x}] same=True
+OK [$\boldsymbol{\sin \mathit{x}}$] -> [\boldsymbol{\sin\boldsymbol{x}}] same=True
+OK [$\xrightarrow[b]{a}$] -> [\xrightarrow[b]{a}] same=True
+OK [$A \xrightarrow[b]{a}^{x} = B$] -> [A\xrightarrow[b]{a}^{x}=B] same=True
+OK [$A \xrightarrow[b]{a} = B$] -> [A\xrightarrow[b]{a}=B] same=True
+OK [$\underset{c}{\xrightarrow[b]{a}}$] -> [\underset{c}{\xrightarrow[b]{a}}] same=True
+OK [$A \underset{n}{\xrightarrow{d}} = B$] -> [A\underset{n}{\xrightarrow{d}}=B] same=True
+OK [$A \xrightarrow{f}^{x} B$] -> [A\xrightarrow{f}^{x}B] same=True
+OK [$A \xrightarrow{f}_{y}^{x} = B$] -> [A\xrightarrow{f}_{y}^{x}=B] same=True
+OK [$A =^{x} \xrightarrow{f} B$] -> [A=^{x}\xrightarrow{f}B] same=True
+OK [$A \xrightarrow{f}^{x} - B$] -> [A\xrightarrow{f}^{x}-B] same=True
+OK [$A \xleftarrow{f}_{*} \cong B$] -> [A\xleftarrow{f}_{*}\cong B] same=True
+OK [$\textbf{ab}$] -> [\textbf{ab}] same=True
+OK [$\textit{ab}$] -> [\textit{ab}] same=True
+OK [$\color{red}\textbf{a}$] -> [\color[HTML]{FF0000}\textbf{a}] same=True
+OK [$\text{a}\textbf{b}$] -> [\text{a}\textbf{b}] same=True
+OK [$\mathsf{\sin}$] -> [\mathsf{\sin}] same=True
+OK [$\mathsf{x}$] -> [\mathsf{x}] same=True
+OK [$\mathcal{\liminf}$] -> [\mathcal{\liminf}] same=True
+OK [$\mathcal{\liminf_n a}$] -> [\mathcal{\liminf_{\mathcal{n}}\mathcal{a}}] same=True
+OK [$\mathbb{\limsup x}$] -> [\mathbb{\limsup\mathbb{x}}] same=True
+OK [$\mathcal{\operatorname{a-b}}$] -> [\mathcal{\operatorname{a-b}}] same=True
+OK [$\mathcal{\operatorname{a-b} x}$] -> [\mathcal{\operatorname{a-b}\mathcal{x}}] same=True
+OK [$\mathfrak{\projlim}$] -> [\mathfrak{\projlim}] same=True
+OK [$\mathtt{\operatorname{f(x)}}$] -> [\mathtt{\operatorname{f(x)}}] same=True
+OK [$\mathcal{\operatorname{a b}}$] -> [\mathcal{\operatorname{ab}}] same=True
+OK [$\boldsymbol{\mathit{\operatorname*{bar}}}\,$] -> [\boldsymbol{\mathit{\operatorname{bar}}}\,] same=True
+OK [$\boldsymbol{\mathit{\sin x}}$] -> [\boldsymbol{\mathit{\sin\boldsymbol{x}}}] same=True
+WRITE FAIL [$\mathit{\sin \mathrm{\liminf }}$] m:sty
+WRITE FAIL [$\mathit{\sin \mathbb{=^{x}}}$] m:t
+WRITE FAIL [$\mathnormal{\operatorname{foo}\mathfrak{\,:}}$] m:t

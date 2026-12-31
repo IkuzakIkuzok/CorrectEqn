@@ -1,0 +1,30 @@
+[$X_n \underset{n\to\infty}{\xrightarrow{d}} X$] -> FAIL m:e
+[$\boldsymbol{x := -1}$] -> FAIL m:t
+[$\mathbf{x \xrightarrow{T} -x}$] -> FAIL m:t
+[$A \xrightarrow{f}^{x} = B$] -> FAIL m:box
+[$A \xrightarrow{f}_{*} \cong B$] -> FAIL m:box
+[$\mathbf{\det \mathcal{A}}$] -> FAIL m:rPr
+[$\mathcal{\sin}$] -> FAIL m:scr
+[$$A \xrightarrow[b]{a}^{x} = B$$] -> FAIL m:box
+[$A \xrightarrow{f}_{y}^{x} = B$] -> FAIL m:box
+[$A \xrightarrow{f}^{x} - B$] -> FAIL m:t
+[$A \xrightarrow{f}^{x} B$] -> [A\;{\xrightarrow{f}}^{x}\;B]
+[$\mathcal{\sin x}$] -> FAIL m:scr
+[$\mathit{\sin x}$] -> FAIL m:t
+[$\mathsf{\sin x}$] -> FAIL m:scr
+[$\mathbb{\limsup x}$] -> FAIL m:scr
+[$\mathcal{\operatorname{a-b} x}$] -> FAIL m:scr
+[$\mathbf{\sin \mathit{x}}$] -> FAIL m:t
+[$\boldsymbol{\sin x}$] -> [\boldsymbol{\sin\boldsymbol{x}}]
+[$\boldsymbol{\mathit{\sin x}}$] -> FAIL m:sty
+[$\boldsymbol{\liminf}_n a$] -> [\boldsymbol{\liminf}_{n}a]
+[$$\mathbf{\lim_{n} a}$$] -> [\boldsymbol{\lim_{\mathbf{n}}\mathbf{a}}]
+[$\textbf{ab}$] -> [\text{ab}]
+[$\textit{ab}$] -> [\text{ab}]
+[$\text{a}\textbf{b}$] -> [\text{ab}]
+[$\color{red}\textbf{ab}$] -> [\color[HTML]{FF0000}\text{ab}]
+[$x\text{ab}y$ +bold] -> [x\text{ab}y]
+[$x\text{ab}y$ +italic] -> [x\text{ab}y]
+[$x\textbf{ab}y$ -bold] -> [x\text{ab}y]
+[$x\textit{ab}y$ +bold] -> [x\text{ab}y]
+[$x\text{ab}y$ +bolditalic] -> [x\text{ab}y]

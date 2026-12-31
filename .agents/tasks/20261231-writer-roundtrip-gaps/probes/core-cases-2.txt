@@ -1,0 +1,15 @@
+$$\boldsymbol{\lim_{\text{a b}}}$$
+$$\begin{aligned}\textbf{\#}&=c\\d&=e\end{aligned}$$
+$$x\tag{$\textbf{b}$}$$
+$\textit{a\&b}$
+$\textbf{a}\textbf{b}$
+$\mathbf{\text{ab}\textit{cd}}$
+$$\begin{array}{lc}a&\xrightarrow{x}^{y} b\end{array}$$
+$\textcolor{blue}{\xrightarrow{(}}^{\cong}$
+$\mathbf{A\xrightarrow{f}^{x}=B}$
+$\mathit{\sin \mathrm{\liminf}}$
+$\mathsf{\xleftarrow{\lim_{x}}}$
+$\mathrm{\text{ab}\textit{cd}}_{+}$
+$a\quad\mathbb{\xrightarrow{x}_{x}}$
+$\mathcal{\lim_{n+1} a}$
+$A \mathbf{\xrightarrow{f}}^{x} = B$

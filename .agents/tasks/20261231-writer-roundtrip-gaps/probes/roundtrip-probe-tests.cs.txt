@@ -1,0 +1,83 @@
+using CorrectEqn.Core.Latex;
+using System.Reflection;
+using Xunit;
+
+namespace CorrectEqn.Core.Tests.Writing;
+
+public sealed class TmpSpecProbeTests
+{
+    private static void RoundTrip(string source, MathMode mode, string? expected) =>
+        typeof(OmmlLatexWriterTests).GetMethod("RoundTrip", BindingFlags.NonPublic | BindingFlags.Static)!
+            .Invoke(null, [source, mode, expected]);
+
+    [Theory]
+    [InlineData(@"X_n \underset{n\to\infty}{\xrightarrow{d}} X", @"X_{n}\underset{n\to\infty}{\xrightarrow{d}}X")]
+    [InlineData(@"\boldsymbol{x := -1}", @"\boldsymbol{x\;}\boldsymbol{:=-}\boldsymbol{1}")]
+    [InlineData(@"\mathbf{x \xrightarrow{T} -x}", @"\mathbf{x\;}\mathbf{\xrightarrow{\mathbf{T}}-}\mathbf{x}")]
+    [InlineData(@"A \xrightarrow{f}^{x} = B", @"A\xrightarrow{f}^{x}=B")]
+    [InlineData(@"A \xrightarrow{f}_{*} \cong B", @"A\xrightarrow{f}_{*}\cong B")]
+    [InlineData(@"\mathbf{\det \mathcal{A}}", @"\mathbf{\det\mathcal{A}}")]
+    [InlineData(@"\mathcal{\sin}", @"\mathcal{\sin}")]
+    [InlineData(@"A \underset{n}{\xrightarrow{d}} = B", @"A\underset{n}{\xrightarrow{d}}=B")]
+    [InlineData(@"A \xrightarrow{f}_{y}^{x} = B", @"A\xrightarrow{f}_{y}^{x}=B")]
+    [InlineData(@"A \xrightarrow{f}^{x} - B", @"A\xrightarrow{f}^{x}-B")]
+    [InlineData(@"A \xleftarrow{f}_{*} \cong B", @"A\xleftarrow{f}_{*}\cong B")]
+    [InlineData(@"A \xrightarrow[b]{a}^{x} = B", @"A\xrightarrow[b]{a}^{x}=B")]
+    [InlineData(@"A \xrightarrow{f}^{x} B", @"A\xrightarrow{f}^{x}B")]
+    [InlineData(@"\overset{h}{\xrightarrow{f}}", @"\overset{h}{\xrightarrow{f}}")]
+    [InlineData(@"\underset{c}{\xrightarrow[b]{a}}", @"\underset{c}{\xrightarrow[b]{a}}")]
+    [InlineData(@"A \xrightarrow[b]{a} = B", @"A\xrightarrow[b]{a}=B")]
+    [InlineData(@"A =^{x} \xrightarrow{f} B", @"A=^{x}\xrightarrow{f}B")]
+    [InlineData(@"\textcolor{blue}{\xrightarrow{(}}^{\cong}", @"{\color[HTML]{0000FF}\xrightarrow{\color[HTML]{0000FF}(}}^{\cong}")]
+    [InlineData(@"\mathcal{\sin x}", @"\mathcal{\sin\mathcal{x}}")]
+    [InlineData(@"\mathcal{\sin} x", @"\mathcal{\sin}x")]
+    [InlineData(@"\mathit{\sin}", @"\mathit{\sin}")]
+    [InlineData(@"\mathit{\sin x}", @"\mathit{\sin\mathit{x}}")]
+    [InlineData(@"\mathsf{\sin x}", @"\mathsf{\sin\mathsf{x}}")]
+    [InlineData(@"\mathtt{\sin}", @"\mathtt{\sin}")]
+    [InlineData(@"\mathbb{\sin}", @"\mathbb{\sin}")]
+    [InlineData(@"\mathfrak{\sin}", @"\mathfrak{\sin}")]
+    [InlineData(@"\boldsymbol{\mathcal{\sin}}", @"\boldsymbol{\mathcal{\sin}}")]
+    [InlineData(@"\mathcal{\lim_{n} a}", @"\mathcal{\lim_{\mathcal{n}}\mathcal{a}}")]
+    [InlineData(@"\mathcal{\operatorname{foo} x}", @"\mathcal{\operatorname{foo}\mathcal{x}}")]
+    [InlineData(@"\mathsf{\operatorname*{foo}_x y}", @"\mathsf{\operatorname{foo}_{\mathsf{x}}\mathsf{y}}")]
+    [InlineData(@"\mathcal{\sin^2 x}", @"\mathcal{\sin^{\mathcal{2}}\mathcal{x}}")]
+    [InlineData(@"\color{red}\mathcal{\sin x}", @"\color[HTML]{FF0000}\mathcal{\sin\color[HTML]{FF0000}\mathcal{x}}")]
+    [InlineData(@"\mathcal{\color{red}\sin x}", @"\color[HTML]{FF0000}\mathcal{\sin\color[HTML]{FF0000}\mathcal{x}}")]
+    [InlineData(@"\mathbf{\det \mathrm{A}}", @"\mathbf{\det\mathrm{A}}")]
+    [InlineData(@"\mathbf{\sin \mathit{x}}", @"\mathbf{\sin\mathit{x}}")]
+    [InlineData(@"\mathbf{\sin\mathnormal{x}}", @"\mathbf{\sin\mathit{x}}")]
+    [InlineData(@"\mathcal{\sin \mathnormal{x}}", @"\mathcal{\sin\mathit{x}}")]
+    [InlineData(@"\mathbf{\sin\mathcal{A}}", @"\mathbf{\sin\mathcal{A}}")]
+    [InlineData(@"\boldsymbol{\mathit{\sin x}}", @"\boldsymbol{\mathit{\sin\boldsymbol{x}}}")]
+    [InlineData(@"\boldsymbol{\mathit{\operatorname*{bar}}}\,", @"\boldsymbol{\mathit{\operatorname{bar}}}\,")]
+    [InlineData(@"\mathbf{\sin} x", @"\boldsymbol{\sin}x")]
+    [InlineData(@"\mathbf{\sin x}", @"\boldsymbol{\sin\mathbf{x}}")]
+    [InlineData(@"\boldsymbol{\sin x}", @"\boldsymbol{\sin\boldsymbol{x}}")]
+    [InlineData(@"\mathbf{\det A}", @"\boldsymbol{\det\mathbf{A}}")]
+    [InlineData(@"\boldsymbol{\sin\mathcal{A}}", @"\boldsymbol{\sin\boldsymbol{\mathcal{A}}}")]
+    [InlineData(@"\mathbf{\lim_{n} a}", @"\boldsymbol{\lim_{\mathbf{n}}\mathbf{a}}")]
+    [InlineData(@"\boldsymbol{\sin \mathit{x}}", @"\boldsymbol{\sin\boldsymbol{x}}")]
+    [InlineData(@"\mathcal{\liminf}", @"\mathcal{\liminf}")]
+    [InlineData(@"\mathcal{\liminf_n a}", @"\mathcal{\liminf_{\mathcal{n}}\mathcal{a}}")]
+    [InlineData(@"\mathbb{\limsup x}", @"\mathbb{\limsup\mathbb{x}}")]
+    [InlineData(@"\mathcal{\operatorname{a-b}}", @"\mathcal{\operatorname{a-b}}")]
+    [InlineData(@"\mathcal{\operatorname{a-b} x}", @"\mathcal{\operatorname{a-b}\mathcal{x}}")]
+    [InlineData(@"\mathfrak{\projlim}", @"\mathfrak{\projlim}")]
+    [InlineData(@"\mathtt{\operatorname{f(x)}}", @"\mathtt{\operatorname{f(x)}}")]
+    [InlineData(@"\mathcal{\operatorname{a b}}", @"\mathcal{\operatorname{ab}}")]
+    [InlineData(@"\textbf{ab}", @"\textbf{ab}")]
+    [InlineData(@"\textit{ab}", @"\textit{ab}")]
+    [InlineData(@"\color{red}\textbf{a}", @"\color[HTML]{FF0000}\textbf{a}")]
+    [InlineData(@"\text{a}\textbf{b}", @"\text{a}\textbf{b}")]
+    [InlineData(@"\textbf{a}\textbf{b}", @"\textbf{ab}")]
+    [InlineData(@"\textit{a\&b}", @"\textit{a\&b}")]
+    [InlineData(@"\mathbf{\text{ab}\textit{cd}}", @"\text{ab}\textit{cd}")]
+    public void Inline(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData(@"x\tag{$\textbf{b}$}", @"x\tag{$\textbf{b}$}")]
+    [InlineData(@"\begin{aligned}\textbf{\#}&=c\\d&=e\end{aligned}", null)]
+    [InlineData(@"\begin{array}{lc}a&\xrightarrow{x}^{y} b\end{array}", null)]
+    public void Display(string source, string? expected) => RoundTrip(source, MathMode.Display, expected);
+}
