@@ -1,0 +1,868 @@
+a\dots+b	L	a\dots+b
+a\dots-b	L	a\dots-b
+a\dots=b	L	a\dots=b
+a\dots<b	L	a\dots<b
+a\dots>b	L	a\dots>b
+a\dots*b	L	a\dots*b
+a\dots:b	L	a\dots:b
+a\dots,b	L	a\dots,b
+a\dots;b	L	a\dots;b
+a\dots.b	L	a\dots.b
+a\dots)b	L	a\dots)b
+a\dots(b	L	a\dots(b
+a\dots]b	L	a\dots]b
+a\dots[b	L	a\dots[b
+a\dots|b	L	a\dots|b
+a\dots/b	L	a\dots/b
+a\dots\}b	L	a\dots\}b
+a\dots\{b	L	a\dots\{b
+a\dots b	L	a\dots b
+a\dots1	L	a\dots1
+a\dots\alpha	L	a\dots\alpha
+a\dots\cdot b	L	a\dots\cdot b
+a\dots\times b	L	a\dots\times b
+a\dots\pm b	L	a\dots\pm b
+a\dots\le b	L	a\dots\leq b
+a\dots\leq b	L	a\dots\leq b
+a\dots\to b	L	a\dots\to b
+a\dots\rightarrow b	L	a\dots\to b
+a\dots\Rightarrow b	L	a\dots\Rightarrow b
+a\dots\longrightarrow b	L	a\dots\longrightarrow b
+a\dots\Longrightarrow b	L	a\dots\Longrightarrow b
+a\dots\implies b	L	a\dots\;\Longrightarrow\;b
+a\dots\impliedby b	L	a\dots\;\Longleftarrow\;b
+a\dots\iff b	L	a\dots\;\Longleftrightarrow\;b
+a\dots\mapsto b	L	a\dots\mapsto b
+a\dots\longmapsto b	L	a\dots\longmapsto b
+a\dots\hookrightarrow b	L	a\dots\hookrightarrow b
+a\dots\doteq b	L	a\dots\doteq b
+a\dots\And b	ERR	UnsupportedCommand at 6: \And
+a\dots\not= b	L	a\dots\neq b
+a\dots\neq b	L	a\dots\neq b
+a\dots\ne b	L	a\dots\neq b
+a\dots\in b	L	a\dots\in b
+a\dots\subset b	L	a\dots\subset b
+a\dots\cup b	L	a\dots\cup b
+a\dots\cap b	L	a\dots\cap b
+a\dots\setminus b	L	a\dots\setminus b
+a\dots\circ b	L	a\dots\circ b
+a\dots\bullet b	L	a\dots\bullet b
+a\dots\oplus b	L	a\dots\oplus b
+a\dots\otimes b	L	a\dots\otimes b
+a\dots\wedge b	L	a\dots\wedge b
+a\dots\vee b	L	a\dots\vee b
+a\dots\div b	L	a\dots\div b
+a\dots\ast b	L	a\dots*b
+a\dots\star b	L	a\dots\star b
+a\dots\mid b	L	a\dots\mid b
+a\dots\cong b	L	a\dots\cong b
+a\dots\equiv b	L	a\dots\equiv b
+a\dots\sim b	L	a\dots\sim b
+a\dots\approx b	L	a\dots\approx b
+a\dots\propto b	L	a\dots\propto b
+a\dots\perp b	L	a\dots\perp b
+a\dots\parallel b	L	a\dots\parallel b
+a\dots\gets b	L	a\dots\leftarrow b
+a\dots\leftarrow b	L	a\dots\leftarrow b
+a\dots\uparrow b	L	a\dots\uparrow b
+a\dots\leqslant b	L	a\dots\leqslant b
+a\dots\lesssim b	L	a\dots\lesssim b
+a\dots\nleq b	L	a\dots\nleq b
+a\dots\ltimes b	L	a\dots\ltimes b
+a\dots\dotplus b	L	a\dots\dotplus b
+a\dots\boxplus b	L	a\dots\boxplus b
+a\dots\because b	L	a\dots\because b
+a\dots\therefore b	L	a\dots\therefore b
+a\dots\lhd b	ERR	UnsupportedCommand at 6: \lhd
+a\dots\smallsetminus b	ERR	UnsupportedCommand at 6: \smallsetminus
+a\dots\sum b	L	a\dots\sum b
+a\dots\prod b	L	a\dots\prod b
+a\dots\coprod b	L	a\dots\coprod b
+a\dots\bigcup b	L	a\dots\bigcup b
+a\dots\bigoplus b	L	a\dots\bigoplus b
+a\dots\int b	L	a\dots\int b
+a\dots\oint b	L	a\dots\oint b
+a\dots\iint b	L	a\dots\iint b
+a\dots\iiint b	L	a\dots\iiint b
+a\dots\idotsint b	ERR	UnsupportedCommand at 6: \idotsint
+a\dots\lim b	L	a\dots\lim b
+a\dots\sin b	L	a\dots\sin b
+a\dots\log b	L	a\dots\log b
+a\dots\max b	L	a\dots\max b
+a\dots\operatorname{f} b	L	a\dots\operatorname{f}b
+a\dots\frac12	L	a\dots\frac{1}{2}
+a\dots\sqrt2	L	a\dots\sqrt{2}
+a\dots\mathbin{x}b	ERR	UnsupportedCommand at 6: \mathbin
+a\dots\mathrel{x}b	ERR	UnsupportedCommand at 6: \mathrel
+a\dots\mathop{x}b	ERR	UnsupportedCommand at 6: \mathop
+a\dots\mathord{x}b	ERR	UnsupportedCommand at 6: \mathord
+a\dots\mathpunct{x}b	ERR	UnsupportedCommand at 6: \mathpunct
+a\dots\boldsymbol{+}b	L	a\dots\boldsymbol{+}b
+a\dots\boldsymbol{a}b	L	a\dots\boldsymbol{a}b
+a\dots\mathbf{+}b	L	a\dots\mathbf{+}b
+a\dots\mathrm{d}b	L	a\dots\mathrm{d}b
+a\dots{+}b	L	a\dots+b
+a\dots\,+b	L	a\dots\,+b
+a\dots\;b	L	a\dots\;b
+a\dots\quad b	L	a\dots\quad b
+a\dots\left(b\right)	L	a\dots\left(b\right)
+a\dots\big(b	L	a\dots(b
+a\dots\langle b	L	a\dots\langle b
+a\dots\vert b	L	a\dots|b
+a\dots\lvert b	L	a\dots|b
+a\dots\colon b	L	a\dots\colon b
+a\dots\infty	L	a\dots\infty
+a\dots\partial b	L	a\dots\partial b
+a\dots\prime	L	a\dots'
+a\dots'	L	a\dots'
+a\dots_1	L	a\dots_{1}
+a\dots^2	L	a\dots^{2}
+a\dots\ldots	LL	a\dots\dots
+a\dots\cdots	LC	a\dots\cdots
+a\dots\dots	LL	a\dots\dots
+a\dots\dotsb	LC	a\dots\cdots
+a\dots\vdots	L	a\dots\vdots
+a\dots\text{a}	L	a\dots\text{a}
+a\dots\textbf{a}	L	a\dots\textbf{a}
+a\dots\bmod b	L	a\dots\:\mathrm{mod}\:b
+a\dots\pmod{b}	L	a\dots\quad(\mathrm{mod}\,\,b)
+a\dots\xrightarrow{c}b	L	a\dots\xrightarrow{c}b
+a\dots\overset{c}{=}b	L	a\dots\overset{c}{=}b
+a\dots\stackrel{c}{=}b	L	a\dots\overset{c}{=}b
+a\dots\underbrace{c}b	L	a\dots\underbrace{c}b
+a\dots\hat{c}b	L	a\dots\hat{c}b
+a\dots\color{red}+b	L	a\dots\color[HTML]{FF0000}+b
+a\dots\textcolor{red}{+}b	L	a\dots{\color[HTML]{FF0000}+}b
+a\dots\displaystyle+b	L	a\dots+b
+a\dots\DOTSB b	ERR	UnsupportedCommand at 6: \DOTSB
+a\dots\DOTSI b	ERR	UnsupportedCommand at 6: \DOTSI
+a\dots\DOTSX b	ERR	UnsupportedCommand at 6: \DOTSX
+a\dots\plusmacro b	ERR	UnsupportedCommand at 6: \plusmacro
+a\dots\relmacro b	ERR	UnsupportedCommand at 6: \relmacro
+a\dots\binmacro b	ERR	UnsupportedCommand at 6: \binmacro
+a\dots\lemacro b	ERR	UnsupportedCommand at 6: \lemacro
+a\dots\intmacro b	ERR	UnsupportedCommand at 6: \intmacro
+a\dots\summacro b	ERR	UnsupportedCommand at 6: \summacro
+{a\dots}+b	L	a\dots+b
+a\dots	L	a\dots
+\begin{aligned}a\dots&=b\end{aligned}	L	\begin{aligned}a\dots &= b\end{aligned}
+\begin{aligned}a\dots\\b\end{aligned}	L	\begin{aligned}
+  a\dots\\
+  b
+\end{aligned}
+\left(a\dots\right)+b	L	\left(a\dots\right)+b
+\frac{a\dots}{b}+c	L	\frac{a\dots}{b}+c
+a\dots\ \text{x}	L	a\dots\ \text{x}
+a\dots\mathstrut+b	L	a\dots\vphantom{(}+b
+a\dots\phantom{+}b	L	a\dots\phantom{+}b
+a\dots\hphantom{x}+b	L	a\dots\hphantom{x}+b
+a\dots\label{x}+b	L	a\dots+b
+a\dots\nolimits b	ERR	MisplacedToken at 6: 
+\dots+b	L	\dots+b
+a\dots\dots+b	LL	a\dots\dots+b
+a\dots\ldots+b	LL	a\dots\dots+b
+a\dots\cdots b	LC	a\dots\cdots b
+a\dots\cdotp b	L	a\dots\centerdot b
+a\dots\ldotp b	ERR	UnsupportedCommand at 6: \ldotp
+a\dots\colon+b	L	a\dots\colon+b
+a\dots\Pr b	L	a\dots\Pr b
+a\dots\det b	L	a\dots\det b
+a\dots\varinjlim b	ERR	UnsupportedCommand at 6: \varinjlim
+a\dots\injlim b	L	a\dots\injlim b
+a\dots\sideset{}{'}\sum b	ERR	UnsupportedCommand at 6: \sideset
+a\dots\bigl( b	L	a\dots(b
+a\dots\Big( b	L	a\dots(b
+a\dots\middle| b	ERR	UnbalancedGroup at 6: 
+a\dots\mathcal{A}	L	a\dots\mathcal{A}
+a\dots\mathbb{R}	L	a\dots\mathbb{R}
+a\dots\mathit{+}b	L	a\dots\mathit{+}b
+a\dots\mathrm{+}b	L	a\dots\mathrm{+}b
+a\dots\ensuremath{+}b	L	a\dots+b
+a\dots\hbox{+}b	ERR	UnsupportedCommand at 6: \hbox
+a\dots\mbox{+}b	L	a\dots\text{+}b
+a\dots\not\in b	L	a\dots\notin b
+a\dots\notin b	L	a\dots\notin b
+a\dots\nmid b	L	a\dots\nmid b
+a\dots\alpha b	L	a\dots\alpha b
+a\dots\beta b	L	a\dots\beta b
+a\dots\gamma b	L	a\dots\gamma b
+a\dots\delta b	L	a\dots\delta b
+a\dots\epsilon b	L	a\dots\epsilon b
+a\dots\zeta b	L	a\dots\zeta b
+a\dots\eta b	L	a\dots\eta b
+a\dots\theta b	L	a\dots\theta b
+a\dots\iota b	L	a\dots\iota b
+a\dots\kappa b	L	a\dots\kappa b
+a\dots\lambda b	L	a\dots\lambda b
+a\dots\mu b	L	a\dots\mu b
+a\dots\nu b	L	a\dots\nu b
+a\dots\xi b	L	a\dots\xi b
+a\dots\omicron b	L	a\dots\omicron b
+a\dots\pi b	L	a\dots\pi b
+a\dots\rho b	L	a\dots\rho b
+a\dots\sigma b	L	a\dots\sigma b
+a\dots\tau b	L	a\dots\tau b
+a\dots\upsilon b	L	a\dots\upsilon b
+a\dots\phi b	L	a\dots\phi b
+a\dots\chi b	L	a\dots\chi b
+a\dots\psi b	L	a\dots\psi b
+a\dots\omega b	L	a\dots\omega b
+a\dots\varepsilon b	L	a\dots\varepsilon b
+a\dots\vartheta b	L	a\dots\vartheta b
+a\dots\varpi b	L	a\dots\varpi b
+a\dots\varrho b	L	a\dots\varrho b
+a\dots\varsigma b	L	a\dots\varsigma b
+a\dots\varphi b	L	a\dots\varphi b
+a\dots\Gamma b	L	a\dots\mathrm{\Gamma}b
+a\dots\Delta b	L	a\dots\mathrm{\Delta}b
+a\dots\Theta b	L	a\dots\mathrm{\Theta}b
+a\dots\Lambda b	L	a\dots\mathrm{\Lambda}b
+a\dots\Xi b	L	a\dots\mathrm{\Xi}b
+a\dots\Pi b	L	a\dots\mathrm{\Pi}b
+a\dots\Sigma b	L	a\dots\mathrm{\Sigma}b
+a\dots\Upsilon b	L	a\dots\mathrm{\Upsilon}b
+a\dots\Phi b	L	a\dots\mathrm{\Phi}b
+a\dots\Psi b	L	a\dots\mathrm{\Psi}b
+a\dots\Omega b	L	a\dots\mathrm{\Omega}b
+a\dots\varGamma b	L	a\dots\varGamma b
+a\dots\varDelta b	L	a\dots\varDelta b
+a\dots\varTheta b	L	a\dots\varTheta b
+a\dots\varLambda b	L	a\dots\varLambda b
+a\dots\varXi b	L	a\dots\varXi b
+a\dots\varPi b	L	a\dots\varPi b
+a\dots\varSigma b	L	a\dots\varSigma b
+a\dots\varUpsilon b	L	a\dots\varUpsilon b
+a\dots\varPhi b	L	a\dots\varPhi b
+a\dots\varPsi b	L	a\dots\varPsi b
+a\dots\varOmega b	L	a\dots\varOmega b
+a\dots\pm b	L	a\dots\pm b
+a\dots\mp b	L	a\dots\mp b
+a\dots\times b	L	a\dots\times b
+a\dots\div b	L	a\dots\div b
+a\dots\cdot b	L	a\dots\cdot b
+a\dots\ast b	L	a\dots*b
+a\dots\circ b	L	a\dots\circ b
+a\dots\bullet b	L	a\dots\bullet b
+a\dots\oplus b	L	a\dots\oplus b
+a\dots\ominus b	L	a\dots\ominus b
+a\dots\otimes b	L	a\dots\otimes b
+a\dots\cap b	L	a\dots\cap b
+a\dots\cup b	L	a\dots\cup b
+a\dots\wedge b	L	a\dots\wedge b
+a\dots\land b	L	a\dots\wedge b
+a\dots\vee b	L	a\dots\vee b
+a\dots\lor b	L	a\dots\vee b
+a\dots\neg b	L	a\dots\neg b
+a\dots\lnot b	L	a\dots\neg b
+a\dots\setminus b	L	a\dots\setminus b
+a\dots\amalg b	L	a\dots\amalg b
+a\dots\bigtriangledown b	L	a\dots\bigtriangledown b
+a\dots\bigtriangleup b	L	a\dots\bigtriangleup b
+a\dots\dagger b	L	a\dots\dagger b
+a\dots\ddagger b	L	a\dots\ddagger b
+a\dots\odot b	L	a\dots\odot b
+a\dots\oslash b	L	a\dots\oslash b
+a\dots\sqcap b	L	a\dots\sqcap b
+a\dots\sqcup b	L	a\dots\sqcup b
+a\dots\star b	L	a\dots\star b
+a\dots\triangleleft b	L	a\dots\triangleleft b
+a\dots\triangleright b	L	a\dots\triangleright b
+a\dots\uplus b	L	a\dots\uplus b
+a\dots\wr b	L	a\dots\wr b
+a\dots\diamond b	L	a\dots\diamond b
+a\dots\bigcirc b	L	a\dots\bigcirc b
+a\dots\barwedge b	L	a\dots\barwedge b
+a\dots\boxdot b	L	a\dots\boxdot b
+a\dots\boxminus b	L	a\dots\boxminus b
+a\dots\boxplus b	L	a\dots\boxplus b
+a\dots\boxtimes b	L	a\dots\boxtimes b
+a\dots\Cap b	L	a\dots\Cap b
+a\dots\centerdot b	L	a\dots\centerdot b
+a\dots\circledast b	L	a\dots\circledast b
+a\dots\circledcirc b	L	a\dots\circledcirc b
+a\dots\circleddash b	L	a\dots\circleddash b
+a\dots\Cup b	L	a\dots\Cup b
+a\dots\curlyvee b	L	a\dots\curlyvee b
+a\dots\curlywedge b	L	a\dots\curlywedge b
+a\dots\divideontimes b	L	a\dots\divideontimes b
+a\dots\dotplus b	L	a\dots\dotplus b
+a\dots\doublebarwedge b	L	a\dots\doublebarwedge b
+a\dots\doublecap b	L	a\dots\Cap b
+a\dots\doublecup b	L	a\dots\Cup b
+a\dots\gtrdot b	L	a\dots\gtrdot b
+a\dots\intercal b	L	a\dots\intercal b
+a\dots\leftthreetimes b	L	a\dots\leftthreetimes b
+a\dots\lessdot b	L	a\dots\lessdot b
+a\dots\ltimes b	L	a\dots\ltimes b
+a\dots\rightthreetimes b	L	a\dots\rightthreetimes b
+a\dots\rtimes b	L	a\dots\rtimes b
+a\dots\veebar b	L	a\dots\veebar b
+a\dots\leq b	L	a\dots\leq b
+a\dots\le b	L	a\dots\leq b
+a\dots\geq b	L	a\dots\geq b
+a\dots\ge b	L	a\dots\geq b
+a\dots\neq b	L	a\dots\neq b
+a\dots\ne b	L	a\dots\neq b
+a\dots\approx b	L	a\dots\approx b
+a\dots\equiv b	L	a\dots\equiv b
+a\dots\sim b	L	a\dots\sim b
+a\dots\simeq b	L	a\dots\simeq b
+a\dots\cong b	L	a\dots\cong b
+a\dots\propto b	L	a\dots\propto b
+a\dots\ll b	L	a\dots\ll b
+a\dots\gg b	L	a\dots\gg b
+a\dots\subset b	L	a\dots\subset b
+a\dots\subseteq b	L	a\dots\subseteq b
+a\dots\supset b	L	a\dots\supset b
+a\dots\supseteq b	L	a\dots\supseteq b
+a\dots\in b	L	a\dots\in b
+a\dots\notin b	L	a\dots\notin b
+a\dots\ni b	L	a\dots\ni b
+a\dots\perp b	L	a\dots\perp b
+a\dots\parallel b	L	a\dots\parallel b
+a\dots\mid b	L	a\dots\mid b
+a\dots\asymp b	L	a\dots\asymp b
+a\dots\bowtie b	L	a\dots\bowtie b
+a\dots\Join b	L	a\dots\bowtie b
+a\dots\dashv b	L	a\dots\dashv b
+a\dots\doteq b	L	a\dots\doteq b
+a\dots\frown b	L	a\dots\frown b
+a\dots\smile b	L	a\dots\smile b
+a\dots\models b	L	a\dots\models b
+a\dots\prec b	L	a\dots\prec b
+a\dots\preceq b	L	a\dots\preceq b
+a\dots\succ b	L	a\dots\succ b
+a\dots\succeq b	L	a\dots\succeq b
+a\dots\sqsubseteq b	L	a\dots\sqsubseteq b
+a\dots\sqsupseteq b	L	a\dots\sqsupseteq b
+a\dots\vdash b	L	a\dots\vdash b
+a\dots\owns b	L	a\dots\ni b
+a\dots\approxeq b	L	a\dots\approxeq b
+a\dots\backepsilon b	L	a\dots\backepsilon b
+a\dots\backsim b	L	a\dots\backsim b
+a\dots\backsimeq b	L	a\dots\backsimeq b
+a\dots\because b	L	a\dots\because b
+a\dots\between b	L	a\dots\between b
+a\dots\blacktriangleleft b	L	a\dots\blacktriangleleft b
+a\dots\blacktriangleright b	L	a\dots\blacktriangleright b
+a\dots\Bumpeq b	L	a\dots\Bumpeq b
+a\dots\bumpeq b	L	a\dots\bumpeq b
+a\dots\circeq b	L	a\dots\circeq b
+a\dots\circlearrowleft b	L	a\dots\circlearrowleft b
+a\dots\circlearrowright b	L	a\dots\circlearrowright b
+a\dots\curlyeqprec b	L	a\dots\curlyeqprec b
+a\dots\curlyeqsucc b	L	a\dots\curlyeqsucc b
+a\dots\curvearrowleft b	L	a\dots\curvearrowleft b
+a\dots\curvearrowright b	L	a\dots\curvearrowright b
+a\dots\dashrightarrow b	L	a\dots\dashrightarrow b
+a\dots\dashleftarrow b	L	a\dots\dashleftarrow b
+a\dots\dasharrow b	L	a\dots\dashrightarrow b
+a\dots\Doteq b	L	a\dots\Doteq b
+a\dots\doteqdot b	L	a\dots\Doteq b
+a\dots\downdownarrows b	L	a\dots\downdownarrows b
+a\dots\downharpoonleft b	L	a\dots\downharpoonleft b
+a\dots\downharpoonright b	L	a\dots\downharpoonright b
+a\dots\eqcirc b	L	a\dots\eqcirc b
+a\dots\eqsim b	L	a\dots\eqsim b
+a\dots\eqslantgtr b	L	a\dots\eqslantgtr b
+a\dots\eqslantless b	L	a\dots\eqslantless b
+a\dots\fallingdotseq b	L	a\dots\fallingdotseq b
+a\dots\geqq b	L	a\dots\geqq b
+a\dots\geqslant b	L	a\dots\geqslant b
+a\dots\ggg b	L	a\dots\ggg b
+a\dots\gggtr b	L	a\dots\ggg b
+a\dots\gnapprox b	L	a\dots\gnapprox b
+a\dots\gneq b	L	a\dots\gneq b
+a\dots\gneqq b	L	a\dots\gneqq b
+a\dots\gnsim b	L	a\dots\gnsim b
+a\dots\gtrapprox b	L	a\dots\gtrapprox b
+a\dots\gtreqless b	L	a\dots\gtreqless b
+a\dots\gtreqqless b	L	a\dots\gtreqqless b
+a\dots\gtrless b	L	a\dots\gtrless b
+a\dots\gtrsim b	L	a\dots\gtrsim b
+a\dots\leftarrowtail b	L	a\dots\leftarrowtail b
+a\dots\leftleftarrows b	L	a\dots\leftleftarrows b
+a\dots\leftrightarrows b	L	a\dots\leftrightarrows b
+a\dots\leftrightharpoons b	L	a\dots\leftrightharpoons b
+a\dots\leftrightsquigarrow b	L	a\dots\leftrightsquigarrow b
+a\dots\leqq b	L	a\dots\leqq b
+a\dots\leqslant b	L	a\dots\leqslant b
+a\dots\lessapprox b	L	a\dots\lessapprox b
+a\dots\lesseqgtr b	L	a\dots\lesseqgtr b
+a\dots\lesseqqgtr b	L	a\dots\lesseqqgtr b
+a\dots\lessgtr b	L	a\dots\lessgtr b
+a\dots\lesssim b	L	a\dots\lesssim b
+a\dots\Lleftarrow b	L	a\dots\Lleftarrow b
+a\dots\lll b	L	a\dots\lll b
+a\dots\llless b	L	a\dots\lll b
+a\dots\lnapprox b	L	a\dots\lnapprox b
+a\dots\lneq b	L	a\dots\lneq b
+a\dots\lneqq b	L	a\dots\lneqq b
+a\dots\lnsim b	L	a\dots\lnsim b
+a\dots\looparrowleft b	L	a\dots\looparrowleft b
+a\dots\looparrowright b	L	a\dots\looparrowright b
+a\dots\Lsh b	L	a\dots\Lsh b
+a\dots\multimap b	L	a\dots\multimap b
+a\dots\ncong b	L	a\dots\ncong b
+a\dots\ngeq b	L	a\dots\ngeq b
+a\dots\ngtr b	L	a\dots\ngtr b
+a\dots\nLeftarrow b	L	a\dots\nLeftarrow b
+a\dots\nleftarrow b	L	a\dots\nleftarrow b
+a\dots\nLeftrightarrow b	L	a\dots\nLeftrightarrow b
+a\dots\nleftrightarrow b	L	a\dots\nleftrightarrow b
+a\dots\nleq b	L	a\dots\nleq b
+a\dots\nless b	L	a\dots\nless b
+a\dots\nmid b	L	a\dots\nmid b
+a\dots\nparallel b	L	a\dots\nparallel b
+a\dots\nprec b	L	a\dots\nprec b
+a\dots\nRightarrow b	L	a\dots\nRightarrow b
+a\dots\nrightarrow b	L	a\dots\nrightarrow b
+a\dots\nsim b	L	a\dots\nsim b
+a\dots\nsubseteq b	L	a\dots\nsubseteq b
+a\dots\nsucc b	L	a\dots\nsucc b
+a\dots\nsupseteq b	L	a\dots\nsupseteq b
+a\dots\ntriangleleft b	L	a\dots\ntriangleleft b
+a\dots\ntrianglelefteq b	L	a\dots\ntrianglelefteq b
+a\dots\ntriangleright b	L	a\dots\ntriangleright b
+a\dots\ntrianglerighteq b	L	a\dots\ntrianglerighteq b
+a\dots\nVDash b	L	a\dots\nVDash b
+a\dots\nVdash b	L	a\dots\nVdash b
+a\dots\nvDash b	L	a\dots\nvDash b
+a\dots\nvdash b	L	a\dots\nvdash b
+a\dots\pitchfork b	L	a\dots\pitchfork b
+a\dots\precapprox b	L	a\dots\precapprox b
+a\dots\preccurlyeq b	L	a\dots\preccurlyeq b
+a\dots\precnapprox b	L	a\dots\precnapprox b
+a\dots\precneqq b	L	a\dots\precneqq b
+a\dots\precnsim b	L	a\dots\precnsim b
+a\dots\precsim b	L	a\dots\precsim b
+a\dots\restriction b	L	a\dots\restriction b
+a\dots\rightarrowtail b	L	a\dots\rightarrowtail b
+a\dots\rightleftarrows b	L	a\dots\rightleftarrows b
+a\dots\rightleftharpoons b	L	a\dots\rightleftharpoons b
+a\dots\rightrightarrows b	L	a\dots\rightrightarrows b
+a\dots\rightsquigarrow b	L	a\dots\rightsquigarrow b
+a\dots\leadsto b	L	a\dots\rightsquigarrow b
+a\dots\risingdotseq b	L	a\dots\risingdotseq b
+a\dots\Rrightarrow b	L	a\dots\Rrightarrow b
+a\dots\Rsh b	L	a\dots\Rsh b
+a\dots\sqsubset b	L	a\dots\sqsubset b
+a\dots\sqsupset b	L	a\dots\sqsupset b
+a\dots\Subset b	L	a\dots\Subset b
+a\dots\subseteqq b	L	a\dots\subseteqq b
+a\dots\subsetneq b	L	a\dots\subsetneq b
+a\dots\subsetneqq b	L	a\dots\subsetneqq b
+a\dots\succapprox b	L	a\dots\succapprox b
+a\dots\succcurlyeq b	L	a\dots\succcurlyeq b
+a\dots\succnapprox b	L	a\dots\succnapprox b
+a\dots\succneqq b	L	a\dots\succneqq b
+a\dots\succnsim b	L	a\dots\succnsim b
+a\dots\succsim b	L	a\dots\succsim b
+a\dots\Supset b	L	a\dots\Supset b
+a\dots\supseteqq b	L	a\dots\supseteqq b
+a\dots\supsetneq b	L	a\dots\supsetneq b
+a\dots\supsetneqq b	L	a\dots\supsetneqq b
+a\dots\therefore b	L	a\dots\therefore b
+a\dots\trianglelefteq b	L	a\dots\trianglelefteq b
+a\dots\triangleq b	L	a\dots\triangleq b
+a\dots\trianglerighteq b	L	a\dots\trianglerighteq b
+a\dots\twoheadleftarrow b	L	a\dots\twoheadleftarrow b
+a\dots\twoheadrightarrow b	L	a\dots\twoheadrightarrow b
+a\dots\upharpoonleft b	L	a\dots\upharpoonleft b
+a\dots\upharpoonright b	L	a\dots\restriction b
+a\dots\upuparrows b	L	a\dots\upuparrows b
+a\dots\vartriangle b	L	a\dots\vartriangle b
+a\dots\vartriangleleft b	L	a\dots\vartriangleleft b
+a\dots\vartriangleright b	L	a\dots\vartriangleright b
+a\dots\Vdash b	L	a\dots\Vdash b
+a\dots\vDash b	L	a\dots\vDash b
+a\dots\Vvdash b	L	a\dots\Vvdash b
+a\dots\to b	L	a\dots\to b
+a\dots\rightarrow b	L	a\dots\to b
+a\dots\leftarrow b	L	a\dots\leftarrow b
+a\dots\gets b	L	a\dots\leftarrow b
+a\dots\Rightarrow b	L	a\dots\Rightarrow b
+a\dots\Leftarrow b	L	a\dots\Leftarrow b
+a\dots\Leftrightarrow b	L	a\dots\Leftrightarrow b
+a\dots\leftrightarrow b	L	a\dots\leftrightarrow b
+a\dots\longrightarrow b	L	a\dots\longrightarrow b
+a\dots\longleftarrow b	L	a\dots\longleftarrow b
+a\dots\Longrightarrow b	L	a\dots\Longrightarrow b
+a\dots\Longleftrightarrow b	L	a\dots\Longleftrightarrow b
+a\dots\mapsto b	L	a\dots\mapsto b
+a\dots\implies b	L	a\dots\;\Longrightarrow\;b
+a\dots\iff b	L	a\dots\;\Longleftrightarrow\;b
+a\dots\uparrow b	L	a\dots\uparrow b
+a\dots\downarrow b	L	a\dots\downarrow b
+a\dots\hookleftarrow b	L	a\dots\hookleftarrow b
+a\dots\hookrightarrow b	L	a\dots\hookrightarrow b
+a\dots\leftharpoondown b	L	a\dots\leftharpoondown b
+a\dots\leftharpoonup b	L	a\dots\leftharpoonup b
+a\dots\rightharpoondown b	L	a\dots\rightharpoondown b
+a\dots\rightharpoonup b	L	a\dots\rightharpoonup b
+a\dots\Longleftarrow b	L	a\dots\Longleftarrow b
+a\dots\longleftrightarrow b	L	a\dots\longleftrightarrow b
+a\dots\longmapsto b	L	a\dots\longmapsto b
+a\dots\nearrow b	L	a\dots\nearrow b
+a\dots\nwarrow b	L	a\dots\nwarrow b
+a\dots\searrow b	L	a\dots\searrow b
+a\dots\swarrow b	L	a\dots\swarrow b
+a\dots\Uparrow b	L	a\dots\Uparrow b
+a\dots\Downarrow b	L	a\dots\Downarrow b
+a\dots\updownarrow b	L	a\dots\updownarrow b
+a\dots\Updownarrow b	L	a\dots\Updownarrow b
+a\dots\impliedby b	L	a\dots\;\Longleftarrow\;b
+a\dots\infty b	L	a\dots\infty b
+a\dots\partial b	L	a\dots\partial b
+a\dots\nabla b	L	a\dots\nabla b
+a\dots\forall b	L	a\dots\forall b
+a\dots\exists b	L	a\dots\exists b
+a\dots\emptyset b	L	a\dots\emptyset b
+a\dots\varnothing b	L	a\dots\emptyset b
+a\dots\hbar b	L	a\dots\hbar b
+a\dots\ell b	L	a\dots\ell b
+a\dots\Re b	L	a\dots\Re b
+a\dots\Im b	L	a\dots\Im b
+a\dots\aleph b	L	a\dots\aleph b
+a\dots\angle b	L	a\dots\angle b
+a\dots\prime b	L	a\dots'b
+a\dots\dots b	LL	a\dots\dots b
+a\dots\ldots b	LL	a\dots\dots b
+a\dots\cdots b	LC	a\dots\cdots b
+a\dots\vdots b	L	a\dots\vdots b
+a\dots\ddots b	L	a\dots\ddots b
+a\dots\clubsuit b	L	a\dots\clubsuit b
+a\dots\diamondsuit b	L	a\dots\diamondsuit b
+a\dots\heartsuit b	L	a\dots\heartsuit b
+a\dots\spadesuit b	L	a\dots\spadesuit b
+a\dots\flat b	L	a\dots\flat b
+a\dots\natural b	L	a\dots\natural b
+a\dots\sharp b	L	a\dots\sharp b
+a\dots\wp b	L	a\dots\wp b
+a\dots\surd b	L	a\dots\surd b
+a\dots\triangle b	L	a\dots\triangle b
+a\dots\imath b	L	a\dots\imath b
+a\dots\jmath b	L	a\dots\jmath b
+a\dots\mathdollar b	L	a\dots\$b
+a\dots\mathparagraph b	L	a\dots\mathparagraph b
+a\dots\mathsection b	L	a\dots\mathsection b
+a\dots\mathsterling b	L	a\dots\mathsterling b
+a\dots\mathellipsis b	LL	a\dots\dots b
+a\dots\cdotp b	L	a\dots\centerdot b
+a\dots\colon b	L	a\dots\colon b
+a\dots\dotsb b	LC	a\dots\cdots b
+a\dots\dotsi b	LC	a\dots\cdots b
+a\dots\dotsm b	LC	a\dots\cdots b
+a\dots\dotsc b	LL	a\dots\dots b
+a\dots\dotso b	LL	a\dots\dots b
+a\dots\hdots b	LL	a\dots\dots b
+a\dots\backprime b	L	a\dots\backprime b
+a\dots\Bbbk b	L	a\dots\Bbbk b
+a\dots\beth b	L	a\dots\beth b
+a\dots\bigstar b	L	a\dots\bigstar b
+a\dots\blacklozenge b	L	a\dots\blacklozenge b
+a\dots\blacksquare b	L	a\dots\blacksquare b
+a\dots\blacktriangle b	L	a\dots\blacktriangle b
+a\dots\blacktriangledown b	L	a\dots\blacktriangledown b
+a\dots\checkmark b	L	a\dots\checkmark b
+a\dots\circledR b	L	a\dots\circledR b
+a\dots\circledS b	L	a\dots\circledS b
+a\dots\complement b	L	a\dots\complement b
+a\dots\daleth b	L	a\dots\daleth b
+a\dots\diagdown b	L	a\dots\diagdown b
+a\dots\diagup b	L	a\dots\diagup b
+a\dots\digamma b	L	a\dots\digamma b
+a\dots\eth b	L	a\dots\eth b
+a\dots\Finv b	L	a\dots\Finv b
+a\dots\Game b	L	a\dots\Game b
+a\dots\gimel b	L	a\dots\gimel b
+a\dots\hslash b	L	a\dots\hbar b
+a\dots\lozenge b	L	a\dots\lozenge b
+a\dots\Diamond b	L	a\dots\lozenge b
+a\dots\maltese b	L	a\dots\maltese b
+a\dots\measuredangle b	L	a\dots\measuredangle b
+a\dots\mho b	L	a\dots\mho b
+a\dots\nexists b	L	a\dots\nexists b
+a\dots\sphericalangle b	L	a\dots\sphericalangle b
+a\dots\square b	L	a\dots\square b
+a\dots\Box b	L	a\dots\square b
+a\dots\triangledown b	L	a\dots\triangledown b
+a\dots\varkappa b	L	a\dots\varkappa b
+a\dots\yen b	L	a\dots\yen b
+a\dots\langle b	L	a\dots\langle b
+a\dots\rangle b	L	a\dots\rangle b
+a\dots\lfloor b	L	a\dots\lfloor b
+a\dots\rfloor b	L	a\dots\rfloor b
+a\dots\lceil b	L	a\dots\lceil b
+a\dots\rceil b	L	a\dots\rceil b
+a\dots\lvert b	L	a\dots|b
+a\dots\rvert b	L	a\dots|b
+a\dots\lVert b	L	a\dots\lVert b
+a\dots\rVert b	L	a\dots\lVert b
+a\dots\vert b	L	a\dots|b
+a\dots\Vert b	L	a\dots\lVert b
+a\dots\lbrace b	L	a\dots\{b
+a\dots\rbrace b	L	a\dots\}b
+a\dots\backslash b	L	a\dots\backslash b
+a\dots\llcorner b	L	a\dots\llcorner b
+a\dots\lrcorner b	L	a\dots\lrcorner b
+a\dots\ulcorner b	L	a\dots\ulcorner b
+a\dots\urcorner b	L	a\dots\urcorner b
+a\dots\sum b	L	a\dots\sum b
+a\dots\prod b	L	a\dots\prod b
+a\dots\coprod b	L	a\dots\coprod b
+a\dots\int b	L	a\dots\int b
+a\dots\iint b	L	a\dots\iint b
+a\dots\iiint b	L	a\dots\iiint b
+a\dots\oint b	L	a\dots\oint b
+a\dots\bigcup b	L	a\dots\bigcup b
+a\dots\bigcap b	L	a\dots\bigcap b
+a\dots\bigoplus b	L	a\dots\bigoplus b
+a\dots\bigotimes b	L	a\dots\bigotimes b
+a\dots\bigodot b	L	a\dots\bigodot b
+a\dots\bigsqcup b	L	a\dots\bigsqcup b
+a\dots\biguplus b	L	a\dots\biguplus b
+a\dots\bigvee b	L	a\dots\bigvee b
+a\dots\bigwedge b	L	a\dots\bigwedge b
+a\dots\iiiint b	L	a\dots\iiiint b
+a\dots\Acute{x} b	L	a\dots\acute{x}b
+a\dots\Bab{x} b	L	a\dots\left\{x\right\}b
+a\dots\Bar{x} b	L	a\dots\bar{x}b
+a\dots\Big( b	L	a\dots(b
+a\dots\Bigg( b	L	a\dots(b
+a\dots\Biggl( b	L	a\dots(b
+a\dots\Biggm| b	L	a\dots|b
+a\dots\Biggr) b	L	a\dots)b
+a\dots\Bigl( b	L	a\dots(b
+a\dots\Bigm| b	L	a\dots|b
+a\dots\Bigr) b	L	a\dots)b
+a\dots\Breve{x} b	L	a\dots\breve{x}b
+a\dots\Check{x} b	L	a\dots\check{x}b
+a\dots\Ddot{x} b	L	a\dots\ddot{x}b
+a\dots\Dot{x} b	L	a\dots\dot{x}b
+a\dots\Grave{x} b	L	a\dots\grave{x}b
+a\dots\Hat{x} b	L	a\dots\hat{x}b
+a\dots\Pr b	L	a\dots\Pr b
+a\dots\Tilde{x} b	L	a\dots\tilde{x}b
+a\dots\Vab{x} b	L	a\dots\left\lVert x\right\lVert b
+a\dots\Vec{x} b	L	a\dots\vec{x}b
+a\dots\aab{x} b	L	a\dots\left\langle x\right\rangle b
+a\dots\ab(x) b	L	a\dots\left(x\right)b
+a\dots\acute{x} b	L	a\dots\acute{x}b
+a\dots\arccos b	L	a\dots\arccos b
+a\dots\arcsin b	L	a\dots\arcsin b
+a\dots\arctan b	L	a\dots\arctan b
+a\dots\arg b	L	a\dots\arg b
+a\dots\bab{x} b	L	a\dots\left[x\right]b
+a\dots\bar{x} b	L	a\dots\bar{x}b
+a\dots\bcancel{x} b	L	a\dots\bcancel{x}b
+a\dots\begin{matrix}x\end{matrix} b	L	a\dots\begin{matrix}x\end{matrix}b
+a\dots\big( b	L	a\dots(b
+a\dots\bigg( b	L	a\dots(b
+a\dots\biggl( b	L	a\dots(b
+a\dots\biggm| b	L	a\dots|b
+a\dots\biggr) b	L	a\dots)b
+a\dots\bigl( b	L	a\dots(b
+a\dots\bigm| b	L	a\dots|b
+a\dots\bigr) b	L	a\dots)b
+a\dots\binom{x}{y} b	L	a\dots\binom{x}{y}b
+a\dots\bm{x} b	L	a\dots\boldsymbol{x}b
+a\dots\bmod b b	L	a\dots\:\mathrm{mod}\:bb
+a\dots\boldsymbol{x} b	L	a\dots\boldsymbol{x}b
+a\dots\boxed{x} b	L	a\dots\boxed{x}b
+a\dots\breve{x} b	L	a\dots\breve{x}b
+a\dots\cancel{x} b	L	a\dots\cancel{x}b
+a\dots\cfrac{x}{y} b	ERR	UnsupportedCommand at 6: \cfrac
+a\dots\check{x} b	L	a\dots\check{x}b
+a\dots\color{red}x b	L	a\dots\color[HTML]{FF0000}xb
+a\dots\cos b	L	a\dots\cos b
+a\dots\cosh b	L	a\dots\cosh b
+a\dots\cot b	L	a\dots\cot b
+a\dots\coth b	L	a\dots\coth b
+a\dots\csc b	L	a\dots\csc b
+a\dots\dbinom{x}{y} b	ERR	UnsupportedCommand at 6: \dbinom
+a\dots\ddddot{x} b	L	a\dots\ddddot{x}b
+a\dots\dddot{x} b	L	a\dots\dddot{x}b
+a\dots\ddot{x} b	L	a\dots\ddot{x}b
+a\dots\deg b	L	a\dots\deg b
+a\dots\det b	L	a\dots\det b
+a\dots\dfrac{x}{y} b	ERR	UnsupportedCommand at 6: \dfrac
+a\dots\dim b	L	a\dots\dim b
+a\dots\displaystyle b	L	a\dots b
+a\dots\dot{x} b	L	a\dots\dot{x}b
+a\dots\enspace b	L	a\dots\enspace b
+a\dots\ensuremath{x} b	L	a\dots xb
+a\dots\exp b	L	a\dots\exp b
+a\dots\frac{x}{y} b	L	a\dots\frac{x}{y}b
+a\dots\gcd b	L	a\dots\gcd b
+a\dots\grave{x} b	L	a\dots\grave{x}b
+a\dots\hat{x} b	L	a\dots\hat{x}b
+a\dots\hom b	L	a\dots\hom b
+a\dots\hphantom{x} b	L	a\dots\hphantom{x}b
+a\dots\inf b	L	a\dots\inf b
+a\dots\injlim b	L	a\dots\injlim b
+a\dots\ker b	L	a\dots\ker b
+a\dots\label{x} b	L	a\dots b
+a\dots\left(x\right) b	L	a\dots\left(x\right)b
+a\dots\lg b	L	a\dots\lg b
+a\dots\lim b	L	a\dots\lim b
+a\dots\liminf b	L	a\dots\liminf b
+a\dots\limsup b	L	a\dots\limsup b
+a\dots\ln b	L	a\dots\ln b
+a\dots\log b	L	a\dots\log b
+a\dots\mathbb{x} b	L	a\dots\mathbb{x}b
+a\dots\mathbf{x} b	L	a\dots\mathbf{x}b
+a\dots\mathcal{x} b	L	a\dots\mathcal{x}b
+a\dots\mathfrak{x} b	L	a\dots\mathfrak{x}b
+a\dots\mathit{x} b	L	a\dots\mathit{x}b
+a\dots\mathnormal{x} b	L	a\dots\mathit{x}b
+a\dots\mathring{x} b	L	a\dots\mathring{x}b
+a\dots\mathrlap{x} b	L	a\dots\mathrlap{x}b
+a\dots\mathrm{x} b	L	a\dots\mathrm{x}b
+a\dots\mathsf{x} b	L	a\dots\mathsf{x}b
+a\dots\mathstrut b	L	a\dots\vphantom{(}b
+a\dots\mathtt{x} b	L	a\dots\mathtt{x}b
+a\dots\max b	L	a\dots\max b
+a\dots\mbox{x} b	L	a\dots\text{x}b
+a\dots\medspace b	L	a\dots\:b
+a\dots\min b	L	a\dots\min b
+a\dots\mod b b	L	a\dots\quad\mathrm{mod}\,\,bb
+a\dots\negmedspace b	L	a\dots b
+a\dots\negthickspace b	L	a\dots b
+a\dots\negthinspace b	L	a\dots b
+a\dots\nicefrac{x}{y} b	L	a\dots\sfrac{x}{y}b
+a\dots\nobreakspace b	L	a\dots\nobreakspace b
+a\dots\not= b	L	a\dots\neq b
+a\dots\operatorname{x} b	L	a\dots\operatorname{x}b
+a\dots\operatornamewithlimits{x} b	L	a\dots\operatorname{x}b
+a\dots\overbrace{x} b	L	a\dots\overbrace{x}b
+a\dots\overbracket{x} b	L	a\dots\overbracket{x}b
+a\dots\overleftarrow{x} b	L	a\dots\overleftarrow{x}b
+a\dots\overleftrightarrow{x} b	L	a\dots\overleftrightarrow{x}b
+a\dots\overline{x} b	L	a\dots\overline{x}b
+a\dots\overparen{x} b	L	a\dots\overparen{x}b
+a\dots\overrightarrow{x} b	L	a\dots\overrightarrow{x}b
+a\dots\overset{x}{y} b	L	a\dots\overset{x}{y}b
+a\dots\pab{x} b	L	a\dots\left(x\right)b
+a\dots\phantom{x} b	L	a\dots\phantom{x}b
+a\dots\pmod{x} b	L	a\dots\quad(\mathrm{mod}\,\,x)b
+a\dots\pod{x} b	L	a\dots\quad(x)b
+a\dots\prescript{a}{b}{c} b	L	a\dots\prescript{a}{b}{c}b
+a\dots\projlim b	L	a\dots\projlim b
+a\dots\qquad b	L	a\dots\quad\quad b
+a\dots\quad b	L	a\dots\quad b
+a\dots\scriptscriptstyle b	L	a\dots\scriptscriptstyle b
+a\dots\scriptstyle b	L	a\dots\scriptstyle b
+a\dots\sec b	L	a\dots\sec b
+a\dots\sfrac{x}{y} b	L	a\dots\sfrac{x}{y}b
+a\dots\sideset{}{'}\sum b	ERR	UnsupportedCommand at 6: \sideset
+a\dots\sin b	L	a\dots\sin b
+a\dots\sinh b	L	a\dots\sinh b
+a\dots\smash{x} b	L	a\dots\smash{x}b
+a\dots\sqrt{x} b	L	a\dots\sqrt{x}b
+a\dots\stackrel{x}{y} b	L	a\dots\overset{x}{y}b
+a\dots\sup b	L	a\dots\sup b
+a\dots\tan b	L	a\dots\tan b
+a\dots\tanh b	L	a\dots\tanh b
+a\dots\tbinom{x}{y} b	L	a\dots\binom{x}{y}b
+a\dots\tccelsius b	L	a\dots℃b
+a\dots\tccentigrade b	L	a\dots℃b
+a\dots\tcdegree b	L	a\dots°b
+a\dots\tcmu b	L	a\dots\mathrm{µ}b
+a\dots\tcohm b	L	a\dots\mathrm{Ω}b
+a\dots\tcpertenthousand b	L	a\dots‱b
+a\dots\tcperthousand b	L	a\dots‰b
+a\dots\text{x} b	L	a\dots\text{x}b
+a\dots\textbf{x} b	L	a\dots\textbf{x}b
+a\dots\textcolor{red}{x} b	L	a\dots{\color[HTML]{FF0000}x}b
+a\dots\textit{x} b	L	a\dots\textit{x}b
+a\dots\textrm{x} b	L	a\dots\text{x}b
+a\dots\textstyle b	L	a\dots b
+a\dots\tfrac{x}{y} b	L	a\dots\frac{x}{y}b
+a\dots\thickspace b	L	a\dots\;b
+a\dots\thinspace b	L	a\dots\,b
+a\dots\tilde{x} b	L	a\dots\tilde{x}b
+a\dots\underbrace{x} b	L	a\dots\underbrace{x}b
+a\dots\underbracket{x} b	L	a\dots\underbracket{x}b
+a\dots\underleftarrow{x} b	L	a\dots\underleftarrow{x}b
+a\dots\underleftrightarrow{x} b	L	a\dots\underleftrightarrow{x}b
+a\dots\underline{x} b	L	a\dots\underline{x}b
+a\dots\underparen{x} b	L	a\dots\underparen{x}b
+a\dots\underrightarrow{x} b	L	a\dots\underrightarrow{x}b
+a\dots\underset{x}{y} b	L	a\dots\underset{x}{y}b
+a\dots\vab{x} b	L	a\dots\left|x\right|b
+a\dots\vec{x} b	L	a\dots\vec{x}b
+a\dots\vphantom{x} b	L	a\dots\vphantom{x}b
+a\dots\widehat{x} b	L	a\dots\hat{x}b
+a\dots\widetilde{x} b	L	a\dots\tilde{x}b
+a\dots\xcancel{x} b	L	a\dots\xcancel{x}b
+a\dots\xleftarrow{x} b	L	a\dots\xleftarrow{x}b
+a\dots\xrightarrow{x} b	L	a\dots\xrightarrow{x}b
+a\dots +b	L	a\dots+b
+a\dots{}+b	L	a\dots+b
+a\dots~+b	L	a\dots\nobreakspace+b
+a\dots%c<NL>+b	L	a\dots+b
+a\dots\boldsymbol\sum b	L	a\dots\sum\boldsymbol{b}
+a\dots\boldsymbol{\sum}b	L	a\dots{\sum}b
+a\dots\boldsymbol{,}b	L	a\dots\boldsymbol{,}b
+a\dots\boldsymbol{=}b	L	a\dots\boldsymbol{=}b
+a\dots\boldsymbol{\le}b	L	a\dots\boldsymbol{\leq}b
+a\dots\boldsymbol{\int}b	L	a\dots{\int}b
+a\dots\boldsymbol{\not=}b	L	a\dots\boldsymbol{\neq}b
+a\dots\boldsymbol{{+}}b	L	a\dots\boldsymbol{+}b
+a\dots\boldsymbol +b	L	a\dots\boldsymbol{+}b
+a\dots\bm{+}b	L	a\dots\boldsymbol{+}b
+a\dots\mathstrut+b	L	a\dots\vphantom{(}+b
+\left(a\dots\middle|b\right)	L	\left(a\dots\middle|b\right)
+\left(a\dots\right)	L	\left(a\dots\right)
+a\dots\relax+b	ERR	UnsupportedCommand at 6: \relax
+\text{a\dots b}		\text{a\textbackslash{}dots b}
+\text{a\dots+b}		\text{a\textbackslash{}dots+b}
+\mbox{a\dots+b}		\text{a\textbackslash{}dots+b}
+a\dots\smallint b	ERR	UnsupportedCommand at 6: \smallint
+a\dots\idotsint b	ERR	UnsupportedCommand at 6: \idotsint
+a\dots\lhd b	ERR	UnsupportedCommand at 6: \lhd
+a\dots\shortmid b	ERR	UnsupportedCommand at 6: \shortmid
+a\dots\ldotp b	ERR	UnsupportedCommand at 6: \ldotp
+a\dots\mathord{+}b	ERR	UnsupportedCommand at 6: \mathord
+a\dots\pmb{+}b	ERR	UnsupportedCommand at 6: \pmb
+a\dots\iff b	L	a\dots\;\Longleftrightarrow\;b
+a\dots\impliedby b	L	a\dots\;\Longleftarrow\;b
+a\dots\Longleftrightarrow b	L	a\dots\Longleftrightarrow b
+a\dots\longleftrightarrow b	L	a\dots\longleftrightarrow b
+a\dots\Longleftarrow b	L	a\dots\Longleftarrow b
+a\dots\longleftarrow b	L	a\dots\longleftarrow b
+a\dots\mapsto b	L	a\dots\mapsto b
+a\dots\ne b	L	a\dots\neq b
+a\dots\neq b	L	a\dots\neq b
+a\dots\not\neq b	ERR	UnsupportedCommand at 6: \not\neq
+a\dots\not\equiv b	L	a\dots≢b
+a\dots\not{=} b	ERR	UnsupportedCommand at 6: \not{
+a\dots\not\mid b	L	a\dots\nmid b
+a\dots\not a	ERR	UnsupportedCommand at 6: \not a
+a\dots\color{red}{+}b	L	a\dots\color[HTML]{FF0000}+b
+a\dots\textstyle+b	L	a\dots+b
+a\dots\scriptstyle+b	L	a\dots\scriptstyle+b
+a\dots\label{q}+b	L	a\dots+b
+a\dots\nonumber+b	ERR	MisplacedToken at 6: 
+a\dots\Bigm|b	L	a\dots|b
+a\dots\bigm\vert b	L	a\dots|b
+a\dots\vert b	L	a\dots|b
+a\dots\mid b	L	a\dots\mid b
+a\dots\backslash b	L	a\dots\backslash b
+a\dots\prime b	L	a\dots'b
+a\dots\top b	ERR	UnsupportedCommand at 6: \top
+a\dots\bot b	ERR	UnsupportedCommand at 6: \bot
+a\dots\dotsb b	LC	a\dots\cdots b
+a\dots\dotsc b	LL	a\dots\dots b
+a\dots\hdots b	LL	a\dots\dots b
+a\dots\mathellipsis b	LL	a\dots\dots b
+a\dots\dots b	LL	a\dots\dots b
+\ldots+b	L	\dots+b
+\dots\dots+b	LL	\dots\dots+b
+a\dots\cdots+b	LC	a\dots\cdots+b
+a\dots\;+b	L	a\dots\;+b
+a\dots\quad+b	L	a\dots\quad+b
+a\dots\enspace+b	L	a\dots\enspace+b
+a\dots\ +b	L	a\dots\ +b
+a\dots\! +b	L	a\dots+b

@@ -1,0 +1,43 @@
+1	a\dots\shortmid b	centred	
+2	a\dots\shortparallel b	centred	
+3	a\dots\nshortmid b	centred	
+4	a\dots\nshortparallel b	centred	
+5	a\dots\thicksim b	centred	
+6	a\dots\thickapprox b	centred	
+7	a\dots\smallsmile b	centred	
+8	a\dots\smallfrown b	centred	
+9	a\dots\smallsetminus b	centred	
+10	a\dots\varpropto b	centred	
+11	a\dots\varsubsetneq b	centred	
+12	a\dots\varsupsetneq b	centred	
+13	a\dots\varsubsetneqq b	centred	
+14	a\dots\varsupsetneqq b	centred	
+15	a\dots\lvertneqq b	centred	
+16	a\dots\gvertneqq b	centred	
+17	a\dots\lhd b	centred	
+18	a\dots\rhd b	centred	
+19	a\dots\unlhd b	centred	
+20	a\dots\unrhd b	centred	
+21	a\dots\arrowvert b	low	
+22	a\dots\Arrowvert b	low	
+23	a\dots\bracevert b	low	
+24	a\dots\lgroup b	low	
+25	a\dots\rgroup b	low	
+26	a\dots\ldotp b	low	
+27	a\dots\smallint b	low	
+28	a\dots\idotsint b	centred	
+29	a\dots\varlimsup b	low	
+30	a\dots\varliminf b	low	
+31	a\dots\varinjlim b	low	
+32	a\dots\varprojlim b	low	
+33	a\dots\pmb{+}b	low	
+34	a\dots\mathpunct{+}b	low	
+35	a\dots\mathord{+}b	low	
+36	a\dots\mathopen{+}b	low	
+37	a\dots\mathclose{+}b	low	
+38	a\dots\tcdigitoldstyle{+}b	low	
+39	a\dots\mathclap{+}b	low	
+40	a\dots\mathllap{+}b	low	
+41	a\dots\vspace{1em}+b	low	
+42	a\dots\hfill b	low	
+# TeX error in case 38 ! Undefined control sequence.

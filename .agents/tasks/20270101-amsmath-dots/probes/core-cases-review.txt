@@ -1,0 +1,8 @@
+\operatorname*{a\dots+b}x
+\operatornamewithlimits{a\dots+b}x
+a\dots≠b
+a\dots↑b
+a\dots\idotsint b	approx
+a\dots\hfill+b	approx
+a\dots\vspace{1em}+b	approx
+a\dots\tag{$a\dots+b$}	display

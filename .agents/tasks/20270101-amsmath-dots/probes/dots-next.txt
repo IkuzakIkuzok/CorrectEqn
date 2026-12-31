@@ -1,0 +1,182 @@
+a\dots+b
+a\dots-b
+a\dots=b
+a\dots<b
+a\dots>b
+a\dots*b
+a\dots:b
+a\dots,b
+a\dots;b
+a\dots.b
+a\dots)b
+a\dots(b
+a\dots]b
+a\dots[b
+a\dots|b
+a\dots/b
+a\dots\}b
+a\dots\{b
+a\dots b
+a\dots1
+a\dots\alpha
+a\dots\cdot b
+a\dots\times b
+a\dots\pm b
+a\dots\le b
+a\dots\leq b
+a\dots\to b
+a\dots\rightarrow b
+a\dots\Rightarrow b
+a\dots\longrightarrow b
+a\dots\Longrightarrow b
+a\dots\implies b
+a\dots\impliedby b
+a\dots\iff b
+a\dots\mapsto b
+a\dots\longmapsto b
+a\dots\hookrightarrow b
+a\dots\doteq b
+a\dots\And b
+a\dots\not= b
+a\dots\neq b
+a\dots\ne b
+a\dots\in b
+a\dots\subset b
+a\dots\cup b
+a\dots\cap b
+a\dots\setminus b
+a\dots\circ b
+a\dots\bullet b
+a\dots\oplus b
+a\dots\otimes b
+a\dots\wedge b
+a\dots\vee b
+a\dots\div b
+a\dots\ast b
+a\dots\star b
+a\dots\mid b
+a\dots\cong b
+a\dots\equiv b
+a\dots\sim b
+a\dots\approx b
+a\dots\propto b
+a\dots\perp b
+a\dots\parallel b
+a\dots\gets b
+a\dots\leftarrow b
+a\dots\uparrow b
+a\dots\leqslant b
+a\dots\lesssim b
+a\dots\nleq b
+a\dots\ltimes b
+a\dots\dotplus b
+a\dots\boxplus b
+a\dots\because b
+a\dots\therefore b
+a\dots\lhd b
+a\dots\smallsetminus b
+a\dots\sum b
+a\dots\prod b
+a\dots\coprod b
+a\dots\bigcup b
+a\dots\bigoplus b
+a\dots\int b
+a\dots\oint b
+a\dots\iint b
+a\dots\iiint b
+a\dots\idotsint b
+a\dots\lim b
+a\dots\sin b
+a\dots\log b
+a\dots\max b
+a\dots\operatorname{f} b
+a\dots\frac12
+a\dots\sqrt2
+a\dots\mathbin{x}b
+a\dots\mathrel{x}b
+a\dots\mathop{x}b
+a\dots\mathord{x}b
+a\dots\mathpunct{x}b
+a\dots\boldsymbol{+}b
+a\dots\boldsymbol{a}b
+a\dots\mathbf{+}b
+a\dots\mathrm{d}b
+a\dots{+}b
+a\dots\,+b
+a\dots\;b
+a\dots\quad b
+a\dots\left(b\right)
+a\dots\big(b
+a\dots\langle b
+a\dots\vert b
+a\dots\lvert b
+a\dots\colon b
+a\dots\infty
+a\dots\partial b
+a\dots\prime
+a\dots'
+a\dots_1
+a\dots^2
+a\dots\ldots
+a\dots\cdots
+a\dots\dots
+a\dots\dotsb
+a\dots\vdots
+a\dots\text{a}
+a\dots\textbf{a}
+a\dots\bmod b
+a\dots\pmod{b}
+a\dots\xrightarrow{c}b
+a\dots\overset{c}{=}b
+a\dots\stackrel{c}{=}b
+a\dots\underbrace{c}b
+a\dots\hat{c}b
+a\dots\color{red}+b
+a\dots\textcolor{red}{+}b
+a\dots\displaystyle+b
+a\dots\DOTSB b
+a\dots\DOTSI b
+a\dots\DOTSX b
+a\dots\plusmacro b
+a\dots\relmacro b
+a\dots\binmacro b
+a\dots\lemacro b
+a\dots\intmacro b
+a\dots\summacro b
+{a\dots}+b
+a\dots
+\begin{aligned}a\dots&=b\end{aligned}
+\begin{aligned}a\dots\\b\end{aligned}
+\left(a\dots\right)+b
+\frac{a\dots}{b}+c
+a\dots\ \text{x}
+a\dots\mathstrut+b
+a\dots\phantom{+}b
+a\dots\hphantom{x}+b
+a\dots\label{x}+b
+a\dots\nolimits b
+\dots+b
+a\dots\dots+b
+a\dots\ldots+b
+a\dots\cdots b
+a\dots\cdotp b
+a\dots\ldotp b
+a\dots\colon+b
+a\dots\Pr b
+a\dots\det b
+a\dots\varinjlim b
+a\dots\injlim b
+a\dots\sideset{}{'}\sum b
+a\dots\bigl( b
+a\dots\Big( b
+a\dots\middle| b
+a\dots\mathcal{A}
+a\dots\mathbb{R}
+a\dots\mathit{+}b
+a\dots\mathrm{+}b
+a\dots\ensuremath{+}b
+a\dots\hbox{+}b
+a\dots\mbox{+}b
+a\dots\not\in b
+a\dots\notin b
+a\dots\nmid b

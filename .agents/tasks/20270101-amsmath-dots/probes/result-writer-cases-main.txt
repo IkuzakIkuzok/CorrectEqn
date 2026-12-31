@@ -1,0 +1,30 @@
+a+\ldots+b	L	a|+|…|+|b	a+\dots+b
+a_1+\dots+a_n	L	a|1|+|…|+|a|n	a_{1}+\dots+a_{n}
+x_1,\dots,x_n	L	x|1|,| |…|,| |x|n	x_{1},\dots,x_{n}
+a\dots b	L	a|…|b	a\dots b
+{a\dots}+b	L	a|…|+|b	a\dots+b
+a\dots{}+b	L	a|…|+|b	a\dots+b
+a\ldots\boldsymbol{+}b	L	a|…|+|b	a\dots\boldsymbol{+}b
+a\ldots\boldsymbol{a}b	L	a|…|a|b	a\dots\boldsymbol{a}b
+a\ldots\le b	L	a|…|≤|b	a\dots\leq b
+a\dots\neq b	L	a|…|≠|b	a\dots\neq b
+a\ldots\not=b	L	a|…|≠|b	a\dots\neq b
+\operatorname{a\ldots+b}x	L	a…+b|x	\operatorname{a\dots+b}x
+\operatorname{a\ldots,b}x	L	a…,b|x	\operatorname{a\dots,b}x
+\mathrm{a\ldots=b}	L	a|…|=|b	\mathrm{a\dots=b}
+\ldots\sum_i b	L	…|i|b	\dots\sum_{i}b
+a\ldots\cdotp b	L	a|…|·|b	a\dots\centerdot b
+a\ldots\ldots+b	LL	a|…|…|+|b	a\dots\dots+b
+\mathbf{\ldots}+b	L	…|+|b	\mathbf{\dots}+b
+{\color{red}\ldots}+b	L	…|+|b	{\color[HTML]{FF0000}\dots}+b
+\sqrt{\ldots}+b	L	…|+|b	\sqrt{\dots}+b
+x^{\ldots}+b	L	x|…|+|b	x^{\dots}+b
+a\ldots−b	L	a|…|−|b	a\dots-b
+a\ldots→b	L	a|…|→|b	a\dots\to b
+a\ldots×b	L	a|…|×|b	a\dots\times b
+a+\ldots+\cdots+b	LC	a|+|…|+|⋯|+|b	a+\dots+\cdots+b
+\ldots	L	…	\dots
+\begin{aligned}a\ldots&=b\end{aligned}	display	L	a|…|&|=|b	\begin{align*}
+  a\dots &= b
+\end{align*}
+\text{a…+b}	L	a…+b	\text{a…+b}

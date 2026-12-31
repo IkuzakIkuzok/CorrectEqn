@@ -1,0 +1,14 @@
+a\dots×b
+a\dots±b
+a\dots·b
+a\dots→b
+a\dots≤b
+a\dots−b
+a\dots+b
+a\dots\neq b
+a\dots\times b
+a\dots,b
+a\dots∑b
+a\dots\sum b
+a\dots\cong b
+a\dots\uparrow b

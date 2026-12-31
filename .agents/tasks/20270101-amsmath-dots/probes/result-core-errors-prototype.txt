@@ -1,0 +1,9 @@
+a\dots\boldsymbol	ERR	MissingArgument at 17: \boldsymbol
+a\dots\boldsymbol{	ERR	UnbalancedGroup at 18: 
+a\dots\boldsymbol{+	ERR	UnbalancedGroup at 19: 
+a\dots\bm	ERR	MissingArgument at 9: \bm
+a\dots\boldsymbol\boldsymbol	ERR	MissingArgument at 28: \boldsymbol
+a\dots}	ERR	UnbalancedGroup at 6: 
+a\dots\leftroot{2}+b	ERR	UnsupportedCommand at 6: \leftroot
+\sqrt[\dots\leftroot{2}+]{x}	ERR	UnsupportedCommand at 11: \leftroot
+\sqrt[\dots\uproot{2}]{x}	ERR	UnsupportedCommand at 11: \uproot

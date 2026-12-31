@@ -1,0 +1,865 @@
+a\dots+b	centred	
+a\dots-b	centred	
+a\dots=b	centred	
+a\dots<b	centred	
+a\dots>b	centred	
+a\dots*b	centred	
+a\dots:b	centred	
+a\dots,b	low	
+a\dots;b	low	
+a\dots.b	low	
+a\dots)b	low	
+a\dots(b	low	
+a\dots]b	low	
+a\dots[b	low	
+a\dots|b	low	
+a\dots/b	low	
+a\dots\}b	low	
+a\dots\{b	low	
+a\dots b	low	
+a\dots1	low	
+a\dots\alpha	low	
+a\dots\cdot b	centred	
+a\dots\times b	centred	
+a\dots\pm b	centred	
+a\dots\le b	centred	
+a\dots\leq b	centred	
+a\dots\to b	centred	
+a\dots\rightarrow b	centred	
+a\dots\Rightarrow b	centred	
+a\dots\longrightarrow b	centred	
+a\dots\Longrightarrow b	centred	
+a\dots\implies b	centred	
+a\dots\impliedby b	centred	
+a\dots\iff b	centred	
+a\dots\mapsto b	centred	
+a\dots\longmapsto b	centred	
+a\dots\hookrightarrow b	centred	
+a\dots\doteq b	centred	
+a\dots\And b	centred	
+a\dots\not= b	centred	
+a\dots\neq b	low	
+a\dots\ne b	low	
+a\dots\in b	centred	
+a\dots\subset b	centred	
+a\dots\cup b	centred	
+a\dots\cap b	centred	
+a\dots\setminus b	centred	
+a\dots\circ b	centred	
+a\dots\bullet b	centred	
+a\dots\oplus b	centred	
+a\dots\otimes b	centred	
+a\dots\wedge b	centred	
+a\dots\vee b	centred	
+a\dots\div b	centred	
+a\dots\ast b	centred	
+a\dots\star b	centred	
+a\dots\mid b	centred	
+a\dots\cong b	low	
+a\dots\equiv b	centred	
+a\dots\sim b	centred	
+a\dots\approx b	centred	
+a\dots\propto b	centred	
+a\dots\perp b	centred	
+a\dots\parallel b	centred	
+a\dots\gets b	centred	
+a\dots\leftarrow b	centred	
+a\dots\uparrow b	low	
+a\dots\leqslant b	centred	
+a\dots\lesssim b	centred	
+a\dots\nleq b	centred	
+a\dots\ltimes b	centred	
+a\dots\dotplus b	centred	
+a\dots\boxplus b	centred	
+a\dots\because b	centred	
+a\dots\therefore b	centred	
+a\dots\lhd b	centred	
+a\dots\smallsetminus b	centred	
+a\dots\sum b	centred	
+a\dots\prod b	centred	
+a\dots\coprod b	centred	
+a\dots\bigcup b	centred	
+a\dots\bigoplus b	centred	
+a\dots\int b	centred	
+a\dots\oint b	centred	
+a\dots\iint b	centred	
+a\dots\iiint b	centred	
+a\dots\idotsint b	centred	
+a\dots\lim b	low	
+a\dots\sin b	low	
+a\dots\log b	low	
+a\dots\max b	low	
+a\dots\operatorname{f} b	low	
+a\dots\frac12	low	
+a\dots\sqrt2	low	
+a\dots\mathbin{x}b	low	
+a\dots\mathrel{x}b	low	
+a\dots\mathop{x}b	low	
+a\dots\mathord{x}b	low	
+a\dots\mathpunct{x}b	low	
+a\dots\boldsymbol{+}b	centred	
+a\dots\boldsymbol{a}b	low	
+a\dots\mathbf{+}b	low	
+a\dots\mathrm{d}b	low	
+a\dots{+}b	low	
+a\dots\,+b	low	
+a\dots\;b	low	
+a\dots\quad b	low	
+a\dots\left(b\right)	low	
+a\dots\big(b	low	
+a\dots\langle b	low	
+a\dots\vert b	low	
+a\dots\lvert b	low	
+a\dots\colon b	low	
+a\dots\infty	low	
+a\dots\partial b	low	
+a\dots\prime	low	
+a\dots'	low	
+a\dots_1	low	
+a\dots^2	low	
+a\dots\ldots	low	
+a\dots\cdots	low	
+a\dots\dots	low	
+a\dots\dotsb	low	
+a\dots\vdots	low	
+a\dots\text{a}	low	
+a\dots\textbf{a}	low	
+a\dots\bmod b	low	
+a\dots\pmod{b}	low	
+a\dots\xrightarrow{c}b	low	
+a\dots\overset{c}{=}b	low	
+a\dots\stackrel{c}{=}b	low	
+a\dots\underbrace{c}b	low	
+a\dots\hat{c}b	low	
+a\dots\color{red}+b	low	
+a\dots\textcolor{red}{+}b	low	
+a\dots\displaystyle+b	low	
+a\dots\DOTSB b	low	
+a\dots\DOTSI b	low	
+a\dots\DOTSX b	low	
+a\dots\plusmacro b	low	
+a\dots\relmacro b	centred	
+a\dots\binmacro b	centred	
+a\dots\lemacro b	low	
+a\dots\intmacro b	low	
+a\dots\summacro b	low	
+{a\dots}+b	low	
+a\dots	low	
+\begin{aligned}a\dots&=b\end{aligned}	low	
+\begin{aligned}a\dots\\b\end{aligned}	low	
+\left(a\dots\right)+b	low	
+\frac{a\dots}{b}+c	low	
+a\dots\ \text{x}	low	
+a\dots\mathstrut+b	low	
+a\dots\phantom{+}b	low	
+a\dots\hphantom{x}+b	low	
+a\dots\label{x}+b	low	
+a\dots\nolimits b	low	
+\dots+b	centred	
+a\dots\dots+b	low	
+a\dots\ldots+b	low	
+a\dots\cdots b	low	
+a\dots\cdotp b	low	
+a\dots\ldotp b	low	
+a\dots\colon+b	low	
+a\dots\Pr b	low	
+a\dots\det b	low	
+a\dots\varinjlim b	low	
+a\dots\injlim b	low	
+a\dots\sideset{}{'}\sum b	low	
+a\dots\bigl( b	low	
+a\dots\Big( b	low	
+a\dots\middle| b	low	
+a\dots\mathcal{A}	low	
+a\dots\mathbb{R}	low	
+a\dots\mathit{+}b	low	
+a\dots\mathrm{+}b	low	
+a\dots\ensuremath{+}b	low	
+a\dots\hbox{+}b	low	
+a\dots\mbox{+}b	low	
+a\dots\not\in b	centred	
+a\dots\notin b	low	
+a\dots\nmid b	centred	
+a\dots\alpha b	low	
+a\dots\beta b	low	
+a\dots\gamma b	low	
+a\dots\delta b	low	
+a\dots\epsilon b	low	
+a\dots\zeta b	low	
+a\dots\eta b	low	
+a\dots\theta b	low	
+a\dots\iota b	low	
+a\dots\kappa b	low	
+a\dots\lambda b	low	
+a\dots\mu b	low	
+a\dots\nu b	low	
+a\dots\xi b	low	
+a\dots\omicron b	low	
+a\dots\pi b	low	
+a\dots\rho b	low	
+a\dots\sigma b	low	
+a\dots\tau b	low	
+a\dots\upsilon b	low	
+a\dots\phi b	low	
+a\dots\chi b	low	
+a\dots\psi b	low	
+a\dots\omega b	low	
+a\dots\varepsilon b	low	
+a\dots\vartheta b	low	
+a\dots\varpi b	low	
+a\dots\varrho b	low	
+a\dots\varsigma b	low	
+a\dots\varphi b	low	
+a\dots\Gamma b	low	
+a\dots\Delta b	low	
+a\dots\Theta b	low	
+a\dots\Lambda b	low	
+a\dots\Xi b	low	
+a\dots\Pi b	low	
+a\dots\Sigma b	low	
+a\dots\Upsilon b	low	
+a\dots\Phi b	low	
+a\dots\Psi b	low	
+a\dots\Omega b	low	
+a\dots\varGamma b	low	
+a\dots\varDelta b	low	
+a\dots\varTheta b	low	
+a\dots\varLambda b	low	
+a\dots\varXi b	low	
+a\dots\varPi b	low	
+a\dots\varSigma b	low	
+a\dots\varUpsilon b	low	
+a\dots\varPhi b	low	
+a\dots\varPsi b	low	
+a\dots\varOmega b	low	
+a\dots\pm b	centred	
+a\dots\mp b	centred	
+a\dots\times b	centred	
+a\dots\div b	centred	
+a\dots\cdot b	centred	
+a\dots\ast b	centred	
+a\dots\circ b	centred	
+a\dots\bullet b	centred	
+a\dots\oplus b	centred	
+a\dots\ominus b	centred	
+a\dots\otimes b	centred	
+a\dots\cap b	centred	
+a\dots\cup b	centred	
+a\dots\wedge b	centred	
+a\dots\land b	centred	
+a\dots\vee b	centred	
+a\dots\lor b	centred	
+a\dots\neg b	low	
+a\dots\lnot b	low	
+a\dots\setminus b	centred	
+a\dots\amalg b	centred	
+a\dots\bigtriangledown b	centred	
+a\dots\bigtriangleup b	centred	
+a\dots\dagger b	centred	
+a\dots\ddagger b	centred	
+a\dots\odot b	centred	
+a\dots\oslash b	centred	
+a\dots\sqcap b	centred	
+a\dots\sqcup b	centred	
+a\dots\star b	centred	
+a\dots\triangleleft b	centred	
+a\dots\triangleright b	centred	
+a\dots\uplus b	centred	
+a\dots\wr b	centred	
+a\dots\diamond b	centred	
+a\dots\bigcirc b	centred	
+a\dots\barwedge b	centred	
+a\dots\boxdot b	centred	
+a\dots\boxminus b	centred	
+a\dots\boxplus b	centred	
+a\dots\boxtimes b	centred	
+a\dots\Cap b	centred	
+a\dots\centerdot b	centred	
+a\dots\circledast b	centred	
+a\dots\circledcirc b	centred	
+a\dots\circleddash b	centred	
+a\dots\Cup b	centred	
+a\dots\curlyvee b	centred	
+a\dots\curlywedge b	centred	
+a\dots\divideontimes b	centred	
+a\dots\dotplus b	centred	
+a\dots\doublebarwedge b	centred	
+a\dots\doublecap b	centred	
+a\dots\doublecup b	centred	
+a\dots\gtrdot b	centred	
+a\dots\intercal b	centred	
+a\dots\leftthreetimes b	centred	
+a\dots\lessdot b	centred	
+a\dots\ltimes b	centred	
+a\dots\rightthreetimes b	centred	
+a\dots\rtimes b	centred	
+a\dots\veebar b	centred	
+a\dots\leq b	centred	
+a\dots\le b	centred	
+a\dots\geq b	centred	
+a\dots\ge b	centred	
+a\dots\neq b	low	
+a\dots\ne b	low	
+a\dots\approx b	centred	
+a\dots\equiv b	centred	
+a\dots\sim b	centred	
+a\dots\simeq b	centred	
+a\dots\cong b	low	
+a\dots\propto b	centred	
+a\dots\ll b	centred	
+a\dots\gg b	centred	
+a\dots\subset b	centred	
+a\dots\subseteq b	centred	
+a\dots\supset b	centred	
+a\dots\supseteq b	centred	
+a\dots\in b	centred	
+a\dots\notin b	low	
+a\dots\ni b	centred	
+a\dots\perp b	centred	
+a\dots\parallel b	centred	
+a\dots\mid b	centred	
+a\dots\asymp b	centred	
+a\dots\bowtie b	low	
+a\dots\Join b	centred	
+a\dots\dashv b	centred	
+a\dots\doteq b	centred	
+a\dots\frown b	centred	
+a\dots\smile b	centred	
+a\dots\models b	low	
+a\dots\prec b	centred	
+a\dots\preceq b	centred	
+a\dots\succ b	centred	
+a\dots\succeq b	centred	
+a\dots\sqsubseteq b	centred	
+a\dots\sqsupseteq b	centred	
+a\dots\vdash b	centred	
+a\dots\owns b	centred	
+a\dots\approxeq b	centred	
+a\dots\backepsilon b	centred	
+a\dots\backsim b	centred	
+a\dots\backsimeq b	centred	
+a\dots\because b	centred	
+a\dots\between b	centred	
+a\dots\blacktriangleleft b	centred	
+a\dots\blacktriangleright b	centred	
+a\dots\Bumpeq b	centred	
+a\dots\bumpeq b	centred	
+a\dots\circeq b	centred	
+a\dots\circlearrowleft b	centred	
+a\dots\circlearrowright b	centred	
+a\dots\curlyeqprec b	centred	
+a\dots\curlyeqsucc b	centred	
+a\dots\curvearrowleft b	centred	
+a\dots\curvearrowright b	centred	
+a\dots\dashrightarrow b	centred	
+a\dots\dashleftarrow b	centred	
+a\dots\dasharrow b	centred	
+a\dots\Doteq b	centred	
+a\dots\doteqdot b	centred	
+a\dots\downdownarrows b	centred	
+a\dots\downharpoonleft b	centred	
+a\dots\downharpoonright b	centred	
+a\dots\eqcirc b	centred	
+a\dots\eqsim b	centred	
+a\dots\eqslantgtr b	centred	
+a\dots\eqslantless b	centred	
+a\dots\fallingdotseq b	centred	
+a\dots\geqq b	centred	
+a\dots\geqslant b	centred	
+a\dots\ggg b	centred	
+a\dots\gggtr b	centred	
+a\dots\gnapprox b	centred	
+a\dots\gneq b	centred	
+a\dots\gneqq b	centred	
+a\dots\gnsim b	centred	
+a\dots\gtrapprox b	centred	
+a\dots\gtreqless b	centred	
+a\dots\gtreqqless b	centred	
+a\dots\gtrless b	centred	
+a\dots\gtrsim b	centred	
+a\dots\leftarrowtail b	centred	
+a\dots\leftleftarrows b	centred	
+a\dots\leftrightarrows b	centred	
+a\dots\leftrightharpoons b	centred	
+a\dots\leftrightsquigarrow b	centred	
+a\dots\leqq b	centred	
+a\dots\leqslant b	centred	
+a\dots\lessapprox b	centred	
+a\dots\lesseqgtr b	centred	
+a\dots\lesseqqgtr b	centred	
+a\dots\lessgtr b	centred	
+a\dots\lesssim b	centred	
+a\dots\Lleftarrow b	centred	
+a\dots\lll b	centred	
+a\dots\llless b	centred	
+a\dots\lnapprox b	centred	
+a\dots\lneq b	centred	
+a\dots\lneqq b	centred	
+a\dots\lnsim b	centred	
+a\dots\looparrowleft b	centred	
+a\dots\looparrowright b	centred	
+a\dots\Lsh b	centred	
+a\dots\multimap b	centred	
+a\dots\ncong b	centred	
+a\dots\ngeq b	centred	
+a\dots\ngtr b	centred	
+a\dots\nLeftarrow b	centred	
+a\dots\nleftarrow b	centred	
+a\dots\nLeftrightarrow b	centred	
+a\dots\nleftrightarrow b	centred	
+a\dots\nleq b	centred	
+a\dots\nless b	centred	
+a\dots\nmid b	centred	
+a\dots\nparallel b	centred	
+a\dots\nprec b	centred	
+a\dots\nRightarrow b	centred	
+a\dots\nrightarrow b	centred	
+a\dots\nsim b	centred	
+a\dots\nsubseteq b	centred	
+a\dots\nsucc b	centred	
+a\dots\nsupseteq b	centred	
+a\dots\ntriangleleft b	centred	
+a\dots\ntrianglelefteq b	centred	
+a\dots\ntriangleright b	centred	
+a\dots\ntrianglerighteq b	centred	
+a\dots\nVDash b	centred	
+a\dots\nVdash b	centred	
+a\dots\nvDash b	centred	
+a\dots\nvdash b	centred	
+a\dots\pitchfork b	centred	
+a\dots\precapprox b	centred	
+a\dots\preccurlyeq b	centred	
+a\dots\precnapprox b	centred	
+a\dots\precneqq b	centred	
+a\dots\precnsim b	centred	
+a\dots\precsim b	centred	
+a\dots\restriction b	centred	
+a\dots\rightarrowtail b	centred	
+a\dots\rightleftarrows b	centred	
+a\dots\rightleftharpoons b	centred	
+a\dots\rightrightarrows b	centred	
+a\dots\rightsquigarrow b	centred	
+a\dots\leadsto b	centred	
+a\dots\risingdotseq b	centred	
+a\dots\Rrightarrow b	centred	
+a\dots\Rsh b	centred	
+a\dots\sqsubset b	centred	
+a\dots\sqsupset b	centred	
+a\dots\Subset b	centred	
+a\dots\subseteqq b	centred	
+a\dots\subsetneq b	centred	
+a\dots\subsetneqq b	centred	
+a\dots\succapprox b	centred	
+a\dots\succcurlyeq b	centred	
+a\dots\succnapprox b	centred	
+a\dots\succneqq b	centred	
+a\dots\succnsim b	centred	
+a\dots\succsim b	centred	
+a\dots\Supset b	centred	
+a\dots\supseteqq b	centred	
+a\dots\supsetneq b	centred	
+a\dots\supsetneqq b	centred	
+a\dots\therefore b	centred	
+a\dots\trianglelefteq b	centred	
+a\dots\triangleq b	centred	
+a\dots\trianglerighteq b	centred	
+a\dots\twoheadleftarrow b	centred	
+a\dots\twoheadrightarrow b	centred	
+a\dots\upharpoonleft b	centred	
+a\dots\upharpoonright b	centred	
+a\dots\upuparrows b	centred	
+a\dots\vartriangle b	centred	
+a\dots\vartriangleleft b	centred	
+a\dots\vartriangleright b	centred	
+a\dots\Vdash b	centred	
+a\dots\vDash b	centred	
+a\dots\Vvdash b	centred	
+a\dots\to b	centred	
+a\dots\rightarrow b	centred	
+a\dots\leftarrow b	centred	
+a\dots\gets b	centred	
+a\dots\Rightarrow b	centred	
+a\dots\Leftarrow b	centred	
+a\dots\Leftrightarrow b	centred	
+a\dots\leftrightarrow b	centred	
+a\dots\longrightarrow b	centred	
+a\dots\longleftarrow b	centred	
+a\dots\Longrightarrow b	centred	
+a\dots\Longleftrightarrow b	centred	
+a\dots\mapsto b	centred	
+a\dots\implies b	centred	
+a\dots\iff b	centred	
+a\dots\uparrow b	low	
+a\dots\downarrow b	low	
+a\dots\hookleftarrow b	centred	
+a\dots\hookrightarrow b	centred	
+a\dots\leftharpoondown b	centred	
+a\dots\leftharpoonup b	centred	
+a\dots\rightharpoondown b	centred	
+a\dots\rightharpoonup b	centred	
+a\dots\Longleftarrow b	centred	
+a\dots\longleftrightarrow b	centred	
+a\dots\longmapsto b	centred	
+a\dots\nearrow b	centred	
+a\dots\nwarrow b	centred	
+a\dots\searrow b	centred	
+a\dots\swarrow b	centred	
+a\dots\Uparrow b	low	
+a\dots\Downarrow b	low	
+a\dots\updownarrow b	low	
+a\dots\Updownarrow b	low	
+a\dots\impliedby b	centred	
+a\dots\infty b	low	
+a\dots\partial b	low	
+a\dots\nabla b	low	
+a\dots\forall b	low	
+a\dots\exists b	low	
+a\dots\emptyset b	low	
+a\dots\varnothing b	low	
+a\dots\hbar b	low	
+a\dots\ell b	low	
+a\dots\Re b	low	
+a\dots\Im b	low	
+a\dots\aleph b	low	
+a\dots\angle b	low	
+a\dots\prime b	low	
+a\dots\dots b	low	
+a\dots\ldots b	low	
+a\dots\cdots b	low	
+a\dots\vdots b	low	
+a\dots\ddots b	low	
+a\dots\clubsuit b	low	
+a\dots\diamondsuit b	low	
+a\dots\heartsuit b	low	
+a\dots\spadesuit b	low	
+a\dots\flat b	low	
+a\dots\natural b	low	
+a\dots\sharp b	low	
+a\dots\wp b	low	
+a\dots\surd b	low	
+a\dots\triangle b	low	
+a\dots\imath b	low	
+a\dots\jmath b	low	
+a\dots\mathdollar b	low	
+a\dots\mathparagraph b	low	
+a\dots\mathsection b	low	
+a\dots\mathsterling b	low	
+a\dots\mathellipsis b	low	
+a\dots\cdotp b	low	
+a\dots\colon b	low	
+a\dots\dotsb b	low	
+a\dots\dotsi b	low	
+a\dots\dotsm b	low	
+a\dots\dotsc b	low	
+a\dots\dotso b	low	
+a\dots\hdots b	low	
+a\dots\backprime b	low	
+a\dots\Bbbk b	low	
+a\dots\beth b	low	
+a\dots\bigstar b	low	
+a\dots\blacklozenge b	low	
+a\dots\blacksquare b	low	
+a\dots\blacktriangle b	low	
+a\dots\blacktriangledown b	low	
+a\dots\checkmark b	low	
+a\dots\circledR b	low	
+a\dots\circledS b	low	
+a\dots\complement b	low	
+a\dots\daleth b	low	
+a\dots\diagdown b	low	
+a\dots\diagup b	low	
+a\dots\digamma b	low	
+a\dots\eth b	low	
+a\dots\Finv b	low	
+a\dots\Game b	low	
+a\dots\gimel b	low	
+a\dots\hslash b	low	
+a\dots\lozenge b	low	
+a\dots\Diamond b	low	
+a\dots\maltese b	low	
+a\dots\measuredangle b	low	
+a\dots\mho b	low	
+a\dots\nexists b	low	
+a\dots\sphericalangle b	low	
+a\dots\square b	low	
+a\dots\Box b	low	
+a\dots\triangledown b	low	
+a\dots\varkappa b	low	
+a\dots\yen b	low	
+a\dots\langle b	low	
+a\dots\rangle b	low	
+a\dots\lfloor b	low	
+a\dots\rfloor b	low	
+a\dots\lceil b	low	
+a\dots\rceil b	low	
+a\dots\lvert b	low	
+a\dots\rvert b	low	
+a\dots\lVert b	low	
+a\dots\rVert b	low	
+a\dots\vert b	low	
+a\dots\Vert b	low	
+a\dots\lbrace b	low	
+a\dots\rbrace b	low	
+a\dots\backslash b	low	
+a\dots\llcorner b	low	
+a\dots\lrcorner b	low	
+a\dots\ulcorner b	low	
+a\dots\urcorner b	low	
+a\dots\sum b	centred	
+a\dots\prod b	centred	
+a\dots\coprod b	centred	
+a\dots\int b	centred	
+a\dots\iint b	centred	
+a\dots\iiint b	centred	
+a\dots\oint b	centred	
+a\dots\bigcup b	centred	
+a\dots\bigcap b	centred	
+a\dots\bigoplus b	centred	
+a\dots\bigotimes b	centred	
+a\dots\bigodot b	centred	
+a\dots\bigsqcup b	centred	
+a\dots\biguplus b	centred	
+a\dots\bigvee b	centred	
+a\dots\bigwedge b	centred	
+a\dots\iiiint b	centred	
+a\dots\Acute{x} b	low	
+a\dots\Bab{x} b	low	
+a\dots\Bar{x} b	low	
+a\dots\Big( b	low	
+a\dots\Bigg( b	low	
+a\dots\Biggl( b	low	
+a\dots\Biggm| b	low	
+a\dots\Biggr) b	low	
+a\dots\Bigl( b	low	
+a\dots\Bigm| b	low	
+a\dots\Bigr) b	low	
+a\dots\Breve{x} b	low	
+a\dots\Check{x} b	low	
+a\dots\Ddot{x} b	low	
+a\dots\Dot{x} b	low	
+a\dots\Grave{x} b	low	
+a\dots\Hat{x} b	low	
+a\dots\Pr b	low	
+a\dots\Tilde{x} b	low	
+a\dots\Vab{x} b	low	
+a\dots\Vec{x} b	low	
+a\dots\aab{x} b	low	
+a\dots\ab(x) b	low	
+a\dots\acute{x} b	low	
+a\dots\arccos b	low	
+a\dots\arcsin b	low	
+a\dots\arctan b	low	
+a\dots\arg b	low	
+a\dots\bab{x} b	low	
+a\dots\bar{x} b	low	
+a\dots\bcancel{x} b	low	
+a\dots\begin{matrix}x\end{matrix} b	low	
+a\dots\big( b	low	
+a\dots\bigg( b	low	
+a\dots\biggl( b	low	
+a\dots\biggm| b	low	
+a\dots\biggr) b	low	
+a\dots\bigl( b	low	
+a\dots\bigm| b	low	
+a\dots\bigr) b	low	
+a\dots\binom{x}{y} b	low	
+a\dots\bm{x} b	low	
+a\dots\bmod b b	low	
+a\dots\boldsymbol{x} b	low	
+a\dots\boxed{x} b	low	
+a\dots\breve{x} b	low	
+a\dots\cancel{x} b	low	
+a\dots\cfrac{x}{y} b	low	
+a\dots\check{x} b	low	
+a\dots\color{red}x b	low	
+a\dots\cos b	low	
+a\dots\cosh b	low	
+a\dots\cot b	low	
+a\dots\coth b	low	
+a\dots\csc b	low	
+a\dots\dbinom{x}{y} b	low	
+a\dots\ddddot{x} b	low	
+a\dots\dddot{x} b	low	
+a\dots\ddot{x} b	low	
+a\dots\deg b	low	
+a\dots\det b	low	
+a\dots\dfrac{x}{y} b	low	
+a\dots\dim b	low	
+a\dots\displaystyle b	low	
+a\dots\dot{x} b	low	
+a\dots\enspace b	low	
+a\dots\ensuremath{x} b	low	
+a\dots\exp b	low	
+a\dots\frac{x}{y} b	low	
+a\dots\gcd b	low	
+a\dots\grave{x} b	low	
+a\dots\hat{x} b	low	
+a\dots\hom b	low	
+a\dots\hphantom{x} b	low	
+a\dots\inf b	low	
+a\dots\injlim b	low	
+a\dots\ker b	low	
+a\dots\label{x} b	low	
+a\dots\left(x\right) b	low	
+a\dots\lg b	low	
+a\dots\lim b	low	
+a\dots\liminf b	low	
+a\dots\limsup b	low	
+a\dots\ln b	low	
+a\dots\log b	low	
+a\dots\mathbb{x} b	low	
+a\dots\mathbf{x} b	low	
+a\dots\mathcal{x} b	low	
+a\dots\mathfrak{x} b	low	
+a\dots\mathit{x} b	low	
+a\dots\mathnormal{x} b	low	
+a\dots\mathring{x} b	low	
+a\dots\mathrlap{x} b	low	
+a\dots\mathrm{x} b	low	
+a\dots\mathsf{x} b	low	
+a\dots\mathstrut b	low	
+a\dots\mathtt{x} b	low	
+a\dots\max b	low	
+a\dots\mbox{x} b	low	
+a\dots\medspace b	low	
+a\dots\min b	low	
+a\dots\mod b b	low	
+a\dots\negmedspace b	low	
+a\dots\negthickspace b	low	
+a\dots\negthinspace b	low	
+a\dots\nicefrac{x}{y} b	low	
+a\dots\nobreakspace b	low	
+a\dots\not= b	centred	
+a\dots\operatorname{x} b	low	
+a\dots\operatornamewithlimits{x} b	low	
+a\dots\overbrace{x} b	low	
+a\dots\overbracket{x} b	low	
+a\dots\overleftarrow{x} b	low	
+a\dots\overleftrightarrow{x} b	low	
+a\dots\overline{x} b	low	
+a\dots\overparen{x} b	low	
+a\dots\overrightarrow{x} b	low	
+a\dots\overset{x}{y} b	low	
+a\dots\pab{x} b	low	
+a\dots\phantom{x} b	low	
+a\dots\pmod{x} b	low	
+a\dots\pod{x} b	low	
+a\dots\prescript{a}{b}{c} b	low	
+a\dots\projlim b	low	
+a\dots\qquad b	low	
+a\dots\quad b	low	
+a\dots\scriptscriptstyle b	low	
+a\dots\scriptstyle b	low	
+a\dots\sec b	low	
+a\dots\sfrac{x}{y} b	low	
+a\dots\sideset{}{'}\sum b	low	
+a\dots\sin b	low	
+a\dots\sinh b	low	
+a\dots\smash{x} b	low	
+a\dots\sqrt{x} b	low	
+a\dots\stackrel{x}{y} b	low	
+a\dots\sup b	low	
+a\dots\tan b	low	
+a\dots\tanh b	low	
+a\dots\tbinom{x}{y} b	low	
+a\dots\tccelsius b	low	
+a\dots\tccentigrade b	low	
+a\dots\tcdegree b	low	
+a\dots\tcmu b	low	
+a\dots\tcohm b	low	
+a\dots\tcpertenthousand b	low	
+a\dots\tcperthousand b	low	
+a\dots\text{x} b	low	
+a\dots\textbf{x} b	low	
+a\dots\textcolor{red}{x} b	low	
+a\dots\textit{x} b	low	
+a\dots\textrm{x} b	low	
+a\dots\textstyle b	low	
+a\dots\tfrac{x}{y} b	low	
+a\dots\thickspace b	low	
+a\dots\thinspace b	low	
+a\dots\tilde{x} b	low	
+a\dots\underbrace{x} b	low	
+a\dots\underbracket{x} b	low	
+a\dots\underleftarrow{x} b	low	
+a\dots\underleftrightarrow{x} b	low	
+a\dots\underline{x} b	low	
+a\dots\underparen{x} b	low	
+a\dots\underrightarrow{x} b	low	
+a\dots\underset{x}{y} b	low	
+a\dots\vab{x} b	low	
+a\dots\vec{x} b	low	
+a\dots\vphantom{x} b	low	
+a\dots\widehat{x} b	low	
+a\dots\widetilde{x} b	low	
+a\dots\xcancel{x} b	low	
+a\dots\xleftarrow{x} b	low	
+a\dots\xrightarrow{x} b	low	
+a\dots +b	centred	
+a\dots{}+b	low	
+a\dots~+b	low	
+a\dots%c<NL>+b	centred	
+a\dots\boldsymbol\sum b	centred	
+a\dots\boldsymbol{\sum}b	centred	
+a\dots\boldsymbol{,}b	low	
+a\dots\boldsymbol{=}b	centred	
+a\dots\boldsymbol{\le}b	centred	
+a\dots\boldsymbol{\int}b	centred	
+a\dots\boldsymbol{\not=}b	centred	
+a\dots\boldsymbol{{+}}b	low	
+a\dots\boldsymbol +b	centred	
+a\dots\bm{+}b	low	
+a\dots\mathstrut+b	low	
+\left(a\dots\middle|b\right)	low	
+\left(a\dots\right)	low	
+a\dots\relax+b	low	
+\text{a\dots b}	None	
+\text{a\dots+b}	None	
+\mbox{a\dots+b}	None	
+a\dots\smallint b	low	
+a\dots\idotsint b	centred	
+a\dots\lhd b	centred	
+a\dots\shortmid b	centred	
+a\dots\ldotp b	low	
+a\dots\mathord{+}b	low	
+a\dots\pmb{+}b	low	
+a\dots\iff b	centred	
+a\dots\impliedby b	centred	
+a\dots\Longleftrightarrow b	centred	
+a\dots\longleftrightarrow b	centred	
+a\dots\Longleftarrow b	centred	
+a\dots\longleftarrow b	centred	
+a\dots\mapsto b	centred	
+a\dots\ne b	low	
+a\dots\neq b	low	
+a\dots\not\neq b	centred	
+a\dots\not\equiv b	centred	
+a\dots\not{=} b	centred	
+a\dots\not\mid b	centred	
+a\dots\not a	centred	
+a\dots\color{red}{+}b	low	
+a\dots\textstyle+b	low	
+a\dots\scriptstyle+b	low	
+a\dots\label{q}+b	low	
+a\dots\nonumber+b	low	
+a\dots\Bigm|b	low	
+a\dots\bigm\vert b	low	
+a\dots\vert b	low	
+a\dots\mid b	centred	
+a\dots\backslash b	low	
+a\dots\prime b	low	
+a\dots\top b	low	
+a\dots\bot b	low	
+a\dots\dotsb b	low	
+a\dots\dotsc b	low	
+a\dots\hdots b	low	
+a\dots\mathellipsis b	low	
+a\dots\dots b	low	
+\ldots+b	low	
+\dots\dots+b	low	
+a\dots\cdots+b	low	
+a\dots\;+b	low	
+a\dots\quad+b	low	
+a\dots\enspace+b	low	
+a\dots\ +b	low	
+a\dots\! +b	low	

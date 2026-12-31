@@ -1,0 +1,23 @@
+1	x^\dots+b	centred	
+2	x^{\dots}+b	low	
+3	x_\dots=b	centred	
+4	x^{\dots+}b	centred	
+5	\frac\dots2+b	low	
+6	\frac{\dots}2+b	low	
+7	\sqrt\dots+b	centred	
+8	\operatorname{a\dots+b}	centred	
+9	\operatorname{a\dots,b}	low	
+10	\mathrm{a\dots+b}	centred	
+11	\mathbf{a\dots=b}	centred	
+12	\boldsymbol{a\dots+b}	centred bold	
+13	\underbrace{a+\dots+b}	centred	
+14	\dots^2+b	low	
+15	\dots_1+b	low	
+16	\overset{\dots}{=}b	low	
+17	\left.\dots\right|	low	
+18	a\dots\right)	low	
+19	\hat\dots+b	low	
+20	\mathrm\dots+b	low	
+21	\boxed\dots+b	low	
+22	\not\dots	low	
+23	\text{\dots}+b	None	

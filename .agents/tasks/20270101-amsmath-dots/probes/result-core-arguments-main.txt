@@ -1,0 +1,23 @@
+x^\dots+b	L	x^{\dots}+b
+x^{\dots}+b	L	x^{\dots}+b
+x_\dots=b	L	x_{\dots}=b
+x^{\dots+}b	L	x^{\dots+}b
+\frac\dots2+b	L	\frac{\dots}{2}+b
+\frac{\dots}2+b	L	\frac{\dots}{2}+b
+\sqrt\dots+b	L	\sqrt{\dots}+b
+\operatorname{a\dots+b}	L	\operatorname{a\dots+b}
+\operatorname{a\dots,b}	L	\operatorname{a\dots,b}
+\mathrm{a\dots+b}	L	\mathrm{a\dots+b}
+\mathbf{a\dots=b}	L	\mathbf{a\dots=b}
+\boldsymbol{a\dots+b}	L	\boldsymbol{a\dots+b}
+\underbrace{a+\dots+b}	L	\underbrace{a+\dots+b}
+\dots^2+b	L	\dots^{2}+b
+\dots_1+b	L	\dots_{1}+b
+\overset{\dots}{=}b	L	\overset{\dots}{=}b
+\left.\dots\right|	L	\left.\dots\right|
+a\dots\right)	ERR	UnbalancedGroup at 6: 
+\hat\dots+b	L	\hat{\dots}+b
+\mathrm\dots+b	L	\mathrm{\dots}+b
+\boxed\dots+b	L	\boxed{\dots}+b
+\not\dots	ERR	UnsupportedCommand at 0: \not\dots
+\text{\dots}+b		\text{\textbackslash{}dots}+b

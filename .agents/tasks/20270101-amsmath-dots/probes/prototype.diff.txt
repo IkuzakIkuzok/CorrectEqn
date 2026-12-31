@@ -1,0 +1,155 @@
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -394,6 +394,7 @@
+         if (token is "" or "}" or @"\end" or @"\right" or "&" or @"\\" or "^" or "_")
+             throw Error(LatexErrorKind.MissingArgument, detail: command);
+         recorder?.Begin(StructureRecorder.Kind.Argument, this.index);
++        this.bareArgument = token != "{";
+         var content = Primary();
+         recorder?.End(this.index);
+         return AlwaysBoxed(token) ? [E("box", E("e", content))] : content;
+@@ -443,8 +444,12 @@
+     internal static bool HasTextArgument(string token) =>
+         token is @"\text" or @"\textrm" or @"\mbox" or @"\textbf" or @"\textit" or @"\label";
+ 
++    private bool bareArgument;
++
+     private List<XElement> PrimaryContent()
+     {
++        var bare = this.bareArgument;
++        this.bareArgument = false;
+         var token = Peek();
+         var command = PeekCommand();
+         var position = this.index;
+@@ -454,6 +459,7 @@
+         if (token is "}" or @"\end" or @"\right" or @"\middle") throw Error(LatexErrorKind.UnbalancedGroup, position);
+         if (token is "&" or @"\\" or "$" or "#" or "") throw Error(LatexErrorKind.MisplacedToken, position);
+         if (command is null) return [Character(token)];
++        if (command == "dots") return [Run(!bare && DotsCentred() ? "\u22EF" : "\u2026")];
+         if (LatexSymbols.Characters.TryGetValue(command, out var character) || LatexSymbols.MathComp.TryGetValue(command, out character))
+         {
+             var symbol = Symbol(command, character);
+@@ -544,6 +550,44 @@
+         }
+     }
+ 
++    // PROTOTYPE: amsmath's \mdots@@ on the next token.
++    private bool DotsCentred()
++    {
++        var saved = this.index;
++        try
++        {
++            var token = RawToken();
++            while (token is @"\boldsymbol" or @"\bm")
++            {
++                this.index += token.Length;
++                token = RawToken();
++                if (token == "{") { this.index += 1; token = RawToken(); }
++            }
++            return CentresDots(token);
++        }
++        finally { this.index = saved; }
++    }
++
++    private string RawToken()
++    {
++        Skip();
++        ReadToken();
++        return this.peekedToken;
++    }
++
++    private static readonly HashSet<string> DotsExceptions = new(StringComparer.Ordinal)
++    { "neq", "ne", "cong", "notin", "bowtie", "models", "uparrow", "downarrow", "Uparrow", "Downarrow", "updownarrow", "Updownarrow" };
++
++    internal static bool CentresDots(string token)
++    {
++        if (token == @"\not") return true;
++        if (!token.StartsWith("\\", StringComparison.Ordinal)) return ClassOf(token) is MathClass.Bin or MathClass.Rel;
++        var name = token.Substring(1);
++        if (LatexSymbols.Nary.ContainsKey(name)) return true;
++        return LatexSymbols.Characters.ContainsKey(name) && !DotsExceptions.Contains(name)
++            && ClassOf(token) is MathClass.Bin or MathClass.Rel;
++    }
++
+     private static XElement Symbol(string command, string character)
+     {
+         var run = Run(character);
+--- a/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
+@@ -84,6 +84,7 @@
+             }
+ 
+             if (this.peekedCommand is not string name) text.Append(token);
++            else if (name == "dots") text.Append(DotsCentred() ? "\u22EF" : "\u2026");
+             else if (LatexSymbols.Characters.TryGetValue(name, out var symbol) || LatexSymbols.MathComp.TryGetValue(name, out symbol))
+                 text.Append(symbol);
+             else if (LatexSuggestions.IsKnown(name, LatexErrorKind.UnsupportedCommand, LatexMacros.Empty, strict: true))
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+@@ -37,6 +37,7 @@
+         {
+             groups.Reset();
+             var text = Sequence(math, style);
++            text = SpellDots(text);
+             return text.Length == 0 || text.EndsWith(@"\ ", StringComparison.Ordinal) ? text + "{}" : text;
+         }
+ 
+@@ -317,6 +318,58 @@
+     private static readonly Dictionary<string, string> Accents = Reverse(LatexSymbols.Accents);
+     private static readonly Dictionary<string, string> Operators = Reverse(LatexSymbols.Nary);
+ 
++    // PROTOTYPE: U+2026 is written \dots; \ldots where \dots would read the next token as centred.
++    private static string SpellDots(string text)
++    {
++        var result = new StringBuilder();
++        var i = 0;
++        while (true)
++        {
++            var at = text.IndexOf(@"\dots", i, StringComparison.Ordinal);
++            if (at < 0) break;
++            var end = at + 5;
++            var slashes = 0;
++            for (var k = at - 1; k >= 0 && text[k] == '\\'; k--) slashes++;
++            if (slashes % 2 == 1 || end < text.Length && LatexLexer.IsLetter(text[end]))
++            {
++                result.Append(text, i, end - i);
++                i = end;
++                continue;
++            }
++            result.Append(text, i, at - i);
++            result.Append(CorrectEqn.Core.Parsing.LatexParser.CentresDots(NextToken(text, end)) ? @"\ldots" : @"\dots");
++            i = end;
++        }
++        result.Append(text, i, text.Length - i);
++        return result.ToString();
++    }
++
++    private static string NextToken(string text, int index)
++    {
++        while (true)
++        {
++            var token = TokenAt(text, ref index);
++            if (token is not (@"\boldsymbol" or @"\bm")) return token;
++            var save = index;
++            if (TokenAt(text, ref index) != "{") index = save;
++        }
++    }
++
++    private static string TokenAt(string text, ref int index)
++    {
++        while (index < text.Length && char.IsWhiteSpace(text[index])) index++;
++        if (index >= text.Length) return "";
++        var start = index;
++        if (text[index] == '\\' && index + 1 < text.Length)
++        {
++            index++;
++            if (LatexLexer.IsLetter(text[index])) while (index < text.Length && LatexLexer.IsLetter(text[index])) index++;
++            else index++;
++        }
++        else index += char.IsHighSurrogate(text[index]) && index + 1 < text.Length ? 2 : 1;
++        return text.Substring(start, index - start);
++    }
++
+     private static string Braces(string text) => "{" + text + "}";
+ 
+     // A control word only needs a separator when the next token starts with an ASCII letter.

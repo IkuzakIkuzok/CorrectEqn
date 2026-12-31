@@ -1,0 +1,42 @@
+a\dots\shortmid b	approx
+a\dots\shortparallel b	approx
+a\dots\nshortmid b	approx
+a\dots\nshortparallel b	approx
+a\dots\thicksim b	approx
+a\dots\thickapprox b	approx
+a\dots\smallsmile b	approx
+a\dots\smallfrown b	approx
+a\dots\smallsetminus b	approx
+a\dots\varpropto b	approx
+a\dots\varsubsetneq b	approx
+a\dots\varsupsetneq b	approx
+a\dots\varsubsetneqq b	approx
+a\dots\varsupsetneqq b	approx
+a\dots\lvertneqq b	approx
+a\dots\gvertneqq b	approx
+a\dots\lhd b	approx
+a\dots\rhd b	approx
+a\dots\unlhd b	approx
+a\dots\unrhd b	approx
+a\dots\arrowvert b	approx
+a\dots\Arrowvert b	approx
+a\dots\bracevert b	approx
+a\dots\lgroup b	approx
+a\dots\rgroup b	approx
+a\dots\ldotp b	approx
+a\dots\smallint b	approx
+a\dots\idotsint b	approx
+a\dots\varlimsup b	approx
+a\dots\varliminf b	approx
+a\dots\varinjlim b	approx
+a\dots\varprojlim b	approx
+a\dots\pmb{+}b	approx
+a\dots\mathpunct{+}b	approx
+a\dots\mathord{+}b	approx
+a\dots\mathopen{+}b	approx
+a\dots\mathclose{+}b	approx
+a\dots\tcdigitoldstyle{+}b	approx
+a\dots\mathclap{+}b	approx
+a\dots\mathllap{+}b	approx
+a\dots\vspace{1em}+b	approx
+a\dots\hfill b	approx
