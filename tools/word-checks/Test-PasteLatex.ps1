@@ -61,6 +61,8 @@ $cases = [ordered]@{
     A39 = @{ At = 'ab |cd'; Text = '$\alhpa$'; Corrected = '$\alpha$'; Question = $alphaQuestion }
     A40 = @{ At = '|'; Text = '$\begin{matrx}a\end{matrx}$'; Corrected = '$\begin{matrix}a\end{matrix}$'; Question = $matrixQuestion }
     A41 = @{ At = 'ab |cd'; Text = '$\alhpa + \bteta$'; Error = 'Unsupported command: \alhpa (did you mean \alpha?) / ' + $marker + '\alhpa + \bteta' }
+    W1 = @{ At = $middle; Text = '\begin{equation}x=1\end{equation}.'; Error = 'A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{...}.'.Replace('...', [string][char]0x2026) + ' / on}x=1\end{equation}' + $marker + '.' }
+    W2 = @{ At = $middle; Text = 'a\begin{equation}x=1\end{equation}'; Error = 'A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{...}.'.Replace('...', [string][char]0x2026) + ' / a' + $marker + '\begin{equation}x=1\' }
 }
 if (-not $Case) { $Case = @($cases.Keys) }
 

@@ -42,9 +42,11 @@
 | テキスト | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}`（空白も保持） |
 | 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array`（`array` は `l c r`、`*{n}{…}`、`[t]`/`[b]`/`[c]`、両端の `@{}`） |
 | 場合分け | `cases`（列は左揃え、括弧は伸びる） |
-| 複数行 | `align align* gather gather* equation equation*`（別行立てのみ）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
+| 複数行 | `align align* gather gather* equation equation*`（別行立てのみ、数式全体として）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
 | 式番号 | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
 | 数式スタイル | `\displaystyle \textstyle \scriptstyle \scriptscriptstyle` |
+
+`equation`、`equation*`、`align`、`align*`、`gather`、`gather*` と、近似変換での `multline`、`multline*` は、それぞれ数式全体として書きます。環境の前には `\color` だけを書け、後ろには何も書けません。数式の終わりのピリオドやコンマは、`\begin{equation}x=1.\end{equation}` のように環境の中、`\end` の前に書いてください。環境の前後に文字を書いた場合、環境を 2 つ並べた場合、`\frac` などのコマンドの中に環境を書いた場合はエラーになります。選択範囲が別行立て数式になる条件は、ユーザーガイドの[インライン数式と別行立て数式](USAGE.ja.md#インライン数式と別行立て数式)で説明しています。
 
 書体コマンドの入れ子は LaTeX に従い、内側の指定が優先されます。`\boldsymbol` / `\bm` は太字を追加します。
 `\mathit` 内の数字は立体のままで、`\mathnormal` の数字はオールドスタイルにはなりません。Word に該当する数字がないためです。

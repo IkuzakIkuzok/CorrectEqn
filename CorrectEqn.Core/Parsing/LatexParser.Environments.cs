@@ -16,8 +16,9 @@ internal sealed partial class LatexParser
         var multline = name is "multline" or "multline*";
         if (multline && approximations is null) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
         if (!multline && !LatexSymbols.Environments.Contains(name)) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
-        if (this.mode == MathMode.Inline && (multline || LatexSymbols.DisplayEnvironments.Contains(name)))
-            throw Error(LatexErrorKind.MisplacedToken, position);
+        var display = multline || LatexSymbols.DisplayEnvironments.Contains(name);
+        if (display && this.mode == MathMode.Inline) throw Error(LatexErrorKind.MisplacedToken, position);
+        if (display && position != this.firstNonColorPosition) throw Error(LatexErrorKind.DisplayEnvironmentNotAlone, position);
         if (multline) this.parserApproximations.Add((position, @"\begin{" + name + "}"));
         string? baseJc = null;
         if (name is "aligned" or "gathered" or "array")
@@ -50,7 +51,6 @@ internal sealed partial class LatexParser
         var alignment = name is "align" or "align*" or "aligned" or "split";
         var automatic = name is "equation" or "align" or "gather";
         var savedRow = this.numberingRow;
-        var ownsRow = equation || multline || name is "align" or "align*" or "gather" or "gather*";
         // The number commands and the label of every line of multline go to one row, which becomes the last line.
         var shared = multline ? new Row { Automatic = name == "multline" } : null;
         var rows = new List<Row>();
@@ -64,7 +64,7 @@ internal sealed partial class LatexParser
                 if (Peek() == @"\end" && matrixRows.Count > 0) break;
             }
             var row = new Row { Automatic = automatic };
-            if (ownsRow) this.numberingRow = shared ?? row;
+            if (display) this.numberingRow = shared ?? row;
             var cells = new List<XElement>();
             while (true)
             {
@@ -118,8 +118,13 @@ internal sealed partial class LatexParser
                 _ => [result],
             };
         }
-        if (equation && !rows.Any(Numbered)) return rows[0].Content;
-        return [EquationArray(rows, baseJc)];
+        var elements = equation && !rows.Any(Numbered) ? rows[0].Content : [EquationArray(rows, baseJc)];
+        if (display)
+        {
+            var next = LatexLexer.SkipTrivia(this.source, this.index, this.limit);
+            if (next < this.limit) throw Error(LatexErrorKind.DisplayEnvironmentNotAlone, next);
+        }
+        return elements;
     }
 
     private static List<XElement> ArrayMatrix(List<XElement> rows, ArraySpecification columns, string? baseJc)

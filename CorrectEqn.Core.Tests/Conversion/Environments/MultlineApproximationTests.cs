@@ -24,9 +24,6 @@ public sealed class MultlineApproximationTests
     [InlineData(@"\begin{multline}a\end{multline}", @"\begin{gather}a\end{gather}", "multline")]
     [InlineData(@"\begin{multline*}a\end{multline*}", @"\begin{gather*}a\end{gather*}", "multline*")]
     [InlineData(@"\begin{multline}a\\[2pt]b\end{multline}", @"\begin{gather}a\notag\\[2pt]b\end{gather}", "multline")]
-    [InlineData(@"x\begin{multline}a\end{multline}", @"x\begin{gather}a\end{gather}", "multline")]
-    [InlineData(@"\begin{multline}a\end{multline}x", @"\begin{gather}a\end{gather}x", "multline")]
-    [InlineData(@"\frac{\begin{multline}a\end{multline}}{2}", @"\frac{\begin{gather}a\end{gather}}{2}", "multline")]
     public void LinesBecomeGatherRowsWithOneNumberOnTheLast(string source, string gather, string name)
     {
         var multline = Approximate(source);
@@ -74,8 +71,17 @@ public sealed class MultlineApproximationTests
         Assert.Equal(LatexErrorKind.DisplayRequiresWholeParagraph, error.Kind);
     }
 
-    [Fact] // A5
-    public void EachEnvironmentIsListedOnce() => Assert.Equal(
-        [@"\begin{multline} -> \begin{gather} (Replacement)"],
-        Entries(Approximate(@"\frac{\begin{multline}a\end{multline}}{\begin{multline}b\end{multline}}")));
+    [Theory] // C9
+    [InlineData(@"x\begin{multline}a\end{multline}", 1)]
+    [InlineData(@"\begin{multline}a\end{multline}x", 31)]
+    [InlineData(@"\frac{\begin{multline}a\end{multline}}{2}", 6)]
+    [InlineData(@"\frac{\begin{multline}a\end{multline}}{\begin{multline}b\end{multline}}", 6)]
+    [InlineData(@"\begin{multline*}a\end{multline*}.", 33)]
+    public void MultlineMustBeTheWholeEquation(string source, int position)
+    {
+        var error = Assert.Throws<LatexConversionException>(() => Approximate(source));
+        Assert.Equal(LatexErrorKind.DisplayEnvironmentNotAlone, error.Kind);
+        Assert.Equal(position, error.Position);
+        Assert.Null(error.Detail);
+    }
 }

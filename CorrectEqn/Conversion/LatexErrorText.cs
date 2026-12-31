@@ -72,6 +72,7 @@ internal static class LatexErrorText
             LatexErrorKind.InvalidDelimiter => UiStrings.Current.InvalidDelimiter,
             LatexErrorKind.DoubleScript => UiStrings.Current.DoubleScript,
             LatexErrorKind.MisplacedToken => UiStrings.Current.MisplacedToken,
+            LatexErrorKind.DisplayEnvironmentNotAlone => UiStrings.Current.DisplayEnvironmentNotAlone,
             LatexErrorKind.DisplayRequiresWholeParagraph => origin switch
             {
                 LatexOrigin.Clipboard => UiStrings.Current.PasteDisplayRequiresWholeParagraph,

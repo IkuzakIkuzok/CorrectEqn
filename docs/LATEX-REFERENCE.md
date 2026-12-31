@@ -42,9 +42,16 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Text | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}` (spaces kept) |
 | Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array` (`l c r`, `*{n}{…}`, `[t]`/`[b]`/`[c]`, `@{}` at the edges) |
 | Cases | `cases` (left-aligned columns, growing brace) |
-| Multi-line | `align align* gather gather* equation equation*` (display only); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
+| Multi-line | `align align* gather gather* equation equation*` (display only, as the whole equation); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
 | Numbering | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
 | Math styles | `\displaystyle \textstyle \scriptstyle \scriptscriptstyle` |
+
+`equation`, `equation*`, `align`, `align*`, `gather` and `gather*`, and `multline` and `multline*` in approximate
+conversion, must each be the whole equation: only `\color` can come before the environment, and nothing after it. Write
+a period or comma that ends the equation inside the environment, before `\end`, as in
+`\begin{equation}x=1.\end{equation}`. Text before or after the environment, a second environment, or an environment
+inside another command such as `\frac` gives an error. How a selection becomes a display equation is described in the
+user guide ([Inline and display equations](USAGE.md#inline-and-display-equations)).
 
 Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.
 Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.

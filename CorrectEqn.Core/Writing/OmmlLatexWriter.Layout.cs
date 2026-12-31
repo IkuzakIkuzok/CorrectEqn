@@ -300,9 +300,10 @@ public static partial class OmmlLatexWriter
     private static string EquationArray(XElement node, Style style)
     {
         var options = VerticalPosition(node);
-        var display = node.Parent?.Name == M + "oMath" && style.Display && options.Length == 0;
+        var display = node.Parent?.Name == M + "oMath" && style.Display && options.Length == 0
+            && !node.Parent.Elements().Skip(1).Any();
         var numbered = Property(node, "maxDist") == "1";
-        if (numbered && (!display || node.Parent!.Elements().Skip(1).Any())) throw Unsupported(node);
+        if (numbered && !display) throw Unsupported(node);
         var source = node.Elements(M + "e").ToArray();
         var automatic = numbered && source.Any(row => row.Elements(M + "r").Elements(W + "fldChar").Any());
         var singleTag = numbered && !automatic && source.Length == 1;

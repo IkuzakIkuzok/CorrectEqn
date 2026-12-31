@@ -20,6 +20,7 @@ public enum LatexErrorKind
     DuplicateLabel, LabelTooLong,
     NestingLimit,
     EmptyEquation,
+    DisplayEnvironmentNotAlone,
 }
 
 public sealed class LatexConversionException : Exception
