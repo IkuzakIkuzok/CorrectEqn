@@ -550,6 +550,8 @@ means updating those paths and the scripts that call it.
   Word also merges characters next to a math run with `m:scr` and no `m:sty` into that run; the writer's
   normalization keeps `m:scr` only on the letters and digits of such runs and on a decimal point between digits,
   except in a function's name, which Word keeps as one run.
+  Word drops `m:sty` `i` from every math run, function names, digits and signs included; the writer's check
+  ignores `m:sty` `i`, and a function name with neither `m:scr` nor `m:sty` is written in `\mathit{…}`.
   The writer's normalization maps these forms back before checking and writing. Check writer changes against
   equations read back from Word, not only against the converter's OMML.
 - To remove exactly a given range in Word, text or paragraph marks, without changing the text around it, set

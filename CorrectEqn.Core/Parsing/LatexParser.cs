@@ -21,6 +21,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private int index;
     private int nesting;
     private int? firstNonColorPosition;
+    // Record tagged arrays in closing order so a nested environment's error is reported first.
+    private readonly List<(XElement Array, int TagPosition)> innerTags = [];
     private string? activeColor;
     private MathStyle style = input.Mode == MathMode.Display ? MathStyle.D : MathStyle.T;
     private bool reducedContext;
@@ -46,6 +48,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     {
         internal readonly List<XElement> Content = [];
         internal List<XElement>? Tag;
+        internal int TagPosition;
         internal int? TagBoxPosition;
         internal bool TagStar;
         internal string? Label;
@@ -116,6 +119,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             }
         }
         var result = Numbered(row) ? [EquationArray([row])] : row.Content;
+        // A tagged inner environment must produce the entire equation, including its number.
+        foreach (var (array, position) in this.innerTags)
+            if (result.Count != 1 || result[0] != array) throw Error(LatexErrorKind.MisplacedToken, position);
         BoxLiteralRowSeparators(result);
         FinishLabels(result);
         return result;

@@ -167,6 +167,42 @@ public sealed class TagTextTests
     public void InlineTagsAreStillMisplaced() =>
         AssertError(@"x\tag{A}", LatexErrorKind.MisplacedToken, 1, mode: MathMode.Inline);
 
+    [Theory]
+    [InlineData(@"x\begin{gathered}a\\b\tag*{A}\end{gathered}", 21)]
+    [InlineData(@"x\begin{aligned}a&=b\tag{1}\end{aligned}", 20)]
+    [InlineData(@"\begin{aligned}a&=b\tag{1}\end{aligned}x", 19)]
+    [InlineData(@"\begin{aligned}a&=\begin{aligned}b\tag{1}\end{aligned}\end{aligned}", 34)]
+    [InlineData(@"\begin{align}a&=\begin{aligned}b\tag{1}\end{aligned}\end{align}", 32)]
+    [InlineData(@"\begin{equation}\begin{aligned}a&=b\tag{1}\end{aligned}\end{equation}", 35)]
+    [InlineData(@"\sqrt{\begin{aligned}a&=b\tag{1}\end{aligned}}", 25)]
+    [InlineData(@"\begin{aligned}a&=b\tag{1}\end{aligned}\tag{2}", 19)]
+    [InlineData(@"\begin{split}a&=b\end{split}x\begin{gathered}c\tag{1}\end{gathered}", 46)]
+    [InlineData(@"\,\begin{aligned}a&=b\tag{1}\end{aligned}", 21)]
+    [InlineData(@"\mathstrut\begin{aligned}a&=b\tag{1}\end{aligned}", 29)]
+    [InlineData(@"\begin{aligned}a&=b\tag{1}\end{aligned}\quad", 19)]
+    [InlineData(@"\begin{aligned}a&=b\tag{1}\end{aligned}\begin{aligned}c\end{aligned}", 19)]
+    [InlineData(@"x\begin{split}a&=b\tag{1}\\c&=d\tag{2}\end{split}", 18)]
+    [InlineData(@"\begin{aligned}a\tag{1}\\\begin{gathered}b\tag{2}\end{gathered}\end{aligned}x", 42)]
+    public void TaggedInnerEnvironmentMustBeTheWholeEquation(string source, int position) =>
+        AssertError(source, LatexErrorKind.MisplacedToken, position);
+
+    [Theory]
+    [InlineData(@"x\begin{aligned}a&=b\tag{1}\end{aligned}", 20)]
+    [InlineData(@"\begin{aligned}a&=b\tag{1}\end{aligned}x", 19)]
+    [InlineData(@"\begin{align}a&=\begin{aligned}b\tag{1}\end{aligned}\end{align}", 32)]
+    public void MisplacedInnerTagCannotBeApproximated(string source, int position)
+    {
+        var input = new LatexInput(source, MathMode.Display);
+        var error = Assert.Throws<LatexConversionException>(() => OmmlConverter.ConvertApproximately(input, LatexMacros.Empty));
+        Assert.Equal(LatexErrorKind.MisplacedToken, error.Kind);
+        Assert.Equal(position, error.Position);
+        Assert.Null(error.Detail);
+    }
+
+    [Fact]
+    public void InlineAlignmentCannotHaveATag() =>
+        AssertError(@"\begin{aligned}a&=b\tag{1}\end{aligned}", LatexErrorKind.MisplacedToken, 19, mode: MathMode.Inline);
+
     private static string Groups(int count) => new string('{', count) + "a" + new string('}', count);
 
     [Fact] // C5

@@ -28,6 +28,9 @@ public static partial class OmmlLatexWriter
         ArgumentNullException.ThrowIfNull(macros);
         if (oMath.Name != M + "oMath") throw Unsupported(oMath);
         var math = Normalize(oMath, mode);
+        // Word drops the italic style from every math run, function names and digits included,
+        // so the comparison ignores it.
+        var expected = ItalicStyles(math).Any() ? Normalize(oMath, mode, keepItalic: false) : math;
         var groups = new Grouping();
         var style = new Style(groups, mode == MathMode.Display, mode == MathMode.Display);
         string Render()
@@ -44,9 +47,9 @@ public static partial class OmmlLatexWriter
             try
             {
                 var paragraph = OmmlConverter.Convert(new LatexInput(text, mode), macros);
-                var actual = Normalize(paragraph.Descendants(M + "oMath").First(), mode);
-                if (XNode.DeepEquals(math, actual)) return true;
-                if (required) throw Unsupported(Difference(math, actual));
+                var actual = Normalize(paragraph.Descendants(M + "oMath").First(), mode, keepItalic: false);
+                if (XNode.DeepEquals(expected, actual)) return true;
+                if (required) throw Unsupported(Difference(expected, actual));
             }
             catch (LatexConversionException error)
             {
@@ -149,11 +152,15 @@ public static partial class OmmlLatexWriter
         return false;
     }
 
-    private static XElement Normalize(XElement source, MathMode mode)
+    private static IEnumerable<XElement> ItalicStyles(XElement math) =>
+        math.Descendants(M + "r").Elements(M + "rPr").Elements(M + "sty").Where(s => (string?)s.Attribute(M + "val") == "i");
+
+    private static XElement Normalize(XElement source, MathMode mode, bool keepItalic = true)
     {
         var math = new XElement(source);
         math.DescendantsAndSelf().Attributes().Where(a => a.IsNamespaceDeclaration || a.Name == XNamespace.Xml + "space").Remove();
         math.DescendantNodes().OfType<XText>().Where(t => t.Parent?.Name != M + "t" && string.IsNullOrWhiteSpace(t.Value)).Remove();
+        if (!keepItalic) ItalicStyles(math).Remove();
         foreach (var properties in math.Descendants(W + "rPr").ToList())
         {
             var text = properties.Parent is { } run && IsNormalText(run);
@@ -414,8 +421,15 @@ public static partial class OmmlLatexWriter
             else Append(result, token);
             if (thinSpace) i++;
         }
-        return boxed || !includeFont ? result.ToString() : WithFont(result.ToString(), run);
+        if (boxed || !includeFont) return result.ToString();
+        // Restore an unstyled run only if the enclosing command would change it. Math alphabets leave signs alone.
+        if (style is null && script is null && (styleContext.Scope == FontScope.Styled
+            || styleContext.Scope == FontScope.Alphabet && value.Any(char.IsLetterOrDigit)))
+            return @"\mathit" + Braces(result.ToString());
+        return WithFont(result.ToString(), run);
     }
+
+    private static bool UsesBoldSymbol(string? style, string? script) => style == "bi" || script is not null && style == "b";
 
     private static string WithFont(string text, XElement run)
     {
@@ -433,7 +447,7 @@ public static partial class OmmlLatexWriter
             _ => throw Unsupported(run),
         };
         if (font is not null) text = @"\" + font + Braces(text);
-        if (style == "bi" || script is not null && style == "b") text = @"\boldsymbol" + Braces(text);
+        if (UsesBoldSymbol(style, script)) text = @"\boldsymbol" + Braces(text);
         return text;
     }
 }

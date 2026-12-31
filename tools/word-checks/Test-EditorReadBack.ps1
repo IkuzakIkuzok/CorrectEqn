@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R69).
+Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R86).
 
 .DESCRIPTION
 Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
@@ -185,6 +185,23 @@ $cases = [ordered]@{
     R67 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+bold' 'x\textbf{ab}y' $null }
     R68 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+italic' 'x\textit{ab}y' $null }
     R69 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+bolditalic' $null 'This equation cannot be written as LaTeX (w:i).' }
+    R70 = { Test-ReadBack $doc '\mathit{\sin \mathrm{\liminf}}' '\mathit{\sin\mathrm{\liminf}}' }
+    R71 = { Test-ReadBack $doc '\mathit{\sin \mathbb{=^{x}}}' '\mathit{\sin{=^{\mathbb{x}}}}' }
+    R72 = { Test-ReadBack $doc '\mathnormal{\operatorname{foo}\mathfrak{\,:}}' '\mathit{\operatorname{foo}{\,:}}' }
+    R73 = { Test-ReadBack $doc '\mathbf{\sin \mathbb{+} x}' '\mathbf{\sin\mathit{+}\mathbf{x}}' }
+    R74 = { Test-ReadBack $doc '\mathit{\sin x}' }
+    R75 = { Test-ReadBack $doc '\mathbf{\sin\mathit{x}}' }
+    R76 = { Test-ReadBack $doc '\mathcal{\sin \mathit{x}}' '\mathcal{\sin\mathit{x}}' }
+    R77 = { Test-ReadBack $doc '\mathbf{A\xrightarrow{f}^{x}=B}' '\mathbf{A\;}\mathbf{\xrightarrow{\mathbf{f}}^{\mathbf{x}}=}\mathbf{\;B}' }
+    R78 = { Test-ReadBack $doc '{\color{blue}:}\xleftarrow{x}' '{\color[HTML]{0000FF}:}\xleftarrow{x}' }
+    R79 = { Test-ReadBack $doc '{\color{blue}\le \xleftarrow{x}}:\cong' '{\color[HTML]{0000FF}\leq\xleftarrow{\color[HTML]{0000FF}x}}:\cong' }
+    R80 = { Test-ReadBack $doc '\textcolor{blue}{\xrightarrow{x}}\mathfrak{:}' '{\color[HTML]{0000FF}\xrightarrow{\color[HTML]{0000FF}x}}\mathbb{:}' }
+    R81 = { Test-ReadBack $doc '\mathbf{\begin{aligned}x&=y\end{aligned}}' '\mathbf{\begin{aligned}\mathbf{x} & \mathbf{=y}\end{aligned}}' }
+    R82 = { Test-ReadBack $doc '\textcolor{red}{\begin{aligned}x&=y\end{aligned}}' '\color[HTML]{FF0000}\begin{aligned}\color[HTML]{FF0000}x & \color[HTML]{FF0000}=y\end{aligned}' }
+    R83 = { Test-ReadBack $doc '\mathbf{\begin{aligned}a&=b\tag{1}\end{aligned}}' '\mathbf{\begin{aligned}\mathbf{a} & \mathbf{=b}\tag{1}\end{aligned}}' -Display }
+    R84 = { Test-ReadBack $doc '\color{red}\begin{aligned}a&=b\tag{1}\end{aligned}' "\color[HTML]{FF0000}\begin{align*}`n  \color[HTML]{FF0000}a & \color[HTML]{FF0000}=b\tag{1}`n\end{align*}" -Display }
+    R85 = { Test-ReadBack $doc '\begin{smallmatrix}a\begin{smallmatrix}b\end{smallmatrix}\end{smallmatrix}' }
+    R86 = { Test-ReadBack $doc '\scriptstyle a\begin{smallmatrix}b\end{smallmatrix}' }
 }
 
 # powershell -File passes "-Case R1,R2" as one string.

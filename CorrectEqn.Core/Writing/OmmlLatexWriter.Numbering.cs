@@ -70,12 +70,14 @@ public static partial class OmmlLatexWriter
             return automatic ? @"\notag" : "";
         }
 
-        var value = content[index].Value;
+        var separator = content[index];
+        var value = separator.Value;
         var hash = value.IndexOf('#');
         var tail = content.GetRange(index + 1, content.Count - index - 1);
         content.RemoveRange(index, content.Count - index);
-        if (hash > 0) content.Add(Run(value.Substring(0, hash)));
-        if (hash + 1 < value.Length) tail.Insert(0, Run(value.Substring(hash + 1)));
+        // The parts keep the run's properties: Word merges the separator into text with the same font.
+        if (hash > 0) content.Add(PartOf(separator, value.Substring(0, hash)));
+        if (hash + 1 < value.Length) tail.Insert(0, PartOf(separator, value.Substring(hash + 1)));
 
         var parenthesized = StripNumberParentheses(tail);
 
