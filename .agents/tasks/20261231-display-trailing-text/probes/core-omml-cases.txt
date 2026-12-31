@@ -1,0 +1,26 @@
+\begin{equation}x=1\end{equation}
+\begin{equation}x=1.\end{equation}
+\begin{equation}a\end{equation}%c
+  \begin{equation}a\end{equation}  
+\color{red}\begin{align}a\tag{1}\\b\end{align}
+\color[HTML]{FF0000} \color{blue}\begin{equation}a\end{equation}
+$$\begin{equation}a\end{equation}$$
+\[\begin{align}a\\b\end{align}\]
+\begin{aligned}a\\b\end{aligned}.
+\begin{equation}\begin{aligned}a\\b\end{aligned}\end{equation}
+\begin{equation*}x=1\end{equation*}
+\begin{align}a&=b\label{eq:a}\\c&=d\notag\end{align}
+\begin{align*}a&=b\\c&=d\end{align*}
+\begin{gather}a\tag{A}\\b\end{gather}
+\begin{gather*}a\\b\end{gather*}
+\begin{equation}\begin{split}a&=b\\&=c\end{split}\end{equation}
+\begin{equation}\frac{a}{b}\begin{pmatrix}1&2\\3&4\end{pmatrix}\end{equation}
+\begin{equation}\left(\begin{array}{cc}1&2\end{array}\right)\end{equation}
+\begin{equation}f(x)=\begin{cases}1&x>0\\0&\text{otherwise}\end{cases}\end{equation}
+\begin{align}\sum_{i=1}^n a_i&=\int_0^1 f\,dx\end{align}
+\color{red}\begin{equation*}a\end{equation*}
+x=1
+\frac{\begin{aligned}a&=b\\c\end{aligned}}{2}
+x\begin{gathered}a\\b\end{gathered}
+\begin{equation}a\end{equation}
+\begin{align}a\\b\end{align}

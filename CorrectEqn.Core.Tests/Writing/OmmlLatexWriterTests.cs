@@ -562,6 +562,37 @@ public sealed class OmmlLatexWriterTests
     [InlineData(@"\begin{gather*}a\\b\end{gather*}")]
     public void DisplayConstructs(string source) => RoundTrip(source, MathMode.Display);
 
+    [Theory] // C12, C13
+    [InlineData(@"\begin{aligned}a&=b\\c&=d\end{aligned}.",
+        "\\begin{aligned}\n  a &= b\\\\\n  c &= d\n\\end{aligned}.")]
+    [InlineData(@"\begin{aligned}a\\b\end{aligned}.",
+        "\\begin{aligned}\n  a\\\\\n  b\n\\end{aligned}.")]
+    [InlineData(@"x\begin{aligned}a&=b&c&=d\end{aligned}", @"x\begin{aligned}a &= b & c &= d\end{aligned}")]
+    [InlineData(@"\begin{align*}a&=b\\c&=d\end{align*}",
+        "\\begin{align*}\n  a &= b\\\\\n  c &= d\n\\end{align*}")]
+    [InlineData(@"\frac{\begin{aligned}a&=b\\c\end{aligned}}{2}",
+        "\\frac{\\begin{aligned}\n  a &= b\\\\\n  c\n\\end{aligned}}{2}")]
+    [InlineData(@"\begin{gather*}a\\b\end{gather*}", "\\begin{gather*}\n  a\\\\\n  b\n\\end{gather*}")]
+    [InlineData(@"\begin{equation}x=1.\end{equation}", "\\begin{equation}\n  x=1.\n\\end{equation}")]
+    public void OnlyLoneArraysUseDisplayEnvironments(string source, string expected)
+    {
+        var math = Convert(source, MathMode.Display);
+        var latex = OmmlLatexWriter.Write(math, MathMode.Display);
+        Assert.Equal(expected, latex);
+        Assert.True(XNode.DeepEquals(math, Convert(latex, MathMode.Display)));
+    }
+
+    [Theory] // C15
+    [InlineData(@"\begin{equation}x=1\end{equation}", "w:fldChar")]
+    [InlineData(@"\begin{equation}a\tag{A}\end{equation}", "m:eqArr")]
+    public void NumberedArrayWithSiblingIsRefused(string source, string construct)
+    {
+        var math = Convert(source, MathMode.Display);
+        math.Add(new XElement(M + "r", new XElement(M + "t", ".")));
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+        Assert.Equal(construct, error.Construct);
+    }
+
     [Fact]
     public void TopLevelDisplayArrayUsesAnUnnumberedEnvironment()
     {

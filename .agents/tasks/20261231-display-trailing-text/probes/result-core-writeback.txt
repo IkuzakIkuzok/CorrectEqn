@@ -1,0 +1,15 @@
+core-save.ps1 with main e5e6139.. (679e16b) Core on core-writeback-cases.txt, then core-writeback.ps1 (write back, convert again, compare serialized XML) with main's and the prototype's Core
+-- main writer
+[\begin{align*}a&=b\\c&=d\end{align*}.] -> [\begin{align*}   a &= b\\   c &= d \end{align*}.] same=True
+[\begin{gather*}a\\b\end{gather*}.] -> [\begin{gather*}   a\\   b \end{gather*}.] same=True
+[x\begin{align*}a&=b&c&=d\end{align*}] -> [x\begin{align*}   a &= b & c &= d \end{align*}] same=True
+[\begin{align*}a&=b\end{align*},\quad y] -> [\begin{align*}   a &= b \end{align*},\quad y] same=True
+[\frac{\begin{align*}a&=b\\c\end{align*}}{2}] -> [\frac{\begin{aligned}   a &= b\\   c \end{aligned}}{2}] same=True
+[\begin{align*}\color{red}a&=b\\c\end{align*}.] -> [\begin{align*}   \color[HTML]{FF0000}a &= b\\   c \end{align*}.] same=False
+-- prototype writer
+[\begin{align*}a&=b\\c&=d\end{align*}.] -> [\begin{aligned}   a &= b\\   c &= d \end{aligned}.] same=True
+[\begin{gather*}a\\b\end{gather*}.] -> [\begin{aligned}   a\\   b \end{aligned}.] same=True
+[x\begin{align*}a&=b&c&=d\end{align*}] -> [x\begin{aligned}a &= b & c &= d\end{aligned}] same=True
+[\begin{align*}a&=b\end{align*},\quad y] -> [\begin{aligned}a &= b\end{aligned},\quad y] same=True
+[\frac{\begin{align*}a&=b\\c\end{align*}}{2}] -> [\frac{\begin{aligned}   a &= b\\   c \end{aligned}}{2}] same=True
+[\begin{align*}\color{red}a&=b\\c\end{align*}.] -> [\begin{aligned}   \color[HTML]{FF0000}a &= b\\   c \end{aligned}.] same=False

@@ -1,0 +1,6 @@
+\begin{align*}a&=b\\c&=d\end{align*}.
+\begin{gather*}a\\b\end{gather*}.
+x\begin{align*}a&=b&c&=d\end{align*}
+\begin{align*}a&=b\end{align*},\quad y
+\frac{\begin{align*}a&=b\\c\end{align*}}{2}
+\begin{align*}\color{red}a&=b\\c\end{align*}.

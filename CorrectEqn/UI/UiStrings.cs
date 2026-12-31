@@ -154,6 +154,7 @@ internal abstract class UiStrings
     internal abstract string InvalidDelimiter { get; }
     internal abstract string DoubleScript { get; }
     internal abstract string MisplacedToken { get; }
+    internal abstract string DisplayEnvironmentNotAlone { get; }
     internal abstract string RevisionsWithTrackingOff { get; }
     internal abstract string RevisionsInOriginalView { get; }
     internal abstract string RevisionsNotSupported { get; }
@@ -342,6 +343,7 @@ internal abstract class UiStrings
         internal override string InvalidDelimiter => "区切り記号として使えない文字です。";
         internal override string DoubleScript => "上付き・下付きが二重になっています。{} で囲んでください。";
         internal override string MisplacedToken => "この位置には書けない記号・コマンドです。";
+        internal override string DisplayEnvironmentNotAlone => @"別行立ての環境（equation、align、gather、multline）は数式全体として書いてください。環境の前後にほかの数式は書けません。ピリオドやコンマは環境の中、\end{…} の前に書きます。";
         internal override string RevisionsWithTrackingOff => "変換する LaTeX に変更履歴があります。このまま変換すると、それらの変更を承諾したことになります。変更履歴の記録をオンにするか、先に変更を承諾または元に戻してください。";
         internal override string RevisionsInOriginalView => "変更履歴の記録がオンで、「初版」の表示になっています。この表示では変換した数式が見えません。「シンプルな変更履歴/コメント」など変更後の内容が見える表示に切り替えてから変換してください。";
         internal override string RevisionsNotSupported => "変換できない種類の変更履歴が LaTeX にあります。先に変更を承諾または元に戻してください。";
@@ -520,6 +522,7 @@ internal abstract class UiStrings
         internal override string InvalidDelimiter => "This character cannot be used as a delimiter.";
         internal override string DoubleScript => "Double superscript or subscript. Enclose one of them in {}.";
         internal override string MisplacedToken => "This symbol or command is not allowed here.";
+        internal override string DisplayEnvironmentNotAlone => @"A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}.";
         internal override string RevisionsWithTrackingOff => "The LaTeX has tracked changes, and converting it now would accept them. Turn on Track Changes, or accept or reject the changes first.";
         internal override string RevisionsInOriginalView => "Track Changes is on and the Original view is shown, where the converted equation would not be visible. Switch to a view that shows the changes (for example Simple Markup) and convert again.";
         internal override string RevisionsNotSupported => "The LaTeX has a kind of tracked change that cannot be converted. Accept or reject it first.";

@@ -61,6 +61,16 @@ No; nothing else in the input is changed.
 
 When pasting, a cursor in an empty paragraph counts as the whole paragraph selected.
 
+The environments in the table above, and `multline` and `multline*` in approximate conversion, must each be the whole
+equation, with only `\color` before them: write a period or comma that ends the equation inside the environment, as in
+`\begin{equation}x=1.\end{equation}`. The rule is described in the LaTeX reference
+([Supported LaTeX](LATEX-REFERENCE.md#supported-latex)).
+
+An equation converted by earlier versions of CorrectEqn from text before or after a numbered environment, such as
+`\begin{equation}x=1\end{equation}.`, or from a numbered environment inside another command, does not have its number at
+its end. It does not read back to LaTeX and is not listed by **Labels**; delete it and convert its LaTeX again, written
+by the rule above.
+
 An inline equation converted or pasted right next to another equation, with nothing between them, joins it:
 Word makes the two one equation. Word also joins two equations when the text between them is deleted later. Leave
 a space or other text between equations that should stay separate.

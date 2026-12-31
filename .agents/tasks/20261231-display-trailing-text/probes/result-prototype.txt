@@ -1,0 +1,55 @@
+Word 16.0.20729
+== convert paragraph [\begin{equation}x=1\end{equation}.]
+   messages: CorrectEqn: A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}. / on}x=1\end{equation}?here?.
+   text=[\begin{equation}x=1\end{equation}.¶] maths=0 [] paras=1 undo=True
+== paste in empty paragraph [\begin{equation}x=1\end{equation}.]
+   messages: CorrectEqn: A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}. / on}x=1\end{equation}?here?.
+   text=[p1¶¶p3¶] maths=0 [] paras=3 undo=True
+== editor in empty paragraph [\begin{equation}x=1\end{equation}.]
+   messages:    editor result=False | CorrectEqn: A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}. / on}x=1\end{equation}?here?.
+   text=[p1¶¶p3¶] maths=0 [] paras=3 undo=True
+== convert paragraph [a\begin{equation}x=1\end{equation}]
+   messages: CorrectEqn: A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}. / a?here?\begin{equation}x=1\
+   text=[a\begin{equation}x=1\end{equation}¶] maths=0 [] paras=1 undo=True
+== paste in empty paragraph [a\begin{equation}x=1\end{equation}]
+   messages: CorrectEqn: A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}. / a?here?\begin{equation}x=1\
+   text=[p1¶¶p3¶] maths=0 [] paras=3 undo=True
+== editor in empty paragraph [a\begin{equation}x=1\end{equation}]
+   messages:    editor result=False | CorrectEqn: A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}. / a?here?\begin{equation}x=1\
+   text=[p1¶¶p3¶] maths=0 [] paras=3 undo=True
+== convert paragraph [\begin{align*}a\\b\end{align*}.]
+   messages: CorrectEqn: A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}. / gn*}a\\b\end{align*}?here?.
+   text=[\begin{align*}a\\b\end{align*}.¶] maths=0 [] paras=1 undo=True
+== paste in empty paragraph [\begin{align*}a\\b\end{align*}.]
+   messages: CorrectEqn: A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}. / gn*}a\\b\end{align*}?here?.
+   text=[p1¶¶p3¶] maths=0 [] paras=3 undo=True
+== editor in empty paragraph [\begin{align*}a\\b\end{align*}.]
+   messages:    editor result=False | CorrectEqn: A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}. / gn*}a\\b\end{align*}?here?.
+   text=[p1¶¶p3¶] maths=0 [] paras=3 undo=True
+== convert paragraph [\begin{equation}x=1.\end{equation}]
+   messages: (none)
+   text=[¶??=1.#(1)¶¶¶] maths=1 [0@0-38] paras=2 undo=True
+   label rows=1
+== paste in empty paragraph [\begin{equation}x=1.\end{equation}]
+   messages: (none)
+   text=[p1¶¶??=1.#(1)¶¶p3¶] maths=1 [0@3-41] paras=3 undo=True
+== editor in empty paragraph [\begin{equation}x=1.\end{equation}]
+   messages:    editor result=True
+   text=[p1¶¶??=1.#(1)¶¶p3¶] maths=1 [0@3-41] paras=3 undo=True
+== convert paragraph [\begin{equation}x=1\end{equation}]
+   messages: (none)
+   text=[¶??=1#(1)¶¶¶] maths=1 [0@0-37] paras=2 undo=True
+   label rows=1
+== paste in empty paragraph [\begin{equation}x=1\end{equation}]
+   messages: (none)
+   text=[p1¶¶??=1#(1)¶¶p3¶] maths=1 [0@3-40] paras=3 undo=True
+== editor in empty paragraph [\begin{equation}x=1\end{equation}]
+   messages:    editor result=True
+   text=[p1¶¶??=1#(1)¶¶p3¶] maths=1 [0@3-40] paras=3 undo=True
+== convert part of a paragraph [\begin{equation}x\end{equation}.]
+   messages: CorrectEqn: This symbol or command is not allowed here. / ?here?\begin{equation}x\en
+   text=[see \begin{equation}x\end{equation}. here¶] maths=0 [] paras=1 undo=True
+== convert paragraph, Japanese strings
+   messages: CorrectEqn: A display environment (equation, align, gather, multline) must be the whole equation, with no other math before or after it. Write a period or comma inside it, before \end{…}. / on}x=1\end{equation}?here?.
+   text=[\begin{equation}x=1\end{equation}.¶] maths=0 [] paras=1 undo=True
+done

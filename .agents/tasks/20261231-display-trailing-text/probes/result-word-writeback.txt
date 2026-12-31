@@ -1,0 +1,22 @@
+word-readback.ps1 with main 679e16b Core on core-writeback-cases.txt, then core-writeback-word.ps1 with main's and the prototype's Core
+Word 16.0.20729
+[\begin{align*}a&=b\\c&=d\end{align*}.] OMaths=1 type=0 saved word-1.xml
+[\begin{gather*}a\\b\end{gather*}.] OMaths=1 type=0 saved word-2.xml
+[x\begin{align*}a&=b&c&=d\end{align*}] OMaths=1 type=0 saved word-3.xml
+[\begin{align*}a&=b\end{align*},\quad y] OMaths=1 type=0 saved word-4.xml
+[\frac{\begin{align*}a&=b\\c\end{align*}}{2}] OMaths=1 type=0 saved word-5.xml
+[\begin{align*}\color{red}a&=b\\c\end{align*}.] OMaths=1 type=0 saved word-6.xml
+-- main writer
+[\begin{align*}a&=b\\c&=d\end{align*}.] -> [\begin{align*}   a &= b\\   c &= d \end{align*}.] converts again: p
+[\begin{gather*}a\\b\end{gather*}.] -> [\begin{gather*}   a\\   b \end{gather*}.] converts again: p
+[x\begin{align*}a&=b&c&=d\end{align*}] -> [x\begin{align*}   a &= b & c &= d \end{align*}] converts again: p
+[\begin{align*}a&=b\end{align*},\quad y] -> [\begin{align*}   a &= b \end{align*},\quad y] converts again: p
+[\frac{\begin{align*}a&=b\\c\end{align*}}{2}] -> [\frac{\begin{aligned}   a &= b\\   c \end{aligned}}{2}] converts again: p
+[\begin{align*}\color{red}a&=b\\c\end{align*}.] -> [\begin{align*}   \color[HTML]{FF0000}a &= b\\   c \end{align*}.] converts again: p
+-- prototype writer
+[\begin{align*}a&=b\\c&=d\end{align*}.] -> [\begin{aligned}   a &= b\\   c &= d \end{aligned}.] converts again: p
+[\begin{gather*}a\\b\end{gather*}.] -> [\begin{aligned}   a\\   b \end{aligned}.] converts again: p
+[x\begin{align*}a&=b&c&=d\end{align*}] -> [x\begin{aligned}a &= b & c &= d\end{aligned}] converts again: p
+[\begin{align*}a&=b\end{align*},\quad y] -> [\begin{aligned}a &= b\end{aligned},\quad y] converts again: p
+[\frac{\begin{align*}a&=b\\c\end{align*}}{2}] -> [\frac{\begin{aligned}   a &= b\\   c \end{aligned}}{2}] converts again: p
+[\begin{align*}\color{red}a&=b\\c\end{align*}.] -> [\begin{aligned}   \color[HTML]{FF0000}a &= b\\   c \end{aligned}.] converts again: p

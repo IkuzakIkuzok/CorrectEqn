@@ -20,6 +20,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private readonly MathMode mode = input.Mode;
     private int index;
     private int nesting;
+    private int? firstNonColorPosition;
     private string? activeColor;
     private MathStyle style = input.Mode == MathMode.Display ? MathStyle.D : MathStyle.T;
     private bool reducedContext;
@@ -197,6 +198,13 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         {
             var token = Peek();
             if (stop()) break;
+            if (token == @"\color")
+            {
+                ColorDeclaration();
+                continue;
+            }
+            // The first non-color item starts at the top level, before any nested sequence can start.
+            this.firstNonColorPosition ??= this.index;
             if (StyleCommand(token) is MathStyle target)
             {
                 var position = this.index;
@@ -209,11 +217,6 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                 continue;
             }
             if (token.Length == 0) throw Error(LatexErrorKind.UnbalancedGroup);
-            if (token == @"\color")
-            {
-                ColorDeclaration();
-                continue;
-            }
             if (token == "&" && alignment)
             {
                 pendingPunctuation = null;
