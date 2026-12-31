@@ -119,6 +119,8 @@ internal sealed partial class LatexParser
             };
         }
         var elements = equation && !rows.Any(Numbered) ? rows[0].Content : [EquationArray(rows, baseJc)];
+        if (!display && rows.FirstOrDefault(row => row.Tag is not null) is { } tagged)
+            this.innerTags.Add((elements[0], tagged.TagPosition));
         if (display)
         {
             var next = LatexLexer.SkipTrivia(this.source, this.index, this.limit);

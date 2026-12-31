@@ -268,6 +268,12 @@ the Word results):
 - equations whose `m:sty` `i` Word dropped (`\mathit{\sin x}`, `\mathbf{\sin\mathit{x}}` after Word), and a Greek
   letter whose `m:scr` Word dropped (`\mathtt{\liminf\alpha}`).
 
+**Later note (2027-01-01)**: these classes read back in task 20261231-writer-remaining-gaps (issue #90): the first
+item; the second for the inputs of that task's section 7 (relations that mix colour, `\boldsymbol` and math alphabets
+stay refused); the third, except that a `\tag` inside an inner `aligned`, `gathered` or `split` that is not the whole
+equation is now refused at conversion; and the fourth, with `\mathtt{\liminf\alpha}` reading back as
+`\mathtt{\liminf\mathit{\alpha}}` (Word shows that Greek letter upright until the document is saved and reopened).
+
 Also out of scope:
 
 - The spelling of an arrow at the start of an alignment or array cell (`a &\xrightarrow {x}^{y}b`; main writes

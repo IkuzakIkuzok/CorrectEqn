@@ -1,0 +1,17 @@
+W2 (spec section 7), implementation d0e5666, hidden Word 16.0.20729: word-roundtrip.ps1 and core-writeback-saved.ps1 of task 20261231-writer-roundtrip-gaps.
+fixed roundtrip exit=0 9s
+fixed writeback FAIL=0 lines=22
+generated roundtrip exit=0 41s
+generated writeback FAIL=0 lines=168
+sty roundtrip exit=0 8s
+sty writeback FAIL=0 lines=16
+tt roundtrip exit=0 6s
+tt writeback FAIL=0 lines=5
+prev-fixed roundtrip exit=0 10s
+prev-fixed writeback FAIL=2 lines=30
+prev-generated roundtrip exit=0 53s
+prev-generated writeback FAIL=1 lines=250
+FAIL lines:
+[$x\textit{ab}y$ +bold] -> FAIL w:i
+[$x\text{ab}y$ +bolditalic] -> FAIL w:i
+[$:\mathrm{\xrightarrow[\mathit{x}^{x}]{\color{red}}}\textit{ab}$] -> FAIL m:t

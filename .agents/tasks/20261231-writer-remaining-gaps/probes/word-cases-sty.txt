@@ -1,0 +1,16 @@
+$\mathit{1}$
+$\mathit{+}$
+$\mathit{\alpha}$
+$\mathit{\Gamma}$
+$\mathit{A}$
+$\mathit{x1}$
+$\mathit{\sin x}$
+$\mathbf{\sin\mathit{x}}$
+$\mathit{\operatorname{foo}}$
+$\boldsymbol{x}$
+$\mathit{\mathcal{x}}$
+$\mathit{(}$
+$\mathit{あ}$
+$\mathit{\infty}$
+$\mathit{\partial}$
+$\mathit{\lim_{x}}$

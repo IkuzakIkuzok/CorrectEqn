@@ -1,0 +1,13 @@
+# Q3: what may stand beside a tagged inner environment (display)
+$$\displaystyle\begin{aligned}a&=b\tag{1}\end{aligned}$$
+$$\textstyle\begin{aligned}a&=b\tag{1}\end{aligned}$$
+$${}\begin{aligned}a&=b\tag{1}\end{aligned}$$
+$$\begin{aligned}a&=b\tag{1}\end{aligned}{}$$
+$$\begin{aligned}a&=b\tag{1}\end{aligned}\notag$$
+$$\begin{aligned}a&=b\tag{1}\end{aligned}\nonumber$$
+$$\label{q}\begin{aligned}a&=b\tag{1}\end{aligned}$$
+$$\color{red}{\begin{gathered}a\\b\tag*{A}\end{gathered}}$$
+$$\,\begin{aligned}a&=b\tag{1}\end{aligned}$$
+$$\mathstrut\begin{aligned}a&=b\tag{1}\end{aligned}$$
+$$\begin{aligned}a&=b\tag{1}\end{aligned}\quad$$
+$$\begin{aligned}a&=b\tag{1}\end{aligned}\begin{aligned}c\end{aligned}$$

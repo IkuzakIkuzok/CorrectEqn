@@ -200,7 +200,9 @@ the editor shows the equation written back as LaTeX, as for any other equation.
 
 - Rows of `equation`, `align` and `gather` are numbered automatically; `\notag` / `\nonumber` suppress the number
   of a row. Starred environments are not numbered.
-- `\tag{X}` gives `(X)`; `\tag*{X}` gives `X`. Both work in any display equation.
+- `\tag{X}` gives `(X)`; `\tag*{X}` gives `X`. Both work in any display equation; inside `aligned`, `gathered`
+  and `split`, only when that environment is the whole equation
+  ([Supported LaTeX](LATEX-REFERENCE.md#supported-latex)).
 - Numbers are placed at the right margin, as in equations numbered in Word itself.
 - Automatic numbers are Word `SEQ Equation` fields. They are renumbered in document order after every conversion of an equation with automatic numbers.
   After moving or deleting equations by hand, update them with Word's field update (select all, then F9).

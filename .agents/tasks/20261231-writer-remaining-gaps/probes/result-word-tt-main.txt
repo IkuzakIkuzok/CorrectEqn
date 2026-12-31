@@ -1,0 +1,5 @@
+[$\mathtt{\liminf\alpha}$] -> FAIL m:t
+[$\mathtt{\sin x\alpha}$] -> FAIL m:t
+[$\mathcal{\sin \mathit{x}}$] -> FAIL m:t
+[$\mathsf{\lim_{n} \alpha}$] -> [\mathsf{\lim_{\mathsf{n}}\mathrm{\alpha}}]
+[$\mathit{\sin 1}$] -> FAIL m:t

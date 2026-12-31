@@ -1,0 +1,9 @@
+V1 (spec section 7): core-write.ps1 of task 20261231-writer-roundtrip-gaps on its four generated sets (15 000 each),
+with main's Core (10227fb), the prototype and the implementation (d0e5666). Pairs are (main, implementation).
+focus    (OK,OK) 14859, (WRITE FAIL,OK) 49, (ERR,ERR) 87, (WRITE FAIL,WRITE FAIL) 5
+general  (OK,OK) 8818, (ERR,ERR) 6126, (WRITE FAIL,OK) 28, (WRITE FAIL,ERR) 26, (WRITE FAIL,WRITE FAIL) 2
+focus2   (OK,OK) 14831, (WRITE FAIL,OK) 53, (ERR,ERR) 107, (WRITE FAIL,WRITE FAIL) 9
+general2 (OK,OK) 8855, (ERR,ERR) 6080, (WRITE FAIL,OK) 38, (WRITE FAIL,ERR) 27
+Regressions (main writes, implementation refuses or fails to convert): 0 in every set.
+New conversion errors: 53, each MisplacedToken at a \tag or \tag* token (G).
+Inputs the prototype writes that the implementation does not: 0. Written texts that differ from the prototype's: 0.

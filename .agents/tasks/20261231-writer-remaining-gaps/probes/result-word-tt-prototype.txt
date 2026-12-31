@@ -1,0 +1,5 @@
+[$\mathtt{\liminf\alpha}$] -> [\mathtt{\liminf\mathit{\alpha}}]
+[$\mathtt{\sin x\alpha}$] -> [\mathtt{\sin\mathtt{x}\mathit{\alpha}}]
+[$\mathcal{\sin \mathit{x}}$] -> [\mathcal{\sin\mathit{x}}]
+[$\mathsf{\lim_{n} \alpha}$] -> [\mathsf{\lim_{\mathsf{n}}\mathrm{\alpha}}]
+[$\mathit{\sin 1}$] -> [\mathit{\sin1}]

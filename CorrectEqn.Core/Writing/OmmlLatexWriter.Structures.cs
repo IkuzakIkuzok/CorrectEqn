@@ -11,19 +11,30 @@ namespace CorrectEqn.Core.Writing;
 
 public static partial class OmmlLatexWriter
 {
-    private readonly struct Style(Grouping groups, bool display, bool fullSize, int level = 0, string indent = "")
+    // How an enclosing font command affects a run without its own font.
+    private enum FontScope { None, Italic, Alphabet, Styled }
+
+    private readonly struct Style(Grouping groups, bool display, bool fullSize, int level = 0, string indent = "",
+        FontScope scope = FontScope.None, bool switched = false)
     {
         internal Grouping Groups { get; } = groups;
         internal bool Display { get; } = display;
         internal bool FullSize { get; } = fullSize;
         internal int Level { get; } = level;
         internal string Indent { get; } = indent;
+        internal FontScope Scope { get; } = scope;
+        // Inside a size switch or smallmatrix, where the parser accepts no other matrix environment.
+        internal bool Switched { get; } = switched;
         internal Style Script => WithSize(false, false, Math.Min(2, this.Level + 1));
         internal Style Fraction => this.Display ? WithSize(false, this.FullSize) : this.Script;
-        internal Style Indented => new(this.Groups, this.Display, this.FullSize, this.Level, this.Indent + EditorIndent.Unit);
+        internal Style Indented =>
+            new(this.Groups, this.Display, this.FullSize, this.Level, this.Indent + EditorIndent.Unit, this.Scope, this.Switched);
+        internal Style InScope(FontScope font) =>
+            new(this.Groups, this.Display, this.FullSize, this.Level, this.Indent, font, this.Switched);
+        internal Style InSwitch => new(this.Groups, this.Display, this.FullSize, this.Level, this.Indent, this.Scope, true);
 
         internal Style WithSize(bool display, bool fullSize, int level = 0) =>
-            new(this.Groups, display, fullSize, level, this.Indent);
+            new(this.Groups, display, fullSize, level, this.Indent, this.Scope, this.Switched);
     }
 
     private static string Sequence(XElement parent, Style style) => Sequence(parent.Elements(), style);
@@ -222,7 +233,7 @@ public static partial class OmmlLatexWriter
             2 => @"\scriptscriptstyle",
             _ => throw Unsupported(node),
         };
-        return (command, style.WithSize(false, false, level));
+        return (command, style.WithSize(false, false, level).InSwitch);
     }
 
     private static string GroupCharacter(XElement node, Style style)
@@ -290,6 +301,19 @@ public static partial class OmmlLatexWriter
     private static string Function(XElement node, Style style)
     {
         var name = Child(node, "fName");
+        // The font command written around the function applies to its limits, scripts and operand.
+        var enclosingFont = style.Scope != FontScope.None;
+        if (name.Descendants(M + "r").FirstOrDefault() is { } nameRun)
+        {
+            var properties = nameRun.Element(M + "rPr");
+            var upright = Value(properties, "scr") is null && Value(properties, "sty") == "p";
+            // Upright is the default. A missing style means Word dropped the name's italic style.
+            if (!upright || enclosingFont)
+            {
+                var scope = ScopeOf(nameRun);
+                style = style.InScope(scope == FontScope.None ? FontScope.Italic : scope);
+            }
+        }
         var scripts = "";
         var limits = false;
         while (name.Elements().FirstOrDefault() is { } wrapper && wrapper.Name != M + "r")
@@ -314,10 +338,23 @@ public static partial class OmmlLatexWriter
         var operand = Sequence(Child(node, "e"), style);
         var function = Join(command + scripts, style.Groups.Group(operand));
         if (run is null) return function;
-        return Colored(WithFunctionFont(function, node, run), Color(run), style);
+        return Colored(WithFunctionFont(function, node, run, enclosingFont), Color(run), style);
     }
 
-    private static string WithFunctionFont(string function, XElement node, XElement name)
+    private static FontScope ScopeOf(XElement run)
+    {
+        var properties = run.Element(M + "rPr");
+        return Value(properties, "sty") switch
+        {
+            "i" => FontScope.Italic,
+            null => Value(properties, "scr") is null ? FontScope.None : FontScope.Alphabet,
+            _ => FontScope.Styled,
+        };
+    }
+
+    private static bool HasFont(XElement run) => ScopeOf(run) != FontScope.None;
+
+    private static string WithFunctionFont(string function, XElement node, XElement name, bool enclosingFont)
     {
         var properties = name.Element(M + "rPr");
         if (Value(properties, "scr") is not null) return WithFont(function, name);
@@ -326,7 +363,8 @@ public static partial class OmmlLatexWriter
         // can also cover the limits, scripts and operand without adding bold to them.
         return Value(properties, "sty") switch
         {
-            null or "p" => function,
+            null => @"\mathit" + Braces(function),
+            "p" => enclosingFont ? @"\mathrm" + Braces(function) : function,
             "bi" => @"\boldsymbol" + Braces(@"\mathit" + Braces(function)),
             "b" when node.Descendants(M + "r").All(r => r == name || IsNormalText(r)
                 || Value(r.Element(M + "rPr"), "sty") is "b" or "bi") => @"\boldsymbol" + Braces(function),

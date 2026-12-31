@@ -1,0 +1,467 @@
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
+index e6a39a7..7b474a9 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
+@@ -119,6 +119,8 @@ internal sealed partial class LatexParser
+             };
+         }
+         var elements = equation && !rows.Any(Numbered) ? rows[0].Content : [EquationArray(rows, baseJc)];
++        if (!display && rows.FirstOrDefault(row => row.Tag is not null) is { } tagged)
++            this.innerTags.Add((elements[0], tagged.TagPosition));
+         if (display)
+         {
+             var next = LatexLexer.SkipTrivia(this.source, this.index, this.limit);
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Numbering.cs b/CorrectEqn.Core/Parsing/LatexParser.Numbering.cs
+index 88726a7..ad598ca 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Numbering.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Numbering.cs
+@@ -37,6 +37,7 @@ internal sealed partial class LatexParser
+         if (token == TagCommand)
+         {
+             if (row.Tag is not null) throw Error(LatexErrorKind.MisplacedToken, position);
++            row.TagPosition = position;
+             Peek(); // Process any root-position commands before looking for the star.
+             this.index = LatexLexer.TagArgumentStart(this.source, this.index, this.limit, out row.TagStar);
+             row.Tag = TagContent(token, row);
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index 56c1a81..2a0cf30 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -21,6 +21,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     private int index;
+     private int nesting;
+     private int? firstNonColorPosition;
++    // Equation arrays of inner environments (aligned, gathered, split) that have a \tag, with its position.
++    private readonly List<(XElement Array, int TagPosition)> innerTags = [];
+     private string? activeColor;
+     private MathStyle style = input.Mode == MathMode.Display ? MathStyle.D : MathStyle.T;
+     private bool reducedContext;
+@@ -46,6 +48,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     {
+         internal readonly List<XElement> Content = [];
+         internal List<XElement>? Tag;
++        internal int TagPosition;
+         internal int? TagBoxPosition;
+         internal bool TagStar;
+         internal string? Label;
+@@ -116,6 +119,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             }
+         }
+         var result = Numbered(row) ? [EquationArray([row])] : row.Content;
++        // An inner environment's own number is the equation's only when the environment is the whole equation.
++        foreach (var (array, position) in this.innerTags)
++            if (result.Count != 1 || result[0] != array) throw Error(LatexErrorKind.MisplacedToken, position);
+         BoxLiteralRowSeparators(result);
+         FinishLabels(result);
+         return result;
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+index 6e676df..4be50f7 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+@@ -29,10 +29,28 @@ public static partial class OmmlLatexWriter
+         if (node.Name == M + "box") return Size(node) is null;
+         if (!IsScript(node)) return IsArrowPart(node);
+ 
+-        // A font or color around the relation would also reach the arrow's scripts.
++        // A font or color around the relation also reaches the arrow's scripts: each must have the same, or a font
++        // of its own that the relation's font command does not change (any but \boldsymbol, which adds bold;
++        // a function name's upright style is not its own font).
+         return SingleBaseChild(node) is { } basis && IsArrowPart(basis)
+             && basis.Descendants(M + "r").FirstOrDefault() is { } run
+-            && run.Element(M + "rPr") is null && run.Element(W + "rPr") is null;
++            && (run.Element(M + "rPr") is null && run.Element(W + "rPr") is null
++                || node.Elements().Where(e => e.Name.LocalName is "sub" or "sup").Descendants(M + "r").All(r => Color(r) == Color(run) && (XNode.DeepEquals(r.Element(M + "rPr"), run.Element(M + "rPr"))
++                    || IsNormalText(r) || HasFont(r) && !r.Ancestors(M + "fName").Any() && !WithFont("", run).StartsWith(@"\boldsymbol", StringComparison.Ordinal))));
++    }
++
++    // The parts of the relation starting at index, as Relation reads them (without size switches).
++    private static IEnumerable<XElement> RelationParts(XElement[] nodes, int index)
++    {
++        yield return nodes[index];
++        while (true)
++        {
++            if (index + 2 < nodes.Length && nodes[index + 1].Name == M + "r" && nodes[index + 1].Value.All(char.IsWhiteSpace)
++                && SameRelation(nodes[index], nodes[index + 2])) index += 2;
++            else if (index + 1 < nodes.Length && SameRelation(nodes[index], nodes[index + 1])) index++;
++            else yield break;
++            yield return nodes[index];
++        }
+     }
+ 
+     // Factorials, triangles and literal row separators have their own boxes, independent of relation correction.
+@@ -76,6 +94,8 @@ public static partial class OmmlLatexWriter
+             nodes[index + 1] = next;
+         }
+         if (spelling is Spelling.Grouped or Spelling.GroupedWithSpace or Spelling.GroupedWithBothSpaces) text = Braces(text);
++        // Inside a font command, a relation with no font is written in \mathit, as other runs are.
++        if (!HasFont(font) && Resets(style.Scope, "")) text = @"\mathit" + Braces(text);
+         Append(result, WithFont(text, font));
+     }
+ 
+@@ -86,11 +106,34 @@ public static partial class OmmlLatexWriter
+     {
+         var group = new StringBuilder();
+         string? color = null;
++        // A color switch cannot end before an uncolored part: then the parts of each color get their own group,
++        // and the parser puts its own space between the groups.
++        var colors = RelationParts(nodes, index).Select(part => Color(part.Descendants(M + "r").First())).ToList();
++        var separate = colors.SkipWhile(c => c is null).Any(c => c is null);
++        var colorStart = 0;
++        void CloseColor()
++        {
++            if (color is null) return;
++            group.Insert(colorStart, "{" + @"\color[HTML]" + Braces(color));
++            group.Append('}');
++        }
+         do
+         {
+             var node = nodes[index];
+             var firstRun = node.Descendants(M + "r").FirstOrDefault() ?? throw Unsupported(node);
+-            if (Color(firstRun) is { } nextColor && nextColor != color)
++            var partColor = Color(firstRun);
++            // Right after a closed color group, an uncolored sign would start a new relation with a space before it;
++            // a font command that leaves it unchanged keeps it in this one. (With a space between them, the
++            // parser's space is the one wanted.)
++            var afterColor = separate && color is not null && partColor is null && firstRun.Element(M + "rPr") is null
++                && nodes[index - 1].Name != M + "r";
++            if (separate && (group.Length == 0 || partColor != color))
++            {
++                CloseColor();
++                colorStart = group.Length;
++                color = partColor;
++            }
++            else if (!separate && partColor is { } nextColor && nextColor != color)
+             {
+                 group.Append(@"\color[HTML]" + Braces(nextColor));
+                 color = nextColor;
+@@ -102,7 +145,7 @@ public static partial class OmmlLatexWriter
+                 var run = atom.Name == M + "r" ? atom : Child(Child(atom, "e"), "r");
+                 var token = RunText(run, style, boxed: true);
+                 binary = LatexSymbols.ClassOf(token) == LatexSymbols.MathClass.Bin;
+-                Append(group, token + Scripts(atom, style));
++                Append(group, (afterColor ? @"\mathbb" + Braces(token) : token) + Scripts(atom, style));
+             }
+             else
+             {
+@@ -142,7 +185,7 @@ public static partial class OmmlLatexWriter
+                     && next.Descendants(M + "r").FirstOrDefault() is { } sign
+                     && LatexSymbols.ClassOf(RunText(sign, style, boxed: true)) == LatexSymbols.MathClass.Bin)
+                     space = space.Substring(2);
+-                group.Append(space);
++                if (!(separate && space == @"\;" && Color(next.Descendants(M + "r").FirstOrDefault() ?? next) != color)) group.Append(space);
+             }
+             // A style switch does not end the parser's relation list. A boxed sign or
+             // equals on the other side still needs the colon/arrow in this group.
+@@ -169,6 +212,7 @@ public static partial class OmmlLatexWriter
+             if (index + 1 == nodes.Length || !SameRelation(node, nodes[index + 1])) break;
+             index++;
+         } while (true);
++        if (separate) CloseColor();
+         return group.ToString();
+     }
+ 
+@@ -278,6 +322,8 @@ public static partial class OmmlLatexWriter
+ 
+     private static string Matrix(XElement node, Style style, string name = "matrix")
+     {
++        // A matrix inside \scriptstyle or smallmatrix comes from smallmatrix, which adds no size switch there.
++        if (name == "matrix" && style.Switched) name = "smallmatrix";
+         var small = name == "smallmatrix";
+         var options = VerticalPosition(node);
+         var groups = node.Element(M + "mPr")?.Element(M + "mcs");
+@@ -308,14 +354,20 @@ public static partial class OmmlLatexWriter
+         }
+         var rows = node.Elements(M + "mr").ToArray();
+         var indent = rows.Length > 1 ? style.Indent : null;
+-        var cellStyle = small ? style.Script : style.WithSize(false, style.FullSize);
++        var cellStyle = small ? style.WithSize(false, false, Math.Max(1, style.Level)).InSwitch : style.WithSize(false, style.FullSize);
+         if (indent is not null) cellStyle = cellStyle.Indented;
+         return Environment(name, options, rows.Select(row =>
+             Row(row.Elements(M + "e").Select(cell => Sequence(cell, cellStyle)))), indent);
+     }
+ 
++    // Alignment markers inside a font or color command carry its properties.
+     private static bool IsAlignmentRun(XElement item) =>
+-        item.Name == M + "r" && item.Elements().Count() == 1 && item.Value.Contains('&');
++        item.Name == M + "r" && item.Element(M + "rPr")?.Element(M + "nor") is null && item.Element(M + "t") is { } text
++        && !text.HasElements && item.Elements().All(e => e == text || e.Name == M + "rPr" || e.Name == W + "rPr")
++        && text.Value.Contains('&');
++
++    private static XElement PartOf(XElement run, string text) =>
++        new(M + "r", run.Element(M + "rPr"), run.Element(W + "rPr"), new XElement(M + "t", text));
+ 
+     private static string EquationArray(XElement node, Style style)
+     {
+@@ -325,11 +377,26 @@ public static partial class OmmlLatexWriter
+         var numbered = Property(node, "maxDist") == "1";
+         if (numbered && !display) throw Unsupported(node);
+         var source = node.Elements(M + "e").ToArray();
++        // Markers written inside a font or color command: the command goes around the environment.
++        var markers = source.SelectMany(row => row.Elements().Where(IsAlignmentRun)).ToList();
++        var marker = markers.FirstOrDefault(r => r.Element(M + "rPr") is not null || Color(r) is not null);
++        var colorSwitch = "";
++        if (marker is not null)
++        {
++            if (markers.Any(r => !XNode.DeepEquals(r.Element(M + "rPr"), marker.Element(M + "rPr")) || Color(r) != Color(marker)))
++                throw Unsupported(marker);
++            // A display environment may follow a color switch; otherwise a whole-equation aligned keeps its tags
++            // inside the command.
++            if (display && marker.Element(M + "rPr") is null) colorSwitch = @"\color[HTML]" + Braces(Color(marker)!);
++            else display = false;
++        }
+         var automatic = numbered && source.Any(row => row.Elements(M + "r").Elements(W + "fldChar").Any());
++        if (automatic && !display) throw Unsupported(node);
+         var singleTag = numbered && !automatic && source.Length == 1;
+         var indent = display || source.Length > 1 ? style.Indent : null;
+         var rowStyle = style.WithSize(true, style.FullSize);
+         if (indent is not null) rowStyle = rowStyle.Indented;
++        if (marker is not null) rowStyle = rowStyle.InScope(marker);
+         var aligned = false;
+         var rows = new List<string>();
+         foreach (var row in source)
+@@ -358,20 +425,22 @@ public static partial class OmmlLatexWriter
+                     // An unpadded second marker (split or a literal \&) must remain literal.
+                     if (gap && (i == start || value[i - 1] != '\u2003')) continue;
+                     var length = i - start - (gap ? 1 : 0);
+-                    if (length != 0) cell.Add(Run(value.Substring(start, length)));
++                    if (length != 0) cell.Add(PartOf(item, value.Substring(start, length)));
+                     cells.Add(Sequence(cell, rowStyle));
+                     cell.Clear();
+                     start = i + 1;
+                 }
+-                if (start < value.Length) cell.Add(Run(value.Substring(start)));
++                if (start < value.Length) cell.Add(PartOf(item, value.Substring(start)));
+             }
+             aligned |= cells.Count > 0;
+             cells.Add(Sequence(cell, rowStyle) + suffix);
+             rows.Add(Row(cells));
+         }
++        if (!display && marker is not null)
++            return Colored(WithFont(Environment("aligned", options, rows, indent), marker), Color(marker), style);
+         if (!display) return Environment("aligned", options, rows, indent);
+-        if (automatic && !aligned && rows.Count == 1) return Environment("equation", "", rows, indent);
++        if (automatic && !aligned && rows.Count == 1) return colorSwitch + Environment("equation", "", rows, indent);
+         var name = aligned ? "align" : "gather";
+-        return Environment(automatic ? name : name + "*", "", rows, indent);
++        return colorSwitch + Environment(automatic ? name : name + "*", "", rows, indent);
+     }
+ }
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Numbering.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Numbering.cs
+index 1d8e6a4..06b68f1 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Numbering.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Numbering.cs
+@@ -70,12 +70,14 @@ public static partial class OmmlLatexWriter
+             return automatic ? @"\notag" : "";
+         }
+ 
+-        var value = content[index].Value;
++        var separator = content[index];
++        var value = separator.Value;
+         var hash = value.IndexOf('#');
+         var tail = content.GetRange(index + 1, content.Count - index - 1);
+         content.RemoveRange(index, content.Count - index);
+-        if (hash > 0) content.Add(Run(value.Substring(0, hash)));
+-        if (hash + 1 < value.Length) tail.Insert(0, Run(value.Substring(hash + 1)));
++        // The parts keep the run's properties: Word merges the separator into text with the same font.
++        if (hash > 0) content.Add(PartOf(separator, value.Substring(0, hash)));
++        if (hash + 1 < value.Length) tail.Insert(0, PartOf(separator, value.Substring(hash + 1)));
+ 
+         var parenthesized = StripNumberParentheses(tail);
+ 
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
+index c0403f8..5b34edf 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
+@@ -11,19 +11,27 @@ namespace CorrectEqn.Core.Writing;
+ 
+ public static partial class OmmlLatexWriter
+ {
+-    private readonly struct Style(Grouping groups, bool display, bool fullSize, int level = 0, string indent = "")
++    private readonly struct Style(Grouping groups, bool display, bool fullSize, int level = 0, string indent = "",
++        XElement? scope = null, bool switched = false)
+     {
+         internal Grouping Groups { get; } = groups;
+         internal bool Display { get; } = display;
+         internal bool FullSize { get; } = fullSize;
+         internal int Level { get; } = level;
+         internal string Indent { get; } = indent;
++        // The run whose font command is written around the items being written, if any.
++        internal XElement? Scope { get; } = scope;
++        // Inside \scriptstyle or smallmatrix, where the parser accepts no other matrix environment.
++        internal bool Switched { get; } = switched;
+         internal Style Script => WithSize(false, false, Math.Min(2, this.Level + 1));
+         internal Style Fraction => this.Display ? WithSize(false, this.FullSize) : this.Script;
+-        internal Style Indented => new(this.Groups, this.Display, this.FullSize, this.Level, this.Indent + EditorIndent.Unit);
++        internal Style Indented =>
++            new(this.Groups, this.Display, this.FullSize, this.Level, this.Indent + EditorIndent.Unit, this.Scope, this.Switched);
++        internal Style InScope(XElement run) => new(this.Groups, this.Display, this.FullSize, this.Level, this.Indent, run, this.Switched);
++        internal Style InSwitch => new(this.Groups, this.Display, this.FullSize, this.Level, this.Indent, this.Scope, true);
+ 
+         internal Style WithSize(bool display, bool fullSize, int level = 0) =>
+-            new(this.Groups, display, fullSize, level, this.Indent);
++            new(this.Groups, display, fullSize, level, this.Indent, this.Scope, this.Switched);
+     }
+ 
+     private static string Sequence(XElement parent, Style style) => Sequence(parent.Elements(), style);
+@@ -222,7 +230,7 @@ public static partial class OmmlLatexWriter
+             2 => @"\scriptscriptstyle",
+             _ => throw Unsupported(node),
+         };
+-        return (command, style.WithSize(false, false, level));
++        return (command, style.WithSize(false, false, level).InSwitch);
+     }
+ 
+     private static string GroupCharacter(XElement node, Style style)
+@@ -290,6 +298,11 @@ public static partial class OmmlLatexWriter
+     private static string Function(XElement node, Style style)
+     {
+         var name = Child(node, "fName");
++        var nameRun = name.Descendants(M + "r").FirstOrDefault();
++        // The font command written around the function applies to its limits, scripts and operand.
++        var font = nameRun is null ? null : FunctionFont(nameRun, style);
++        // A name with no style is italic: Word dropped its \mathit.
++        if (font is not null) style = style.InScope(HasFont(nameRun) ? nameRun! : new XElement(M + "r", E("rPr", Val("sty", "i"))));
+         var scripts = "";
+         var limits = false;
+         while (name.Elements().FirstOrDefault() is { } wrapper && wrapper.Name != M + "r")
+@@ -314,11 +327,33 @@ public static partial class OmmlLatexWriter
+         var operand = Sequence(Child(node, "e"), style);
+         var function = Join(command + scripts, style.Groups.Group(operand));
+         if (run is null) return function;
+-        return Colored(WithFunctionFont(function, node, run), Color(run), style);
++        return Colored(WithFunctionFont(function, node, run, font is "reset"), Color(run), style);
+     }
+ 
+-    private static string WithFunctionFont(string function, XElement node, XElement name)
++    // "font" when the name's own font command goes around the function, "reset" when an enclosing font
++    // command must be undone for an upright name, null when nothing is written.
++    private static string? FunctionFont(XElement name, Style style)
+     {
++        var properties = name.Element(M + "rPr");
++        if (Value(properties, "scr") is not null || Value(properties, "sty") is not "p") return "font";
++        return HasFont(style.Scope) ? "reset" : null;
++    }
++
++    // Whether a run with no font inside the scope's font command needs \mathit: not inside \mathit itself, whose
++    // style the comparison ignores, nor for signs inside a math alphabet, which leaves them unchanged.
++    private static bool Resets(XElement? scope, string value)
++    {
++        var properties = scope?.Element(M + "rPr");
++        return Value(properties, "sty") is { } style ? style != "i"
++            : Value(properties, "scr") is not null && value.Any(char.IsLetterOrDigit);
++    }
++
++    private static bool HasFont(XElement? run) =>
++        run?.Element(M + "rPr") is { } properties && (Value(properties, "scr") is not null || Value(properties, "sty") is not null);
++
++    private static string WithFunctionFont(string function, XElement node, XElement name, bool reset)
++    {
++        if (reset) return @"\mathrm" + Braces(function);
+         var properties = name.Element(M + "rPr");
+         if (Value(properties, "scr") is not null) return WithFont(function, name);
+ 
+@@ -326,7 +361,8 @@ public static partial class OmmlLatexWriter
+         // can also cover the limits, scripts and operand without adding bold to them.
+         return Value(properties, "sty") switch
+         {
+-            null or "p" => function,
++            null => @"\mathit" + Braces(function),
++            "p" => function,
+             "bi" => @"\boldsymbol" + Braces(@"\mathit" + Braces(function)),
+             "b" when node.Descendants(M + "r").All(r => r == name || IsNormalText(r)
+                 || Value(r.Element(M + "rPr"), "sty") is "b" or "bi") => @"\boldsymbol" + Braces(function),
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+index 8fbc397..af253fe 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+@@ -28,6 +28,9 @@ public static partial class OmmlLatexWriter
+         ArgumentNullException.ThrowIfNull(macros);
+         if (oMath.Name != M + "oMath") throw Unsupported(oMath);
+         var math = Normalize(oMath, mode);
++        // Word drops the italic style from every math run, function names and digits included,
++        // so the comparison ignores it.
++        var expected = Normalize(oMath, mode, keepItalic: false);
+         var groups = new Grouping();
+         var style = new Style(groups, mode == MathMode.Display, mode == MathMode.Display);
+         string Render()
+@@ -44,9 +47,9 @@ public static partial class OmmlLatexWriter
+             try
+             {
+                 var paragraph = OmmlConverter.Convert(new LatexInput(text, mode), macros);
+-                var actual = Normalize(paragraph.Descendants(M + "oMath").First(), mode);
+-                if (XNode.DeepEquals(math, actual)) return true;
+-                if (required) throw Unsupported(Difference(math, actual));
++                var actual = Normalize(paragraph.Descendants(M + "oMath").First(), mode, keepItalic: false);
++                if (XNode.DeepEquals(expected, actual)) return true;
++                if (required) throw Unsupported(Difference(expected, actual));
+             }
+             catch (LatexConversionException error)
+             {
+@@ -149,11 +152,18 @@ public static partial class OmmlLatexWriter
+         return false;
+     }
+ 
+-    private static XElement Normalize(XElement source, MathMode mode)
++    private static XElement Normalize(XElement source, MathMode mode, bool keepItalic = true)
+     {
+         var math = new XElement(source);
+         math.DescendantsAndSelf().Attributes().Where(a => a.IsNamespaceDeclaration || a.Name == XNamespace.Xml + "space").Remove();
+         math.DescendantNodes().OfType<XText>().Where(t => t.Parent?.Name != M + "t" && string.IsNullOrWhiteSpace(t.Value)).Remove();
++        foreach (var italic in math.Descendants(M + "sty")
++            .Where(s => !keepItalic && s.Parent?.Name == M + "rPr" && (string?)s.Attribute(M + "val") == "i").ToList())
++        {
++            var properties = italic.Parent!;
++            italic.Remove();
++            if (!properties.HasElements) properties.Remove();
++        }
+         foreach (var properties in math.Descendants(W + "rPr").ToList())
+         {
+             var text = properties.Parent is { } run && IsNormalText(run);
+@@ -414,7 +424,10 @@ public static partial class OmmlLatexWriter
+             else Append(result, token);
+             if (thinSpace) i++;
+         }
+-        return boxed || !includeFont ? result.ToString() : WithFont(result.ToString(), run);
++        if (boxed || !includeFont) return result.ToString();
++        // Inside a font command, a run with no font is written in \mathit, whose style is dropped as Word drops it.
++        if (!HasFont(run) && Resets(styleContext.Scope, value)) return @"\mathit" + Braces(result.ToString());
++        return WithFont(result.ToString(), run);
+     }
+ 
+     private static string WithFont(string text, XElement run)
+diff --git a/tools/word-checks/Test-EditorReadBack.ps1 b/tools/word-checks/Test-EditorReadBack.ps1
+index 22659fc..3f6202f 100644
+--- a/tools/word-checks/Test-EditorReadBack.ps1
++++ b/tools/word-checks/Test-EditorReadBack.ps1
+@@ -1,6 +1,6 @@
+ <#
+ .SYNOPSIS
+-Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R69).
++Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R86).
+ 
+ .DESCRIPTION
+ Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
+@@ -185,6 +185,23 @@ $cases = [ordered]@{
+     R67 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+bold' 'x\textbf{ab}y' $null }
+     R68 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+italic' 'x\textit{ab}y' $null }
+     R69 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+bolditalic' $null 'This equation cannot be written as LaTeX (w:i).' }
++    R70 = { Test-ReadBack $doc '\mathit{\sin \mathrm{\liminf}}' '\mathit{\sin\mathrm{\liminf}}' }
++    R71 = { Test-ReadBack $doc '\mathit{\sin \mathbb{=^{x}}}' '\mathit{\sin{=^{\mathbb{x}}}}' }
++    R72 = { Test-ReadBack $doc '\mathnormal{\operatorname{foo}\mathfrak{\,:}}' '\mathit{\operatorname{foo}{\,:}}' }
++    R73 = { Test-ReadBack $doc '\mathbf{\sin \mathbb{+} x}' '\mathbf{\sin\mathit{+}\mathbf{x}}' }
++    R74 = { Test-ReadBack $doc '\mathit{\sin x}' }
++    R75 = { Test-ReadBack $doc '\mathbf{\sin\mathit{x}}' }
++    R76 = { Test-ReadBack $doc '\mathcal{\sin \mathit{x}}' '\mathcal{\sin\mathit{x}}' }
++    R77 = { Test-ReadBack $doc '\mathbf{A\xrightarrow{f}^{x}=B}' '\mathbf{A\;}\mathbf{\xrightarrow{\mathbf{f}}^{\mathbf{x}}=}\mathbf{\;B}' }
++    R78 = { Test-ReadBack $doc '{\color{blue}:}\xleftarrow{x}' '{\color[HTML]{0000FF}:}\xleftarrow{x}' }
++    R79 = { Test-ReadBack $doc '{\color{blue}\le \xleftarrow{x}}:\cong' '{\color[HTML]{0000FF}\leq\xleftarrow{\color[HTML]{0000FF}x}}:\cong' }
++    R80 = { Test-ReadBack $doc '\textcolor{blue}{\xrightarrow{x}}\mathfrak{:}' '{\color[HTML]{0000FF}\xrightarrow{\color[HTML]{0000FF}x}}\mathbb{:}' }
++    R81 = { Test-ReadBack $doc '\mathbf{\begin{aligned}x&=y\end{aligned}}' '\mathbf{\begin{aligned}\mathbf{x} & \mathbf{=y}\end{aligned}}' }
++    R82 = { Test-ReadBack $doc '\textcolor{red}{\begin{aligned}x&=y\end{aligned}}' '\color[HTML]{FF0000}\begin{aligned}\color[HTML]{FF0000}x & \color[HTML]{FF0000}=y\end{aligned}' }
++    R83 = { Test-ReadBack $doc '\mathbf{\begin{aligned}a&=b\tag{1}\end{aligned}}' '\mathbf{\begin{aligned}\mathbf{a} & \mathbf{=b}\tag{1}\end{aligned}}' -Display }
++    R84 = { Test-ReadBack $doc '\color{red}\begin{aligned}a&=b\tag{1}\end{aligned}' "\color[HTML]{FF0000}\begin{align*}`n  \color[HTML]{FF0000}a & \color[HTML]{FF0000}=b\tag{1}`n\end{align*}" -Display }
++    R85 = { Test-ReadBack $doc '\begin{smallmatrix}a\begin{smallmatrix}b\end{smallmatrix}\end{smallmatrix}' }
++    R86 = { Test-ReadBack $doc '\scriptstyle a\begin{smallmatrix}b\end{smallmatrix}' }
+ }
+ 
+ # powershell -File passes "-Case R1,R2" as one string.

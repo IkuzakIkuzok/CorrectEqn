@@ -1,0 +1,7 @@
+Word 16.0.20729
+inserted [$\mathtt{\alpha}$] text: U+03B1; m:sty: []
+inserted [$\alpha$] text: U+D835 U+DEFC; m:sty: []
+inserted [$\mathcal{\alpha}$] text: U+03B1; m:sty: []
+reopened [$\mathtt{\alpha}$] text: U+D835 U+DEFC; m:sty: []
+reopened [$\alpha$] text: U+D835 U+DEFC; m:sty: []
+reopened [$\mathcal{\alpha}$] text: U+D835 U+DEFC; m:sty: []

@@ -18,10 +18,23 @@ public sealed class OmmlLatexWriterTests
         Assert.Single(OmmlConverter.Convert(new LatexInput(source, mode)).Descendants(M + "oMath"));
 
     // Independent comparison of the converter's output with Word's representation.
-    private static XElement Normalize(XElement source)
+    // Keep italic styles for spelling tests, but compare equations as Word stores them.
+    private static XElement Normalize(XElement source, bool asWord = false)
     {
         var math = new XElement(source);
         math.DescendantsAndSelf().Attributes(XNamespace.Xml + "space").Remove();
+        if (asWord)
+        {
+            foreach (var run in math.Descendants(M + "r"))
+            {
+                var properties = run.Element(M + "rPr");
+                if (properties is null) continue;
+                properties.Elements(M + "sty").Where(s => (string?)s.Attribute(M + "val") == "i").Remove();
+                // A math alphabet leaves signs unchanged (WORD-BEHAVIOR.md).
+                if (properties.Element(M + "nor") is null && properties.Element(M + "sty") is null
+                    && !run.Value.Any(char.IsLetterOrDigit)) properties.Elements(M + "scr").Remove();
+            }
+        }
         foreach (var properties in math.Descendants(W + "rPr"))
         {
             var text = properties.Parent?.Element(M + "rPr")?.Element(M + "nor") is not null;
@@ -84,6 +97,7 @@ public sealed class OmmlLatexWriterTests
     {
         var equation = Convert(source, mode);
         var normalized = Normalize(equation);
+        var expectedMath = Normalize(equation, asWord: true);
         foreach (var input in new[] { equation, normalized })
         {
             var original = new XElement(input);
@@ -95,8 +109,8 @@ public sealed class OmmlLatexWriterTests
             Assert.All(lines, line => Assert.DoesNotMatch(@"[\r\n]| \z", line));
             if (expected is not null) Assert.Equal(expected, latex);
             if (contains is not null) Assert.Contains(contains, latex);
-            var result = Normalize(Convert(latex, mode));
-            Assert.True(XNode.DeepEquals(normalized, result), $"{mode} {source} → {latex}\n{normalized}\n{result}");
+            var result = Normalize(Convert(latex, mode), asWord: true);
+            Assert.True(XNode.DeepEquals(expectedMath, result), $"{mode} {source} → {latex}\n{expectedMath}\n{result}");
         }
     }
 
@@ -250,6 +264,185 @@ public sealed class OmmlLatexWriterTests
     [InlineData(@"\mathcal{\operatorname{a b}}", @"\mathcal{\operatorname{ab}}")]
     [InlineData(@"\mathcal{\lim_{n+1} a}", @"\mathcal{\lim_{\mathcal{n}+\mathcal{1}}\mathcal{a}}")]
     public void MathAlphabetFunctionName(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData(@"\mathit{\sin \mathrm{\liminf}}", @"\mathit{\sin\mathrm{\liminf}}")]
+    [InlineData(@"\mathit{\sin \mathbb{=^{x}}}", @"\mathit{\sin{=^{\mathbb{x}}}}")]
+    [InlineData(@"\mathnormal{\operatorname{foo}\mathfrak{\,:}}", @"\mathit{\operatorname{foo}{\,:}}")]
+    [InlineData(@"\mathit{\sin \mathrm{\liminf} x}", @"\mathit{\sin\mathrm{\liminf}\mathit{x}}")]
+    [InlineData(@"\mathbf{\sin \mathbb{+} x}", @"\mathbf{\sin\mathit{+}\mathbf{x}}")]
+    [InlineData(@"\mathit{\sin x\mathbb{(}y\mathbb{)}}", @"\mathit{\sin\mathit{x}(\mathit{y})}")]
+    [InlineData(@"\mathit{\sin x\mathbb{:=}y}", @"\mathit{\sin\mathit{x}{:=}\mathit{y}}")]
+    [InlineData(@"\mathit{\sin x\mathbb{\xrightarrow{a}}y}", @"\mathit{\sin\mathit{x}{\xrightarrow{\mathbb{a}}}\mathit{y}}")]
+    [InlineData(@"\mathit{\sin \mathfrak{:}}", @"\mathit{\sin{:}}")]
+    public void FunctionFontScope(string source, string expected) =>
+        RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData(@"\mathbf{A\xrightarrow{f}^{x}=B}", @"\mathbf{A\;}\mathbf{\xrightarrow{\mathbf{f}}^{\mathbf{x}}=}\mathbf{\;B}")]
+    [InlineData(@"\textcolor{blue}{:}\xleftarrow{x}", @"{\color[HTML]{0000FF}:}\xleftarrow{x}")]
+    [InlineData(@"\textcolor{blue}{\le \xleftarrow{x}}:\cong",
+        @"{\color[HTML]{0000FF}\leq\xleftarrow{\color[HTML]{0000FF}x}}:\cong")]
+    [InlineData(@"{\color{blue}:}\xleftarrow{x}", @"{\color[HTML]{0000FF}:}\xleftarrow{x}")]
+    [InlineData(@"{\color{blue}\le \xleftarrow{x}}:\cong", @"{\color[HTML]{0000FF}\leq\xleftarrow{\color[HTML]{0000FF}x}}:\cong")]
+    [InlineData(@"\textcolor{blue}{\xrightarrow{x}}\mathfrak{:}",
+        @"{\color[HTML]{0000FF}\xrightarrow{\color[HTML]{0000FF}x}}\mathbb{:}")]
+    [InlineData(@"a\textcolor{blue}{:}\mathfrak{=}\textcolor{red}{\xrightarrow{x}}\mathfrak{:}b",
+        @"a{\color[HTML]{0000FF}:}={\color[HTML]{FF0000}\xrightarrow{\color[HTML]{FF0000}x}}\mathbb{:}b")]
+    [InlineData(@"\textcolor{blue}{:=}\textcolor{red}{\xrightarrow{a}}b",
+        @"{\color[HTML]{0000FF}:=\color[HTML]{FF0000}\xrightarrow{\color[HTML]{FF0000}a}}b")]
+    [InlineData(@"\textcolor{red}{A\xrightarrow{f}^{x}}=B",
+        @"{\color[HTML]{FF0000}A\;}{\color[HTML]{FF0000}\xrightarrow{\color[HTML]{FF0000}f}^{\color[HTML]{FF0000}x}}=B")]
+    [InlineData(@"\mathbf{A\xrightarrow{f}^{\mathcal{x}}=B}",
+        @"\mathbf{A\;}\mathbf{\xrightarrow{\mathbf{f}}^{\mathcal{x}}=}\mathbf{\;B}")]
+    [InlineData(@"\mathbf{A\xrightarrow{f}^{\text{t}}=B}",
+        @"\mathbf{A\;}\mathbf{\xrightarrow{\mathbf{f}}^{\text{t}}=}\mathbf{\;B}")]
+    [InlineData(@"A\xrightarrow{f}^{\mathcal{x}}=B", @"A\xrightarrow{f}^{\mathcal{x}}=B")]
+    [InlineData(@"a\textcolor{blue}{\xrightarrow{x}}:=b", @"a{\color[HTML]{0000FF}\xrightarrow{\color[HTML]{0000FF}x}}:=b")]
+    [InlineData(@"1:\textcolor{blue}{=}b", @"1:{\color[HTML]{0000FF}=}b")]
+    [InlineData(@"a\,=\color{red}:\!b", @"a\,=\color[HTML]{FF0000}:\color[HTML]{FF0000}b")]
+    [InlineData(@"=\xleftarrow{x}^{\textcolor{blue}{+}\cong}", @"=\xleftarrow{x}^{{\color[HTML]{0000FF}+}\cong}")]
+    [InlineData(@"\mathsf{\xleftarrow{x}}^{\liminf }=a", @"\mathsf{\xleftarrow{\mathsf{x}}}^{\liminf}=a")]
+    public void ScriptedAndColoredRelations(string source, string expected) =>
+        RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData(@"\mathbf{\begin{aligned}x&=y\end{aligned}}", MathMode.Inline,
+        @"\mathbf{\begin{aligned}\mathbf{x} & \mathbf{=y}\end{aligned}}")]
+    [InlineData(@"\textcolor{red}{\begin{aligned}x&=y\end{aligned}}", MathMode.Inline,
+        @"\color[HTML]{FF0000}\begin{aligned}\color[HTML]{FF0000}x & \color[HTML]{FF0000}=y\end{aligned}")]
+    [InlineData(@"\mathbf{\begin{aligned}x&=y\\z&=w\end{aligned}}", MathMode.Display,
+        "\\mathbf{\\begin{aligned}\n  \\mathbf{x} & \\mathbf{=y}\\\\\n  \\mathbf{z} & \\mathbf{=w}\n\\end{aligned}}")]
+    [InlineData(@"\textcolor{red}{\begin{gathered}x\\y\end{gathered}}", MathMode.Display,
+        "\\begin{gather*}\n  \\color[HTML]{FF0000}x\\\\\n  \\color[HTML]{FF0000}y\n\\end{gather*}")]
+    [InlineData(@"\mathbf{\begin{split}x&=y\end{split}}", MathMode.Inline,
+        @"\mathbf{\begin{aligned}\mathbf{x} & \mathbf{=y}\end{aligned}}")]
+    [InlineData(@"\mathbf{\begin{aligned}x&=\mathbb{=}y\end{aligned}}", MathMode.Inline,
+        @"\mathbf{\begin{aligned}\mathbf{x} & \mathbf{=}\mathit{=}\mathbf{y}\end{aligned}}")]
+    [InlineData(@"\color{red}\begin{aligned}a&=b\end{aligned}", MathMode.Display,
+        "\\color[HTML]{FF0000}\\begin{align*}\n  \\color[HTML]{FF0000}a & \\color[HTML]{FF0000}=b\n\\end{align*}")]
+    [InlineData(@"\color{red}\begin{align*}a&=b\end{align*}", MathMode.Display,
+        "\\color[HTML]{FF0000}\\begin{align*}\n  \\color[HTML]{FF0000}a & \\color[HTML]{FF0000}=b\n\\end{align*}")]
+    [InlineData(@"\color{red}\begin{align}a&=b\\c&=d\end{align}", MathMode.Display,
+        "\\color[HTML]{FF0000}\\begin{align}\n  \\color[HTML]{FF0000}a & \\color[HTML]{FF0000}=b\\\\\n  \\color[HTML]{FF0000}c & \\color[HTML]{FF0000}=d\n\\end{align}")]
+    [InlineData(@"x\color{red}\begin{aligned}a&=b\end{aligned}", MathMode.Display,
+        @"x\color[HTML]{FF0000}\begin{aligned}\color[HTML]{FF0000}a & \color[HTML]{FF0000}=b\end{aligned}")]
+    [InlineData(@"\mathbf{\begin{aligned}x&=y\end{aligned}}\textcolor{red}{\begin{aligned}x&=y\end{aligned}}", MathMode.Inline,
+        @"\mathbf{\begin{aligned}\mathbf{x} & \mathbf{=y}\end{aligned}}\color[HTML]{FF0000}\begin{aligned}\color[HTML]{FF0000}x & \color[HTML]{FF0000}=y\end{aligned}")]
+    public void FormattedEquationArrays(string source, MathMode mode, string expected) =>
+        RoundTrip(source, mode, expected);
+
+    private const string TaggedAlignment = "\\begin{align*}\n  a &= b\\tag{1}\n\\end{align*}";
+
+    [Theory]
+    [InlineData(@"\begin{aligned}a&=b\tag{1}\end{aligned}", TaggedAlignment)]
+    [InlineData(@"\begin{aligned}a&=b\\c&=d\tag{2}\end{aligned}", "\\begin{align*}\n  a &= b\\\\\n  c &= d\\tag{2}\n\\end{align*}")]
+    [InlineData(@"\begin{gathered}a\\b\tag*{A}\end{gathered}", "\\begin{gather*}\n  a\\\\\n  b\\tag*{A}\n\\end{gather*}")]
+    [InlineData(@"\begin{split}a&=b\tag{1}\end{split}", TaggedAlignment)]
+    [InlineData(@"{\begin{aligned}a&=b\tag{1}\end{aligned}}", TaggedAlignment)]
+    [InlineData(@"\begin{aligned}a&=b\tag{1}\end{aligned}\label{q}", TaggedAlignment)]
+    [InlineData(@"\color{red}\begin{aligned}a&=b\tag{1}\end{aligned}",
+        "\\color[HTML]{FF0000}\\begin{align*}\n  \\color[HTML]{FF0000}a & \\color[HTML]{FF0000}=b\\tag{1}\n\\end{align*}")]
+    [InlineData(@"\textcolor{red}{\begin{aligned}a&=b\tag{1}\end{aligned}}",
+        "\\color[HTML]{FF0000}\\begin{align*}\n  \\color[HTML]{FF0000}a & \\color[HTML]{FF0000}=b\\tag{1}\n\\end{align*}")]
+    [InlineData(@"\mathbf{\begin{aligned}a&=b\tag{1}\end{aligned}}",
+        @"\mathbf{\begin{aligned}\mathbf{a} & \mathbf{=b}\tag{1}\end{aligned}}")]
+    [InlineData(@"x\begin{aligned}a&=b\end{aligned}\tag{1}", @"x\begin{aligned}a &= b\end{aligned}\tag{1}")]
+    [InlineData(@"\begin{aligned}a&=b\notag\end{aligned}x", @"\begin{aligned}a &= b\end{aligned}x")]
+    [InlineData(@"\displaystyle\begin{aligned}a&=b\tag{1}\end{aligned}", TaggedAlignment)]
+    [InlineData(@"\textstyle\begin{aligned}a&=b\tag{1}\end{aligned}", TaggedAlignment)]
+    [InlineData(@"{}\begin{aligned}a&=b\tag{1}\end{aligned}", TaggedAlignment)]
+    [InlineData(@"\begin{aligned}a&=b\tag{1}\end{aligned}{}", TaggedAlignment)]
+    [InlineData(@"\begin{aligned}a&=b\tag{1}\end{aligned}\notag", TaggedAlignment)]
+    [InlineData(@"\begin{aligned}a&=b\tag{1}\end{aligned}\nonumber", TaggedAlignment)]
+    [InlineData(@"\label{q}\begin{aligned}a&=b\tag{1}\end{aligned}", TaggedAlignment)]
+    [InlineData(@"\color{red}{\begin{gathered}a\\b\tag*{A}\end{gathered}}",
+        "\\begin{gather*}\n  \\color[HTML]{FF0000}a\\\\\n  \\color[HTML]{FF0000}b\\tag*{A}\n\\end{gather*}")]
+    public void WholeEquationTags(string source, string expected) =>
+        RoundTrip(source, MathMode.Display, expected);
+
+    [Theory]
+    [InlineData(@"\begin{smallmatrix}a\begin{smallmatrix}b\end{smallmatrix}\end{smallmatrix}",
+        @"\begin{smallmatrix}a\begin{smallmatrix}b\end{smallmatrix}\end{smallmatrix}")]
+    [InlineData(@"\scriptstyle a\begin{smallmatrix}b\end{smallmatrix}", @"\scriptstyle a\begin{smallmatrix}b\end{smallmatrix}")]
+    [InlineData(@"\begin{smallmatrix}a\begin{smallmatrix}b&c\\d\end{smallmatrix}\end{smallmatrix}",
+        "\\begin{smallmatrix}a\\begin{smallmatrix}\n  b & c\\\\\n  d &\n\\end{smallmatrix}\\end{smallmatrix}")]
+    [InlineData(@"\scriptstyle\begin{smallmatrix}b\end{smallmatrix}", @"\begin{smallmatrix}b\end{smallmatrix}")]
+    [InlineData(@"\textstyle\begin{smallmatrix}b\end{smallmatrix}", @"\begin{smallmatrix}b\end{smallmatrix}")]
+    [InlineData(@"x^{\begin{smallmatrix}a\end{smallmatrix}}", @"x^{\begin{matrix}a\end{matrix}}")]
+    [InlineData(@"x^{a\begin{smallmatrix}b\end{smallmatrix}}", @"x^{a\begin{matrix}b\end{matrix}}")]
+    [InlineData(@"\tfrac{\begin{smallmatrix}b\end{smallmatrix}}{2}", @"\frac{\begin{matrix}b\end{matrix}}{2}")]
+    [InlineData(@"\begin{smallmatrix}\textstyle \,\int\end{smallmatrix}", @"\begin{smallmatrix}\textstyle\,\int\end{smallmatrix}")]
+    public void SmallMatrixSize(string source, string expected) =>
+        RoundTrip(source, MathMode.Inline, expected);
+
+    private static XElement WordMathRun(string text, XElement? property = null) =>
+        new(M + "r", property is null ? null : new XElement(M + "rPr", property), new XElement(M + "t", text));
+
+    private static XElement BoldStyle() => new(M + "sty", new XAttribute(M + "val", "b"));
+
+    [Fact]
+    public void WordDropsItalicStyleFromFunctionNamesAndOperands()
+    {
+        static XElement Function(XElement name, params XElement[] operand) =>
+            new(M + "func", new XElement(M + "fName", name), new XElement(M + "e", operand));
+        static XElement Box(string sign) => new(M + "box", new XElement(M + "e", WordMathRun(sign)));
+        static string Write(XElement item) => OmmlLatexWriter.Write(new XElement(M + "oMath", item), MathMode.Inline);
+
+        Assert.Equal(@"\mathit{\sin x}", Write(Function(WordMathRun("sin"), WordMathRun("x"))));
+        Assert.Equal(@"\mathbf{\sin\mathit{x}}", Write(Function(WordMathRun("sin", BoldStyle()), WordMathRun("x"))));
+        var monospace = new XElement(M + "scr", new XAttribute(M + "val", "monospace"));
+        Assert.Equal(@"\mathtt{\liminf\mathit{\alpha}}", Write(Function(WordMathRun("lim\u2009inf", monospace), WordMathRun("α"))));
+        var upright = new XElement(M + "sty", new XAttribute(M + "val", "p"));
+        Assert.Equal(@"\mathit{\sin\mathrm{\liminf}}", Write(Function(WordMathRun("sin"), Function(WordMathRun("lim\u2009inf", upright)))));
+        var limit = new XElement(M + "sSub", new XElement(M + "e", WordMathRun("lim")), new XElement(M + "sub", WordMathRun("x")));
+        Assert.Equal(@"\mathit{\lim_{x}}", Write(Function(limit)));
+        Assert.Equal(@"\mathit{\operatorname{foo}}", Write(Function(WordMathRun("foo"))));
+        Assert.Equal(@"\mathit{\sin x{:=}y}", Write(Function(WordMathRun("sin"), WordMathRun("x"), Box(":"), Box("="), WordMathRun("y"))));
+    }
+
+    [Fact]
+    public void ItalicDigitKeepsItsCommandOnlyBeforeWordDropsTheStyle()
+    {
+        RoundTrip(@"\mathit{1}", MathMode.Inline, @"\mathit{1}");
+        var math = new XElement(M + "oMath", WordMathRun("1"));
+        Assert.Equal("1", OmmlLatexWriter.Write(math, MathMode.Inline));
+    }
+
+    [Fact]
+    public void WordMergesBoldAlignmentAndNumberSeparatorsIntoRowText()
+    {
+        var math = new XElement(M + "oMath", new XElement(M + "eqArr",
+            new XElement(M + "eqArrPr", new XElement(M + "maxDist", new XAttribute(M + "val", "1"))),
+            new XElement(M + "e", WordMathRun("a&=b#(", BoldStyle()), WordMathRun("1", new XElement(M + "nor")),
+                WordMathRun(")", BoldStyle()))));
+        Assert.Equal(@"\mathbf{\begin{aligned}\mathbf{a} & \mathbf{=b}\tag{1}\end{aligned}}",
+            OmmlLatexWriter.Write(math, MathMode.Display));
+    }
+
+    [Fact]
+    public void AlignmentMarkersWithDifferentFontsAreRefused()
+    {
+        var math = Convert(@"\mathbf{\begin{aligned}x&=y\\z&=w\end{aligned}}", MathMode.Display);
+        var secondRow = math.Elements(M + "eqArr").Elements(M + "e").ElementAt(1);
+        var marker = Assert.Single(secondRow.Elements(M + "r"), run => run.Value == "&");
+        marker.Element(M + "rPr")!.Remove();
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+        Assert.Equal("m:r", error.Construct);
+    }
+
+    [Fact]
+    public void AutomaticallyNumberedArrayWithBoldMarkersIsRefused()
+    {
+        var math = Convert(@"\begin{align}a&=b\\c&=d\end{align}", MathMode.Display);
+        foreach (var row in math.Elements(M + "eqArr").Elements(M + "e"))
+        {
+            var marker = Assert.Single(row.Elements(M + "r"), run => run.Value == "&");
+            marker.AddFirst(new XElement(M + "rPr", BoldStyle()));
+        }
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+        Assert.Equal("m:eqArr", error.Construct);
+    }
 
     [Theory]
     [InlineData(@"\textbf{ab}", @"\textbf{ab}")]

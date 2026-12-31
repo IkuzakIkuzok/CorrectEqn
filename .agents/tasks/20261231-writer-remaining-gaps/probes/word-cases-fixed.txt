@@ -1,0 +1,22 @@
+$\mathit{\sin \mathrm{\liminf}}$
+$\mathit{\sin \mathbb{=^{x}}}$
+$\mathnormal{\operatorname{foo}\mathfrak{\,:}}$
+$\mathit{\sin x\mathbb{:=}y}$
+$\mathbf{\sin \mathbb{+} x}$
+$\mathbf{A\xrightarrow{f}^{x}=B}$
+$\textcolor{blue}{:}\xleftarrow{x}$
+$\textcolor{blue}{\le \xleftarrow{x}}:\cong$
+$\textcolor{blue}{\xrightarrow{x}}\mathfrak{:}$
+$a\textcolor{blue}{:}\mathfrak{=}\textcolor{red}{\xrightarrow{x}}\mathfrak{:}b$
+$\mathbf{A\xrightarrow{f}^{\mathcal{x}}=B}$
+$\mathbf{\begin{aligned}x&=y\end{aligned}}$
+$\textcolor{red}{\begin{aligned}x&=y\end{aligned}}$
+$$\mathbf{\begin{aligned}x&=y\\z&=w\end{aligned}}$$
+$$\textcolor{red}{\begin{gathered}x\\y\end{gathered}}$$
+$$\color{red}\begin{aligned}a&=b\tag{1}\end{aligned}$$
+$$\color{red}\begin{align*}a&=b\end{align*}$$
+$$\mathbf{\begin{aligned}a&=b\tag{1}\end{aligned}}$$
+$$x\color{red}\begin{aligned}a&=b\end{aligned}$$
+$\begin{smallmatrix}a\begin{smallmatrix}b\end{smallmatrix}\end{smallmatrix}$
+$\scriptstyle a\begin{smallmatrix}b\end{smallmatrix}$
+$\begin{smallmatrix}a\begin{smallmatrix}b&c\\d\end{smallmatrix}\end{smallmatrix}$

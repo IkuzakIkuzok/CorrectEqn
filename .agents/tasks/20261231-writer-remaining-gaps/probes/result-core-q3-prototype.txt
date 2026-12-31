@@ -1,0 +1,12 @@
+OK [$$\displaystyle\begin{aligned}a&=b\tag{1}\end{aligned}$$] -> [\begin{align*}\n  a &= b\tag{1}\n\end{align*}]
+OK [$$\textstyle\begin{aligned}a&=b\tag{1}\end{aligned}$$] -> [\begin{align*}\n  a &= b\tag{1}\n\end{align*}]
+OK [$${}\begin{aligned}a&=b\tag{1}\end{aligned}$$] -> [\begin{align*}\n  a &= b\tag{1}\n\end{align*}]
+OK [$$\begin{aligned}a&=b\tag{1}\end{aligned}{}$$] -> [\begin{align*}\n  a &= b\tag{1}\n\end{align*}]
+OK [$$\begin{aligned}a&=b\tag{1}\end{aligned}\notag$$] -> [\begin{align*}\n  a &= b\tag{1}\n\end{align*}]
+OK [$$\begin{aligned}a&=b\tag{1}\end{aligned}\nonumber$$] -> [\begin{align*}\n  a &= b\tag{1}\n\end{align*}]
+OK [$$\label{q}\begin{aligned}a&=b\tag{1}\end{aligned}$$] -> [\begin{align*}\n  a &= b\tag{1}\n\end{align*}]
+OK [$$\color{red}{\begin{gathered}a\\b\tag*{A}\end{gathered}}$$] -> [\begin{gather*}\n  \color[HTML]{FF0000}a\\\n  \color[HTML]{FF0000}b\tag*{A}\n\end{gather*}]
+ERR [$$\,\begin{aligned}a&=b\tag{1}\end{aligned}$$] MisplacedToken at 21
+ERR [$$\mathstrut\begin{aligned}a&=b\tag{1}\end{aligned}$$] MisplacedToken at 29
+ERR [$$\begin{aligned}a&=b\tag{1}\end{aligned}\quad$$] MisplacedToken at 19
+ERR [$$\begin{aligned}a&=b\tag{1}\end{aligned}\begin{aligned}c\end{aligned}$$] MisplacedToken at 19

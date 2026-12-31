@@ -1,0 +1,5 @@
+$\mathtt{\liminf\alpha}$
+$\mathtt{\sin x\alpha}$
+$\mathcal{\sin \mathit{x}}$
+$\mathsf{\lim_{n} \alpha}$
+$\mathit{\sin 1}$

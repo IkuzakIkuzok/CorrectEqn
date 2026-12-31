@@ -29,10 +29,40 @@ public static partial class OmmlLatexWriter
         if (node.Name == M + "box") return Size(node) is null;
         if (!IsScript(node)) return IsArrowPart(node);
 
-        // A font or color around the relation would also reach the arrow's scripts.
-        return SingleBaseChild(node) is { } basis && IsArrowPart(basis)
-            && basis.Descendants(M + "r").FirstOrDefault() is { } run
-            && run.Element(M + "rPr") is null && run.Element(W + "rPr") is null;
+        if (SingleBaseChild(node) is not { } basis || !IsArrowPart(basis)
+            || basis.Descendants(M + "r").FirstOrDefault() is not { } run) return false;
+        var properties = run.Element(M + "rPr");
+        if (properties is null && run.Element(W + "rPr") is null) return true;
+
+        // The relation's color and font reach the scripts. An explicit font protects a script from
+        // all but \boldsymbol. A function name's default upright style is not an explicit font.
+        var color = Color(run);
+        var bold = UsesBoldSymbol(Value(properties, "sty"), Value(properties, "scr"));
+        var scripts = node.Elements().Where(e => e.Name.LocalName is "sub" or "sup");
+        return scripts.Descendants(M + "r").All(r => Color(r) == color
+            && (XNode.DeepEquals(r.Element(M + "rPr"), properties) || IsNormalText(r)
+                || !bold && HasFont(r) && !r.Ancestors(M + "fName").Any()));
+    }
+
+    private static XElement FirstRelationRun(XElement part) =>
+        part.Descendants(M + "r").FirstOrDefault() ?? throw Unsupported(part);
+
+    private static bool HasRelationSpace(XElement[] nodes, int index) =>
+        index + 2 < nodes.Length && nodes[index + 1].Name == M + "r" && nodes[index + 1].Value.All(char.IsWhiteSpace)
+        && SameRelation(nodes[index], nodes[index + 2]);
+
+    // A color switch cannot end before an uncolored part. Look ahead within this size switch.
+    private static bool NeedsColorGroups(XElement[] nodes, int index)
+    {
+        var colored = false;
+        while (true)
+        {
+            if (Color(FirstRelationRun(nodes[index])) is not null) colored = true;
+            else if (colored) return true;
+            if (HasRelationSpace(nodes, index)) index += 2;
+            else if (index + 1 < nodes.Length && SameRelation(nodes[index], nodes[index + 1])) index++;
+            else return false;
+        }
     }
 
     // Factorials, triangles and literal row separators have their own boxes, independent of relation correction.
@@ -51,7 +81,7 @@ public static partial class OmmlLatexWriter
 
         var start = index;
         var first = nodes[start];
-        var font = first.Descendants(M + "r").FirstOrDefault() ?? throw Unsupported(first);
+        var font = FirstRelationRun(first);
         var text = Relation(nodes, ref index, style);
 
         // Normalization may merge an inserted space into the neighboring text.
@@ -76,6 +106,8 @@ public static partial class OmmlLatexWriter
             nodes[index + 1] = next;
         }
         if (spelling is Spelling.Grouped or Spelling.GroupedWithSpace or Spelling.GroupedWithBothSpaces) text = Braces(text);
+        // Inside a font command, a relation with no font is written in \mathit, as other runs are.
+        if (!HasFont(font) && style.Scope == FontScope.Styled) text = @"\mathit" + Braces(text);
         Append(result, WithFont(text, font));
     }
 
@@ -86,14 +118,26 @@ public static partial class OmmlLatexWriter
     {
         var group = new StringBuilder();
         string? color = null;
+        var separate = NeedsColorGroups(nodes, index);
         do
         {
             var node = nodes[index];
-            var firstRun = node.Descendants(M + "r").FirstOrDefault() ?? throw Unsupported(node);
-            if (Color(firstRun) is { } nextColor && nextColor != color)
+            var firstRun = FirstRelationRun(node);
+            var partColor = Color(firstRun);
+            // Right after a closed color group, an uncolored sign would start a new relation with a space before it;
+            // a font command that leaves it unchanged keeps it in this one. (With a space between them, the
+            // parser's space is the one wanted.)
+            var afterColor = separate && color is not null && partColor is null && firstRun.Element(M + "rPr") is null
+                && nodes[index - 1].Name != M + "r";
+            if (partColor != color)
             {
-                group.Append(@"\color[HTML]" + Braces(nextColor));
-                color = nextColor;
+                if (separate && color is not null) group.Append('}');
+                if (partColor is not null)
+                {
+                    if (separate) group.Append('{');
+                    group.Append(@"\color[HTML]" + Braces(partColor));
+                }
+                color = partColor;
             }
             var binary = false;
             if (node.Name == M + "box")
@@ -102,7 +146,7 @@ public static partial class OmmlLatexWriter
                 var run = atom.Name == M + "r" ? atom : Child(Child(atom, "e"), "r");
                 var token = RunText(run, style, boxed: true);
                 binary = LatexSymbols.ClassOf(token) == LatexSymbols.MathClass.Bin;
-                Append(group, token + Scripts(atom, style));
+                Append(group, (afterColor ? @"\mathbb" + Braces(token) : token) + Scripts(atom, style));
             }
             else
             {
@@ -131,8 +175,7 @@ public static partial class OmmlLatexWriter
                 }
                 if (part != node) group.Append(Scripts(node, style));
             }
-            if (index + 2 < nodes.Length && nodes[index + 1].Name == M + "r" && nodes[index + 1].Value.All(char.IsWhiteSpace)
-                && SameRelation(node, nodes[index + 2]))
+            if (HasRelationSpace(nodes, index))
             {
                 var space = RunText(nodes[++index], style, includeFont: false);
                 var next = nodes[index + 1];
@@ -142,7 +185,8 @@ public static partial class OmmlLatexWriter
                     && next.Descendants(M + "r").FirstOrDefault() is { } sign
                     && LatexSymbols.ClassOf(RunText(sign, style, boxed: true)) == LatexSymbols.MathClass.Bin)
                     space = space.Substring(2);
-                group.Append(space);
+                // The parser inserts its own space between groups of different colors.
+                if (!separate || space != @"\;" || Color(FirstRelationRun(next)) == color) group.Append(space);
             }
             // A style switch does not end the parser's relation list. A boxed sign or
             // equals on the other side still needs the colon/arrow in this group.
@@ -169,6 +213,7 @@ public static partial class OmmlLatexWriter
             if (index + 1 == nodes.Length || !SameRelation(node, nodes[index + 1])) break;
             index++;
         } while (true);
+        if (separate && color is not null) group.Append('}');
         return group.ToString();
     }
 
@@ -278,6 +323,8 @@ public static partial class OmmlLatexWriter
 
     private static string Matrix(XElement node, Style style, string name = "matrix")
     {
+        // A matrix inside \scriptstyle or smallmatrix comes from smallmatrix, which adds no size switch there.
+        if (name == "matrix" && style.Switched) name = "smallmatrix";
         var small = name == "smallmatrix";
         var options = VerticalPosition(node);
         var groups = node.Element(M + "mPr")?.Element(M + "mcs");
@@ -308,14 +355,19 @@ public static partial class OmmlLatexWriter
         }
         var rows = node.Elements(M + "mr").ToArray();
         var indent = rows.Length > 1 ? style.Indent : null;
-        var cellStyle = small ? style.Script : style.WithSize(false, style.FullSize);
+        var cellStyle = small ? style.WithSize(false, false, Math.Max(1, style.Level)).InSwitch
+            : style.WithSize(false, style.FullSize);
         if (indent is not null) cellStyle = cellStyle.Indented;
         return Environment(name, options, rows.Select(row =>
             Row(row.Elements(M + "e").Select(cell => Sequence(cell, cellStyle)))), indent);
     }
 
+    // Alignment markers inside a font or color command carry its properties.
     private static bool IsAlignmentRun(XElement item) =>
-        item.Name == M + "r" && item.Elements().Count() == 1 && item.Value.Contains('&');
+        item.Name == M + "r" && !IsNormalText(item) && item.Element(M + "t") is { } text && text.Value.Contains('&');
+
+    private static XElement PartOf(XElement run, string text) =>
+        new(M + "r", run.Element(M + "rPr"), run.Element(W + "rPr"), new XElement(M + "t", text));
 
     private static string EquationArray(XElement node, Style style)
     {
@@ -325,11 +377,26 @@ public static partial class OmmlLatexWriter
         var numbered = Property(node, "maxDist") == "1";
         if (numbered && !display) throw Unsupported(node);
         var source = node.Elements(M + "e").ToArray();
+        // Markers written inside a font or color command: the command goes around the environment.
+        var markers = source.Elements(M + "r").Where(IsAlignmentRun).ToList();
+        var marker = markers.FirstOrDefault(r => HasFont(r) || Color(r) is not null);
+        var colorSwitch = "";
+        if (marker is not null)
+        {
+            var color = Color(marker);
+            if (markers.Any(r => !XNode.DeepEquals(r.Element(M + "rPr"), marker.Element(M + "rPr")) || Color(r) != color))
+                throw Unsupported(marker);
+            // A display environment can follow a color switch. Inside a font command use aligned instead.
+            if (display && !HasFont(marker) && color is not null) colorSwitch = @"\color[HTML]" + Braces(color);
+            else display = false;
+        }
         var automatic = numbered && source.Any(row => row.Elements(M + "r").Elements(W + "fldChar").Any());
+        if (automatic && !display) throw Unsupported(node);
         var singleTag = numbered && !automatic && source.Length == 1;
         var indent = display || source.Length > 1 ? style.Indent : null;
         var rowStyle = style.WithSize(true, style.FullSize);
         if (indent is not null) rowStyle = rowStyle.Indented;
+        if (marker is not null) rowStyle = rowStyle.InScope(ScopeOf(marker));
         var aligned = false;
         var rows = new List<string>();
         foreach (var row in source)
@@ -358,20 +425,24 @@ public static partial class OmmlLatexWriter
                     // An unpadded second marker (split or a literal \&) must remain literal.
                     if (gap && (i == start || value[i - 1] != '\u2003')) continue;
                     var length = i - start - (gap ? 1 : 0);
-                    if (length != 0) cell.Add(Run(value.Substring(start, length)));
+                    if (length != 0) cell.Add(PartOf(item, value.Substring(start, length)));
                     cells.Add(Sequence(cell, rowStyle));
                     cell.Clear();
                     start = i + 1;
                 }
-                if (start < value.Length) cell.Add(Run(value.Substring(start)));
+                if (start < value.Length) cell.Add(PartOf(item, value.Substring(start)));
             }
             aligned |= cells.Count > 0;
             cells.Add(Sequence(cell, rowStyle) + suffix);
             rows.Add(Row(cells));
         }
-        if (!display) return Environment("aligned", options, rows, indent);
-        if (automatic && !aligned && rows.Count == 1) return Environment("equation", "", rows, indent);
+        if (!display)
+        {
+            var environment = Environment("aligned", options, rows, indent);
+            return marker is null ? environment : Colored(WithFont(environment, marker), Color(marker), style);
+        }
+        if (automatic && !aligned && rows.Count == 1) return colorSwitch + Environment("equation", "", rows, indent);
         var name = aligned ? "align" : "gather";
-        return Environment(automatic ? name : name + "*", "", rows, indent);
+        return colorSwitch + Environment(automatic ? name : name + "*", "", rows, indent);
     }
 }

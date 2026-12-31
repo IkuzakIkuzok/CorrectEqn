@@ -53,6 +53,11 @@ a period or comma that ends the equation inside the environment, before `\end`, 
 inside another command such as `\frac` gives an error. How a selection becomes a display equation is described in the
 user guide ([Inline and display equations](USAGE.md#inline-and-display-equations)).
 
+In `aligned`, `gathered` and `split`, `\tag` and `\tag*` work only when the environment is the whole display
+equation: nothing else in the equation may produce a math item. Braces, `\label` and `\color` produce none, nor
+does a `\textcolor` or font command around the environment; symbols, text, spaces such as `\,` and `\quad`,
+`\mathstrut` and a second environment do, and with them the `\tag` gives an error.
+
 Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.
 Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.
 

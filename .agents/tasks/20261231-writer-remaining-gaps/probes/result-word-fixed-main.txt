@@ -1,0 +1,22 @@
+[$\mathit{\sin \mathrm{\liminf}}$] -> FAIL m:t
+[$\mathit{\sin \mathbb{=^{x}}}$] -> FAIL m:t
+[$\mathnormal{\operatorname{foo}\mathfrak{\,:}}$] -> FAIL m:t
+[$\mathit{\sin x\mathbb{:=}y}$] -> FAIL m:t
+[$\mathbf{\sin \mathbb{+} x}$] -> FAIL m:t
+[$\mathbf{A\xrightarrow{f}^{x}=B}$] -> FAIL m:box
+[$\textcolor{blue}{:}\xleftarrow{x}$] -> FAIL m:t
+[$\textcolor{blue}{\le \xleftarrow{x}}:\cong$] -> FAIL m:t
+[$\textcolor{blue}{\xrightarrow{x}}\mathfrak{:}$] -> FAIL m:t
+[$a\textcolor{blue}{:}\mathfrak{=}\textcolor{red}{\xrightarrow{x}}\mathfrak{:}b$] -> FAIL m:t
+[$\mathbf{A\xrightarrow{f}^{\mathcal{x}}=B}$] -> FAIL m:box
+[$\mathbf{\begin{aligned}x&=y\end{aligned}}$] -> FAIL m:t
+[$\textcolor{red}{\begin{aligned}x&=y\end{aligned}}$] -> FAIL m:t
+[$$\mathbf{\begin{aligned}x&=y\\z&=w\end{aligned}}$$] -> FAIL m:t
+[$$\textcolor{red}{\begin{gathered}x\\y\end{gathered}}$$] -> [\begin{gather*}   \color[HTML]{FF0000}x\\   \color[HTML]{FF0000}y \end{gather*}]
+[$$\color{red}\begin{aligned}a&=b\tag{1}\end{aligned}$$] -> FAIL m:t
+[$$\color{red}\begin{align*}a&=b\end{align*}$$] -> FAIL m:t
+[$$\mathbf{\begin{aligned}a&=b\tag{1}\end{aligned}}$$] -> FAIL m:rPr
+[$$x\color{red}\begin{aligned}a&=b\end{aligned}$$] -> FAIL m:t
+[$\begin{smallmatrix}a\begin{smallmatrix}b\end{smallmatrix}\end{smallmatrix}$] -> FAIL smallmatrix
+[$\scriptstyle a\begin{smallmatrix}b\end{smallmatrix}$] -> FAIL \scriptstyle
+[$\begin{smallmatrix}a\begin{smallmatrix}b&c\\d\end{smallmatrix}\end{smallmatrix}$] -> FAIL smallmatrix
