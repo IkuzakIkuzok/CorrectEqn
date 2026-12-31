@@ -1,0 +1,9 @@
+a\dots\boldsymbol
+a\dots\boldsymbol{
+a\dots\boldsymbol{+
+a\dots\bm
+a\dots\boldsymbol\boldsymbol
+a\dots}
+a\dots\leftroot{2}+b
+\sqrt[\dots\leftroot{2}+]{x}
+\sqrt[\dots\uproot{2}]{x}

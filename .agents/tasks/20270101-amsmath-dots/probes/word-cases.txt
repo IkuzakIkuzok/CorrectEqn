@@ -1,0 +1,25 @@
+$a_1+\dots+a_n$
+$a+\ldots+b$
+$x_1,\dots,x_n$
+$a\dots b$
+$\int\dots\int f$
+$a\dots\implies b$
+${a\dots}+b$
+$a+\ldots+\cdots+b$
+$\boldsymbol{a\dots+b}$
+$\operatorname{a\ldots+b}x$
+$\operatorname{a\dots+b}x$
+$\mathrm{a\ldots=b}$
+\[\begin{aligned}a\ldots&=b\\c\dots&=d\end{aligned}\]
+$\mathbf{\ldots}+b$
+${\color{red}\ldots}+b$
+$a\ldots\boldsymbol{+}b$
+$a\ldots\not=b$
+$\ldots\sum_i b$
+$a\dots\neq b$
+$a\ldots\le b$
+$\sqrt{\ldots}+b$
+$x^{\ldots}+b$
+$ab\ldots+c$	+bold
+$ab\dots+c$	+italic
+$a\ldots-b$

@@ -1,0 +1,42 @@
+a\dots\shortmid b	approx	C	a|⋯|∣|b	a\cdots\mid b
+a\dots\shortparallel b	approx	C	a|⋯|∥|b	a\cdots\parallel b
+a\dots\nshortmid b	approx	C	a|⋯|∤|b	a\cdots\nmid b
+a\dots\nshortparallel b	approx	C	a|⋯|∦|b	a\cdots\nparallel b
+a\dots\thicksim b	approx	C	a|⋯|∼|b	a\cdots\sim b
+a\dots\thickapprox b	approx	C	a|⋯|≈|b	a\cdots\approx b
+a\dots\smallsmile b	approx	C	a|⋯|⌣|b	a\cdots\smile b
+a\dots\smallfrown b	approx	C	a|⋯|⌢|b	a\cdots\frown b
+a\dots\smallsetminus b	approx	C	a|⋯|∖|b	a\cdots\setminus b
+a\dots\varpropto b	approx	C	a|⋯|∝|b	a\cdots\propto b
+a\dots\varsubsetneq b	approx	C	a|⋯|⊊|b	a\cdots\subsetneq b
+a\dots\varsupsetneq b	approx	C	a|⋯|⊋|b	a\cdots\supsetneq b
+a\dots\varsubsetneqq b	approx	C	a|⋯|⫋|b	a\cdots\subsetneqq b
+a\dots\varsupsetneqq b	approx	C	a|⋯|⫌|b	a\cdots\supsetneqq b
+a\dots\lvertneqq b	approx	C	a|⋯|≨|b	a\cdots\lneqq b
+a\dots\gvertneqq b	approx	C	a|⋯|≩|b	a\cdots\gneqq b
+a\dots\lhd b	approx	C	a|⋯|⊲|b	a\cdots\vartriangleleft b
+a\dots\rhd b	approx	C	a|⋯|⊳|b	a\cdots\vartriangleright b
+a\dots\unlhd b	approx	C	a|⋯|⊴|b	a\cdots\trianglelefteq b
+a\dots\unrhd b	approx	C	a|⋯|⊵|b	a\cdots\trianglerighteq b
+a\dots\arrowvert b	approx	L	a|…|||b	a\dots|b
+a\dots\Arrowvert b	approx	L	a|…|‖|b	a\dots\lVert b
+a\dots\bracevert b	approx	L	a|…|||b	a\dots|b
+a\dots\lgroup b	approx	L	a|…|(|b	a\dots(b
+a\dots\rgroup b	approx	L	a|…|)|b	a\dots)b
+a\dots\ldotp b	approx	L	a|…|.|b	a\dots.b
+a\dots\smallint b	approx	C	a|⋯|b	a\cdots\int b
+a\dots\idotsint b	approx	CC	a|⋯|⋯|b	a\cdots\int\cdots\int b
+a\dots\varlimsup b	approx	L	a|…|lim sup|b	a\dots\limsup b
+a\dots\varliminf b	approx	L	a|…|lim inf|b	a\dots\liminf b
+a\dots\varinjlim b	approx	L	a|…|inj lim|b	a\dots\injlim b
+a\dots\varprojlim b	approx	L	a|…|proj lim|b	a\dots\projlim b
+a\dots\pmb{+}b	approx	C	a|⋯|+|b	a\cdots\boldsymbol{+}b
+a\dots\mathpunct{+}b	approx	L	a|…|+| |b	a\ldots+\,b
+a\dots\mathord{+}b	approx	L	a|…|+|b	a\ldots+b
+a\dots\mathopen{+}b	approx	L	a|…|+|b	a\ldots+b
+a\dots\mathclose{+}b	approx	L	a|…|+|b	a\ldots+b
+a\dots\tcdigitoldstyle{+}b	approx	L	a|…|+|b	a\dots\mathrm{+}b
+a\dots\mathclap{+}b	approx	L	a|…|+|b	a\ldots+b
+a\dots\mathllap{+}b	approx	L	a|…|+|b	a\ldots+b
+a\dots\vspace{1em}+b	approx	C	a|⋯|+|b	a\cdots+b
+a\dots\hfill b	approx	L	a|…|b	a\dots b

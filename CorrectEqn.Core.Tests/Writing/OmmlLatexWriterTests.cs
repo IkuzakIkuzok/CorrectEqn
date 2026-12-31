@@ -193,6 +193,39 @@ public sealed class OmmlLatexWriterTests
         "\\begin{matrix}\n  a\\\\\n  b\\ {}\n\\end{matrix}")]
     public void CanonicalSpelling(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
 
+    [Theory] // C5
+    [InlineData(@"a+\ldots+b", @"a+\ldots+b")]
+    [InlineData(@"a_1+\dots+a_n", @"a_{1}+\cdots+a_{n}")]
+    [InlineData(@"x_1,\dots,x_n", @"x_{1},\dots,x_{n}")]
+    [InlineData(@"a\dots b", @"a\dots b")]
+    [InlineData(@"{a\dots}+b", @"a\ldots+b")]
+    [InlineData(@"a\dots{}+b", @"a\ldots+b")]
+    [InlineData(@"a\ldots\boldsymbol{+}b", @"a\ldots\boldsymbol{+}b")]
+    [InlineData(@"a\ldots\boldsymbol{a}b", @"a\dots\boldsymbol{a}b")]
+    [InlineData(@"a\ldots\le b", @"a\ldots\leq b")]
+    [InlineData(@"a\dots\neq b", @"a\dots\neq b")]
+    [InlineData(@"a\ldots\not=b", @"a\dots\neq b")]
+    [InlineData(@"\operatorname{a\ldots+b}x", @"\operatorname{a\ldots+b}x")]
+    [InlineData(@"\operatorname{a\ldots,b}x", @"\operatorname{a\dots,b}x")]
+    [InlineData(@"\mathrm{a\ldots=b}", @"\mathrm{a\ldots=b}")]
+    [InlineData(@"\ldots\sum_i b", @"\ldots\sum_{i}b")]
+    [InlineData(@"a\ldots\cdotp b", @"a\ldots\centerdot b")]
+    [InlineData(@"a\ldots\ldots+b", @"a\dots\ldots+b")]
+    [InlineData(@"\mathbf{\ldots}+b", @"\mathbf{\dots}+b")]
+    [InlineData(@"{\color{red}\ldots}+b", @"{\color[HTML]{FF0000}\dots}+b")]
+    [InlineData(@"\sqrt{\ldots}+b", @"\sqrt{\dots}+b")]
+    [InlineData(@"x^{\ldots}+b", @"x^{\dots}+b")]
+    [InlineData(@"a\ldots" + "\u2212b", @"a\ldots-b")] // MINUS SIGN
+    [InlineData(@"a\ldots→b", @"a\ldots\to b")]
+    [InlineData(@"a\ldots×b", @"a\ldots\times b")]
+    [InlineData(@"a+\ldots+\cdots+b", @"a+\ldots+\cdots+b")]
+    [InlineData(@"\ldots", @"\dots")]
+    [InlineData("\\text{a\u2026+b}", "\\text{a\u2026+b}")] // HORIZONTAL ELLIPSIS
+    [InlineData(@"\begin{aligned}a\ldots&=b\end{aligned}", "\\begin{align*}\n  a\\dots &= b\n\\end{align*}", MathMode.Display)]
+    [InlineData(@"a\ldots+b\tag{1}\label{\dots+}", @"a\ldots+b\tag{1}\label{\dots+}", MathMode.Display)]
+    public void DotsFollowTheWrittenTokens(string source, string expected, MathMode mode = MathMode.Inline) =>
+        RoundTrip(source, mode, expected);
+
     [Theory]
     [InlineData(@"\boldsymbol{x := -1}", @"\boldsymbol{x\;}\boldsymbol{:=-}\boldsymbol{1}")]
     [InlineData(@"\mathbf{x \xrightarrow{T} -x}", @"\mathbf{x\;}\mathbf{\xrightarrow{\mathbf{T}}-}\mathbf{x}")]

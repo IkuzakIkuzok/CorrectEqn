@@ -1,0 +1,241 @@
+Acute	a\dots\Acute{x} b
+Bab	a\dots\Bab{x} b
+Bar	a\dots\Bar{x} b
+Big	a\dots\Big( b
+Bigg	a\dots\Bigg( b
+Biggl	a\dots\Biggl( b
+Biggm	a\dots\Biggm| b
+Biggr	a\dots\Biggr) b
+Bigl	a\dots\Bigl( b
+Bigm	a\dots\Bigm| b
+Bigr	a\dots\Bigr) b
+Breve	a\dots\Breve{x} b
+Check	a\dots\Check{x} b
+Ddot	a\dots\Ddot{x} b
+Dot	a\dots\Dot{x} b
+Grave	a\dots\Grave{x} b
+Hat	a\dots\Hat{x} b
+Pr	a\dots\Pr b
+Tilde	a\dots\Tilde{x} b
+Vab	a\dots\Vab{x} b
+Vec	a\dots\Vec{x} b
+aab	a\dots\aab{x} b
+ab	a\dots\ab(x) b
+acute	a\dots\acute{x} b
+arccos	a\dots\arccos b
+arcsin	a\dots\arcsin b
+arctan	a\dots\arctan b
+arg	a\dots\arg b
+bab	a\dots\bab{x} b
+bar	a\dots\bar{x} b
+bcancel	a\dots\bcancel{x} b
+begin	a\dots\begin{matrix}x\end{matrix} b
+big	a\dots\big( b
+bigg	a\dots\bigg( b
+biggl	a\dots\biggl( b
+biggm	a\dots\biggm| b
+biggr	a\dots\biggr) b
+bigl	a\dots\bigl( b
+bigm	a\dots\bigm| b
+bigr	a\dots\bigr) b
+binom	a\dots\binom{x}{y} b
+bm	a\dots\bm{x} b
+bmod	a\dots\bmod b b
+boldsymbol	a\dots\boldsymbol{x} b
+boxed	a\dots\boxed{x} b
+breve	a\dots\breve{x} b
+cancel	a\dots\cancel{x} b
+cfrac	a\dots\cfrac{x}{y} b
+check	a\dots\check{x} b
+color	a\dots\color{red}x b
+cos	a\dots\cos b
+cosh	a\dots\cosh b
+cot	a\dots\cot b
+coth	a\dots\coth b
+csc	a\dots\csc b
+dbinom	a\dots\dbinom{x}{y} b
+ddddot	a\dots\ddddot{x} b
+dddot	a\dots\dddot{x} b
+ddot	a\dots\ddot{x} b
+deg	a\dots\deg b
+det	a\dots\det b
+dfrac	a\dots\dfrac{x}{y} b
+dim	a\dots\dim b
+displaystyle	a\dots\displaystyle b
+dot	a\dots\dot{x} b
+enspace	a\dots\enspace b
+ensuremath	a\dots\ensuremath{x} b
+exp	a\dots\exp b
+frac	a\dots\frac{x}{y} b
+gcd	a\dots\gcd b
+grave	a\dots\grave{x} b
+hat	a\dots\hat{x} b
+hom	a\dots\hom b
+hphantom	a\dots\hphantom{x} b
+inf	a\dots\inf b
+injlim	a\dots\injlim b
+ker	a\dots\ker b
+label	a\dots\label{x} b
+left	a\dots\left(x\right) b
+lg	a\dots\lg b
+lim	a\dots\lim b
+liminf	a\dots\liminf b
+limsup	a\dots\limsup b
+ln	a\dots\ln b
+log	a\dots\log b
+mathbb	a\dots\mathbb{x} b
+mathbf	a\dots\mathbf{x} b
+mathcal	a\dots\mathcal{x} b
+mathfrak	a\dots\mathfrak{x} b
+mathit	a\dots\mathit{x} b
+mathnormal	a\dots\mathnormal{x} b
+mathring	a\dots\mathring{x} b
+mathrlap	a\dots\mathrlap{x} b
+mathrm	a\dots\mathrm{x} b
+mathsf	a\dots\mathsf{x} b
+mathstrut	a\dots\mathstrut b
+mathtt	a\dots\mathtt{x} b
+max	a\dots\max b
+mbox	a\dots\mbox{x} b
+medspace	a\dots\medspace b
+min	a\dots\min b
+mod	a\dots\mod b b
+negmedspace	a\dots\negmedspace b
+negthickspace	a\dots\negthickspace b
+negthinspace	a\dots\negthinspace b
+nicefrac	a\dots\nicefrac{x}{y} b
+nobreakspace	a\dots\nobreakspace b
+not	a\dots\not= b
+operatorname	a\dots\operatorname{x} b
+operatornamewithlimits	a\dots\operatornamewithlimits{x} b
+overbrace	a\dots\overbrace{x} b
+overbracket	a\dots\overbracket{x} b
+overleftarrow	a\dots\overleftarrow{x} b
+overleftrightarrow	a\dots\overleftrightarrow{x} b
+overline	a\dots\overline{x} b
+overparen	a\dots\overparen{x} b
+overrightarrow	a\dots\overrightarrow{x} b
+overset	a\dots\overset{x}{y} b
+pab	a\dots\pab{x} b
+phantom	a\dots\phantom{x} b
+pmod	a\dots\pmod{x} b
+pod	a\dots\pod{x} b
+prescript	a\dots\prescript{a}{b}{c} b
+projlim	a\dots\projlim b
+qquad	a\dots\qquad b
+quad	a\dots\quad b
+scriptscriptstyle	a\dots\scriptscriptstyle b
+scriptstyle	a\dots\scriptstyle b
+sec	a\dots\sec b
+sfrac	a\dots\sfrac{x}{y} b
+sideset	a\dots\sideset{}{'}\sum b
+sin	a\dots\sin b
+sinh	a\dots\sinh b
+smash	a\dots\smash{x} b
+sqrt	a\dots\sqrt{x} b
+stackrel	a\dots\stackrel{x}{y} b
+sup	a\dots\sup b
+tan	a\dots\tan b
+tanh	a\dots\tanh b
+tbinom	a\dots\tbinom{x}{y} b
+tccelsius	a\dots\tccelsius b
+tccentigrade	a\dots\tccentigrade b
+tcdegree	a\dots\tcdegree b
+tcmu	a\dots\tcmu b
+tcohm	a\dots\tcohm b
+tcpertenthousand	a\dots\tcpertenthousand b
+tcperthousand	a\dots\tcperthousand b
+text	a\dots\text{x} b
+textbf	a\dots\textbf{x} b
+textcolor	a\dots\textcolor{red}{x} b
+textit	a\dots\textit{x} b
+textrm	a\dots\textrm{x} b
+textstyle	a\dots\textstyle b
+tfrac	a\dots\tfrac{x}{y} b
+thickspace	a\dots\thickspace b
+thinspace	a\dots\thinspace b
+tilde	a\dots\tilde{x} b
+underbrace	a\dots\underbrace{x} b
+underbracket	a\dots\underbracket{x} b
+underleftarrow	a\dots\underleftarrow{x} b
+underleftrightarrow	a\dots\underleftrightarrow{x} b
+underline	a\dots\underline{x} b
+underparen	a\dots\underparen{x} b
+underrightarrow	a\dots\underrightarrow{x} b
+underset	a\dots\underset{x}{y} b
+vab	a\dots\vab{x} b
+vec	a\dots\vec{x} b
+vphantom	a\dots\vphantom{x} b
+widehat	a\dots\widehat{x} b
+widetilde	a\dots\widetilde{x} b
+xcancel	a\dots\xcancel{x} b
+xleftarrow	a\dots\xleftarrow{x} b
+xrightarrow	a\dots\xrightarrow{x} b
+*	a\dots +b
+*	a\dots{}+b
+*	a\dots~+b
+*	a\dots%c<NL>+b
+*	a\dots\boldsymbol\sum b
+*	a\dots\boldsymbol{\sum}b
+*	a\dots\boldsymbol{,}b
+*	a\dots\boldsymbol{=}b
+*	a\dots\boldsymbol{\le}b
+*	a\dots\boldsymbol{\int}b
+*	a\dots\boldsymbol{\not=}b
+*	a\dots\boldsymbol{{+}}b
+*	a\dots\boldsymbol +b
+*	a\dots\bm{+}b
+*	a\dots\mathstrut+b
+*	\left(a\dots\middle|b\right)
+*	\left(a\dots\right)
+*	a\dots\relax+b
+*	\text{a\dots b}
+*	\text{a\dots+b}
+*	\mbox{a\dots+b}
+*	a\dots\smallint b
+*	a\dots\idotsint b
+*	a\dots\lhd b
+*	a\dots\shortmid b
+*	a\dots\ldotp b
+*	a\dots\mathord{+}b
+*	a\dots\pmb{+}b
+*	a\dots\iff b
+*	a\dots\impliedby b
+*	a\dots\Longleftrightarrow b
+*	a\dots\longleftrightarrow b
+*	a\dots\Longleftarrow b
+*	a\dots\longleftarrow b
+*	a\dots\mapsto b
+*	a\dots\ne b
+*	a\dots\neq b
+*	a\dots\not\neq b
+*	a\dots\not\equiv b
+*	a\dots\not{=} b
+*	a\dots\not\mid b
+*	a\dots\not a
+*	a\dots\color{red}{+}b
+*	a\dots\textstyle+b
+*	a\dots\scriptstyle+b
+*	a\dots\label{q}+b
+*	a\dots\nonumber+b
+*	a\dots\Bigm|b
+*	a\dots\bigm\vert b
+*	a\dots\vert b
+*	a\dots\mid b
+*	a\dots\backslash b
+*	a\dots\prime b
+*	a\dots\top b
+*	a\dots\bot b
+*	a\dots\dotsb b
+*	a\dots\dotsc b
+*	a\dots\hdots b
+*	a\dots\mathellipsis b
+*	a\dots\dots b
+*	\ldots+b
+*	\dots\dots+b
+*	a\dots\cdots+b
+*	a\dots\;+b
+*	a\dots\quad+b
+*	a\dots\enspace+b
+*	a\dots\ +b
+*	a\dots\! +b

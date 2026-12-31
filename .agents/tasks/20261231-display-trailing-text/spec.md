@@ -272,6 +272,8 @@ changed. Results that differ from main (`probes/result-core-readers.txt`, main 6
 
 **Later note (2026-12-31)**: In the item "Issues #34, #44, #62, #86.", issue #44 was resolved and the inputs listed in issue #62 read back, in task 20261231-writer-roundtrip-gaps (issues #44 and #62); the inputs listed in its §5 Non-goals still do not.
 
+**Later note (2027-01-01)**: In the item "Issues #34, #44, #62, #86.", issue #34 was resolved in task 20270101-amsmath-dots (issue #34).
+
 ## 6. Implementation freedom
 
 > Anything not externally observable belongs here by default. Record each decision as one line in decisions.md.

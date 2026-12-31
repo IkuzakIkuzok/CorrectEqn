@@ -323,6 +323,8 @@ group, as `RawGroup` records it today), so structure search and the editor's ite
 - `RawGroup` and its other users; the structure recorder's ranges; the nesting limit's value and its other places.
 - How Word draws U+005C (a yen sign in Japanese fonts) or the ASCII signs in a name.
 
+**Later note (2027-01-01)**: In the item "`\text{…}` and its escapes (issue #38), `\dots` choosing its dots (issue #34).", the `\dots` part was resolved in task 20270101-amsmath-dots (issue #34).
+
 ## 6. Implementation freedom
 
 - How the reader decides "known to the strict converter" (the prototype calls `LatexSuggestions.IsKnown(name,

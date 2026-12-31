@@ -1,4 +1,5 @@
 using CorrectEqn.Core.Latex;
+using CorrectEqn.Core.Parsing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -36,7 +37,7 @@ public static partial class OmmlLatexWriter
         string Render()
         {
             groups.Reset();
-            var text = Sequence(math, style);
+            var text = SpellLowDots(Sequence(math, style));
             return text.Length == 0 || text.EndsWith(@"\ ", StringComparison.Ordinal) ? text + "{}" : text;
         }
 
@@ -87,6 +88,32 @@ public static partial class OmmlLatexWriter
             choices[i] = original;
         }
         return result;
+    }
+
+    // Grouping and canonical command names determine which token follows each low ellipsis.
+    private static string SpellLowDots(string text)
+    {
+        if (text.IndexOf(@"\dots", StringComparison.Ordinal) < 0) return text;
+        StringBuilder? result = null;
+        var copied = 0;
+        for (var start = 0; start < text.Length;)
+        {
+            start = text.IndexOf('\\', start);
+            if (start < 0) break;
+            var end = LatexLexer.ControlSequenceEnd(text, start, text.Length);
+            var token = text.Substring(start, end - start);
+            if (token == @"\dots" && LatexDots.UseCentredDots(text, end, text.Length))
+            {
+                result ??= new StringBuilder();
+                result.Append(text, copied, start - copied).Append(@"\ldots");
+                copied = end;
+            }
+            // Raw arguments such as labels can contain a literal \dots.
+            if (LatexParser.HasTextArgument(token) && end < text.Length && text[end] == '{')
+                end = LatexLexer.RawGroupEnd(text, end + 1, text.Length) + 1;
+            start = end;
+        }
+        return result is null ? text : result.Append(text, copied, text.Length - copied).ToString();
     }
 
     private enum Spelling { Compact, Grouped, GroupedWithSpace, GroupedWithBothSpaces, ExplicitSpace, KeepLeft, KeepRight }

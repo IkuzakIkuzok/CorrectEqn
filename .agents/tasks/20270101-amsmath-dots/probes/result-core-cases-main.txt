@@ -1,0 +1,79 @@
+a_1+\dots+a_n	L	a|1|+|…|+|a|n	a_{1}+\dots+a_{n}
+a\dots=b	L	a|…|=|b	a\dots=b
+a\dots\implies b	L	a|…| |⟹| |b	a\dots\;\Longrightarrow\;b
+\int\dots\int	L	…	\int\dots\int
+x_1,\dots,x_n	L	x|1|,| |…|,| |x|n	x_{1},\dots,x_{n}
+a\dots b	L	a|…|b	a\dots b
+a\dots +b	L	a|…|+|b	a\dots+b
+a\dots%c<NL>+b	L	a|…|+|b	a\dots+b
+a\dots{}+b	L	a|…|+|b	a\dots+b
+a\dots~+b	L	a|…| |+|b	a\dots\nobreakspace+b
+a\dots\ +b	L	a|…| |+|b	a\dots\ +b
+a\dots\,+b	L	a|…| |+|b	a\dots\,+b
+{a\dots}+b	L	a|…|+|b	a\dots+b
+a\dots	L	a|…	a\dots
+\dots+b	L	…|+|b	\dots+b
+a\dots\dots+b	LL	a|…|…|+|b	a\dots\dots+b
+a\dots\not=b	L	a|…|≠|b	a\dots\neq b
+a\dots\neq b	L	a|…|≠|b	a\dots\neq b
+a\dots\ne b	L	a|…|≠|b	a\dots\neq b
+a\dots\cong b	L	a|…|≅|b	a\dots\cong b
+a\dots\notin b	L	a|…|∉|b	a\dots\notin b
+a\dots\uparrow b	L	a|…|↑|b	a\dots\uparrow b
+a\dots\mid b	L	a|…|∣|b	a\dots\mid b
+a\dots\le b	L	a|…|≤|b	a\dots\leq b
+a\dots\times b	L	a|…|×|b	a\dots\times b
+a\dots\sum b	L	a|…|b	a\dots\sum b
+a\dots\iiiint b	L	a|…|b	a\dots\iiiint b
+a\dots\boldsymbol{+}b	L	a|…|+|b	a\dots\boldsymbol{+}b
+a\dots\boldsymbol{a}b	L	a|…|a|b	a\dots\boldsymbol{a}b
+a\dots\boldsymbol{{+}}b	L	a|…|+|b	a\dots\boldsymbol{+}b
+a\dots\boldsymbol +b	L	a|…|+|b	a\dots\boldsymbol{+}b
+a\dots\bm{+}b	L	a|…|+|b	a\dots\boldsymbol{+}b
+a\dots\boldsymbol{\sum}b	L	a|…|b	a\dots{\sum}b
+a\dots\boldsymbol{\boldsymbol{+}}b	L	a|…|+|b	a\dots\boldsymbol{+}b
+a\dots\mathbf{+}b	L	a|…|+|b	a\dots\mathbf{+}b
+a\dots\left(b\right)	L	a|…|b	a\dots\left(b\right)
+a\dots\big(b	L	a|…|(|b	a\dots(b
+a\dots\lim b	L	a|…|lim|b	a\dots\lim b
+a\dots\frac12	L	a|…|1|2	a\dots\frac{1}{2}
+a\dots\color{red}+b	L	a|…|+|b	a\dots\color[HTML]{FF0000}+b
+a\dots\text{a}	L	a|…|a	a\dots\text{a}
+a\dots\ldots	LL	a|…|…	a\dots\dots
+a\dots\cdots	LC	a|…|⋯	a\dots\cdots
+a\dots(b	L	a|…|(|b	a\dots(b
+a\dots|b	L	a|…|||b	a\dots|b
+a\dots;b	L	a|…|;| |b	a\dots;b
+\dots^2+b	L	…|2|+|b	\dots^{2}+b
+\hat\dots+b	L	…|+|b	\hat{\dots}+b
+\frac\dots2+b	L	…|2|+|b	\frac{\dots}{2}+b
+x^\dots+b	L	x|…|+|b	x^{\dots}+b
+x^{\dots+}b	L	x|…|+|b	x^{\dots+}b
+\operatorname{a\dots+b}x	L	a…+b|x	\operatorname{a\dots+b}x
+\operatorname{a\dots,b}x	L	a…,b|x	\operatorname{a\dots,b}x
+\mathrm{a\dots+b}	L	a|…|+|b	\mathrm{a\dots+b}
+\boldsymbol{a\dots+b}	L	a|…|+|b	\boldsymbol{a\dots+b}
+\begin{aligned}a\dots&=b\\c\dots\\d\end{aligned}	display	LL	a|…|&|=|b|c|…|d	\begin{align*}
+  a\dots &= b\\
+  c\dots\\
+  d
+\end{align*}
+a\dots−b	L	a|…|−|b	a\dots-b
+a\dots≤b	L	a|…|≤|b	a\dots\leq b
+a\dots→b	L	a|…|→|b	a\dots\to b
+a\dots×b	L	a|…|×|b	a\dots\times b
+a\dots\plus b	macros	L	a|…|+|b	a\dots+b
+a\dots\lee b	macros	L	a|…|≤|b	a\dots\leq b
+a\dots\cm b	macros	L	a|…|,| |b	a\dots,b
+a\dots\smallsetminus b	approx	L	a|…|∖|b	a\dots\setminus b
+a\dots\lhd b	approx	L	a|…|⊲|b	a\dots\vartriangleleft b
+a\ldots+b	L	a|…|+|b	a\dots+b
+a\hdots+b	L	a|…|+|b	a\dots+b
+a\mathellipsis+b	L	a|…|+|b	a\dots+b
+a\dotso+b	L	a|…|+|b	a\dots+b
+a\dotsc+b	L	a|…|+|b	a\dots+b
+a\cdots,b	C	a|⋯|,| |b	a\cdots,b
+a\dotsb,b	C	a|⋯|,| |b	a\cdots,b
+a\dotsm b	C	a|⋯|b	a\cdots b
+a\dotsi b	C	a|⋯|b	a\cdots b
+\text{a\dots+b}		a\dots+b	\text{a\textbackslash{}dots+b}

@@ -1,0 +1,8 @@
+\operatorname*{a\dots+b}x	L	a…+b|x	\operatorname{a\dots+b}x
+\operatornamewithlimits{a\dots+b}x	L	a…+b|x	\operatorname{a\dots+b}x
+a\dots≠b	L	a|…|≠|b	a\dots\neq b
+a\dots↑b	L	a|…|↑|b	a\dots\uparrow b
+a\dots\idotsint b	approx	LC	a|…|⋯|b	a\dots\int\cdots\int b
+a\dots\hfill+b	approx	L	a|…|+|b	a\dots+b
+a\dots\vspace{1em}+b	approx	L	a|…|+|b	a\dots+b
+a\dots\tag{$a\dots+b$}	display	LL	a|…|#|(|a|…|+|b|)	a\dots\tag{$a\dots+b$}

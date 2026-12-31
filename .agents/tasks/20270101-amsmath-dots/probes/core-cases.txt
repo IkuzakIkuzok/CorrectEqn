@@ -1,0 +1,75 @@
+a_1+\dots+a_n
+a\dots=b
+a\dots\implies b
+\int\dots\int
+x_1,\dots,x_n
+a\dots b
+a\dots +b
+a\dots%c<NL>+b
+a\dots{}+b
+a\dots~+b
+a\dots\ +b
+a\dots\,+b
+{a\dots}+b
+a\dots
+\dots+b
+a\dots\dots+b
+a\dots\not=b
+a\dots\neq b
+a\dots\ne b
+a\dots\cong b
+a\dots\notin b
+a\dots\uparrow b
+a\dots\mid b
+a\dots\le b
+a\dots\times b
+a\dots\sum b
+a\dots\iiiint b
+a\dots\boldsymbol{+}b
+a\dots\boldsymbol{a}b
+a\dots\boldsymbol{{+}}b
+a\dots\boldsymbol +b
+a\dots\bm{+}b
+a\dots\boldsymbol{\sum}b
+a\dots\boldsymbol{\boldsymbol{+}}b
+a\dots\mathbf{+}b
+a\dots\left(b\right)
+a\dots\big(b
+a\dots\lim b
+a\dots\frac12
+a\dots\color{red}+b
+a\dots\text{a}
+a\dots\ldots
+a\dots\cdots
+a\dots(b
+a\dots|b
+a\dots;b
+\dots^2+b
+\hat\dots+b
+\frac\dots2+b
+x^\dots+b
+x^{\dots+}b
+\operatorname{a\dots+b}x
+\operatorname{a\dots,b}x
+\mathrm{a\dots+b}
+\boldsymbol{a\dots+b}
+\begin{aligned}a\dots&=b\\c\dots\\d\end{aligned}	display
+a\dots−b
+a\dots≤b
+a\dots→b
+a\dots×b
+a\dots\plus b	macros
+a\dots\lee b	macros
+a\dots\cm b	macros
+a\dots\smallsetminus b	approx
+a\dots\lhd b	approx
+a\ldots+b
+a\hdots+b
+a\mathellipsis+b
+a\dotso+b
+a\dotsc+b
+a\cdots,b
+a\dotsb,b
+a\dotsm b
+a\dotsi b
+\text{a\dots+b}

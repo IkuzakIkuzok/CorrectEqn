@@ -346,6 +346,8 @@ Also out of scope:
 - `w:b` / `w:i` on math runs, other run formatting set in Word, and any other writer refactoring.
 - Issues #34 and #86.
 
+**Later note (2027-01-01)**: In the item "Issues #34 and #86.", issue #34 was resolved in task 20270101-amsmath-dots (issue #34).
+
 ## 6. Implementation freedom
 
 - Splitting and naming of private methods and helpers; how A–H are detected, within 3.2.

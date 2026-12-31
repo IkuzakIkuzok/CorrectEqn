@@ -1,0 +1,3 @@
+\sqrt[\dots\leftroot{2}+]{x} => Åc|+|x ; approximations: CorrectEqn.Core.Approximation count=1
+\sqrt[\dots\uproot{2}\leftroot{1}=]{x} => Åc|=|x ; approximations: CorrectEqn.Core.Approximation, CorrectEqn.Core.Approximation count=2
+\sqrt[\leftroot{2}\dots+]{x} => Åc|+|x ; approximations: CorrectEqn.Core.Approximation count=1

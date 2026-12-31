@@ -84,7 +84,7 @@ internal sealed partial class LatexParser
             }
 
             if (this.peekedCommand is not string name) text.Append(token);
-            else if (LatexSymbols.Characters.TryGetValue(name, out var symbol) || LatexSymbols.MathComp.TryGetValue(name, out symbol))
+            else if (TryGetSymbol(name, out var symbol))
                 text.Append(symbol);
             else if (LatexSuggestions.IsKnown(name, LatexErrorKind.UnsupportedCommand, LatexMacros.Empty, strict: true))
                 throw Error(LatexErrorKind.MisplacedToken, position);

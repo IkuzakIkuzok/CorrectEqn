@@ -230,6 +230,8 @@ inside a range with other text (B12) is not covered and is removed with the LaTe
 
 **Later note (2026-12-31)**: In the item "Issue #86 (…), and issues #34, #44, #62, #64.", issue #44 was resolved and the inputs listed in issue #62 read back, in task 20261231-writer-roundtrip-gaps (issues #44 and #62); the inputs listed in its §5 Non-goals still do not.
 
+**Later note (2027-01-01)**: In the item "Issue #86 (…), and issues #34, #44, #62, #64.", issue #34 was resolved in task 20270101-amsmath-dots (issue #34).
+
 ## 6. Implementation freedom
 
 > Anything not externally observable belongs here by default. Record each decision as one line in decisions.md.

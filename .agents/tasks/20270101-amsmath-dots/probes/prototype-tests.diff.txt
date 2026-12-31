@@ -1,0 +1,83 @@
+--- a/CorrectEqn.Core.Tests/Writing/OmmlLatexWriterTests.cs
++++ b/CorrectEqn.Core.Tests/Writing/OmmlLatexWriterTests.cs
+@@ -115,6 +115,39 @@
+     }
+ 
+     [Theory]
++    [InlineData(@"a+\ldots+b", @"a+\ldots+b")]
++    [InlineData(@"a_1+\dots+a_n", @"a_{1}+\cdots+a_{n}")]
++    [InlineData(@"x_1,\dots,x_n", @"x_{1},\dots,x_{n}")]
++    [InlineData(@"a\dots b", @"a\dots b")]
++    [InlineData(@"{a\dots}+b", @"a\ldots+b")]
++    [InlineData(@"a\dots{}+b", @"a\ldots+b")]
++    [InlineData(@"a\ldots\boldsymbol{+}b", @"a\ldots\boldsymbol{+}b")]
++    [InlineData(@"a\ldots\boldsymbol{a}b", @"a\dots\boldsymbol{a}b")]
++    [InlineData(@"a\ldots\le b", @"a\ldots\leq b")]
++    [InlineData(@"a\dots\neq b", @"a\dots\neq b")]
++    [InlineData(@"a\ldots\not=b", @"a\dots\neq b")]
++    [InlineData(@"\operatorname{a\ldots+b}x", @"\operatorname{a\ldots+b}x")]
++    [InlineData(@"\operatorname{a\ldots,b}x", @"\operatorname{a\dots,b}x")]
++    [InlineData(@"\mathrm{a\ldots=b}", @"\mathrm{a\ldots=b}")]
++    [InlineData(@"\ldots\sum_i b", @"\ldots\sum_{i}b")]
++    [InlineData(@"a\ldots\cdotp b", @"a\ldots\centerdot b")]
++    [InlineData(@"a\ldots\ldots+b", @"a\dots\ldots+b")]
++    [InlineData(@"\mathbf{\ldots}+b", @"\mathbf{\dots}+b")]
++    [InlineData(@"{\color{red}\ldots}+b", @"{\color[HTML]{FF0000}\dots}+b")]
++    [InlineData(@"\sqrt{\ldots}+b", @"\sqrt{\dots}+b")]
++    [InlineData(@"x^{\ldots}+b", @"x^{\dots}+b")]
++    [InlineData(@"a\ldots−b", @"a\ldots-b")]
++    [InlineData(@"a\ldots→b", @"a\ldots\to b")]
++    [InlineData(@"a\ldots×b", @"a\ldots\times b")]
++    [InlineData(@"a+\ldots+\cdots+b", @"a+\ldots+\cdots+b")]
++    [InlineData(@"\ldots", @"\dots")]
++    [InlineData(@"\text{a…+b}", @"\text{a…+b}")]
++    public void ProtoDots(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
++
++    [Fact]
++    public void ProtoDotsDisplay() => RoundTrip(@"\begin{aligned}a\ldots&=b\end{aligned}", MathMode.Display, "\\begin{align*}\n  a\\dots &= b\n\\end{align*}");
++
++    [Theory]
+     [InlineData("x^2", "x^{2}")]
+     [InlineData(@"\frac ab", @"\frac{a}{b}")]
+     [InlineData(@"\alpha x+\beta", @"\alpha x+\beta")]
+--- /dev/null
++++ b/CorrectEqn.Core.Tests/ProtoDotsTests.cs
+@@ -0,0 +1,38 @@
++using CorrectEqn.Core.Latex;
++using System.IO;
++using System.Linq;
++using System.Xml.Linq;
++using Xunit;
++using Xunit.Abstractions;
++
++namespace CorrectEqn.Core.Tests;
++
++public sealed class ProtoDotsTests(ITestOutputHelper output)
++{
++    private static readonly XNamespace M = OpenXmlNamespaces.Math;
++
++    [Fact]
++    public void Sweep()
++    {
++        var centred = new System.Collections.Generic.HashSet<string>(File.ReadAllLines(@"<repo>\.agents\tasks\20270101-amsmath-dots\probes\tex-centred-names.txt").Select(l => l.Trim()));
++        var keys = LatexSymbols.Characters.Keys.Concat(LatexSymbols.MathComp.Keys).Concat(LatexSymbols.Nary.Keys);
++        var bad = 0;
++        foreach (var k in keys)
++        {
++            var text = string.Concat(OmmlConverter.Convert(new LatexInput(@"a\dots\" + k + " b", MathMode.Inline)).Descendants(M + "t").Select(t => t.Value));
++            var first = text.First(c => c == '\u2026' || c == '\u22EF');
++            if ((first == '\u22EF') != centred.Contains(k)) { bad++; output.WriteLine("MISMATCH " + k); }
++        }
++        output.WriteLine("keys " + keys.Count() + " bad " + bad);
++        Assert.Equal(0, bad);
++    }
++
++    [Theory]
++    [InlineData(@"\begin{equation}x\tag{$a\dots+b$}\end{equation}")]
++    [InlineData(@"\begin{equation}x\tag{$a\dots b$}\end{equation}")]
++    public void Tag(string source)
++    {
++        var p = OmmlConverter.Convert(new LatexInput(source, MathMode.Display));
++        output.WriteLine(string.Join("|", p.Descendants(M + "t").Select(t => t.Value)));
++    }
++}
