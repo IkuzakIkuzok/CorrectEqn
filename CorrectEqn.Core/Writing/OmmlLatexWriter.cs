@@ -156,7 +156,15 @@ public static partial class OmmlLatexWriter
         math.DescendantNodes().OfType<XText>().Where(t => t.Parent?.Name != M + "t" && string.IsNullOrWhiteSpace(t.Value)).Remove();
         foreach (var properties in math.Descendants(W + "rPr").ToList())
         {
-            properties.Elements().Where(e => e.Name != W + "color").Remove();
+            var text = properties.Parent is { } run && IsNormalText(run);
+            foreach (var property in properties.Elements().ToList())
+            {
+                if (property.Name == W + "color") continue;
+                if (text && (property.Name == W + "b" || property.Name == W + "i")
+                    && (string?)property.Attribute(W + "val") is null or "1" or "true" or "on")
+                    property.SetAttributeValue(W + "val", null);
+                else property.Remove();
+            }
             if (!properties.HasElements) properties.Remove();
         }
         var numberMarkup = new HashSet<XElement>();
@@ -168,7 +176,8 @@ public static partial class OmmlLatexWriter
         foreach (var node in math.Descendants().ToList())
         {
             if (numberMarkup.Contains(node)) continue;
-            if (node.Name.Namespace == W && (node.Name == W + "rPr" || node.Name == W + "color" && node.Parent?.Name == W + "rPr"))
+            if (node.Name.Namespace == W && (node.Name == W + "rPr"
+                || node.Parent?.Name == W + "rPr" && node.Name.LocalName is "color" or "b" or "i"))
                 continue;
             if (node.Name.Namespace != M) throw Unsupported(node);
             if (node.Name == M + "ctrlPr")
@@ -257,7 +266,8 @@ public static partial class OmmlLatexWriter
     private static void SplitMathAlphabetRun(XElement run)
     {
         var properties = Child(run, "rPr");
-        if (properties.Element(M + "nor") is not null || properties.Element(M + "sty") is not null
+        // Word keeps the function name in one run, even when it contains spaces or punctuation.
+        if (properties.Element(M + "nor") is not null || properties.Element(M + "sty") is not null || IsOperatorName(run)
             || run.Element(M + "t") is not { } text || text.HasElements
             || run.Elements().Any(e => e != text && e.Name != M + "rPr" && e.Name != W + "rPr")) return;
 
@@ -347,11 +357,15 @@ public static partial class OmmlLatexWriter
 
     private static string NormalText(XElement run, string value)
     {
-        // Escaping a legacy unboxed ampersand or hash here would add a box on reconversion.
-        if (value is "&" or "#" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr")
-            return @"\text{" + value + "}";
+        var properties = run.Element(W + "rPr");
+        var bold = properties?.Element(W + "b") is not null;
+        var italic = properties?.Element(W + "i");
+        if (bold && italic is not null) throw Unsupported(italic);
+        var command = bold ? @"\textbf" : italic is not null ? @"\textit" : @"\text";
 
-        return @"\text{" + EscapeText(value) + "}";
+        // Escaping a legacy unboxed ampersand or hash here would add a box on reconversion.
+        var unboxed = value is "&" or "#" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr";
+        return command + Braces(unboxed ? value : EscapeText(value));
     }
 
     private static string EscapeText(string value)

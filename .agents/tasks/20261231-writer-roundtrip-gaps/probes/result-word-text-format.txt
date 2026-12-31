@@ -1,0 +1,51 @@
+Word 16.0.20729
+[\textbf{ab}] inserted
+    r t='ab' m:rPr[nor] w:rPr[b]
+[\textit{ab}] inserted
+    r t='ab' m:rPr[nor] w:rPr[i]
+[\text{ab}] inserted
+    r t='ab' m:rPr[nor] w:rPr[]
+[\color{red}\textbf{ab}] inserted
+    r t='ab' m:rPr[nor] w:rPr[b,color=FF0000]
+[x\text{ab}y] inserted
+    r t='x' m:rPr[] w:rPr[rFonts]
+    r t='ab' m:rPr[nor] w:rPr[]
+    r t='y' m:rPr[] w:rPr[rFonts]
+  after +bold on 'ab'
+    r t='x' m:rPr[] w:rPr[rFonts]
+    r t='ab' m:rPr[nor] w:rPr[b]
+    r t='y' m:rPr[] w:rPr[rFonts]
+[x\text{ab}y] inserted
+    r t='x' m:rPr[] w:rPr[rFonts]
+    r t='ab' m:rPr[nor] w:rPr[]
+    r t='y' m:rPr[] w:rPr[rFonts]
+  after +italic on 'ab'
+    r t='x' m:rPr[] w:rPr[rFonts]
+    r t='ab' m:rPr[nor] w:rPr[i]
+    r t='y' m:rPr[] w:rPr[rFonts]
+[x\textbf{ab}y] inserted
+    r t='x' m:rPr[] w:rPr[rFonts]
+    r t='ab' m:rPr[nor] w:rPr[b]
+    r t='y' m:rPr[] w:rPr[rFonts]
+  after -bold on 'ab'
+    r t='x' m:rPr[] w:rPr[rFonts]
+    r t='ab' m:rPr[nor] w:rPr[]
+    r t='y' m:rPr[] w:rPr[rFonts]
+[x\textit{ab}y] inserted
+    r t='x' m:rPr[] w:rPr[rFonts]
+    r t='ab' m:rPr[nor] w:rPr[i]
+    r t='y' m:rPr[] w:rPr[rFonts]
+  after +bold on 'ab'
+    r t='x' m:rPr[] w:rPr[rFonts]
+    r t='ab' m:rPr[nor] w:rPr[b,i]
+    r t='y' m:rPr[] w:rPr[rFonts]
+[xaby] inserted
+    r t='xaby' m:rPr[] w:rPr[rFonts]
+ílÇ™óLå¯îÕàÕÇí¥Ç¶ÇƒÇ¢Ç‹Ç∑ÅB
+î≠ê∂èÍèä <repo>\.agents\tasks\20261231-writer-roundtrip-gaps\probes\word-text-format
+.ps1:42 ï∂éö:17
++ ...             $r = $doc.Range($math.Start + $start, $math.Start + $star ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], COMException
+    + FullyQualifiedErrorId : System.Runtime.InteropServices.COMException
+ 

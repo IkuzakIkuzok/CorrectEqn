@@ -1,0 +1,33 @@
+# Issue #62 inputs
+$X_n \underset{n\to\infty}{\xrightarrow{d}} X$
+$\boldsymbol{x := -1}$
+$\mathbf{x \xrightarrow{T} -x}$
+$A \xrightarrow{f}^{x} = B$
+$A \xrightarrow{f}_{*} \cong B$
+$\mathbf{\det \mathcal{A}}$
+$\mathcal{\sin}$
+# Same kinds
+$$A \xrightarrow[b]{a}^{x} = B$$
+$A \xrightarrow{f}_{y}^{x} = B$
+$A \xrightarrow{f}^{x} - B$
+$A \xrightarrow{f}^{x} B$
+$\mathcal{\sin x}$
+$\mathit{\sin x}$
+$\mathsf{\sin x}$
+$\mathbb{\limsup x}$
+$\mathcal{\operatorname{a-b} x}$
+$\mathbf{\sin \mathit{x}}$
+$\boldsymbol{\sin x}$
+$\boldsymbol{\mathit{\sin x}}$
+$\boldsymbol{\liminf}_n a$
+$$\mathbf{\lim_{n} a}$$
+# Issue #44 inputs
+$\textbf{ab}$
+$\textit{ab}$
+$\text{a}\textbf{b}$
+$\color{red}\textbf{ab}$
+$x\text{ab}y$	+bold
+$x\text{ab}y$	+italic
+$x\textbf{ab}y$	-bold
+$x\textit{ab}y$	+bold
+$x\text{ab}y$	+bolditalic

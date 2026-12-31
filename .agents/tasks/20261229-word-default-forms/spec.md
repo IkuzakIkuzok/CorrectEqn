@@ -147,6 +147,8 @@ back for its check, as today. So both always compare in the same form.
 
 **Later note (2026-12-31)**: The first item (issue #60, a math alphabet letter merged with `#(`) is resolved: the writer's normalization keeps `m:scr` only on letters, digits and a decimal point between digits of a run without `m:sty`, in task 20261231-script-letter-number (issue #60).
 
+**Later note (2026-12-31)**: In the item "Issue #62 (inputs whose converter form cannot be written at all) and issue #44 (bold and italic text runs).", issue #44 was resolved and the inputs listed in issue #62 read back, in task 20261231-writer-roundtrip-gaps (issues #44 and #62); the inputs listed in its §5 Non-goals still do not.
+
 ## 6. Implementation freedom
 
 - Where in `Normalize` the new rules go, within 3.2, and the helper names.

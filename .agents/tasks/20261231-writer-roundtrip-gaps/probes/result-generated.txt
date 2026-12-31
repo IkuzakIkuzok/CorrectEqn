@@ -1,0 +1,29 @@
+# Per input set: (main result, prototype result, written text differs). Regressions: OK on main, not OK on the prototype.
+##### focus
+  8084 ('OK', 'OK', False)
+  3423 ('WRITE FAIL', 'OK', False)
+  3352 ('OK', 'OK', True)
+  87 ('ERR', 'ERR', False)
+  54 ('WRITE FAIL', 'WRITE FAIL', False)
+ regressions: 0
+##### general
+  8263 ('OK', 'OK', False)
+  6126 ('ERR', 'ERR', False)
+  495 ('OK', 'OK', True)
+  60 ('WRITE FAIL', 'OK', False)
+  56 ('WRITE FAIL', 'WRITE FAIL', False)
+ regressions: 0
+##### focus2
+  8064 ('OK', 'OK', False)
+  3405 ('OK', 'OK', True)
+  3362 ('WRITE FAIL', 'OK', False)
+  107 ('ERR', 'ERR', False)
+  62 ('WRITE FAIL', 'WRITE FAIL', False)
+ regressions: 0
+##### general2
+  8310 ('OK', 'OK', False)
+  6080 ('ERR', 'ERR', False)
+  502 ('OK', 'OK', True)
+  65 ('WRITE FAIL', 'WRITE FAIL', False)
+  43 ('WRITE FAIL', 'OK', False)
+ regressions: 0

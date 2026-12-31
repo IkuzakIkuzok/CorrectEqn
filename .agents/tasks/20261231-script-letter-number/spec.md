@@ -163,6 +163,8 @@ converts back for its check, so the two always compare in the same form. A new s
 - Merges into runs with `m:sty` (none observed), splitting such runs, and any other run normalization.
 - Issues #34, #44, #62, #64–#68.
 
+**Later note (2026-12-31)**: In the item "Issues #34, #44, #62, #64–#68.", issue #44 was resolved and the inputs listed in issue #62 read back, in task 20261231-writer-roundtrip-gaps (issues #44 and #62); the inputs listed in its §5 Non-goals still do not.
+
 ## 6. Implementation freedom
 
 > Anything not externally observable belongs here by default. Record each decision as one line in decisions.md.

@@ -1,0 +1,6 @@
+# V1 on the implementation (commit 2f649a9): core-write.ps1 with the implementation's Release Core on the four generated
+# sets of section 7 V1, compared with main 1240a03 and the prototype (same inputs as result-generated.txt).
+focus: OK 14859, WRITE FAIL 54, ERR 87; regressions from main 0; written by the prototype but not by the implementation 0; lines differing from the prototype 0
+general: OK 8818, WRITE FAIL 56, ERR 6126; regressions from main 0; written by the prototype but not by the implementation 0; lines differing from the prototype 0
+focus2: OK 14831, WRITE FAIL 62, ERR 107; regressions from main 0; written by the prototype but not by the implementation 0; lines differing from the prototype 0
+general2: OK 8855, WRITE FAIL 65, ERR 6080; regressions from main 0; written by the prototype but not by the implementation 0; lines differing from the prototype 0

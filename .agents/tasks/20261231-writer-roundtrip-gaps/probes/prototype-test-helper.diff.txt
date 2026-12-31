@@ -1,0 +1,227 @@
+diff --git a/CorrectEqn.Core.Tests/Writing/OmmlLatexWriterTests.cs b/CorrectEqn.Core.Tests/Writing/OmmlLatexWriterTests.cs
+index 3f7033c..c4ecfa0 100644
+--- a/CorrectEqn.Core.Tests/Writing/OmmlLatexWriterTests.cs
++++ b/CorrectEqn.Core.Tests/Writing/OmmlLatexWriterTests.cs
+@@ -22,7 +22,9 @@ public sealed class OmmlLatexWriterTests
+     {
+         var math = new XElement(source);
+         math.DescendantsAndSelf().Attributes(XNamespace.Xml + "space").Remove();
+-        math.Descendants(W + "rPr").Elements().Where(element => element.Name != W + "color").Remove();
++        math.Descendants(W + "rPr").Elements().Where(element => element.Name != W + "color"
++            && !((element.Name == W + "b" || element.Name == W + "i")
++                && element.Parent!.Parent!.Element(M + "rPr")?.Element(M + "nor") is not null)).Remove();
+         math.Descendants(M + "ctrlPr").Remove();
+         math.Descendants(W + "bookmarkStart").Attributes(W + "id").Remove();
+         math.Descendants(W + "bookmarkEnd").Attributes(W + "id").Remove();
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+index 703610a..bf8edfb 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+@@ -14,8 +14,22 @@ public static partial class OmmlLatexWriter
+     private static bool IsArrow(XElement node) => node.Name == M + "groupChr"
+         && Property(node, "pos") == Property(node, "vertJc") && Property(node, "chr") is "→" or "←";
+ 
+-    private static bool IsRelationPart(XElement node) => node.Name == M + "box" && Size(node) is null
+-        || IsArrow(node) || node.Name == M + "limLow" && node.Element(M + "e")?.Elements().Any(IsArrow) == true;
++    // \xrightarrow[below]{above}: the arrow's label is a two-row array.
++    private static bool IsLabeledArrow(XElement node) => node.Name == M + "limLow"
++        && SingleChild(node) is { } arrow && IsArrow(arrow) && arrow.Element(M + "e")?.Element(M + "eqArr") is not null;
++
++    private static XElement? SingleChild(XElement node) =>
++        node.Element(M + "e")?.Elements().ToList() is { Count: 1 } children ? children[0] : null;
++
++    private static bool IsArrowPart(XElement node) => IsArrow(node) || IsLabeledArrow(node);
++
++    private static bool IsRelationPart(XElement node) => node.Name == M + "box" && Size(node) is null || IsArrowPart(node)
++        || IsScriptedArrow(node);
++
++    // A scripted arrow joins the relation only without a font or color: the relation's font and color would reach its scripts.
++    private static bool IsScriptedArrow(XElement node) =>
++        node.Name.LocalName is "sSub" or "sSup" or "sSubSup" && SingleChild(node) is { } basis && IsArrowPart(basis)
++        && basis.Descendants(M + "r").FirstOrDefault() is { } run && run.Element(M + "rPr") is null && run.Element(W + "rPr") is null;
+ 
+     // Factorials, triangles and literal row separators have their own boxes, independent of relation correction.
+     private static bool Independent(XElement node) =>
+@@ -88,13 +102,15 @@ public static partial class OmmlLatexWriter
+             }
+             else
+             {
+-                var arrow = node.Name == M + "limLow" ? Child(Child(node, "e"), "groupChr") : node;
++                var scripted = IsScriptedArrow(node);
++                var arrowNode = scripted ? Child(node, "e").Elements().Single() : node;
++                var arrow = arrowNode.Name == M + "limLow" ? Child(Child(arrowNode, "e"), "groupChr") : arrowNode;
+                 var content = Child(arrow, "e");
+                 var command = Property(arrow, "chr") == "→" ? @"\xrightarrow" : @"\xleftarrow";
+-                if (arrow != node)
++                if (arrow != arrowNode)
+                 {
+                     var upper = Child(Child(content, "eqArr"), "e");
+-                    group.Append(command + Optional(Sequence(Child(node, "lim"), style.Script), style) + Braces(Sequence(upper, style.Script)));
++                    group.Append(command + Optional(Sequence(Child(arrowNode, "lim"), style.Script), style) + Braces(Sequence(upper, style.Script)));
+                 }
+                 else
+                 {
+@@ -110,11 +126,12 @@ public static partial class OmmlLatexWriter
+                     var label = Sequence(padded, style.Script);
+                     group.Append(command + (Property(arrow, "pos") == "top" ? Optional(label, style) + "{}" : Braces(label)));
+                 }
++                if (scripted) group.Append(Scripts(node, style));
+             }
+             if (index + 2 < nodes.Length && nodes[index + 1].Name == M + "r" && nodes[index + 1].Value.All(char.IsWhiteSpace)
+                 && SameRelation(node, nodes[index + 2]))
+             {
+-                var space = RunText(nodes[++index], style);
++                var space = RunText(nodes[++index], style, includeFont: false);
+                 var next = nodes[index + 1];
+                 if (style.Level == 0 && binary && space.EndsWith(@"\;", StringComparison.Ordinal))
+                     space = space.Substring(0, space.Length - 2);
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
+index 517073a..c6b523d 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
+@@ -314,8 +314,23 @@ public static partial class OmmlLatexWriter
+         var operand = Sequence(Child(node, "e"), style);
+         var function = Join(command + scripts, style.Groups.Group(operand));
+         if (run is null) return function;
+-        var font = Value(run.Element(M + "rPr"), "sty");
+-        if (font is "b" or "bi") function = @"\boldsymbol" + Braces(function);
++        // A font command around the whole function sets the name's font, as in \mathcal{\sin x}; names are upright by default.
++        var properties = run.Element(M + "rPr");
++        var script = Value(properties, "scr");
++        var font = Value(properties, "sty");
++        if (script is null && font is "b" or "bi")
++        {
++            // \boldsymbol also makes the name bold in LaTeX, but it adds bold to every other math run of the function.
++            // A bold italic name needs \mathit inside \boldsymbol: \boldsymbol alone keeps the name upright.
++            if (font == "bi") function = @"\boldsymbol" + Braces(@"\mathit" + Braces(function));
++            else
++            {
++                var bold = node.Descendants(M + "r").All(r => r == run
++                    || r.Element(M + "rPr")?.Element(M + "nor") is not null || Value(r.Element(M + "rPr"), "sty") is "b" or "bi");
++                function = (bold ? @"\boldsymbol" : @"\mathbf") + Braces(function);
++            }
++        }
++        else if (script is not null || font != "p") function = WithFont(function, run);
+         return Colored(function, Color(run), style);
+     }
+ }
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+index e17f5f6..85b2bec 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+@@ -156,7 +156,11 @@ public static partial class OmmlLatexWriter
+         math.DescendantNodes().OfType<XText>().Where(t => t.Parent?.Name != M + "t" && string.IsNullOrWhiteSpace(t.Value)).Remove();
+         foreach (var properties in math.Descendants(W + "rPr").ToList())
+         {
+-            properties.Elements().Where(e => e.Name != W + "color").Remove();
++            // Bold and italic carry meaning only on normal text (\textbf, \textit).
++            var normalText = properties.Parent?.Element(M + "rPr")?.Element(M + "nor") is not null;
++            properties.Elements().Where(e => e.Name != W + "color"
++                && !(normalText && (e.Name == W + "b" || e.Name == W + "i") && IsOn(e))).Remove();
++            foreach (var toggle in properties.Elements()) toggle.Attributes().Where(a => toggle.Name != W + "color").Remove();
+             if (!properties.HasElements) properties.Remove();
+         }
+         var numberMarkup = new HashSet<XElement>();
+@@ -168,7 +172,8 @@ public static partial class OmmlLatexWriter
+         foreach (var node in math.Descendants().ToList())
+         {
+             if (numberMarkup.Contains(node)) continue;
+-            if (node.Name.Namespace == W && (node.Name == W + "rPr" || node.Name == W + "color" && node.Parent?.Name == W + "rPr"))
++            if (node.Name.Namespace == W && (node.Name == W + "rPr"
++                || (node.Name == W + "color" || node.Name == W + "b" || node.Name == W + "i") && node.Parent?.Name == W + "rPr"))
+                 continue;
+             if (node.Name.Namespace != M) throw Unsupported(node);
+             if (node.Name == M + "ctrlPr")
+@@ -212,7 +217,8 @@ public static partial class OmmlLatexWriter
+         }
+         math.Descendants().Where(e => e.Name.LocalName.EndsWith("Pr", StringComparison.Ordinal)
+             && !e.HasAttributes && !e.Nodes().Any() && e.Parent?.Name.LocalName + "Pr" == e.Name.LocalName).Remove();
+-        foreach (var run in math.Descendants(M + "r").Where(r => r.Element(M + "rPr")?.Element(M + "scr") is not null).ToList())
++        // A function name is one run, whatever characters it holds.
++        foreach (var run in math.Descendants(M + "r").Where(r => r.Element(M + "rPr")?.Element(M + "scr") is not null && !IsOperatorName(r)).ToList())
+             SplitMathAlphabetRun(run);
+         XElement? first = null;
+         var merged = new StringBuilder();
+@@ -345,13 +351,20 @@ public static partial class OmmlLatexWriter
+ 
+     private static string? Color(XElement run) => (string?)run.Element(W + "rPr")?.Element(W + "color")?.Attribute(W + "val");
+ 
++    private static bool IsOn(XElement toggle) => (string?)toggle.Attribute(W + "val") is null or "1" or "true" or "on";
++
+     private static string NormalText(XElement run, string value)
+     {
++        var properties = run.Element(W + "rPr");
++        var bold = properties?.Element(W + "b") is not null;
++        var italic = properties?.Element(W + "i") is not null;
++        if (bold && italic) throw Unsupported(properties!.Element(W + "i")!);
++        var command = bold ? @"\textbf" : italic ? @"\textit" : @"\text";
+         // Escaping a legacy unboxed ampersand or hash here would add a box on reconversion.
+         if (value is "&" or "#" && run.Parent?.Name == M + "e" && run.Parent.Parent?.Name == M + "eqArr")
+-            return @"\text{" + value + "}";
++            return command + "{" + value + "}";
+ 
+-        return @"\text{" + EscapeText(value) + "}";
++        return command + "{" + EscapeText(value) + "}";
+     }
+ 
+     private static string EscapeText(string value)
+diff --git a/tools/word-checks/Test-EditorReadBack.ps1 b/tools/word-checks/Test-EditorReadBack.ps1
+index 0a8141c..eb9038d 100644
+--- a/tools/word-checks/Test-EditorReadBack.ps1
++++ b/tools/word-checks/Test-EditorReadBack.ps1
+@@ -91,6 +91,30 @@ function Test-ReadBack($doc, [string]$source, [string]$expected = $source, [swit
+     Test-Equal ([Xml.Linq.XNode]::DeepEquals($before.Math, $after.Math)) $true 'unchanged m:oMath'
+ }
+ 
++function Test-FormattedReadBack($doc, [string]$source, [string]$action, $expected, $refusal) {
++    $doc.Content.Text = "see  here`rend"
++    $doc.Range(4, 4).Select()
++    $insertion = Invoke-EditorInsertion ('$' + $source + '$') $false (New-Conditions $false)
++    if ($insertion.Result -ne $true -or $insertion.Messages) {
++        throw "Setup: inserting [$source] returned $($insertion.Result), messages [$($insertion.Messages -join ' | ')]"
++    }
++    $math = $doc.OMaths.Item(1).Range
++    $start = $math.Text.IndexOf('ab')
++    $characters = $doc.Range($math.Start + $start, $math.Start + $start + 2)
++    switch ($action) {
++        '+bold' { $characters.Font.Bold = -1 }
++        '+italic' { $characters.Font.Italic = -1 }
++        '+bolditalic' { $characters.Font.Bold = -1; $characters.Font.Italic = -1 }
++    }
++    $equation = $doc.OMaths.Item(1)
++    $equation.Range.Select()
++    $arguments = [object[]]@($equation, (New-Conditions $false), $null, $false)
++    $null = $addin.GetType('CorrectEqn.Editor.LastEditorInsertion').GetMethod('Forget', $flags).Invoke($null, @())
++    $actual = $script:ReadEquation.Invoke($null, $arguments)
++    Test-Equal $actual $refusal 'ReadEquation refusal'
++    Test-Equal $arguments[2] $expected 'initial text'
++}
++
+ $cases = [ordered]@{
+     R1 = { Test-ReadBack $doc 'a-b' }
+     R2 = { Test-ReadBack $doc 'x^{-1}' }
+@@ -143,6 +167,24 @@ $cases = [ordered]@{
+     R49 = { Test-ReadBack $doc '\mathbb{1}.\tag{1}' -Display }
+     R50 = { Test-ReadBack $doc '\mathbb{1}.x' }
+     R51 = { Test-ReadBack $doc '\mathbb{.5}' '.\mathbb{5}' }
++    R52 = { Test-ReadBack $doc 'X_n \underset{n\to\infty}{\xrightarrow{d}} X' 'X_{n}\underset{n\to\infty}{\xrightarrow{d}}X' }
++    R53 = { Test-ReadBack $doc '\boldsymbol{x := -1}' '\boldsymbol{x\;}\boldsymbol{:=-}\boldsymbol{1}' }
++    R54 = { Test-ReadBack $doc '\mathbf{x \xrightarrow{T} -x}' '\mathbf{x\;}\mathbf{\xrightarrow{\mathbf{T}}-}\mathbf{x}' }
++    R55 = { Test-ReadBack $doc 'A \xrightarrow{f}^{x} = B' 'A\xrightarrow{f}^{x}=B' }
++    R56 = { Test-ReadBack $doc 'A \xrightarrow{f}_{*} \cong B' 'A\xrightarrow{f}_{*}\cong B' }
++    R57 = { Test-ReadBack $doc 'A \xrightarrow[b]{a}^{x} = B' 'A\xrightarrow[b]{a}^{x}=B' -Display }
++    R58 = { Test-ReadBack $doc '\mathbf{\det \mathcal{A}}' '\mathbf{\det\mathcal{A}}' }
++    R59 = { Test-ReadBack $doc '\mathcal{\sin}' }
++    R60 = { Test-ReadBack $doc '\mathbb{\limsup x}' '\mathbb{\limsup\mathbb{x}}' }
++    R61 = { Test-ReadBack $doc '\boldsymbol{\mathit{\sin x}}' '\boldsymbol{\mathit{\sin\boldsymbol{x}}}' }
++    R62 = { Test-ReadBack $doc '\boldsymbol{\sin x}' '\boldsymbol{\sin\boldsymbol{x}}' }
++    R63 = { Test-ReadBack $doc '\textbf{ab}' }
++    R64 = { Test-ReadBack $doc '\textit{ab}' }
++    R65 = { Test-ReadBack $doc '\text{a}\textbf{b}' }
++    R66 = { Test-ReadBack $doc '\color{red}\textbf{ab}' '\color[HTML]{FF0000}\textbf{ab}' }
++    R67 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+bold' 'x\textbf{ab}y' $null }
++    R68 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+italic' 'x\textit{ab}y' $null }
++    R69 = { Test-FormattedReadBack $doc 'x\text{ab}y' '+bolditalic' $null 'This equation cannot be written as LaTeX (w:i).' }
+ }
+ 
+ # powershell -File passes "-Case R1,R2" as one string.

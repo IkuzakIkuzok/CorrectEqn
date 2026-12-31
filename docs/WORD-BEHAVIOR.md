@@ -1127,3 +1127,26 @@ type, `result-prototype-2.txt` and `result-prototype-3.txt` on a second one that
 | A display equation inserted into a rich text control that holds only its paragraph's text (X1, X3, X7, X10, X13; intermediate prototypes) | `InsertXML` of the display paragraph into the contents gives an inline equation (`m:oMath` without `m:oMathPara`). So does a package that wraps the paragraph in the control's `w:sdt`, and Word's own XML of such a control reinserted. Setting `OMath.Type` to display adds a line break before and inside the equation | Word's insertion cannot make this structure | 2026-12-31, 20261231-content-controls |
 | `ContentControls.Add(0, …)` around a display equation's paragraph or its `OMath.Range` (X4, X5, X16); the same with the control re-added after the conversion (X14, X15; intermediate prototype) | A display equation in the control (`w:sdt` around the paragraph with `m:oMathPara`). After saving and reopening, Word reads it as an inline equation inside the control (the saved file still has `m:oMathPara`), numbered or not. A re-added control has a new `ID`; one Undo restores the original control with its `ID` | A display equation does not survive in a control around its paragraph alone | 2026-12-31, 20261231-content-controls |
 | A display equation in a rich text control over several paragraphs (X17) | Converted inside the control; still display after saving and reopening; the Labels window lists its row | — | 2026-12-31, 20261231-content-controls |
+
+## Bold and italic text, and fonts on function names, read back
+
+Checked on 2026-12-31 for issues #44 and #62 (task `20261231-writer-roundtrip-gaps`), in hidden Word 16.0.20729 with
+no add-in: the converter's output of main at 1240a03 was inserted with `InsertXML`, one paragraph per case, saved as
+.docx, closed and reopened, and each equation's `OMath.Range.WordOpenXML` was written back by main's writer and by the
+prototype `.agents/tasks/20261231-writer-roundtrip-gaps/probes/prototype.diff.txt` (`probes/word-roundtrip.ps1`,
+`core-writeback-saved.ps1`; `word-cases-fixed.txt` and 250 generated inputs in `word-cases-generated.txt`, results
+`result-word-*-main.txt` and `result-word-*-proto.txt`). The runs' properties right after insertion and after the Bold
+and Italic buttons' object-model calls (`Font.Bold`, `Font.Italic` on the characters `ab`) are in
+`probes/word-text-format.ps1`, `result-word-text-format.txt`. The prototype was also checked through the add-in's own
+reading and unedited replacement (`LatexEditorCommand.ReadEquation`, `InsertFromEditor`) on a test automation build:
+`Test-EditorReadBack.ps1` R52–R69 as in the prototype diff, with every Word check of DEVELOPMENT.md (`probes/suite-prototype.log`).
+
+| Construct or operation | What Word does | Consequence | Checked |
+|---|---|---|---|
+| A text run (`m:nor`) with `w:b` or `w:i` (`\textbf{ab}`, `\textit{ab}`, `\color{red}\textbf{ab}`) | Kept as the converter wrote it (`w:b`; `w:i`; `w:b` and `w:color`), also after saving and reopening | The writer can read the text's bold and italic | 2026-12-31, 20261231-writer-roundtrip-gaps |
+| `Font.Bold = True` / `Font.Italic = True` on the characters of a text run (`x\text{ab}y`), `Font.Bold = False` on those of `x\textbf{ab}y` | Adds `w:b` / `w:i` (no `w:val`) to the text run; removes `w:b`. The math runs `x` and `y` keep only `w:rFonts` | Bold and italic set in Word read back like `\textbf` / `\textit` | 2026-12-31, 20261231-writer-roundtrip-gaps |
+| `Font.Bold = True` on the characters of `x\textit{ab}y` (`result-word-text-format.txt`); `Font.Bold` and `Font.Italic` on those of `x\text{ab}y` (seen through the writers' refusal `w:i`, `result-word-fixed-proto.txt`, and `Test-EditorReadBack.ps1` R69) | The text run has both `w:b` and `w:i` | No LaTeX the converter accepts gives such text | 2026-12-31, 20261231-writer-roundtrip-gaps |
+| A function name with `m:scr`, as one run (`\mathcal{\sin}`, `\mathcal{\sin x}`, `\mathbb{\limsup x}`, `\mathtt{\liminf}` with U+2009 in the name, `\mathcal{\operatorname{a-b} x}`) | The name stays one run with its `m:scr`, after saving and reopening | — | 2026-12-31, 20261231-writer-roundtrip-gaps |
+| A function name or operand with `m:sty` `i` (`\mathit{\sin x}`, `\mathbf{\sin\mathit{x}}`) | `m:sty` `i` is dropped from the name and the operand (as from any math run): `\mathit{\sin x}` comes back with no run properties at all | The name's font is lost in Word; main's writer and the prototype refuse both | 2026-12-31, 20261231-writer-roundtrip-gaps |
+| A Greek letter in a monospace function's operand (`\mathtt{\liminf\alpha}`) | The converter's `m:scr` on `α` is dropped | Main's writer and the prototype refuse it after Word | 2026-12-31, 20261231-writer-roundtrip-gaps |
+| The issue #62 equations and the others of `word-cases-fixed.txt`; 250 generated equations | Main's writer refuses 17 of the 30 cases and 151 of the 250; the prototype refuses 4 (the `m:sty` `i` cases above and the text runs with both `w:b` and `w:i`, which main writes as `\text{…}`) and 52, every one also refused by main | — | 2026-12-31, 20261231-writer-roundtrip-gaps |

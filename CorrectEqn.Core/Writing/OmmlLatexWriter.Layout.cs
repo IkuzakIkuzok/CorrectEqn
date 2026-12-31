@@ -14,8 +14,26 @@ public static partial class OmmlLatexWriter
     private static bool IsArrow(XElement node) => node.Name == M + "groupChr"
         && Property(node, "pos") == Property(node, "vertJc") && Property(node, "chr") is "→" or "←";
 
-    private static bool IsRelationPart(XElement node) => node.Name == M + "box" && Size(node) is null
-        || IsArrow(node) || node.Name == M + "limLow" && node.Element(M + "e")?.Elements().Any(IsArrow) == true;
+    private static XElement? SingleBaseChild(XElement node) =>
+        node.Element(M + "e")?.Elements().ToList() is { Count: 1 } children ? children[0] : null;
+
+    // Only the two-row label of \xrightarrow[below]{above} distinguishes it from an ordinary \underset.
+    private static bool IsArrowPart(XElement node) => IsArrow(node)
+        || node.Name == M + "limLow" && SingleBaseChild(node) is { } arrow && IsArrow(arrow)
+            && arrow.Element(M + "e")?.Element(M + "eqArr") is not null;
+
+    private static bool IsScript(XElement node) => node.Name.LocalName is "sSub" or "sSup" or "sSubSup";
+
+    private static bool IsRelationPart(XElement node)
+    {
+        if (node.Name == M + "box") return Size(node) is null;
+        if (!IsScript(node)) return IsArrowPart(node);
+
+        // A font or color around the relation would also reach the arrow's scripts.
+        return SingleBaseChild(node) is { } basis && IsArrowPart(basis)
+            && basis.Descendants(M + "r").FirstOrDefault() is { } run
+            && run.Element(M + "rPr") is null && run.Element(W + "rPr") is null;
+    }
 
     // Factorials, triangles and literal row separators have their own boxes, independent of relation correction.
     private static bool Independent(XElement node) =>
@@ -88,13 +106,14 @@ public static partial class OmmlLatexWriter
             }
             else
             {
-                var arrow = node.Name == M + "limLow" ? Child(Child(node, "e"), "groupChr") : node;
+                var part = IsScript(node) ? Child(node, "e").Elements().Single() : node;
+                var arrow = part.Name == M + "limLow" ? Child(Child(part, "e"), "groupChr") : part;
                 var content = Child(arrow, "e");
                 var command = Property(arrow, "chr") == "→" ? @"\xrightarrow" : @"\xleftarrow";
-                if (arrow != node)
+                if (arrow != part)
                 {
                     var upper = Child(Child(content, "eqArr"), "e");
-                    group.Append(command + Optional(Sequence(Child(node, "lim"), style.Script), style) + Braces(Sequence(upper, style.Script)));
+                    group.Append(command + Optional(Sequence(Child(part, "lim"), style.Script), style) + Braces(Sequence(upper, style.Script)));
                 }
                 else
                 {
@@ -110,11 +129,12 @@ public static partial class OmmlLatexWriter
                     var label = Sequence(padded, style.Script);
                     group.Append(command + (Property(arrow, "pos") == "top" ? Optional(label, style) + "{}" : Braces(label)));
                 }
+                if (part != node) group.Append(Scripts(node, style));
             }
             if (index + 2 < nodes.Length && nodes[index + 1].Name == M + "r" && nodes[index + 1].Value.All(char.IsWhiteSpace)
                 && SameRelation(node, nodes[index + 2]))
             {
-                var space = RunText(nodes[++index], style);
+                var space = RunText(nodes[++index], style, includeFont: false);
                 var next = nodes[index + 1];
                 if (style.Level == 0 && binary && space.EndsWith(@"\;", StringComparison.Ordinal))
                     space = space.Substring(0, space.Length - 2);

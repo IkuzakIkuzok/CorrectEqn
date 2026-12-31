@@ -404,6 +404,8 @@ save, reopen and read back as above; `\tag{1}` and an automatic `(1)` look the s
 
 **Later note (2026-12-29)**: In the item "Other text-mode commands in numbers (…); `%` as a comment there; issue #45", the part issue #45 names was resolved: macro expansion reads a `%` in the text of `\tag{…}` as a character, as the converter does, in task 20261228-macro-text-comment (issue #45). A `%` in a number stays a character; it is still not read as a comment.
 
+**Later note (2026-12-31)**: The item "Formatted text between `$` signs (`\textbf{A}`): …" was resolved: `\tag{$\textbf{b}$}` reads back with its `\textbf`, in task 20261231-writer-roundtrip-gaps (issue #44).
+
 ## 6. Implementation freedom
 
 - How the number nodes, the boxing mark and the label-check position are kept (reusing `LiteralAmpersand` or another

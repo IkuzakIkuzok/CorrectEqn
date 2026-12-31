@@ -1,0 +1,78 @@
+$X_n \underset{n\to\infty}{\xrightarrow{d}} X$
+$\overset{h}{\xrightarrow{f}}$
+$\boldsymbol{x := -1}$
+$\mathbf{x \xrightarrow{T} -x}$
+$A \xrightarrow{f}^{x} = B$
+$A \xrightarrow{f}_{*} \cong B$
+$\mathbf{\det \mathcal{A}}$
+$\mathcal{\sin}$
+$\sin x$
+$\mathbf{\sin} x$
+$\mathbf{\sin x}$
+$\boldsymbol{\sin x}$
+$\boldsymbol{\sin} x$
+$\mathbf{\sin}\mathcal{A}$
+$\mathbf{\det \mathrm{A}}$
+$\mathbf{\det A}$
+$\mathbf{\det} A$
+$\mathbf{\det}\, A$
+$\mathcal{\sin x}$
+$\mathcal{\sin} x$
+$\mathrm{\sin}$
+$\mathit{\sin}$
+$\mathit{\sin x}$
+$\mathsf{\sin x}$
+$\mathtt{\sin}$
+$\mathbb{\sin}$
+$\mathfrak{\sin}$
+$\boldsymbol{\mathcal{\sin}}$
+$\mathbf{\lim_{n} a}$
+$\mathcal{\lim_{n} a}$
+$\mathbf{\operatorname{foo} x}$
+$\mathcal{\operatorname{foo} x}$
+$\mathsf{\operatorname*{foo}_x y}$
+$\mathbf{\sin^2 x}$
+$\mathcal{\sin^2 x}$
+$\color{red}\mathcal{\sin x}$
+$\mathcal{\color{red}\sin x}$
+$\mathbf{\sin \mathbf{x}}$
+$\boldsymbol{\sin \mathbf{x}}$
+$\mathbf{\sin \boldsymbol{x}}$
+$\mathbf{\sin} \boldsymbol{x}$
+$\mathbf{\sin \mathit{x}}$
+$\mathbf{\sin\mathnormal{x}}$
+$\mathcal{\sin \mathnormal{x}}$
+$\boldsymbol{\sin\mathcal{A}}$
+$\mathbf{\sin\mathcal{A}}$
+$\mathcal{\sin}x$
+$\mathrm{\sin x}$
+$\boldsymbol{\sin \mathit{x}}$
+$\xrightarrow[b]{a}$
+$A \xrightarrow[b]{a}^{x} = B$
+$A \xrightarrow[b]{a} = B$
+$\underset{c}{\xrightarrow[b]{a}}$
+$A \underset{n}{\xrightarrow{d}} = B$
+$A \xrightarrow{f}^{x} B$
+$A \xrightarrow{f}_{y}^{x} = B$
+$A =^{x} \xrightarrow{f} B$
+$A \xrightarrow{f}^{x} - B$
+$A \xleftarrow{f}_{*} \cong B$
+$\textbf{ab}$
+$\textit{ab}$
+$\color{red}\textbf{a}$
+$\text{a}\textbf{b}$
+$\mathsf{\sin}$
+$\mathsf{x}$
+$\mathcal{\liminf}$
+$\mathcal{\liminf_n a}$
+$\mathbb{\limsup x}$
+$\mathcal{\operatorname{a-b}}$
+$\mathcal{\operatorname{a-b} x}$
+$\mathfrak{\projlim}$
+$\mathtt{\operatorname{f(x)}}$
+$\mathcal{\operatorname{a b}}$
+$\boldsymbol{\mathit{\operatorname*{bar}}}\,$
+$\boldsymbol{\mathit{\sin x}}$
+$\mathit{\sin \mathrm{\liminf }}$
+$\mathit{\sin \mathbb{=^{x}}}$
+$\mathnormal{\operatorname{foo}\mathfrak{\,:}}$

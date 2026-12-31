@@ -22,7 +22,11 @@ public sealed class OmmlLatexWriterTests
     {
         var math = new XElement(source);
         math.DescendantsAndSelf().Attributes(XNamespace.Xml + "space").Remove();
-        math.Descendants(W + "rPr").Elements().Where(element => element.Name != W + "color").Remove();
+        foreach (var properties in math.Descendants(W + "rPr"))
+        {
+            var text = properties.Parent?.Element(M + "rPr")?.Element(M + "nor") is not null;
+            properties.Elements().Where(e => e.Name != W + "color" && !(text && (e.Name == W + "b" || e.Name == W + "i"))).Remove();
+        }
         math.Descendants(M + "ctrlPr").Remove();
         math.Descendants(W + "bookmarkStart").Attributes(W + "id").Remove();
         math.Descendants(W + "bookmarkEnd").Attributes(W + "id").Remove();
@@ -76,7 +80,7 @@ public sealed class OmmlLatexWriterTests
         return math;
     }
 
-    private static void RoundTrip(string source, MathMode mode, string? expected = null)
+    private static void RoundTrip(string source, MathMode mode, string? expected = null, string? contains = null)
     {
         var equation = Convert(source, mode);
         var normalized = Normalize(equation);
@@ -90,6 +94,7 @@ public sealed class OmmlLatexWriterTests
             Assert.NotEmpty(lines[lines.Length - 1]);
             Assert.All(lines, line => Assert.DoesNotMatch(@"[\r\n]| \z", line));
             if (expected is not null) Assert.Equal(expected, latex);
+            if (contains is not null) Assert.Contains(contains, latex);
             var result = Normalize(Convert(latex, mode));
             Assert.True(XNode.DeepEquals(normalized, result), $"{mode} {source} → {latex}\n{normalized}\n{result}");
         }
@@ -173,6 +178,99 @@ public sealed class OmmlLatexWriterTests
     [InlineData(@"\begin{matrix}a\\b\ \end{matrix}",
         "\\begin{matrix}\n  a\\\\\n  b\\ {}\n\\end{matrix}")]
     public void CanonicalSpelling(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData(@"\boldsymbol{x := -1}", @"\boldsymbol{x\;}\boldsymbol{:=-}\boldsymbol{1}")]
+    [InlineData(@"\mathbf{x \xrightarrow{T} -x}", @"\mathbf{x\;}\mathbf{\xrightarrow{\mathbf{T}}-}\mathbf{x}")]
+    public void RelationWithFont(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData(@"X_n \underset{n\to\infty}{\xrightarrow{d}} X", @"X_{n}\underset{n\to\infty}{\xrightarrow{d}}X")]
+    [InlineData(@"A \xrightarrow{f}^{x} = B", @"A\xrightarrow{f}^{x}=B")]
+    [InlineData(@"A \xrightarrow{f}_{*} \cong B", @"A\xrightarrow{f}_{*}\cong B")]
+    [InlineData(@"A \underset{n}{\xrightarrow{d}} = B", @"A\underset{n}{\xrightarrow{d}}=B")]
+    [InlineData(@"A \xrightarrow{f}_{y}^{x} = B", @"A\xrightarrow{f}_{y}^{x}=B")]
+    [InlineData(@"A \xrightarrow{f}^{x} - B", @"A\xrightarrow{f}^{x}-B")]
+    [InlineData(@"A \xleftarrow{f}_{*} \cong B", @"A\xleftarrow{f}_{*}\cong B")]
+    [InlineData(@"A \xrightarrow[b]{a}^{x} = B", @"A\xrightarrow[b]{a}^{x}=B")]
+    [InlineData(@"A \xrightarrow{f}^{x} B", @"A\xrightarrow{f}^{x}B")]
+    [InlineData(@"\overset{h}{\xrightarrow{f}}", @"\overset{h}{\xrightarrow{f}}")]
+    [InlineData(@"\underset{c}{\xrightarrow[b]{a}}", @"\underset{c}{\xrightarrow[b]{a}}")]
+    [InlineData(@"A \xrightarrow[b]{a} = B", @"A\xrightarrow[b]{a}=B")]
+    [InlineData(@"A =^{x} \xrightarrow{f} B", @"A=^{x}\xrightarrow{f}B")]
+    [InlineData(@"\textcolor{blue}{\xrightarrow{(}}^{\cong}", @"{\color[HTML]{0000FF}\xrightarrow{\color[HTML]{0000FF}(}}^{\cong}")]
+    [InlineData(@"A \mathbf{\xrightarrow{f}}^{x} = B", @"A\mathbf{\xrightarrow{\mathbf{f}}}^{x}=B")]
+    public void ArrowSpelling(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData(@"\mathcal{\sin}", @"\mathcal{\sin}")]
+    [InlineData(@"\mathcal{\sin x}", @"\mathcal{\sin\mathcal{x}}")]
+    [InlineData(@"\mathcal{\sin} x", @"\mathcal{\sin}x")]
+    [InlineData(@"\mathit{\sin}", @"\mathit{\sin}")]
+    [InlineData(@"\mathit{\sin x}", @"\mathit{\sin\mathit{x}}")]
+    [InlineData(@"\mathsf{\sin x}", @"\mathsf{\sin\mathsf{x}}")]
+    [InlineData(@"\mathtt{\sin}", @"\mathtt{\sin}")]
+    [InlineData(@"\mathbb{\sin}", @"\mathbb{\sin}")]
+    [InlineData(@"\mathfrak{\sin}", @"\mathfrak{\sin}")]
+    [InlineData(@"\boldsymbol{\mathcal{\sin}}", @"\boldsymbol{\mathcal{\sin}}")]
+    [InlineData(@"\mathcal{\lim_{n} a}", @"\mathcal{\lim_{\mathcal{n}}\mathcal{a}}")]
+    [InlineData(@"\mathcal{\operatorname{foo} x}", @"\mathcal{\operatorname{foo}\mathcal{x}}")]
+    [InlineData(@"\mathsf{\operatorname*{foo}_x y}", @"\mathsf{\operatorname{foo}_{\mathsf{x}}\mathsf{y}}")]
+    [InlineData(@"\mathcal{\sin^2 x}", @"\mathcal{\sin^{\mathcal{2}}\mathcal{x}}")]
+    [InlineData(@"\color{red}\mathcal{\sin x}", @"\color[HTML]{FF0000}\mathcal{\sin\color[HTML]{FF0000}\mathcal{x}}")]
+    [InlineData(@"\mathcal{\color{red}\sin x}", @"\color[HTML]{FF0000}\mathcal{\sin\color[HTML]{FF0000}\mathcal{x}}")]
+    public void FunctionNameFont(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData(@"\mathbf{\det \mathcal{A}}", @"\mathbf{\det\mathcal{A}}")]
+    [InlineData(@"\mathbf{\det \mathrm{A}}", @"\mathbf{\det\mathrm{A}}")]
+    [InlineData(@"\mathbf{\sin \mathit{x}}", @"\mathbf{\sin\mathit{x}}")]
+    [InlineData(@"\mathbf{\sin\mathnormal{x}}", @"\mathbf{\sin\mathit{x}}")]
+    [InlineData(@"\mathcal{\sin \mathnormal{x}}", @"\mathcal{\sin\mathit{x}}")]
+    [InlineData(@"\mathbf{\sin\mathcal{A}}", @"\mathbf{\sin\mathcal{A}}")]
+    [InlineData(@"\boldsymbol{\mathit{\sin x}}", @"\boldsymbol{\mathit{\sin\boldsymbol{x}}}")]
+    [InlineData(@"\boldsymbol{\mathit{\operatorname*{bar}}}\,", @"\boldsymbol{\mathit{\operatorname{bar}}}\,")]
+    [InlineData(@"\mathbf{\sin} x", @"\boldsymbol{\sin}x")]
+    [InlineData(@"\mathbf{\sin x}", @"\boldsymbol{\sin\mathbf{x}}")]
+    [InlineData(@"\boldsymbol{\sin x}", @"\boldsymbol{\sin\boldsymbol{x}}")]
+    [InlineData(@"\mathbf{\det A}", @"\boldsymbol{\det\mathbf{A}}")]
+    [InlineData(@"\boldsymbol{\sin\mathcal{A}}", @"\boldsymbol{\sin\boldsymbol{\mathcal{A}}}")]
+    [InlineData(@"\mathbf{\lim_{n} a}", @"\boldsymbol{\lim_{\mathbf{n}}\mathbf{a}}")]
+    [InlineData(@"\boldsymbol{\sin \mathit{x}}", @"\boldsymbol{\sin\boldsymbol{x}}")]
+    public void BoldFunctionName(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData(@"\mathcal{\liminf}", @"\mathcal{\liminf}")]
+    [InlineData(@"\mathcal{\liminf_n a}", @"\mathcal{\liminf_{\mathcal{n}}\mathcal{a}}")]
+    [InlineData(@"\mathbb{\limsup x}", @"\mathbb{\limsup\mathbb{x}}")]
+    [InlineData(@"\mathcal{\operatorname{a-b}}", @"\mathcal{\operatorname{a-b}}")]
+    [InlineData(@"\mathcal{\operatorname{a-b} x}", @"\mathcal{\operatorname{a-b}\mathcal{x}}")]
+    [InlineData(@"\mathfrak{\projlim}", @"\mathfrak{\projlim}")]
+    [InlineData(@"\mathtt{\operatorname{f(x)}}", @"\mathtt{\operatorname{f(x)}}")]
+    [InlineData(@"\mathcal{\operatorname{a b}}", @"\mathcal{\operatorname{ab}}")]
+    [InlineData(@"\mathcal{\lim_{n+1} a}", @"\mathcal{\lim_{\mathcal{n}+\mathcal{1}}\mathcal{a}}")]
+    public void MathAlphabetFunctionName(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    [Theory]
+    [InlineData(@"\textbf{ab}", @"\textbf{ab}")]
+    [InlineData(@"\textit{ab}", @"\textit{ab}")]
+    [InlineData(@"\color{red}\textbf{a}", @"\color[HTML]{FF0000}\textbf{a}")]
+    [InlineData(@"\text{a}\textbf{b}", @"\text{a}\textbf{b}")]
+    [InlineData(@"\textbf{a}\textbf{b}", @"\textbf{ab}")]
+    [InlineData(@"\textit{a\&b}", @"\textit{a\&b}")]
+    [InlineData(@"\mathbf{\text{ab}\textit{cd}}", @"\text{ab}\textit{cd}")]
+    public void FormattedText(string source, string expected) => RoundTrip(source, MathMode.Inline, expected);
+
+    [Fact]
+    public void ScriptedArrowAtCellStart() =>
+        RoundTrip(@"\begin{array}{lc}a&\xrightarrow{x}^{y} b\end{array}", MathMode.Display);
+
+    [Fact]
+    public void BoldTextInTag() => RoundTrip(@"x\tag{$\textbf{b}$}", MathMode.Display, @"x\tag{$\textbf{b}$}");
+
+    [Fact]
+    public void BoldHashInAlignmentRow() =>
+        RoundTrip(@"\begin{aligned}\textbf{\#}&=c\\d&=e\end{aligned}", MathMode.Display, contains: @"\textbf{\#}");
 
     [Theory]
     [InlineData(MathMode.Inline, @"\renewcommand{\vec}[1]{\mathbf{#1}}", @"\vec{a}+b", "m:acc", @"\vec{a}+b")]
@@ -649,6 +747,52 @@ public sealed class OmmlLatexWriterTests
         foreach (var run in math.Descendants(M + "r"))
             run.AddFirst(new XElement(W + "rPr", new XElement(W + "rFonts", new XAttribute(W + "ascii", "Cambria Math"))));
         Assert.Equal(@"\frac{a}{b}", OmmlLatexWriter.Write(math, MathMode.Inline));
+    }
+
+    private static XElement WordTextRun(string text, string? properties = null) =>
+        new(M + "r", new XElement(M + "rPr", new XElement(M + "nor")),
+            properties is null ? null : XElement.Parse($"<w:rPr xmlns:w='{W}'>{properties}</w:rPr>"),
+            new XElement(M + "t", text));
+
+    [Theory]
+    [InlineData("<w:b/>", @"\textbf{ab}")]
+    [InlineData("<w:b w:val='1'/>", @"\textbf{ab}")]
+    [InlineData("<w:b w:val='true'/>", @"\textbf{ab}")]
+    [InlineData("<w:b w:val='0'/>", @"\text{ab}")]
+    [InlineData("<w:b w:val='false'/>", @"\text{ab}")]
+    [InlineData("<w:i w:val='on'/>", @"\textit{ab}")]
+    [InlineData("<w:i w:val='off'/>", @"\text{ab}")]
+    [InlineData("<w:b/><w:i w:val='0'/>", @"\textbf{ab}")]
+    [InlineData("<w:rFonts w:ascii='Cambria Math' w:hAnsi='Cambria Math'/><w:b/><w:bCs/>", @"\textbf{ab}")]
+    [InlineData("<w:b/><w:color w:val='FF0000'/>", @"\color[HTML]{FF0000}\textbf{ab}")]
+    public void WordTextFormatting(string properties, string expected)
+    {
+        var math = new XElement(M + "oMath", WordTextRun("ab", properties));
+        Assert.Equal(expected, OmmlLatexWriter.Write(math, MathMode.Inline));
+    }
+
+    [Fact]
+    public void BoldItalicWordTextIsRefused()
+    {
+        var math = new XElement(M + "oMath", WordTextRun("ab", "<w:b/><w:i/>"));
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Inline));
+        Assert.Equal("w:i", error.Construct);
+    }
+
+    [Theory]
+    [InlineData("b")]
+    [InlineData("i")]
+    public void WordTextFormattingIsIgnoredOnMathRuns(string property)
+    {
+        var run = new XElement(M + "r", new XElement(W + "rPr", new XElement(W + property)), new XElement(M + "t", "x"));
+        Assert.Equal("x", OmmlLatexWriter.Write(new XElement(M + "oMath", run), MathMode.Inline));
+    }
+
+    [Fact]
+    public void AdjacentPlainAndBoldWordTextStaySeparate()
+    {
+        var math = new XElement(M + "oMath", WordTextRun("a"), WordTextRun("b", "<w:b/>"));
+        Assert.Equal(@"\text{a}\textbf{b}", OmmlLatexWriter.Write(math, MathMode.Inline));
     }
 
     [Theory]
