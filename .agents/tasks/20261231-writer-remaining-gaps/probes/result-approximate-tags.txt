@@ -1,0 +1,8 @@
+== main
+OK x\begin{aligned}a&=b\tag{1}\end{aligned}
+OK \begin{aligned}a&=b\tag{1}\end{aligned}x
+OK \begin{align}a&=\begin{aligned}b\tag{1}\end{aligned}\end{align}
+== prototype
+ERR x\begin{aligned}a&=b\tag{1}\end{aligned} MisplacedToken 20 [] MisplacedToken at 20: 
+ERR \begin{aligned}a&=b\tag{1}\end{aligned}x MisplacedToken 19 [] MisplacedToken at 19: 
+ERR \begin{align}a&=\begin{aligned}b\tag{1}\end{aligned}\end{align} MisplacedToken 32 [] MisplacedToken at 32: 

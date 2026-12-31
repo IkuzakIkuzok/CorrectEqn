@@ -1,0 +1,15 @@
+$x$
+$\mathit{x}$
+$1$
+$\mathit{1}$
+$\alpha$
+$\mathit{\alpha}$
+$\Gamma$
+$\mathit{\Gamma}$
+$+$
+$\mathit{+}$
+$\sin x$
+$\mathit{\sin x}$
+$\mathtt{\liminf\alpha}$
+$\mathtt{\liminf\mathit{\alpha}}$
+$\mathtt{\liminf}\alpha$

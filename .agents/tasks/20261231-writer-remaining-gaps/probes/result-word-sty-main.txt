@@ -1,0 +1,16 @@
+[$\mathit{1}$] -> [1]
+[$\mathit{+}$] -> [+]
+[$\mathit{\alpha}$] -> [\alpha]
+[$\mathit{\Gamma}$] -> [\varGamma]
+[$\mathit{A}$] -> [A]
+[$\mathit{x1}$] -> [x1]
+[$\mathit{\sin x}$] -> FAIL m:t
+[$\mathbf{\sin\mathit{x}}$] -> FAIL m:t
+[$\mathit{\operatorname{foo}}$] -> FAIL m:t
+[$\boldsymbol{x}$] -> [\boldsymbol{x}]
+[$\mathit{\mathcal{x}}$] -> [\mathcal{x}]
+[$\mathit{(}$] -> [(]
+[$\mathit{あ}$] -> [あ]
+[$\mathit{\infty}$] -> [\infty]
+[$\mathit{\partial}$] -> [\partial]
+[$\mathit{\lim_{x}}$] -> FAIL m:t

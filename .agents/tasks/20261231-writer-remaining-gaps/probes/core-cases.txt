@@ -1,0 +1,79 @@
+# Class 1: a run with no font inside a function whose name has a font
+$\mathit{\sin \mathrm{\liminf}}$
+$\mathit{\sin \mathbb{=^{x}}}$
+$\mathnormal{\operatorname{foo}\mathfrak{\,:}}$
+$\mathit{\sin \mathrm{\liminf} x}$
+$\mathbf{\sin \mathbb{+} x}$
+$\mathit{\sin x\mathbb{(}y\mathbb{)}}$
+$\mathit{\sin x\mathbb{:=}y}$
+$\mathit{\sin x\mathbb{\xrightarrow{a}}y}$
+$\mathit{\sin \mathfrak{:}}$
+$\mathcal{\lim_{n+1} a}$
+# Class 2: colour or font around a relation
+$\mathbf{A\xrightarrow{f}^{x}=B}$
+$\textcolor{blue}{:}\xleftarrow{x}$
+$\textcolor{blue}{\le \xleftarrow{x}}:\cong$
+${\color{blue}:}\xleftarrow{x}$
+${\color{blue}\le \xleftarrow{x}}:\cong$
+$\textcolor{blue}{\xrightarrow{x}}\mathfrak{:}$
+$a\textcolor{blue}{:}\mathfrak{=}\textcolor{red}{\xrightarrow{x}}\mathfrak{:}b$
+$\textcolor{blue}{:=}\textcolor{red}{\xrightarrow{a}}b$
+$\textcolor{red}{A\xrightarrow{f}^{x}}=B$
+$\mathbf{A\xrightarrow{f}^{\mathcal{x}}=B}$
+$\mathbf{A\xrightarrow{f}^{\text{t}}=B}$
+$A\xrightarrow{f}^{\mathcal{x}}=B$
+$a\textcolor{blue}{\xrightarrow{x}}:=b$
+$1:\textcolor{blue}{=}b$
+$a\,=\color{red}:\!b$
+$=\xleftarrow{x}^{\textcolor{blue}{+}\cong}$
+$\mathsf{\xleftarrow{x}}^{\liminf }=a$
+$\boldsymbol{A\xrightarrow{f}^{\mathcal{x}}=B}$
+# Class 3: aligned / gathered inside a font or colour command
+$\mathbf{\begin{aligned}x&=y\end{aligned}}$
+$\textcolor{red}{\begin{aligned}x&=y\end{aligned}}$
+$$\mathbf{\begin{aligned}x&=y\\z&=w\end{aligned}}$$
+$$\textcolor{red}{\begin{gathered}x\\y\end{gathered}}$$
+$\mathbf{\begin{split}x&=y\end{split}}$
+$\mathbf{\begin{aligned}x&=\mathbb{=}y\end{aligned}}$
+$$\color{red}\begin{aligned}a&=b\end{aligned}$$
+$$\color{red}\begin{align*}a&=b\end{align*}$$
+$$\color{red}\begin{align}a&=b\\c&=d\end{align}$$
+$$x\color{red}\begin{aligned}a&=b\end{aligned}$$
+$\mathbf{\begin{aligned}x&=y\end{aligned}}\textcolor{red}{\begin{aligned}x&=y\end{aligned}}$
+# Class 4: \tag inside aligned / gathered / split
+$$\begin{aligned}a&=b\tag{1}\end{aligned}$$
+$$\begin{aligned}a&=b\\c&=d\tag{2}\end{aligned}$$
+$$\begin{gathered}a\\b\tag*{A}\end{gathered}$$
+$$\begin{split}a&=b\tag{1}\end{split}$$
+$${\begin{aligned}a&=b\tag{1}\end{aligned}}$$
+$$\begin{aligned}a&=b\tag{1}\end{aligned}\label{q}$$
+$$\color{red}\begin{aligned}a&=b\tag{1}\end{aligned}$$
+$$\textcolor{red}{\begin{aligned}a&=b\tag{1}\end{aligned}}$$
+$$\mathbf{\begin{aligned}a&=b\tag{1}\end{aligned}}$$
+$$x\begin{aligned}a&=b\end{aligned}\tag{1}$$
+$$\begin{aligned}a&=b\notag\end{aligned}x$$
+$$x\begin{gathered}a\\b\tag*{A}\end{gathered}$$
+$$x\begin{aligned}a&=b\tag{1}\end{aligned}$$
+$$\begin{aligned}a&=b\tag{1}\end{aligned}x$$
+$$\begin{aligned}a&=\begin{aligned}b\tag{1}\end{aligned}\end{aligned}$$
+$$\begin{align}a&=\begin{aligned}b\tag{1}\end{aligned}\end{align}$$
+$$\begin{equation}\begin{aligned}a&=b\tag{1}\end{aligned}\end{equation}$$
+$$\sqrt{\begin{aligned}a&=b\tag{1}\end{aligned}}$$
+$$\begin{aligned}a&=b\tag{1}\end{aligned}\tag{2}$$
+$$\begin{split}a&=b\end{split}x\begin{gathered}c\tag{1}\end{gathered}$$
+$\begin{aligned}a&=b\tag{1}\end{aligned}$
+# Class 5: smallmatrix
+$\begin{smallmatrix}a\begin{smallmatrix}b\end{smallmatrix}\end{smallmatrix}$
+$\scriptstyle a\begin{smallmatrix}b\end{smallmatrix}$
+$\begin{smallmatrix}a\begin{smallmatrix}b&c\\d\end{smallmatrix}\end{smallmatrix}$
+$\scriptstyle\begin{smallmatrix}b\end{smallmatrix}$
+$\textstyle\begin{smallmatrix}b\end{smallmatrix}$
+$x^{\begin{smallmatrix}a\end{smallmatrix}}$
+$x^{a\begin{smallmatrix}b\end{smallmatrix}}$
+$\tfrac{\begin{smallmatrix}b\end{smallmatrix}}{2}$
+$\begin{smallmatrix}a\begin{smallmatrix}\frac{a}{b}\end{smallmatrix}\end{smallmatrix}$
+$\begin{smallmatrix}\textstyle \,\int\end{smallmatrix}$
+# Still refused (section 5)
+$\mathfrak{\boldsymbol{\le }:=}+:=$
+$\xrightarrow{\begin{smallmatrix}\textstyle a\end{smallmatrix}}$
+$\xrightarrow[x]{\textcolor{blue}{\xrightarrow[x]{x}-}:=}$

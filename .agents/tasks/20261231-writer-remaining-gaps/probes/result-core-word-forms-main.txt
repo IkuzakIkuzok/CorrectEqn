@@ -1,0 +1,9 @@
+G1 \mathit{\sin x} -> FAIL m:t
+G2 \mathbf{\sin\mathit{x}} -> FAIL m:t
+G3 \mathtt{\liminf\alpha} -> FAIL m:t
+G4 \mathit{\sin \mathrm{\liminf}} -> FAIL m:t
+G5 \mathit{\lim_{x}} -> FAIL m:t
+G6 \mathit{\operatorname{foo}} -> FAIL m:t
+G7 \mathit{\sin x\mathbb{:=}y} -> FAIL m:t
+G8 \mathit{1} -> [1]
+G9 \mathbf{\begin{aligned}a&=b\tag{1}\end{aligned}} (display) -> FAIL m:rPr

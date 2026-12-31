@@ -1,0 +1,168 @@
+[$$x\textcolor{blue}{:\xleftarrow{\mathbf{x}}}:\mathbf{\xleftarrow{\cong A(}}$$] -> FAIL m:t
+[$\textcolor{blue}{\textcolor{blue}{:=}}:\xleftarrow{-}\liminf $] -> FAIL m:t
+[$$\mathbb{\liminf \mathrm{\lim_{x}\det })}\sin \sqrt{\alpha }$$] -> FAIL m:sty
+[$$\textcolor{blue}{:}\mathnormal{\liminf \mathrm{\sin }}\quad \underset{\mathit{+}}{_{\underset{x}{x}\mathrm{x}\mathsf{x}}}$$] -> FAIL m:t
+[$$\,\textcolor{blue}{\,)\xrightarrow[_{x}\mathit{x}\mathfrak{x}]{\frac{x}{x}\le }}\to :=$$] -> FAIL m:t
+[$$\mathnormal{\textrm{ab}\operatorname*{bar}\mathrm{\det }}\xrightarrow{\alpha )\frac{\sin }{:=:=\mathbf{x}}}\sqrt{^{:=\;}}\quad $$] -> FAIL m:t
+[$\mathsf{\operatorname*{bar}}x\le \mathsf{1\lim_{-\textrm{ab}\xrightarrow{x}}\mathtt{\mathbb{x}\xrightarrow[x]{x}}}$] -> FAIL m:t
+[$\textrm{ab}\mathtt{\textcolor{blue}{\boldsymbol{x}\overset{x}{x}\operatorname{foo}}}x\xrightarrow[\textcolor{blue}{=\xrightarrow{x}}:\frac{:=1x}{^{x}}]{:\boldsymbol{\quad }}$] -> FAIL m:t
+[$$\det \xrightarrow{\mathcal{\color{red}\sqrt{x}:=}:}\cong :$$] -> FAIL m:t
+[$$\;\mathit{\mathnormal{\textbf{ab}\mathfrak{x}}\mathcal{_{x}\to }\mathbb{A\lim_{x}}}\mathbf{\xrightarrow[\underset{x}{x}\;]{+\mathrm{x}(}\lim_{\operatorname*{bar})\mathbb{x}}\mathfrak{\to \color{red}\mathfrak{x}}}\boldsymbol{\mathbf{\operatorname*{bar}}\sqrt{\mathbf{x}}\le }$$] -> FAIL m:t
+[$-\mathtt{\mbox{ab}A}\mathit{\sin \mathbb{\boldsymbol{x}\quad }=}\mathcal{\mathsf{\operatorname*{bar}\liminf \boldsymbol{x}}}$] -> FAIL m:t
+[$+\textcolor{blue}{\underset{\quad \xrightarrow{x}\underset{x}{x}}{=}:=}\xleftarrow{\sqrt{\boldsymbol{x}\sqrt{x}\xrightarrow{x}}x\mathnormal{\frac{x}{x}\operatorname{foo}}}$] -> FAIL m:t
+[$\mathsf{\sin \mathbb{\,\xrightarrow{x}}}$] -> FAIL m:t
+[$$1\mathit{\operatorname{foo}\mathrm{(1\lim_{x}}\liminf }$$] -> FAIL m:t
+[$$+\frac{\text{ab}\color{red}=}{\frac{\operatorname*{bar}\boldsymbol{x}\underset{x}{x}}{\frac{x}{x}-\,}\textcolor{blue}{\mathrm{x}\xrightarrow{x}}\xrightarrow[\;\operatorname*{bar}\operatorname{foo}]{\to \det }}\mathfrak{\mathnormal{:=\textit{ab}}\mathit{\xleftarrow{x}+\frac{x}{x}}}$$] -> FAIL m:t
+[$$\textit{ab}\mathit{\sin \mathrm{\liminf }\;}$$] -> FAIL m:t
+[$$\overset{\operatorname{foo}}{1\alpha \textcolor{blue}{\operatorname{foo}:=\sqrt{x}}}\frac{\textcolor{blue}{:=}\xrightarrow[\frac{x}{x}\le \mathfrak{x}]{\,}}{\mathbf{\color{red}\color{red}}}\text{ab}1$$] -> FAIL m:t
+[$$\textcolor{blue}{\mathfrak{\mathtt{x}\xleftarrow{x}(}\mathit{-}\xrightarrow[\cong ]{(}}\xrightarrow{\alpha }\sqrt{\cong \alpha }$$] -> FAIL m:t
+[$$\to \textcolor{blue}{\cong \mathbb{\text{ab}:\to }}\xrightarrow[\sin \lim_{A^{x}\xleftarrow{x}}\operatorname{foo}]{\lim_{\lim_{x}}\xleftarrow{\mathbb{x}}}\mbox{ab}$$] -> FAIL m:t
+[$$:\to \text{ab}\mathnormal{\lim_{\xleftarrow{x}}\mathrm{\textrm{ab}\det \mathit{x}}}$$] -> FAIL m:t
+[$$\textcolor{blue}{\liminf :=\xrightarrow{(}}\xrightarrow[\mathcal{\boldsymbol{x}=}=]{)1}\textit{ab}$$] -> FAIL m:t
+[$$\mathsf{\det \mathit{\alpha \sqrt{x}=}\mathtt{:=\cong }}\alpha \mbox{ab}\boldsymbol{\frac{\mathcal{x}}{\xrightarrow{x}}(\overset{\sin =\alpha }{^{x}\mbox{ab}\operatorname{foo}}}$$] -> FAIL m:t
+[$\overset{\mathsf{\mathfrak{x}\operatorname{foo}\mathit{x}}A:=}{\color{red}\operatorname*{bar}}\textcolor{blue}{\xrightarrow[\mathnormal{x}A]{\le \,}}\xleftarrow{\,1\mathrm{\mathbf{x}A}}\textit{ab}$] -> FAIL m:t
+[$$\mathnormal{A\mathbf{-\sqrt{x}}}\mathbf{x}\mathsf{x\liminf \mathbb{\xleftarrow{x}:=}}$$] -> FAIL m:t
+[$\xrightarrow{=\operatorname{foo}\mathnormal{\cong }}\textcolor{blue}{)\alpha \xleftarrow{)\quad }}:\mathbb{\alpha \mathsf{\text{ab}}\mathrm{)\;}}$] -> FAIL m:t
+[$$\textcolor{blue}{\textcolor{blue}{-\boldsymbol{x}}\textit{ab}\xrightarrow{A}}\xrightarrow[\mathsf{\operatorname*{bar}:=}]{1}\operatorname*{bar}$$] -> FAIL m:t
+[$$\mathnormal{\textcolor{blue}{\lim_{x}\operatorname{foo}\mathbf{x}}\lim_{\alpha \lim_{x}}\mathbb{\le }}\underset{^{\underset{x}{x}}\overset{\le }{\mathbb{x}\xrightarrow[x]{x}\overset{x}{x}}}{:\textrm{ab}\sin }$$] -> FAIL w:rPr
+[$$_{\alpha (}\mathit{\boldsymbol{\xleftarrow{x}\textrm{ab}}\det \mathcal{\xrightarrow{x}}}\mathit{\xrightarrow{\boldsymbol{x}}}\xrightarrow{=\to }$$] -> FAIL m:t
+[$$\boldsymbol{\xleftarrow{\textcolor{blue}{x}^{x}\xrightarrow{x}}^{\sqrt{x}\sqrt{x})}+}\,:=_{^{\color{red}}\lim_{\textcolor{blue}{x}\xrightarrow[x]{x}\mbox{ab}}}$$] -> FAIL m:t
+[$\textcolor{blue}{\le \,\xleftarrow{\mathbf{x}}}:\cong $] -> FAIL m:t
+[$\mathbf{\mathcal{\textrm{ab}\textrm{ab}\underset{x}{x}}\xleftarrow{\mathrm{x}}}\frac{\textcolor{blue}{\textbf{ab}\xrightarrow{x}\to }=\mathrm{\mathbb{x}}}{\operatorname*{bar}\textrm{ab}A}\textcolor{blue}{A\liminf :=}\xleftarrow{\operatorname*{bar}\liminf }$] -> FAIL m:t
+[$$\underset{:=}{\mathrm{\mathcal{x}}=}\mathit{\operatorname{foo}\mathcal{1\cong \alpha }\mathbf{\quad \mbox{ab}}}$$] -> FAIL m:t
+[$\mathcal{\lim_{\quad \le }\mathrm{\liminf \underset{x}{x}\mathsf{x}}}A$] -> FAIL m:sty
+[$=:=\mathsf{\overset{\mathbf{x}\mathfrak{x}A}{_{x}\color{red}\to }^{\quad }\overset{\xrightarrow[x]{x}^{x}-}{\,}}$] -> FAIL m:box
+[$$_{:=}\textcolor{blue}{:\xrightarrow[\sin -]{+\mathbb{x}\operatorname{foo}}\xrightarrow[\sqrt{x}]{=}}:=\textrm{ab}$$] -> FAIL m:t
+[$\quad \textcolor{blue}{:}\xrightarrow[\mathbf{x1}]{:=\le =}$] -> FAIL m:t
+[$$\alpha =\overset{\textit{ab}\;}{\operatorname*{bar}-\boldsymbol{\text{ab}\textbf{ab}\to }}\mathnormal{\det \mathfrak{-}\text{ab}}$$] -> FAIL m:t
+[$$\mathit{\sin \mathbb{=^{x}}}$$] -> FAIL m:t
+[$\textcolor{blue}{\xrightarrow[:\mbox{ab}]{x}}\mathfrak{:}$] -> FAIL m:t
+[$$:\underset{A\,}{x^{\operatorname{foo}}}\mathsf{\liminf \mathbb{:\mathnormal{x}}\mathfrak{\le \alpha \mathsf{x}}}\xrightarrow[\overset{)\mathrm{x}}{\det )\alpha }:=\textcolor{blue}{+\mathbf{x}}]{\boldsymbol{\operatorname{foo}\textit{ab}\color{red}}1\operatorname*{bar}}$$] -> FAIL m:t
+[$\det \mbox{ab}\mathrm{\mathbb{\boldsymbol{x}}}\mathbf{\liminf \mathbb{-\textcolor{blue}{x}}\to }$] -> FAIL m:t
+[$$\overset{x\boldsymbol{\textcolor{blue}{x}}}{\sin \color{red})}\textcolor{blue}{\frac{\;\det (}{\mbox{ab}}}\xrightarrow[\,\mathsf{\xrightarrow[x]{x}\lim_{x}\textcolor{blue}{x}}\mathfrak{\mathit{x}}]{\textcolor{blue}{:=-}\xrightarrow{\sin \mathfrak{x}}}:$$] -> FAIL m:t
+[$\mathbf{\xrightarrow[\overset{x}{x})]{\textcolor{blue}{x}\le 1}\lim_{\mathrm{x}\operatorname*{bar}(}\mathfrak{\lim_{x}\textit{ab}=}}\mathnormal{\liminf \boldsymbol{\xrightarrow{x}}}_{\mbox{ab}\mathnormal{\xleftarrow{x}\mathtt{x}}=}$] -> FAIL m:t
+[$\mathrm{\xrightarrow{\alpha \frac{x}{x}}}\mathsf{\quad (}\mathit{\lim_{(}\mathfrak{:}}$] -> FAIL m:t
+[$$\mathtt{\to \mathrm{\sin -)}\mathbf{\xrightarrow{x}^{x}-}})$$] -> FAIL m:t
+[$$\textrm{ab}\textcolor{blue}{:}\xleftarrow{=:}$$] -> FAIL m:t
+[$$\operatorname{foo}\mathit{\lim_{\mathsf{x}\textrm{ab}+}\mathcal{\mathfrak{x}\,}\cong }\underset{\mathsf{\xrightarrow[x]{x}\textit{ab}-}-+}{\mathtt{\textbf{ab}\mathbf{x}\text{ab}}\operatorname{foo}}$$] -> FAIL m:t
+[$\mathsf{\operatorname{foo}\mathtt{:\textbf{ab}}}\color{red}\le \mathsf{\underset{\mathrm{x}\xrightarrow{x}_{x}}{\alpha \textbf{ab}\mathnormal{x}}_{x\frac{x}{x}}\le }$] -> FAIL m:t
+[$\textcolor{blue}{:=^{_{x}\overset{x}{x}\mathit{x}}-}\xrightarrow{\mathtt{\lim_{x}(}}\sqrt{\det \lim_{\xleftarrow{x}\textbf{ab}\operatorname{foo}}}\mathbb{\mathit{\to }\det }$] -> FAIL m:t
+[$\xrightarrow{\textcolor{blue}{\begin{aligned}x&x\\x\end{aligned}\lim_{x}}}\prime \overset{\ab(\cancel{x}\vphantom{x})}{[}\boxed{-\operatorname{a-b}}$] -> FAIL m:t
+[$$\iff \xrightarrow[;^{\cdot }_{\mathrlap{x}\underbrace{x}_{x}}]{\cancel{^{x}_{x}}\displaystyle }\textcolor{blue}{\begin{aligned}α&\text{a b}\big(.\\\liminf ,\begin{smallmatrix}x\end{smallmatrix}\end{aligned}}$$] -> FAIL m:t
+[$$\mathrm{\smash{\Bigr)\bmod \smash{x}}\begin{aligned}:\|~&\underset{x}{x}\smash{x}\mathbb{R}\\_x\end{aligned}\vphantom{α\sum_{x}^{x}}}\quad $$] -> FAIL m:t
+[$$\boldsymbol{\underset{\begin{aligned}x&x\\x\end{aligned}\big(}{\bmod \begin{gathered}x\\x\end{gathered}}(}$$] -> FAIL m:t
+[$\boldsymbol{\begin{aligned}\sum ~&\begin{gathered}x\\x\end{gathered}^{x}\\_x\xrightarrow{x}\end{aligned}\tccelsius \operatorname*{arg\,max}}$] -> FAIL m:r
+[$$\begin{smallmatrix}\begin{smallmatrix}\vec{x}\end{smallmatrix}\sin \colon \end{smallmatrix}+\log \underbrace{*\tccelsius \iff }_{f}$$] -> FAIL smallmatrix
+[$$\tcmu \begin{matrix}\colon &\mathrm{\begin{aligned}x&x\\x\end{aligned}}\dfrac{\rvert \sqrt[x]{x}}{_x}\\\#\end{matrix}\tfrac{a~}{\iiint \sum \cancel{,\prescript{x}{x}{x}}}$$] -> FAIL m:t
+[$\mathrm{\overset{\underbracket{x}_{x}\hat{x}}{-\prescript{x}{x}{x}}\smash{\begin{aligned}x&x\\x\end{aligned}[<}^{\sum\limits_{x}}}$] -> FAIL m:t
+[$\mathbf{\boxed{\ab(x)\bigcup_{x}}\vphantom{\begin{aligned}x&x\\x\end{aligned}^x\sfrac{x}{x}}\colon }$] -> FAIL m:t
+[$$\boldsymbol{\xrightarrow[(\mathrm{x}]{_{x}\boldsymbol{x}}\begin{aligned}{x}\cdot &\mathcal{x}\\~α\prescript{x}{x}{x}\end{aligned}}$$] -> FAIL m:t
+[$$\tfrac{\mathbf{\overparen{x}\vdots \begin{aligned}x&x\\x\end{aligned}}}{\ensuremath{\binom{x}{x}\phantom{x}}}.$$] -> FAIL m:t
+[$$\mathrm{\begin{aligned}\underbrace{x}_{x}|&\sqrt{x}\\\max\nolimits_{x}<\end{aligned}}\overset{\text{\&}}{\sum\limits_{+\,}{)}.}\tag*{A\&B}\boldsymbol{\mathbb{R}}$$] -> FAIL m:t
+[$\scriptstyle \begin{smallmatrix}\smash{\bmod }\sqrt[',1]{\boldsymbol{x}}\lim_{\mathbb{R}}\end{smallmatrix}\smash{~}$] -> FAIL \scriptstyle
+[$$\hat{\!\color{red}\sfrac{\cancel{x}\int\limits^{x}\operatorname*{arg\,max}}{!\|\begin{aligned}x&x\\x\end{aligned}}}$$] -> FAIL m:t
+[$\mathrm{\mathbf{\tcmu \sfrac{x}{x}\begin{aligned}x&x\\x\end{aligned}}\ldots .}\&\max\nolimits_{\sum\limits_{2\sum_{x}^{x}\begin{cases}x&x\\x&x\end{cases}}\mathcal{\operatorname*{arg\,max}\underline{x}}}\mid $] -> FAIL m:t
+[$\mathrm{\sfrac{\vec{x}\begin{aligned}x&x\\x\end{aligned}\sum_{x}^{x}}{\xrightarrow[x]{x}\,}\vec{\begin{cases}x&x\\x&x\end{cases}\iiint \dddot{x}}^{:\begin{matrix}x&x\\x\end{matrix}あ}_{\int\limits^{x}\|}}$] -> FAIL m:t
+[$$\textcolor{blue}{;\begin{aligned}:\sqrt[x]{x}.&\overline{x}\\!\left(x\right)\phantom{x}\end{aligned}\mathstrut }\text{a\&b}\operatorname{a-b}$$] -> FAIL m:t
+[$$\mathbf{\overline{\big(x(}\tfrac{\colon \xrightarrow{x}\begin{aligned}x&x\\x\end{aligned}}{=\sum\limits_{x}}}\liminf \mathstrut $$] -> FAIL m:t
+[$$あ\mathbf{\boldsymbol{\begin{aligned}x&x\\x\end{aligned}\tcmu }}$$] -> FAIL m:t
+[$-\sum\limits_{\vdots \bmod }\|\mathrm{\begin{aligned}\{\textstyle <&\int \\~\textstyle \end{aligned}\mathbb{R}}$] -> FAIL m:t
+[$$f\sqrt[\colon ]{2\pmod{^{x}_{x}}}\boldsymbol{α)\begin{aligned}b\vdots 12&!\\\overparen{x}\begin{gathered}x\\x\end{gathered}\end{aligned}}x$$] -> FAIL m:t
+[$\mid \prime \underset{2\boldsymbol{\prime \begin{aligned}x&x\\x\end{aligned}=}}{\text{a\&b}\begin{smallmatrix},\end{smallmatrix}^{\begin{cases}x&x\\x&x\end{cases}\int\limits^{x}}_{=}}$] -> FAIL m:t
+[$\overrightarrow{\color{red}\mathrlap{\begin{aligned}x&x\\x\end{aligned}}}$] -> FAIL m:t
+[$$\sqrt{,\textbf{b}\triangle }\mathbf{\mathbf{2\begin{aligned}x&x\\x\end{aligned}*}a}$$] -> FAIL m:t
+[$$\displaystyle [\boldsymbol{\boldsymbol{\begin{aligned}x&x\\x\end{aligned}}}$$] -> FAIL m:t
+[$$\&\begin{smallmatrix}.\begin{smallmatrix}\text{a\&b}\end{smallmatrix}\end{smallmatrix}\Bigr)$$] -> FAIL smallmatrix
+[$$\cancel{\overbrace{''}^{\mathrlap{x}}}\scriptstyle \text{a\&b}\begin{smallmatrix}2\end{smallmatrix}$$] -> FAIL \scriptstyle
+[$$\label{e}\lim_{\sqrt{\phantom{x}}\to \begin{matrix}\color{red}'\begin{aligned}x&x\\x\end{aligned}&\textbf{b}^{x}\log \\\smash{x}\log \end{matrix}}$$] -> FAIL m:t
+[$\frac{-}{\frac{\frac{x}{x}\frac{x}{x}(}{\mathnormal{x}}\mathfrak{+)}_{--\xleftarrow{x}}}\xleftarrow{\textbf{ab}\sqrt{\alpha \xleftarrow{x}\,}}\mathsf{\liminf \color{red}\mathcal{\le \sqrt{x}\underset{x}{x}}}\xrightarrow[1]{\frac{\mathfrak{x}}{\sin }}$] -> FAIL w:rPr
+[$\mathit{\boldsymbol{\,x\xrightarrow[x]{x}}\lim_{A\underset{x}{x}}\mathfrak{)A\;}}\textrm{ab}\boldsymbol{^{)\mathtt{x}}\mathbb{\quad }}$] -> FAIL m:t
+[$$)\mathbf{\lim_{\color{red}\textcolor{blue}{x}\textrm{ab}}\mathcal{\xleftarrow{x}\mathbb{x}\mathit{x}}\lim_{^{x}}}\,\det $$] -> FAIL m:t
+[$$\textcolor{blue}{\lim_{\lim_{x}\mathtt{x}}:}:\overset{\det \color{red}}{)}:=$$] -> FAIL m:t
+[$$\cong \mathrm{\mathtt{=}\mbox{ab}A}\mathtt{-+}\mathsf{\operatorname{foo}\mathbb{\textbf{ab}\cong }}$$] -> FAIL m:t
+[$^{\mathbf{\alpha }\det }\mathrm{=\xrightarrow{\mathfrak{x}}^{(\mathbb{x}\sqrt{x}}}\mbox{ab}$] -> FAIL m:box
+[$\boldsymbol{\,\frac{\quad }{\alpha }}\alpha A\mathbf{\operatorname{foo}\mathtt{\xrightarrow[x]{x}\to (}}$] -> FAIL m:t
+[$\mathbf{\frac{\text{ab}}{\textbf{ab}\mathbb{x}}\operatorname{foo}\mathcal{\xleftarrow{x}\frac{x}{x}\text{ab}}}\sin \mathit{\lim_{\textrm{ab}}\overset{\le ^{x}}{\frac{x}{x}\;_{x}}}\mbox{ab}$] -> FAIL m:t
+[$$\mathrm{A=}\mathfrak{\liminf \mathrm{\operatorname*{bar}}}\liminf +$$] -> FAIL m:sty
+[$$\mathsf{\det \mathfrak{_{x}1\le }A}\lim_{\mathbb{\operatorname{foo}\,}\mathbb{\boldsymbol{x}}\mathcal{(\,}}\textbf{ab}$$] -> FAIL m:t
+[$$\operatorname{foo}\mathit{\mathtt{_{x}}\lim_{\mathsf{x}\mathsf{x}}\mathfrak{\sqrt{x}:}}\text{ab}$$] -> FAIL m:t
+[$\mathnormal{\mathsf{\frac{x}{x}\textcolor{blue}{x}\mbox{ab}}\textcolor{blue}{A\le :=}\xrightarrow{\textit{ab}}}$] -> FAIL m:t
+[$$\mathit{^{\mbox{ab}}\det \mathtt{1\textbf{ab}:}}-$$] -> FAIL m:t
+[$\xrightarrow[\textit{ab}]{\mathcal{\color{red}}\xrightarrow[\sin ]{\textrm{ab}}}\overset{-^{\mathit{x}+}\mathbf{\mathsf{x}}}{\mathfrak{^{x}}:=}\mathbf{\mathbb{\mathcal{x}}\lim_{\textbf{ab}\xrightarrow[x]{x}}\mathrm{\det )\textbf{ab}}}\sqrt{\operatorname{foo}}$] -> FAIL m:sty
+[$$\det \liminf \mathcal{\operatorname{foo}\mathrm{\operatorname{foo}x}\mathit{\xrightarrow[x]{x}A}}$$] -> FAIL m:sty
+[$$A\mathbf{\liminf \mathtt{\xrightarrow{x}}\xrightarrow[A\to ]{-\xrightarrow[x]{x}}}$$] -> FAIL m:t
+[$$\textcolor{blue}{\mathbf{\alpha }\liminf \xrightarrow{\xrightarrow{x}}}:$$] -> FAIL m:t
+[$$\mathit{\text{ab}\liminf \mathfrak{\xleftarrow{x}}}\to \operatorname{foo}\mathbb{\liminf \sin }$$] -> FAIL m:t
+[$\lim_{\textcolor{blue}{\xleftarrow{x}}\mathtt{:x}\sin }$] -> FAIL m:t
+[$$\mathit{\operatorname*{bar}\mathrm{\sin \operatorname{foo}}}\xrightarrow[\sqrt{\mathfrak{x}\mathnormal{x})}]{\boldsymbol{\cong A}\mathrm{\sqrt{x}}}\lim_{\frac{\liminf \textcolor{blue}{x})}{)^{x}+}}\mathtt{_{A\xleftarrow{x}}}$$] -> FAIL m:t
+[$\mathsf{-\overset{\to \xrightarrow{x}_{x}}{:}}\mathtt{\,^{\xleftarrow{x}}}\sqrt{\operatorname*{bar}\text{ab}(}$] -> FAIL m:box
+[$\mathnormal{\operatorname*{bar}\mathtt{\textcolor{blue}{x}:\color{red}}}\frac{\det \mathit{_{x}\mathrm{x}:}}{\liminf \boldsymbol{\mathbb{x}-\mathcal{x}})}$] -> FAIL m:t
+[$_{:\lim_{\liminf \textcolor{blue}{x}\xrightarrow{x}}\alpha }\sqrt{\det \operatorname{foo}}\sqrt{\frac{=\det (}{\xrightarrow[x]{x}\alpha A}\textcolor{blue}{\xrightarrow{x}}\xrightarrow[\lim_{x}\,\mathsf{x}]{\text{ab}):}}\mathit{\mathtt{\color{red}\mathbf{x}}\;}$] -> FAIL m:t
+[$\xrightarrow{\mathcal{=\operatorname{foo}\sin }\sqrt{\textrm{ab}\operatorname*{bar}}^{\mbox{ab}}}\mathbf{\operatorname*{bar}\boldsymbol{:=}\mathfrak{\xrightarrow{x}\alpha }}-_{\,\det }$] -> FAIL m:t
+[$$\underset{\cong \mathnormal{\le }\to }{\liminf }\mathbf{\textbf{ab}\operatorname*{bar}\mathfrak{):}}\operatorname{foo}$$] -> FAIL m:t
+[$$_{_{\,\,\mathrm{x}}\textcolor{blue}{\lim_{x}\textit{ab}:=}\xleftarrow{\cong \textbf{ab}}}-\cong \operatorname{foo}$$] -> FAIL m:t
+[$\mathit{\quad \le x}\mathnormal{\operatorname*{bar}}\mathit{\operatorname*{bar}\mathfrak{\mathbf{x}_{x}}\mathtt{:=}}\mathcal{\textcolor{blue}{\frac{x}{x}\color{red}}}$] -> FAIL m:t
+[$\mathsf{\lim_{\xleftarrow{x}}\mathfrak{\underset{x}{x}\xrightarrow[x]{x}\overset{x}{x}}\boldsymbol{\det \boldsymbol{x}\overset{x}{x}}}\underset{\overset{\mathit{x}}{x\liminf \cong }\;}{:)\textit{ab}}\operatorname*{bar}$] -> FAIL m:t
+[$\sqrt{\boldsymbol{\xleftarrow{x}\textbf{ab}}\xrightarrow{A-}_{+\text{ab}\mathnormal{x}}}\mathbf{\det \mathbb{\textbf{ab}-\mathit{x}}}\,\text{ab}$] -> FAIL m:t
+[$$\sin \to \mathfrak{\textcolor{blue}{\sqrt{x}\to \xleftarrow{x}}:}\textbf{ab}$$] -> FAIL m:t
+[$$\mathit{\mathsf{\cong \underset{x}{x}\sqrt{x}}\liminf \mathfrak{\xleftarrow{x}\mathtt{x}\sqrt{x}}}^{\frac{\boldsymbol{x}\underset{x}{x}}{-}\,\;}\liminf $$] -> FAIL m:t
+[$\boldsymbol{\underset{\sqrt{x}}{\text{ab}\sin }\mathsf{\mathfrak{x}\to \mathnormal{x}}\xrightarrow[1\mathcal{x}\overset{x}{x}]{\mathnormal{x}}}:=\mathsf{\sqrt{A\sqrt{x}\sin }\det \mathbb{\xleftarrow{x}\xrightarrow{x}\mbox{ab}}}\text{ab}$] -> FAIL m:t
+[$\mathbb{\textcolor{blue}{\mathrm{x}\le \xrightarrow[x]{x}}}:$] -> FAIL m:t
+[$\textcolor{blue}{\mathbb{:=}}:\lim_{\mathit{\det \mathcal{x}}}\underset{\boldsymbol{_{x}\overset{x}{x}}1}{\mathfrak{\mathrm{x}\operatorname*{bar}\operatorname{foo}}\operatorname{foo}}$] -> FAIL m:t
+[$$\alpha \mathbf{\det \lim_{\operatorname*{bar}\underset{x}{x}\mathcal{x}}\mathcal{\xrightarrow{x}^{x}\mathsf{x}}}$$] -> FAIL m:t
+[$$\mathnormal{\le \det \mathfrak{:\underset{x}{x}\,}}\mathfrak{x\mathbf{^{x}A\xrightarrow[x]{x}}}$$] -> FAIL m:t
+[$\boldsymbol{\mathrm{\;}:=}:\mathnormal{+\,\mathbb{\textrm{ab}}}\mathnormal{\operatorname*{bar}^{\boldsymbol{x}}\mathbb{\xrightarrow{x}}}$] -> FAIL m:t
+[$$(\textcolor{blue}{:=\text{ab}}\underset{==}{\mathit{\boldsymbol{x}\textit{ab}}}\mathnormal{\det \mathbb{\,\sqrt{x}}}$$] -> FAIL m:t
+[$\mathsf{:\operatorname*{bar}\mathcal{=}}\frac{\overset{\mathfrak{x}\mathtt{x}\mathbb{x}}{\mathnormal{x}}}{\operatorname*{bar}\lim_{\lim_{x}\textrm{ab}\det }\operatorname*{bar}}$] -> FAIL m:t
+[$$\xleftarrow{=\mathbb{x\mbox{ab}\quad }\xrightarrow[-\xrightarrow{x}\xleftarrow{x}]{\operatorname{foo}}}\liminf \mathit{\sin \mathrm{\operatorname{foo}\xleftarrow{x}\mathfrak{x}}}\mathrm{\lim_{\alpha }\frac{\color{red})}{\text{ab}}\textrm{ab}}$$] -> FAIL m:t
+[$\textcolor{blue}{\xrightarrow[^{x}\textcolor{blue}{x}]{(}}\xrightarrow[\mathsf{\to }^{x}(]{\;^{\mathsf{x}\mathbb{x}\mathbf{x}}}$] -> FAIL m:t
+[$\xrightarrow{\mathit{\mathit{x}\mathit{x}}\cong :}\mathbf{)\liminf \mathfrak{\,-}}:\xleftarrow{:}$] -> FAIL m:t
+[$\xrightarrow[1]{\det \det \liminf }-\textcolor{blue}{\mathcal{\lim_{x}\operatorname*{bar}:=}}\xrightarrow[\,=]{\underset{\frac{x}{x})}{\xrightarrow{x}}\operatorname{foo}+}$] -> FAIL m:t
+[$\mathsf{\mathsf{\xrightarrow{x}\;\xrightarrow[x]{x}}=}\to ^{\textcolor{blue}{\xleftarrow{x}\color{red}\xleftarrow{x}}\xleftarrow{\mathit{x}\frac{x}{x}\to }\mathfrak{-}}\to $] -> FAIL m:t
+[$\mathsf{\liminf \mathfrak{(\sin \lim_{x}}-}\underset{\textbf{ab}\quad \mathtt{\det \mathnormal{x}\sin }}{\textit{ab}:}\xrightarrow{\to }\le $] -> FAIL m:t
+[$$=^{\mathcal{-\sin }1}\mathit{\lim_{\sqrt{x}:=}\mathtt{:\frac{x}{x}\lim_{x}}\to }\quad $$] -> FAIL m:t
+[$$\textcolor{blue}{_{:-^{x}}+:=}\xrightarrow[\mathcal{A\;x}]{\mathit{x)}(x}\mathbb{-:\operatorname*{bar}}$$] -> FAIL m:t
+[$$\mathbf{\det \operatorname{foo}\mathfrak{\xrightarrow{x}\mathrm{x}}}$$] -> FAIL m:t
+[$\mathsf{\operatorname*{bar}\mathbb{-\text{ab}(}+}$] -> FAIL m:t
+[$_{\frac{\textcolor{blue}{x}}{\quad \to }\boldsymbol{(}\mathtt{\mathfrak{x}x}}\mathbb{\frac{\mathsf{x}}{\overset{x}{x}\mathbb{x}\alpha }}\underset{\lim_{=}\operatorname{foo}}{\quad \mathbf{))}\mbox{ab}}\frac{\textit{ab}\det }{\xrightarrow{\xrightarrow[x]{x}\mathfrak{x}x}\mathfrak{\color{red}:\xleftarrow{x}}\xrightarrow[\mbox{ab}]{\cong \lim_{x}}}$] -> FAIL m:t
+[$\mathsf{\;\sin \xleftarrow{\to \xrightarrow{x}_{x}}}\le \mathsf{\le }$] -> FAIL m:t
+[$\sqrt{\quad \frac{(^{x}}{\det +\lim_{x}}}+\mathtt{\overset{\cong }{\mathsf{x}\mathsf{x}}\det \mathrm{\text{ab}\sqrt{x}\lim_{x}}}\mathbb{\mathit{:=\mathcal{x}}}$] -> FAIL m:sty
+[$\mathnormal{\operatorname{foo}\mathfrak{\,:}}$] -> FAIL m:t
+[$$\boldsymbol{\vec{\mid }\iff \begin{aligned}\frac{x}{x}&\tcmu \sum\limits_{x}\underbrace{x}_{x}\\\alpha \end{aligned}}\text{a b}\mathrlap{\ab(\:\sqrt[x]{x}\begin{pmatrix}x\end{pmatrix})}$$] -> FAIL m:r
+[$$\overrightarrow{\mathbf{\begin{aligned}x&x\\x\end{aligned}\smash{x}}}$$] -> FAIL m:t
+[$|\begin{smallmatrix}α\cdot \begin{smallmatrix}\mathstrut ''\underline{x}\end{smallmatrix}\end{smallmatrix}$] -> FAIL smallmatrix
+[$\color{red}^\frac{\xrightarrow[x]{x}}{\scriptstyle \pmod{x}\begin{smallmatrix}x\end{smallmatrix}}\left.あ\vec{x}\textstyle \middle|\langle ^{x}\underline{x}\right]\mathrlap{b\colon \|}'$] -> FAIL \scriptstyle
+[$$\{',\boldsymbol{\sum_{\!\overline{x}\|}^{\smash[t]{x}}\begin{aligned}:&\underset{x}{x}\dddot{x}!\\\ \end{aligned})}$$] -> FAIL m:r
+[$\scriptstyle \pmod{:\sum }\begin{smallmatrix}\scriptstyle \Bigr)\vphantom{[}\end{smallmatrix}$] -> FAIL \scriptstyle
+[$$\textcolor{blue}{\mathcal{^x\begin{aligned}x&x\\x\end{aligned}\colon }\textcolor{blue}{_{x}=}}\iff \lim_{\{}\xleftarrow{\int \overset{\to }{\overset{x}{x}\sin -}}$$] -> FAIL m:r
+[$$\textcolor{blue}{\begin{aligned}+\liminf &\scriptstyle \&\\\vphantom{x}\xrightarrow[x]{x}\end{aligned}\phantom{\:/\%}}\{$$] -> FAIL m:r
+[$\begin{smallmatrix}b\begin{smallmatrix}\:\smash{x}\bigcup_{x}\end{smallmatrix}\end{smallmatrix}\bmod ^{\ }_{\overparen{\Bigr)}=}\!$] -> FAIL smallmatrix
+[$$\underbracket{_{\#\big(}}_{\to }\mathrm{\int\limits^{\underbrace{x}_{x}!\begin{aligned}x&x\\x\end{aligned}}\{}$$] -> FAIL m:t
+[$$\lim_{\overbrace{a}^{//\lim_{x}}(\vdots }!\begin{gathered}\cancel{\boxed{x}}\\\textcolor{blue}{:}:\end{gathered}\text{\&}$$] -> FAIL m:t
+[$\mathrm{\begin{aligned}\binom{x}{x}xb&\mathstrut \\ 11\end{aligned}\&}\xrightarrow{\begin{gathered}\left.x\middle|x\right]\lim_{x}\\\int\limits^{x}\end{gathered}\sfrac{\#\vdots \tccelsius }{\&['}\mathstrut }\hat{\:\text{a b}:}\big($] -> FAIL m:t
+[$\alpha \boldsymbol{_{\triangle (}\max\nolimits_{\begin{aligned}x&x\\x\end{aligned}\sin }\sqrt[<f\begin{cases}x&x\\x&x\end{cases}]{\operatorname{a-b}}}\prescript{\mathbb{R}}{\ldots }{2\sum .}$] -> FAIL m:t
+[$$12\mathrm{\displaystyle \begin{matrix}\#\%\begin{aligned}x&x\\x\end{aligned}&\color{red}\color{red},\\\cfrac{x}{x}\Bigr)\begin{array}{lc}x&x\end{array}\end{matrix}}\text{\&}$$] -> FAIL m:t
+[$$\mathrm{\pmod{\textstyle \begin{aligned}x&x\\x\end{aligned}}}!\ldots \int $$] -> FAIL m:t
+[$\iff \mathstrut \begin{smallmatrix}\not=\overset{\mathrm{x}}{\cancel{x}\lim_{x}\begin{smallmatrix}x\end{smallmatrix}}\end{smallmatrix}$] -> FAIL smallmatrix
+[$$\boldsymbol{\begin{aligned}b\begin{smallmatrix}x\end{smallmatrix}&\overparen{x}\mathcal{x}\\\begin{pmatrix}x\end{pmatrix}\overset{x}{x}\end{aligned}}$$] -> FAIL m:r
+[$$*\textcolor{blue}{]\xleftarrow{\color{red}\begin{aligned}x&x\\x\end{aligned}}\iiint }$$] -> FAIL m:t
+[$\boxed{\bigcup_{\overset{x}{x}\rvert }\|}\mathrm{b[\begin{matrix}\phantom{x}\begin{aligned}x&x\\x\end{aligned}&\sum\limits_{x}\not=\\2~.\end{matrix}}$] -> FAIL m:t
+[$$\max\nolimits_{\log \sfrac{\alpha \{}{\scriptstyle !\begin{smallmatrix}x\end{smallmatrix}}\overbrace{\mid *\boxed{x}}^{\overset{x}{x}}}\lvert $$] -> FAIL \scriptstyle
+[$$\begin{matrix});&\mid \\\rvert \end{matrix}\mathbf{\underbracket{\begin{aligned}x&x\\x\end{aligned}\alpha \alpha }_{\operatorname*{arg\,max}^{x}\sum_{x}^{x}}\overparen{\iff ~\int }}\text{\&}\phantom{\liminf }$$] -> FAIL m:t
+[$$\cfrac{\underbracket{\textstyle }_{+\prescript{x}{x}{x}\sum_{x}^{x}}\langle }{\cfrac{\,}{\liminf }\sqrt[[]{\mathbb{R}\liminf \ldots }\smash[t]{\begin{array}{lc}x&x\end{array}}}\dddot{\ab(\sqrt[x]{x})\mathstrut }あ\hat{\ \scriptstyle {\textcolor{blue}{x}\|\begin{smallmatrix}x\end{smallmatrix}}}$$] -> FAIL \scriptstyle
+[$$\boldsymbol{\begin{aligned}\sfrac{x}{x}&\smash[t]{x}\textcolor{blue}{x}\\\phantom{x}\scriptstyle \end{aligned}}\boldsymbol{/\mathrm{2\big(}}x+$$] -> FAIL m:r
+[$$\mathstrut \mathrm{\begin{aligned}α\rvert &^x\boldsymbol{x}\int\limits^{x}\\\mathrm{x}\mathcal{x}\end{aligned}}x$$] -> FAIL m:t
+[$$\begin{smallmatrix}\|\underset{\mathbf{x}\cdot \dddot{x}}{\not=\begin{smallmatrix}x\end{smallmatrix}\max\nolimits_{x}}\end{smallmatrix}^\sum_{<\ }^{\ab(x)\sum }+'{|\boxed{\overset{x}{x}\!}\begin{aligned}\triangle \mathrlap{x}&=\sqrt[x]{x}|\\\{\bigcup_{x}\colon \end{aligned}}$$] -> FAIL smallmatrix
+[$$\overbrace{[_{\textstyle b\overparen{x}}}^{\textstyle \mathcal{+\tccelsius \sum_{x}^{x}}}\iff \lvert \underbracket{\textcolor{blue}{\begin{aligned}x&x\\x\end{aligned}{x}}}_{\underline{\boxed{x}-}}$$] -> FAIL m:t
+[$\color{red}^{\begin{aligned}\alpha &a\sideset{_x}{^x}\sum \\\underline{x}|\end{aligned}\overrightarrow{\smash[t]{x}\text{\&}}}_{\xleftarrow{\text{a\&b}}2}''$] -> FAIL m:t
+[$\left(α\right)\lim_{\textbf{b}}\vphantom{.^\int\limits^{x}\rvert }^{\ensuremath{\color{red}\begin{aligned}x&x\\x\end{aligned}]}\&}_{(\xleftarrow{\sum \mathbb{R}'}\sin }$] -> FAIL m:t
+[$$\iff \binom{\cdot \,\to }{\phantom{|\operatorname{a-b}\smash[t]{x}}x}^\vec{\xleftarrow{x}\cdot \frac{x}{x}}あ\color{red}\begin{aligned}\int\limits^{\begin{array}{lc}x&x\end{array}}\mathbb{R}&_\text{a b}\colon \\\log \end{aligned}$$] -> FAIL m:r
+[$\begin{gathered}\cdots \frac{!\to }{\phantom{x};}\\-\boldsymbol{\textbf{b}\begin{aligned}x&x\\x\end{aligned}\dfrac{x}{x}}\end{gathered}\int\limits^{あ}\left(\iff \begin{cases}\mathrm{x}\tfrac{x}{x}&\frac{x}{x}|\sum_{x}^{x}\\\left(x\right)!\iiint &[\to \ensuremath{x}\end{cases}\mathcal{\to \boldsymbol{x}}\right)\langle $] -> FAIL m:t
+[$\sum_{\sfrac{\underbrace{x}_{x}}{\textbf{b}}\langle \underbrace{^x}_{^{x}_{x}\tccelsius }}^{\color{red}\&\begin{aligned}\quad \bigcup_{x}!&\underset{x}{x}_xα\\\sin \end{aligned}}\xrightarrow[.]{\begin{gathered}\sum_{x}^{x}\\_{x}\end{gathered}\displaystyle }^{\frac{\sum \sin }{\scriptstyle }}$] -> FAIL m:r
+[$$\textcolor{blue}{\|\cancel{\to \begin{aligned}x&x\\x\end{aligned}}!}\tccelsius $$] -> FAIL m:t
+[$$\mathrm{\begin{aligned}\ \quad &\mathcal{x}\phantom{x}\\(\tfrac{x}{x}\end{aligned}}\underbrace{'}_{\int\limits^{\begin{gathered}x\\x\end{gathered}[^{x}}\,}\cdots $$] -> FAIL m:t
+[$\colon \textstyle \binom{\underset{\scriptstyle \begin{smallmatrix}x\end{smallmatrix}\vec{x}}{\alpha +*}''}{-}^{1]\vec{\:}}$] -> FAIL \scriptstyle
+[$$\max\nolimits_{(}<\overline{\begin{smallmatrix}\overparen{x}\end{smallmatrix}.\begin{smallmatrix}\overrightarrow{x}\begin{smallmatrix}x\end{smallmatrix}\end{smallmatrix}}\begin{cases}\hat{:\tcmu ~}_'&\prescript{_{x}\,}{\vec{x}}{\vphantom{x}^{x}}\{{\textbf{b}}\\\prime &\sum_{!\sum \sum_{x}^{x}}^{\vec{x}\textstyle }\end{cases}$$] -> FAIL smallmatrix
+[$\begin{pmatrix}\begin{smallmatrix}\underset{x}{x}\begin{smallmatrix}x\end{smallmatrix}\liminf \end{smallmatrix}\text{a b}\end{pmatrix}:\#\tccelsius $] -> FAIL smallmatrix
+[$$\log \color{red}\overrightarrow{''<\begin{cases}\underset{x}{x}\sin &\operatorname{a-b}\\\textstyle \Bigr)\liminf &\operatorname*{arg\,max}\end{cases}}\begin{aligned}\log &あ:\not=\\\ldots \end{aligned}$$] -> FAIL m:r
+[$\label{e}\textbf{b}\mathrm{\begin{aligned}\cdot \operatorname*{arg\,max}&\big(\cfrac{x}{x}\:\\\begin{smallmatrix}x\end{smallmatrix}\langle (\end{aligned}+\mathbb{R}}$] -> FAIL m:r

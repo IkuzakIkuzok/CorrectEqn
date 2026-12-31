@@ -1,0 +1,27 @@
+##### focus
+  14811 ('OK', 'OK', False)
+  87 ('ERR', 'ERR', False)
+  49 ('WRITE FAIL', 'OK', False)
+  48 ('OK', 'OK', True)
+  5 ('WRITE FAIL', 'WRITE FAIL', False)
+ regressions: 0
+##### general
+  8818 ('OK', 'OK', False)
+  6126 ('ERR', 'ERR', False)
+  28 ('WRITE FAIL', 'OK', False)
+  26 ('WRITE FAIL', 'ERR', False)
+  2 ('WRITE FAIL', 'WRITE FAIL', False)
+ regressions: 0
+##### focus2
+  14789 ('OK', 'OK', False)
+  107 ('ERR', 'ERR', False)
+  53 ('WRITE FAIL', 'OK', False)
+  42 ('OK', 'OK', True)
+  9 ('WRITE FAIL', 'WRITE FAIL', False)
+ regressions: 0
+##### general2
+  8855 ('OK', 'OK', False)
+  6080 ('ERR', 'ERR', False)
+  38 ('WRITE FAIL', 'OK', False)
+  27 ('WRITE FAIL', 'ERR', False)
+ regressions: 0
