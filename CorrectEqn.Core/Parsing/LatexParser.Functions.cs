@@ -98,7 +98,7 @@ internal sealed partial class LatexParser
         ", : ; quad qquad thinspace medspace thickspace nobreakspace enspace text textrm mbox textbf textit").Split(' '),
         StringComparer.Ordinal);
 
-    private bool FunctionEndingItem() => OperandEnd() || ClassOf(Peek()) is MathClass.Bin or MathClass.Rel or MathClass.Punct
+    private bool FunctionEndingItem() => OperandEnd() || ParserClass(Peek()) is MathClass.Bin or MathClass.Rel or MathClass.Punct
         || Peek() is "~" or @"\ "
         || PeekCommand() is string command && (FunctionEndingCommands.Contains(command)
             || LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command)

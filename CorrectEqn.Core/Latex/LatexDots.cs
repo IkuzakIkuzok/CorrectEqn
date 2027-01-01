@@ -21,7 +21,7 @@ internal static class LatexDots
                 if (start < limit && source[start] == '{') start++;
                 continue;
             }
-            if (command == "not" || Nary.ContainsKey(command)) return true;
+            if (command is "not" or "And" or "DOTSB" or "DOTSI" || Nary.ContainsKey(command)) return true;
             // amsmath treats these relations as macros or delimiters for \dots.
             if (command is "neq" or "ne" or "cong" or "notin" or "bowtie" or "models"
                 or "uparrow" or "downarrow" or "Uparrow" or "Downarrow" or "updownarrow" or "Updownarrow") return false;

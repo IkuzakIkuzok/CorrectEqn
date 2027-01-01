@@ -226,6 +226,61 @@ public sealed class OmmlLatexWriterTests
     public void DotsFollowTheWrittenTokens(string source, string expected, MathMode mode = MathMode.Inline) =>
         RoundTrip(source, mode, expected);
 
+    [Theory] // C5
+    [InlineData(@"a\And b", @"a\And b")]
+    [InlineData(@"x^{a\And b}", @"x^{a\And b}")]
+    [InlineData(@"\And b", @"\And b")]
+    [InlineData(@"a\And", @"a\And")]
+    [InlineData(@"a=\And b", @"a=\And b")]
+    [InlineData(@"a\And=b", @"a\And=b")]
+    [InlineData(@"a+\And b", @"a+\And b")]
+    [InlineData(@"a\And+b", @"a\And+b")]
+    [InlineData(@"(\And b)", @"(\And b)")]
+    [InlineData(@"a,\And b", @"a,\And b")]
+    [InlineData(@"a\And\And b", @"a\And\And b")]
+    [InlineData(@"\sum\And b", @"\sum\And b")]
+    [InlineData(@"\sum x\And y", @"\sum x\And y")]
+    [InlineData(@"\sin x\And y", @"\sin x\And y")]
+    [InlineData(@"\lim_{x}\And y", @"\lim_{x}\And y")]
+    [InlineData(@"1:\And b", @"1:\And b")]
+    [InlineData(@"a\dots\And b", @"a\cdots\And b")]
+    [InlineData(@"a\ldots\And b", @"a\ldots\And b")]
+    [InlineData(@"a\And^2 b", @"a\And^{2}b")]
+    [InlineData(@"a\And_1^2 b", @"a\And_{1}^{2}b")]
+    [InlineData(@"{\And}", @"\And")]
+    [InlineData(@"a{\And}b", @"a{\And}b")]
+    [InlineData(@"a\;{\And}z\;b", @"a\;{\And}z\;b")]
+    [InlineData(@"a\;\And\;b", @"a\;\And\;b")]
+    [InlineData(@"{a\And}b", @"a\;{\And}b")]
+    [InlineData(@"a\And)", @"a\And)")]
+    [InlineData(@"\mathbf{a\And b}", @"\mathbf{a\;}\mathbf{\And}\mathbf{\;b}")]
+    [InlineData(@"\textcolor{red}{a\And b}", @"\color[HTML]{FF0000}a\color[HTML]{FF0000}\And\color[HTML]{FF0000}b")]
+    [InlineData(@"a\textcolor{red}{\And}b", @"a{\color[HTML]{FF0000}\And}b")]
+    [InlineData(@"\frac{a\And b}{c}", @"\frac{a\And b}{c}")]
+    [InlineData(@"\left(a\And b\right)", @"\left(a\And b\right)")]
+    [InlineData(@"\stackrel{a}{\And}b", @"\overset{a}{\And}b")]
+    [InlineData(@"\hat\And b", @"\hat{\And}b")]
+    [InlineData(@"a\And\not=b", @"a\And\neq b")]
+    [InlineData(@"a\And\implies b", @"a\And\;\Longrightarrow\;b")]
+    [InlineData(@"a\;\;\&\;\;b", @"a\;\;\&\;\;b")]
+    [InlineData(@"\begin{aligned}a\And b&=c\end{aligned}", "\\begin{align*}\n  a\\And b &= c\n\\end{align*}", MathMode.Display)]
+    [InlineData(@"\begin{aligned}a&\And b\end{aligned}", "\\begin{align*}\n  a & \\And b\n\\end{align*}", MathMode.Display)]
+    [InlineData(@"\begin{cases}a\And b&c\\d&e\end{cases}", "\\begin{cases}\n  a\\And b & c\\\\\n  d & e\n\\end{cases}", MathMode.Display)]
+    [InlineData(@"a\And b\tag{1}", @"a\And b\tag{1}", MathMode.Display)]
+    [InlineData(@"a\dots\DOTSB b", @"a\cdots b")]
+    public void RoundTripsAmsmathAndWithDotsHints(string source, string expected, MathMode mode = MathMode.Inline) =>
+        RoundTrip(source, mode, expected);
+
+    [Fact] // C6
+    public void EditedAndBoxIsRefused()
+    {
+        var box = new XElement(M + "box", new XElement(M + "e", WordMathRun("\u2004&z\u2004")));
+        var math = new XElement(M + "oMath", WordMathRun("a"), box, WordMathRun("b"));
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Inline));
+        Assert.Equal("m:t", error.Construct);
+        Assert.Equal("m:t", error.Message);
+    }
+
     [Theory]
     [InlineData(@"\boldsymbol{x := -1}", @"\boldsymbol{x\;}\boldsymbol{:=-}\boldsymbol{1}")]
     [InlineData(@"\mathbf{x \xrightarrow{T} -x}", @"\mathbf{x\;}\mathbf{\xrightarrow{\mathbf{T}}-}\mathbf{x}")]

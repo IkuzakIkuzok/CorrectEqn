@@ -20,12 +20,16 @@ public sealed class LatexCompletionTests
     [Fact] // V1, V5
     public void OffersStrictNamesInOrdinalOrder()
     {
-        Assert.Equal(623, vocabulary.Commands.Count);
+        Assert.Equal(627, vocabulary.Commands.Count);
         Assert.All(vocabulary.Commands, name => Assert.Matches("^[A-Za-z]+$", name));
         Assert.Equal(vocabulary.Commands.Distinct().OrderBy(name => name, StringComparer.Ordinal), vocabulary.Commands);
         Assert.Equal(environments, vocabulary.Environments);
         Assert.Contains("begin", vocabulary.Commands);
         Assert.Contains("end", vocabulary.Commands);
+        Assert.Contains("And", vocabulary.Commands);
+        Assert.Contains("DOTSB", vocabulary.Commands);
+        Assert.Contains("DOTSI", vocabulary.Commands);
+        Assert.Contains("DOTSX", vocabulary.Commands);
     }
 
     [Fact] // V2

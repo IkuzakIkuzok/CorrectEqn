@@ -144,7 +144,9 @@ public static partial class OmmlLatexWriter
             {
                 var atom = Child(node, "e").Elements().FirstOrDefault() ?? throw Unsupported(node);
                 var run = atom.Name == M + "r" ? atom : Child(Child(atom, "e"), "r");
-                var token = RunText(run, style, boxed: true);
+                // Normalize merges the three runs of \And only when their math and Word properties match.
+                var token = Child(run, "t").Value == "\u2004&\u2004" && SingleBaseChild(atom == run ? node : atom) == run
+                    ? @"\And" : RunText(run, style, boxed: true);
                 binary = LatexSymbols.ClassOf(token) == LatexSymbols.MathClass.Bin;
                 Append(group, (afterColor ? @"\mathbb" + Braces(token) : token) + Scripts(atom, style));
             }

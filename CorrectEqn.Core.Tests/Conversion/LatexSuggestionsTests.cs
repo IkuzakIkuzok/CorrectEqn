@@ -43,6 +43,23 @@ public sealed class LatexSuggestionsTests
         Assert.Equal(expected, reading.Suggestions);
     }
 
+    [Theory] // C10
+    [InlineData(@"$\and$", null, @"\And", @"\end", @"\land")]
+    [InlineData(@"$\Aand$", null, @"\land", @"\And")]
+    [InlineData(@"$\Anf$", null, @"\And", @"\inf")]
+    [InlineData(@"$\Andd$", @"$\And$", @"\And")]
+    [InlineData(@"$\DOTS$", null, @"\DOTSB", @"\DOTSI", @"\DOTSX")]
+    [InlineData(@"$\DOTSb$", null, @"\DOTSB", @"\DOTSI", @"\DOTSX")]
+    [InlineData(@"$\DOTXB$", null, @"\DOTSB")]
+    [InlineData(@"$\DOTSBB$", null, @"\DOTSB")]
+    public void SuggestsAndCorrectsAmsmathNames(string text, string? correction, params string[] expected)
+    {
+        var reading = Read(text);
+        AssertDiagnostic(reading, text, text.Trim('$'), 0);
+        Assert.Equal(expected, reading.Suggestions);
+        Assert.Equal(correction, reading.Correction?.Text);
+    }
+
     [Fact] // S10, S11
     public void SuggestionsUseTheMacrosOfEachReading()
     {

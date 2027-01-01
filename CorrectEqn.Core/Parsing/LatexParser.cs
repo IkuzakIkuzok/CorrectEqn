@@ -284,17 +284,20 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         return result;
     }
 
+    // amsmath makes \And a relation even though Word treats the ampersand as an ordinary symbol.
+    private static MathClass ParserClass(string token) => token == @"\And" ? MathClass.Rel : ClassOf(token);
+
     private static bool ExplicitArrowSpaces(string token) => token is @"\iff" or @"\implies" or @"\impliedby";
 
     // Symbols Word spaces unlike their TeX class; in a box Word spaces them as ordinary symbols.
-    private static bool AlwaysBoxed(string token) => token is "!" or ":" or @"\triangle";
+    private static bool AlwaysBoxed(string token) => token is "!" or ":" or @"\triangle" or @"\And";
 
     // Keep output-list references until the style scopes are folded into size boxes.
     // This permits a later corrected relation to box earlier relations and adjacent signs.
     private sealed class SequenceItem(string token, List<XElement> content, List<XElement> nodes, int index, MathStyle style, string? color)
     {
         internal readonly string Token = token;
-        internal readonly MathClass Class = ClassOf(token);
+        internal readonly MathClass Class = ParserClass(token);
         internal readonly List<XElement> Content = content;
         internal List<XElement> Nodes = nodes;
         internal readonly int Index = index;
@@ -334,7 +337,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             var end = start;
             while (end + 1 < items.Count && items[end + 1].Class == MathClass.Rel) end++;
             var corrected = false;
-            for (var i = start; i <= end; i++) corrected |= items[i].Token == ":" || items[i].Arrow;
+            for (var i = start; i <= end; i++) corrected |= items[i].Token is ":" or @"\And" || items[i].Arrow;
             if (corrected)
             {
                 var first = items[start];
@@ -383,7 +386,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private static bool IsNonAtom(string token) => token is
         @"\," or @"\:" or @"\;" or @"\!" or @"\quad" or @"\qquad" or
         @"\thinspace" or @"\medspace" or @"\thickspace" or @"\negthinspace" or
-        @"\negmedspace" or @"\negthickspace" or @"\nobreakspace" or @"\enspace" or @"\ " or "~" or @"\label";
+        @"\negmedspace" or @"\negthickspace" or @"\nobreakspace" or @"\enspace" or @"\ " or "~" or @"\label" or
+        @"\DOTSB" or @"\DOTSI" or @"\DOTSX";
 
     private static bool IsNumberRun(XElement? node) => node?.Name == M + "r" && node.Element(M + "rPr") is null
         && node.Element(M + "t") is XElement text && text.Value.Length > 0 && text.Value.All(c => c is >= '0' and <= '9' or '.');
@@ -475,10 +479,12 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             return [E("acc", E("accPr", Val("chr", character)), E("e", Argument(token)))];
         return command switch
         {
+            "And" => [Run("\u2004"), Run("&"), Run("\u2004")],
             "," or "thinspace" => [Run("\u2009")],
             ":" or "medspace" => [Run("\u205f")],
             ";" or "thickspace" => [Run("\u2004")],
             "!" or "negthinspace" or "negmedspace" or "negthickspace" => [],
+            "DOTSB" or "DOTSI" or "DOTSX" => bareArgument ? throw Error(LatexErrorKind.MisplacedToken, position) : [],
             "enspace" => [Run("\u2002")], // EN SPACE
             "nobreakspace" => [Run("\u00a0")],
             "quad" => [Run("\u2003")],

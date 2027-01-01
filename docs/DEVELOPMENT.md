@@ -148,9 +148,10 @@ becomes `CEq_eq_cenergy`. The user guide states the resulting length rule per UT
 
 ## Spacing corrections in the output
 
-For the spacing corrections that the LaTeX reference describes, `:`, `!`, `\triangle`, relations written next to `:`,
-`\xrightarrow`, or `\xleftarrow` (as in `x := y`), and a sign written right after or before them (as in `x := -1`)
-are placed in a box (`m:box`). The probes behind this are in [WORD-BEHAVIOR.md](WORD-BEHAVIOR.md) (Rendering).
+For the spacing corrections that the LaTeX reference describes, `:`, `!`, `\triangle`, `\And` (with its two spaces),
+relations written next to `:`, `\And`, `\xrightarrow`, or `\xleftarrow` (as in `x := y`), and a sign written right
+after or before them (as in `x := -1`) are placed in a box (`m:box`). The probes behind this are in
+[WORD-BEHAVIOR.md](WORD-BEHAVIOR.md) (Rendering).
 
 ## Story conversion checks
 

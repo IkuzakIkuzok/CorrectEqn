@@ -63,7 +63,7 @@ internal sealed partial class LatexParser
         if (StyleCommand(token) is MathStyle target) return target != this.style;
         return token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle" or @"\tag" or @"\notag" or @"\nonumber"
             or "+" or "-" or "\u2212" or "]"
-            || ClassOf(token) == MathClass.Rel;
+            || ParserClass(token) == MathClass.Rel;
     }
 
     private (List<XElement>? Sub, List<XElement>? Sup) CornerScripts(string command)
