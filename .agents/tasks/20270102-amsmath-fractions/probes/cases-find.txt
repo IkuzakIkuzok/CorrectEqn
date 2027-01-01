@@ -1,0 +1,16 @@
+a\over b	b	c
+a\over b	a\over b
+a\over b	\over
+{a\over b}+c	b	c\over d
+x\over y	x	xy
+\genfrac{[}{]}{0pt}{}{a}{b}	a	c
+\genfrac[]{0pt}{}{a}{b}	b	cd
+\root 3\of x	x	yz
+\root 3\of x	3	n+1
+\frac{a}{b}	b	c\over d
+a\choose b	b	c
+\root 3\of x	3	n+1
+\root3\of x	3	n
+\root {3}\of x	3	n+1
+\root 3\of x	\root 3\of x
+\root 3\of x	x	y

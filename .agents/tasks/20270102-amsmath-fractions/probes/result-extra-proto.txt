@@ -1,0 +1,15 @@
+\sin(a\over b)	S:SAME	W=\frac{\sin(a}{b)}	A:SAME
+\operatorname{f}a\over b	S:SAME	W=\frac{\operatorname{f}a}{b}	A:SAME
+\overline{x}\over y	S:SAME	W=\frac{\overline{x}}{y}	A:SAME
+\begin{aligned}a\over b&=c\over d\end{aligned}	S:SAME	W=\begin{aligned}\frac{a}{b} & \frac{=c}{d}\end{aligned}	A:SAME
+\begin{aligned}a&=b\over c\end{aligned}	S:SAME	W=\begin{aligned}a & \frac{=b}{c}\end{aligned}	A:SAME
+\textcolor{red}{a\atop b}	S:SAME	W=\color[HTML]{FF0000}\genfrac{}{}{0pt}{}{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}	A:SAME
+\textcolor{red}{n\brack k}	S:SAME	W=\color[HTML]{FF0000}\genfrac{[}{]}{0pt}{}{\color[HTML]{FF0000}n}{\color[HTML]{FF0000}k}	A:SAME
+\genfrac{}{}{0pt}{}{\color{red}a}{b}	W=\genfrac{}{}{0pt}{}{\color[HTML]{FF0000}a}{b}
+\left(\right.a\over b	S:SAME	W=\frac{\left(\right.a}{b}	A:SAME
+\genfrac{[}{]}{0pt}{1}{a}{b}	S:SAME	W=\genfrac{[}{]}{0pt}{1}{a}{b}	A:SAME
+\begin{smallmatrix}a\over b\end{smallmatrix}	S:ERR UnsupportedEnvironment@0 smallmatrix	A:approx[\begin{smallmatrix}->(StyleSizeOnly)]	A:SAME
+\genfrac{}{}{0pt}{1}{a}{b}	S:SAME	W=\genfrac{}{}{0pt}{1}{a}{b}	A:SAME
+a\above 1pt b	S:ERR UnsupportedCommand@1 \above	A:approx[\above…->\over(Replacement)]	A:SAME
+\genfrac{}{}{2pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac{…}{…}{…}{…}{a}{b}->\genfrac{…}{…}{}{…}{a}{b}(Replacement)]	A:SAME
+a\abovewithdelims() 1pt b	S:ERR UnsupportedCommand@1 \abovewithdelims	A:approx[\abovewithdelims…->\overwithdelims…(Replacement)]	A:SAME

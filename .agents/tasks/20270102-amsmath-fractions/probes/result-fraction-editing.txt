@@ -1,0 +1,144 @@
+﻿$a\atop b$ type z at 0
+  before: selection 4-4 text [<U+000D>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 5-5 text [<U+000D>]; equation 5-12 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+$a\atop b$ type z at 1
+  before: selection 5-5 text [<U+D835><U+DC4E>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 7-7 text [<U+D835><U+DC4E>]; equation 4-13 f{num{[za]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{za}{b}]
+$a\atop b$ type z at 2
+  before: selection 6-6 text [<U+DC4E>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 8-8 text [<U+DC4E>]; equation 4-13 f{num{[z] []} den{[b]}}; read back [\genfrac{}{}{0pt}{}{z}{b}]
+$a\atop b$ type z at 3
+  before: selection 7-7 text [<U+000D>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 9-9 text [<U+000D>]; equation 4-13 f{num{[az]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{az}{b}]
+$a\atop b$ type z at 4
+  before: selection 8-8 text [<U+D835><U+DC4F>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 10-10 text [<U+D835><U+DC4F>]; equation 4-13 f{num{[a]} den{[zb]}}; read back [\genfrac{}{}{0pt}{}{a}{zb}]
+$a\atop b$ type z at 5
+  before: selection 9-9 text [<U+DC4F>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 11-11 text [<U+DC4F>]; equation 4-13 f{num{[a]} den{[z] []}}; read back [\genfrac{}{}{0pt}{}{a}{z}]
+$a\atop b$ type z at 6
+  before: selection 10-10 text [<U+000D>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 12-12 text [<U+000D>]; equation 4-13 f{num{[a]} den{[bz]}}; read back [\genfrac{}{}{0pt}{}{a}{bz}]
+$a\atop b$ type z at 7
+  before: selection 11-11 text [ ]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 12-12 text [ ]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+$a\atop b$ Backspace after
+  before: selection 11-11 text [ ]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 4-11 text [<U+000D><U+D835><U+DC4E><U+000D><U+D835><U+DC4F><U+000D>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+$a\atop b$ Backspace twice after
+  before: selection 11-11 text [ ]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
+$a\atop b$ Delete before
+  before: selection 4-4 text [<U+000D>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\genfrac{}{}{0pt}{}{a}{b}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
+$\frac{a}{b}$ type z at 0
+  before: selection 4-4 text [<U+000D>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 5-5 text [<U+000D>]; equation 5-12 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+$\frac{a}{b}$ type z at 1
+  before: selection 5-5 text [<U+D835><U+DC4E>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 7-7 text [<U+D835><U+DC4E>]; equation 4-13 f{num{[za]} den{[b]}}; read back [\frac{za}{b}]
+$\frac{a}{b}$ type z at 2
+  before: selection 6-6 text [<U+DC4E>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 8-8 text [<U+DC4E>]; equation 4-13 f{num{[z] []} den{[b]}}; read back [\frac{z}{b}]
+$\frac{a}{b}$ type z at 3
+  before: selection 7-7 text [<U+000D>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 9-9 text [<U+000D>]; equation 4-13 f{num{[az]} den{[b]}}; read back [\frac{az}{b}]
+$\frac{a}{b}$ type z at 4
+  before: selection 8-8 text [<U+D835><U+DC4F>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 10-10 text [<U+D835><U+DC4F>]; equation 4-13 f{num{[a]} den{[zb]}}; read back [\frac{a}{zb}]
+$\frac{a}{b}$ type z at 5
+  before: selection 9-9 text [<U+DC4F>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 11-11 text [<U+DC4F>]; equation 4-13 f{num{[a]} den{[z] []}}; read back [\frac{a}{z}]
+$\frac{a}{b}$ type z at 6
+  before: selection 10-10 text [<U+000D>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 12-12 text [<U+000D>]; equation 4-13 f{num{[a]} den{[bz]}}; read back [\frac{a}{bz}]
+$\frac{a}{b}$ type z at 7
+  before: selection 11-11 text [ ]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 12-12 text [ ]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+$\frac{a}{b}$ Backspace after
+  before: selection 11-11 text [ ]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 4-11 text [<U+000D><U+D835><U+DC4E><U+000D><U+D835><U+DC4F><U+000D>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+$\frac{a}{b}$ Backspace twice after
+  before: selection 11-11 text [ ]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
+$\frac{a}{b}$ Delete before
+  before: selection 4-4 text [<U+000D>]; equation 4-11 f{num{[a]} den{[b]}}; read back [\frac{a}{b}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
+$n\brack k$ type z at 0
+  before: selection 4-4 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 5-5 text [<U+000D>]; equation 5-14 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+$n\brack k$ type z at 1
+  before: selection 5-5 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 7-7 text [<U+000D>]; equation 4-15 d{([z] f{num{[n]} den{[k]}})}; read back [\left[z\genfrac{}{}{0pt}{}{n}{k}\right]]
+$n\brack k$ type z at 2
+  before: selection 6-6 text [<U+D835><U+DC5B>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 8-8 text [<U+D835><U+DC5B>]; equation 4-15 d{(f{num{[zn]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{zn}{k}]
+$n\brack k$ type z at 3
+  before: selection 7-7 text [<U+DC5B>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 9-9 text [<U+DC5B>]; equation 4-15 d{(f{num{[z] []} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{z}{k}]
+$n\brack k$ type z at 4
+  before: selection 8-8 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 10-10 text [<U+000D>]; equation 4-15 d{(f{num{[nz]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{nz}{k}]
+$n\brack k$ type z at 5
+  before: selection 9-9 text [<U+D835><U+DC58>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 11-11 text [<U+D835><U+DC58>]; equation 4-15 d{(f{num{[n]} den{[zk]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{zk}]
+$n\brack k$ type z at 6
+  before: selection 10-10 text [<U+DC58>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 12-12 text [<U+DC58>]; equation 4-15 d{(f{num{[n]} den{[z] []}})}; read back [\genfrac{[}{]}{0pt}{}{n}{z}]
+$n\brack k$ type z at 7
+  before: selection 11-11 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 13-13 text [<U+000D>]; equation 4-15 d{(f{num{[n]} den{[kz]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{kz}]
+$n\brack k$ type z at 8
+  before: selection 12-12 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 14-14 text [<U+000D>]; equation 4-15 d{(f{num{[n]} den{[k]}} [z])}; read back [\left[\genfrac{}{}{0pt}{}{n}{k}z\right]]
+$n\brack k$ type z at 9
+  before: selection 13-13 text [ ]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 14-14 text [ ]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+$n\brack k$ Backspace after
+  before: selection 13-13 text [ ]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 4-13 text [<U+000D><U+000D><U+D835><U+DC5B><U+000D><U+D835><U+DC58><U+000D><U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+$n\brack k$ Backspace twice after
+  before: selection 13-13 text [ ]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
+$n\brack k$ Delete before
+  before: selection 4-4 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\genfrac{[}{]}{0pt}{}{n}{k}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
+$\binom{n}{k}$ type z at 0
+  before: selection 4-4 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 5-5 text [<U+000D>]; equation 5-14 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+$\binom{n}{k}$ type z at 1
+  before: selection 5-5 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 7-7 text [<U+000D>]; equation 4-15 d{([z] f{num{[n]} den{[k]}})}; read back [\left(z\genfrac{}{}{0pt}{}{n}{k}\right)]
+$\binom{n}{k}$ type z at 2
+  before: selection 6-6 text [<U+D835><U+DC5B>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 8-8 text [<U+D835><U+DC5B>]; equation 4-15 d{(f{num{[zn]} den{[k]}})}; read back [\binom{zn}{k}]
+$\binom{n}{k}$ type z at 3
+  before: selection 7-7 text [<U+DC5B>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 9-9 text [<U+DC5B>]; equation 4-15 d{(f{num{[z] []} den{[k]}})}; read back [\binom{z}{k}]
+$\binom{n}{k}$ type z at 4
+  before: selection 8-8 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 10-10 text [<U+000D>]; equation 4-15 d{(f{num{[nz]} den{[k]}})}; read back [\binom{nz}{k}]
+$\binom{n}{k}$ type z at 5
+  before: selection 9-9 text [<U+D835><U+DC58>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 11-11 text [<U+D835><U+DC58>]; equation 4-15 d{(f{num{[n]} den{[zk]}})}; read back [\binom{n}{zk}]
+$\binom{n}{k}$ type z at 6
+  before: selection 10-10 text [<U+DC58>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 12-12 text [<U+DC58>]; equation 4-15 d{(f{num{[n]} den{[z] []}})}; read back [\binom{n}{z}]
+$\binom{n}{k}$ type z at 7
+  before: selection 11-11 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 13-13 text [<U+000D>]; equation 4-15 d{(f{num{[n]} den{[kz]}})}; read back [\binom{n}{kz}]
+$\binom{n}{k}$ type z at 8
+  before: selection 12-12 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 14-14 text [<U+000D>]; equation 4-15 d{(f{num{[n]} den{[k]}} [z])}; read back [\left(\genfrac{}{}{0pt}{}{n}{k}z\right)]
+$\binom{n}{k}$ type z at 9
+  before: selection 13-13 text [ ]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 14-14 text [ ]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+$\binom{n}{k}$ Backspace after
+  before: selection 13-13 text [ ]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 4-13 text [<U+000D><U+000D><U+D835><U+DC5B><U+000D><U+D835><U+DC58><U+000D><U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+$\binom{n}{k}$ Backspace twice after
+  before: selection 13-13 text [ ]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
+$\binom{n}{k}$ Delete before
+  before: selection 4-4 text [<U+000D>]; equation 4-13 d{(f{num{[n]} den{[k]}})}; read back [\binom{n}{k}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]

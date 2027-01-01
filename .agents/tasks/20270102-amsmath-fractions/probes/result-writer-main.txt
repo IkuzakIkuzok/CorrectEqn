@@ -1,0 +1,12 @@
+noBar bare	ERR OmmlNotWritableException m:f
+noBar in []	ERR OmmlNotWritableException m:dPr
+linear frac	ERR OmmlNotWritableException m:fPr
+noBar in default d	\binom{a}{b}
+noBar in ()	\binom{a}{b}
+noBar in {}	ERR OmmlNotWritableException m:dPr
+noBar in langle	ERR OmmlNotWritableException m:dPr
+noBar in empty chars	ERR OmmlNotWritableException m:dPr
+noBar in [ only	ERR OmmlNotWritableException m:dPr
+noBar in d with extra	ERR OmmlNotWritableException m:dPr
+noBar in | |	ERR OmmlNotWritableException m:dPr
+bar in []	\left[\frac{a}{b}\right]

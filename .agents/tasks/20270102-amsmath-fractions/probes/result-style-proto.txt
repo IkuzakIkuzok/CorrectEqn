@@ -1,0 +1,18 @@
+\genfrac{}{}{}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleNotApplied)]	A:SAME
+\genfrac{}{}{}{0}{a}{b}	S:SAME	W=\frac{a}{b}	A:SAME
+\genfrac{}{}{}{1}{a}{b}	S:SAME	W=\frac{a}{b}	A:SAME
+\genfrac{}{}{}{1}{a}{b}	S:SAME	W=\tfrac{a}{b}	A:SAME
+\genfrac{}{}{}{2}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleSizeOnly)]	A:SAME
+\genfrac{}{}{}{2}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleSizeOnly)]	A:SAME
+\genfrac{}{}{}{3}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleSizeOnly)]	A:SAME
+\genfrac{}{}{}{3}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleSizeOnly)]	A:SAME
+x^{\genfrac{}{}{}{2}{a}{b}}	S:SAME	W=x^{\frac{a}{b}}	A:SAME
+x^{\genfrac{}{}{}{0}{a}{b}}	S:ERR UnsupportedCommand@3 \genfrac	A:approx[\genfrac->(StyleSizeOnly)]	A:SAME
+\frac{1}{\genfrac{}{}{}{0}{a}{b}}	S:SAME	W=\frac{1}{\dfrac{a}{b}}	A:SAME
+\genfrac{(}{)}{0pt}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleNotApplied)]	A:SAME
+\genfrac{[}{]}{0pt}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleNotApplied)]
+\genfrac{}{}{2pt}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac{…}{…}{…}{…}{a}{b}->\genfrac{…}{…}{}{…}{a}{b}(Replacement);\genfrac->(StyleNotApplied)]
+\genfrac{}{}{2pt}{}{a}{b}\above 1pt c	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac{…}{…}{…}{…}{a}{b}->\genfrac{…}{…}{}{…}{a}{b}(Replacement);\above…->\over(Replacement)]
+a\abovewithdelims() 1pt b	S:ERR UnsupportedCommand@1 \abovewithdelims	A:approx[\abovewithdelims…->\overwithdelims…(Replacement)]	A:SAME
+a\above 1pt b+\genfrac{}{}{3pt}{}{c}{d}	S:ERR UnsupportedCommand@1 \above	A:approx[\above…->\over(Replacement);\genfrac{…}{…}{…}{…}{a}{b}->\genfrac{…}{…}{}{…}{a}{b}(Replacement)]
+\sqrt{a\above 1pt b}+{c\above 2pt d}	S:ERR UnsupportedCommand@7 \above	A:approx[\above…->\over(Replacement)]

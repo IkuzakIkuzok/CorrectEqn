@@ -1,0 +1,37 @@
+﻿02:39:05 start
+02:39:09 harness started
+02:39:09 [1] conversion [$\genfrac{}{}{0pt}{}{a}{b}$]
+02:39:10 [1] reopening
+02:39:11 [2] conversion [$a\atop b$]
+02:39:11 [2] reopening
+02:39:11 [3] conversion [$$a\atop b$$]
+02:39:12 [3] reopening
+02:39:12 [4] conversion [$n\brack k$]
+02:39:12 [4] reopening
+02:39:13 [5] conversion [$n\brace k$]
+02:39:13 [5] reopening
+02:39:13 [6] conversion [$\genfrac{.}{.}{0pt}{}{a}{b}$]
+02:39:13 [6] reopening
+02:39:14 [7] conversion [$\genfrac\langle\rangle{0pt}{}{a}{b}$]
+02:39:14 [7] reopening
+02:39:14 [8] conversion [$$\genfrac{}{}{0pt}{1}{a}{b}$$]
+02:39:15 [8] reopening
+02:39:15 [9] conversion [$$\frac{1}{\genfrac{}{}{0pt}{}{a}{b}}$$]
+02:39:15 [9] reopening
+02:39:16 [10] conversion [$\genfrac{}{}{0pt}{1}{a}{b}$]
+02:39:16 [10] reopening
+02:39:16 [11] conversion [$x^{a\atop b}$]
+02:39:17 [11] reopening
+02:39:17 [12] conversion [$\textcolor{red}{a\atop b}$]
+02:39:17 [12] reopening
+02:39:17 [13] conversion [$\left[\genfrac{}{}{0pt}{}{a}{b}c\right]$]
+02:39:18 [13] reopening
+02:39:18 [14] conversion [$$\begin{aligned}a\atop b&=c\end{aligned}$$]
+02:39:18 [14] reopening
+02:39:19 [15] conversion [$n\choose k$]
+02:39:19 [15] reopening
+02:39:19 [16] conversion [$a\over b$]
+02:39:20 [16] reopening
+02:39:20 [17] conversion [$\root 3\of x$]
+02:39:20 [17] reopening
+02:39:21 stopped

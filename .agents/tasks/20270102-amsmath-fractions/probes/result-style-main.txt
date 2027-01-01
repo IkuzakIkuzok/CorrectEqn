@@ -1,0 +1,18 @@
+\genfrac{}{}{}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{1}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{1}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{2}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{2}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{3}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{3}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+x^{\genfrac{}{}{}{2}{a}{b}}	S:ERR UnsupportedCommand@3 \genfrac	A:ERR UnsupportedCommand@3 \genfrac
+x^{\genfrac{}{}{}{0}{a}{b}}	S:ERR UnsupportedCommand@3 \genfrac	A:ERR UnsupportedCommand@3 \genfrac
+\frac{1}{\genfrac{}{}{}{0}{a}{b}}	S:ERR UnsupportedCommand@9 \genfrac	A:ERR UnsupportedCommand@9 \genfrac
+\genfrac{(}{)}{0pt}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{[}{]}{0pt}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{2pt}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{2pt}{}{a}{b}\above 1pt c	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+a\abovewithdelims() 1pt b	S:ERR UnsupportedCommand@1 \abovewithdelims	A:ERR UnsupportedCommand@1 \abovewithdelims
+a\above 1pt b+\genfrac{}{}{3pt}{}{c}{d}	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+\sqrt{a\above 1pt b}+{c\above 2pt d}	S:ERR UnsupportedCommand@7 \above	A:ERR UnsupportedCommand@7 \above

@@ -1,0 +1,100 @@
+a\over b	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+x{a\over b}y	S:ERR UnsupportedCommand@3 \over	A:ERR UnsupportedCommand@3 \over
+{a+b\over c}	S:ERR UnsupportedCommand@4 \over	A:ERR UnsupportedCommand@4 \over
+a\atop b	S:ERR UnsupportedCommand@1 \atop	A:ERR UnsupportedCommand@1 \atop
+n\choose k	S:ERR UnsupportedCommand@1 \choose	A:ERR UnsupportedCommand@1 \choose
+{n\choose k}	S:ERR UnsupportedCommand@2 \choose	A:ERR UnsupportedCommand@2 \choose
+n\brack k	S:ERR UnsupportedCommand@1 \brack	A:ERR UnsupportedCommand@1 \brack
+n\brace k	S:ERR UnsupportedCommand@1 \brace	A:ERR UnsupportedCommand@1 \brace
+a\overwithdelims() b	S:ERR UnsupportedCommand@1 \overwithdelims	A:ERR UnsupportedCommand@1 \overwithdelims
+a\atopwithdelims[] b	S:ERR UnsupportedCommand@1 \atopwithdelims	A:ERR UnsupportedCommand@1 \atopwithdelims
+a\above 0pt b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+a\above 1pt b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+a\abovewithdelims() 0pt b	S:ERR UnsupportedCommand@1 \abovewithdelims	A:ERR UnsupportedCommand@1 \abovewithdelims
+\genfrac{}{}{}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac(){0pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{(}{)}{0pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{1}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{1}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{(}{)}{0pt}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{(}{)}{0pt}{1}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{2}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{3}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+x^{\genfrac{}{}{}{2}{a}{b}}	S:ERR UnsupportedCommand@3 \genfrac	A:ERR UnsupportedCommand@3 \genfrac
+\genfrac{[}{]}{0pt}{1}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{.}{.}{}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{\langle}{\rangle}{}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{)}{}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{2pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{0.0mm}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{abc}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{4}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{x}{y}{}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\root 3\of x	S:ERR UnsupportedCommand@0 \root	A:ERR UnsupportedCommand@0 \root
+\root 3\of {x+1}	S:ERR UnsupportedCommand@0 \root	A:ERR UnsupportedCommand@0 \root
+\root n+1\of x^2	S:ERR UnsupportedCommand@0 \root	A:ERR UnsupportedCommand@0 \root
+\root {3}\of x	S:ERR UnsupportedCommand@0 \root	A:ERR UnsupportedCommand@0 \root
+\root\of x	S:ERR UnsupportedCommand@0 \root	A:ERR UnsupportedCommand@0 \root
+\root \leftroot{2}3\of x	S:ERR UnsupportedCommand@0 \root	A:ERR UnsupportedCommand@0 \root
+\root 3 x	S:ERR UnsupportedCommand@0 \root	A:ERR UnsupportedCommand@0 \root
+{\root 3} \of x	S:ERR UnsupportedCommand@1 \root	A:ERR UnsupportedCommand@1 \root
+\left(a\over b\right)	S:ERR UnsupportedCommand@7 \over	A:ERR UnsupportedCommand@7 \over
+\left(a\over b\middle| c\over d\right)	S:ERR UnsupportedCommand@7 \over	A:ERR UnsupportedCommand@7 \over
+\sqrt{a\over b}	S:ERR UnsupportedCommand@7 \over	A:ERR UnsupportedCommand@7 \over
+\sqrt[a\over b]{c}	S:ERR UnsupportedCommand@7 \over	A:ERR UnsupportedCommand@7 \over
+x^{a\over b}	S:ERR UnsupportedCommand@4 \over	A:ERR UnsupportedCommand@4 \over
+\begin{matrix}a\over b&c\\d&e\atop f\end{matrix}	S:ERR UnsupportedCommand@15 \over	A:ERR UnsupportedCommand@15 \over
+\begin{aligned}a\over b&=c\over d\end{aligned}	S:ERR UnsupportedCommand@16 \over	A:ERR UnsupportedCommand@16 \over
+a\over b\over c	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+{a\over b\over c}	S:ERR UnsupportedCommand@2 \over	A:ERR UnsupportedCommand@2 \over
+\color{red}a\over b	S:ERR UnsupportedCommand@12 \over	A:ERR UnsupportedCommand@12 \over
+{a\color{red}b\over c}	S:ERR UnsupportedCommand@14 \over	A:ERR UnsupportedCommand@14 \over
+{a\over\color{red}b c}	S:ERR UnsupportedCommand@2 \over	A:ERR UnsupportedCommand@2 \over
+\color{red}{a\over b}	S:ERR UnsupportedCommand@13 \over	A:ERR UnsupportedCommand@13 \over
+\textcolor{red}{a\over b}	S:ERR UnsupportedCommand@17 \over	A:ERR UnsupportedCommand@17 \over
+{\displaystyle a\over b}	S:ERR UnsupportedCommand@16 \over	A:ERR UnsupportedCommand@16 \over
+\sin x\over y	S:ERR UnsupportedCommand@6 \over	A:ERR UnsupportedCommand@6 \over
+\sum_i a\over b	S:ERR UnsupportedCommand@8 \over	A:ERR UnsupportedCommand@8 \over
+\over b	S:ERR UnsupportedCommand@0 \over	A:ERR UnsupportedCommand@0 \over
+a\over	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+x^\over	S:ERR UnsupportedCommand@2 \over	A:ERR UnsupportedCommand@2 \over
+\frac\over b	S:ERR UnsupportedCommand@5 \over	A:ERR UnsupportedCommand@5 \over
+{a\over b}+{c\atop d}	S:ERR UnsupportedCommand@2 \over	A:ERR UnsupportedCommand@2 \over
+\text{a \over b}	S:SAME	W=\text{a \textbackslash{}over b}	A:SAME
+\overline{x}\over y	S:ERR UnsupportedCommand@12 \over	A:ERR UnsupportedCommand@12 \over
+a\over b\tag{1}	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+\begin{equation}a\over b\end{equation}	S:ERR UnsupportedCommand@17 \over	A:ERR UnsupportedCommand@17 \over
+\xrightarrow[a\over b]{c}	S:ERR UnsupportedCommand@14 \over	A:ERR UnsupportedCommand@14 \over
+\ab(a\over b)	S:ERR UnsupportedCommand@5 \over	A:ERR UnsupportedCommand@5 \over
+a\over b	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+1\over 2	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+\ab(a\over b)	S:ERR UnsupportedCommand@5 \over	A:ERR UnsupportedCommand@5 \over
+\tag{1}a\over b	S:ERR UnsupportedCommand@8 \over	A:ERR UnsupportedCommand@8 \over
+\frac{a\over b}{c}	S:ERR UnsupportedCommand@7 \over	A:ERR UnsupportedCommand@7 \over
+\genfrac\langle\rangle{}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\sin(a\over b)	S:ERR UnsupportedCommand@6 \over	A:ERR UnsupportedCommand@6 \over
+\text{$a\over b$}	W=\text{\$a\textbackslash{}over b\$}
+\begin{cases}a\over b&x\\c\end{cases}	S:ERR UnsupportedCommand@14 \over	A:ERR UnsupportedCommand@14 \over
+\begin{gather}a\over b\\c\end{gather}	S:ERR UnsupportedCommand@15 \over	A:ERR UnsupportedCommand@15 \over
+\begin{align}a\over b&=c\end{align}	S:ERR UnsupportedCommand@14 \over	A:ERR UnsupportedCommand@14 \over
+\overset{a\over b}{x}	S:ERR UnsupportedCommand@10 \over	A:ERR UnsupportedCommand@10 \over
+{a\over b}\over c	S:ERR UnsupportedCommand@2 \over	A:ERR UnsupportedCommand@2 \over
+a\above1.5pt b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+a\above b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+a\above -0pt b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+a\above 0pt\relax b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+a\above.5em b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+\label{x}a\over b	S:ERR UnsupportedCommand@10 \over	A:ERR UnsupportedCommand@10 \over
+a\over b\label{x}	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+\operatorname{f}a\over b	S:ERR UnsupportedCommand@17 \over	A:ERR UnsupportedCommand@17 \over
+\genfrac\langle\rangle{0pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{|}{|}{0pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{.}{.}{0pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{[}{.}{0pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\left[\genfrac{}{}{0pt}{}{a}{b}c\right]	S:ERR UnsupportedCommand@6 \genfrac	A:ERR UnsupportedCommand@6 \genfrac
+\genfrac{}{}{0pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{0pt}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{0pt}{1}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{(}{)}{}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac

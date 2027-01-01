@@ -1,0 +1,16 @@
+a\over b	find b: b@7	replace->c: replaced=1 skipped=0 failure=None@0 text=[a\over c]
+a\over b	find a\over b: a\over b@0
+a\over b	find \over: \over@1
+{a\over b}+c	find b: b@8	replace->c\over d: replaced=0 skipped=1 failure=None@0 text=[]
+x\over y	find x: x@0	replace->xy: replaced=1 skipped=0 failure=None@0 text=[xy\over y]
+\genfrac{[}{]}{0pt}{}{a}{b}	find a: a@22	replace->c: replaced=1 skipped=0 failure=None@0 text=[\genfrac{[}{]}{0pt}{}{c}{b}]
+\genfrac[]{0pt}{}{a}{b}	find b: b@21	replace->cd: replaced=1 skipped=0 failure=None@0 text=[\genfrac[]{0pt}{}{a}{cd}]
+\root 3\of x	find x: x@11	replace->yz: replaced=1 skipped=0 failure=None@0 text=[\root 3\of {yz}]
+\root 3\of x	find 3: 3@6	replace->n+1: replaced=1 skipped=0 failure=None@0 text=[\root n+1\of x]
+\frac{a}{b}	find b: b@9	replace->c\over d: replaced=1 skipped=0 failure=None@0 text=[\frac{a}{c\over d}]
+a\choose b	find b: b@9	replace->c: replaced=1 skipped=0 failure=None@0 text=[a\choose c]
+\root 3\of x	find 3: 3@6	replace->n+1: replaced=1 skipped=0 failure=None@0 text=[\root n+1\of x]
+\root3\of x	find 3: 3@5	replace->n: replaced=1 skipped=0 failure=None@0 text=[\root n\of x]
+\root {3}\of x	find 3: 3@7	replace->n+1: replaced=1 skipped=0 failure=None@0 text=[\root {n+1}\of x]
+\root 3\of x	find \root 3\of x: \root 3\of x@0
+\root 3\of x	find x: x@11	replace->y: replaced=1 skipped=0 failure=None@0 text=[\root 3\of y]

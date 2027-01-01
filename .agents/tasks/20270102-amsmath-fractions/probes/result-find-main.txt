@@ -1,0 +1,16 @@
+a\over b	find b: FAIL TextUnreadable@1	replace->c: replaced=0 skipped=0 failure=TextUnreadable@1 error=UnsupportedCommand@1 text=[]
+a\over b	find a\over b: FAIL TextUnreadable@1
+a\over b	find \over: FAIL TextUnreadable@1
+{a\over b}+c	find b: FAIL TextUnreadable@2	replace->c\over d: replaced=0 skipped=0 failure=TextUnreadable@2 error=UnsupportedCommand@2 text=[]
+x\over y	find x: FAIL TextUnreadable@1	replace->xy: replaced=0 skipped=0 failure=TextUnreadable@1 error=UnsupportedCommand@1 text=[]
+\genfrac{[}{]}{0pt}{}{a}{b}	find a: FAIL TextUnreadable@0	replace->c: replaced=0 skipped=0 failure=TextUnreadable@0 error=UnsupportedCommand@0 text=[]
+\genfrac[]{0pt}{}{a}{b}	find b: FAIL TextUnreadable@0	replace->cd: replaced=0 skipped=0 failure=TextUnreadable@0 error=UnsupportedCommand@0 text=[]
+\root 3\of x	find x: FAIL TextUnreadable@0	replace->yz: replaced=0 skipped=0 failure=TextUnreadable@0 error=UnsupportedCommand@0 text=[]
+\root 3\of x	find 3: FAIL TextUnreadable@0	replace->n+1: replaced=0 skipped=0 failure=TextUnreadable@0 error=UnsupportedCommand@0 text=[]
+\frac{a}{b}	find b: b@9	replace->c\over d: replaced=0 skipped=0 failure=ReplacementUnreadable@1 error=UnsupportedCommand@1 text=[]
+a\choose b	find b: FAIL TextUnreadable@1	replace->c: replaced=0 skipped=0 failure=TextUnreadable@1 error=UnsupportedCommand@1 text=[]
+\root 3\of x	find 3: FAIL TextUnreadable@0	replace->n+1: replaced=0 skipped=0 failure=TextUnreadable@0 error=UnsupportedCommand@0 text=[]
+\root3\of x	find 3: FAIL TextUnreadable@0	replace->n: replaced=0 skipped=0 failure=TextUnreadable@0 error=UnsupportedCommand@0 text=[]
+\root {3}\of x	find 3: FAIL TextUnreadable@0	replace->n+1: replaced=0 skipped=0 failure=TextUnreadable@0 error=UnsupportedCommand@0 text=[]
+\root 3\of x	find \root 3\of x: FAIL TextUnreadable@0
+\root 3\of x	find x: FAIL TextUnreadable@0	replace->y: replaced=0 skipped=0 failure=TextUnreadable@0 error=UnsupportedCommand@0 text=[]

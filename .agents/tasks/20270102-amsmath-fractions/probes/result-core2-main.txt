@@ -1,0 +1,46 @@
+\root a\over b\of x	S:ERR UnsupportedCommand@0 \root	A:ERR UnsupportedCommand@0 \root
+a\above 0PT b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+a\above 0,0pt b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+a\above 1,5pt b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+a\above 1 pt b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+a\above 1ptb	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+\genfrac{}{}{ 0 pt }{ }{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{1mu}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{.}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+a\overwithdelims	S:ERR UnsupportedCommand@1 \overwithdelims	A:ERR UnsupportedCommand@1 \overwithdelims
+a\overwithdelims(	S:ERR UnsupportedCommand@1 \overwithdelims	A:ERR UnsupportedCommand@1 \overwithdelims
+a\overwithdelims x) b	S:ERR UnsupportedCommand@1 \overwithdelims	A:ERR UnsupportedCommand@1 \overwithdelims
+a\overwithdelims\{\} b	S:ERR UnsupportedCommand@1 \overwithdelims	A:ERR UnsupportedCommand@1 \overwithdelims
+a\atopwithdelims.. b	S:ERR UnsupportedCommand@1 \atopwithdelims	A:ERR UnsupportedCommand@1 \atopwithdelims
+\genfrac	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{}{}{}{}{a}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{((}{)}{}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\genfrac{(}{}{}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\root 3\of	S:ERR UnsupportedCommand@0 \root	A:ERR UnsupportedCommand@0 \root
+\tag{$a\over b$}	S:ERR UnsupportedCommand@7 \over	A:ERR UnsupportedCommand@7 \over
+\tag{$\frac{a}{b}$}	S:ERR MisplacedToken@5 	A:ERR MisplacedToken@5 
+\operatorname{a\over b}x	S:ERR UnsupportedCommand@15 \over	A:ERR UnsupportedCommand@15 \over
+\mathrm{a\over b}	S:ERR UnsupportedCommand@9 \over	A:ERR UnsupportedCommand@9 \over
+\boxed{a\over b}	S:ERR UnsupportedCommand@8 \over	A:ERR UnsupportedCommand@8 \over
+\left.a\over b\right|	S:ERR UnsupportedCommand@7 \over	A:ERR UnsupportedCommand@7 \over
+\begin{array}{cc}a\over b&c\end{array}	S:ERR UnsupportedCommand@18 \over	A:ERR UnsupportedCommand@18 \over
+\begin{smallmatrix}a\over b\end{smallmatrix}	S:ERR UnsupportedCommand@20 \over	A:ERR UnsupportedCommand@20 \over
+\begin{split}a\over b&=c\end{split}	S:ERR UnsupportedCommand@14 \over	A:ERR UnsupportedCommand@14 \over
+\scriptstyle a\over b	S:ERR UnsupportedCommand@14 \over	A:ERR UnsupportedCommand@14 \over
+a\over\scriptstyle b	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+\sum_{i\over j} x	S:ERR UnsupportedCommand@7 \over	A:ERR UnsupportedCommand@7 \over
+\lim_{a\over b}	S:ERR UnsupportedCommand@7 \over	A:ERR UnsupportedCommand@7 \over
+\overbrace{a\over b}^{c\over d}	S:ERR UnsupportedCommand@12 \over	A:ERR UnsupportedCommand@12 \over
+\underset{a\over b}{x}	S:ERR UnsupportedCommand@11 \over	A:ERR UnsupportedCommand@11 \over
+\xrightarrow{a\over b}	S:ERR UnsupportedCommand@14 \over	A:ERR UnsupportedCommand@14 \over
+\sideset{_a^b}{_c^d}\sum x\over y	S:ERR UnsupportedCommand@26 \over	A:ERR UnsupportedCommand@26 \over
+\prescript{a\over b}{c}{x}	S:ERR UnsupportedCommand@12 \over	A:ERR UnsupportedCommand@12 \over
+x\over y\over z	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+a\over b\\c	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+\begin{gathered}a\over b\\c\end{gathered}	S:ERR UnsupportedCommand@17 \over	A:ERR UnsupportedCommand@17 \over
+\begin{cases}a&b\over c\end{cases}	S:ERR UnsupportedCommand@16 \over	A:ERR UnsupportedCommand@16 \over
+\label{a}\tag{1}a\over b	S:ERR UnsupportedCommand@17 \over	A:ERR UnsupportedCommand@17 \over
+a\over b\notag	S:ERR UnsupportedCommand@1 \over	A:ERR UnsupportedCommand@1 \over
+\ensuremath{a\over b}	S:ERR UnsupportedCommand@13 \over	A:ERR UnsupportedCommand@13 \over
+{}\over{}	S:ERR UnsupportedCommand@2 \over	A:ERR UnsupportedCommand@2 \over
+\left(\right.a\over b	S:ERR UnsupportedCommand@14 \over	A:ERR UnsupportedCommand@14 \over

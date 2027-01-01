@@ -1,0 +1,15 @@
+\sin(a\over b)	S:ERR UnsupportedCommand@6 \over	A:ERR UnsupportedCommand@6 \over
+\operatorname{f}a\over b	S:ERR UnsupportedCommand@17 \over	A:ERR UnsupportedCommand@17 \over
+\overline{x}\over y	S:ERR UnsupportedCommand@12 \over	A:ERR UnsupportedCommand@12 \over
+\begin{aligned}a\over b&=c\over d\end{aligned}	S:ERR UnsupportedCommand@16 \over	A:ERR UnsupportedCommand@16 \over
+\begin{aligned}a&=b\over c\end{aligned}	S:ERR UnsupportedCommand@19 \over	A:ERR UnsupportedCommand@19 \over
+\textcolor{red}{a\atop b}	S:ERR UnsupportedCommand@17 \atop	A:ERR UnsupportedCommand@17 \atop
+\textcolor{red}{n\brack k}	S:ERR UnsupportedCommand@17 \brack	A:ERR UnsupportedCommand@17 \brack
+\genfrac{}{}{0pt}{}{\color{red}a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\left(\right.a\over b	S:ERR UnsupportedCommand@14 \over	A:ERR UnsupportedCommand@14 \over
+\genfrac{[}{]}{0pt}{1}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+\begin{smallmatrix}a\over b\end{smallmatrix}	S:ERR UnsupportedCommand@20 \over	A:ERR UnsupportedCommand@20 \over
+\genfrac{}{}{0pt}{1}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+a\above 1pt b	S:ERR UnsupportedCommand@1 \above	A:ERR UnsupportedCommand@1 \above
+\genfrac{}{}{2pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:ERR UnsupportedCommand@0 \genfrac
+a\abovewithdelims() 1pt b	S:ERR UnsupportedCommand@1 \abovewithdelims	A:ERR UnsupportedCommand@1 \abovewithdelims

@@ -1,0 +1,100 @@
+a\over b	S:SAME	W=\frac{a}{b}	A:SAME
+x{a\over b}y	S:SAME	W=x\frac{a}{b}y	A:SAME
+{a+b\over c}	S:SAME	W=\frac{a+b}{c}	A:SAME
+a\atop b	S:SAME	W=\genfrac{}{}{0pt}{}{a}{b}	A:SAME
+n\choose k	S:SAME	W=\binom{n}{k}	A:SAME
+{n\choose k}	S:SAME	W=\binom{n}{k}	A:SAME
+n\brack k	S:SAME	W=\genfrac{[}{]}{0pt}{}{n}{k}	A:SAME
+n\brace k	S:SAME	W=\genfrac{\{}{\}}{0pt}{}{n}{k}	A:SAME
+a\overwithdelims() b	S:SAME	W=\left(\frac{a}{b}\right)	A:SAME
+a\atopwithdelims[] b	S:SAME	W=\genfrac{[}{]}{0pt}{}{a}{b}	A:SAME
+a\above 0pt b	S:SAME	W=\genfrac{}{}{0pt}{}{a}{b}	A:SAME
+a\above 1pt b	S:ERR UnsupportedCommand@1 \above	A:approx[\above…->\over(Replacement)]	A:SAME
+a\abovewithdelims() 0pt b	S:SAME	W=\binom{a}{b}	A:SAME
+\genfrac{}{}{}{}{a}{b}	S:SAME	W=\frac{a}{b}	A:SAME
+\genfrac(){0pt}{}{a}{b}	S:SAME	W=\binom{a}{b}	A:SAME
+\genfrac{(}{)}{0pt}{}{a}{b}	S:SAME	W=\binom{a}{b}	A:SAME
+\genfrac{}{}{}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleNotApplied)]	A:SAME
+\genfrac{}{}{}{1}{a}{b}	S:SAME	W=\frac{a}{b}	A:SAME
+\genfrac{}{}{}{0}{a}{b}	S:SAME	W=\frac{a}{b}	A:SAME
+\genfrac{}{}{}{1}{a}{b}	S:SAME	W=\tfrac{a}{b}	A:SAME
+\genfrac{(}{)}{0pt}{0}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleNotApplied)]	A:SAME
+\genfrac{(}{)}{0pt}{1}{a}{b}	S:SAME	W=\tbinom{a}{b}	A:SAME
+\genfrac{}{}{}{2}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleSizeOnly)]	A:SAME
+\genfrac{}{}{}{3}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleSizeOnly)]	A:SAME
+x^{\genfrac{}{}{}{2}{a}{b}}	S:SAME	W=x^{\frac{a}{b}}	A:SAME
+\genfrac{[}{]}{0pt}{1}{a}{b}	W=\genfrac{[}{]}{0pt}{1}{a}{b}
+\genfrac{.}{.}{}{}{a}{b}	S:SAME	W=\left.\frac{a}{b}\right.	A:SAME
+\genfrac{\langle}{\rangle}{}{}{a}{b}	S:SAME	W=\left\langle\frac{a}{b}\right\rangle	A:SAME
+\genfrac{}{)}{}{}{a}{b}	S:ERR InvalidDelimiter@8 	A:ERR InvalidDelimiter@8 
+\genfrac{}{}{2pt}{}{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac{…}{…}{…}{…}{a}{b}->\genfrac{…}{…}{}{…}{a}{b}(Replacement)]	A:SAME
+\genfrac{}{}{0.0mm}{}{a}{b}	S:SAME	W=\genfrac{}{}{0pt}{}{a}{b}	A:SAME
+\genfrac{}{}{abc}{}{a}{b}	S:ERR MisplacedToken@13 	A:ERR MisplacedToken@13 
+\genfrac{}{}{}{4}{a}{b}	S:ERR MisplacedToken@15 	A:ERR MisplacedToken@15 
+\genfrac{x}{y}{}{}{a}{b}	S:ERR InvalidDelimiter@9 	A:ERR InvalidDelimiter@9 
+\root 3\of x	S:SAME	W=\sqrt[3]{x}	A:SAME
+\root 3\of {x+1}	S:SAME	W=\sqrt[3]{x+1}	A:SAME
+\root n+1\of x^2	S:SAME	W=\sqrt[n+1]{x}^{2}	A:SAME
+\root {3}\of x	S:SAME	W=\sqrt[3]{x}	A:SAME
+\root\of x	S:SAME	W=\sqrt[]{x}	A:SAME
+\root \leftroot{2}3\of x	S:ERR UnsupportedCommand@6 \leftroot	A:approx[\leftroot{…}->(Replacement)]	A:SAME
+\root 3 x	S:ERR MissingArgument@0 \root	A:ERR MissingArgument@0 \root
+{\root 3} \of x	S:ERR MissingArgument@1 \root	A:ERR MissingArgument@1 \root
+\left(a\over b\right)	S:SAME	W=\left(\frac{a}{b}\right)	A:SAME
+\left(a\over b\middle| c\over d\right)	S:SAME	W=\left(\frac{a}{b}\middle|\frac{c}{d}\right)	A:SAME
+\sqrt{a\over b}	S:SAME	W=\sqrt{\frac{a}{b}}	A:SAME
+\sqrt[a\over b]{c}	S:SAME	W=\sqrt[\frac{a}{b}]{c}	A:SAME
+x^{a\over b}	S:SAME	W=x^{\frac{a}{b}}	A:SAME
+\begin{matrix}a\over b&c\\d&e\atop f\end{matrix}	S:SAME	W=\begin{matrix}\n  \frac{a}{b} & c\\\n  d & \genfrac{}{}{0pt}{}{e}{f}\n\end{matrix}	A:SAME
+\begin{aligned}a\over b&=c\over d\end{aligned}	S:DIFF	W=\begin{aligned}\frac{a}{b} & \frac{=c}{d}\end{aligned}	A:DIFF
+a\over b\over c	S:ERR MisplacedToken@8 	A:ERR MisplacedToken@8 
+{a\over b\over c}	S:ERR MisplacedToken@9 	A:ERR MisplacedToken@9 
+\color{red}a\over b	S:ERR MisplacedToken@0 	A:ERR MisplacedToken@0 
+{a\color{red}b\over c}	S:ERR MisplacedToken@2 	A:ERR MisplacedToken@2 
+{a\over\color{red}b c}	S:SAME	W=\frac{a}{\color[HTML]{FF0000}bc}	A:SAME
+\color{red}{a\over b}	S:SAME	W=\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}	A:SAME
+\textcolor{red}{a\over b}	S:SAME	W=\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}	A:SAME
+{\displaystyle a\over b}	S:SAME	W=\frac{\textstyle a}{b}	A:SAME
+\sin x\over y	S:SAME	W=\frac{\sin x}{y}	A:SAME
+\sum_i a\over b	S:SAME	W=\frac{\sum_{i}a}{b}	A:SAME
+\over b	S:SAME	W=\frac{}{b}	A:SAME
+a\over	S:SAME	W=\frac{a}{}	A:SAME
+x^\over	S:ERR MisplacedToken@2 	A:ERR MisplacedToken@2 
+\frac\over b	S:ERR MisplacedToken@5 	A:ERR MisplacedToken@5 
+{a\over b}+{c\atop d}	S:SAME	W=\frac{a}{b}+\genfrac{}{}{0pt}{}{c}{d}	A:SAME
+\text{a \over b}	S:SAME	W=\text{a \textbackslash{}over b}	A:SAME
+\overline{x}\over y	S:SAME	W=\frac{\overline{x}}{y}	A:SAME
+a\over b\tag{1}	S:SAME	W=\frac{a}{b}\tag{1}	A:SAME
+\begin{equation}a\over b\end{equation}	S:SAME	W=\begin{equation}\n  \frac{a}{b}\n\end{equation}	A:SAME
+\xrightarrow[a\over b]{c}	S:SAME	W=\xrightarrow[\frac{a}{b}]{c}	A:SAME
+\ab(a\over b)	S:SAME	W=\left(\frac{a}{b}\right)	A:SAME
+a\over b	S:SAME	W=\frac{a}{b}	A:SAME
+1\over 2	S:SAME	W=\frac{1}{2}	A:SAME
+\ab(a\over b)	S:SAME	W=\left(\frac{a}{b}\right)	A:SAME
+\tag{1}a\over b	S:SAME	W=\frac{a}{b}\tag{1}	A:SAME
+\frac{a\over b}{c}	S:SAME	W=\frac{\frac{a}{b}}{c}	A:SAME
+\genfrac\langle\rangle{}{}{a}{b}	S:SAME	W=\left\langle\frac{a}{b}\right\rangle	A:SAME
+\sin(a\over b)	W=\frac{\sin(a}{b)}
+\text{$a\over b$}	W=\text{\$a\textbackslash{}over b\$}
+\begin{cases}a\over b&x\\c\end{cases}	S:SAME	W=\begin{cases}\n  \frac{a}{b} & x\\\n  c &\n\end{cases}	A:SAME
+\begin{gather}a\over b\\c\end{gather}	S:SAME	W=\begin{gather}\n  \frac{a}{b}\\\n  c\n\end{gather}	A:SAME
+\begin{align}a\over b&=c\end{align}	S:SAME	W=\begin{align}\n  \frac{a}{b} &= c\n\end{align}	A:SAME
+\overset{a\over b}{x}	S:SAME	W=\overset{\frac{a}{b}}{x}	A:SAME
+{a\over b}\over c	S:SAME	W=\frac{\frac{a}{b}}{c}	A:SAME
+a\above1.5pt b	S:ERR UnsupportedCommand@1 \above	A:approx[\above…->\over(Replacement)]	A:SAME
+a\above b	S:ERR MissingArgument@8 \above	A:ERR MissingArgument@8 \above
+a\above -0pt b	S:SAME	W=\genfrac{}{}{0pt}{}{a}{b}	A:SAME
+a\above 0pt\relax b	S:ERR UnsupportedCommand@11 \relax	A:ERR UnsupportedCommand@11 \relax
+a\above.5em b	S:ERR UnsupportedCommand@1 \above	A:approx[\above…->\over(Replacement)]	A:SAME
+\label{x}a\over b	S:SAME	W=\frac{a}{b}	A:SAME
+a\over b\label{x}	S:SAME	W=\frac{a}{b}	A:SAME
+\operatorname{f}a\over b	S:SAME	W=\frac{\operatorname{f}a}{b}	A:SAME
+\genfrac\langle\rangle{0pt}{}{a}{b}	W=\genfrac{\langle}{\rangle}{0pt}{}{a}{b}
+\genfrac{|}{|}{0pt}{}{a}{b}	W=\genfrac{|}{|}{0pt}{}{a}{b}
+\genfrac{.}{.}{0pt}{}{a}{b}	W=\genfrac{.}{.}{0pt}{}{a}{b}
+\genfrac{[}{.}{0pt}{}{a}{b}	W=\genfrac{[}{.}{0pt}{}{a}{b}
+\left[\genfrac{}{}{0pt}{}{a}{b}c\right]	W=\left[\genfrac{}{}{0pt}{}{a}{b}c\right]
+\genfrac{}{}{0pt}{}{a}{b}	S:SAME	W=\genfrac{}{}{0pt}{}{a}{b}	A:SAME
+\genfrac{}{}{0pt}{0}{a}{b}	W=\genfrac{}{}{0pt}{}{a}{b}
+\genfrac{}{}{0pt}{1}{a}{b}	W=\genfrac{}{}{0pt}{1}{a}{b}
+\genfrac{(}{)}{}{}{a}{b}	S:SAME	W=\left(\frac{a}{b}\right)	A:SAME

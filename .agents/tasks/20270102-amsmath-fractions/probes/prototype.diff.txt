@@ -1,0 +1,481 @@
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs b/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
+index 22da3c7..b9969fe 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
+@@ -60,20 +60,27 @@ internal sealed partial class LatexParser
+     private List<XElement> Fraction(string command, string token, int position)
+     {
+         if (command == "cfrac" && Peek() == "[") throw Error(LatexErrorKind.UnsupportedCommand, detail: token);
++        MathStyle? target = command is "dfrac" or "dbinom" or "cfrac" ? MathStyle.D : command is "tfrac" or "tbinom" ? MathStyle.T : null;
++        var binomial = command is "binom" or "dbinom" or "tbinom";
++        return FractionParts(token, position, target, !binomial, binomial ? ("(", ")") : null,
++            () => Argument(token), () => Argument(token), binomial ? @"\binom" : @"\frac");
++    }
++
++    private List<XElement> FractionParts(string token, int position, MathStyle? target, bool bar, (string Left, string Right)? delimiters,
++        Func<List<XElement>> numerator, Func<List<XElement>> denominator, string? replacement)
++    {
+         var savedStyle = this.style;
+         var savedReducedContext = this.reducedContext;
+-        var scope = command is "dfrac" or "dbinom" or "cfrac" or "tfrac" or "tbinom"
+-            ? StartStyle(command[0] is 'd' or 'c' ? MathStyle.D : MathStyle.T, token, position) : null;
++        var scope = target is { } style ? StartStyle(style, token, position) : null;
+         this.fractions++;
+         var partStyle = this.FractionStyle;
+         var partSize = this.style == MathStyle.T && this.FullSizeContext ? -1 : 0;
+-        var binomial = command is "binom" or "dbinom" or "tbinom";
+-        var fraction = E("f", binomial ? E("fPr", Val("type", "noBar")) : null,
+-            E("num", SizeBox(StyleArgument(token, partStyle), partSize)), E("den", SizeBox(StyleArgument(token, partStyle), partSize)));
+-        List<XElement> result = [binomial ? Delimiter("(", ")", fraction) : fraction];
++        var fraction = E("f", bar ? null : E("fPr", Val("type", "noBar")),
++            E("num", SizeBox(InStyle(partStyle, numerator), partSize)), E("den", SizeBox(InStyle(partStyle, denominator), partSize)));
++        List<XElement> result = [delimiters is { } pair ? Delimiter(pair.Left, pair.Right, fraction) : fraction];
+         if (scope is not null)
+         {
+-            FinishStyle(scope, replacement: binomial ? @"\binom" : @"\frac");
++            FinishStyle(scope, replacement: replacement);
+             result = StyleBox(result, scope);
+         }
+         this.style = savedStyle;
+@@ -81,6 +88,207 @@ internal sealed partial class LatexParser
+         return result;
+     }
+ 
++    private static readonly System.Text.RegularExpressions.Regex Dimension =
++        new(@"\G[ \t\r\n]*([+-]?)([0-9]*[.,]?[0-9]*)[ \t\r\n]*(pt|mm|cm|in|ex|em|bp|pc|dd|cc|sp)", RegexOptions.IgnoreCase);
++
++    // True for a rule: an empty thickness or a nonzero one; false for a zero thickness.
++    private bool RuleThickness(string text, int textPosition, string token, int position)
++    {
++        if (text.Trim().Length == 0) return true;
++        var match = Dimension.Match(text, 0);
++        if (!match.Success || match.Length != text.TrimEnd().Length || match.Groups[2].Value.Trim('.', ',').Length == 0)
++            throw Error(LatexErrorKind.MisplacedToken, textPosition);
++        if (match.Groups[2].Value.All(c => c is '0' or '.' or ',')) return false;
++        if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
++        this.parserApproximations.Add((position, token));
++        return true;
++    }
++
++    private string? DelimiterArgument(string token)
++    {
++        if (Peek() == "") throw Error(LatexErrorKind.MissingArgument, detail: token);
++        var start = this.index;
++        if (Peek() != "{")
++        {
++            var single = ReadDelimiter();
++            recorder?.Raw(start, this.index);
++            return single;
++        }
++        Take();
++        string? result = null;
++        if (Peek() != "}") result = ReadDelimiter();
++        if (Peek() != "}") throw Error(LatexErrorKind.InvalidDelimiter, start);
++        Take();
++        recorder?.Raw(start, this.index);
++        return result;
++    }
++
++    private List<XElement> GeneralizedFraction(string token, int position)
++    {
++        var leftPosition = this.index;
++        var left = DelimiterArgument(token);
++        var right = DelimiterArgument(token);
++        if ((left is null) != (right is null)) throw Error(LatexErrorKind.InvalidDelimiter, leftPosition);
++        Peek();
++        var thicknessPosition = this.index + 1;
++        var bar = RuleThickness(RawGroup(token), thicknessPosition, token, position);
++        Peek();
++        var stylePosition = this.index + 1;
++        MathStyle? target = RawGroup(token).Trim() switch
++        {
++            "" => null,
++            "0" => MathStyle.D,
++            "1" => MathStyle.T,
++            "2" => MathStyle.S,
++            "3" => MathStyle.SS,
++            _ => throw Error(LatexErrorKind.MisplacedToken, stylePosition),
++        };
++        return FractionParts(token, position, target, bar, left is null ? null : (left, right!),
++            () => Argument(token), () => Argument(token), null);
++    }
++
++    private List<XElement> RootOf(string token, int position)
++    {
++        // \root reads its degree up to \of at the same brace level, as TeX reads a delimited argument.
++        var start = this.index;
++        var depth = 0;
++        var of = -1;
++        try
++        {
++            while (true)
++            {
++                var next = Peek();
++                if (next == "" || depth == 0 && next == "}") throw Error(LatexErrorKind.MissingArgument, position, token);
++                if (depth == 0 && next == @"\of") { of = this.index; break; }
++                if (next == "{") depth++;
++                if (next == "}") depth--;
++                Take();
++            }
++        }
++        finally { this.index = start; this.peekedIndex = -1; }
++        var savedLimit = this.limit;
++        List<XElement> degree;
++        recorder?.Begin(StructureRecorder.Kind.Body, start);
++        try
++        {
++            SetLimit(of);
++            var saved = this.inRootDegree;
++            this.inRootDegree = true;
++            degree = InStyle(MathStyle.SS, () => Sequence(() => this.index == this.limit, scopeEnd: parser => parser.index == parser.limit));
++            this.inRootDegree = saved;
++        }
++        finally { SetLimit(savedLimit); }
++        recorder?.End(of);
++        recorder?.Token(of, of + 3);
++        Take();
++        return [E("rad", E("radPr", Val("degHide", "0")), E("deg", degree), E("e", Argument(token)))];
++    }
++
++    private static bool IsInfix(string token) => token is @"\over" or @"\atop" or @"\above" or @"\overwithdelims"
++        or @"\atopwithdelims" or @"\abovewithdelims" or @"\choose" or @"\brace" or @"\brack";
++
++    private static readonly Regex InfixName = new(@"\\(?:over|atop|above|overwithdelims|atopwithdelims|abovewithdelims|choose|brace|brack)(?![A-Za-z])");
++
++    private List<int>? infixNames;
++
++    // The first fraction command at the level of each sequence a probe read, by the index of the sequence's first token.
++    private Dictionary<int, int>? infixScan;
++
++    // Reads the items of a sequence with a probe parser, as TeX reads a math list, to find a fraction command at its level.
++    private int FindInfix(Func<LatexParser, bool> end, bool alignment)
++    {
++        this.infixNames ??= InfixName.Matches(this.source).Cast<Match>().Select(match => match.Index).ToList();
++        var next = this.infixNames.BinarySearch(this.index);
++        if (next < 0) next = ~next;
++        if (next == this.infixNames.Count || this.infixNames[next] >= this.limit) return -1;
++        this.infixScan ??= [];
++        if (this.infixScan.TryGetValue(this.index, out var known)) return known < this.limit ? known : -1;
++        var start = this.index;
++        var probe = new LatexParser(new LatexInput(this.source, this.mode), approximations is null ? null : [])
++        {
++            index = this.index,
++            limit = this.limit,
++            nesting = this.nesting,
++            style = this.style,
++            reducedContext = this.reducedContext,
++            inRootDegree = this.inRootDegree,
++            probeItems = true,
++            infixScan = [],
++        };
++        try
++        {
++            while (true)
++            {
++                var token = probe.Peek();
++                var found = end(probe) || alignment && token == "&" ? -1 : IsInfix(token) ? probe.index : -2;
++                if (found > -2)
++                {
++                    // Keep what the probe found in nested sequences only when it read them without an error.
++                    foreach (var entry in probe.infixScan) this.infixScan[entry.Key] = entry.Value;
++                    return this.infixScan[start] = found;
++                }
++                if (StyleCommand(token) is not null) { probe.Take(); continue; }
++                if (token == @"\color") { probe.ColorDeclaration(); continue; }
++                if (token is TagCommand or @"\notag" or @"\nonumber") { probe.ReadNumberCommand(token, new Row()); continue; }
++                if (token.Length == 0) return -1;
++                probe.Atom();
++            }
++        }
++        catch (LatexConversionException exception) when (exception.Kind != LatexErrorKind.NestingLimit)
++        {
++            return -1;
++        }
++    }
++
++    private List<XElement> InfixFraction(int infix, Func<bool> stop, bool alignment, Row? row)
++    {
++        var savedLimit = this.limit;
++        var start = this.index;
++        this.index = infix;
++        this.peekedIndex = -1;
++        var token = Take();
++        var withDelimiters = token.EndsWith("withdelims", StringComparison.Ordinal);
++        (string, string)? delimiters = token switch
++        {
++            @"\choose" => ("(", ")"),
++            @"\brace" => ("{", "}"),
++            @"\brack" => ("[", "]"),
++            _ when withDelimiters => (ReadDelimiter(), ReadDelimiter()),
++            _ => null,
++        };
++        var bar = token is @"\over" or @"\overwithdelims";
++        if (token is @"\above" or @"\abovewithdelims")
++        {
++            Peek();
++            var dimensionPosition = this.index;
++            var match = Dimension.Match(this.source, this.index);
++            if (!match.Success || match.Groups[2].Value.Trim('.', ',').Length == 0) throw Error(LatexErrorKind.MissingArgument, dimensionPosition, token);
++            this.index += match.Length;
++            this.peekedIndex = -1;
++            bar = RuleThickness(match.Value.Trim(), dimensionPosition, token, infix);
++        }
++        var denominatorStart = this.index;
++        this.index = start;
++        this.peekedIndex = -1;
++        return FractionParts(token, infix, null, bar, delimiters,
++            () =>
++            {
++                try
++                {
++                    SetLimit(infix);
++                    return Sequence(() => this.index == this.limit, row, numerator: true);
++                }
++                finally { SetLimit(savedLimit); }
++            },
++            () =>
++            {
++                recorder?.Token(infix, denominatorStart);
++                this.index = denominatorStart;
++                this.peekedIndex = -1;
++                return Sequence(() => stop() || alignment && Peek() == "&", row);
++            }, null);
++    }
++
+     private List<XElement> SkewedFraction(string command, string token, int position)
+     {
+         this.fractions++;
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Delimiters.cs b/CorrectEqn.Core/Parsing/LatexParser.Delimiters.cs
+index 0cd03cd..9400f09 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Delimiters.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Delimiters.cs
+@@ -136,7 +136,7 @@ internal sealed partial class LatexParser
+         List<XElement> content = [Run(begin)];
+         ApplyColor(content, this.activeColor);
+         recorder?.Begin(StructureRecorder.Kind.Body, this.index);
+-        content.AddRange(SequenceContent(() => this.index == this.limit));
++        content.AddRange(SequenceContent(() => this.index == this.limit, scopeEnd: parser => parser.index == parser.limit));
+         recorder?.End(this.index);
+         return content;
+     }
+@@ -179,7 +179,8 @@ internal sealed partial class LatexParser
+         recorder?.Begin(StructureRecorder.Kind.Body, this.index);
+         while (true)
+         {
+-            entries.Add(E("e", SequenceContent(() => Peek() == @"\middle" || (end is null ? Peek() == @"\right" : this.index == this.limit), continued: scopes)));
++            entries.Add(E("e", SequenceContent(() => Peek() == @"\middle" || (end is null ? Peek() == @"\right" : this.index == this.limit), continued: scopes,
++                scopeEnd: parser => parser.Peek() == @"\middle" || (end is null ? parser.Peek() == @"\right" : parser.index == parser.limit))));
+             if (end is not null && this.index == this.limit) break;
+             if (Take() == @"\right")
+             {
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
+index 7b474a9..be70b47 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
+@@ -69,7 +69,8 @@ internal sealed partial class LatexParser
+             while (true)
+             {
+                 var content = InStyle(matrix ? (name == "smallmatrix" ? MathStyle.S : MathStyle.T) : MathStyle.D,
+-                    () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : shared ?? row, alignment, name is "align" or "align*" or "aligned"));
++                    () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : shared ?? row, alignment, name is "align" or "align*" or "aligned",
++                        scopeEnd: parser => parser.EnvironmentEntryEnd(equation, matrix)));
+                 if (matrix) cells.Add(E("e", content));
+                 else row.Content.AddRange(content);
+                 if (!matrix || Peek() != "&") break;
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Styles.cs b/CorrectEqn.Core/Parsing/LatexParser.Styles.cs
+index 570731a..ca08a8f 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Styles.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Styles.cs
+@@ -63,7 +63,7 @@ internal sealed partial class LatexParser
+         if (scope.From == scope.To) return;
+         var size = Level(scope.From) - Level(scope.To);
+         var fullSizeDisplay = scope.FullSizeContext && Level(scope.To) == 0;
+-        var fractionScope = scope.Command is @"\dfrac" or @"\dbinom" or @"\cfrac" or @"\tfrac" or @"\tbinom";
++        var fractionScope = scope.Command is @"\dfrac" or @"\dbinom" or @"\cfrac" or @"\tfrac" or @"\tbinom" or @"\genfrac";
+         if (!(smallMatrix && scope.From == MathStyle.SS) && (this.fractions == scope.Fractions || fullSizeDisplay)
+             && ((scope.From == MathStyle.D) == (scope.To == MathStyle.D) || this.largeOperators[(int)scope.To] == scope.Operators
+                 || fullSizeDisplay && fractionScope)
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index 005cc7e..f023dd6 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -75,7 +75,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+         if (this.index == this.source.Length) throw Error(LatexErrorKind.Empty);
+         var row = new Row();
+         this.numberingRow = this.mode == MathMode.Display ? row : null;
+-        row.Content.AddRange(Sequence(() => this.index == this.source.Length, row));
++        row.Content.AddRange(Sequence(() => this.index == this.source.Length, row, scopeEnd: parser => parser.index == parser.source.Length));
+         // An outer switch is checked after its nested switches, but must be reported first.
+         if (approximations is null && this.styleApproximations.Count > 0)
+         {
+@@ -96,6 +96,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+                     @"\nicefrac" => "[\u2026]{a}{b}",
+                     @"\overbracket" or @"\underbracket" => "[\u2026][\u2026]{x}",
+                     @"\mathrlap" => "[\u2026]{x}",
++                    @"\genfrac" => "{\u2026}{\u2026}{\u2026}{\u2026}{a}{b}",
++                    @"\above" or @"\abovewithdelims" => "\u2026",
+                     _ => "{\u2026}" + (Command == @"\textcolor" ? "{x}" : ""),
+                 };
+                 var replacement = Command switch
+@@ -107,6 +109,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+                     @"\sfrac" or @"\nicefrac" => Command + "{a}{b}",
+                     @"\overbracket" or @"\underbracket" or @"\mathrlap" => Command + "{x}",
+                     @"\textcolor" => "x",
++                    @"\genfrac" => "\\genfrac{\u2026}{\u2026}{}{\u2026}{a}{b}",
++                    @"\above" => @"\over",
++                    @"\abovewithdelims" => @"\overwithdelims" + "\u2026",
+                     _ => "",
+                 };
+                 positioned.Add((Position, new Approximation(Command, Command + suffix, replacement)));
+@@ -177,20 +182,22 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+         return token;
+     }
+ 
+-    private List<XElement> Sequence(Func<bool> stop, Row? row = null, bool alignment = false, bool pairGaps = false)
++    private List<XElement> Sequence(Func<bool> stop, Row? row = null, bool alignment = false, bool pairGaps = false, Func<LatexParser, bool>? scopeEnd = null, bool numerator = false)
+     {
+         var savedStyle = this.style;
+         var savedReducedContext = this.reducedContext;
+         var savedColor = this.activeColor;
+-        var result = SequenceContent(stop, row, alignment, savedColor, pairGaps: pairGaps);
++        var result = SequenceContent(stop, row, alignment, savedColor, pairGaps: pairGaps, scopeEnd: scopeEnd, numerator: numerator);
+         this.activeColor = savedColor;
+         this.style = savedStyle;
+         this.reducedContext = savedReducedContext;
+         return result;
+     }
+ 
+-    private List<XElement> SequenceContent(Func<bool> stop, Row? row = null, bool alignment = false, string? entryColor = null, List<StyleScope>? continued = null, bool pairGaps = false)
++    private List<XElement> SequenceContent(Func<bool> stop, Row? row = null, bool alignment = false, string? entryColor = null, List<StyleScope>? continued = null, bool pairGaps = false, Func<LatexParser, bool>? scopeEnd = null, bool numerator = false)
+     {
++        var cellStart = scopeEnd is not null;
++        var cellKey = -1;
+         // Each prefix is the content before one nested switch. Delimiter segments share
+         // scopes, but build separate boxes because a box cannot span two m:e arguments.
+         var scopes = continued ?? [];
+@@ -204,11 +211,41 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+         {
+             var token = Peek();
+             if (stop()) break;
++            if (cellStart && this.probeItems)
++            {
++                cellStart = false;
++                if (this.infixScan is not null && !this.infixScan.ContainsKey(this.index))
++                {
++                    cellKey = this.index;
++                    this.infixScan[cellKey] = -1;
++                }
++            }
++            if (cellStart)
++            {
++                cellStart = false;
++                if (FindInfix(scopeEnd!, alignment) is var infix and >= 0)
++                {
++                    var infixColor = this.activeColor;
++                    var fraction = InfixFraction(infix, stop, alignment, row);
++                    ApplyColor(fraction, infixColor);
++                    var fractionIndex = result.Count;
++                    AppendSequence(result, fraction);
++                    items.Add(new SequenceItem(@"\frac", result, fraction, fractionIndex, this.style, infixColor));
++                    continue;
++                }
++            }
+             if (token == @"\color")
+             {
++                if (numerator) throw Error(LatexErrorKind.MisplacedToken, this.index);
+                 ColorDeclaration();
+                 continue;
+             }
++            if (this.probeItems && IsInfix(token))
++            {
++                if (cellKey >= 0 && this.infixScan![cellKey] < 0) this.infixScan[cellKey] = this.index;
++                Take();
++                continue;
++            }
+             // The first non-color item starts at the top level, before any nested sequence can start.
+             this.firstNonColorPosition ??= this.index;
+             if (StyleCommand(token) is MathStyle target)
+@@ -244,6 +281,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+                 this.activeColor = entryColor;
+                 if (pairGaps && cell % 2 == 0) result.Add(Run("\u2003"));
+                 result.Add(Run("&"));
++                cellStart = scopeEnd is not null;
++                cellKey = -1;
+                 continue;
+             }
+             if (token is TagCommand or @"\notag" or @"\nonumber")
+@@ -494,6 +533,10 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             "textcolor" => TextColor(token, position),
+             _ when HasTextArgument(token) => command == "label" ? ReadLabel(token, position) : Text(token),
+             "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token, position),
++            "genfrac" => GeneralizedFraction(token, position),
++            "root" => RootOf(token, position),
++            "over" or "atop" or "above" or "overwithdelims" or "atopwithdelims" or "abovewithdelims" or "choose" or "brace" or "brack"
++                => throw Error(LatexErrorKind.MisplacedToken, position),
+             "ensuremath" => Argument(token),
+             "bmod" or "pmod" or "mod" or "pod" => Modulo(command, token),
+             "sfrac" or "nicefrac" => SkewedFraction(command, token, position),
+@@ -525,7 +568,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     private List<XElement> Group()
+     {
+         recorder?.Begin(StructureRecorder.Kind.Body, this.index);
+-        var content = Sequence(() => Peek() == "}");
++        var content = Sequence(() => Peek() == "}", scopeEnd: parser => parser.Peek() == "}");
+         recorder?.End(this.index);
+         Take();
+         return content;
+@@ -606,7 +649,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+         Take();
+         var saved = this.inRootDegree;
+         this.inRootDegree |= rootDegree;
+-        var content = Sequence(() => Peek() == "]");
++        var content = Sequence(() => Peek() == "]", scopeEnd: parser => parser.Peek() == "]");
+         this.inRootDegree = saved;
+         Take();
+         recorder?.End(this.index);
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+index b5a715e..db57f59 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+@@ -224,10 +224,11 @@ public static partial class OmmlLatexWriter
+     private static string Delimiters(XElement node, Style style)
+     {
+         var entries = node.Elements(M + "e").ToArray();
+-        if (entries.Length == 1 && entries[0].Element(M + "f") is { } fraction && Property(fraction, "type") == "noBar")
+-            return Fraction(fraction, style);
+         var left = Property(node, "begChr") ?? "(";
+         var right = Property(node, "endChr") ?? ")";
++        if (entries.Length == 1 && entries[0].Elements().Count() == 1 && entries[0].Element(M + "f") is { } fraction
++            && Property(fraction, "type") == "noBar" && Property(node, "sepChr") is null)
++            return Fraction(fraction, style, (left, right));
+         if (entries.Length == 1 && entries[0].Elements().Count() == 1 && entries[0].Element(M + "m") is { } matrix)
+         {
+             if (matrix.Element(M + "mPr") is null)
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
+index 03ce55c..ad5e62d 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
+@@ -186,7 +186,7 @@ public static partial class OmmlLatexWriter
+         return sub + sup;
+     }
+ 
+-    private static string Fraction(XElement node, Style style)
++    private static string Fraction(XElement node, Style style, (string Left, string Right)? delimiters = null)
+     {
+         var numerator = Child(node, "num");
+         var denominator = Child(node, "den");
+@@ -214,6 +214,14 @@ public static partial class OmmlLatexWriter
+                 partStyle = style.WithSize(false, true);
+             }
+         }
++        // A stack without a rule is \binom only between parentheses; otherwise \genfrac spells its delimiters.
++        if (name.EndsWith("binom", StringComparison.Ordinal) && delimiters != ("(", ")"))
++        {
++            var (left, right) = delimiters ?? ("", "");
++            var level = name[0] switch { 'd' => "0", 't' => "1", _ => "" };
++            return @"\genfrac" + Braces(delimiters is null ? "" : DelimiterToken(left)) + Braces(delimiters is null ? "" : DelimiterToken(right))
++                + "{0pt}" + Braces(level) + Braces(Sequence(numerator, partStyle)) + Braces(Sequence(denominator, partStyle));
++        }
+         return @"\" + name + Braces(Sequence(numerator, partStyle)) + Braces(Sequence(denominator, partStyle));
+     }
+ 

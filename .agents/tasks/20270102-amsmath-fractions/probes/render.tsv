@@ -1,0 +1,21 @@
+# Render samples for 20270102-amsmath-fractions, prototype Core. Each G sample (a stack without a rule from \genfrac)
+# is followed by the B sample with the same characters that main already converts: the same stack in \binom's
+# parentheses. Compare the stacks (the size and position of both parts, no rule), not the delimiters.
+# G7 has the null delimiters of \genfrac{.}{.}; its partner is G1 (same stack without an m:d).
+G1	Inline	x\genfrac{}{}{0pt}{}{a}{b}y
+B1	Inline	x\binom{a}{b}y
+G2	Display	x\genfrac{}{}{0pt}{}{a}{b}y
+B2	Display	x\binom{a}{b}y
+G3	Inline	\genfrac[]{0pt}{}{n}{k}
+B3	Inline	\binom{n}{k}
+G4	Display	\genfrac\{\}{0pt}{}{n}{k}
+B4	Display	\binom{n}{k}
+G5	Display	\genfrac{}{}{0pt}{1}{a}{b}
+B5	Display	\tbinom{a}{b}
+G6	Inline	x^{\genfrac{}{}{0pt}{}{a}{b}}
+B6	Inline	x^{\binom{a}{b}}
+G7	Inline	x\genfrac{.}{.}{0pt}{}{a}{b}y
+G8	Inline	\textcolor{red}{\genfrac{}{}{0pt}{}{a}{b}}
+B8	Inline	\textcolor{red}{\binom{a}{b}}
+G9	Display	\frac{1}{\genfrac{}{}{0pt}{}{a}{b}}
+B9	Display	\frac{1}{\binom{a}{b}}

@@ -1,0 +1,9 @@
+# Render samples for 20270102-amsmath-fractions, third round, prototype Core: does a display \genfrac with style 1
+# (text style) draw its stack as the text-style spellings that already exist draw theirs? Same letters on each row.
+T1	Display	x\genfrac{}{}{0pt}{1}{a}{b}y
+T2	Display	x\tfrac{a}{b}y
+T3	Display	x\tbinom{a}{b}y
+T4	Display	x\genfrac{}{}{}{1}{a}{b}y
+I1	Inline	x\genfrac{}{}{0pt}{}{a}{b}y
+I2	Inline	x\frac{a}{b}y
+I3	Inline	x\binom{a}{b}y

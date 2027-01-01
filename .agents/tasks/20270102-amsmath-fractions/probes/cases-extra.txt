@@ -1,0 +1,15 @@
+\sin(a\over b)	\frac{\sin(a}{b)}
+\operatorname{f}a\over b	\frac{\operatorname{f}a}{b}
+\overline{x}\over y	\frac{\overline{x}}{y}
+\begin{aligned}a\over b&=c\over d\end{aligned}	\begin{aligned}\frac{a}{b}&\frac{=c}{d}\end{aligned}
+\begin{aligned}a&=b\over c\end{aligned}	\begin{aligned}a&\frac{=b}{c}\end{aligned}
+\textcolor{red}{a\atop b}	\textcolor{red}{\genfrac{}{}{0pt}{}{a}{b}}
+\textcolor{red}{n\brack k}	\textcolor{red}{\genfrac{[}{]}{0pt}{}{n}{k}}
+\genfrac{}{}{0pt}{}{\color{red}a}{b}
+\left(\right.a\over b	\frac{\left(\right.a}{b}
+\genfrac{[}{]}{0pt}{1}{a}{b}	\left[{\textstyle\genfrac{}{}{0pt}{}{a}{b}}\right]	display
+\begin{smallmatrix}a\over b\end{smallmatrix}	\begin{smallmatrix}\frac{a}{b}\end{smallmatrix}
+\genfrac{}{}{0pt}{1}{a}{b}	{\textstyle\genfrac{}{}{0pt}{}{a}{b}}	display
+a\above 1pt b	a\over b
+\genfrac{}{}{2pt}{}{a}{b}	\frac{a}{b}
+a\abovewithdelims() 1pt b	a\overwithdelims() b

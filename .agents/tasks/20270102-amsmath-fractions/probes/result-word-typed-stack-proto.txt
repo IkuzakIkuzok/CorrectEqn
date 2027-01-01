@@ -1,0 +1,6 @@
+stack	f type=U+006EU+006FU+0042U+0061U+0072	\genfrac{}{}{0pt}{}{a}{b}
+stack in ()	d f type=U+006EU+006FU+0042U+0061U+0072	\binom{a}{b}
+stack in []	d begChr=U+005B endChr=U+005D f type=U+006EU+006FU+0042U+0061U+0072	\genfrac{[}{]}{0pt}{}{a}{b}
+stack in {}	d begChr=U+007B endChr=U+007D f type=U+006EU+006FU+0042U+0061U+0072	\genfrac{\{}{\}}{0pt}{}{a}{b}
+x stack y	d f type=U+006EU+006FU+0042U+0061U+0072	x\binom{a}{b}y
+stack and c in []	d begChr=U+005B endChr=U+005D f type=U+006EU+006FU+0042U+0061U+0072	\left[\genfrac{}{}{0pt}{}{a}{b}c\right]

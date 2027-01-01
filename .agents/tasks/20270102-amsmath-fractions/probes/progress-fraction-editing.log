@@ -1,0 +1,50 @@
+﻿02:39:30 start
+02:39:35 $a\atop b$ type z at 0
+02:39:36 $a\atop b$ type z at 1
+02:39:36 $a\atop b$ type z at 2
+02:39:37 $a\atop b$ type z at 3
+02:39:37 $a\atop b$ type z at 4
+02:39:38 $a\atop b$ type z at 5
+02:39:38 $a\atop b$ type z at 6
+02:39:39 $a\atop b$ type z at 7
+02:39:39 $a\atop b$ Backspace after
+02:39:40 $a\atop b$ Backspace twice after
+02:39:40 $a\atop b$ Delete before
+02:39:41 $\frac{a}{b}$ type z at 0
+02:39:41 $\frac{a}{b}$ type z at 1
+02:39:42 $\frac{a}{b}$ type z at 2
+02:39:42 $\frac{a}{b}$ type z at 3
+02:39:43 $\frac{a}{b}$ type z at 4
+02:39:43 $\frac{a}{b}$ type z at 5
+02:39:44 $\frac{a}{b}$ type z at 6
+02:39:44 $\frac{a}{b}$ type z at 7
+02:39:45 $\frac{a}{b}$ Backspace after
+02:39:45 $\frac{a}{b}$ Backspace twice after
+02:39:46 $\frac{a}{b}$ Delete before
+02:39:47 $n\brack k$ type z at 0
+02:39:47 $n\brack k$ type z at 1
+02:39:48 $n\brack k$ type z at 2
+02:39:48 $n\brack k$ type z at 3
+02:39:49 $n\brack k$ type z at 4
+02:39:49 $n\brack k$ type z at 5
+02:39:50 $n\brack k$ type z at 6
+02:39:50 $n\brack k$ type z at 7
+02:39:51 $n\brack k$ type z at 8
+02:39:51 $n\brack k$ type z at 9
+02:39:52 $n\brack k$ Backspace after
+02:39:52 $n\brack k$ Backspace twice after
+02:39:53 $n\brack k$ Delete before
+02:39:54 $\binom{n}{k}$ type z at 0
+02:39:54 $\binom{n}{k}$ type z at 1
+02:39:55 $\binom{n}{k}$ type z at 2
+02:39:55 $\binom{n}{k}$ type z at 3
+02:39:56 $\binom{n}{k}$ type z at 4
+02:39:56 $\binom{n}{k}$ type z at 5
+02:39:57 $\binom{n}{k}$ type z at 6
+02:39:57 $\binom{n}{k}$ type z at 7
+02:39:58 $\binom{n}{k}$ type z at 8
+02:39:58 $\binom{n}{k}$ type z at 9
+02:39:59 $\binom{n}{k}$ Backspace after
+02:39:59 $\binom{n}{k}$ Backspace twice after
+02:40:00 $\binom{n}{k}$ Delete before
+02:40:03 stopped

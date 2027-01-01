@@ -1,0 +1,46 @@
+\root a\over b\of x	\sqrt[\frac{a}{b}]{x}
+a\above 0PT b	\genfrac{}{}{0pt}{}{a}{b}
+a\above 0,0pt b	\genfrac{}{}{0pt}{}{a}{b}
+a\above 1,5pt b	\frac{a}{b}
+a\above 1 pt b	\frac{a}{b}
+a\above 1ptb	\frac{a}{b}
+\genfrac{}{}{ 0 pt }{ }{a}{b}	\genfrac{}{}{0pt}{}{a}{b}
+\genfrac{}{}{1mu}{}{a}{b}
+\genfrac{}{}{.}{}{a}{b}
+a\overwithdelims
+a\overwithdelims(
+a\overwithdelims x) b
+a\overwithdelims\{\} b	\left\{\frac{a}{b}\right\}
+a\atopwithdelims.. b	\genfrac{.}{.}{0pt}{}{a}{b}
+\genfrac
+\genfrac{}{}{}{}{a}
+\genfrac{((}{)}{}{}{a}{b}
+\genfrac{(}{}{}{}{a}{b}
+\root 3\of
+\tag{$a\over b$}		display
+\tag{$\frac{a}{b}$}		display
+\operatorname{a\over b}x
+\mathrm{a\over b}	\mathrm{\frac{a}{b}}
+\boxed{a\over b}	\boxed{\frac{a}{b}}
+\left.a\over b\right|	\left.\frac{a}{b}\right|
+\begin{array}{cc}a\over b&c\end{array}	\begin{array}{cc}\frac{a}{b}&c\end{array}
+\begin{smallmatrix}a\over b\end{smallmatrix}	\begin{smallmatrix}\frac{a}{b}\end{smallmatrix}
+\begin{split}a\over b&=c\end{split}	\begin{split}\frac{a}{b}&=c\end{split}	display
+\scriptstyle a\over b	\frac{\scriptstyle a}{b}
+a\over\scriptstyle b	\frac{a}{\scriptstyle b}
+\sum_{i\over j} x	\sum_{\frac{i}{j}} x
+\lim_{a\over b}	\lim_{\frac{a}{b}}
+\overbrace{a\over b}^{c\over d}	\overbrace{\frac{a}{b}}^{\frac{c}{d}}
+\underset{a\over b}{x}	\underset{\frac{a}{b}}{x}
+\xrightarrow{a\over b}	\xrightarrow{\frac{a}{b}}
+\sideset{_a^b}{_c^d}\sum x\over y	\frac{\sideset{_a^b}{_c^d}\sum x}{y}	display
+\prescript{a\over b}{c}{x}	\prescript{\frac{a}{b}}{c}{x}
+x\over y\over z
+a\over b\\c	\frac{a}{b\\c}
+\begin{gathered}a\over b\\c\end{gathered}	\begin{gathered}\frac{a}{b}\\c\end{gathered}
+\begin{cases}a&b\over c\end{cases}	\begin{cases}a&\frac{b}{c}\end{cases}
+\label{a}\tag{1}a\over b	\label{a}\tag{1}\frac{a}{b}	display
+a\over b\notag	\frac{a}{b}\notag	display
+\ensuremath{a\over b}	\ensuremath{\frac{a}{b}}
+{}\over{}	\frac{}{}
+\left(\right.a\over b	\left(\right.\frac{a}{b}

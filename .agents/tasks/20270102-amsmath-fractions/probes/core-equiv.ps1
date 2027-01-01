@@ -1,0 +1,33 @@
+# Converts each line of a case file with a copied Core (-Dll): input <TAB> equivalent spelling <TAB> mode (inline when
+# empty). Prints, for strict (S) and approximate (A) conversion, SAME/DIFF against the equivalent spelling (XNode.DeepEquals
+# of the m:oMath), the approximation list (Original->Replacement(Kind)), or the error (kind@position detail); W is the
+# writer's read-back of the strict result.
+param([string]$Dll, [string]$In)
+Add-Type -AssemblyName System.Xml.Linq
+Add-Type -Path $Dll
+$m = [Xml.Linq.XNamespace]'http://schemas.openxmlformats.org/officeDocument/2006/math'
+function Conv([string]$s, $kind, [bool]$approx) {
+  $i = [CorrectEqn.Core.LatexInput]::new($s, $kind)
+  if ($approx) { $r = [CorrectEqn.Core.OmmlConverter]::ConvertApproximately($i, [CorrectEqn.Core.Latex.LatexMacros]::Empty); @($r.Paragraph.Descendants($m + 'oMath'))[0], $r.Approximations }
+  else { @(([CorrectEqn.Core.OmmlConverter]::Convert($i, [CorrectEqn.Core.Latex.LatexMacros]::Empty)).Descendants($m + 'oMath'))[0], $null }
+}
+function Err($e) { while ($e.InnerException) { $e = $e.InnerException }; if ($e.Kind) { "ERR $($e.Kind)@$($e.Position) $($e.Detail)" } else { "ERR $($e.GetType().Name) $($e.Message)" } }
+foreach ($line in Get-Content -LiteralPath $In -Encoding UTF8) {
+  if (!$line -or $line.StartsWith('#')) { continue }
+  $f = $line -split "`t"; $src = $f[0]; $same = if ($f.Count -gt 1) { $f[1] } else { '' }; $mode = if ($f.Count -gt 2 -and $f[2] -eq 'display') { [CorrectEqn.Core.MathMode]::Display } else { [CorrectEqn.Core.MathMode]::Inline }
+  $out = "$src"
+  foreach ($approx in $false, $true) {
+    try {
+      $a, $list = Conv $src $mode $approx
+      $tag = if ($approx) { 'A' } else { 'S' }
+      if ($approx -and $list) { $out += "`t${tag}:approx[" + (($list | ForEach-Object { $_.Original + "->" + $_.Replacement + "(" + $_.Kind + ")" }) -join ';') + "]" }
+      if ($same) {
+        try { $b, $null = Conv $same $mode $approx; $out += "`t${tag}:" + $(if ([Xml.Linq.XNode]::DeepEquals($a, $b)) { 'SAME' } else { 'DIFF' }) } catch { $out += "`t${tag}:same-side " + (Err $_.Exception) }
+      }
+      if (!$approx) {
+        try { $w = [CorrectEqn.Core.Writing.OmmlLatexWriter]::Write($a, $mode); $out += "`tW=" + ($w -replace "`r?`n", '\n') } catch { $out += "`tW=" + (Err $_.Exception) }
+      }
+    } catch { $out += "`t" + $(if ($approx) { 'A:' } else { 'S:' }) + (Err $_.Exception) }
+  }
+  $out
+}

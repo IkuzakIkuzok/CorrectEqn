@@ -1,0 +1,26 @@
+Render checks (tools/render/Invoke-ConversionRender.ps1, prototype Core, hidden Word 16.0, 2027-01-02), read by eye.
+Every sample was inserted and survived saving and reopening ("missing: none" for each case).
+
+render.tsv (G: the new stacks, B: \binom with the same letters):
+- G1/B1, G2/B2 (x ... y, inline and display): G draws a and b stacked with no rule and no parentheses; the stack and
+  its gaps to x and y are as wide as those of B without its parentheses. Nothing is clipped or overlapped.
+- G3 (\genfrac[]{0pt}{}{n}{k}) / B3, G4 (\genfrac\{\}) / B4: the brackets and braces grow to the stack's height as the
+  parentheses of B do.
+- G5 (display, style 1) / B5 (\tbinom): the letters are drawn at the size of B5's.
+- G6 (x^{stack}) / B6: the stack is drawn in the superscript at B6's size.
+- G7 (\genfrac{.}{.}): the stack without delimiters, narrower around it than G1 (see render2).
+- G8 (red) / B8: a and b are red in both; B8's parentheses are red.
+- G9 / B9 (a stack in a display fraction's denominator): the stack is drawn at the denominator's size, as B9's.
+
+render2.tsv (S: bare noBar m:f, N: the same in an m:d with empty characters, B: \binom, F: \frac):
+- S1/F1, S2/F2: S is F without its rule; the stack and the gaps to x and y are the same.
+- N1/S1, N2/S2, N3/S3, N4/S4: N has no gap between the stack and x or y; S has the gaps of F. In TeX, \atop and
+  \atopwithdelims.. are the same (null delimiters on both sides). D1 (x\left.a\right.y) and D2 (xay) look the same:
+  an m:d with empty characters adds no space, as for \left. and \right. on main.
+- D3/D4 (a stack under \sum, display): both drawn under the sum at the limit's size; D4 narrower as above.
+
+render3.tsv (T: display, style 1 against the existing text-style spellings; I: inline):
+- T1 (\genfrac{}{}{0pt}{1}) / T2 (\tfrac): T1 is T2 without its rule: the same letter sizes and positions.
+- T4 (\genfrac{}{}{}{1}) / T2: the same.
+- T3 (\tbinom): the letters of T1 and T3 have the same size.
+- I1/I2: I1 is I2 without its rule.

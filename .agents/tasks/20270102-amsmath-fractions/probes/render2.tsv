@@ -1,0 +1,21 @@
+# Render samples for 20270102-amsmath-fractions, second round, prototype Core: which OMML draws a stack without a rule
+# as LaTeX does (\atop is \binom without the parentheses)? Per row group: the bare m:f of type noBar (S), the same in an
+# m:d with empty characters (N, \genfrac{.}{.}), \binom (B) and \frac (F), with the same letters.
+S1	Inline	x\genfrac{}{}{0pt}{}{a}{b}y
+N1	Inline	x\genfrac{.}{.}{0pt}{}{a}{b}y
+B1	Inline	x\binom{a}{b}y
+F1	Inline	x\frac{a}{b}y
+S2	Display	x\genfrac{}{}{0pt}{}{a}{b}y
+N2	Display	x\genfrac{.}{.}{0pt}{}{a}{b}y
+B2	Display	x\binom{a}{b}y
+F2	Display	x\frac{a}{b}y
+S3	Display	x\genfrac{}{}{0pt}{}{n+1}{k_1}y
+N3	Display	x\genfrac{.}{.}{0pt}{}{n+1}{k_1}y
+B3	Display	x\binom{n+1}{k_1}y
+S4	Inline	x^{\genfrac{}{}{0pt}{}{a}{b}}
+N4	Inline	x^{\genfrac{.}{.}{0pt}{}{a}{b}}
+B4	Inline	x^{\binom{a}{b}}
+D1	Inline	x\left.a\right.y
+D2	Inline	xay
+D3	Display	\sum_{\genfrac{}{}{0pt}{}{i<n}{j>0}}a_{ij}
+D4	Display	\sum_{\genfrac{.}{.}{0pt}{}{i<n}{j>0}}a_{ij}

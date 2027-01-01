@@ -1,0 +1,12 @@
+noBar bare	\genfrac{}{}{0pt}{}{a}{b}
+noBar in []	\genfrac{[}{]}{0pt}{}{a}{b}
+linear frac	ERR OmmlNotWritableException m:fPr
+noBar in default d	\binom{a}{b}
+noBar in ()	\binom{a}{b}
+noBar in {}	\genfrac{\{}{\}}{0pt}{}{a}{b}
+noBar in langle	\genfrac{\langle}{\rangle}{0pt}{}{a}{b}
+noBar in empty chars	\genfrac{.}{.}{0pt}{}{a}{b}
+noBar in [ only	\genfrac{[}{.}{0pt}{}{a}{b}
+noBar in d with extra	\left[\genfrac{}{}{0pt}{}{a}{b}c\right]
+noBar in | |	\genfrac{|}{|}{0pt}{}{a}{b}
+bar in []	\left[\frac{a}{b}\right]

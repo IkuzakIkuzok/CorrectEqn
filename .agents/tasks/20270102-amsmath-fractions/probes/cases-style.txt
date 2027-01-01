@@ -1,0 +1,18 @@
+\genfrac{}{}{}{0}{a}{b}	\dfrac{a}{b}
+\genfrac{}{}{}{0}{a}{b}	\dfrac{a}{b}	display
+\genfrac{}{}{}{1}{a}{b}	\tfrac{a}{b}
+\genfrac{}{}{}{1}{a}{b}	\tfrac{a}{b}	display
+\genfrac{}{}{}{2}{a}{b}	{\scriptstyle\frac{a}{b}}
+\genfrac{}{}{}{2}{a}{b}	{\scriptstyle\frac{a}{b}}	display
+\genfrac{}{}{}{3}{a}{b}	{\scriptscriptstyle\frac{a}{b}}
+\genfrac{}{}{}{3}{a}{b}	{\scriptscriptstyle\frac{a}{b}}	display
+x^{\genfrac{}{}{}{2}{a}{b}}	x^{\frac{a}{b}}
+x^{\genfrac{}{}{}{0}{a}{b}}	x^{\dfrac{a}{b}}
+\frac{1}{\genfrac{}{}{}{0}{a}{b}}	\frac{1}{\dfrac{a}{b}}	display
+\genfrac{(}{)}{0pt}{0}{a}{b}	\dbinom{a}{b}
+\genfrac{[}{]}{0pt}{0}{a}{b}
+\genfrac{}{}{2pt}{0}{a}{b}
+\genfrac{}{}{2pt}{}{a}{b}\above 1pt c
+a\abovewithdelims() 1pt b	\left(\frac{a}{b}\right)
+a\above 1pt b+\genfrac{}{}{3pt}{}{c}{d}
+\sqrt{a\above 1pt b}+{c\above 2pt d}
