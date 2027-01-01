@@ -1,0 +1,111 @@
+﻿Word 16.0.20729
+== K1
+   convert: messages=(none) caret 11-11 in
+   B -> caret 10-10 in text=[see y ??+ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-12] 'y ??+ z' revisions=0
+   B -> caret 9-9 in text=[see y ?? z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-11] 'y ?? z' revisions=0
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== K2
+   convert: messages=(none) caret 10-10 out
+   B -> caret 9-9 out text=[see y ??+ z here¶] maths=1 controls=0  revisions=0
+   B -> caret 8-8 out text=[see y ?? z here¶] maths=1 controls=0  revisions=0
+   scratch: Word: (none) | harness: (none)
+== K3
+   convert: messages=(none) caret 11-11 in
+   B -> caret 10-10 in text=[see y ??+$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-17] 'y ??+$x+1$ z' revisions=2
+   B -> caret 9-9 in text=[see y ??$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-16] 'y ??$x+1$ z' revisions=2
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== K4
+   convert: messages=(none) caret 10-10 out
+   B -> caret 9-9 out text=[see y ??+$x+1$ z here¶] maths=1 controls=0  revisions=2
+   B -> caret 8-8 out text=[see y ??$x+1$ z here¶] maths=1 controls=0  revisions=2
+   scratch: Word: (none) | harness: (none)
+== K5
+   convert: messages=(none) caret 11-11 in
+   L -> caret 11-11 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   L -> caret 10-10 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   L -> caret 9-9 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   L -> caret 7-7 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   L -> caret 7-7 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   L -> caret 6-6 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   R -> caret 7-7 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   R -> caret 7-7 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   R -> caret 9-9 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   R -> caret 10-10 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   R -> caret 11-11 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   R -> caret 11-11 in text=[see y ??+1 z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z' revisions=0
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== K6
+   convert: messages=(none) caret 10-10 out
+   L -> caret 10-10 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   L -> caret 9-9 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   L -> caret 8-8 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   L -> caret 6-6 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   L -> caret 6-6 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   L -> caret 5-5 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   R -> caret 6-6 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   R -> caret 6-6 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   R -> caret 8-8 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   R -> caret 9-9 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   R -> caret 10-10 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   R -> caret 10-10 out text=[see y ??+1 z here¶] maths=1 controls=0  revisions=0
+   scratch: Word: (none) | harness: (none)
+== K7
+   convert: messages=(none) caret 11-11 in
+   L -> caret 11-11 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   L -> caret 10-10 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   L -> caret 9-9 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   L -> caret 7-7 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   L -> caret 7-7 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   L -> caret 6-6 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   R -> caret 7-7 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   R -> caret 7-7 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   R -> caret 9-9 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   R -> caret 10-10 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   R -> caret 11-11 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   R -> caret 11-11 in text=[see y ??+1$x+1$ z here¶] maths=1 controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z' revisions=2
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== H-header-T
+   -- reject
+   setup: text=[see $x+1$ here¶] maths=0 controls=1 [5-10] '$x+1$' revisions=0
+   convert: messages=(none) caret 9-9 in
+   after: text=[see ??+1$x+1$ here¶] maths=1 controls=1 [5-14] '??+1$x+1$' revisions=2
+   reject all: text=[see $x+1$ here¶] maths=0 controls=1 [5-10] '$x+1$' revisions=0
+   -- accept
+   setup: text=[see $x+1$ here¶] maths=0 controls=1 [5-10] '$x+1$' revisions=0
+   convert: messages=(none) caret 9-9 in
+   after: text=[see ??+1$x+1$ here¶] maths=1 controls=1 [5-14] '??+1$x+1$' revisions=2
+   accept all: text=[see ??+1 here¶] maths=1 controls=1 [5-9] '??+1' revisions=0
+   -- undo
+   setup: text=[see $x+1$ here¶] maths=0 controls=1 [5-10] '$x+1$' revisions=0
+   convert: messages=(none) caret 9-9 in
+   after: text=[see ??+1$x+1$ here¶] maths=1 controls=1 [5-14] '??+1$x+1$' revisions=2
+   one undo: text=[see $x+1$ here¶] maths=0 controls=1 [5-10] '$x+1$' revisions=0
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== H-header-N
+   setup: text=[see y $x+1$ z here¶] maths=0 controls=1 [5-14] 'y $x+1$ z' revisions=0
+   convert: messages=(none) caret 11-11 in
+   after: text=[see y ??+1 z here¶] maths=1 controls=1 [5-13] 'y ??+1 z' revisions=0
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== H-textbox-T
+   -- reject
+   setup: text=[see $x+1$ here¶] maths=0 controls=1 [5-10] '$x+1$' revisions=0
+   convert: messages=(none) caret 9-9 in
+   after: text=[see ??+1$x+1$ here¶] maths=1 controls=1 [5-14] '??+1$x+1$' revisions=2
+   reject all: text=[see $x+1$ here¶] maths=0 controls=1 [5-10] '$x+1$' revisions=0
+   -- accept
+   setup: text=[see $x+1$ here¶] maths=0 controls=1 [5-10] '$x+1$' revisions=0
+   convert: messages=(none) caret 9-9 in
+   after: text=[see ??+1$x+1$ here¶] maths=1 controls=1 [5-14] '??+1$x+1$' revisions=2
+   accept all: text=[see ??+1 here¶] maths=1 controls=1 [5-9] '??+1' revisions=0
+   -- undo
+   setup: text=[see $x+1$ here¶] maths=0 controls=1 [5-10] '$x+1$' revisions=0
+   convert: messages=(none) caret 9-9 in
+   after: text=[see ??+1$x+1$ here¶] maths=1 controls=1 [5-14] '??+1$x+1$' revisions=2
+   one undo: text=[see $x+1$ here¶] maths=0 controls=1 [5-10] '$x+1$' revisions=0
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== H-textbox-N
+   setup: text=[see y $x+1$ z here¶] maths=0 controls=1 [5-14] 'y $x+1$ z' revisions=0
+   convert: messages=(none) caret 11-11 in
+   after: text=[see y ??+1 z here¶] maths=1 controls=1 [5-13] 'y ??+1 z' revisions=0
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+done

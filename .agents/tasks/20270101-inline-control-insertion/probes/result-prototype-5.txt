@@ -1,0 +1,1335 @@
+﻿Word 16.0.20729
+== W1
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after one undo:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W2
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W3
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W4
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ y here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-16] '??+1$x+1$ y'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> y</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 y here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '??+1 y'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ y here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-16] '??+1$x+1$ y'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> y</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see $x+1$ y here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '$x+1$ y'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W5
+   -- accept
+   messages: (none)
+   text=[see y ??+1$x+1$ here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-16] 'y ??+1$x+1$'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see y ??+1 here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??+1$x+1$ here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-16] 'y ??+1$x+1$'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see y $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'y $x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W6
+   -- accept
+   messages: (none)
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see y ??+1 z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W7
+   -- accept
+   messages: (none)
+   text=[see y ??+1$x+1$ here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-16] 'y ??+1$x+1$'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see y ??+1 here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??+1$x+1$ here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-16] 'y ??+1$x+1$'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see y $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'y $x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W8
+   -- accept
+   messages: (none)
+   text=[see ??x+1 here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '??x+1'
+   revisions=2 type=1 [5-7] '??' | type=2 [7-10] 'x+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>x+1</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after accept all:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??x+1 here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '??x+1'
+   revisions=2 type=1 [5-7] '??' | type=2 [7-10] 'x+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>x+1</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after reject all:
+   text=[see x+1 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'x+1'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== W9
+   -- accept
+   messages: (none)
+   text=[see y ??x+1 here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'y ??x+1'
+   revisions=2 type=1 [7-9] '??' | type=2 [9-12] 'x+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>x+1</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see y ?? here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] 'y ??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??x+1 here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'y ??x+1'
+   revisions=2 type=1 [7-9] '??' | type=2 [9-12] 'x+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>x+1</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see y x+1 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y x+1'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== W10
+   -- accept
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=1 type=1 [5-7] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after accept all:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=1 type=1 [5-7] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== W11
+   -- accept
+   messages: result=True
+   text=[see ????+1 here¶] maths=1 [5-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '????+1'
+   revisions=2 type=1 [5-7] '??' | type=2 [7-11] '??+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r><m:r><w:del w:id="1"><m:t>x+1</m:t></w:del></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: result=True
+   text=[see ????+1 here¶] maths=1 [5-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '????+1'
+   revisions=2 type=1 [5-7] '??' | type=2 [7-11] '??+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r><m:r><w:del w:id="1"><m:t>x+1</m:t></w:del></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True
+== W12
+   -- accept
+   messages: (none)
+   text=[see ????+1 here¶] maths=1 [5-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '????+1'
+   revisions=2 type=1 [5-7] '??' | type=2 [7-11] '??+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r><m:r><w:del w:id="1"><m:t>x+1</m:t></w:del></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ????+1 here¶] maths=1 [5-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '????+1'
+   revisions=2 type=1 [5-7] '??' | type=2 [7-11] '??+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r><m:r><w:del w:id="1"><m:t>x+1</m:t></w:del></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== W14
+   -- accept
+   messages: (none)
+   text=[before¶??+1$$x+1$$¶¶] maths=1 [8-12 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-19] 'before¶??+1$$x+1$$'
+   revisions=3 type=1 [8-12] '??+1' | type=2 [12-19] '$$x+1$$' | type=1 [20-21] '¶'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:pPr></w:pPr><m:oMath><m:r><w:ins w:id="1"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="2"><w:r><w:delText>$$x+1$$</w:delText></w:r></w:del></w:p></w:sdtContent></w:sdt><w:p /></w:body>
+   caret 21-21 parentCC=none
+   after accept all:
+   text=[before¶??+1¶¶] maths=1 [8-12 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-12] 'before¶??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[before¶??+1$$x+1$$¶¶] maths=1 [8-12 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-19] 'before¶??+1$$x+1$$'
+   revisions=3 type=1 [8-12] '??+1' | type=2 [12-19] '$$x+1$$' | type=1 [20-21] '¶'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:pPr></w:pPr><m:oMath><m:r><w:ins w:id="1"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="2"><w:r><w:delText>$$x+1$$</w:delText></w:r></w:del></w:p></w:sdtContent></w:sdt><w:p /></w:body>
+   caret 21-21 parentCC=none
+   after reject all:
+   text=[before¶$$x+1$$¶] maths=0  paras=2
+   controls=1 rich lockC=False lockCC=False [1-15] 'before¶$$x+1$$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: (none) | harness: (none)
+== W15
+   -- accept
+   messages: (none)
+   text=[??+1¶$$x+1$$¶after¶] maths=1 [1-5 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-19] '??+1¶$$x+1$$¶after'
+   revisions=2 type=1 [1-6] '??+1¶' | type=2 [6-14] '$$x+1$$¶'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:pPr></w:pPr><m:oMath><m:r><w:ins w:id="1"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:pPr></w:pPr><w:del w:id="3"><w:r><w:delText>$$x+1$$</w:delText></w:r></w:del></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 14-14 parentCC=rich
+   after accept all:
+   text=[??+1¶after¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   controls=1 rich lockC=False lockCC=False [1-11] '??+1¶after'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[??+1¶$$x+1$$¶after¶] maths=1 [1-5 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-19] '??+1¶$$x+1$$¶after'
+   revisions=2 type=1 [1-6] '??+1¶' | type=2 [6-14] '$$x+1$$¶'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:pPr></w:pPr><m:oMath><m:r><w:ins w:id="1"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:pPr></w:pPr><w:del w:id="3"><w:r><w:delText>$$x+1$$</w:delText></w:r></w:del></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 14-14 parentCC=rich
+   after reject all:
+   text=[$$x+1$$¶after¶] maths=0  paras=2
+   controls=1 rich lockC=False lockCC=False [1-14] '$$x+1$$¶after'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: (none) | harness: (none)
+== W16
+   -- accept
+   messages: (none)
+   text=[see ??1$x+1$ here¶] maths=1 [5-8 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-13] '??1$x+1$'
+   revisions=2 type=1 [5-8] '??1' | type=2 [8-13] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 8-8 parentCC=rich
+   after accept all:
+   text=[see ??1 here¶] maths=1 [5-8 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] '??1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??1$x+1$ here¶] maths=1 [5-8 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-13] '??1$x+1$'
+   revisions=2 type=1 [5-8] '??1' | type=2 [8-13] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 8-8 parentCC=rich
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??1] recent=50->50 deleted=True | harness: (none)
+== W17
+   -- accept
+   messages: (none)
+   text=[see TEX\TeX here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'TEX\TeX'
+   revisions=4 type=1 [5-8] 'TEX' | type=3 [5-6] 'T' | type=3 [6-7] 'E' | type=2 [8-12] '\TeX'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:ins w:id="0"><w:r><w:t>T</w:t></w:r><w:r><w:t>E</w:t></w:r><w:r><w:t>X</w:t></w:r></w:ins><w:del w:id="3"><w:r><w:delText>\TeX</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 8-8 parentCC=rich
+   after accept all:
+   text=[see TEX here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'TEX'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see TEX\TeX here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'TEX\TeX'
+   revisions=4 type=1 [5-8] 'TEX' | type=3 [5-6] 'T' | type=3 [6-7] 'E' | type=2 [8-12] '\TeX'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:ins w:id="0"><w:r><w:t>T</w:t></w:r><w:r><w:t>E</w:t></w:r><w:r><w:t>X</w:t></w:r></w:ins><w:del w:id="3"><w:r><w:delText>\TeX</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 8-8 parentCC=rich
+   after reject all:
+   text=[see \TeX here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '\TeX'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: (none) | harness: (none)
+== W18
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here??¶?¶] maths=1 [5-9 type=1 parentCC=rich] paras=4
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto" /><w:tblLayout w:type="fixed" /><w:tblCellMar><w:left w:w="99" w:type="dxa" /><w:right w:w="99" w:type="dxa" /></w:tblCellMar><w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="0" /></w:tblPr><w:tblGrid><w:gridCol w:w="4252" /><w:gridCol w:w="4252" /></w:tblGrid><w:tr><w:tblPrEx><w:tblCellMar><w:top w:w="0" w:type="dxa" /><w:bottom w:w="0" w:type="dxa" /></w:tblCellMar></w:tblPrEx><w:tc><w:tcPr><w:tcW w:w="4252" w:type="dxa" /></w:tcPr><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w="4252" w:type="dxa" /></w:tcPr><w:p /></w:tc></w:tr></w:tbl><w:p /></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 here??¶?¶] maths=1 [5-9 type=1 parentCC=rich] paras=4
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here??¶?¶] maths=1 [5-9 type=1 parentCC=rich] paras=4
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto" /><w:tblLayout w:type="fixed" /><w:tblCellMar><w:left w:w="99" w:type="dxa" /><w:right w:w="99" w:type="dxa" /></w:tblCellMar><w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="0" /></w:tblPr><w:tblGrid><w:gridCol w:w="4252" /><w:gridCol w:w="4252" /></w:tblGrid><w:tr><w:tblPrEx><w:tblCellMar><w:top w:w="0" w:type="dxa" /><w:bottom w:w="0" w:type="dxa" /></w:tblCellMar></w:tblPrEx><w:tc><w:tcPr><w:tcW w:w="4252" w:type="dxa" /></w:tcPr><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w="4252" w:type="dxa" /></w:tcPr><w:p /></w:tc></w:tr></w:tbl><w:p /></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see $x+1$ here??¶?¶] maths=0  paras=4
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W19
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see $x+1$¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W20
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 rich lockC=False lockCC=False [5-16] '??+1$x+1$' | rich lockC=False lockCC=False [6-15] '??+1$x+1$'
+   revisions=2 type=1 [6-10] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 rich lockC=False lockCC=False [5-11] '??+1' | rich lockC=False lockCC=False [6-10] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 rich lockC=False lockCC=False [5-16] '??+1$x+1$' | rich lockC=False lockCC=False [6-15] '??+1$x+1$'
+   revisions=2 type=1 [6-10] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=2 rich lockC=False lockCC=False [5-12] '$x+1$' | rich lockC=False lockCC=False [6-11] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W21
+   -- accept
+   messages: (none)
+   text=[see ??+1TEX here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '??+1TEX'
+   revisions=3 type=1 [9-12] 'TEX' | type=3 [9-10] 'T' | type=3 [10-11] 'E'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:ins w:id="0"><w:r><w:t>T</w:t></w:r><w:r><w:t>E</w:t></w:r><w:r><w:t>X</w:t></w:r></w:ins></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 12-12 parentCC=rich
+   after accept all:
+   text=[see ??+1TEX here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '??+1TEX'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1TEX here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '??+1TEX'
+   revisions=3 type=1 [9-12] 'TEX' | type=3 [9-10] 'T' | type=3 [10-11] 'E'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:ins w:id="0"><w:r><w:t>T</w:t></w:r><w:r><w:t>E</w:t></w:r><w:r><w:t>X</w:t></w:r></w:ins></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 12-12 parentCC=rich
+   after reject all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W22
+   -- accept
+   messages: (none)
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=1 type=1 [7-9] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=1 type=1 [7-9] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=1 type=1 [7-9] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after one undo:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== W23
+   -- accept
+   messages: 
+   footnote=[see ??+1$x+1$ here] maths=1 controls=[7-16] '??+1$x+1$' revisions=2
+   after accept: footnote=[see ??+1 here] maths=1 controls=[7-11] '??+1' revisions=0
+   -- reject
+   messages: 
+   footnote=[see ??+1$x+1$ here] maths=1 controls=[7-16] '??+1$x+1$' revisions=2
+   after reject: footnote=[see $x+1$ here] maths=0 controls=[7-12] '$x+1$' revisions=0
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W24
+   -- accept
+   messages: (none)
+   text=[see y ??1$x+1$ z here¶] maths=1 [7-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-17] 'y ??1$x+1$ z'
+   revisions=2 type=1 [7-10] '??1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after accept all:
+   text=[see y ??1 z here¶] maths=1 [7-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'y ??1 z'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??1$x+1$ z here¶] maths=1 [7-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-17] 'y ??1$x+1$ z'
+   revisions=2 type=1 [7-10] '??1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after reject all:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[see y ??1$x+1$ z here¶] maths=1 [7-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-17] 'y ??1$x+1$ z'
+   revisions=2 type=1 [7-10] '??1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after one undo:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=1 type=2 [9-10] '+'
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??1] recent=50->50 deleted=True | harness: (none)
+== W25
+   -- accept
+   messages: result=True
+   text=[see ??+1?? here¶] maths=1 [5-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '??+1??'
+   revisions=1 type=1 [9-11] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see ??+1?? here¶] maths=1 [5-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '??+1??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: result=True
+   text=[see ??+1?? here¶] maths=1 [5-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '??+1??'
+   revisions=1 type=1 [9-11] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True
+== W26
+   -- accept
+   messages: (none)
+   text=[before¶see ??+1$x+1$ here¶after¶] maths=1 [12-16 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-32] 'before¶see ??+1$x+1$ here¶after'
+   revisions=2 type=1 [12-16] '??+1' | type=2 [16-21] '$x+1$'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 16-16 parentCC=rich
+   after accept all:
+   text=[before¶see ??+1 here¶after¶] maths=1 [12-16 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-27] 'before¶see ??+1 here¶after'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[before¶see ??+1$x+1$ here¶after¶] maths=1 [12-16 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-32] 'before¶see ??+1$x+1$ here¶after'
+   revisions=2 type=1 [12-16] '??+1' | type=2 [16-21] '$x+1$'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 16-16 parentCC=rich
+   after reject all:
+   text=[before¶see $x+1$ here¶after¶] maths=0  paras=3
+   controls=1 rich lockC=False lockCC=False [1-28] 'before¶see $x+1$ here¶after'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[before¶see ??+1$x+1$ here¶after¶] maths=1 [12-16 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-32] 'before¶see ??+1$x+1$ here¶after'
+   revisions=2 type=1 [12-16] '??+1' | type=2 [16-21] '$x+1$'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 16-16 parentCC=rich
+   after one undo:
+   text=[before¶see $x+1$ here¶after¶] maths=0  paras=3
+   controls=1 rich lockC=False lockCC=False [1-28] 'before¶see $x+1$ here¶after'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W27
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [1-19] 'see ??+1$x+1$ here'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [1-14] 'see ??+1 here'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [1-19] 'see ??+1$x+1$ here'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [1-15] 'see $x+1$ here'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W28
+   -- accept
+   messages: 
+   footnote=[see ??+1$x+1$] maths=1 paras=1 controls=[7-16] '??+1$x+1$' revisions=2 caret=11
+   after accept: footnote=[see ??+1] maths=1 paras=1 controls=[7-11] '??+1' revisions=0
+   -- reject
+   messages: 
+   footnote=[see ??+1$x+1$] maths=1 paras=1 controls=[7-16] '??+1$x+1$' revisions=2 caret=11
+   after reject: footnote=[see $x+1$] maths=0 paras=1 controls=[7-12] '$x+1$' revisions=0
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W29
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   reopened:
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   reject all after reopening:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=0 
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W30
+   -- accept
+   messages: control types: 7,0 target type=0
+   text=[see ??+1$x+1$ here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 group lockC=True lockCC=False [1-21] 'see ??+1$x+1$ here' | rich lockC=False lockCC=False [6-15] '??+1$x+1$'
+   revisions=2 type=1 [6-10] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 10-10 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 group lockC=True lockCC=False [1-16] 'see ??+1 here' | rich lockC=False lockCC=False [6-10] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: control types: 7,0 target type=0
+   text=[see ??+1$x+1$ here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 group lockC=True lockCC=False [1-21] 'see ??+1$x+1$ here' | rich lockC=False lockCC=False [6-15] '??+1$x+1$'
+   revisions=2 type=1 [6-10] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 10-10 parentCC=rich
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=2 group lockC=True lockCC=False [1-17] 'see $x+1$ here' | rich lockC=False lockCC=False [6-11] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W31
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=True [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=True [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=True [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=True [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== W32
+   -- accept
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control that does not accept it, or editing of the document is restricted.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>$x+1$</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 5-10 parentCC=plain
+   after accept all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   -- reject
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control that does not accept it, or editing of the document is restricted.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>$x+1$</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 5-10 parentCC=plain
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 plain lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word:  failed: 0x800A1801 XML マークアップは指定した場所に挿入できません。 failed: 0x800A1801 XML マークアップは指定した場所に挿入できません。 | harness: (none)
+== W35
+   -- accept
+   messages: result=True
+   text=[see ????+1 here¶] maths=1 [4-10 type=1 parentCC=none] paras=1
+   controls=0 
+   revisions=2 type=1 [4-6] '??' | type=2 [6-10] '??+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r><m:r><w:del w:id="1"><m:t>x+1</m:t></w:del></m:r></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=none
+   after accept all:
+   text=[see ?? here¶] maths=1 [4-6 type=1 parentCC=none] paras=1
+   controls=0 
+   revisions=0 
+   original control present=0 restored=False
+   -- reject
+   messages: result=True
+   text=[see ????+1 here¶] maths=1 [4-10 type=1 parentCC=none] paras=1
+   controls=0 
+   revisions=2 type=1 [4-6] '??' | type=2 [6-10] '??+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r><m:r><w:del w:id="1"><m:t>x+1</m:t></w:del></m:r></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=none
+   after reject all:
+   text=[see ??+1 here¶] maths=1 [4-8 type=1 parentCC=none] paras=1
+   controls=0 
+   revisions=0 
+   original control present=0 restored=True
+   scratch: Word: (none) | harness: (none)
+== N1
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N4
+   messages: (none)
+   text=[see ??+1 y here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '??+1 y'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:r><w:t xml:space="preserve"> y</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N5
+   messages: (none)
+   text=[see y ??+1 here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N6
+   messages: (none)
+   text=[see y ??+1 z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N21
+   messages: (none)
+   text=[see ??+1TEX here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '??+1TEX'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:r><w:t>T</w:t></w:r><w:r><w:t>E</w:t></w:r><w:r><w:t>X</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N22
+   messages: (none)
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><m:t>y</m:t></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== N23
+   messages: after undo: text=[see $x+1$ y here¶] maths=0  paras=1 controls=1 rich lockC=False lockCC=False [5-12] '$x+1$ y'
+   text=[see $x+1$ y here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '$x+1$ y'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>$x+1$ y</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=False
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N24
+   messages: caret 11-11 parentCC=True || typed: text=[see y ??+1Q z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1 controls=1 rich lockC=False lockCC=False [5-14] 'y ??+1Q z'
+   text=[see y ??+1Q z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y ??+1Q z'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:r><w:t>Q z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N26
+   messages: (none)
+   text=[before¶see ??+1 here¶after¶] maths=1 [12-16 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-27] 'before¶see ??+1 here¶after'
+   revisions=0 
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N30
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 group lockC=True lockCC=False [1-16] 'see ??+1 here' | rich lockC=False lockCC=False [6-10] '??+1'
+   revisions=0 
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N31
+   messages: (none)
+   text=[see ??+1 here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 group lockC=True lockCC=False [1-16] 'see ??+1 here' | rich lockC=False lockCC=False [6-10] '??+1'
+   revisions=0 
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N32
+   messages: typed Z over the inner contents
+   text=[see Z here¶] maths=0  paras=1
+   controls=2 group lockC=True lockCC=False [1-13] 'see Z here' | rich lockC=False lockCC=False [6-7] 'Z'
+   revisions=0 
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>Z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   changed=True
+   scratch: Word: (none) | harness: (none)
+== X1
+   messages: math xml: <m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>d</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>v</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /><w:color w:val="FF0000" /></w:rPr><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>a</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath>
+   text=[see if d??????¶¶??¶??¶¶ here¶] maths=1 [4-24 type=1 parentCC=none] paras=1
+   controls=0 
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>d</m:t></m:r><m:r><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><m:t>v</m:t></m:r><m:r><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr></m:ctrlPr></m:sSubPr><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sub><m:r><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: (none) | harness: (none)
+== X2
+   messages: math xml: <m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>d</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>v</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /><w:color w:val="FF0000" /></w:rPr><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>a</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath>
+   text=[see if d??????¶¶??¶??¶¶ here¶] maths=1 [5-25 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-25] 'if d??????¶¶??¶??¶¶'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>d</m:t></m:r><m:r><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><m:t>v</m:t></m:r><m:r><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr></m:ctrlPr></m:sSubPr><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sub><m:r><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[if d??????
+
+??
+??
+
+] recent=50->50 deleted=True | harness: (none)
+== X3
+   messages: math xml: <m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr><m:t>d</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr><m:t>v</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /><w:color w:val="FF0000" /></w:rPr><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr><m:t>a</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath>
+   text=[see if d??????¶¶??¶??¶¶ here¶] maths=1 [4-24 type=1 parentCC=none] paras=1
+   controls=0 
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>d</m:t></m:r><m:r><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><m:t>v</m:t></m:r><m:r><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr></m:ctrlPr></m:sSubPr><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sub><m:r><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: (none) | harness: (none)
+== X4
+   messages: math xml: <m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr><m:t>d</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr><m:t>v</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /><w:color w:val="FF0000" /></w:rPr><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr><m:t>a</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii="Latin Modern Math" w:hAnsi="Latin Modern Math" /></w:rPr><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath>
+   text=[see if d??????¶¶??¶??¶¶ here¶] maths=1 [5-25 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-25] 'if d??????¶¶??¶??¶¶'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>d</m:t></m:r><m:r><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><m:t>v</m:t></m:r><m:r><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr></m:ctrlPr></m:sSubPr><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sub><m:r><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[if d??????
+
+??
+??
+
+] recent=50->50 deleted=True | harness: (none)
+== W33
+   -- accept
+   messages: (none)
+   text=[before¶see here??¶after¶] maths=1 [16-18 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-24] 'before¶see here??¶after'
+   revisions=1 type=1 [16-18] '??'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:r><w:t>see here</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 18-18 parentCC=rich
+   after accept all:
+   text=[before¶see here??¶after¶] maths=1 [16-18 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-24] 'before¶see here??¶after'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[before¶see here??¶after¶] maths=1 [16-18 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-24] 'before¶see here??¶after'
+   revisions=1 type=1 [16-18] '??'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:r><w:t>see here</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 18-18 parentCC=rich
+   after reject all:
+   text=[before¶see here¶after¶] maths=0  paras=3
+   controls=1 rich lockC=False lockCC=False [1-22] 'before¶see here¶after'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[before¶see here??¶after¶] maths=1 [16-18 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-24] 'before¶see here??¶after'
+   revisions=1 type=1 [16-18] '??'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:r><w:t>see here</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 18-18 parentCC=rich
+   after one undo:
+   text=[before¶see here¶after¶] maths=0  paras=3
+   controls=1 rich lockC=False lockCC=False [1-22] 'before¶see here¶after'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== W34
+   -- accept
+   messages: (none)
+   text=[see here??¶after¶] maths=1 [10-12 type=1 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=1 type=1 [10-12] '??'
+   body: <w:body><w:p><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>see here</w:t></w:r></w:sdtContent></w:sdt><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:body>
+   caret 12-12 parentCC=none
+   after accept all:
+   text=[see here??¶after¶] maths=1 [10-12 type=1 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see here??¶after¶] maths=1 [10-12 type=1 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=1 type=1 [10-12] '??'
+   body: <w:body><w:p><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>see here</w:t></w:r></w:sdtContent></w:sdt><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:body>
+   caret 12-12 parentCC=none
+   after reject all:
+   text=[see here¶after¶] maths=0  paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[see here??¶after¶] maths=1 [10-12 type=1 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=1 type=1 [10-12] '??'
+   body: <w:body><w:p><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>see here</w:t></w:r></w:sdtContent></w:sdt><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:body>
+   caret 12-12 parentCC=none
+   after one undo:
+   text=[see here¶after¶] maths=0  paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: (none) | harness: (none)
+== W36
+   -- accept
+   messages: (none)
+   text=[see here??¶after¶] maths=1 [8-10 type=1 parentCC=none] paras=2
+   controls=0 
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t>see here</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=none
+   after accept all:
+   text=[see here??¶after¶] maths=1 [8-10 type=1 parentCC=none] paras=2
+   controls=0 
+   revisions=0 
+   original control present=0 restored=False
+   -- reject
+   messages: (none)
+   text=[see here??¶after¶] maths=1 [8-10 type=1 parentCC=none] paras=2
+   controls=0 
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t>see here</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=none
+   after reject all:
+   text=[see here¶after¶] maths=0  paras=2
+   controls=0 
+   revisions=0 
+   original control present=0 restored=True
+   scratch: Word: (none) | harness: (none)
+== W37
+   -- accept
+   messages: (none)
+   text=[see y z?? here¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after accept all:
+   text=[see y z?? here¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y z?? here¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after reject all:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[see y z?? here¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after one undo:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== W6U
+   -- accept
+   messages: (none)
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see y ??+1 z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after one undo:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== X5
+   messages: math xml: <m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>d</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>v</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /><w:color w:val="FF0000" /></w:rPr><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>a</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath> || math font: size=14 name= bold=9999999 color=9999999 style=標準 || para text font: size=14 name=Arial
+   text=[see if d??????¶¶??¶??¶¶ here¶] maths=1 [4-24 type=1 parentCC=none] paras=1
+   controls=0 
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>d</m:t></m:r><m:r><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><m:t>v</m:t></m:r><m:r><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr></m:ctrlPr></m:sSubPr><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sub><m:r><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: (none) | harness: (none)
+== X6
+   messages: math xml: <m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>d</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>v</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /><w:color w:val="FF0000" /></w:rPr><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>a</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath> || math font: size=14 name= bold=9999999 color=9999999 style=標準 || para text font: size=14 name=Arial
+   text=[see if d??????¶¶??¶??¶¶ here¶] maths=1 [5-25 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-25] 'if d??????¶¶??¶??¶¶'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>d</m:t></m:r><m:r><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><m:t>v</m:t></m:r><m:r><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr></m:ctrlPr></m:sSubPr><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sub><m:r><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[if d??????
+
+??
+??
+
+] recent=50->50 deleted=True | harness: (none)
+== X7
+   messages: math xml: <m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>d</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>v</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /><w:color w:val="FF0000" /></w:rPr><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>a</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath> || math font: size=16 name= bold=9999999 color=255 style=ProbeStyle || para text font: size=16 name=Georgia
+   text=[see if d??????¶¶??¶??¶¶ here¶] maths=1 [4-24 type=1 parentCC=none] paras=1
+   controls=0 
+   revisions=0 
+   body: <w:body><w:p><w:pPr><w:pStyle w:val="ProbeStyle" /></w:pPr><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>d</m:t></m:r><m:r><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><m:t>v</m:t></m:r><m:r><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr></m:ctrlPr></m:sSubPr><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sub><m:r><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: (none) | harness: (none)
+== X8
+   messages: math xml: <m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>d</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>v</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /><w:color w:val="FF0000" /></w:rPr><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>a</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath> || math font: size=16 name= bold=9999999 color=255 style=ProbeStyle || para text font: size=16 name=Georgia
+   text=[see if d??????¶¶??¶??¶¶ here¶] maths=1 [5-25 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-25] 'if d??????¶¶??¶??¶¶'
+   revisions=0 
+   body: <w:body><w:p><w:pPr><w:pStyle w:val="ProbeStyle" /></w:pPr><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>d</m:t></m:r><m:r><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><m:t>v</m:t></m:r><m:r><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr></m:ctrlPr></m:sSubPr><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sub><m:r><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[if d??????
+
+??
+??
+
+] recent=50->50 deleted=True | harness: (none)
+== X9
+   messages: math xml: <m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>d</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>v</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /><w:color w:val="FF0000" /></w:rPr><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>a</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath> || math font: size=10.5 name= bold=9999999 color=9999999 style=標準 || para text font: size=18 name=游明朝
+   text=[see if d??????¶¶??¶??¶¶ here¶] maths=1 [4-24 type=1 parentCC=none] paras=1
+   controls=0 
+   revisions=0 
+   body: <w:body><w:p><w:pPr></w:pPr><w:r><w:t xml:space="preserve">see </w:t></w:r><m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>d</m:t></m:r><m:r><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><m:t>v</m:t></m:r><m:r><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr></m:ctrlPr></m:sSubPr><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sub><m:r><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: (none) | harness: (none)
+== X10
+   messages: math xml: <m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>d</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>v</m:t></m:r><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /><w:color w:val="FF0000" /></w:rPr><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr></m:ctrlPr></m:sSubPr><m:e><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>a</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath> || math font: size=10.5 name= bold=9999999 color=9999999 style=標準 || para text font: size=18 name=游明朝
+   text=[see if d??????¶¶??¶??¶¶ here¶] maths=1 [5-25 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-25] 'if d??????¶¶??¶??¶¶'
+   revisions=0 
+   body: <w:body><w:p><w:pPr></w:pPr><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:rPr><m:nor /></m:rPr><m:t xml:space="preserve">if </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>d</m:t></m:r><m:r><m:t>x</m:t></m:r><m:r><m:rPr><m:sty m:val="b" /></m:rPr><m:t>v</m:t></m:r><m:r><m:t>z</m:t></m:r><m:rad><m:radPr><m:degHide m:val="1" /><m:ctrlPr></m:ctrlPr></m:radPr><m:deg /><m:e><m:sSub><m:sSubPr><m:ctrlPr></m:ctrlPr></m:sSubPr><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sub><m:r><m:t>n</m:t></m:r></m:sub></m:sSub></m:e></m:rad></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[if d??????
+
+??
+??
+
+] recent=50->50 deleted=True | harness: (none)
+== W38
+   -- accept
+   messages: (none)
+   text=[see y z??¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after accept all:
+   text=[see y z??¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y z??¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after reject all:
+   text=[see y z¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[see y z??¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after one undo:
+   text=[see y z¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== N38
+   messages: selection=10-10 parentCC=rich rangeCC=0
+   text=[see y z??¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r><m:oMath><m:r><m:t>y</m:t></m:r></m:oMath></w:sdtContent></w:sdt></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== W20I
+   outer id=2625804564 [5-16] inner id=298348014 [6-15] math parent id=298348014 math [6-10]
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??+1] recent=50->50 deleted=True | harness: (none)
+== N22S
+   messages: selection=9-9 parentCC=rich rangeCC=0
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><m:t>y</m:t></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True | harness: (none)
+== E1
+   messages: result=True || selection=9-9 parentCC=rich rangeCC=0 || documents=1
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><m:t>q</m:t></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+   scratch: Word: (none) | harness: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True
+== E2
+   -- accept
+   messages: result=True
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=1 type=1 [7-9] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>q</m:t></w:ins></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: result=True
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=1 type=1 [7-9] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>q</m:t></w:ins></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: result=True
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??z'
+   revisions=1 type=1 [7-9] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>q</m:t></w:ins></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after one undo:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+   scratch: Word: (none) | harness: template=temp attached=True paras=1 firstMaths=1 tracked=False revisions=0 protection=wdNoProtection copied=[??] recent=50->50 deleted=True
+== F1
+   messages: CorrectEqn: An unexpected error occurred during conversion. / パス '%SystemDrive%\CorrectEqn-missing\none.dotx' の一部が見つかりませんでした。 || documents=1
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y $x+1$ z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=False
+   scratch: Word:  failed: 0x80070003 パス '%SystemDrive%\CorrectEqn-missing\none.dotx' の一部が見つかりませんでした。 deleted=True | harness: (none)
+== F2
+   messages: result=False || CorrectEqn: An unexpected error occurred during conversion. / パス '%SystemDrive%\CorrectEqn-missing\none.dotx' の一部が見つかりませんでした。 || documents=1
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=False
+   scratch: Word: (none) | harness:  failed: 0x80070003 パス '%SystemDrive%\CorrectEqn-missing\none.dotx' の一部が見つかりませんでした。 deleted=True
+done

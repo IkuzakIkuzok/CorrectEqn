@@ -1,0 +1,15 @@
+﻿== convert-tracked
+before: foreground=1C4610FE pid=10224 class=OpusApp title=文書 1 - Word windows=1 documents=1
+messages: 
+after: foreground=1C4610FE pid=10224 class=OpusApp title=文書 1 - Word windows=1 documents=1 active is doc=True
+control: 'y 𝑥+1$x+1$ z'
+visible Word windows seen during the operation:
+  1C4610FE pid=10224 class=OpusApp title=文書 1 - Word
+== paste-untracked
+before: foreground=1C4610FE pid=10224 class=OpusApp title=文書 3 - Word windows=1 documents=1
+messages: 
+after: foreground=1C4610FE pid=10224 class=OpusApp title=文書 3 - Word windows=1 documents=1 active is doc=True
+control: 'y 𝑦 z'
+visible Word windows seen during the operation:
+  1C4610FE pid=10224 class=OpusApp title=文書 3 - Word
+done

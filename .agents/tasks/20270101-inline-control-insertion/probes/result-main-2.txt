@@ -1,0 +1,183 @@
+﻿Word 16.0.20729
+== W21
+   -- accept
+   messages: (none)
+   text=[see ??+1TEX here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '??+1TEX'
+   revisions=3 type=1 [9-12] 'TEX' | type=3 [9-10] 'T' | type=3 [10-11] 'E'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:ins w:id="0"><w:r><w:t>T</w:t></w:r><w:r><w:t>E</w:t></w:r><w:r><w:t>X</w:t></w:r></w:ins></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 12-12 parentCC=rich
+   after accept all:
+   text=[see ??+1TEX here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '??+1TEX'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1TEX here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '??+1TEX'
+   revisions=3 type=1 [9-12] 'TEX' | type=3 [9-10] 'T' | type=3 [10-11] 'E'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:ins w:id="0"><w:r><w:t>T</w:t></w:r><w:r><w:t>E</w:t></w:r><w:r><w:t>X</w:t></w:r></w:ins></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 12-12 parentCC=rich
+   after reject all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=True
+== W22
+   -- accept
+   messages: (none)
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] 'y ??'
+   revisions=1 type=1 [7-9] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t>z here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] 'y ??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] 'y ??'
+   revisions=1 type=1 [7-9] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t>z here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] 'y '
+   revisions=0 
+   original control present=1 restored=False
+   -- undo
+   messages: (none)
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] 'y ??'
+   revisions=1 type=1 [7-9] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t>z here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after one undo:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+== W23
+   -- accept
+   messages: (none)
+   text=[body¶] maths=0  paras=1
+   controls=0 
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t>body</w:t></w:r><w:r><w:footnoteReference w:id="1" /></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[body¶] maths=0  paras=1
+   controls=0 
+   revisions=0 
+   original control present=0 restored=True
+   -- reject
+   messages: (none)
+   text=[body¶] maths=0  paras=1
+   controls=0 
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t>body</w:t></w:r><w:r><w:footnoteReference w:id="1" /></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[body¶] maths=0  paras=1
+   controls=0 
+   revisions=0 
+   original control present=0 restored=True
+== W24
+   -- accept
+   messages: (none)
+   text=[see y ??1$x+1$ z here¶] maths=1 [7-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??1'
+   revisions=2 type=1 [7-10] '??1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after accept all:
+   text=[see y ??1 z here¶] maths=1 [7-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??1$x+1$ z here¶] maths=1 [7-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??1'
+   revisions=2 type=1 [7-10] '??1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after reject all:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] 'y '
+   revisions=0 
+   original control present=1 restored=False
+   -- undo
+   messages: (none)
+   text=[see y ??1$x+1$ z here¶] maths=1 [7-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y ??1'
+   revisions=2 type=1 [7-10] '??1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after one undo:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=1 type=2 [9-10] '+'
+   original control present=1 restored=True
+== W25
+   -- accept
+   messages: result=True
+   text=[see ??+1?? here¶] maths=1 [5-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '??+1??'
+   revisions=1 type=1 [9-11] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see ??+1?? here¶] maths=1 [5-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '??+1??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: result=True
+   text=[see ??+1?? here¶] maths=1 [5-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] '??+1??'
+   revisions=1 type=1 [9-11] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=True
+== N21
+   messages: (none)
+   text=[see ??+1TEX here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '??+1TEX'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:r><w:t>T</w:t></w:r><w:r><w:t>E</w:t></w:r><w:r><w:t>X</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+== N22
+   messages: (none)
+   text=[see y ??z here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] 'y ??'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><m:t>y</m:t></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t>z here</w:t></w:r></w:p></w:body>
+   changed=True
+== N23
+   messages: after undo: text=[see $x+1$ y here¶] maths=0  paras=1 controls=1 rich lockC=False lockCC=False [5-12] '$x+1$ y'
+   text=[see $x+1$ y here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] '$x+1$ y'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>$x+1$ y</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=False
+== N24
+   messages: caret 11-11 parentCC=True || typed: text=[see y ??+1Q z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1 controls=1 rich lockC=False lockCC=False [5-12] 'y ??+1Q'
+   text=[see y ??+1Q z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'y ??+1Q'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:r><w:t>Q</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> z here</w:t></w:r></w:p></w:body>
+   changed=True
+== X1
+   ERROR:  ^{ は [検索する文字列] に指定できない特殊文字です。 (line 23)
+== X2
+   ERROR:  ^{ は [検索する文字列] に指定できない特殊文字です。 (line 23)
+done
