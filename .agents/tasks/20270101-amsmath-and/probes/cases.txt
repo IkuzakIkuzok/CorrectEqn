@@ -1,0 +1,51 @@
+a\And b
+x^{a\And b}
+\And b
+a\And
+a=\And b
+a\And=b
+a+\And b
+a\And+b
+(\And b)
+a,\And b
+a\And\And b
+\sum\And b
+a\dots\And b
+a\ldots\And b
+a\And^2 b
+\mathbf{a\And b}
+\textcolor{red}{\And}b
+a\color{red}\And b
+1:\And b
+a\And\implies b
+\frac{a\And b}{c}
+\begin{aligned}a\And b&=c\end{aligned}	display
+\begin{aligned}a&\And b\end{aligned}	display
+\begin{aligned}a&=b\And c\end{aligned}	display
+a\And b\tag{1}	display
+\operatorname{a\And b}x
+a\;\;\&\;\;b
+\text{\And}
+\scriptstyle a\And b
+a\DOTSB b
+a\DOTSI b
+a\DOTSX b
+a\dots\DOTSB b
+a\dots\DOTSI b
+a\dots\DOTSX b
+a\dots\DOTSB\;\Longrightarrow\;b
+a\dots\DOTSI\int b
+a\dots\DOTSX x
+a\dots\myop b	macros
+a\dots\myimp b	macros
+a\dots\myint b	macros
+a\dots\myx b	macros
+a\dots\mybin b	macros
+x^\DOTSB b
+\hat\DOTSB b
+a\DOTSB=b
+1:\DOTSB b
+\DOTSB
+{\DOTSB}
+a\dots\,b
+x^\!

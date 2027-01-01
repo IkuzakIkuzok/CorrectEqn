@@ -1,0 +1,4 @@
+\sin x=y
+\sin x\And y
+\sin x\&y
+\sin x:y

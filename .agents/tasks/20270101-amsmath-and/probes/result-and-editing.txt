@@ -1,0 +1,21 @@
+﻿E1 type z after the box
+  before: selection 12-12 text [<U+2004>]; equation 4-15 [a<U+2004>] box{([<U+2004>&<U+2004>])} [<U+2004>b]; read back [a\And b]
+  after:  selection 14-14 text [<U+2004>]; equation 4-17 [a<U+2004>] box{([<U+2004>&<U+2004>])} [z<U+2004>b]; read back [a\;{\And}z\;b]
+E2 Backspace after the box
+  before: selection 12-12 text [<U+2004>]; equation 4-15 [a<U+2004>] box{([<U+2004>&<U+2004>])} [<U+2004>b]; read back [a\And b]
+  after:  selection 7-12 text [<U+000D><U+2004>&<U+2004><U+000D>]; equation 4-15 [a<U+2004>] box{([<U+2004>&<U+2004>])} [<U+2004>b]; read back [a\And b]
+E3 Backspace twice after the box
+  before: selection 12-12 text [<U+2004>]; equation 4-15 [a<U+2004>] box{([<U+2004>&<U+2004>])} [<U+2004>b]; read back [a\And b]
+  after:  selection 7-7 text [<U+2004>]; equation 4-10 [a<U+2004><U+2004>b]; read back [a\;\;b]
+E4 Delete before the box
+  before: selection 7-7 text [<U+000D>]; equation 4-15 [a<U+2004>] box{([<U+2004>&<U+2004>])} [<U+2004>b]; read back [a\And b]
+  after:  selection 7-7 text [<U+2004>]; equation 4-10 [a<U+2004><U+2004>b]; read back [a\;\;b]
+E5 type z inside the box after the &
+  before: selection 10-10 text [<U+2004>]; equation 4-15 [a<U+2004>] box{([<U+2004>&<U+2004>])} [<U+2004>b]; read back [a\And b]
+  after:  selection 12-12 text [<U+2004>]; equation 4-17 [a<U+2004>] box{([<U+2004>&z<U+2004>])} [<U+2004>b]; read back [refused: m:t]
+E6 type z before the box
+  before: selection 7-7 text [<U+000D>]; equation 4-15 [a<U+2004>] box{([<U+2004>&<U+2004>])} [<U+2004>b]; read back [a\And b]
+  after:  selection 9-9 text [<U+000D>]; equation 4-17 [a<U+2004>z] box{([<U+2004>&<U+2004>])} [<U+2004>b]; read back [a\;z{\And}\;b]
+E7 Ctrl+Z equivalent after typing z after the box
+  before: selection 12-12 text [<U+2004>]; equation 4-15 [a<U+2004>] box{([<U+2004>&<U+2004>])} [<U+2004>b]; read back [a\And b]
+  after:  selection 12-12 text [<U+2004>]; equation 4-15 [a<U+2004>] box{([<U+2004>&<U+2004>])} [<U+2004>b]; read back [a\And b]

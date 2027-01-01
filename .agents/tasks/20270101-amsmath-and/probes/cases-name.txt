@@ -1,0 +1,10 @@
+\operatorname{a\implies b}x
+\operatorname{a\frac12}x
+\operatorname{a\&b}x
+\operatorname{a\;b}x
+\operatorname{a\!b}x
+\operatorname{a\label{q}b}x
+\operatorname{a\DOTSB b}x
+\operatorname{a\dots\And b}x
+\tag{$a\And b$}	display
+a\tag{$a\And b$}	display

@@ -1,0 +1,10 @@
+\operatorname{a\implies b}x	func[fName["a U+27F9 b"] "x"]	\operatorname{a\Longrightarrow b}x
+\operatorname{a\frac12}x	ERR LatexConversionException: MisplacedToken at 15: 
+\operatorname{a\&b}x	func[fName["a & b"] "x"]	\operatorname{a\&b}x
+\operatorname{a\;b}x	func[fName["a U+2004 b"] "x"]	\operatorname{a\;b}x
+\operatorname{a\!b}x	func[fName["a b"] "x"]	\operatorname{ab}x
+\operatorname{a\label{q}b}x	ERR LatexConversionException: MisplacedToken at 15: 
+\operatorname{a\DOTSB b}x	ERR LatexConversionException: UnsupportedCommand at 15: \DOTSB
+\operatorname{a\dots\And b}x	ERR LatexConversionException: UnsupportedCommand at 20: \And
+\tag{$a\And b$}	display	ERR LatexConversionException: UnsupportedCommand at 7: \And
+a\tag{$a\And b$}	display	ERR LatexConversionException: UnsupportedCommand at 8: \And

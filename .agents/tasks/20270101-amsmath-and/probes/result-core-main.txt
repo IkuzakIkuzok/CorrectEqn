@@ -1,0 +1,51 @@
+a\And b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+x^{a\And b}	ERR LatexConversionException: UnsupportedCommand at 4: \And
+\And b	ERR LatexConversionException: UnsupportedCommand at 0: \And
+a\And	ERR LatexConversionException: UnsupportedCommand at 1: \And
+a=\And b	ERR LatexConversionException: UnsupportedCommand at 2: \And
+a\And=b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+a+\And b	ERR LatexConversionException: UnsupportedCommand at 2: \And
+a\And+b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+(\And b)	ERR LatexConversionException: UnsupportedCommand at 1: \And
+a,\And b	ERR LatexConversionException: UnsupportedCommand at 2: \And
+a\And\And b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+\sum\And b	ERR LatexConversionException: UnsupportedCommand at 4: \And
+a\dots\And b	ERR LatexConversionException: UnsupportedCommand at 6: \And
+a\ldots\And b	ERR LatexConversionException: UnsupportedCommand at 7: \And
+a\And^2 b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+\mathbf{a\And b}	ERR LatexConversionException: UnsupportedCommand at 9: \And
+\textcolor{red}{\And}b	ERR LatexConversionException: UnsupportedCommand at 16: \And
+a\color{red}\And b	ERR LatexConversionException: UnsupportedCommand at 12: \And
+1:\And b	ERR LatexConversionException: UnsupportedCommand at 2: \And
+a\And\implies b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+\frac{a\And b}{c}	ERR LatexConversionException: UnsupportedCommand at 7: \And
+\begin{aligned}a\And b&=c\end{aligned}	display	ERR LatexConversionException: UnsupportedCommand at 16: \And
+\begin{aligned}a&\And b\end{aligned}	display	ERR LatexConversionException: UnsupportedCommand at 17: \And
+\begin{aligned}a&=b\And c\end{aligned}	display	ERR LatexConversionException: UnsupportedCommand at 19: \And
+a\And b\tag{1}	display	ERR LatexConversionException: UnsupportedCommand at 1: \And
+\operatorname{a\And b}x	ERR LatexConversionException: UnsupportedCommand at 15: \And
+a\;\;\&\;\;b	"a" "U+2004" "U+2004" "&" "U+2004" "U+2004" "b"	a\;\;\&\;\;b
+\text{\And}	"\ A n d"	\text{\textbackslash{}And}
+\scriptstyle a\And b	ERR LatexConversionException: UnsupportedCommand at 14: \And
+a\DOTSB b	ERR LatexConversionException: UnsupportedCommand at 1: \DOTSB
+a\DOTSI b	ERR LatexConversionException: UnsupportedCommand at 1: \DOTSI
+a\DOTSX b	ERR LatexConversionException: UnsupportedCommand at 1: \DOTSX
+a\dots\DOTSB b	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSB
+a\dots\DOTSI b	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSI
+a\dots\DOTSX b	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSX
+a\dots\DOTSB\;\Longrightarrow\;b	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSB
+a\dots\DOTSI\int b	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSI
+a\dots\DOTSX x	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSX
+a\dots\myop b	macros	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSB
+a\dots\myimp b	macros	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSB
+a\dots\myint b	macros	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSI
+a\dots\myx b	macros	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSX
+a\dots\mybin b	macros	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSB
+x^\DOTSB b	ERR LatexConversionException: UnsupportedCommand at 2: \DOTSB
+\hat\DOTSB b	ERR LatexConversionException: UnsupportedCommand at 4: \DOTSB
+a\DOTSB=b	ERR LatexConversionException: UnsupportedCommand at 1: \DOTSB
+1:\DOTSB b	ERR LatexConversionException: UnsupportedCommand at 2: \DOTSB
+\DOTSB	ERR LatexConversionException: UnsupportedCommand at 0: \DOTSB
+{\DOTSB}	ERR LatexConversionException: UnsupportedCommand at 1: \DOTSB
+a\dots\,b	"a" "U+2026" "U+2009" "b"	a\dots\,b
+x^\!	sSup["x" sup[]]	x^{}

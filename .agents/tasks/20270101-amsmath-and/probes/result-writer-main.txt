@@ -1,0 +1,24 @@
+\textcolor{red}{a:b}	"a" "U+2004" box[":"] "U+2004" "b"	\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b
+\mathbf{a:b}	"a" "U+2004" box[":"] "U+2004" "b"	\mathbf{a\;}\mathbf{:}\mathbf{\;b}
+\textcolor{red}{a\And b}	ERR LatexConversionException: UnsupportedCommand at 17: \And
+\mathbf{a\And b}	ERR LatexConversionException: UnsupportedCommand at 9: \And
+\boldsymbol{a\And b}	ERR LatexConversionException: UnsupportedCommand at 13: \And
+a\textcolor{red}{\And}b	ERR LatexConversionException: UnsupportedCommand at 17: \And
+\tag{$a\And b$}	display	ERR LatexConversionException: UnsupportedCommand at 7: \And
+a\And b\tag{$a\And b$}	display	ERR LatexConversionException: UnsupportedCommand at 1: \And
+a\And^2 b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+a\And_1^2 b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+\left(a\And b\right)	ERR LatexConversionException: UnsupportedCommand at 7: \And
+\sqrt{a\And b}	ERR LatexConversionException: UnsupportedCommand at 7: \And
+\displaystyle a\And b	ERR LatexConversionException: UnsupportedCommand at 15: \And
+a\And\label{x}b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+a\And\quad b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+a\quad\And b	ERR LatexConversionException: UnsupportedCommand at 6: \And
+a\mathrel{\&}b	ERR LatexConversionException: UnsupportedCommand at 1: \mathrel
+a\&b	"a" "&" "b"	a\&b
+\And	ERR LatexConversionException: UnsupportedCommand at 0: \And
+a\And\not=b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+a\And\mid b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+a\And\xrightarrow{x}b	ERR LatexConversionException: UnsupportedCommand at 1: \And
+\begin{cases}a\And b&c\\d&e\end{cases}	display	ERR LatexConversionException: UnsupportedCommand at 14: \And
+\begin{pmatrix}a\And b&c\end{pmatrix}	ERR LatexConversionException: UnsupportedCommand at 16: \And

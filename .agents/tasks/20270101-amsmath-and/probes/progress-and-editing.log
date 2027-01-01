@@ -1,0 +1,9 @@
+﻿20:39:55 start
+20:39:59 E1 type z after the box
+20:40:00 E2 Backspace after the box
+20:40:00 E3 Backspace twice after the box
+20:40:01 E4 Delete before the box
+20:40:02 E5 type z inside the box after the &
+20:40:02 E6 type z before the box
+20:40:03 E7 Ctrl+Z equivalent after typing z after the box
+20:40:03 stopped

@@ -1,0 +1,6 @@
+== main
+2 chars: CorrectEqn.Core.Writing.OmmlNotWritableException: m:t
+4 chars: CorrectEqn.Core.Writing.OmmlNotWritableException: m:t
+== proto
+2 chars: CorrectEqn.Core.Writing.OmmlNotWritableException: m:t
+4 chars: CorrectEqn.Core.Writing.OmmlNotWritableException: m:t

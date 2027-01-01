@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\showboxdepth=10 \showboxbreadth=100
+\newcommand\G[2]{\setbox0\hbox{$#2$}\typeout{G #1 BEGIN}\showbox0\typeout{G #1 END}}
+\newcommand\myop{\DOTSB\bigoplus}
+\newcommand\myimp{\DOTSB\;\Longrightarrow\;}
+\newcommand\myint{\DOTSI\int}
+\newcommand\myx{\DOTSX x}
+\newcommand\mybin{\DOTSB x}
+\def\dmyx{\DOTSX x}
+\def\dmybin{\DOTSB x}
+\def\dmyint{\DOTSI x}
+\newcommand\plainx{x}
+\begin{document}
+\G{And}{a\dots\And b}
+\G{DOTSB-direct}{a\dots\DOTSB b}
+\G{DOTSI-direct}{a\dots\DOTSI b}
+\G{DOTSX-direct}{a\dots\DOTSX b}
+\G{myop}{a\dots\myop b}
+\G{myimp}{a\dots\myimp b}
+\G{myint}{a\dots\myint b}
+\G{myx}{a\dots\myx b}
+\G{mybin}{a\dots\mybin b}
+\G{dmyx}{a\dots\dmyx b}
+\G{dmybin}{a\dots\dmybin b}
+\G{dmyint}{a\dots\dmyint b}
+\G{plainx}{a\dots\plainx b}
+\G{paren}{(a\dots)}
+\G{dmyx-paren}{(a\dots\dmyx)}
+\G{ldots-dmyx}{a\ldots\dmyx b}
+\G{dotso-dmyx}{a\dotso\dmyx b}
+\G{dotsc-dmyx}{a\dotsc\dmyx b}
+\G{dotsb-dmyx}{a\dotsb\dmyx b}
+\end{document}

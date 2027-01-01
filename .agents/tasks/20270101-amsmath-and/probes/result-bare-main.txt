@@ -1,0 +1,7 @@
+x^\sqrt2	sSup["x" sup[rad[deg[] "2"]]]	x^{\sqrt{2}}
+x^\hat a	sSup["x" sup[acc["a"]]]	x^{\hat{a}}
+\sqrt\sqrt2	rad[deg[] rad[deg[] "2"]]	\sqrt{\sqrt{2}}
+x^\frac12	sSup["x" sup[f[num["1"] den["2"]]]]	x^{\frac{1}{2}}
+x^\overline a	sSup["x" sup[bar["a"]]]	x^{\overline{a}}
+x^\left(a\right)	sSup["x" sup[d["a"]]]	x^{\left(a\right)}
+x^\mathrm a	sSup["x" sup["a"]]	x^{\mathrm{a}}

@@ -1,0 +1,24 @@
+\textcolor{red}{a:b}
+\mathbf{a:b}
+\textcolor{red}{a\And b}
+\mathbf{a\And b}
+\boldsymbol{a\And b}
+a\textcolor{red}{\And}b
+\tag{$a\And b$}	display
+a\And b\tag{$a\And b$}	display
+a\And^2 b
+a\And_1^2 b
+\left(a\And b\right)
+\sqrt{a\And b}
+\displaystyle a\And b
+a\And\label{x}b
+a\And\quad b
+a\quad\And b
+a\mathrel{\&}b
+a\&b
+\And
+a\And\not=b
+a\And\mid b
+a\And\xrightarrow{x}b
+\begin{cases}a\And b&c\\d&e\end{cases}	display
+\begin{pmatrix}a\And b&c\end{pmatrix}

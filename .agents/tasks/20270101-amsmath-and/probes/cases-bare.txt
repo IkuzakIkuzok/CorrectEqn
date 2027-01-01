@@ -1,0 +1,7 @@
+x^\sqrt2
+x^\hat a
+\sqrt\sqrt2
+x^\frac12
+x^\overline a
+x^\left(a\right)
+x^\mathrm a

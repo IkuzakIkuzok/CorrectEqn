@@ -1,0 +1,4 @@
+\sin x=y	func[fName["s i n"] "x"] "=" "y"	\sin x=y
+\sin x\And y	ERR LatexConversionException: UnsupportedCommand at 6: \And
+\sin x\&y	func[fName["s i n"] e["x" "&" "y"]]	\sin x\&y
+\sin x:y	func[fName["s i n"] "x"] "U+2004" box[":"] "U+2004" "y"	\sin x:y

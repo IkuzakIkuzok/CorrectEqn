@@ -1,0 +1,26 @@
+x^\DOTSB b
+x_\DOTSI b
+\sqrt\DOTSB b
+\sqrt[3]\DOTSX b
+\hat\DOTSB b
+\frac\DOTSB bc
+\mathrm\DOTSB b
+\overline\DOTSB b
+x^{\DOTSB}b
+x^{\DOTSB b}
+\sqrt{\DOTSB b}
+x^\myop b	macros
+\hat\myop b	macros
+x^\myx b	macros
+\sin x\And y
+\sin\And y
+\log x\And y
+\sin x=y
+\sum x\And y
+\sum\And b
+\sum x=y
+\sum=b
+\lim_{x}\And y
+\sin x:y
+x^{\myop}b	macros
+\hat{\myop}b	macros

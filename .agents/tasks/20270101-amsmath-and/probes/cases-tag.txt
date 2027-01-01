@@ -1,0 +1,5 @@
+\tag{$a:b$}	display
+\tag{$a!$}	display
+\tag{$\frac12$}	display
+\tag{$a\;b$}	display
+\tag{$a\&b$}	display

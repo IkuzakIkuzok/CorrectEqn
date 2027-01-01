@@ -1,0 +1,26 @@
+x^\DOTSB b	ERR LatexConversionException: UnsupportedCommand at 2: \DOTSB
+x_\DOTSI b	ERR LatexConversionException: UnsupportedCommand at 2: \DOTSI
+\sqrt\DOTSB b	ERR LatexConversionException: UnsupportedCommand at 5: \DOTSB
+\sqrt[3]\DOTSX b	ERR LatexConversionException: UnsupportedCommand at 8: \DOTSX
+\hat\DOTSB b	ERR LatexConversionException: UnsupportedCommand at 4: \DOTSB
+\frac\DOTSB bc	ERR LatexConversionException: UnsupportedCommand at 5: \DOTSB
+\mathrm\DOTSB b	ERR LatexConversionException: UnsupportedCommand at 7: \DOTSB
+\overline\DOTSB b	ERR LatexConversionException: UnsupportedCommand at 9: \DOTSB
+x^{\DOTSB}b	ERR LatexConversionException: UnsupportedCommand at 3: \DOTSB
+x^{\DOTSB b}	ERR LatexConversionException: UnsupportedCommand at 3: \DOTSB
+\sqrt{\DOTSB b}	ERR LatexConversionException: UnsupportedCommand at 6: \DOTSB
+x^\myop b	macros	ERR LatexConversionException: UnsupportedCommand at 2: \DOTSB
+\hat\myop b	macros	ERR LatexConversionException: UnsupportedCommand at 4: \DOTSB
+x^\myx b	macros	ERR LatexConversionException: UnsupportedCommand at 2: \DOTSX
+\sin x\And y	ERR LatexConversionException: UnsupportedCommand at 6: \And
+\sin\And y	ERR LatexConversionException: UnsupportedCommand at 4: \And
+\log x\And y	ERR LatexConversionException: UnsupportedCommand at 6: \And
+\sin x=y	func[fName["s i n"] "x"] "=" "y"	\sin x=y
+\sum x\And y	ERR LatexConversionException: UnsupportedCommand at 6: \And
+\sum\And b	ERR LatexConversionException: UnsupportedCommand at 4: \And
+\sum x=y	nary[sub[] sup[] "x"] "=" "y"	\sum x=y
+\sum=b	nary[sub[] sup[] e[]] "=" "b"	\sum=b
+\lim_{x}\And y	ERR LatexConversionException: UnsupportedCommand at 8: \And
+\sin x:y	func[fName["s i n"] "x"] "U+2004" box[":"] "U+2004" "y"	\sin x:y
+x^{\myop}b	macros	ERR LatexConversionException: UnsupportedCommand at 3: \DOTSB
+\hat{\myop}b	macros	ERR LatexConversionException: UnsupportedCommand at 5: \DOTSB

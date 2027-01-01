@@ -1,0 +1,20 @@
+# Render samples for 20270101-amsmath-and, prototype Core: each \And sample next to the spelling main accepts with the same characters (\; for U+2004); main has no box, so the pairs differ only in the m:box.
+# A5 and A6 have no partner: main cannot box an = or + next to an &; they show the boxed sign the corrected-relation rule makes, as in x:=y.
+A1	Inline	a\And b
+P1	Inline	a\;\;\&\;\;b
+A2	Display	a\And b
+P2	Display	a\;\;\&\;\;b
+A3	Inline	x^{a\And b}
+P3	Inline	x^{a\;\&\;b}
+A4	Display	\begin{aligned}a\And b&=c\\d&=e\end{aligned}
+P4	Display	\begin{aligned}a\;\;\&\;\;b&=c\\d&=e\end{aligned}
+A5	Display	a=\And b
+A6	Display	a+\And b
+A7	Display	\And b
+P7	Display	\;\&\;\;b
+A8	Display	a\And\And b
+P8	Display	a\;\;\&\;\;\&\;\;b
+A9	Display	a\And b\tag{1}
+P9	Display	a\;\;\&\;\;b\tag{1}
+A10	Display	\textcolor{red}{a\And b}
+P10	Display	\textcolor{red}{a\;\;\&\;\;b}

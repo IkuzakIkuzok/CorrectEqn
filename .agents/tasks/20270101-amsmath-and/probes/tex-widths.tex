@@ -1,0 +1,61 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\newcommand\W[2]{\setbox0\hbox{$#2$}\typeout{W #1 \the\wd0}}
+\begin{document}
+\W{And}{a\And b}
+\W{s2}{a\;\;\mathord{\&}\;\;b}
+\W{s1}{a\;\mathord{\&}\;b}
+\W{rel}{a\;\mathrel{\&}\;b}
+\W{script-And}{x^{a\And b}}
+\W{script-s2}{x^{a\;\;\mathord{\&}\;\;b}}
+\W{script-s1}{x^{a\;\mathord{\&}\;b}}
+\W{start-And}{\And b}
+\W{start-s1s2}{\;\mathord{\&}\;\;b}
+\W{end-And}{a\And}
+\W{end-s2s1}{a\;\;\mathord{\&}\;}
+\W{eq-And}{a=\And b}
+\W{eq-s1s2}{a=\;\mathord{\&}\;\;b}
+\W{plus-And}{a+\And b}
+\W{plus-ord}{a\mathord{+}\;\;\mathord{\&}\;\;b}
+\W{plus-bin}{a+\;\;\mathord{\&}\;\;b}
+\W{And-plus}{a\And+b}
+\W{And-ordplus}{a\;\;\mathord{\&}\;\;\mathord{+}b}
+\W{open-And}{(\And b)}
+\W{open-s1s2}{(\;\mathord{\&}\;\;b)}
+\W{comma-And}{a,\And b}
+\W{comma-s1s2}{a,\;\mathord{\&}\;\;b}
+\W{AndAnd}{a\And\And b}
+\W{AndAnd-s}{a\;\;\mathord{\&}\;\;\mathord{\&}\;\;b}
+\W{AndAnd-s2}{a\;\;\mathord{\&}\;\;\;\mathord{\&}\;\;b}
+\W{sum-And}{\sum\And b}
+\W{sum-s}{\sum\;\;\mathord{\&}\;\;b}
+\W{dots-And}{a\dots\And b}
+\W{cdots-And}{a\cdots\And b}
+\W{ldots-And}{a\ldots\And b}
+\W{dots-DOTSB}{a\dots\DOTSB b}
+\W{ldots-b}{a\ldots b}
+\W{cdots-b}{a\cdots b}
+\newcommand\myop{\DOTSB\bigoplus}
+\newcommand\myimp{\DOTSB\;\Longrightarrow\;}
+\newcommand\myint{\DOTSI\int}
+\newcommand\myx{\DOTSX x}
+\newcommand\mybin{\DOTSB x}
+\W{dots-myop}{a\dots\myop b}
+\W{cdots-myop}{a\cdots\myop b}
+\W{dots-myimp}{a\dots\myimp b}
+\W{cdots-myimp}{a\cdots\myimp b}
+\W{ldots-myimp}{a\ldots\myimp b}
+\W{dots-myint}{a\dots\myint b}
+\W{dotsi-myint}{a\dotsi\myint b}
+\W{cdots-myint}{a\cdots\myint b}
+\W{dots-myx}{a\dots\myx b}
+\W{ldots-myx}{a\ldots\myx b}
+\W{ldotsthin-myx}{a\ldots\,\myx b}
+\W{dots-mybin}{a\dots\mybin b}
+\W{cdots-mybin}{a\cdots\mybin b}
+\W{dots-paren}{(a\dots)}
+\W{ldots-paren}{(a\ldots)}
+\W{ldotsthin-paren}{(a\ldots\,)}
+\W{DOTSB-b}{a\DOTSB b}
+\W{ab}{ab}
+\end{document}

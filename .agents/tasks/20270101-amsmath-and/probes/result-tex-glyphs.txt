@@ -1,0 +1,17 @@
+And            \mathon a \glue CDOT \glue CDOT \glue CDOT \glue 2.77771 plus 2.77771 \glue & \glue 2.77771 plus 2.77771 \glue b \mathoff
+DOTSB-direct   \mathon a \glue LOWDOT \glue LOWDOT \glue LOWDOT \glue b \mathoff
+DOTSI-direct   \mathon a \glue LOWDOT \glue LOWDOT \glue LOWDOT \glue b \mathoff
+DOTSX-direct   \mathon a \glue LOWDOT \glue LOWDOT \glue LOWDOT \glue b \mathoff
+myop           \mathon a \glue CDOT \glue CDOT \glue CDOT \glue L \glue b \mathoff
+myimp          \mathon a \glue CDOT \glue CDOT \glue CDOT \glue 2.77771 plus 2.77771 \glue = \kern -1.66663 ) \glue 2.77771 plus 2.77771 \glue b \mathoff
+myint          \mathon a \glue -1.66663 \glue CDOT \glue CDOT \glue CDOT \glue R \glue b \mathoff
+myx            \mathon a \glue LOWDOT \glue LOWDOT \glue LOWDOT \glue x b \mathoff
+mybin          \mathon a \glue CDOT \glue CDOT \glue CDOT \glue x b \mathoff
+dmyx           \mathon a \glue LOWDOT \glue LOWDOT \glue LOWDOT \glue 1.66663 \glue x b \mathoff
+dmybin         \mathon a \glue CDOT \glue CDOT \glue CDOT \glue x b \mathoff
+dmyint         \mathon a \glue -1.66663 \glue CDOT \glue CDOT \glue CDOT \glue x b \mathoff
+plainx         \mathon a \glue LOWDOT \glue LOWDOT \glue LOWDOT \glue x b \mathoff
+paren          \mathon ( a \glue LOWDOT \glue LOWDOT \glue LOWDOT \glue 1.66663 ) \mathoff
+dmyx-paren     \mathon ( a \glue LOWDOT \glue LOWDOT \glue LOWDOT \glue 1.66663 \glue x ) \mathoff
+ldots-dmyx     \mathon a \glue LOWDOT \glue LOWDOT \glue LOWDOT \glue x b \mathoff
+dotsc-dmyx     \mathon a \glue LOWDOT \glue LOWDOT \glue LOWDOT \glue 1.66663 \glue x b \mathoff

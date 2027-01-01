@@ -1,0 +1,12 @@
+x^\And b
+\hat\And b
+\frac\And bc
+\sqrt\And
+\mathrm\And b
+\boldsymbol\And b
+\mathrm{a\And b}
+\left.\And\right.
+\overset{a}{\And}b
+\stackrel{a}{\And}b
+\underbrace{a\And b}_{n}
+\text{$a\And b$}

@@ -1,0 +1,121 @@
+diff --git a/CorrectEqn.Core/Latex/LatexDots.cs b/CorrectEqn.Core/Latex/LatexDots.cs
+index 574afa6..5cde0d5 100644
+--- a/CorrectEqn.Core/Latex/LatexDots.cs
++++ b/CorrectEqn.Core/Latex/LatexDots.cs
+@@ -21,7 +21,7 @@ internal static class LatexDots
+                 if (start < limit && source[start] == '{') start++;
+                 continue;
+             }
+-            if (command == "not" || Nary.ContainsKey(command)) return true;
++            if (command is "not" or "And" or "DOTSB" or "DOTSI" || Nary.ContainsKey(command)) return true;
+             // amsmath treats these relations as macros or delimiters for \dots.
+             if (command is "neq" or "ne" or "cong" or "notin" or "bowtie" or "models"
+                 or "uparrow" or "downarrow" or "Uparrow" or "Downarrow" or "updownarrow" or "Updownarrow") return false;
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Functions.cs b/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
+index 78fd8c5..348cbcd 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
+@@ -98,7 +98,7 @@ internal sealed partial class LatexParser
+         ", : ; quad qquad thinspace medspace thickspace nobreakspace enspace text textrm mbox textbf textit").Split(' '),
+         StringComparer.Ordinal);
+ 
+-    private bool FunctionEndingItem() => OperandEnd() || ClassOf(Peek()) is MathClass.Bin or MathClass.Rel or MathClass.Punct
++    private bool FunctionEndingItem() => OperandEnd() || ParserClass(Peek()) is MathClass.Bin or MathClass.Rel or MathClass.Punct
+         || Peek() is "~" or @"\ "
+         || PeekCommand() is string command && (FunctionEndingCommands.Contains(command)
+             || LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command)
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Scripts.cs b/CorrectEqn.Core/Parsing/LatexParser.Scripts.cs
+index 64ba8a0..25ddc36 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Scripts.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Scripts.cs
+@@ -63,7 +63,7 @@ internal sealed partial class LatexParser
+         if (StyleCommand(token) is MathStyle target) return target != this.style;
+         return token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle" or @"\tag" or @"\notag" or @"\nonumber"
+             or "+" or "-" or "\u2212" or "]"
+-            || ClassOf(token) == MathClass.Rel;
++            || ParserClass(token) == MathClass.Rel;
+     }
+ 
+     private (List<XElement>? Sub, List<XElement>? Sup) CornerScripts(string command)
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index 52b914f..f1d57e9 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -284,17 +284,20 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+         return result;
+     }
+ 
++    // \And is a relation in amsmath; Word sets its ampersand as an ordinary symbol, so the class lives here.
++    private static MathClass ParserClass(string token) => token == @"\And" ? MathClass.Rel : ClassOf(token);
++
+     private static bool ExplicitArrowSpaces(string token) => token is @"\iff" or @"\implies" or @"\impliedby";
+ 
+     // Symbols Word spaces unlike their TeX class; in a box Word spaces them as ordinary symbols.
+-    private static bool AlwaysBoxed(string token) => token is "!" or ":" or @"\triangle";
++    private static bool AlwaysBoxed(string token) => token is "!" or ":" or @"\triangle" or @"\And";
+ 
+     // Keep output-list references until the style scopes are folded into size boxes.
+     // This permits a later corrected relation to box earlier relations and adjacent signs.
+     private sealed class SequenceItem(string token, List<XElement> content, List<XElement> nodes, int index, MathStyle style, string? color)
+     {
+         internal readonly string Token = token;
+-        internal readonly MathClass Class = ClassOf(token);
++        internal readonly MathClass Class = ParserClass(token);
+         internal readonly List<XElement> Content = content;
+         internal List<XElement> Nodes = nodes;
+         internal readonly int Index = index;
+@@ -334,7 +337,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             var end = start;
+             while (end + 1 < items.Count && items[end + 1].Class == MathClass.Rel) end++;
+             var corrected = false;
+-            for (var i = start; i <= end; i++) corrected |= items[i].Token == ":" || items[i].Arrow;
++            for (var i = start; i <= end; i++) corrected |= items[i].Token is ":" or @"\And" || items[i].Arrow;
+             if (corrected)
+             {
+                 var first = items[start];
+@@ -383,7 +386,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     private static bool IsNonAtom(string token) => token is
+         @"\," or @"\:" or @"\;" or @"\!" or @"\quad" or @"\qquad" or
+         @"\thinspace" or @"\medspace" or @"\thickspace" or @"\negthinspace" or
+-        @"\negmedspace" or @"\negthickspace" or @"\nobreakspace" or @"\enspace" or @"\ " or "~" or @"\label";
++        @"\negmedspace" or @"\negthickspace" or @"\nobreakspace" or @"\enspace" or @"\ " or "~" or @"\label" or
++        @"\DOTSB" or @"\DOTSI" or @"\DOTSX";
+ 
+     private static bool IsNumberRun(XElement? node) => node?.Name == M + "r" && node.Element(M + "rPr") is null
+         && node.Element(M + "t") is XElement text && text.Value.Length > 0 && text.Value.All(c => c is >= '0' and <= '9' or '.');
+@@ -467,6 +471,10 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             if (command is "&" or "#") symbol.AddAnnotation(new SymbolEscape(position));
+             return ExplicitArrowSpaces(token) ? [Run("\u2004"), symbol, Run("\u2004")] : [symbol];
+         }
++        if (command == "And")
++        {
++            return [Run("\u2004"), Run("&"), Run("\u2004")];
++        }
+         if (LatexSymbols.Nary.TryGetValue(command, out character)) return [Nary(command, character)];
+         if (LatexSymbols.Functions.Contains(command) || LatexSymbols.LimitFunctions.Contains(command)
+             || command is "operatorname" or "operatornamewithlimits")
+@@ -479,6 +487,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             ":" or "medspace" => [Run("\u205f")],
+             ";" or "thickspace" => [Run("\u2004")],
+             "!" or "negthinspace" or "negmedspace" or "negthickspace" => [],
++            "DOTSB" or "DOTSI" or "DOTSX" => bareArgument ? throw Error(LatexErrorKind.MisplacedToken, position) : [],
+             "enspace" => [Run("\u2002")], // EN SPACE
+             "nobreakspace" => [Run("\u00a0")],
+             "quad" => [Run("\u2003")],
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+index 7ee7f80..ba62749 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+@@ -144,7 +144,11 @@ public static partial class OmmlLatexWriter
+             {
+                 var atom = Child(node, "e").Elements().FirstOrDefault() ?? throw Unsupported(node);
+                 var run = atom.Name == M + "r" ? atom : Child(Child(atom, "e"), "r");
+-                var token = RunText(run, style, boxed: true);
++                var parts = (atom.Name == M + "r" ? Child(node, "e") : Child(atom, "e")).Elements().ToList();
++                var token = parts.All(p => p.Name == M + "r" && XNode.DeepEquals(p.Element(M + "rPr"), run.Element(M + "rPr"))
++                        && XNode.DeepEquals(p.Element(W + "rPr"), run.Element(W + "rPr")))
++                    && string.Concat(parts.Select(p => Child(p, "t").Value)) == "\u2004&\u2004"
++                    ? @"\And" : RunText(run, style, boxed: true);
+                 binary = LatexSymbols.ClassOf(token) == LatexSymbols.MathClass.Bin;
+                 Append(group, (afterColor ? @"\mathbb" + Braces(token) : token) + Scripts(atom, style));
+             }

@@ -1211,3 +1211,22 @@ prototype diff, with every Word check of DEVELOPMENT.md (`probes/suite-prototype
 | Alignment markers with a font or color (`\mathbf{\begin{aligned}x&=y\end{aligned}}`, `\textcolor{red}{\begin{aligned}…}`, `\color{red}\begin{aligned}a&=b\tag{1}\end{aligned}`), colored relations (`\textcolor{blue}{:}\xleftarrow{x}`), nested `smallmatrix` and `\scriptstyle` before `smallmatrix` | Stored as the converter wrote them, apart from the dropped `m:sty` `i` and the merged separator above | The prototype writes all 22 cases of `word-cases-fixed.txt` and 168 generated cases after reopening; main writes 1 and none | 2026-12-31, 20261231-writer-remaining-gaps |
 | `\textcolor{…}{…}` around a structure or a boxed sign (`\textcolor{blue}{:}`, `\textcolor{blue}{\frac{a}{b}}`) | Keeps the `m:ctrlPr` color the converter writes into the structure's properties | The writer drops `m:ctrlPr` in its comparison and writes a `\color` group, so an unedited replacement leaves out that `m:ctrlPr`, as on main | 2026-12-31, 20261231-writer-remaining-gaps |
 | The equations of `word-cases-*.txt` of task `20261231-writer-roundtrip-gaps`, saved by that task, written back by the prototype (`result-word-previous-*-prototype.txt`) | — | The prototype refuses 2 of the 30 cases (text that is both bold and italic) and 1 of the 250 generated cases, every one also refused by that task's implementation | 2026-12-31, 20261231-writer-remaining-gaps |
+
+## An ampersand with its spaces in a box (`\And`)
+
+Checked for amsmath's `\And` (task 20270101-amsmath-and), with a prototype Core that converts `\And` to an `m:box`
+holding the runs U+2004, `&`, U+2004, and puts a U+2004 outside the box where a relation gets a space, as for `:`
+(`.agents/tasks/20270101-amsmath-and/probes/prototype.diff.txt`). In hidden Word 16.0 through the conversion harness
+(`probes/and-storage.ps1`, result `result-and-storage.txt`; `probes/and-editing.ps1`, result `result-and-editing.txt`;
+Selection calls, not keys). Rendering: `tools/render/Invoke-ConversionRender.ps1` with `probes/render.tsv`, read by
+eye (`result-render.txt`).
+
+| Operation or state | What happens | Consequence | Checked |
+|---|---|---|---|
+| The box inserted by the add-in, inline and display, in scripts, with a color or `\mathbf`, next to a boxed `=` or `+`, two boxes side by side, in an `aligned` row, in a numbered equation (16 sources) | Word merges the three runs in the box into one run (U+2004 `&` U+2004) and the U+2004 outside the box into the neighbouring runs (`a` U+2004); the box and its text are kept after saving as .docx and reopening. The prototype's writer reads every case back to its source (`a\And b`, `a=\And b`, `x^{a\And b}`, `\begin{align*}` … `a\And b &= c`) | The writer reads the box's text as one string, whatever the runs | 2027-01-01, 20270101-amsmath-and |
+| The box in an `aligned` row (`a\And b&=c`) or a numbered row (`a\And b\tag{1}`) | The `&` is drawn and is not an alignment point; the row aligns at the `&` before `=` | No extra box is needed for the `&` inside it | 2027-01-01, 20270101-amsmath-and |
+| Rendering: `a\And b` next to `a\;\;\&\;\;b` (same characters, no box) inline, display, in a superscript, in `aligned`, with `\tag{1}`, in red; `\And b`, `a\And\And b` likewise | Each pair looks the same | The box changes nothing in the spacing | 2027-01-01, 20270101-amsmath-and |
+| Caret movement (`Selection.MoveRight` from the equation's start, `see a\And b here` and 15 other sources) | The caret stops before the box, inside it before the first U+2004, before and after the `&`, before the box's end, and after the box | The text in the box can be reached and edited | 2027-01-01, 20270101-amsmath-and |
+| `z` typed right after the box, or right before it | It goes outside the box, next to it; the result reads back (`a\;{\And}z\;b`, `a\;z{\And}\;b`). Undo restores the equation | — | 2027-01-01, 20270101-amsmath-and |
+| Backspace right after the box; a second Backspace; Delete (`Selection.Delete`) right before it | The first Backspace selects the whole box; the second deletes it, leaving `a` U+2004 U+2004 `b` (reads back as `a\;\;b`). Delete before it deletes the whole box at once | — | 2027-01-01, 20270101-amsmath-and |
+| `z` typed inside the box after the `&` | It goes into the box (U+2004 `&z` U+2004); the read-back refuses the equation (`m:t`), as for a boxed `:` or `&` holding more text | — | 2027-01-01, 20270101-amsmath-and |

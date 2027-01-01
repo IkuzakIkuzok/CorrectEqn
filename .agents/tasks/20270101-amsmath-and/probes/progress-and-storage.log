@@ -1,0 +1,35 @@
+﻿20:38:49 start
+20:38:52 harness started
+20:38:53 [1] conversion [$a\And b$]
+20:38:53 [1] reopening
+20:38:54 [2] conversion [$a=\And b$]
+20:38:54 [2] reopening
+20:38:55 [3] conversion [$a+\And b$]
+20:38:55 [3] reopening
+20:38:56 [4] conversion [$\And b$]
+20:38:56 [4] reopening
+20:38:56 [5] conversion [$a\And$]
+20:38:56 [5] reopening
+20:38:57 [6] conversion [$x^{a\And b}$]
+20:38:57 [6] reopening
+20:38:57 [7] conversion [$a\dots\And b$]
+20:38:58 [7] reopening
+20:38:58 [8] conversion [$\textcolor{red}{a\And b}$]
+20:38:58 [8] reopening
+20:38:59 [9] conversion [$\mathbf{a\And b}$]
+20:38:59 [9] reopening
+20:38:59 [10] conversion [$a\And\And b$]
+20:39:00 [10] reopening
+20:39:00 [11] conversion [$a\;\;\&\;\;b$]
+20:39:00 [11] reopening
+20:39:01 [12] conversion [$$a\And b$$]
+20:39:01 [12] reopening
+20:39:01 [13] conversion [$$\begin{aligned}a\And b&=c\\d&=e\end{aligned}$$]
+20:39:02 [13] reopening
+20:39:02 [14] conversion [$$\begin{aligned}a&=b\And c\\d&=e\end{aligned}$$]
+20:39:02 [14] reopening
+20:39:03 [15] conversion [$$a\And b\tag{1}$$]
+20:39:03 [15] reopening
+20:39:04 [16] conversion [$$\begin{aligned}a\;\;\&\;\;b&=c\\d&=e\end{aligned}$$]
+20:39:04 [16] reopening
+20:39:05 stopped

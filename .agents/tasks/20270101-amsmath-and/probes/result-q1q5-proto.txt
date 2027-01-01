@@ -1,0 +1,26 @@
+x^\DOTSB b	ERR LatexConversionException: MisplacedToken at 2: 
+x_\DOTSI b	ERR LatexConversionException: MisplacedToken at 2: 
+\sqrt\DOTSB b	ERR LatexConversionException: MisplacedToken at 5: 
+\sqrt[3]\DOTSX b	ERR LatexConversionException: MisplacedToken at 8: 
+\hat\DOTSB b	ERR LatexConversionException: MisplacedToken at 4: 
+\frac\DOTSB bc	ERR LatexConversionException: MisplacedToken at 5: 
+\mathrm\DOTSB b	ERR LatexConversionException: MisplacedToken at 7: 
+\overline\DOTSB b	ERR LatexConversionException: MisplacedToken at 9: 
+x^{\DOTSB}b	sSup["x" sup[]] "b"	x^{}b
+x^{\DOTSB b}	sSup["x" sup["b"]]	x^{b}
+\sqrt{\DOTSB b}	rad[deg[] "b"]	\sqrt{b}
+x^\myop b	macros	ERR LatexConversionException: MisplacedToken at 2: 
+\hat\myop b	macros	ERR LatexConversionException: MisplacedToken at 4: 
+x^\myx b	macros	ERR LatexConversionException: MisplacedToken at 2: 
+\sin x\And y	func[fName["s i n"] "x"] "U+2004" box[e["U+2004" "&" "U+2004"]] "U+2004" "y"	\sin x\And y
+\sin\And y	func[fName["s i n"] e[]] "U+2004" box[e["U+2004" "&" "U+2004"]] "U+2004" "y"	\sin\And y
+\log x\And y	func[fName["l o g"] "x"] "U+2004" box[e["U+2004" "&" "U+2004"]] "U+2004" "y"	\log x\And y
+\sin x=y	func[fName["s i n"] "x"] "=" "y"	\sin x=y
+\sum x\And y	nary[sub[] sup[] "x"] "U+2004" box[e["U+2004" "&" "U+2004"]] "U+2004" "y"	\sum x\And y
+\sum\And b	nary[sub[] sup[] e[]] "U+2004" box[e["U+2004" "&" "U+2004"]] "U+2004" "b"	\sum\And b
+\sum x=y	nary[sub[] sup[] "x"] "=" "y"	\sum x=y
+\sum=b	nary[sub[] sup[] e[]] "=" "b"	\sum=b
+\lim_{x}\And y	func[fName[sSub["l i m" sub["x"]]] e[]] "U+2004" box[e["U+2004" "&" "U+2004"]] "U+2004" "y"	\lim_{x}\And y
+\sin x:y	func[fName["s i n"] "x"] "U+2004" box[":"] "U+2004" "y"	\sin x:y
+x^{\myop}b	macros	sSup["x" sup[nary[sub[] sup[] e[]]]] "b"	x^{\bigoplus}b
+\hat{\myop}b	macros	acc[nary[sub[] sup[] e[]]] "b"	\hat{\bigoplus}b

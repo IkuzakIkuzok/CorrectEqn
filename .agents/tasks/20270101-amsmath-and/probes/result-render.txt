@@ -1,0 +1,5 @@
+Render check of render.tsv (tools/render/Invoke-ConversionRender.ps1, prototype Core, hidden Word 16.0, 2027-01-01), read by eye:
+- A1/P1, A2/P2, A3/P3, A4/P4, A7/P7, A8/P8, A9/P9, A10/P10: each pair looks the same (same gaps around &, same
+  position and colour). In A4 the & is drawn and the rows align at the & before =, as in P4.
+- A5 (a=\And b): "a = & b", no gap between = and the thick space before &; the gap after & is wider than before it.
+- A6 (a+\And b): "a+" with no space between a and +, then the gaps around & as in A1.

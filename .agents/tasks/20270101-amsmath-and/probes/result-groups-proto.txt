@@ -1,0 +1,4 @@
+{a\And}b	"a" "U+2004" box[e["U+2004" "&" "U+2004"]] "b"	a\;{\And}b
+a\And)	"a" "U+2004" box[e["U+2004" "&" "U+2004"]] ")"	a\And)
+{\And b}	box[e["U+2004" "&" "U+2004"]] "U+2004" "b"	\And b
+a\mathrm{\And}b	"a" box[e["U+2004" "&" "U+2004"]] "b"	a\mathrm{\And}b

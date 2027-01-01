@@ -1,0 +1,12 @@
+x^\And b	ERR LatexConversionException: UnsupportedCommand at 2: \And
+\hat\And b	ERR LatexConversionException: UnsupportedCommand at 4: \And
+\frac\And bc	ERR LatexConversionException: UnsupportedCommand at 5: \And
+\sqrt\And	ERR LatexConversionException: UnsupportedCommand at 5: \And
+\mathrm\And b	ERR LatexConversionException: UnsupportedCommand at 7: \And
+\boldsymbol\And b	ERR LatexConversionException: UnsupportedCommand at 11: \And
+\mathrm{a\And b}	ERR LatexConversionException: UnsupportedCommand at 9: \And
+\left.\And\right.	ERR LatexConversionException: UnsupportedCommand at 6: \And
+\overset{a}{\And}b	ERR LatexConversionException: UnsupportedCommand at 12: \And
+\stackrel{a}{\And}b	ERR LatexConversionException: UnsupportedCommand at 13: \And
+\underbrace{a\And b}_{n}	ERR LatexConversionException: UnsupportedCommand at 13: \And
+\text{$a\And b$}	"$ a \ A n d U+0020 b $"	\text{\$a\textbackslash{}And b\$}

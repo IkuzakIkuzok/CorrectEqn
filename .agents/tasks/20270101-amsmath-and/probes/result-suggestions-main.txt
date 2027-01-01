@@ -1,0 +1,8 @@
+$\and$	[\end \land]	correction=
+$\Aand$	[\land]	correction=$\land$
+$\Anf$	[\inf]	correction=$\inf$
+$\Andd$	[]	correction=
+$\DOTS$	[]	correction=
+$\DOTSb$	[]	correction=
+$\DOTXB$	[]	correction=
+$\DOTSBB$	[]	correction=
