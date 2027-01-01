@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R104).
+Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R109).
 
 .DESCRIPTION
 Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
@@ -220,6 +220,11 @@ $cases = [ordered]@{
     R102 = { Test-ReadBack $doc '\color{red}a\And b' '\color[HTML]{FF0000}a\color[HTML]{FF0000}\And\color[HTML]{FF0000}b' }
     R103 = { Test-ReadBack $doc 'a\ldots\And b' }
     R104 = { Test-ReadBack $doc 'a\dots\DOTSB b' 'a\cdots b' }
+    R105 = { Test-ReadBack $doc '\textcolor{red}{a:b}' '\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b' }
+    R106 = { Test-ReadBack $doc 'a\textcolor{red}{:}b' 'a{\color[HTML]{FF0000}:}b' }
+    R107 = { Test-ReadBack $doc '\textcolor{red}{a\And b}' '\color[HTML]{FF0000}a\color[HTML]{FF0000}\And\color[HTML]{FF0000}b' }
+    R108 = { Test-ReadBack $doc '\textcolor{red}{\scriptstyle a}' '\scriptstyle\color[HTML]{FF0000}a' }
+    R109 = { Test-ReadBack $doc '\textcolor{red}{x:=y}' '\color[HTML]{FF0000}x\color[HTML]{FF0000}:=\color[HTML]{FF0000}y' }
 }
 
 # powershell -File passes "-Case R1,R2" as one string.

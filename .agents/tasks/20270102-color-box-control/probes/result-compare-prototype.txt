@@ -1,0 +1,10 @@
+5864 inputs, 52776 cases, 45 differ.
+45 differing cases, 8 inputs, 54 box control colours removed, 0 other differences
+  \frac{1}{\color{red}\frac{1}{x}}
+  \textcolor{blue}{:=}\textcolor{red}{\xrightarrow{a}}b
+  \textcolor{blue}{:}\xleftarrow{x}
+  \textcolor{blue}{\le \xleftarrow{x}}:\cong
+  \textcolor{red}{\scriptstyle a}b
+  \textcolor{red}{a\And b}
+  a\textcolor{blue}{:}\mathfrak{=}\textcolor{red}{\xrightarrow{x}}\mathfrak{:}b
+  a\textcolor{red}{\And}b

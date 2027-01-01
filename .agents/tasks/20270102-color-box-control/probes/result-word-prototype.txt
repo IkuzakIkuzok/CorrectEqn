@@ -1,0 +1,41 @@
+Pre-approval Word probes, prototype Core (prototype.diff.txt), hidden Word 16.0, 2027-01-01.
+The add-in's Core (test automation build) gives output identical to result-pairs-proto.txt (color-pairs.ps1).
+
+W1: tools/word-checks/Test-EditorReadBack.ps1 -Case R78,R102,R105,R106,R107,R108,R109, with the rows of the
+spec's W1 added to the script in the working copy only:
+== R78
+== R102
+== R105
+== R106
+== R107
+== R108
+== R109
+== 7 cases, 0 failed
+
+V3: tools/render/Measure-EquationLayout.ps1 -Samples render.tsv, main's Core and the prototype's, then
+compare-png.ps1 (every sample converted in both runs; layout.log lists no error):
+D1	same
+D2	same
+D3	same
+D4	same
+D5	same
+D6	same
+D7	same
+D8	same
+P1	same
+T1	same
+T10	same
+T11	same
+T12	same
+T13	same
+T14	same
+T15	same
+T2	same
+T3	same
+T4	same
+T5	same
+T6	same
+T7	same
+T8	same
+T9	same
+0 differ

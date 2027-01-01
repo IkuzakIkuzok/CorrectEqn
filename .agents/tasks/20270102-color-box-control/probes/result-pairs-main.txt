@@ -1,0 +1,47 @@
+﻿a:b	DIFF	textcolor[box]	color[]	\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b	\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b
+x:=y	DIFF	textcolor[box,box]	color[]	\color[HTML]{FF0000}x\color[HTML]{FF0000}:=\color[HTML]{FF0000}y	\color[HTML]{FF0000}x\color[HTML]{FF0000}:=\color[HTML]{FF0000}y
+x:-1	DIFF	textcolor[box,box]	color[]	\color[HTML]{FF0000}x\color[HTML]{FF0000}:-\color[HTML]{FF0000}1	\color[HTML]{FF0000}x\color[HTML]{FF0000}:-\color[HTML]{FF0000}1
+a!b	DIFF	textcolor[box]	color[]	\color[HTML]{FF0000}a\color[HTML]{FF0000}!\color[HTML]{FF0000}b	\color[HTML]{FF0000}a\color[HTML]{FF0000}!\color[HTML]{FF0000}b
+n!	DIFF	textcolor[box]	color[]	\color[HTML]{FF0000}n\color[HTML]{FF0000}!	\color[HTML]{FF0000}n\color[HTML]{FF0000}!
+a\triangle b	DIFF	textcolor[box]	color[]	\color[HTML]{FF0000}a\color[HTML]{FF0000}\triangle\color[HTML]{FF0000}b	\color[HTML]{FF0000}a\color[HTML]{FF0000}\triangle\color[HTML]{FF0000}b
+a\And b	DIFF	textcolor[box]	color[]	\color[HTML]{FF0000}a\color[HTML]{FF0000}\And\color[HTML]{FF0000}b	\color[HTML]{FF0000}a\color[HTML]{FF0000}\And\color[HTML]{FF0000}b
+a\xrightarrow{f}b	same	textcolor[groupChr]	color[groupChr]	\color[HTML]{FF0000}a\color[HTML]{FF0000}\xrightarrow{\color[HTML]{FF0000}f}\color[HTML]{FF0000}b	\color[HTML]{FF0000}a\color[HTML]{FF0000}\xrightarrow{\color[HTML]{FF0000}f}\color[HTML]{FF0000}b
+a\iff b	same	textcolor[]	color[]	\color[HTML]{FF0000}a\;\Longleftrightarrow\;b	\color[HTML]{FF0000}a\;\Longleftrightarrow\;b
+a\implies b	same	textcolor[]	color[]	\color[HTML]{FF0000}a\;\Longrightarrow\;b	\color[HTML]{FF0000}a\;\Longrightarrow\;b
+a,b	same	textcolor[]	color[]	\color[HTML]{FF0000}a,b	\color[HTML]{FF0000}a,b
+\frac{a}{b}	same	textcolor[f]	color[f]	\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}	\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}
+\sqrt{a}	same	textcolor[rad]	color[rad]	\sqrt{\color[HTML]{FF0000}a}	\sqrt{\color[HTML]{FF0000}a}
+\hat{a}	same	textcolor[acc]	color[acc]	\hat{\color[HTML]{FF0000}a}	\hat{\color[HTML]{FF0000}a}
+x^2	same	textcolor[sSup]	color[sSup]	\color[HTML]{FF0000}x^{\color[HTML]{FF0000}2}	\color[HTML]{FF0000}x^{\color[HTML]{FF0000}2}
+\left(a\right)	same	textcolor[d]	color[d]	\left(\color[HTML]{FF0000}a\right)	\left(\color[HTML]{FF0000}a\right)
+\sum_i a	same	textcolor[nary]	color[nary]	\sum_{\color[HTML]{FF0000}i}\color[HTML]{FF0000}a	\sum_{\color[HTML]{FF0000}i}\color[HTML]{FF0000}a
+\sin x	same	textcolor[func]	color[func]	\color[HTML]{FF0000}\sin\color[HTML]{FF0000}x	\color[HTML]{FF0000}\sin\color[HTML]{FF0000}x
+\scriptstyle a	DIFF	textcolor[box]	color[]	\scriptstyle\color[HTML]{FF0000}a	\scriptstyle\color[HTML]{FF0000}a
+a\scriptstyle b	DIFF	textcolor[box]	color[]	\color[HTML]{FF0000}a\scriptstyle\color[HTML]{FF0000}b	\color[HTML]{FF0000}a\scriptstyle\color[HTML]{FF0000}b
+\displaystyle\frac{a}{b}	ERR UnsupportedCommand at 16: \displaystyle
+x^{a:b}	same	textcolor[sSup,box]	color[sSup,box]	\color[HTML]{FF0000}x^{\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b}	\color[HTML]{FF0000}x^{\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b}
+\frac{a:b}{c}	same	textcolor[f,box]	color[f,box]	\frac{\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b}{\color[HTML]{FF0000}c}	\frac{\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b}{\color[HTML]{FF0000}c}
+\begin{aligned}a&:b\end{aligned}	same	textcolor[eqArr,box]	color[eqArr,box]	\color[HTML]{FF0000}\begin{align*}
+  \color[HTML]{FF0000}a & \color[HTML]{FF0000}\color[HTML]{FF0000}:\color[HTML]{FF0000}b
+\end{align*}	\color[HTML]{FF0000}\begin{align*}
+  \color[HTML]{FF0000}a & \color[HTML]{FF0000}\color[HTML]{FF0000}:\color[HTML]{FF0000}b
+\end{align*}
+\begin{aligned}a\&b&=c\end{aligned}	same	textcolor[eqArr]	color[eqArr]	\color[HTML]{FF0000}\begin{align*}
+  \color[HTML]{FF0000}a\color[HTML]{FF0000}\&\color[HTML]{FF0000}b & \color[HTML]{FF0000}=c
+\end{align*}	\color[HTML]{FF0000}\begin{align*}
+  \color[HTML]{FF0000}a\color[HTML]{FF0000}\&\color[HTML]{FF0000}b & \color[HTML]{FF0000}=c
+\end{align*}
+\begin{aligned}a\#b&=c\end{aligned}	same	textcolor[eqArr]	color[eqArr]	\color[HTML]{FF0000}\begin{align*}
+  \color[HTML]{FF0000}a\color[HTML]{FF0000}\#\color[HTML]{FF0000}b & \color[HTML]{FF0000}=c
+\end{align*}	\color[HTML]{FF0000}\begin{align*}
+  \color[HTML]{FF0000}a\color[HTML]{FF0000}\#\color[HTML]{FF0000}b & \color[HTML]{FF0000}=c
+\end{align*}
+a:b\tag{1}	ERR MisplacedToken at 19: 
+\boxed{a}	same	textcolor[borderBox]	color[borderBox]	\boxed{\color[HTML]{FF0000}a}	\boxed{\color[HTML]{FF0000}a}
+\overline{a}	same	textcolor[bar]	color[bar]	\overline{\color[HTML]{FF0000}a}	\overline{\color[HTML]{FF0000}a}
+\underbrace{a}_b	same	textcolor[limLow,groupChr]	color[limLow,groupChr]	\underbrace{\color[HTML]{FF0000}a}_{\color[HTML]{FF0000}b}	\underbrace{\color[HTML]{FF0000}a}_{\color[HTML]{FF0000}b}
+\not=	same	textcolor[]	color[]	\color[HTML]{FF0000}\neq	\color[HTML]{FF0000}\neq
+\cancel{a}	same	textcolor[borderBox]	color[borderBox]	\cancel{\color[HTML]{FF0000}a}	\cancel{\color[HTML]{FF0000}a}
+\phantom{a}	same	textcolor[phant]	color[phant]	\phantom{\color[HTML]{FF0000}a}	\phantom{\color[HTML]{FF0000}a}
+\mathbf{a:b}	same	textcolor[box]	color[box]	\color[HTML]{FF0000}\mathbf{a\;}\mathbf{\color[HTML]{FF0000}:}\color[HTML]{FF0000}\mathbf{\;b}	\color[HTML]{FF0000}\mathbf{a\;}\mathbf{\color[HTML]{FF0000}:}\color[HTML]{FF0000}\mathbf{\;b}
+\text{a:b}	same	textcolor[]	color[]	\color[HTML]{FF0000}\text{a:b}	\color[HTML]{FF0000}\text{a:b}

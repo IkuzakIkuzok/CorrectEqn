@@ -448,6 +448,8 @@ U+2004 (as Word leaves it after a `z` is typed into the box; `result-and-editing
 | W1 | `Test-EditorReadBack.ps1`, new rows (inline unless stated; no expected text unless given): R96 `a\And b`; R97 `a=\And b`; R98 `a+\And b`; R99 `x^{a\And b}`; R100 `\begin{aligned}a\And b&=c\\d&=e\end{aligned}`, display → "`\begin{align*}`" LF "`  a\And b &= c\\`" LF "`  d &= e`" LF "`\end{align*}`"; R101 `a\And b\tag{1}`, display; R102 `\color{red}a\And b` (`\textcolor` gives the box an `m:ctrlPr` colour that the written `\color[HTML]` spelling does not, as for `:` on main, so a `\textcolor` source would not be unchanged; changed by the human on 2027-01-01) → `\color[HTML]{FF0000}a\color[HTML]{FF0000}\And\color[HTML]{FF0000}b`; R103 `a\ldots\And b`; R104 `a\dots\DOTSB b` → `a\cdots b` | each row passes (read back, replaced, equation and document unchanged) | R3 | Automated (Claude, Word) |
 | W2 | Claude, Word closed, test automation build of the implementation: `probes/and-storage.ps1` and `probes/and-editing.ps1` run through `Invoke-OnOwnDesktop.ps1` | `result-and-storage.txt` and `result-and-editing.txt` unchanged (`git diff --exit-code` on the two files) | R1, R3 | Automated (Claude, Word) |
 
+**Later note (2027-01-01)**: In row W1 of the table above, R102's note that `\textcolor` gives the `\And` box an `m:ctrlPr` colour the written `\color[HTML]` spelling does not was resolved in task 20270102-color-box-control (issue #95): the converter gives its boxes no `m:ctrlPr`, and `\textcolor{red}{a\And b}` reads back and is replaced unchanged (R107 of `Test-EditorReadBack.ps1`).
+
 ## 8. Validation
 
 ```sh

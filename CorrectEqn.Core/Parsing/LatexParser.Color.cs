@@ -65,7 +65,7 @@ internal sealed partial class LatexParser
             if (element.Annotation<EquationNumber>() is not null) continue;
             if (element.Name == M + "r") SetRunColor(element, color);
             else if (element.Name.Namespace == M && element.Name.LocalName is
-                "acc" or "bar" or "borderBox" or "box" or "d" or "eqArr" or "f" or "func" or "groupChr" or
+                "acc" or "bar" or "borderBox" or "d" or "eqArr" or "f" or "func" or "groupChr" or
                 "limLow" or "limUpp" or "m" or "nary" or "phant" or "rad" or "sPre" or "sSub" or "sSubSup" or "sSup")
             {
                 var name = M + (element.Name.LocalName + "Pr");

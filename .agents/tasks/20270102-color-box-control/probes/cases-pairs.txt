@@ -1,0 +1,35 @@
+a:b
+x:=y
+x:-1
+a!b
+n!
+a\triangle b
+a\And b
+a\xrightarrow{f}b
+a\iff b
+a\implies b
+a,b
+\frac{a}{b}
+\sqrt{a}
+\hat{a}
+x^2
+\left(a\right)
+\sum_i a
+\sin x
+\scriptstyle a
+a\scriptstyle b
+\displaystyle\frac{a}{b}
+x^{a:b}
+\frac{a:b}{c}
+\begin{aligned}a&:b\end{aligned}	display
+\begin{aligned}a\&b&=c\end{aligned}	display
+\begin{aligned}a\#b&=c\end{aligned}	display
+a:b\tag{1}	display
+\boxed{a}
+\overline{a}
+\underbrace{a}_b
+\not=
+\cancel{a}
+\phantom{a}
+\mathbf{a:b}
+\text{a:b}
