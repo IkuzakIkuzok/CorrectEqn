@@ -65,7 +65,9 @@ Terms:
   WORD-BEHAVIOR.md, the colour row of 2026-12-10). The others draw nothing of their own.
 - A structure's colour is **writable** when every `m:r` inside the structure has a colour (`w:color`), except the runs
   of an equation number (field markup, and in a numbered `m:eqArr` the runs of a row from the first math run holding
-  `#` on), and every coloured structure inside it has a writable colour. This is what a colour switch before the
+  `#` on), and every coloured structure inside it has a writable colour, except a breaker (step 6) without a colour:
+  the converter inserts nesting-chain breakers after colouring, so a coloured chain of 8 or more structures holds
+  uncoloured breakers, and its reconversion does too. This is what a colour switch before the
   structure produces: it colours everything inside that has no colour of its own (`ApplyColor`), so a run without a
   colour cannot stay uncoloured inside it.
 
@@ -112,7 +114,7 @@ Examples (from `probes/`; the table of section 7 has the rest):
 | `\textcolor{red}{\frac{ab}{c}}` after Word set the fraction's own character to Automatic | `\frac{\color[HTML]{FF0000}ab}{\color[HTML]{FF0000}c}` | the same (the fraction has no colour) |
 | A red `x^{2}` whose base Word set to Automatic | `x^{\color[HTML]{FF0000}2}` | the same (`sSup` draws nothing; its colour is dropped) |
 | `\textcolor{red}{\begin{pmatrix}a&b\end{pmatrix}}` | `\begin{pmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{pmatrix}` (brackets black) | `\color[HTML]{FF0000}\begin{pmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{pmatrix}` |
-| `\left(\color{red}\begin{matrix}a\end{matrix}\right)` | `\left(\color[HTML]{FF0000}\begin{matrix}\color[HTML]{FF0000}a\end{matrix}\right)` | the same (brackets and matrix differ in colour) |
+| `\left(\color{red}\begin{matrix}a\end{matrix}\right)` | `\begin{pmatrix}\color[HTML]{FF0000}a\end{pmatrix}` (the matrix loses its colour on reconversion) | `\left(\color[HTML]{FF0000}\begin{matrix}\color[HTML]{FF0000}a\end{matrix}\right)` (brackets and matrix differ in colour) |
 | `ab:c` coloured red as a whole in Word (the box gets a colour too) | `\color[HTML]{FF0000}ab\color[HTML]{FF0000}:\color[HTML]{FF0000}c` | the same |
 
 Thread safety, ownership: unchanged (static, no state).
@@ -135,7 +137,7 @@ Thread safety, ownership: unchanged (static, no state).
 Sources (under `probes/`):
 
 - `roundtrip.ps1` with `cases-roundtrip.txt`: convert, write, convert the written text, compare the two `m:oMath`
-  exactly (`result-roundtrip-main.txt`: 40 of 51 change on main; `result-roundtrip-proto.txt`: 50 unchanged, one input
+  exactly (`result-roundtrip-main.txt`: 42 of 53 change on main; `result-roundtrip-proto.txt`: 52 unchanged, one input
   does not convert inline in either build; multi-line written texts are on one line with `\n`).
 - `write-all.ps1` writes back every input of `Compare-ConversionOutputs.ps1` (its `inputs.json`) in both modes;
   `write-compare.py` compares two runs (`result-write-compare-prototype.txt`: 8147 cases, 29 differ, 0 newly refused,
@@ -203,8 +205,8 @@ normalization.
 
 **C1 — round trip of the converter's output (theory, `StructureColorWriterTests`, inline, strict):** each source is
 converted, written with `OmmlLatexWriter.Write`, and the written text converted again; the written text is the second
-column (`\n` stands for a line feed) and the two `m:oMath` elements are exactly equal. On main 40 of these rows change on the
-second conversion (`result-roundtrip-main.txt`), and 3 more are written differently (`\color{red}a\frac{b}{c}d`, `\textcolor{red}{x^{2}}`, `\textcolor{red}{1:\frac{b}{c}}`: main writes no switch before the structure), so 43 rows fail before the change; the other 7 are guard cases that
+column (`\n` stands for a line feed) and the two `m:oMath` elements are exactly equal. On main 42 of these rows change on the
+second conversion (`result-roundtrip-main.txt`), and 3 more are written differently (`\color{red}a\frac{b}{c}d`, `\textcolor{red}{x^{2}}`, `\textcolor{red}{1:\frac{b}{c}}`: main writes no switch before the structure), so 45 rows fail before the change; the other 7 are guard cases that
 already hold.
 
 | Source | Written |
@@ -258,6 +260,8 @@ already hold.
 | `\underbrace{\color{red}x}_{n}` | `\underbrace{\color[HTML]{FF0000}x}_{n}` |
 | `\textcolor{red}{\underbrace{x}}_{n}` | `{\color[HTML]{FF0000}\underbrace{\color[HTML]{FF0000}x}}_{n}` |
 | `\begin{pmatrix}\textcolor{red}{a}&b\end{pmatrix}` | `\begin{pmatrix}\color[HTML]{FF0000}a & b\end{pmatrix}` |
+| `\textcolor{red}{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{x}}}}}}}}}` | `\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}x}}}}}}}}` |
+| `\color{red}\hat{\hat{\hat{\hat{\hat{\hat{\hat{\hat{x}}}}}}}}` | `\color[HTML]{FF0000}\hat{\color[HTML]{FF0000}\hat{\color[HTML]{FF0000}\hat{\color[HTML]{FF0000}\hat{\color[HTML]{FF0000}\hat{\color[HTML]{FF0000}\hat{\color[HTML]{FF0000}\hat{\color[HTML]{FF0000}\hat{\color[HTML]{FF0000}x}}}}}}}}` |
 
 Rows whose texts contain `|` (kept out of the table so the cell is not split):
 
@@ -284,8 +288,9 @@ written:
 | U4 | `\color{red}a:b` | add `m:boxPr` > `m:ctrlPr` > `w:rPr` > `w:color` `FF0000` as the first child of each `m:box` | `\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b` |
 | U5 | `\textcolor{red}{\frac{\sqrt{a}}{b}}` | remove the `m:ctrlPr` of `m:radPr` | `OmmlNotWritableException`, `m:ctrlPr` |
 | U6 | `\textcolor{red}{x^{2}}` | remove every `w:color` inside the first `m:e` (the base) | `x^{\color[HTML]{FF0000}2}` |
+| U7 | `\textcolor{red}{\frac{x^{2}}{b}}` | remove the `m:ctrlPr` of `m:sSupPr` | `OmmlNotWritableException`, `m:ctrlPr` (see Q1) |
 
-On main U1, U2 and U5 are written without the structure's colour (`result-unwritable-main.txt`), so those rows fail
+On main U1, U2, U5 and U7 are written without the structure's colour (`result-unwritable-main.txt`), so those rows fail
 before the change.
 
 **Other checks:**
@@ -329,4 +334,13 @@ and run `Test-TestAutomation.ps1 -Expect Absent`.
 
 ## 9. Open questions
 
-None.
+- **Q1: an uncoloured structure that draws nothing inside a coloured structure that draws characters.** (Raised by
+  the second spec review, together with the nesting-chain breakers, which are now excepted in 3.2 because the
+  converter itself produces them.) Example U7: a red fraction whose numerator `x^{2}` has red runs but an `m:sSup`
+  without a colour. Every character is red, but the switch before the fraction would also colour the `m:sSup`, so the
+  rule of 3.2 refuses the equation (`m:ctrlPr`); main writes it without the fraction's colour. Whether Word produces
+  this state was not probed (colouring at a structure's own character changes that structure only; setting runs to
+  Automatic uncolours runs, which is refused or dropped anyway).
+  - A (as specified): keep the rule; U7 is refused.
+  - B: leave uncoloured structures that draw nothing out of the rule, and normalize their colour away in the
+    comparison when an enclosing structure is coloured; needs another prototype run and Word probe.

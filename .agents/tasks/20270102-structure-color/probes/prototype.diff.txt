@@ -136,7 +136,7 @@ index 67fdf25..30f67d2 100644
      }
  
 diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
-index 0d6b84d..54a000a 100644
+index 0d6b84d..616ebfa 100644
 --- a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
 +++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
 @@ -216,7 +216,12 @@ public static partial class OmmlLatexWriter
@@ -172,7 +172,7 @@ index 0d6b84d..54a000a 100644
 +            if (!LatexParser.HasControlColor(structure.Name.LocalName)
 +                || structure.Descendants(M + "r").Any(r => !numberMarkup.Contains(r) && !InNumber(r) && Color(r) is null)
 +                || structure.Descendants().Any(e => e.Name.Namespace == M && LatexParser.HasControlColor(e.Name.LocalName)
-+                    && !numberMarkup.Contains(e) && ControlColor(e) is null))
++                    && !numberMarkup.Contains(e) && !IsBreaker(e) && ControlColor(e) is null))
 +            {
 +                // LaTeX cannot give a structure's own characters a color that its content does not share.
 +                if (DrawsCharacters(structure)) throw Unsupported(control);

@@ -49,3 +49,5 @@ a\textcolor{red}{\begin{smallmatrix}a\end{smallmatrix}}b
 \underbrace{\color{red}x}_{n}
 \textcolor{red}{\underbrace{x}}_{n}
 \begin{pmatrix}\textcolor{red}{a}&b\end{pmatrix}
+\textcolor{red}{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{x}}}}}}}}}
+\color{red}\hat{\hat{\hat{\hat{\hat{\hat{\hat{\hat{x}}}}}}}}

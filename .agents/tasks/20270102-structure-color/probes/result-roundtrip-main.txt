@@ -49,3 +49,5 @@ a\textcolor{red}{\begin{smallmatrix}a\end{smallmatrix}}b	CHANGED	a\begin{smallma
 \underbrace{\color{red}x}_{n}	unchanged	\underbrace{\color[HTML]{FF0000}x}_{n}	first[]	second[]
 \textcolor{red}{\underbrace{x}}_{n}	CHANGED	{\underbrace{\color[HTML]{FF0000}x}}_{n}	first[groupChr:FF0000]	second[]
 \begin{pmatrix}\textcolor{red}{a}&b\end{pmatrix}	unchanged	\begin{pmatrix}\color[HTML]{FF0000}a & b\end{pmatrix}	first[]	second[]
+\textcolor{red}{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{x}}}}}}}}}	CHANGED	\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\color[HTML]{FF0000}x}}}}}}}}	first[rad:FF0000,rad:FF0000,rad:FF0000,rad:FF0000,rad:FF0000,rad:FF0000,rad:FF0000,rad:FF0000]	second[]
+\color{red}\hat{\hat{\hat{\hat{\hat{\hat{\hat{\hat{x}}}}}}}}	CHANGED	\hat{\hat{\hat{\hat{\hat{\hat{\hat{\hat{\color[HTML]{FF0000}x}}}}}}}}	first[acc:FF0000,acc:FF0000,acc:FF0000,acc:FF0000,acc:FF0000,acc:FF0000,acc:FF0000,acc:FF0000]	second[]

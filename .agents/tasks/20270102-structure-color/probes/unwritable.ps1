@@ -22,3 +22,5 @@ $x = Conv '\color{red}a:b'; foreach ($b in @($x.Descendants($m + 'box'))) { $b.A
 $x = Conv '\textcolor{red}{\frac{\sqrt{a}}{b}}'; @($x.Descendants($m + 'radPr'))[0].Elements($m + 'ctrlPr').Remove(); Show 'U5 red frac, radical sign black' $x
 # U6: sSup with control colour but base black.
 $x = Conv '\textcolor{red}{x^{2}}'; $c = @(@($x.Descendants($m + 'e'))[0].Descendants($w + 'color')); foreach ($e in $c) { $e.Remove() }; Show 'U6 red script, black base' $x
+# U7: red fraction, inner superscript with no control colour (runs red; the superscript draws nothing).
+$x = Conv '\textcolor{red}{\frac{x^{2}}{b}}'; @($x.Descendants($m + 'sSupPr'))[0].Elements($m + 'ctrlPr').Remove(); Show 'U7 red frac, superscript uncoloured' $x
