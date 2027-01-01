@@ -38,9 +38,8 @@ public sealed class AmsmathAndTests
 
     private static XElement Space(string? style = null, bool red = false) => Run("\u2004", style, red);
 
-    private static XElement And(string? style = null, bool red = false) => new(M + "box",
-        red ? Element("boxPr", Element("ctrlPr", Red())) : null,
-        Base(Space(style, red), Run("&", style, red), Space(style, red)));
+    private static XElement And(string? style = null, bool red = false) =>
+        Box(Space(style, red), Run("&", style, red), Space(style, red));
 
     private static XElement Nary(string sign, string location, params XElement[] operand) =>
         Element("nary", Element("naryPr", Value("chr", sign), Value("limLoc", location),
