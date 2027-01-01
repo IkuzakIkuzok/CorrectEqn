@@ -1,6 +1,6 @@
 # No control colour on the boxes the converter adds
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20270102-color-box-control
 - Branch: agents/color-box-control
 
