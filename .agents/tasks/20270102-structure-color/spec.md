@@ -30,12 +30,12 @@ Limitations of earlier specs this task resolves (Later notes are added only afte
 ## 2. Requirements
 
 - R1: A structure that draws characters, whose characters are coloured, reads back so that its conversion gives it the
-  same `m:ctrlPr` colour: an unedited replacement keeps the colour (C1, C2, W1).
-- R2: An equation in which such a colour cannot be written as LaTeX is refused by the editor (C2, C3).
+  same `m:ctrlPr` colour: an unedited replacement keeps the colour (C1, C2, C4, C5, C7, V3, W1).
+- R2: An equation in which such a colour cannot be written as LaTeX is refused by the editor (C2, C3, V3).
 - R3: Colours that draw nothing are ignored as on main: the `m:ctrlPr` colour of a structure without characters of
-  its own, of an `m:box`, and one at the end of an argument (C1, C2, C3).
+  its own, of an `m:box`, and one at the end of an argument (C1, C2, C3, V3).
 - R4: Every other equation reads back as on main, or with a structure colour added (V2); no equation the editor opens
-  on main is refused, except by R2 (C3, V2).
+  on main is refused, except by R2 (C3, C6, V2).
 - R5: The converter's output does not change (V1).
 
 ## 3. Design
@@ -83,11 +83,13 @@ Writing:
    `\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}`. A bracketed matrix environment
    (`pmatrix`, …, `cases`) is an `m:d`, so the switch comes before `\begin{pmatrix}`.
 5. Where the writer spells a structure that draws characters together with the structure around it, the switch comes
-   before the whole spelling, which then also colours the outer structure's scripts:
-   - `\sideset{…}{…}\sum` (an `m:nary` inside an `m:sPre`): the switch of the `m:nary` comes before `\sideset`. When a
-     run in the left corners (the `m:sPre` scripts) has no colour, the equation is refused (`m:ctrlPr`).
+   before the whole spelling, which then also colours the outer structure's scripts. Such a script **takes the colour**
+   when every run in it has a colour and every structure in it that draws characters has a colour (the same condition
+   as "writable"):
+   - `\sideset{…}{…}\sum` (an `m:nary` inside an `m:sPre`): the switch of the `m:nary` comes before `\sideset`. When the left
+     corners (the `m:sPre` scripts) do not take the colour, the equation is refused (`m:ctrlPr`).
    - `\underbrace{…}_{…}` / `\overbrace{…}^{…}` (an `m:groupChr` as the only content of an `m:limLow` / `m:limUpp`):
-     the switch of the `m:groupChr` comes before `\underbrace`. When a run in the limit has no colour, the writer uses
+     the switch of the `m:groupChr` comes before `\underbrace`. When the limit does not take the colour, the writer uses
      its other spelling for the two structures instead, `\underset{…}{…}` with the switch before `\underbrace` inside.
 
 The reconversion check then requires the structure colours to match, as it requires every other part to match.
@@ -111,7 +113,7 @@ Thread safety, ownership: unchanged (static, no state).
 
 - `CorrectEqn.Core/Writing/OmmlLatexWriter.cs` (normalization, steps 1–3) and `OmmlLatexWriter.Structures.cs`
   (steps 4–5). The prototype is `probes/prototype.diff.txt`; it shows one way, not the required code.
-- Tests: a new class `CorrectEqn.Core.Tests/Writing/StructureColorWriterTests.cs` (C1–C3, C5), and the test helper
+- Tests: a new class `CorrectEqn.Core.Tests/Writing/StructureColorWriterTests.cs` (C1–C3, C5, C7), and the test helper
   change of section 4 in `OmmlLatexWriterTests.cs`.
 - Word check: `tools/word-checks/Test-EditorReadBack.ps1`, rows R110–R124 (W1); the synopsis says R1-R124.
 - `docs/WORD-BEHAVIOR.md` (Claude): the section "Control colours of structures read back" (added with this spec), and
@@ -130,7 +132,7 @@ Sources (under `probes/`):
 - `write-all.ps1` writes back every input of `Compare-ConversionOutputs.ps1` (its `inputs.json`) in both modes;
   `write-compare.py` compares two runs (`result-write-compare-prototype.txt`: 8147 cases, 17 differ, 0 newly refused,
   0 newly written; each difference adds a structure's colour switch).
-- `unwritable.ps1`: OMML built from the converter's output with edits that imitate Word (U1–U8;
+- `unwritable.ps1`: OMML built from the converter's output with edits that imitate Word (U1–U10;
   `result-unwritable-main.txt`, `result-unwritable-proto.txt`).
 - `word-color.ps1` with `word-cases.txt` (hidden Word, saved and reopened; each `m:oMath` in `word/`) and
   `word-writeback.ps1`; results in `result-word-prototype.txt`. Its W1 run used an earlier prototype that also wrote
@@ -260,7 +262,7 @@ Rows whose texts contain `|` (kept out of the table so the cell is not split):
 | 17 | `\textcolor{red}{\sqrt{ab}}` with the radical's `m:ctrlPr` colour removed, red argument `m:ctrlPr` | `\sqrt{\color[HTML]{FF0000}ab}` |
 
 **C3 — colours LaTeX cannot express, and colours that draw nothing (theory):** OMML built in the test from the
-converter's output (inline; U8 display, as `\sideset` needs it), then written in the same mode:
+converter's output (inline; U8 and U10 display, as `\sideset` needs it), then written in the same mode:
 
 | ID | Built from | Edit | Expected |
 |---|---|---|---|
@@ -271,8 +273,10 @@ converter's output (inline; U8 display, as `\sideset` needs it), then written in
 | U6 | `\textcolor{red}{x^{2}}` | remove every `w:color` inside the first `m:e` (the base) | `x^{\color[HTML]{FF0000}2}` |
 | U7 | `\textcolor{red}{\frac{x^{2}}{b}}` | remove the `m:ctrlPr` of `m:sSupPr` | `\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}x^{\color[HTML]{FF0000}2}}{\color[HTML]{FF0000}b}` |
 | U8 | `\textcolor{red}{\sideset{_a}{_b}\sum}` | remove every `w:color` inside the `m:sub` of the `m:sPre` | `OmmlNotWritableException`, `m:ctrlPr` |
+| U9 | `\textcolor{red}{\underbrace{x}_{\sqrt{n}}}` | remove the `m:ctrlPr` of the `m:radPr` (in the limit) | `\underset{\sqrt{\color[HTML]{FF0000}n}}{\color[HTML]{FF0000}\underbrace{\color[HTML]{FF0000}x}}` |
+| U10 | `\textcolor{red}{\sideset{_{\sqrt{a}}}{_b}\sum}` (display) | remove the `m:ctrlPr` of the `m:radPr` (in the `m:sub` of the `m:sPre`) | `OmmlNotWritableException`, `m:ctrlPr` |
 
-On main U1, U2, U5, U7 and U8 are written without the structure's colour (`result-unwritable-main.txt`), so those rows
+On main U1, U2, U5 and U7–U10 are written without the structure's colour (`result-unwritable-main.txt`), so those rows
 fail before the change.
 
 **Other checks:**
@@ -281,10 +285,11 @@ fail before the change.
 |----|-------------------|-----------------|-------------|--------------|
 | C1–C3 | as above | as above | R1–R3 | Automated |
 | C4 | The test helper change of section 4 | as stated there | R1 | Automated |
-| C5 | Display `\textcolor{red}{\sideset{_a}{_b}\sum_i} x`: write and convert the written text again | written `\underset{\color[HTML]{FF0000}i}{\color[HTML]{FF0000}\sideset{_{\color[HTML]{FF0000}a}^{}}{_{\color[HTML]{FF0000}b}}\sum}x`; the two `m:oMath` equal in the visible sense | R1 (3.2 step 5) | Automated |
+| C5 | Display `\textcolor{red}{\sideset{_a}{_b}\sum_i} x`: write and convert the written text again | written `\underset{\color[HTML]{FF0000}i}{\color[HTML]{FF0000}\sideset{_{\color[HTML]{FF0000}a}^{}}{_{\color[HTML]{FF0000}b}}\sum}x`; the two `m:oMath` equal in the visible sense (written text: `result-write-compare-prototype.txt`; the equality: the spec reviewer's run of `prototype.diff.txt`, 2027-01-02, where exact equality does not hold) | R1 (3.2 step 5) | Automated |
 | C6 | The full Core suite | every existing test passes unchanged | R4 | Automated |
+| C7 | Inline, OMML built in the test as in C3: (a) `\textcolor{red}{\underbrace{x}_{n}}`, (b) `\textcolor{red}{\overbrace{x}^{n}}`, each with every `w:color` inside the `m:lim` removed; written in Inline mode | (a) `\underset{n}{\color[HTML]{FF0000}\underbrace{\color[HTML]{FF0000}x}}`, (b) `\overset{n}{\color[HTML]{FF0000}\overbrace{\color[HTML]{FF0000}x}}` (the spec reviewer's run of `prototype.diff.txt`, 2027-01-02; main writes `\underbrace{\color[HTML]{FF0000}x}_{n}` and `\overbrace{\color[HTML]{FF0000}x}^{n}`, so the case fails before the change) | R1 (3.2 step 5) | Automated |
 | V1 | Claude: `Compare-ConversionOutputs.ps1 -Readers`, main's Core (built outside the repository) against the implementation's, each copied to a scratch folder | `0 differ` | R5 | Automated (Claude) |
-| V2 | Claude: `probes/write-all.ps1` with main's Core and with the implementation's on the `inputs.json` of V1, then `probes/write-compare.py` | 0 newly refused, 0 newly written; every difference listed in `result-write-compare-prototype.txt` appears with the same texts; any other difference is for an input that only this task's new tests contain (V1 builds `inputs.json` from the working tree's test sources, so the count exceeds 8147), written as that test expects | R4 | Automated (Claude) |
+| V2 | Claude: `probes/write-all.ps1` with main's Core and with the implementation's on the `inputs.json` of V1, then `probes/write-compare.py` | 0 newly refused, 0 newly written; every difference listed in `result-write-compare-prototype.txt` appears with the same texts; any other difference is for an input that only this task's new tests contain (V1 builds `inputs.json` from the working tree's test sources, so the count exceeds 8147) and only adds colour switches before structures (C3 and C7 edit the OMML of some of these inputs, so their tests do not give the plain text) | R4 | Automated (Claude) |
 | V3 | Claude: `probes/roundtrip.ps1`, `probes/unwritable.ps1` and `probes/word-writeback.ps1` (on `probes/word/`) with the implementation's Core | identical to `result-roundtrip-proto.txt`, `result-unwritable-proto.txt` and the prototype part of `result-word-prototype.txt` (with rows 7 and 12 written without the doubled switch, as the final prototype writes them) | R1–R3 | Automated (Claude) |
 | W1 | `Test-EditorReadBack.ps1`, rows R110–R124 exactly as in `probes/prototype-rows.txt` (source and expected text of each) | each row passes (read back, replaced, equation and document unchanged) | R1 | Automated (Claude, Word) |
 
@@ -316,6 +321,8 @@ and run `Test-TestAutomation.ps1 -Expect Absent`.
 
 ## 9. Open questions
 
-None. (The review's question on uncoloured structures that draw nothing inside a coloured structure was decided by the
-human on 2027-01-02: option B, such colours are left out of the rule; the design above ignores every colour of a
-structure that draws nothing.)
+None. The review's question on uncoloured structures that draw nothing inside a coloured structure was decided by the
+human on 2027-01-02 (option B: such colours are left out of the rule; the design ignores every colour of a structure
+that draws nothing). The third review's question on uncoloured structures that draw characters in an `\underbrace`
+limit or `\sideset` corner was resolved by applying the "writable" condition there too (3.2 step 5, U9, U10), which
+R4 and 3.1 already require.

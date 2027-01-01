@@ -15,7 +15,7 @@ index 208689b..bbad62d 100644
          math.Descendants(W + "bookmarkEnd").Attributes(W + "id").Remove();
          foreach (var instruction in math.Descendants(W + "instrText").ToList()) instruction.Name = M + "t";
 diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
-index 67fdf25..e9f4d05 100644
+index 67fdf25..43b428a 100644
 --- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
 +++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
 @@ -77,6 +77,8 @@ public static partial class OmmlLatexWriter
@@ -36,7 +36,7 @@ index 67fdf25..e9f4d05 100644
 -                    && Property(basisNodes[0], "chr") == (lower ? "⏟" : "⏞"))
 -                    return GroupCharacter(basisNodes[0], style) + (lower ? "_" : "^") + Argument(node, style.Script, "lim");
 +                    && Property(basisNodes[0], "chr") == (lower ? "⏟" : "⏞")
-+                    && (ControlColor(basisNodes[0]) is null || Child(node, "lim").Descendants(M + "r").All(r => Color(r) is not null)))
++                    && (ControlColor(basisNodes[0]) is null || TakesColor(Child(node, "lim"))))
 +                    return Colored(GroupCharacter(basisNodes[0], style) + (lower ? "_" : "^") + Argument(node, style.Script, "lim"),
 +                        ControlColor(basisNodes[0]), style);
                  return (lower ? @"\underset" : @"\overset") + Argument(node, style.Script, "lim") + Argument(node, style);
@@ -50,14 +50,14 @@ index 67fdf25..e9f4d05 100644
 +        var text = @"\sideset" + Braces(corners) + Braces(Scripts(node, style)) + OperatorName(node);
 +        // A color switch before \sideset also colors the left corners.
 +        if (ControlColor(node) is not { } color) return text;
-+        if (left is not null && left.Descendants(M + "r").Any(r => Color(r) is null))
++        if (left is not null && !TakesColor(left))
 +            throw Unsupported(node.Element(M + "naryPr")!.Element(M + "ctrlPr")!);
 +        return Colored(text, color, style);
      }
  
      private static string Operator(XElement node, Style style)
 diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
-index 0d6b84d..8b8c47e 100644
+index 0d6b84d..4ae49df 100644
 --- a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
 +++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
 @@ -216,7 +216,13 @@ public static partial class OmmlLatexWriter
@@ -75,7 +75,7 @@ index 0d6b84d..8b8c47e 100644
                  continue;
              }
              // Word omits defaults that determine which bar or group command to write.
-@@ -253,6 +259,22 @@ public static partial class OmmlLatexWriter
+@@ -253,6 +259,20 @@ public static partial class OmmlLatexWriter
                  Val("count", columns.ToString(System.Globalization.CultureInfo.InvariantCulture)), Val("mcJc", "center"))))))
                  groups.Remove();
          }
@@ -91,17 +91,21 @@ index 0d6b84d..8b8c47e 100644
 +        foreach (var control in math.Descendants(M + "ctrlPr"))
 +        {
 +            var structure = control.Parent!.Parent!;
-+            if (structure.Descendants(M + "r").Any(r => Color(r) is null)
-+                || structure.Descendants().Any(e => e.Name.Namespace == M && DrawsCharacters(e) && ControlColor(e) is null))
-+                throw Unsupported(control);
++            if (!TakesColor(structure)) throw Unsupported(control);
 +        }
          math.Descendants().Where(e => e.Name.LocalName.EndsWith("Pr", StringComparison.Ordinal)
              && !e.HasAttributes && !e.Nodes().Any() && e.Parent?.Name.LocalName + "Pr" == e.Name.LocalName).Remove();
          foreach (var run in math.Descendants(M + "r").Where(r => r.Element(M + "rPr")?.Element(M + "scr") is not null).ToList())
-@@ -387,6 +409,13 @@ public static partial class OmmlLatexWriter
+@@ -387,6 +407,19 @@ public static partial class OmmlLatexWriter
          _ => value,
      };
  
++    // Whether a color switch before the element leaves everything inside it as it is: every run and every structure
++    // with characters of its own has a color already.
++    private static bool TakesColor(XElement element) =>
++        element.Descendants(M + "r").All(r => Color(r) is not null)
++        && !element.Descendants().Any(e => e.Name.Namespace == M && DrawsCharacters(e) && ControlColor(e) is null);
++
 +    // Structures with characters of their own, which their control properties color.
 +    private static bool DrawsCharacters(XElement node) =>
 +        node.Name.LocalName is "acc" or "bar" or "borderBox" or "d" or "f" or "groupChr" or "nary" or "rad";

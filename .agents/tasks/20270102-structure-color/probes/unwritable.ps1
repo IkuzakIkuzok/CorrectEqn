@@ -28,3 +28,9 @@ $x = Conv '\textcolor{red}{\frac{x^{2}}{b}}'; @($x.Descendants($m + 'sSupPr'))[0
 $x = @(([CorrectEqn.Core.OmmlConverter]::Convert((New-Object CorrectEqn.Core.LatexInput('\textcolor{red}{\sideset{_a}{_b}\sum}', [CorrectEqn.Core.MathMode]::Display)))).Descendants($m + 'oMath'))[0]
 $c = @(@($x.Descendants($m + 'sPre'))[0].Element($m + 'sub').Descendants($w + 'color')); foreach ($e in $c) { $e.Remove() }
 try { "U8 red sideset, black left corner`t" + [CorrectEqn.Core.Writing.OmmlLatexWriter]::Write($x, [CorrectEqn.Core.MathMode]::Display) } catch { "U8 red sideset, black left corner`tERR " + $_.Exception.InnerException.Message }
+# U9: red \underbrace whose limit holds a radical set back to automatic colour (its run stays red).
+$x = Conv '\textcolor{red}{\underbrace{x}_{\sqrt{n}}}'; @($x.Descendants($m + 'radPr'))[0].Elements($m + 'ctrlPr').Remove(); Show 'U9 red underbrace, black radical in the limit' $x
+# U10: red \sideset whose left corner holds a radical set back to automatic colour (its run stays red). Display.
+$x = @(([CorrectEqn.Core.OmmlConverter]::Convert((New-Object CorrectEqn.Core.LatexInput('\textcolor{red}{\sideset{_{\sqrt{a}}}{_b}\sum}', [CorrectEqn.Core.MathMode]::Display)))).Descendants($m + 'oMath'))[0]
+@($x.Descendants($m + 'radPr'))[0].Elements($m + 'ctrlPr').Remove()
+try { "U10 red sideset, black radical in the left corner`t" + [CorrectEqn.Core.Writing.OmmlLatexWriter]::Write($x, [CorrectEqn.Core.MathMode]::Display) } catch { "U10 red sideset, black radical in the left corner`tERR " + $_.Exception.InnerException.Message }

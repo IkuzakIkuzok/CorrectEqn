@@ -7,3 +7,5 @@ U5 red frac, radical sign black	\frac{\sqrt{\color[HTML]{FF0000}a}}{\color[HTML]
 U6 red script, black base	x^{\color[HTML]{FF0000}2}
 U7 red frac, superscript uncoloured	\frac{\color[HTML]{FF0000}x^{\color[HTML]{FF0000}2}}{\color[HTML]{FF0000}b}
 U8 red sideset, black left corner	\sideset{_{a}^{}}{_{\color[HTML]{FF0000}b}}\sum
+U9 red underbrace, black radical in the limit	\underbrace{\color[HTML]{FF0000}x}_{\sqrt{\color[HTML]{FF0000}n}}
+U10 red sideset, black radical in the left corner	\sideset{_{\sqrt{\color[HTML]{FF0000}a}}^{}}{_{\color[HTML]{FF0000}b}}\sum
