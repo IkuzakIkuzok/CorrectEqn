@@ -162,6 +162,8 @@ unchanged at 17).
 
 **Later note (2027-01-01)**: The item "`\DOTSB`, `\DOTSI`, `\DOTSX` (need `\dots` to follow amsmath, issue #34)." was resolved in task 20270101-amsmath-and.
 
+**Later note (2027-01-02)**: In the item "`\root … \of`, `\genfrac`, `\over` and the other infix fractions, …", the part "`\root … \of`, `\genfrac`, `\over` and the other infix fractions" was resolved in task 20270102-amsmath-fractions; `\substack`, `subarray` and `\mspace` remain.
+
 ## 6. Implementation freedom
 
 - How the name text of `\injlim` / `\projlim` is kept (a small table next to `LimitFunctions`, or a switch), and how

@@ -163,6 +163,8 @@ except runs with `m:nor` (text runs, left unchanged) and runs already decided by
 - `\genfrac`, `\substack`, `\sideset`, `\hspace`, `\kern`, `\mkern`.
 - Changing `\vec`, `\!` or any existing mapping other than the font commands.
 
+**Later note (2027-01-02)**: In the item "`\genfrac`, `\substack`, `\sideset`, `\hspace`, `\kern`, `\mkern`.", `\genfrac` was resolved in task 20270102-amsmath-fractions.
+
 ## 6. Implementation freedom
 
 - Helper names and split; whether aliases are implemented by rewriting or by calling helpers; test structure.
