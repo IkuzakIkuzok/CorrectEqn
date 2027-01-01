@@ -1230,3 +1230,19 @@ eye (`result-render.txt`).
 | `z` typed right after the box, or right before it | It goes outside the box, next to it; the result reads back (`a\;{\And}z\;b`, `a\;z{\And}\;b`). Undo restores the equation | — | 2027-01-01, 20270101-amsmath-and |
 | Backspace right after the box; a second Backspace; Delete (`Selection.Delete`) right before it | The first Backspace selects the whole box; the second deletes it, leaving `a` U+2004 U+2004 `b` (reads back as `a\;\;b`). Delete before it deletes the whole box at once | — | 2027-01-01, 20270101-amsmath-and |
 | `z` typed inside the box after the `&` | It goes into the box (U+2004 `&z` U+2004); the read-back refuses the equation (`m:t`), as for a boxed `:` or `&` holding more text | — | 2027-01-01, 20270101-amsmath-and |
+
+## Control colours of structures read back
+
+Checked for issue #96 (task 20270102-structure-color) in hidden Word 16.0, without the add-in: the converter's output
+was inserted with `InsertXML`, one paragraph per case, some cases were coloured through `Range.Font.Color`, and the
+document was saved as .docx, closed and reopened (`.agents/tasks/20270102-structure-color/probes/word-color.ps1`,
+cases `word-cases.txt`, each equation's `m:oMath` in `word/`, result `result-word-prototype.txt`).
+
+| Operation or state | What Word does | Consequence | Checked |
+|---|---|---|---|
+| `\textcolor{red}{…}` around `\frac`, `\sqrt`, `\left(…\right)`, `\sum`, `x^{2}`; `\frac{\color{red}a}{\color{red}b}` | Keeps each `m:ctrlPr` colour the converter wrote in the structure's properties and adds none (the fraction with coloured parts only has no `m:ctrlPr` colour) | The writer can compare the structure's colour with its reconversion | 2027-01-02, 20270102-structure-color |
+| `Font.Color` red on the whole equation (`\frac{ab}{c}`, `ab:c`, `\sqrt{ab}`, `\left(ab\right)`, `x^{ab}`, `\sum_{i}ab`, `\overline{ab}`) | Colours every run and gives every structure an `m:ctrlPr` colour, the box around `:` included | A box's colour has no LaTeX spelling and draws nothing; the writer ignores it | 2027-01-02, 20270102-structure-color |
+| `Font.Color` on a range of the equation that starts at a structure's own character (`\frac{ab}{c}`, the range at `Range.Text.IndexOf("ab")` of the equation) | Colours the fraction's `m:ctrlPr` only; its runs keep no colour | A fraction bar coloured unlike its parts, which `\color` cannot write | 2027-01-02, 20270102-structure-color |
+| `Font.Color` Automatic on such a range of `\textcolor{red}{\frac{ab}{c}}` or `\textcolor{red}{\sqrt{ab}}` | Removes the colour of the structure's `m:ctrlPr`; the runs stay red | Written as coloured parts in an uncoloured structure | 2027-01-02, 20270102-structure-color |
+| `Font.Color` on part of an equation (the three cases above) | Word also writes an `m:ctrlPr` as the last child of each argument of the structure (`m:num`, `m:den`, `m:e`), coloured when the argument is; the other 14 cases have none | It draws nothing in a filled argument; the writer ignores it | 2027-01-02, 20270102-structure-color |
+| The editor's read-back and unedited replacement (`Test-EditorReadBack.ps1`, test automation build of the prototype) of `\textcolor{red}{…}` around `\frac`, `\sqrt`, `\sqrt[3]`, `\left(…\right)`, `\left(…\middle|…\right)`, `\sum`, `\hat`, `\overline`, `\overbrace`, `\boxed`, `pmatrix`, a radical in a fraction, a fraction inside text, a fraction with blue parts, and `\color{red}\frac{a}{b}` (`probes/prototype-rows.txt`) | The equation and the document are unchanged | The structure keeps its colour | 2027-01-02, 20270102-structure-color |

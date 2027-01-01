@@ -1,0 +1,7 @@
+U1 red frac, black numerator	\frac{a}{\color[HTML]{FF0000}b}
+U2 red bar only	\frac{a}{b}
+U3 arrow, blue label	\xrightarrow{\color[HTML]{0000FF}x}:=b
+U3b arrow, blue label alone	\xrightarrow{\color[HTML]{0000FF}x}
+U4 box control colour	\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b
+U5 red frac, radical sign black	\frac{\sqrt{\color[HTML]{FF0000}a}}{\color[HTML]{FF0000}b}
+U6 red script, black base	x^{\color[HTML]{FF0000}2}

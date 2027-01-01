@@ -1,0 +1,15 @@
+    R110 = { Test-ReadBack $doc '\textcolor{red}{\frac{a}{b}}' '\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}' }
+    R111 = { Test-ReadBack $doc 'a\textcolor{red}{\frac{a}{b}}c' 'a{\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}}c' }
+    R112 = { Test-ReadBack $doc '\textcolor{red}{\frac{\textcolor{blue}{a}}{\textcolor{blue}{b}}}' '\color[HTML]{FF0000}\frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}' }
+    R113 = { Test-ReadBack $doc '\textcolor{red}{\sqrt{x}}' '\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}x}' }
+    R114 = { Test-ReadBack $doc '\textcolor{red}{\sqrt[3]{x}}' '\color[HTML]{FF0000}\sqrt[\color[HTML]{FF0000}3]{\color[HTML]{FF0000}x}' }
+    R115 = { Test-ReadBack $doc '\textcolor{red}{\left(x\right)}' '\color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)' }
+    R116 = { Test-ReadBack $doc '\textcolor{red}{\left(x\middle|y\right)}' '\color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\middle|\color[HTML]{FF0000}y\right)' }
+    R117 = { Test-ReadBack $doc '\textcolor{red}{\sum_{i}x_i}' '\color[HTML]{FF0000}\sum_{\color[HTML]{FF0000}i}\color[HTML]{FF0000}\color[HTML]{FF0000}x_{\color[HTML]{FF0000}i}' }
+    R118 = { Test-ReadBack $doc '\textcolor{red}{\hat{x}}' '\color[HTML]{FF0000}\hat{\color[HTML]{FF0000}x}' }
+    R119 = { Test-ReadBack $doc '\textcolor{red}{\overline{x}}' '\color[HTML]{FF0000}\overline{\color[HTML]{FF0000}x}' }
+    R120 = { Test-ReadBack $doc '\textcolor{red}{\overbrace{x}}' '\color[HTML]{FF0000}\overbrace{\color[HTML]{FF0000}x}' }
+    R121 = { Test-ReadBack $doc '\textcolor{red}{\boxed{x}}' '\color[HTML]{FF0000}\boxed{\color[HTML]{FF0000}x}' }
+    R122 = { Test-ReadBack $doc '\textcolor{red}{\begin{pmatrix}a&b\end{pmatrix}}' '\color[HTML]{FF0000}\left(\color[HTML]{FF0000}\begin{matrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{matrix}\right)' }
+    R123 = { Test-ReadBack $doc '\textcolor{red}{\frac{\sqrt{a}}{b}}' '\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}a}}{\color[HTML]{FF0000}b}' }
+    R124 = { Test-ReadBack $doc '\color{red}\frac{a}{b}' '\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}' }

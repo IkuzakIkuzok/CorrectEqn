@@ -1,0 +1,80 @@
+Word probes, prototype Core, hidden Word 16.0 (Word 16.0.20729), 2027-01-02.
+
+word-color.ps1 on word-cases.txt (saved, closed, reopened; the m:oMath of each equation is in word/). control[]:
+the structures whose properties or arguments hold an m:ctrlPr colour (owner = the ctrlPr's grandparent, so an
+argument's ctrlPr is listed under its structure); runs[]: each run's colour.
+[\textcolor{red}{\frac{a}{b}}] control[f:FF0000] runs[a=FF0000 b=FF0000]
+[\frac{\color{red}a}{\color{red}b}] control[] runs[a=FF0000 b=FF0000]
+[\textcolor{red}{\sqrt{x}}] control[rad:FF0000] runs[x=FF0000]
+[\textcolor{red}{\left(x\right)}] control[d:FF0000] runs[x=FF0000]
+[\textcolor{red}{\frac{\textcolor{blue}{a}}{\textcolor{blue}{b}}}] control[f:FF0000] runs[a=0000FF b=0000FF]
+[\textcolor{red}{\sum_{i}x}] control[nary:FF0000] runs[i=FF0000 x=FF0000]
+[\textcolor{red}{x^{2}}] control[sSup:FF0000] runs[x=FF0000 2=FF0000]
+[\frac{ab}{c} red] control[f:FF0000] runs[ab=FF0000 c=FF0000]
+[ab:c red] control[box:FF0000] runs[ab?=FF0000 :=FF0000 ?c=FF0000]
+[\sqrt{ab} red] control[rad:FF0000] runs[ab=FF0000]
+[\left(ab\right) red] control[d:FF0000] runs[ab=FF0000]
+[x^{ab} red] control[sSup:FF0000] runs[x=FF0000 ab=FF0000]
+[\sum_{i}ab red] control[nary:FF0000] runs[i=FF0000 ab=FF0000]
+[\overline{ab} red] control[bar:FF0000] runs[ab=FF0000]
+[\frac{ab}{c} red-ab] control[f:FF0000] runs[ab=- c=-]
+[\textcolor{red}{\frac{ab}{c}} auto-ab] control[f:FF0000,f:FF0000] runs[ab=FF0000 c=FF0000]
+[\textcolor{red}{\sqrt{ab}} auto-ab] control[rad:FF0000,rad:FF0000] runs[ab=FF0000]
+
+word-writeback.ps1 on word/ with main's Core:
+[\textcolor{red}{\frac{a}{b}}] -> [\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}]
+[\frac{\color{red}a}{\color{red}b}] -> [\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}]
+[\textcolor{red}{\sqrt{x}}] -> [\sqrt{\color[HTML]{FF0000}x}]
+[\textcolor{red}{\left(x\right)}] -> [\left(\color[HTML]{FF0000}x\right)]
+[\textcolor{red}{\frac{\textcolor{blue}{a}}{\textcolor{blue}{b}}}] -> [\frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}]
+[\textcolor{red}{\sum_{i}x}] -> [\sum_{\color[HTML]{FF0000}i}\color[HTML]{FF0000}x]
+[\textcolor{red}{x^{2}}] -> [\color[HTML]{FF0000}x^{\color[HTML]{FF0000}2}]
+[\frac{ab}{c} red] -> [\frac{\color[HTML]{FF0000}ab}{\color[HTML]{FF0000}c}]
+[ab:c red] -> [\color[HTML]{FF0000}ab\color[HTML]{FF0000}:\color[HTML]{FF0000}c]
+[\sqrt{ab} red] -> [\sqrt{\color[HTML]{FF0000}ab}]
+[\left(ab\right) red] -> [\left(\color[HTML]{FF0000}ab\right)]
+[x^{ab} red] -> [\color[HTML]{FF0000}x^{\color[HTML]{FF0000}ab}]
+[\sum_{i}ab red] -> [\sum_{\color[HTML]{FF0000}i}\color[HTML]{FF0000}ab]
+[\overline{ab} red] -> [\overline{\color[HTML]{FF0000}ab}]
+[\frac{ab}{c} red-ab] -> [\frac{ab}{c}]
+[\textcolor{red}{\frac{ab}{c}} auto-ab] -> [\frac{\color[HTML]{FF0000}ab}{\color[HTML]{FF0000}c}]
+[\textcolor{red}{\sqrt{ab}} auto-ab] -> [\sqrt{\color[HTML]{FF0000}ab}]
+
+word-writeback.ps1 on word/ with the prototype (prototype.diff.txt):
+[\textcolor{red}{\frac{a}{b}}] -> [\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}]
+[\frac{\color{red}a}{\color{red}b}] -> [\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}]
+[\textcolor{red}{\sqrt{x}}] -> [\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}x}]
+[\textcolor{red}{\left(x\right)}] -> [\color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)]
+[\textcolor{red}{\frac{\textcolor{blue}{a}}{\textcolor{blue}{b}}}] -> [\color[HTML]{FF0000}\frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}]
+[\textcolor{red}{\sum_{i}x}] -> [\color[HTML]{FF0000}\sum_{\color[HTML]{FF0000}i}\color[HTML]{FF0000}x]
+[\textcolor{red}{x^{2}}] -> [\color[HTML]{FF0000}\color[HTML]{FF0000}x^{\color[HTML]{FF0000}2}]
+[\frac{ab}{c} red] -> [\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}ab}{\color[HTML]{FF0000}c}]
+[ab:c red] -> [\color[HTML]{FF0000}ab\color[HTML]{FF0000}:\color[HTML]{FF0000}c]
+[\sqrt{ab} red] -> [\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}ab}]
+[\left(ab\right) red] -> [\color[HTML]{FF0000}\left(\color[HTML]{FF0000}ab\right)]
+[x^{ab} red] -> [\color[HTML]{FF0000}\color[HTML]{FF0000}x^{\color[HTML]{FF0000}ab}]
+[\sum_{i}ab red] -> [\color[HTML]{FF0000}\sum_{\color[HTML]{FF0000}i}\color[HTML]{FF0000}ab]
+[\overline{ab} red] -> [\color[HTML]{FF0000}\overline{\color[HTML]{FF0000}ab}]
+[\frac{ab}{c} red-ab] -> FAIL m:ctrlPr
+[\textcolor{red}{\frac{ab}{c}} auto-ab] -> [\frac{\color[HTML]{FF0000}ab}{\color[HTML]{FF0000}c}]
+[\textcolor{red}{\sqrt{ab}} auto-ab] -> [\sqrt{\color[HTML]{FF0000}ab}]
+
+Test-EditorReadBack.ps1 -Case R110-R124 (rows of prototype-rows.txt added to the script in the working copy only), run
+before the prototype ignored an argument's m:ctrlPr (in word/, no equation inserted without a later Font.Color has one),
+test automation build of the prototype:
+== R110
+== R111
+== R112
+== R113
+== R114
+== R115
+== R116
+== R117
+== R118
+== R119
+== R120
+== R121
+== R122
+== R123
+== R124
+== 15 cases, 0 failed

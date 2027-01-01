@@ -1,0 +1,88 @@
+8147 cases, 29 differ, 0 newly refused, 0 newly written
+Inline	\color{red}X_n a
+  main:      \color[HTML]{FF0000}X_{\color[HTML]{FF0000}n}\color[HTML]{FF0000}a
+  candidate: \color[HTML]{FF0000}\color[HTML]{FF0000}X_{\color[HTML]{FF0000}n}\color[HTML]{FF0000}a
+Display	\color{red}X_n a
+  main:      \color[HTML]{FF0000}X_{\color[HTML]{FF0000}n}\color[HTML]{FF0000}a
+  candidate: \color[HTML]{FF0000}\color[HTML]{FF0000}X_{\color[HTML]{FF0000}n}\color[HTML]{FF0000}a
+Inline	\color{red}\ab(x)y
+  main:      \left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+Display	\color{red}\ab(x)y
+  main:      \left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+Inline	\color{red}\left(x\right)y
+  main:      \left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+Display	\color{red}\left(x\right)y
+  main:      \left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+Inline	\textcolor{red}{\ab(x)}
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)
+Display	\textcolor{red}{\ab(x)}
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)
+Inline	\textcolor{red}{\left(x\right)}
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)
+Display	\textcolor{red}{\left(x\right)}
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)
+Inline	\pab*{\color{red}x}^2y
+  main:      (\color[HTML]{FF0000}x\color[HTML]{FF0000})^{\color[HTML]{FF0000}2}\color[HTML]{FF0000}y
+  candidate: (\color[HTML]{FF0000}x\color[HTML]{FF0000}\color[HTML]{FF0000})^{\color[HTML]{FF0000}2}\color[HTML]{FF0000}y
+Display	\pab*{\color{red}x}^2y
+  main:      (\color[HTML]{FF0000}x\color[HTML]{FF0000})^{\color[HTML]{FF0000}2}\color[HTML]{FF0000}y
+  candidate: (\color[HTML]{FF0000}x\color[HTML]{FF0000}\color[HTML]{FF0000})^{\color[HTML]{FF0000}2}\color[HTML]{FF0000}y
+Inline	(\color{red}x)^2y
+  main:      (\color[HTML]{FF0000}x\color[HTML]{FF0000})^{\color[HTML]{FF0000}2}\color[HTML]{FF0000}y
+  candidate: (\color[HTML]{FF0000}x\color[HTML]{FF0000}\color[HTML]{FF0000})^{\color[HTML]{FF0000}2}\color[HTML]{FF0000}y
+Display	(\color{red}x)^2y
+  main:      (\color[HTML]{FF0000}x\color[HTML]{FF0000})^{\color[HTML]{FF0000}2}\color[HTML]{FF0000}y
+  candidate: (\color[HTML]{FF0000}x\color[HTML]{FF0000}\color[HTML]{FF0000})^{\color[HTML]{FF0000}2}\color[HTML]{FF0000}y
+Display	\color{red}\begin{align}a\tag{1}\\b\end{align}
+  main:      \begin{gather}\n  \color[HTML]{FF0000}a\tag{1}\\\n  \color[HTML]{FF0000}b\n\end{gather}
+  candidate: \color[HTML]{FF0000}\begin{gather}\n  \color[HTML]{FF0000}a\tag{1}\\\n  \color[HTML]{FF0000}b\n\end{gather}
+Display	\color[HTML]{FF0000} \color{blue}\begin{equation}a\end{equation}
+  main:      \begin{equation}\n  \color[HTML]{0000FF}a\n\end{equation}
+  candidate: \color[HTML]{0000FF}\begin{equation}\n  \color[HTML]{0000FF}a\n\end{equation}
+Inline	\color{blue}\left(\color{red}x\right)
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{0000FF}\left(\color[HTML]{FF0000}x\right)
+Display	\color{blue}\left(\color{red}x\right)
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{0000FF}\left(\color[HTML]{FF0000}x\right)
+Inline	\color{red}\textcolor{blue}{\frac{a}{b}}c
+  main:      \frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}\color[HTML]{FF0000}c
+  candidate: \color[HTML]{0000FF}\frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}\color[HTML]{FF0000}c
+Display	\color{red}\textcolor{blue}{\frac{a}{b}}c
+  main:      \frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}\color[HTML]{FF0000}c
+  candidate: \color[HTML]{0000FF}\frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}\color[HTML]{FF0000}c
+Inline	\frac{1}{\color{red}\frac{1}{x}}
+  main:      \frac{1}{\frac{\color[HTML]{FF0000}1}{\color[HTML]{FF0000}x}}
+  candidate: \frac{1}{\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}1}{\color[HTML]{FF0000}x}}
+Display	\frac{1}{\color{red}\frac{1}{x}}
+  main:      \frac{1}{\frac{\color[HTML]{FF0000}1}{\color[HTML]{FF0000}x}}
+  candidate: \frac{1}{\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}1}{\color[HTML]{FF0000}x}}
+Display	\textcolor{red}{\sideset{_a}{_b}\sum_i} x
+  main:      \underset{\color[HTML]{FF0000}i}{\sideset{_{\color[HTML]{FF0000}a}^{}}{_{\color[HTML]{FF0000}b}}\sum}x
+  candidate: {\color[HTML]{FF0000}\underset{\color[HTML]{FF0000}i}{\color[HTML]{FF0000}\sideset{_{\color[HTML]{FF0000}a}^{}}{_{\color[HTML]{FF0000}b}}\sum}}x
+Display	\color{red}\begin{equation}a\label{x}\end{equation}
+  main:      \begin{equation}\n  \color[HTML]{FF0000}a\label{x}\n\end{equation}
+  candidate: \color[HTML]{FF0000}\begin{equation}\n  \color[HTML]{FF0000}a\label{x}\n\end{equation}
+Inline	\textcolor{red}{\begin{gathered}x\\y\end{gathered}}
+  main:      \begin{aligned}\n  \color[HTML]{FF0000}x\\\n  \color[HTML]{FF0000}y\n\end{aligned}
+  candidate: \color[HTML]{FF0000}\begin{aligned}\n  \color[HTML]{FF0000}x\\\n  \color[HTML]{FF0000}y\n\end{aligned}
+Display	\textcolor{red}{\begin{gathered}x\\y\end{gathered}}
+  main:      \begin{gather*}\n  \color[HTML]{FF0000}x\\\n  \color[HTML]{FF0000}y\n\end{gather*}
+  candidate: \color[HTML]{FF0000}\begin{gather*}\n  \color[HTML]{FF0000}x\\\n  \color[HTML]{FF0000}y\n\end{gather*}
+Display	\color{red}{\begin{gathered}a\\b\tag*{A}\end{gathered}}
+  main:      \begin{gather*}\n  \color[HTML]{FF0000}a\\\n  \color[HTML]{FF0000}b\tag*{A}\n\end{gather*}
+  candidate: \color[HTML]{FF0000}\begin{gather*}\n  \color[HTML]{FF0000}a\\\n  \color[HTML]{FF0000}b\tag*{A}\n\end{gather*}
+Inline	\textcolor{blue}{\frac{\mathbf{A}}{\hat{x}}}
+  main:      \frac{\color[HTML]{0000FF}\mathbf{A}}{\hat{\color[HTML]{0000FF}x}}
+  candidate: \color[HTML]{0000FF}\frac{\color[HTML]{0000FF}\mathbf{A}}{\color[HTML]{0000FF}\hat{\color[HTML]{0000FF}x}}
+Display	\textcolor{blue}{\frac{\mathbf{A}}{\hat{x}}}
+  main:      \frac{\color[HTML]{0000FF}\mathbf{A}}{\hat{\color[HTML]{0000FF}x}}
+  candidate: \color[HTML]{0000FF}\frac{\color[HTML]{0000FF}\mathbf{A}}{\color[HTML]{0000FF}\hat{\color[HTML]{0000FF}x}}

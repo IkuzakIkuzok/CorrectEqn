@@ -1,0 +1,24 @@
+# Probe for 20270102-structure-color. # Converts a source, applies an edit that imitates a change made in Word, then writes it with the given Core.
+param([string]$Dll)
+Add-Type -AssemblyName System.Xml.Linq
+Add-Type -Path $Dll
+$m = [Xml.Linq.XNamespace]'http://schemas.openxmlformats.org/officeDocument/2006/math'
+$w = [Xml.Linq.XNamespace]'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+function Conv($s) { @(([CorrectEqn.Core.OmmlConverter]::Convert((New-Object CorrectEqn.Core.LatexInput($s, [CorrectEqn.Core.MathMode]::Inline)))).Descendants($m + 'oMath'))[0] }
+function Show($label, $math) {
+  try { "$label`t" + [CorrectEqn.Core.Writing.OmmlLatexWriter]::Write($math, [CorrectEqn.Core.MathMode]::Inline) } catch { "$label`tERR " + $_.Exception.InnerException.Message }
+}
+function CtrlRed() { New-Object Xml.Linq.XElement(($m + 'ctrlPr'), (New-Object Xml.Linq.XElement(($w + 'rPr'), (New-Object Xml.Linq.XElement(($w + 'color'), (New-Object Xml.Linq.XAttribute(($w + 'val'), 'FF0000'))))))) }
+# U1: a red fraction whose numerator is set back to automatic colour.
+$x = Conv '\textcolor{red}{\frac{a}{b}}'; $c = @(@($x.Descendants($m + 'num'))[0].Descendants($w + 'color')); foreach ($e in $c) { $e.Remove() }; Show 'U1 red frac, black numerator' $x
+# U2: the fraction bar coloured only (runs black).
+$x = Conv '\frac{a}{b}'; $fPr = New-Object Xml.Linq.XElement(($m + 'fPr'), (CtrlRed)); @($x.Descendants($m + 'f'))[0].AddFirst($fPr); Show 'U2 red bar only' $x
+# U3: runs coloured inside an arrow without control colour.
+Show 'U3 arrow, blue label' (Conv '\xrightarrow{\color{blue}x}:=b')
+Show 'U3b arrow, blue label alone' (Conv '\xrightarrow{\color{blue}x}')
+# U4: a coloured equation whose box also has a control colour (as Word may write).
+$x = Conv '\color{red}a:b'; foreach ($b in @($x.Descendants($m + 'box'))) { $b.AddFirst((New-Object Xml.Linq.XElement(($m + 'boxPr'), (CtrlRed)))) }; Show 'U4 box control colour' $x
+# U5: red fraction, inner radical with no control colour (runs red).
+$x = Conv '\textcolor{red}{\frac{\sqrt{a}}{b}}'; @($x.Descendants($m + 'radPr'))[0].Elements($m + 'ctrlPr').Remove(); Show 'U5 red frac, radical sign black' $x
+# U6: sSup with control colour but base black.
+$x = Conv '\textcolor{red}{x^{2}}'; $c = @(@($x.Descendants($m + 'e'))[0].Descendants($w + 'color')); foreach ($e in $c) { $e.Remove() }; Show 'U6 red script, black base' $x
