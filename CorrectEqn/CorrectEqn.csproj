@@ -244,6 +244,7 @@
     <Compile Include="UI\WordDialog.cs" />
     <Compile Include="UI\AppIcon.cs" />
     <EmbeddedResource Include="Resources\CorrectEqn.ico" />
+    <EmbeddedResource Include="Resources\ScratchTemplate.dotx" />
     <Compile Include="Commands\HelpCommand.cs" />
     <Compile Include="Conversion\LatexSelectionConverter.cs" />
     <Compile Include="Conversion\TrackedText.cs" />

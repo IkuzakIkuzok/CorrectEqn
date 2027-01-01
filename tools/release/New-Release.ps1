@@ -86,6 +86,10 @@ Invoke-Native 'Test automation check' {
     powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot '..\checks\Test-TestAutomation.ps1') `
         -Configuration Release -Expect Absent -AssemblyPath $publishedDll
 }
+Invoke-Native 'Scratch template check' {
+    powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot '..\checks\Test-ScratchTemplate.ps1') `
+        -Case Manifest -AssemblyPath $publishedDll
+}
 
 # 4. Zip: install.cmd next to the publish output in app\.
 New-Item -ItemType Directory -Path $stage | Out-Null
