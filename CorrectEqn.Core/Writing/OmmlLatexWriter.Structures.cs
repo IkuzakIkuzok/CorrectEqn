@@ -186,7 +186,7 @@ public static partial class OmmlLatexWriter
         return sub + sup;
     }
 
-    private static string Fraction(XElement node, Style style)
+    private static string Fraction(XElement node, Style style, (string Left, string Right)? delimiters = null)
     {
         var numerator = Child(node, "num");
         var denominator = Child(node, "den");
@@ -213,6 +213,14 @@ public static partial class OmmlLatexWriter
                 name = "d" + name;
                 partStyle = style.WithSize(false, true);
             }
+        }
+        // A stack without a rule is \binom only between parentheses; otherwise \genfrac spells its delimiters.
+        if (name.EndsWith("binom", StringComparison.Ordinal) && delimiters != ("(", ")"))
+        {
+            var (left, right) = delimiters ?? ("", "");
+            var level = name[0] switch { 'd' => "0", 't' => "1", _ => "" };
+            return @"\genfrac" + Braces(delimiters is null ? "" : DelimiterToken(left)) + Braces(delimiters is null ? "" : DelimiterToken(right))
+                + "{0pt}" + Braces(level) + Braces(Sequence(numerator, partStyle)) + Braces(Sequence(denominator, partStyle));
         }
         return @"\" + name + Braces(Sequence(numerator, partStyle)) + Braces(Sequence(denominator, partStyle));
     }

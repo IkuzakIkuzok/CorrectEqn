@@ -21,11 +21,11 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | AMS symbols | All `amssymb` symbols except those listed under "Not supported" |
 | Escaped characters | `\{ \} \# \% \& \_ \$`, and backslash + vertical bar (= `\Vert`) |
 | Spacing | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`, and backslash + space |
-| Fractions | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom` |
+| Fractions | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom \genfrac`; between numerator and denominator `\over \atop \above \overwithdelims \atopwithdelims \abovewithdelims \choose \brace \brack` |
 | Boxes | `\boxed{…}` |
 | Cancellation | `\cancel{…} \bcancel{…} \xcancel{…}` |
 | Negation | `\not` only where a negated character exists, e.g. `\not=` `\not\in` `\not\subseteq`; others such as `\not\leqslant` are rejected because Word cannot overlay the slash. |
-| Roots | `\sqrt{x}`, `\sqrt[n]{x}` (`\leftroot` and `\uproot` in the degree need approximate conversion) |
+| Roots | `\sqrt{x}`, `\sqrt[n]{x}`, `\root n\of x` (`\leftroot` and `\uproot` in the degree need approximate conversion) |
 | Scripts | `x^a`, `x_a`, `x_a^b`, scripts without a base (`{}^{14}C`), and `\prescript{sup}{sub}{base}` |
 | Large operators | `\sum \prod \coprod \int \iint \iiint \oint \bigcup \bigcap \bigoplus \bigotimes`, with limits and `\limits` / `\nolimits`; `\bigodot \bigsqcup \biguplus \bigvee \bigwedge \iiiint`; corner scripts with `\sideset{_a^b}{_c^d}\sum` |
 | Functions | `\sin \cos \tan \cot \sec \csc \arcsin \arccos \arctan \sinh \cosh \tanh \coth \log \ln \lg \exp \dim \ker \deg \arg \hom`, `\operatorname{…}` |
@@ -79,6 +79,8 @@ Brackets, letters, and digits written right after a function name such as `\sin`
 
 `\sfrac` and `\nicefrac` produce skewed fractions.
 
+`\over`, `\atop`, `\choose` and the other commands written between numerator and denominator divide the group they stand in, as in LaTeX: everything before the command in the same braces, `\left … \right` part (between `\left`, `\middle` and `\right`), environment cell or equation is the numerator, and everything after it the denominator. `a+b\over c` is the fraction of `a+b` and `c`; write `a+{b\over c}` for `a+\frac{b}{c}`. Only one such command can stand in one group, and a `\color` before it in the same group gives an error, because in LaTeX it would also colour the rule and the denominator. In `\genfrac{l}{r}{t}{s}{a}{b}`, the delimiters l and r are both empty or both given (`.` for none), the rule thickness t is empty (normal rule) or `0pt` (no rule), and the style s is empty or 0 to 3 (display, text, script, scriptscript); `\above` and `\abovewithdelims` take the thickness after the command (`a\above 0pt b`).
+
 `\smash{x}` (or `[tb]`) removes ascent and descent; `[t]` removes only ascent and `[b]` only descent. `\mathrlap{x}` keeps visible content with zero width.
 
 `\mathstrut` is `\vphantom{(}`.
@@ -126,6 +128,8 @@ Approximate conversion applies the available size change and lists whether text 
 
 `\dfrac` / `\dbinom` / `\cfrac` select display style and `\tfrac` / `\tbinom` select text style for the fraction; as in amsmath, the parts of `\cfrac` are in text style, like those of `\dfrac`. They are exact in the matching style; otherwise they follow the same approximation policy. In display math, outside script and scriptscript style, Word draws a fraction inside a fraction or a matrix cell at full size. There `\dfrac`, `\dbinom` and `\cfrac` are exact too (for example the continued fraction `\cfrac{1}{1+\cfrac{1}{x}}`), and so is `\displaystyle` when its scope contains no large operator. A fraction in text style there, such as the inner fraction of `\frac{1}{1+\frac{1}{x}}`, a fraction in a matrix cell, or `\tfrac`, gets its parts at script size as in LaTeX, and `\textstyle` before a fraction there is exact when its scope contains no large operator. `smallmatrix` sets its cells in script style, using Word's default matrix spacing. In scriptscript style it requires approximation and keeps the smaller size; fractions or display-style large operators in its cells may also require approximation.
 
+The style argument s of `\genfrac{l}{r}{t}{s}{a}{b}` sets the style of the whole fraction: 0 works as `\dfrac`, 1 as `\tfrac`, and 2 and 3 as `\scriptstyle` and `\scriptscriptstyle` before the fraction. It is exact or approximated in the same cases as these commands.
+
 `array` supports `l c r` columns, nested `*{n}{…}` repetition (up to 255 columns), and vertical position `[t]`/`[b]`/`[c]`. Columns have a 1em gap and outer edges have 0.5em padding, removed by edge `@{}`. Vertical rules, row-start `\hline` and `\cline`, and `@{}` between columns are rejected in strict conversion and dropped in approximate conversion. Other column types and `@{text}` are unsupported.
 
 `\mathrlap[style]{x}` accepts any one of the four style commands (surrounding whitespace is allowed), or an empty option. Other options are rejected by strict conversion and dropped by approximate conversion. `\mathllap` and `\mathclap` need approximate conversion, which loses the overlap but keeps a style switch in their option.
@@ -166,7 +170,9 @@ Unsupported color specifications are dropped; the dialog warns about this. Comma
 
 Options of `\sfrac[instance]{a}[separator]{b}`, `\nicefrac[font]{a}{b}`, `\overbracket[thickness][height]{x}`, `\underbracket[thickness][height]{x}` are rejected in strict conversion. Approximate conversion drops the options and lists each affected command once. Invalid `\smash` options remain errors in both modes.
 
-`\leftroot{n}` and `\uproot{n}` in the degree of `\sqrt[…]` are rejected in strict conversion. Word cannot move a root's degree, so approximate conversion drops them and lists each command once.
+A rule thickness other than zero in `\genfrac`, `\above` or `\abovewithdelims` is rejected in strict conversion. Word draws a fraction rule in one thickness only, so approximate conversion draws the normal rule and lists each command once: `\genfrac{…}{…}{…}{…}{a}{b}` → `\genfrac{…}{…}{}{…}{a}{b}`, `\above…` → `\over`, `\abovewithdelims…` → `\overwithdelims…`.
+
+`\leftroot{n}` and `\uproot{n}` in the degree of `\sqrt[…]` or `\root … \of` are rejected in strict conversion. Word cannot move a root's degree, so approximate conversion drops them and lists each command once.
 
 Row spacing `\\[length]` and `\\*[length]` is rejected in strict conversion. Approximate conversion drops the spacing
 and lists `\\[…]` → `\\` once, even for multiple rows. Word sets spacing for the whole array rather than individual rows.

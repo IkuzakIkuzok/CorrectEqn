@@ -43,6 +43,33 @@ public sealed class LatexSuggestionsTests
         Assert.Equal(expected, reading.Suggestions);
     }
 
+    [Theory] // C9
+    [InlineData(@"$\ovver$", @"\over")]
+    [InlineData(@"$\Over$", @"\over")]
+    [InlineData(@"$\atpo$", @"\atop")]
+    [InlineData(@"$\chose$", @"\choose")]
+    [InlineData(@"$\Aabove$", @"\above")]
+    [InlineData(@"$\genfarc$", @"\genfrac")]
+    [InlineData(@"$\rooot$", @"\root")]
+    [InlineData(@"$\overwithdelim$", @"\overwithdelims")]
+    [InlineData(@"$\brac$", @"\frac", @"\brace", @"\brack")]
+    [InlineData(@"$\frace$", @"\brace", @"\frac")]
+    [InlineData(@"$\Abrace$", @"\lbrace", @"\rbrace", @"\brace")]
+    [InlineData(@"$\brave$", @"\Grave", @"\brace", @"\breve")]
+    [InlineData(@"$\overt$", @"\lvert", @"\rvert", @"\over")]
+    [InlineData(@"$\top$", @"\atop", @"\to")]
+    [InlineData(@"$\lbrack$", @"\lbrace", @"\brack")]
+    [InlineData(@"$\rhot$", @"\root", @"\rho")]
+    [InlineData(@"$\ovee$", @"\over", @"\vee")]
+    [InlineData(@"$\Of$")]
+    [InlineData(@"$\ofx$")]
+    public void FractionAndRootSuggestions(string text, params string[] expected)
+    {
+        var reading = Read(text);
+        AssertDiagnostic(reading, text, text.Trim('$'), 0);
+        Assert.Equal(expected, reading.Suggestions);
+    }
+
     [Theory] // C10
     [InlineData(@"$\and$", null, @"\And", @"\end", @"\land")]
     [InlineData(@"$\Aand$", null, @"\land", @"\And")]

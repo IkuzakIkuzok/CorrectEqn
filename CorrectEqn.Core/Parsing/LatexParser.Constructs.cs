@@ -60,25 +60,197 @@ internal sealed partial class LatexParser
     private List<XElement> Fraction(string command, string token, int position)
     {
         if (command == "cfrac" && Peek() == "[") throw Error(LatexErrorKind.UnsupportedCommand, detail: token);
+        MathStyle? target = command is "dfrac" or "dbinom" or "cfrac" ? MathStyle.D : command is "tfrac" or "tbinom" ? MathStyle.T : null;
+        var binomial = command is "binom" or "dbinom" or "tbinom";
+        return FractionParts(token, position, target, !binomial, binomial ? ("(", ")") : null,
+            () => Argument(token), () => Argument(token), binomial ? @"\binom" : @"\frac");
+    }
+
+    private List<XElement> FractionParts(string token, int position, MathStyle? target, bool bar, (string Left, string Right)? delimiters,
+        Func<List<XElement>> numerator, Func<List<XElement>> denominator, string? replacement)
+    {
         var savedStyle = this.style;
         var savedReducedContext = this.reducedContext;
-        var scope = command is "dfrac" or "dbinom" or "cfrac" or "tfrac" or "tbinom"
-            ? StartStyle(command[0] is 'd' or 'c' ? MathStyle.D : MathStyle.T, token, position) : null;
+        var scope = target is { } style ? StartStyle(style, token, position) : null;
         this.fractions++;
         var partStyle = this.FractionStyle;
         var partSize = this.style == MathStyle.T && this.FullSizeContext ? -1 : 0;
-        var binomial = command is "binom" or "dbinom" or "tbinom";
-        var fraction = E("f", binomial ? E("fPr", Val("type", "noBar")) : null,
-            E("num", SizeBox(StyleArgument(token, partStyle), partSize)), E("den", SizeBox(StyleArgument(token, partStyle), partSize)));
-        List<XElement> result = [binomial ? Delimiter("(", ")", fraction) : fraction];
+        var fraction = E("f", bar ? null : E("fPr", Val("type", "noBar")),
+            E("num", SizeBox(InStyle(partStyle, numerator), partSize)), E("den", SizeBox(InStyle(partStyle, denominator), partSize)));
+        List<XElement> result = [delimiters is { } pair ? Delimiter(pair.Left, pair.Right, fraction) : fraction];
         if (scope is not null)
         {
-            FinishStyle(scope, replacement: binomial ? @"\binom" : @"\frac");
+            FinishStyle(scope, replacement: replacement);
             result = StyleBox(result, scope);
         }
         this.style = savedStyle;
         this.reducedContext = savedReducedContext;
         return result;
+    }
+
+    private static readonly Regex Dimension = new(@"\G[+-]?([0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)\s*(?:pt|pc|in|bp|cm|mm|dd|cc|sp|em|ex)",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    private bool HasRule(Match dimension, string token, int position)
+    {
+        if (dimension.Groups[1].Value.All(c => c is '0' or '.' or ',')) return false;
+        if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
+        this.parserApproximations.Add((position, token));
+        return true;
+    }
+
+    private string? DelimiterArgument(string token)
+    {
+        if (Peek() == "") throw Error(LatexErrorKind.MissingArgument, detail: token);
+        var start = this.index;
+        if (Peek() != "{")
+        {
+            var single = ReadDelimiter();
+            recorder?.Raw(start, this.index);
+            return single;
+        }
+        Take();
+        string? result = null;
+        if (Peek() != "}") result = ReadDelimiter();
+        if (Peek() != "}") throw Error(LatexErrorKind.InvalidDelimiter, start);
+        Take();
+        recorder?.Raw(start, this.index);
+        return result;
+    }
+
+    // A braced group's text, or one token without braces as TeX reads an undelimited argument; with the position of
+    // its first character.
+    private (string Text, int Position) RawArgument(string command)
+    {
+        var next = Peek();
+        if (next == "{")
+        {
+            var textPosition = this.index + 1;
+            return (RawGroup(command), textPosition);
+        }
+        if (next is "" or "}") throw Error(LatexErrorKind.MissingArgument, detail: command);
+        var start = this.index;
+        Take();
+        recorder?.Raw(start, this.index);
+        return (next, start);
+    }
+
+    private List<XElement> GeneralizedFraction(string token, int position)
+    {
+        Skip();
+        var leftPosition = this.index;
+        var left = DelimiterArgument(token);
+        var right = DelimiterArgument(token);
+        if ((left is null) != (right is null)) throw Error(LatexErrorKind.InvalidDelimiter, leftPosition);
+        var thickness = RawArgument(token);
+        var text = thickness.Text.Trim();
+        var bar = true;
+        if (text.Length > 0)
+        {
+            var dimension = Dimension.Match(text);
+            if (dimension.Length != text.Length) throw Error(LatexErrorKind.MisplacedToken, thickness.Position);
+            bar = HasRule(dimension, token, position);
+        }
+        var styleArgument = RawArgument(token);
+        MathStyle? target = styleArgument.Text.Trim() switch
+        {
+            "" => null,
+            "0" => MathStyle.D,
+            "1" => MathStyle.T,
+            "2" => MathStyle.S,
+            "3" => MathStyle.SS,
+            _ => throw Error(LatexErrorKind.MisplacedToken, styleArgument.Position),
+        };
+        return FractionParts(token, position, target, bar, left is null ? null : (left, right!),
+            () => Argument(token), () => Argument(token), null);
+    }
+
+    private List<XElement> RootOf(string token, int position)
+    {
+        // \root reads its degree up to \of at the same brace level, as TeX reads a delimited argument.
+        var start = this.index;
+        var depth = 0;
+        while (true)
+        {
+            Skip();
+            ReadToken();
+            var next = this.peekedToken;
+            if (next == "" || depth == 0 && next == "}") throw Error(LatexErrorKind.MissingArgument, position, token);
+            if (depth == 0 && next == @"\of") break;
+            if (next == "{") depth++;
+            if (next == "}") depth--;
+            this.index += next.Length;
+        }
+        var of = this.index;
+        this.index = start;
+        var savedLimit = this.limit;
+        List<XElement> degree;
+        recorder?.Begin(StructureRecorder.Kind.Body, start);
+        try
+        {
+            SetLimit(of);
+            var saved = this.inRootDegree;
+            this.inRootDegree = true;
+            degree = InStyle(MathStyle.SS, () => Sequence(() => this.index == this.limit, allowInfix: true));
+            this.inRootDegree = saved;
+        }
+        finally { SetLimit(savedLimit); }
+        recorder?.End(of);
+        Take();
+        recorder?.Token(of, this.index);
+        return [E("rad", E("radPr", Val("degHide", "0")), E("deg", degree), E("e", Argument(token)))];
+    }
+
+    private (string Token, bool Bar, (string Left, string Right)? Delimiters) ReadInfix()
+    {
+        var position = this.index;
+        var token = Take();
+        var withDelimiters = token.EndsWith("withdelims", StringComparison.Ordinal);
+        (string, string)? delimiters = token switch
+        {
+            @"\choose" => ("(", ")"),
+            @"\brace" => ("{", "}"),
+            @"\brack" => ("[", "]"),
+            _ when withDelimiters => (ReadDelimiter(), ReadDelimiter()),
+            _ => null,
+        };
+        var bar = token is @"\over" or @"\overwithdelims";
+        if (token is @"\above" or @"\abovewithdelims")
+        {
+            Peek();
+            var dimension = Dimension.Match(this.source, this.index, this.limit - this.index);
+            if (!dimension.Success) throw Error(LatexErrorKind.MissingArgument, detail: token);
+            this.index += dimension.Length;
+            bar = HasRule(dimension, token, position);
+        }
+        return (token, bar, delimiters);
+    }
+
+    private List<XElement> InfixFraction(int infix, Func<bool> stop, bool alignment, Row? row)
+    {
+        var savedLimit = this.limit;
+        var start = this.index;
+        this.index = infix;
+        var (token, bar, delimiters) = ReadInfix();
+        var denominatorStart = this.index;
+        this.index = start;
+        return FractionParts(token, infix, null, bar, delimiters,
+            () =>
+            {
+                try
+                {
+                    SetLimit(infix);
+                    return Sequence(() => this.index == this.limit, row);
+                }
+                finally { SetLimit(savedLimit); }
+            },
+            () =>
+            {
+                recorder?.Token(infix, denominatorStart);
+                this.index = denominatorStart;
+                this.peekedIndex = -1;
+                return Sequence(() => stop() || alignment && Peek() == "&", row);
+            }, null);
     }
 
     private List<XElement> SkewedFraction(string command, string token, int position)

@@ -10,6 +10,42 @@ public sealed class EquationCorrectionTests
     private static EquationReading Read(string text, bool covers = false) =>
         EquationSource.Read(text, () => covers, LatexMacros.Empty);
 
+    [Theory] // C9
+    [InlineData(@"$\ovver$", @"$\over$")]
+    [InlineData(@"$\Over$", @"$\over$")]
+    [InlineData(@"$\atpo$", @"$\atop$")]
+    [InlineData(@"$\chose$", @"$\choose$")]
+    [InlineData(@"$\Aabove$")]
+    [InlineData(@"$\genfarc$")]
+    [InlineData(@"$\rooot$")]
+    [InlineData(@"$\overwithdelim$")]
+    [InlineData(@"$\brac$")]
+    [InlineData(@"$\frace$")]
+    [InlineData(@"$\Abrace$")]
+    [InlineData(@"$\brave$")]
+    [InlineData(@"$\overt$")]
+    [InlineData(@"$\top$")]
+    [InlineData(@"$\lbrack$")]
+    [InlineData(@"$\rhot$")]
+    [InlineData(@"$\ovee$")]
+    [InlineData(@"$\Of$")]
+    [InlineData(@"$\ofx$")]
+    public void FractionAndRootCorrections(string text, string? expected = null) =>
+        Assert.Equal(expected, Read(text).Correction?.Text);
+
+    [Theory] // C9
+    [InlineData(@"$\brace$")]
+    [InlineData(@"$\brack$")]
+    [InlineData(@"$\choose$")]
+    [InlineData(@"$\over$")]
+    public void EmptyFractionsNeedNoCorrection(string text)
+    {
+        var reading = Read(text);
+        Assert.Equal(EquationReadingKind.Equation, reading.Kind);
+        Assert.Null(reading.Correction);
+        Assert.Empty(reading.Suggestions);
+    }
+
     [Theory] // K1, K2, K9
     [InlineData(@"\alhpa", @"\alpha", 1, @"\alhpa", @"\alpha")]
     [InlineData(@"\alhpa + \alhpa^2 % \alhpa", @"\alpha + \alpha^2 % \alhpa", 2, @"\alhpa", @"\alpha")]

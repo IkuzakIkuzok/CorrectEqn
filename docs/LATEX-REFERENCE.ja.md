@@ -21,8 +21,8 @@
 | AMS symbols | `amssymb` の全記号（「対応していないもの」に挙げたものを除く） |
 | エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
 | 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`、バックスラッシュ + スペース |
-| 分数 | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom` |
-| 根号 | `\sqrt{x}`、`\sqrt[n]{x}`（次数の中の `\leftroot`・`\uproot` は近似変換が必要です） |
+| 分数 | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom \genfrac`、分子と分母の間に書く `\over \atop \above \overwithdelims \atopwithdelims \abovewithdelims \choose \brace \brack` |
+| 根号 | `\sqrt{x}`、`\sqrt[n]{x}`、`\root n\of x`（次数の中の `\leftroot`・`\uproot` は近似変換が必要です） |
 | 囲み | `\boxed{…}` |
 | 打ち消し線 | `\cancel{…} \bcancel{…} \xcancel{…}` |
 | 否定 | `\not` は否定形の文字が存在する場合のみ対応（例: `\not=` `\not\in` `\not\subseteq`）。`\not\leqslant` などは Word が斜線を重ねて表示できないためエラーになります。 |
@@ -74,6 +74,8 @@ Word では一部の記号の空白が LaTeX と異なるため、アドイン�
 
 `\sfrac` と `\nicefrac` は斜めの分数になります。
 
+`\over`・`\atop`・`\choose` など分子と分母の間に書くコマンドは、LaTeX と同じく、そのコマンドを含むまとまりを分けます。同じ波括弧、`\left … \right` の区間（`\left`・`\middle`・`\right` の間）、環境のセル、または数式全体のうち、コマンドより前が分子、後が分母になります。`a+b\over c` は `a+b` と `c` の分数です。`a+\frac{b}{c}` にするには `a+{b\over c}` と書きます。一つのまとまりにはこうしたコマンドを一つしか書けません。また、同じまとまりでコマンドより前に `\color` を書くとエラーになります。LaTeX ではその色が分数の線と分母にもつくためです。`\genfrac{l}{r}{t}{s}{a}{b}` の区切り記号 l と r は、両方とも空にするか両方とも指定します（なしは `.`）。線の太さ t は空（通常の線）か `0pt`（線なし）、スタイル s は空か 0〜3（ディスプレイ・テキスト・スクリプト・スクリプトスクリプト）です。`\above` と `\abovewithdelims` は、コマンドの後に太さを書きます（`a\above 0pt b`）。
+
 `\smash{x}`（または `[tb]`）はベースラインより上の高さと下の深さを、`[t]` は上側だけ、`[b]` は下側だけをゼロにします。`\mathrlap{x}` は内容を表示したまま幅をゼロにします。
 
 `\mathstrut` は `\vphantom{(}` と同じです。
@@ -121,6 +123,8 @@ amsmath がマクロの定義の先頭に置いてマクロの前の点を決め
 
 `\dfrac` / `\dbinom` / `\cfrac` は分数全体をディスプレイスタイル、`\tfrac` / `\tbinom` はテキストスタイルにします。`\cfrac` の分子と分母は、amsmath に合わせて `\dfrac` と同じテキストスタイルになります。現在と同じスタイルならそのまま変換でき、それ以外は同じ近似方針に従います。別行立て数式の中では、スクリプトスタイル・スクリプトスクリプトスタイルの部分を除き、Word は分数の中や行列のセルの中にある分数も元の大きさで描きます。この範囲では `\dfrac`・`\dbinom`・`\cfrac`（たとえば連分数 `\cfrac{1}{1+\cfrac{1}{x}}`）もそのまま変換でき、`\displaystyle` も、指定の範囲に大型演算子がなければそのまま変換できます。この範囲のテキストスタイルの分数（`\frac{1}{1+\frac{1}{x}}` の内側の分数、行列のセルの分数、`\tfrac` など）は、LaTeX と同じく分子と分母をスクリプトスタイルの大きさにします。この範囲で分数の前に置いた `\textstyle` も、指定の範囲に大型演算子がなければそのまま変換できます。`smallmatrix` はセルをスクリプトスタイルにし、行と列の間隔には Word の行列の既定値を使います。スクリプトスクリプトスタイル内では近似変換が必要で、小さいままになります。セル内の分数やディスプレイスタイルの大型演算子も近似変換が必要になる場合があります。
 
+`\genfrac{l}{r}{t}{s}{a}{b}` のスタイルの引数 s は分数全体のスタイルを決めます。0 は `\dfrac`、1 は `\tfrac`、2 と 3 は分数の前の `\scriptstyle`・`\scriptscriptstyle` と同じように働きます。そのまま変換できる場合と近似になる場合も、これらのコマンドと同じです。
+
 `array` は `l c r` の列指定、入れ子を含む `*{n}{…}` の繰り返し（最大 255 列）、縦位置 `[t]`/`[b]`/`[c]` に対応します。列間は 1em、両端は 0.5em で、両端の `@{}` はその余白を取り除きます。縦罫線、行頭の `\hline` と `\cline`、列間の `@{}` は通常の変換ではエラーになり、近似変換では削除されます。その他の列型と `@{text}` には対応していません。
 
 `\mathrlap[style]{x}` のオプションには上記 4 個のスタイルコマンドのいずれか（前後の空白可）、または空の指定を使えます。それ以外のオプションは通常の変換ではエラー、近似変換では削除されます。`\mathllap` と `\mathclap` は近似変換が必要で、文字を重ねて表示する効果は失われますが、オプションのスタイル指定は反映されます。
@@ -162,7 +166,9 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 
 `\sfrac[instance]{a}[separator]{b}`、`\nicefrac[font]{a}{b}`、`\overbracket[thickness][height]{x}`、`\underbracket[thickness][height]{x}` のオプションは通常の変換ではエラーになります。近似変換ではオプションを削除し、該当するコマンドをそれぞれ一度ずつ一覧に表示します。無効な `\smash` オプションはどちらの変換でもエラーになります。
 
-`\sqrt[…]` の次数の中の `\leftroot{n}`・`\uproot{n}` は厳密な変換ではエラーになります。Word では次数の位置を動かせないため、近似変換ではこれらを削除し、コマンドごとに 1 回表示します。
+`\genfrac`・`\above`・`\abovewithdelims` の 0 以外の線の太さは、通常の変換ではエラーになります。Word の分数の線の太さは一つだけなので、近似変換では通常の線で描き、コマンドごとに 1 回表示します（`\genfrac{…}{…}{…}{…}{a}{b}` → `\genfrac{…}{…}{}{…}{a}{b}`、`\above…` → `\over`、`\abovewithdelims…` → `\overwithdelims…`）。
+
+`\sqrt[…]` や `\root … \of` の次数の中の `\leftroot{n}`・`\uproot{n}` は厳密な変換ではエラーになります。Word では次数の位置を動かせないため、近似変換ではこれらを削除し、コマンドごとに 1 回表示します。
 
 行間指定 `\\[length]` と `\\*[length]` は通常の変換ではエラーになります。近似変換では行間指定を削除し、
 複数行に指定があっても `\\[…]` → `\\` を一度だけ一覧に表示します。Word の行間指定は個々の行ではなく配列全体に適用されるためです。

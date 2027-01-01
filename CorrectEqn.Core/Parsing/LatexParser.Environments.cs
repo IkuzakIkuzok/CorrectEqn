@@ -69,7 +69,8 @@ internal sealed partial class LatexParser
             while (true)
             {
                 var content = InStyle(matrix ? (name == "smallmatrix" ? MathStyle.S : MathStyle.T) : MathStyle.D,
-                    () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : shared ?? row, alignment, name is "align" or "align*" or "aligned"));
+                    () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : shared ?? row, alignment, name is "align" or "align*" or "aligned",
+                        allowInfix: true));
                 if (matrix) cells.Add(E("e", content));
                 else row.Content.AddRange(content);
                 if (!matrix || Peek() != "&") break;

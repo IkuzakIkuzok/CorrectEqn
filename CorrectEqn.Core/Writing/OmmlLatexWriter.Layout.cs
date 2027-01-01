@@ -224,10 +224,11 @@ public static partial class OmmlLatexWriter
     private static string Delimiters(XElement node, Style style)
     {
         var entries = node.Elements(M + "e").ToArray();
-        if (entries.Length == 1 && entries[0].Element(M + "f") is { } fraction && Property(fraction, "type") == "noBar")
-            return Fraction(fraction, style);
         var left = Property(node, "begChr") ?? "(";
         var right = Property(node, "endChr") ?? ")";
+        if (entries.Length == 1 && entries[0].Elements().Count() == 1 && entries[0].Element(M + "f") is { } fraction
+            && Property(fraction, "type") == "noBar" && Property(node, "sepChr") is null)
+            return Fraction(fraction, style, (left, right));
         if (entries.Length == 1 && entries[0].Elements().Count() == 1 && entries[0].Element(M + "m") is { } matrix)
         {
             if (matrix.Element(M + "mPr") is null)

@@ -136,7 +136,7 @@ internal sealed partial class LatexParser
         List<XElement> content = [Run(begin)];
         ApplyColor(content, this.activeColor);
         recorder?.Begin(StructureRecorder.Kind.Body, this.index);
-        content.AddRange(SequenceContent(() => this.index == this.limit));
+        content.AddRange(SequenceContent(() => this.index == this.limit, allowInfix: true));
         recorder?.End(this.index);
         return content;
     }
@@ -179,7 +179,8 @@ internal sealed partial class LatexParser
         recorder?.Begin(StructureRecorder.Kind.Body, this.index);
         while (true)
         {
-            entries.Add(E("e", SequenceContent(() => Peek() == @"\middle" || (end is null ? Peek() == @"\right" : this.index == this.limit), continued: scopes)));
+            entries.Add(E("e", SequenceContent(() => Peek() == @"\middle" || (end is null ? Peek() == @"\right" : this.index == this.limit), continued: scopes,
+                allowInfix: true)));
             if (end is not null && this.index == this.limit) break;
             if (Take() == @"\right")
             {

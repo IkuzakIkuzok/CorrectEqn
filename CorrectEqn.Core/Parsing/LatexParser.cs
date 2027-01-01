@@ -75,7 +75,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         if (this.index == this.source.Length) throw Error(LatexErrorKind.Empty);
         var row = new Row();
         this.numberingRow = this.mode == MathMode.Display ? row : null;
-        row.Content.AddRange(Sequence(() => this.index == this.source.Length, row));
+        if (HasInfixCommand()) ProbeFractions();
+        row.Content.AddRange(Sequence(() => this.index == this.source.Length, row, allowInfix: true));
         // An outer switch is checked after its nested switches, but must be reported first.
         if (approximations is null && this.styleApproximations.Count > 0)
         {
@@ -96,6 +97,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                     @"\nicefrac" => "[\u2026]{a}{b}",
                     @"\overbracket" or @"\underbracket" => "[\u2026][\u2026]{x}",
                     @"\mathrlap" => "[\u2026]{x}",
+                    @"\genfrac" => "{\u2026}{\u2026}{\u2026}{\u2026}{a}{b}",
+                    @"\above" or @"\abovewithdelims" => "\u2026",
                     _ => "{\u2026}" + (Command == @"\textcolor" ? "{x}" : ""),
                 };
                 var replacement = Command switch
@@ -107,6 +110,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                     @"\sfrac" or @"\nicefrac" => Command + "{a}{b}",
                     @"\overbracket" or @"\underbracket" or @"\mathrlap" => Command + "{x}",
                     @"\textcolor" => "x",
+                    @"\genfrac" => @"\genfrac" + "{\u2026}{\u2026}{}{\u2026}{a}{b}",
+                    @"\above" => @"\over",
+                    @"\abovewithdelims" => @"\overwithdelims" + "\u2026",
                     _ => "",
                 };
                 positioned.Add((Position, new Approximation(Command, Command + suffix, replacement)));
@@ -177,20 +183,61 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         return token;
     }
 
-    private List<XElement> Sequence(Func<bool> stop, Row? row = null, bool alignment = false, bool pairGaps = false)
+    private static bool IsInfix(string? command) => command is "over" or "atop" or "above" or "overwithdelims"
+        or "atopwithdelims" or "abovewithdelims" or "choose" or "brace" or "brack";
+
+    // A text match only enables the probe. Only the item handlers can tell which sequence owns a command.
+    private bool HasInfixCommand()
+    {
+        var i = this.source.IndexOf('\\');
+        while (i >= 0)
+        {
+            var end = LatexLexer.ControlSequenceEnd(this.source, i, this.limit);
+            if (IsInfix(this.source.Substring(i + 1, end - i - 1))) return true;
+            i = this.source.IndexOf('\\', end);
+        }
+        return false;
+    }
+
+    // Key each cell or sequence by its first token. A single pass visits nested sequences through the
+    // ordinary handlers, without consuming layout operands or recording editor ranges.
+    private Dictionary<int, (int Position, int? Color)>? infixPositions;
+
+    private void ProbeFractions()
+    {
+        this.infixPositions = [];
+        var probe = new LatexParser(new LatexInput(this.source, this.mode), approximations is null ? null : [])
+        {
+            probeItems = true,
+            infixPositions = this.infixPositions,
+        };
+        try
+        {
+            probe.Sequence(() => probe.index == probe.limit, new Row(), allowInfix: true);
+        }
+        catch (LatexConversionException)
+        {
+            // The real parse reports errors in input order, including any earlier fraction already found.
+        }
+    }
+
+    private List<XElement> Sequence(Func<bool> stop, Row? row = null, bool alignment = false, bool pairGaps = false, bool allowInfix = false)
     {
         var savedStyle = this.style;
         var savedReducedContext = this.reducedContext;
         var savedColor = this.activeColor;
-        var result = SequenceContent(stop, row, alignment, savedColor, pairGaps: pairGaps);
+        var result = SequenceContent(stop, row, alignment, savedColor, pairGaps: pairGaps, allowInfix: allowInfix);
         this.activeColor = savedColor;
         this.style = savedStyle;
         this.reducedContext = savedReducedContext;
         return result;
     }
 
-    private List<XElement> SequenceContent(Func<bool> stop, Row? row = null, bool alignment = false, string? entryColor = null, List<StyleScope>? continued = null, bool pairGaps = false)
+    private List<XElement> SequenceContent(Func<bool> stop, Row? row = null, bool alignment = false, string? entryColor = null,
+        List<StyleScope>? continued = null, bool pairGaps = false, bool allowInfix = false)
     {
+        var cellStart = -1;
+        int? colorPosition = null;
         // Each prefix is the content before one nested switch. Delimiter segments share
         // scopes, but build separate boxes because a box cannot span two m:e arguments.
         var scopes = continued ?? [];
@@ -204,8 +251,33 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         {
             var token = Peek();
             if (stop()) break;
+            if (allowInfix && cellStart < 0)
+            {
+                cellStart = this.index;
+                if (!this.probeItems && this.infixPositions is not null && this.infixPositions.TryGetValue(cellStart, out var infix))
+                {
+                    if (infix.Color is int invalid) throw Error(LatexErrorKind.MisplacedToken, invalid);
+                    var fraction = InfixFraction(infix.Position, stop, alignment, row);
+                    ApplyColor(fraction, this.activeColor);
+                    AppendSequence(result, fraction);
+                    continue;
+                }
+            }
+            if (allowInfix && this.probeItems && IsInfix(this.peekedCommand))
+            {
+                // Function bracket probes also need to consume the command's delimiters and thickness.
+                if (this.infixPositions is not null)
+                {
+                    if (this.infixPositions.ContainsKey(cellStart)) throw Error(LatexErrorKind.MisplacedToken);
+                    this.infixPositions.Add(cellStart, (this.index, colorPosition));
+                }
+                ReadInfix();
+                continue;
+            }
             if (token == @"\color")
             {
+                // A layout operand can consume this declaration in the real parse.
+                colorPosition ??= this.index;
                 ColorDeclaration();
                 continue;
             }
@@ -244,6 +316,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                 this.activeColor = entryColor;
                 if (pairGaps && cell % 2 == 0) result.Add(Run("\u2003"));
                 result.Add(Run("&"));
+                cellStart = -1;
+                colorPosition = null;
                 continue;
             }
             if (token is TagCommand or @"\notag" or @"\nonumber")
@@ -494,6 +568,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             "textcolor" => TextColor(token, position),
             _ when HasTextArgument(token) => command == "label" ? ReadLabel(token, position) : Text(token),
             "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token, position),
+            "genfrac" => GeneralizedFraction(token, position),
+            "root" => RootOf(token, position),
+            _ when IsInfix(command) => throw Error(LatexErrorKind.MisplacedToken, position),
             "ensuremath" => Argument(token),
             "bmod" or "pmod" or "mod" or "pod" => Modulo(command, token),
             "sfrac" or "nicefrac" => SkewedFraction(command, token, position),
@@ -525,7 +602,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private List<XElement> Group()
     {
         recorder?.Begin(StructureRecorder.Kind.Body, this.index);
-        var content = Sequence(() => Peek() == "}");
+        var content = Sequence(() => Peek() == "}", allowInfix: true);
         recorder?.End(this.index);
         Take();
         return content;
@@ -606,7 +683,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         Take();
         var saved = this.inRootDegree;
         this.inRootDegree |= rootDegree;
-        var content = Sequence(() => Peek() == "]");
+        var content = Sequence(() => Peek() == "]", allowInfix: true);
         this.inRootDegree = saved;
         Take();
         recorder?.End(this.index);

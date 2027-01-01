@@ -63,7 +63,7 @@ internal sealed partial class LatexParser
         if (scope.From == scope.To) return;
         var size = Level(scope.From) - Level(scope.To);
         var fullSizeDisplay = scope.FullSizeContext && Level(scope.To) == 0;
-        var fractionScope = scope.Command is @"\dfrac" or @"\dbinom" or @"\cfrac" or @"\tfrac" or @"\tbinom";
+        var fractionScope = scope.Command is @"\dfrac" or @"\dbinom" or @"\cfrac" or @"\tfrac" or @"\tbinom" or @"\genfrac";
         if (!(smallMatrix && scope.From == MathStyle.SS) && (this.fractions == scope.Fractions || fullSizeDisplay)
             && ((scope.From == MathStyle.D) == (scope.To == MathStyle.D) || this.largeOperators[(int)scope.To] == scope.Operators
                 || fullSizeDisplay && fractionScope)

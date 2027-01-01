@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R124).
+Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R133).
 
 .DESCRIPTION
 Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
@@ -240,6 +240,15 @@ $cases = [ordered]@{
     R122 = { Test-ReadBack $doc '\textcolor{red}{\begin{pmatrix}a&b\end{pmatrix}}' '\color[HTML]{FF0000}\begin{pmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{pmatrix}' }
     R123 = { Test-ReadBack $doc '\textcolor{red}{\frac{\sqrt{a}}{b}}' '\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}a}}{\color[HTML]{FF0000}b}' }
     R124 = { Test-ReadBack $doc '\color{red}\frac{a}{b}' '\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}' }
+    R125 = { Test-ReadBack $doc '\genfrac{}{}{0pt}{}{a}{b}' }
+    R126 = { Test-ReadBack $doc 'a\atop b' '\genfrac{}{}{0pt}{}{a}{b}' }
+    R127 = { Test-ReadBack $doc 'n\brack k' '\genfrac{[}{]}{0pt}{}{n}{k}' }
+    R128 = { Test-ReadBack $doc '\genfrac{.}{.}{0pt}{}{a}{b}' }
+    R129 = { Test-ReadBack $doc '\genfrac{}{}{0pt}{1}{a}{b}' -Display }
+    R130 = { Test-ReadBack $doc '\textcolor{red}{a\atop b}' '\color[HTML]{FF0000}\genfrac{}{}{0pt}{}{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}' }
+    R131 = { Test-ReadBack $doc '\left[\genfrac{}{}{0pt}{}{a}{b}c\right]' }
+    R132 = { Test-ReadBack $doc '\root 3\of x' '\sqrt[3]{x}' }
+    R133 = { Test-ReadBack $doc 'a\over b' '\frac{a}{b}' }
 }
 
 # powershell -File passes "-Case R1,R2" as one string.

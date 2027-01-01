@@ -91,6 +91,34 @@ public sealed class LatexFindTests
     public void StructureSearch(string text, string find, params int[] spans) =>
         CheckMatches(text, find, Structure(), spans);
 
+    [Theory] // C7
+    [InlineData(@"a\over b", "b", 7, "c", @"a\over c")]
+    [InlineData(@"a\over b", @"a\over b", 0)]
+    [InlineData(@"a\over b", @"\over", 1)]
+    [InlineData(@"{a\over b}+c", "b", 8, @"c\over d")]
+    [InlineData(@"x\over y", "x", 0, "xy", @"xy\over y")]
+    [InlineData(@"a\choose b", "b", 9, "c", @"a\choose c")]
+    [InlineData(@"\genfrac{[}{]}{0pt}{}{a}{b}", "a", 22, "c", @"\genfrac{[}{]}{0pt}{}{c}{b}")]
+    [InlineData(@"\genfrac[]{0pt}{}{a}{b}", "b", 21, "cd", @"\genfrac[]{0pt}{}{a}{cd}")]
+    [InlineData(@"\root 3\of x", "x", 11, "yz", @"\root 3\of {yz}")]
+    [InlineData(@"\root 3\of x", "x", 11, "y", @"\root 3\of y")]
+    [InlineData(@"\root 3\of x", "3", 6, "n+1", @"\root n+1\of x")]
+    [InlineData(@"\root3\of x", "3", 5, "n", @"\root n\of x")]
+    [InlineData(@"\root {3}\of x", "3", 7, "n+1", @"\root {n+1}\of x")]
+    [InlineData(@"\root 3\of x", @"\root 3\of x", 0)]
+    [InlineData(@"\genfrac{}{}{}1{a}{b}", "b", 19, "cd", @"\genfrac{}{}{}1{a}{cd}")]
+    [InlineData(@"\genfrac{}{}{}1{a}{b}", "a", 16)]
+    [InlineData(@"\frac{a}{b}", "b", 9, @"c\over d", @"\frac{a}{c\over d}")]
+    public void FractionAndRootStructure(string text, string find, int start, string? replacement = null, string? expected = null)
+    {
+        var options = Structure();
+        CheckMatches(text, find, options, start, find.Length);
+        if (replacement is null) return;
+        var result = LatexFind.ReplaceAll(text, find, replacement, options);
+        if (expected is null) Assert.Equal(text, Apply(text, result, 0, 1));
+        else Assert.Equal(expected, Apply(text, result, 1));
+    }
+
     [Theory] // Empty output A7
     [InlineData(@"\displaystyle", @"\displaystyle", 0, 13)]
     [InlineData("{}", "{}", 0, 2)]
