@@ -1,0 +1,514 @@
+Word 16.0.20729
+== W1
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="00912D9B" w:rsidRDefault="008D6011"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="0029179F"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="001E43DA" w:rsidRDefault="0082435E"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00B6046A"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+   -- undo
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="00B93272" w:rsidRDefault="00267F6C"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="006257FA"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after one undo:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+== W2
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="000900DE" w:rsidRDefault="00236323"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00B51540"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="003F6573" w:rsidRDefault="005074CA"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00BF77F3"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+== W3
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="00163F39" w:rsidRDefault="005D4839"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="001C3716"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="00871E8D" w:rsidRDefault="000D796D"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00EA4B9E"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+== W4
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ y here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="009207B7" w:rsidRDefault="00B86457"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00D00E8C"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> y here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 y here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ y here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="00AC5DAB" w:rsidRDefault="00E26299"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="000E06A5"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> y here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ y here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+== W5
+   -- accept
+   messages: (none)
+   text=[see y ??+1$x+1$ here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [12-17] '$x+1$'
+   body: <w:body><w:p w:rsidR="00A4283B" w:rsidRDefault="0036476C"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00773700"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see y ??+1 here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??+1$x+1$ here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [12-17] '$x+1$'
+   body: <w:body><w:p w:rsidR="00782A35" w:rsidRDefault="00192BB2"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="009350E7"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see y $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] 'y '
+   revisions=0 
+   original control present=1 restored=False
+== W6
+   -- accept
+   messages: (none)
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [12-17] '$x+1$'
+   body: <w:body><w:p w:rsidR="00621F5A" w:rsidRDefault="00874D94"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="001967B5"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see y ??+1 z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [12-17] '$x+1$'
+   body: <w:body><w:p w:rsidR="007C1295" w:rsidRDefault="0089184B"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="005F5F21"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] 'y '
+   revisions=0 
+   original control present=1 restored=False
+== W7
+   -- accept
+   messages: (none)
+   text=[see y ??+1$x+1$ here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [12-17] '$x+1$'
+   body: <w:body><w:p w:rsidR="003752B6" w:rsidRDefault="0071038A"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00AF7CDD"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after accept all:
+   text=[see y ??+1 here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??+1$x+1$ here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-11] 'y ??+1'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [12-17] '$x+1$'
+   body: <w:body><w:p w:rsidR="002C2A2F" w:rsidRDefault="004466CA"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00206D6F"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 11-11 parentCC=rich
+   after reject all:
+   text=[see y $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] 'y '
+   revisions=0 
+   original control present=1 restored=False
+== W8
+   -- accept
+   messages: (none)
+   text=[see ??x+1 here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=2 type=1 [5-7] '??' | type=2 [8-11] 'x+1'
+   body: <w:body><w:p w:rsidR="00E35F79" w:rsidRDefault="00246AE6"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00B27688"><w:delText>x+1</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after accept all:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??x+1 here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=2 type=1 [5-7] '??' | type=2 [8-11] 'x+1'
+   body: <w:body><w:p w:rsidR="00483BBE" w:rsidRDefault="005D7D53"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="008D1E34"><w:delText>x+1</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。x+1 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+== W9
+   -- accept
+   messages: (none)
+   text=[see y ??x+1 here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] 'y ??'
+   revisions=2 type=1 [7-9] '??' | type=2 [10-13] 'x+1'
+   body: <w:body><w:p w:rsidR="00F60A93" w:rsidRDefault="00820D0B"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="008C24A8"><w:delText>x+1</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see y ?? here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] 'y ??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y ??x+1 here¶] maths=1 [7-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] 'y ??'
+   revisions=2 type=1 [7-9] '??' | type=2 [10-13] 'x+1'
+   body: <w:body><w:p w:rsidR="0089610D" w:rsidRDefault="00E14CDD"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00466565"><w:delText>x+1</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see y x+1 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] 'y '
+   revisions=0 
+   original control present=1 restored=False
+== W10
+   -- accept
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=1 type=1 [5-7] '??'
+   body: <w:body><w:p w:rsidR="00B23926" w:rsidRDefault="00C84BD8"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after accept all:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=1 type=1 [5-7] '??'
+   body: <w:body><w:p w:rsidR="00F6553E" w:rsidRDefault="00FF525C"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。 here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=True
+== W11
+   -- accept
+   messages: result=True
+   text=[see ????+1 here¶] maths=2 [5-7 type=1 parentCC=rich] [8-12 type=1 parentCC=none] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=2 type=1 [5-7] '??' | type=2 [8-12] '??+1'
+   body: <w:body><w:p w:rsidR="00F977F6" w:rsidRDefault="00BD60E3"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><m:oMath><m:r><w:del w:id="1"><m:t>x+1</m:t></w:del></m:r></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after accept all:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: result=True
+   text=[see ????+1 here¶] maths=2 [5-7 type=1 parentCC=rich] [8-12 type=1 parentCC=none] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=2 type=1 [5-7] '??' | type=2 [8-12] '??+1'
+   body: <w:body><w:p w:rsidR="00D41C91" w:rsidRDefault="007A4EB1"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><m:oMath><m:r><w:del w:id="1"><m:t>x+1</m:t></w:del></m:r></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。??+1 here¶] maths=1 [35-39 type=1 parentCC=none] paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+== W12
+   -- accept
+   messages: (none)
+   text=[see ????+1 here¶] maths=2 [5-7 type=1 parentCC=rich] [8-12 type=1 parentCC=none] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=2 type=1 [5-7] '??' | type=2 [8-12] '??+1'
+   body: <w:body><w:p w:rsidR="00C80B81" w:rsidRDefault="00E5695D"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><m:oMath><m:r><w:del w:id="1"><m:t>x+1</m:t></w:del></m:r></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after accept all:
+   text=[see ?? here¶] maths=1 [5-7 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ????+1 here¶] maths=2 [5-7 type=1 parentCC=rich] [8-12 type=1 parentCC=none] paras=1
+   controls=1 rich lockC=False lockCC=False [5-7] '??'
+   revisions=2 type=1 [5-7] '??' | type=2 [8-12] '??+1'
+   body: <w:body><w:p w:rsidR="003F1464" w:rsidRDefault="00502A0B"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><m:oMath><m:r><w:del w:id="1"><m:t>x+1</m:t></w:del></m:r></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 7-7 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。??+1 here¶] maths=1 [35-39 type=1 parentCC=none] paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+== W13
+   -- accept
+   messages: CorrectEqn: Cannot paste inside an equation or a field.
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   body: <w:body><w:p w:rsidR="005E30F2" w:rsidRDefault="00651A0A"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 6-6 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=True
+   -- reject
+   messages: CorrectEqn: Cannot paste inside an equation or a field.
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   body: <w:body><w:p w:rsidR="007B7002" w:rsidRDefault="00993661"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 6-6 parentCC=rich
+   after reject all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=True
+== W14
+   -- accept
+   messages: (none)
+   text=[before¶??+1$$x+1$$¶¶] maths=1 [8-12 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-19] 'before¶??+1$$x+1$$'
+   revisions=3 type=1 [8-12] '??+1' | type=2 [12-19] '$$x+1$$' | type=1 [20-21] '¶'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="003E437D" w:rsidRDefault="003E437D" w:rsidP="003E437D"><w:r><w:t>before</w:t></w:r></w:p><w:p w:rsidR="003E437D" w:rsidRDefault="003E437D" w:rsidP="003E437D"><w:pPr></w:pPr><m:oMath><m:r><w:ins w:id="1"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="2"><w:r w:rsidDel="005D3607"><w:delText>$$x+1$$</w:delText></w:r></w:del></w:p></w:sdtContent></w:sdt><w:p w:rsidR="0045010F" w:rsidRDefault="0045010F" /></w:body>
+   caret 21-21 parentCC=none
+   after accept all:
+   text=[before¶??+1¶¶] maths=1 [8-12 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-12] 'before¶??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[before¶??+1$$x+1$$¶¶] maths=1 [8-12 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-19] 'before¶??+1$$x+1$$'
+   revisions=3 type=1 [8-12] '??+1' | type=2 [12-19] '$$x+1$$' | type=1 [20-21] '¶'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="008A7AAB" w:rsidRDefault="008A7AAB" w:rsidP="008A7AAB"><w:r><w:t>before</w:t></w:r></w:p><w:p w:rsidR="008A7AAB" w:rsidRDefault="008A7AAB" w:rsidP="008A7AAB"><w:pPr></w:pPr><m:oMath><m:r><w:ins w:id="1"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="2"><w:r w:rsidDel="00B91D10"><w:delText>$$x+1$$</w:delText></w:r></w:del></w:p></w:sdtContent></w:sdt><w:p w:rsidR="009B652C" w:rsidRDefault="009B652C" /></w:body>
+   caret 21-21 parentCC=none
+   after reject all:
+   text=[before¶$$x+1$$¶] maths=0  paras=2
+   controls=1 rich lockC=False lockCC=False [1-15] 'before¶$$x+1$$'
+   revisions=0 
+   original control present=1 restored=True
+== W15
+   -- accept
+   messages: (none)
+   text=[??+1¶$$x+1$$¶after¶] maths=1 [1-5 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-19] '??+1¶$$x+1$$¶after'
+   revisions=2 type=1 [1-6] '??+1¶' | type=2 [6-14] '$$x+1$$¶'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="006B79F5" w:rsidRDefault="006B79F5" w:rsidP="006B79F5"><w:pPr></w:pPr><m:oMath><m:r><w:ins w:id="1"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:p><w:p w:rsidR="006B79F5" w:rsidDel="00AD3A9F" w:rsidRDefault="006B79F5" w:rsidP="006B79F5"><w:pPr></w:pPr><w:del w:id="3"><w:r w:rsidDel="00AD3A9F"><w:delText>$$x+1$$</w:delText></w:r></w:del></w:p><w:p w:rsidR="00D6507C" w:rsidRDefault="006B79F5"><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 14-14 parentCC=rich
+   after accept all:
+   text=[??+1¶after¶] maths=1 [1-5 type=1 parentCC=rich] paras=2
+   controls=1 rich lockC=False lockCC=False [1-11] '??+1¶after'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[??+1¶$$x+1$$¶after¶] maths=1 [1-5 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-19] '??+1¶$$x+1$$¶after'
+   revisions=2 type=1 [1-6] '??+1¶' | type=2 [6-14] '$$x+1$$¶'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p w:rsidR="008C129C" w:rsidRDefault="008C129C" w:rsidP="008C129C"><w:pPr></w:pPr><m:oMath><m:r><w:ins w:id="1"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:p><w:p w:rsidR="008C129C" w:rsidDel="00592EC4" w:rsidRDefault="008C129C" w:rsidP="008C129C"><w:pPr></w:pPr><w:del w:id="3"><w:r w:rsidDel="00592EC4"><w:delText>$$x+1$$</w:delText></w:r></w:del></w:p><w:p w:rsidR="00CA6368" w:rsidRDefault="008C129C"><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 14-14 parentCC=rich
+   after reject all:
+   text=[$$x+1$$¶after¶] maths=0  paras=2
+   controls=1 rich lockC=False lockCC=False [1-14] '$$x+1$$¶after'
+   revisions=0 
+   original control present=1 restored=True
+== W16
+   -- accept
+   messages: (none)
+   text=[see ??1$x+1$ here¶] maths=1 [5-8 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] '??1'
+   revisions=2 type=1 [5-8] '??1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p w:rsidR="006C2B30" w:rsidRDefault="000B3787"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00820DE6"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 8-8 parentCC=rich
+   after accept all:
+   text=[see ??1 here¶] maths=1 [5-8 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] '??1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??1$x+1$ here¶] maths=1 [5-8 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] '??1'
+   revisions=2 type=1 [5-8] '??1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p w:rsidR="00002A3A" w:rsidRDefault="001C2B50"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00E2686D"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 8-8 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+== W17
+   -- accept
+   messages: (none)
+   text=[see TEX\TeX here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'TEX\TeX'
+   revisions=4 type=1 [5-8] 'TEX' | type=3 [5-6] 'T' | type=3 [6-7] 'E' | type=2 [8-12] '\TeX'
+   body: <w:body><w:p w:rsidR="00820ED8" w:rsidRDefault="00C36B66"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:ins w:id="0"><w:r w:rsidRPr="00DD05D5"><w:t>T</w:t></w:r><w:r w:rsidRPr="00DD05D5"><w:t>E</w:t></w:r><w:r><w:t>X</w:t></w:r></w:ins><w:del w:id="3"><w:r w:rsidDel="00DD05D5"><w:delText>\TeX</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 8-8 parentCC=rich
+   after accept all:
+   text=[see TEX here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'TEX'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see TEX\TeX here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'TEX\TeX'
+   revisions=4 type=1 [5-8] 'TEX' | type=3 [5-6] 'T' | type=3 [6-7] 'E' | type=2 [8-12] '\TeX'
+   body: <w:body><w:p w:rsidR="0049576C" w:rsidRDefault="00485C61"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:ins w:id="0"><w:r w:rsidRPr="00462AE4"><w:t>T</w:t></w:r><w:r w:rsidRPr="00462AE4"><w:t>E</w:t></w:r><w:r><w:t>X</w:t></w:r></w:ins><w:del w:id="3"><w:r w:rsidDel="00462AE4"><w:delText>\TeX</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 8-8 parentCC=rich
+   after reject all:
+   text=[see \TeX here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '\TeX'
+   revisions=0 
+   original control present=1 restored=True
+== W18
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here??¶?¶] maths=1 [5-9 type=1 parentCC=rich] paras=4
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto" /><w:tblLayout w:type="fixed" /><w:tblCellMar><w:left w:w="99" w:type="dxa" /><w:right w:w="99" w:type="dxa" /></w:tblCellMar><w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="0" /></w:tblPr><w:tblGrid><w:gridCol w:w="4252" /><w:gridCol w:w="4252" /></w:tblGrid><w:tr w:rsidR="00B37A6B" w:rsidTr="002F1153"><w:tblPrEx><w:tblCellMar><w:top w:w="0" w:type="dxa" /><w:bottom w:w="0" w:type="dxa" /></w:tblCellMar></w:tblPrEx><w:tc><w:tcPr><w:tcW w:w="4252" w:type="dxa" /></w:tcPr><w:p w:rsidR="00B37A6B" w:rsidRDefault="00B37A6B" w:rsidP="002F1153"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00196800"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w="4252" w:type="dxa" /></w:tcPr><w:p w:rsidR="00B37A6B" w:rsidRDefault="00B37A6B" w:rsidP="002F1153" /></w:tc></w:tr></w:tbl><w:p w:rsidR="005C5CF1" w:rsidRDefault="005C5CF1" /></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1 here??¶?¶] maths=1 [5-9 type=1 parentCC=rich] paras=4
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here??¶?¶] maths=1 [5-9 type=1 parentCC=rich] paras=4
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto" /><w:tblLayout w:type="fixed" /><w:tblCellMar><w:left w:w="99" w:type="dxa" /><w:right w:w="99" w:type="dxa" /></w:tblCellMar><w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="0" /></w:tblPr><w:tblGrid><w:gridCol w:w="4252" /><w:gridCol w:w="4252" /></w:tblGrid><w:tr w:rsidR="008B4F2E" w:rsidTr="004655D8"><w:tblPrEx><w:tblCellMar><w:top w:w="0" w:type="dxa" /><w:bottom w:w="0" w:type="dxa" /></w:tblCellMar></w:tblPrEx><w:tc><w:tcPr><w:tcW w:w="4252" w:type="dxa" /></w:tcPr><w:p w:rsidR="008B4F2E" w:rsidRDefault="008B4F2E" w:rsidP="004655D8"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00945E02"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w="4252" w:type="dxa" /></w:tcPr><w:p w:rsidR="008B4F2E" w:rsidRDefault="008B4F2E" w:rsidP="004655D8" /></w:tc></w:tr></w:tbl><w:p w:rsidR="002116EA" w:rsidRDefault="002116EA" /></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here??¶?¶] maths=0  paras=4
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+== W19
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="003C67F8" w:rsidRDefault="00570349"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="008A4245"><w:delText>$x+1$</w:delText></w:r></w:del></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after accept all:
+   text=[see ??+1¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [10-15] '$x+1$'
+   body: <w:body><w:p w:rsidR="00AD2460" w:rsidRDefault="00CB5ADB"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="009474A6"><w:delText>$x+1$</w:delText></w:r></w:del></w:p></w:body>
+   caret 9-9 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [5-34] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+== W20
+   -- accept
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 rich lockC=False lockCC=False [5-11] '??+1' | rich lockC=False lockCC=False [6-10] '??+1'
+   revisions=2 type=1 [6-10] '??+1' | type=2 [12-17] '$x+1$'
+   body: <w:body><w:p w:rsidR="00C16AF4" w:rsidRDefault="00484E93"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00E62A71"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 rich lockC=False lockCC=False [5-11] '??+1' | rich lockC=False lockCC=False [6-10] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see ??+1$x+1$ here¶] maths=1 [6-10 type=1 parentCC=rich] paras=1
+   controls=2 rich lockC=False lockCC=False [5-11] '??+1' | rich lockC=False lockCC=False [6-10] '??+1'
+   revisions=2 type=1 [6-10] '??+1' | type=2 [12-17] '$x+1$'
+   body: <w:body><w:p w:rsidR="00A87730" w:rsidRDefault="00E3444E"><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt></w:sdtContent></w:sdt><w:del w:id="1"><w:r w:rsidDel="00313791"><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after reject all:
+   text=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here¶] maths=0  paras=1
+   controls=2 rich lockC=False lockCC=False [5-36] 'ここをクリックまたはタップしてテキストを入力してください。' | rich lockC=False lockCC=False [6-35] 'ここをクリックまたはタップしてテキストを入力してください。'
+   revisions=1 type=1 [6-35] 'ここをクリックまたはタップしてテキストを入力してください。'
+   original control present=1 restored=False
+done

@@ -1,0 +1,11 @@
+﻿Word 16.0.20729
+== W23
+   -- accept
+   messages: 
+   footnote=[see ??+1$x+1$ here] maths=1 controls=[7-11] '??+1' revisions=2
+   after accept: footnote=[see ??+1 here] maths=1 controls=[7-11] '??+1' revisions=0
+   -- reject
+   messages: 
+   footnote=[see ??+1$x+1$ here] maths=1 controls=[7-11] '??+1' revisions=2
+   after reject: footnote=[see ここをクリックまたはタップしてテキストを入力してください。$x+1$ here] maths=0 controls=[7-36] 'ここをクリックまたはタップしてテキストを入力してください。' revisions=1
+done

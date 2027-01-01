@@ -1,0 +1,4 @@
+﻿# Windows PowerShell 5.1.26100.10248: GetTempPath after TMP and TEMP point at a missing folder (C68's premise)
+GetTempPath equals the missing folder: True
+CreateNew: System.IO.DirectoryNotFoundException
+missing folder exists afterwards: False

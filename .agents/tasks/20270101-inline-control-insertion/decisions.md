@@ -1,0 +1,5 @@
+- [Codex] Passed the scratch document as an optional private parameter to `InsertPackage` (keeps its lifetime local).
+- [Codex] Used a stream copy and recorded the template path immediately after successful creation (allows cleanup after partial writes).
+- [Codex] Separated scratch creation and cleanup into private helpers (preserves failure handling and cleanup order).
+- [Codex] Used ordered ZIP entries and independent expected XML in the template check (verifies reproducibility and exact contents).
+- [Codex] Shared Word assertion helpers across variants while retaining separate documents for each operation (reduces duplication).

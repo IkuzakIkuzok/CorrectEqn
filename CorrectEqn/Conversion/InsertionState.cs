@@ -6,6 +6,7 @@ using CorrectEqn.Numbering;
 using CorrectEqn.UI;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
@@ -78,10 +79,27 @@ internal sealed class InsertionState
         var paragraphEnd = lastParagraph.Range.End;
         var separateDisplay = display && split && (this.end == paragraphEnd
             || this.end == paragraphEnd - 1 && (needsTemporaryParagraph || paragraphEnd == this.storyLength));
-        application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
-        this.recordOpen = true;
-        this.insertionAttempted = true;
-        InsertPackage(range, package, paragraphEnd, needsTemporaryParagraph, display, split, separateDisplay);
+        Word.Document scratch = null;
+        string templatePath = null;
+        try
+        {
+            // InsertXML's extra paragraph mark ends a run-level control, stranding any
+            // following text or tracked deletion outside it. Copy only the equation instead.
+            if (!display && range.ParentContentControl?.Type == Word.WdContentControlType.wdContentControlRichText)
+            {
+                WriteScratchTemplate(out templatePath);
+                scratch = application.Documents.Add(Template: templatePath, Visible: false);
+                scratch.Range(0, 0).InsertXML(package);
+            }
+            application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
+            this.recordOpen = true;
+            this.insertionAttempted = true;
+            InsertPackage(range, package, paragraphEnd, needsTemporaryParagraph, display, split, separateDisplay, scratch);
+        }
+        finally
+        {
+            CloseScratch(scratch, templatePath);
+        }
         var retainedParagraph = needsTemporaryParagraph && display && !separateDisplay;
         if (needsTemporaryParagraph && display) this.hasNextParagraphInNote = true;
         // Read the story length afresh: a Range kept from before shrinks when its end is replaced.
@@ -91,8 +109,41 @@ internal sealed class InsertionState
         DebugLog.Write(() => $"Inserted: story length {StoryLength()}, paragraphs {ParagraphCount()}, range {this.inserted.Start}-{this.inserted.End}");
     }
 
+    private static void WriteScratchTemplate(out string templatePath)
+    {
+        const string resource = "CorrectEqn.Resources.ScratchTemplate.dotx";
+        using var template = typeof(InsertionState).Assembly.GetManifestResourceStream(resource)
+            ?? throw new InvalidOperationException($"Missing embedded resource {resource}.");
+        var path = Path.Combine(Path.GetTempPath(), "CorrectEqn-" + Guid.NewGuid().ToString("N") + ".dotx");
+        using var file = File.Open(path, FileMode.CreateNew, FileAccess.Write);
+        // Only delete a file we created, even if copying or closing the stream fails.
+        templatePath = path;
+        template.CopyTo(file);
+    }
+
+    private static void CloseScratch(Word.Document scratch, string templatePath)
+    {
+        try
+        {
+            scratch?.Close(Word.WdSaveOptions.wdDoNotSaveChanges);
+        }
+        catch (Exception exception)
+        {
+            DebugLog.Exception(exception);
+        }
+        if (templatePath is null) return;
+        try
+        {
+            File.Delete(templatePath);
+        }
+        catch (Exception exception)
+        {
+            DebugLog.Exception(exception);
+        }
+    }
+
     private void InsertPackage(Word.Range range, string package, int paragraphEnd, bool needsTemporaryParagraph,
-        bool display = false, bool split = false, bool separateDisplay = false)
+        bool display = false, bool split = false, bool separateDisplay = false, Word.Document scratch = null)
     {
         // A replacement can collapse the range too. Only an original caret qualifies.
         var trackedInlineCaret = !display && this.start == this.end && this.Document.TrackRevisions;
@@ -115,7 +166,9 @@ internal sealed class InsertionState
             range.SetRange(this.start, Math.Min(this.end, limit - 1));
         }
         PrepareReplacement(range, split);
-        if (trackedInlineCaret)
+        if (scratch is not null)
+            range.FormattedText = scratch.Range(0, scratch.Paragraphs[1].Range.End - 1).FormattedText;
+        else if (trackedInlineCaret)
             InsertTrackedInlinePackage(range, package);
         else
             range.InsertXML(package);

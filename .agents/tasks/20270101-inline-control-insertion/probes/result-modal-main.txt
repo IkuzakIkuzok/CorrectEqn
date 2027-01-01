@@ -1,0 +1,15 @@
+﻿Word 16.0.20729
+== tracked=False
+modal: result=True documents before=1 after=1 messages: 
+active is doc=True documents=1
+text=[see y ??z here¶] control [5-9] 'y ??' maths=1 revisions=0
+caret 9-9 in control=True
+typed w: text=[see y ??wz here¶] control 'y ??w'
+== tracked=True
+modal: result=True documents before=1 after=1 messages: 
+active is doc=True documents=1
+text=[see y ??z here¶] control [5-9] 'y ??' maths=1 revisions=1
+caret 9-9 in control=True
+typed w: text=[see y ??wz here¶] control 'y ??w'
+reject all: text=[see y z here¶] control 'y ' revisions=0
+done

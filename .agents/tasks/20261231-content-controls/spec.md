@@ -142,6 +142,8 @@ as when its contents are selected (R1 of `probes/result-prototype-2.txt`). `Lock
 the control is not removed, as when typing. A control that lies wholly
 inside a range with other text (B12) is not covered and is removed with the LaTeX, as now.
 
+**Later note (2027-01-01)**: In the paragraph starting "Both refusals are raised as `InsertionRefusedException`", the Reject All result of a tracked conversion of a control's whole contents (issue #86) was resolved in task 20270101-inline-control-insertion (issue #86): the deletion now stays in the control and Reject All restores it; `CoveredControlTracked` is unchanged.
+
 ### 3.3 Structure
 
 - Project / namespace: the add-in only (`CorrectEqn/`). Core is unchanged.
@@ -231,6 +233,8 @@ inside a range with other text (B12) is not covered and is removed with the LaTe
 **Later note (2026-12-31)**: In the item "Issue #86 (…), and issues #34, #44, #62, #64.", issue #44 was resolved and the inputs listed in issue #62 read back, in task 20261231-writer-roundtrip-gaps (issues #44 and #62); the inputs listed in its §5 Non-goals still do not.
 
 **Later note (2027-01-01)**: In the item "Issue #86 (…), and issues #34, #44, #62, #64.", issue #34 was resolved in task 20270101-amsmath-dots (issue #34).
+
+**Later note (2027-01-01)**: In the item "Issue #86 (…), and issues #34, #44, #62, #64.", issue #86 was resolved in task 20270101-inline-control-insertion (issue #86).
 
 ## 6. Implementation freedom
 
@@ -388,3 +392,5 @@ Absent`.
     control's contents first (`TrackedText.ExcludeOuterWhiteSpace` reads a mark as an empty outer position), so it is
     not covered (Q1, Q5 of `probes/result-prototype-4.txt`).
   The probes behind each are in `docs/WORD-BEHAVIOR.md` "Content controls".
+
+**Later note (2027-01-01)**: In the item "Q3 A: … the pre-existing Reject All result of a tracked conversion of a control's whole contents is issue #86.", issue #86 was resolved in task 20270101-inline-control-insertion (issue #86); the Q3 A refusal stays.

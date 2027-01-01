@@ -1,0 +1,138 @@
+﻿Word 16.0.20729
+== W33
+   -- accept
+   messages: (none)
+   text=[before¶see here??¶after¶] maths=1 [16-18 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-24] 'before¶see here??¶after'
+   revisions=1 type=1 [16-18] '??'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:r><w:t>see here</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 18-18 parentCC=rich
+   after accept all:
+   text=[before¶see here??¶after¶] maths=1 [16-18 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-24] 'before¶see here??¶after'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[before¶see here??¶after¶] maths=1 [16-18 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-24] 'before¶see here??¶after'
+   revisions=1 type=1 [16-18] '??'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:r><w:t>see here</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 18-18 parentCC=rich
+   after reject all:
+   text=[before¶see here¶after¶] maths=0  paras=3
+   controls=1 rich lockC=False lockCC=False [1-22] 'before¶see here¶after'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[before¶see here??¶after¶] maths=1 [16-18 type=1 parentCC=rich] paras=3
+   controls=1 rich lockC=False lockCC=False [1-24] 'before¶see here??¶after'
+   revisions=1 type=1 [16-18] '??'
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t>before</w:t></w:r></w:p><w:p><w:r><w:t>see here</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   caret 18-18 parentCC=rich
+   after one undo:
+   text=[before¶see here¶after¶] maths=0  paras=3
+   controls=1 rich lockC=False lockCC=False [1-22] 'before¶see here¶after'
+   revisions=0 
+   original control present=1 restored=True
+== W34
+   -- accept
+   messages: (none)
+   text=[see here??¶after¶] maths=1 [10-12 type=1 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=1 type=1 [10-12] '??'
+   body: <w:body><w:p><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>see here</w:t></w:r></w:sdtContent></w:sdt><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:body>
+   caret 12-12 parentCC=none
+   after accept all:
+   text=[see here??¶after¶] maths=1 [10-12 type=1 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see here??¶after¶] maths=1 [10-12 type=1 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=1 type=1 [10-12] '??'
+   body: <w:body><w:p><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>see here</w:t></w:r></w:sdtContent></w:sdt><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:body>
+   caret 12-12 parentCC=none
+   after reject all:
+   text=[see here¶after¶] maths=0  paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[see here??¶after¶] maths=1 [10-12 type=1 parentCC=none] paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=1 type=1 [10-12] '??'
+   body: <w:body><w:p><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>see here</w:t></w:r></w:sdtContent></w:sdt><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:body>
+   caret 12-12 parentCC=none
+   after one undo:
+   text=[see here¶after¶] maths=0  paras=2
+   controls=1 rich lockC=False lockCC=False [1-9] 'see here'
+   revisions=0 
+   original control present=1 restored=True
+== W36
+   -- accept
+   messages: (none)
+   text=[see here??¶after¶] maths=1 [8-10 type=1 parentCC=none] paras=2
+   controls=0 
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t>see here</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=none
+   after accept all:
+   text=[see here??¶after¶] maths=1 [8-10 type=1 parentCC=none] paras=2
+   controls=0 
+   revisions=0 
+   original control present=0 restored=False
+   -- reject
+   messages: (none)
+   text=[see here??¶after¶] maths=1 [8-10 type=1 parentCC=none] paras=2
+   controls=0 
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t>see here</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:p><w:p><w:r><w:t>after</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=none
+   after reject all:
+   text=[see here¶after¶] maths=0  paras=2
+   controls=0 
+   revisions=0 
+   original control present=0 restored=True
+== W37
+   -- accept
+   messages: (none)
+   text=[see y z?? here¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after accept all:
+   text=[see y z?? here¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: (none)
+   text=[see y z?? here¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after reject all:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: (none)
+   text=[see y z?? here¶] maths=1 [8-10 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] 'y z??'
+   revisions=1 type=1 [8-10] '??'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>y z</w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>y</m:t></w:ins></m:r></m:oMath></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 10-10 parentCC=rich
+   after one undo:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+done

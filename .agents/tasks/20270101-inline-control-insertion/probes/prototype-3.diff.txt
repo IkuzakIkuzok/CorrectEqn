@@ -1,0 +1,55 @@
+﻿diff --git a/CorrectEqn/Conversion/InsertionState.cs b/CorrectEqn/Conversion/InsertionState.cs
+index 4c4379d..3065ab5 100644
+--- a/CorrectEqn/Conversion/InsertionState.cs
++++ b/CorrectEqn/Conversion/InsertionState.cs
+@@ -26,6 +26,7 @@ internal sealed class InsertionState
+     private bool? hasNextParagraphInNote;
+     private bool recordOpen;
+     private bool insertionAttempted;
++    private Word.Range scratchContent;
+     // The inserted content. Word moves this range with edits before it, such as renumbered fields.
+     private Word.Range inserted;
+ 
+@@ -78,10 +79,27 @@ internal sealed class InsertionState
+         var paragraphEnd = lastParagraph.Range.End;
+         var separateDisplay = display && split && (this.end == paragraphEnd
+             || this.end == paragraphEnd - 1 && (needsTemporaryParagraph || paragraphEnd == this.storyLength));
+-        application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
+-        this.recordOpen = true;
+-        this.insertionAttempted = true;
+-        InsertPackage(range, package, paragraphEnd, needsTemporaryParagraph, display, split, separateDisplay);
++        // PROTOTYPE (#86): InsertXML adds a paragraph mark, which ends an inline content control and leaves the rest of
++        // its contents, and a tracked deletion, outside it. Build the content elsewhere and copy it in.
++        Word.Document scratch = null;
++        if (!display && range.ParentContentControl?.Type == Word.WdContentControlType.wdContentControlRichText)
++        {
++            scratch = application.Documents.Add(Visible: false);
++            scratch.Range(0, 0).InsertXML(package);
++        }
++        try
++        {
++            application.UndoRecord.StartCustomRecord(UiStrings.Current.UndoEntry);
++            this.recordOpen = true;
++            this.insertionAttempted = true;
++            this.scratchContent = scratch is null ? null : scratch.Range(0, scratch.Paragraphs[1].Range.End - 1);
++            InsertPackage(range, package, paragraphEnd, needsTemporaryParagraph, display, split, separateDisplay);
++        }
++        finally
++        {
++            this.scratchContent = null;
++            scratch?.Close(Word.WdSaveOptions.wdDoNotSaveChanges);
++        }
+         var retainedParagraph = needsTemporaryParagraph && display && !separateDisplay;
+         if (needsTemporaryParagraph && display) this.hasNextParagraphInNote = true;
+         // Read the story length afresh: a Range kept from before shrinks when its end is replaced.
+@@ -115,7 +133,9 @@ internal sealed class InsertionState
+             range.SetRange(this.start, Math.Min(this.end, limit - 1));
+         }
+         PrepareReplacement(range, split);
+-        if (trackedInlineCaret)
++        if (this.scratchContent is not null)
++            range.FormattedText = this.scratchContent.FormattedText;
++        else if (trackedInlineCaret)
+             InsertTrackedInlinePackage(range, package);
+         else
+             range.InsertXML(package);

@@ -1,0 +1,23 @@
+﻿Word 16.0.20729
+== N30
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control that does not accept it, or editing of the document is restricted.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=2 group lockC=True lockCC=False [1-17] 'see $x+1$ here' | rich lockC=False lockCC=False [6-11] '$x+1$'
+   revisions=0 
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>$x+1$</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   changed=False
+== N31
+   messages: CorrectEqn: Word does not allow inserting here: the place is in a content control that does not accept it, or editing of the document is restricted.
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=2 group lockC=True lockCC=False [1-17] 'see $x+1$ here' | rich lockC=False lockCC=False [6-11] '$x+1$'
+   revisions=0 
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>$x+1$</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   changed=False
+== N32
+   messages: typed Z over the inner contents
+   text=[see Z here¶] maths=0  paras=1
+   controls=2 group lockC=True lockCC=False [1-13] 'see Z here' | rich lockC=False lockCC=False [6-7] 'Z'
+   revisions=0 
+   body: <w:body><w:sdt><w:sdtPr/><w:sdtContent><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>Z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:sdtContent></w:sdt></w:body>
+   changed=True
+done

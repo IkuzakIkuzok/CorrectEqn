@@ -1,0 +1,233 @@
+﻿Word 16.0.20729
+== S1
+   -- accept
+   messages: active is doc=True documents=1
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: active is doc=True documents=1
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: active is doc=True documents=1
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after one undo:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+== S2
+   -- accept
+   messages: active is doc=True documents=1
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after accept all:
+   text=[see y ??+1 z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: active is doc=True documents=1
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after reject all:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: active is doc=True documents=1
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after one undo:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=0 
+   original control present=1 restored=True
+== S3
+   messages: active is doc=True documents=1 || math xml: <m:oMath><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x+1</m:t></m:r></m:oMath>
+   text=[see y ??+1 z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+== S4
+   -- accept
+   messages: active is doc=True documents=1
+   text=[see y ??+1z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'y ??+1z'
+   revisions=1 type=1 [7-11] '??+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after accept all:
+   text=[see y ??+1z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'y ??+1z'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: active is doc=True documents=1
+   text=[see y ??+1z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-12] 'y ??+1z'
+   revisions=1 type=1 [7-11] '??+1'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:r><w:t>z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after reject all:
+   text=[see y z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-8] 'y z'
+   revisions=0 
+   original control present=1 restored=True
+== S5
+   messages: math xml: <m:oMath><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x+1</m:t></m:r></m:oMath>
+   text=[see ??+1 here¶] maths=1 [6-10 type=1 parentCC=none] paras=1
+   controls=1 rich lockC=False lockCC=False [1-4] 'see'
+   revisions=0 
+   body: <w:body><w:p><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t>see</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> </w:t></w:r><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+== S6
+   -- accept
+   messages: staged: text=[see $x+1$ here??+1¶¶] maths=1 [16-20 type=1 parentCC=none] paras=2 revisions=1 type=1 [16-21] '??+1¶' || staged range text=[??+1¶] paras=2 (was 1)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after accept all:
+   text=[see ??+1 here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: staged: text=[see $x+1$ here??+1¶¶] maths=1 [16-20 type=1 parentCC=none] paras=2 revisions=1 type=1 [16-21] '??+1¶' || staged range text=[??+1¶] paras=2 (was 1)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after reject all:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: staged: text=[see $x+1$ here??+1¶¶] maths=1 [16-20 type=1 parentCC=none] paras=2 revisions=1 type=1 [16-21] '??+1¶' || staged range text=[??+1¶] paras=2 (was 1)
+   text=[see ??+1$x+1$ here¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after one undo:
+   text=[see $x+1$ here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+== S7
+   -- accept
+   messages: staged: text=[see y $x+1$ z here??+1¶¶] maths=1 [20-24 type=1 parentCC=none] paras=2 revisions=1 type=1 [20-25] '??+1¶' || staged range text=[??+1¶] paras=2 (was 1)
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after accept all:
+   text=[see y ??+1 z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: staged: text=[see y $x+1$ z here??+1¶¶] maths=1 [20-24 type=1 parentCC=none] paras=2 revisions=1 type=1 [20-25] '??+1¶' || staged range text=[??+1¶] paras=2 (was 1)
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after reject all:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: staged: text=[see y $x+1$ z here??+1¶¶] maths=1 [20-24 type=1 parentCC=none] paras=2 revisions=1 type=1 [20-25] '??+1¶' || staged range text=[??+1¶] paras=2 (was 1)
+   text=[see y ??+1$x+1$ z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-18] 'y ??+1$x+1$ z'
+   revisions=2 type=1 [7-11] '??+1' | type=2 [11-16] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   caret 0-0 parentCC=none
+   after one undo:
+   text=[see y $x+1$ z here¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] 'y $x+1$ z'
+   revisions=0 
+   original control present=1 restored=True
+== S8
+   messages: staged: text=[see y $x+1$ z here??+1¶] maths=1 [20-24 type=1 parentCC=none] paras=1 revisions=0  || staged range text=[??+1] paras=1 (was 1) || math xml: <m:oMath><m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" /></w:rPr><m:t>x+1</m:t></m:r></m:oMath>
+   text=[see y ??+1 z here¶] maths=1 [7-11 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-13] 'y ??+1 z'
+   revisions=0 
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><w:r><w:t xml:space="preserve">y </w:t></w:r><m:oMath><m:r><m:t>x+1</m:t></m:r></m:oMath><w:r><w:t xml:space="preserve"> z</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> here</w:t></w:r></w:p></w:body>
+   changed=True
+== S9
+   -- accept
+   messages: staged: text=[see $x+1$??+1¶¶] maths=1 [11-15 type=1 parentCC=none] paras=2 revisions=1 type=1 [11-16] '??+1¶' || staged range text=[??+1¶] paras=2 (was 1)
+   text=[see ??+1$x+1$¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt></w:p></w:body>
+   caret 0-0 parentCC=none
+   after accept all:
+   text=[see ??+1¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-9] '??+1'
+   revisions=0 
+   original control present=1 restored=False
+   -- reject
+   messages: staged: text=[see $x+1$??+1¶¶] maths=1 [11-15 type=1 parentCC=none] paras=2 revisions=1 type=1 [11-16] '??+1¶' || staged range text=[??+1¶] paras=2 (was 1)
+   text=[see ??+1$x+1$¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt></w:p></w:body>
+   caret 0-0 parentCC=none
+   after reject all:
+   text=[see $x+1$¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+   -- undo
+   messages: staged: text=[see $x+1$??+1¶¶] maths=1 [11-15 type=1 parentCC=none] paras=2 revisions=1 type=1 [11-16] '??+1¶' || staged range text=[??+1¶] paras=2 (was 1)
+   text=[see ??+1$x+1$¶] maths=1 [5-9 type=1 parentCC=rich] paras=1
+   controls=1 rich lockC=False lockCC=False [5-14] '??+1$x+1$'
+   revisions=2 type=1 [5-9] '??+1' | type=2 [9-14] '$x+1$'
+   body: <w:body><w:p><w:r><w:t xml:space="preserve">see </w:t></w:r><w:sdt><w:sdtPr/><w:sdtContent><m:oMath><m:r><w:ins w:id="0"><m:t>x+1</m:t></w:ins></m:r></m:oMath><w:del w:id="1"><w:r><w:delText>$x+1$</w:delText></w:r></w:del></w:sdtContent></w:sdt></w:p></w:body>
+   caret 0-0 parentCC=none
+   after one undo:
+   text=[see $x+1$¶] maths=0  paras=1
+   controls=1 rich lockC=False lockCC=False [5-10] '$x+1$'
+   revisions=0 
+   original control present=1 restored=True
+done
