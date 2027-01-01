@@ -217,7 +217,7 @@ $cases = [ordered]@{
     R99 = { Test-ReadBack $doc 'x^{a\And b}' }
     R100 = { Test-ReadBack $doc '\begin{aligned}a\And b&=c\\d&=e\end{aligned}' "\begin{align*}`n  a\And b &= c\\`n  d &= e`n\end{align*}" -Display }
     R101 = { Test-ReadBack $doc 'a\And b\tag{1}' -Display }
-    R102 = { Test-ReadBack $doc '\textcolor{red}{a\And b}' '\color[HTML]{FF0000}a\color[HTML]{FF0000}\And\color[HTML]{FF0000}b' }
+    R102 = { Test-ReadBack $doc '\color{red}a\And b' '\color[HTML]{FF0000}a\color[HTML]{FF0000}\And\color[HTML]{FF0000}b' }
     R103 = { Test-ReadBack $doc 'a\ldots\And b' }
     R104 = { Test-ReadBack $doc 'a\dots\DOTSB b' 'a\cdots b' }
 }
