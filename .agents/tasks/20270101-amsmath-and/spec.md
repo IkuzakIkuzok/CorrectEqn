@@ -1,6 +1,6 @@
 # amsmath `\And` and the dots hints `\DOTSB`, `\DOTSI`, `\DOTSX`
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20270101-amsmath-and
 - Branch: agents/amsmath-and
 
