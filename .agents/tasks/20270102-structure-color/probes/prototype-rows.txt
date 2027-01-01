@@ -10,6 +10,7 @@
     R119 = { Test-ReadBack $doc '\textcolor{red}{\overline{x}}' '\color[HTML]{FF0000}\overline{\color[HTML]{FF0000}x}' }
     R120 = { Test-ReadBack $doc '\textcolor{red}{\overbrace{x}}' '\color[HTML]{FF0000}\overbrace{\color[HTML]{FF0000}x}' }
     R121 = { Test-ReadBack $doc '\textcolor{red}{\boxed{x}}' '\color[HTML]{FF0000}\boxed{\color[HTML]{FF0000}x}' }
-    R122 = { Test-ReadBack $doc '\textcolor{red}{\begin{pmatrix}a&b\end{pmatrix}}' '\color[HTML]{FF0000}\left(\color[HTML]{FF0000}\begin{matrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{matrix}\right)' }
+    R122 = { Test-ReadBack $doc '\textcolor{red}{\begin{pmatrix}a&b\end{pmatrix}}' '\color[HTML]{FF0000}\begin{pmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{pmatrix}' }
     R123 = { Test-ReadBack $doc '\textcolor{red}{\frac{\sqrt{a}}{b}}' '\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}\sqrt{\color[HTML]{FF0000}a}}{\color[HTML]{FF0000}b}' }
     R124 = { Test-ReadBack $doc '\color{red}\frac{a}{b}' '\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}' }
+    R125 = { Test-ReadBack $doc '\textcolor{red}{\begin{smallmatrix}a&b\end{smallmatrix}}' '\color[HTML]{FF0000}\begin{smallmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{smallmatrix}' }

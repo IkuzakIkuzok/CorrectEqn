@@ -38,8 +38,35 @@ index 9a6c063..5010a8c 100644
      private static void SetRunColor(XElement element, string color)
      {
          var properties = element.Element(W + "rPr");
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+index b5a715e..a5724ce 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+@@ -228,9 +228,11 @@ public static partial class OmmlLatexWriter
+             return Fraction(fraction, style);
+         var left = Property(node, "begChr") ?? "(";
+         var right = Property(node, "endChr") ?? ")";
+-        if (entries.Length == 1 && entries[0].Elements().Count() == 1 && entries[0].Element(M + "m") is { } matrix)
++        // A bracketed matrix environment colors the brackets and the matrix alike.
++        if (entries.Length == 1 && entries[0].Elements().Count() == 1 && entries[0].Element(M + "m") is { } matrix
++            && ControlColor(matrix) == ControlColor(node))
+         {
+-            if (matrix.Element(M + "mPr") is null)
++            if (WithoutControl(matrix.Element(M + "mPr")) is null)
+             {
+                 var name = (left, right) switch
+                 {
+@@ -248,7 +250,7 @@ public static partial class OmmlLatexWriter
+                 var width = Child(matrix, "mr").Elements(M + "e").Count();
+                 var properties = E("mPr", E("mcs", E("mc", E("mcPr",
+                     Val("count", width.ToString(System.Globalization.CultureInfo.InvariantCulture)), Val("mcJc", "left")))));
+-                if (XNode.DeepEquals(matrix.Element(M + "mPr"), properties)) return Matrix(matrix, style, "cases");
++                if (XNode.DeepEquals(WithoutControl(matrix.Element(M + "mPr")), properties)) return Matrix(matrix, style, "cases");
+             }
+         }
+         var begin = DelimiterToken(left);
 diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
-index 67fdf25..5a9777f 100644
+index 67fdf25..30f67d2 100644
 --- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
 +++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
 @@ -77,6 +77,9 @@ public static partial class OmmlLatexWriter
@@ -52,7 +79,7 @@ index 67fdf25..5a9777f 100644
                  // Functions and large operators consume following items. End their scope explicitly.
                  if (i + 1 < nodes.Length && node.Name.LocalName is "func" or "nary") text = style.Groups.Group(text);
                  Append(result, text);
-@@ -85,10 +88,27 @@ public static partial class OmmlLatexWriter
+@@ -85,10 +88,36 @@ public static partial class OmmlLatexWriter
          return result.ToString();
      }
  
@@ -64,6 +91,15 @@ index 67fdf25..5a9777f 100644
 +            is { } marker ? Color(marker) : null,
 +        _ => null,
 +    };
++
++    // Properties without the control properties, which the color switch before a structure spells; null when empty.
++    private static XElement? WithoutControl(XElement? properties)
++    {
++        if (properties is null) return null;
++        var copy = new XElement(properties);
++        copy.Elements(M + "ctrlPr").Remove();
++        return copy.HasElements ? copy : null;
++    }
 +
      private static string Colored(string text, string? color, Style style) =>
          color is null ? text : style.Groups.Group(@"\color[HTML]" + Braces(color) + text);
@@ -80,6 +116,24 @@ index 67fdf25..5a9777f 100644
 +    }
  
      private static string Argument(XElement node, Style style, string name = "e") => Braces(Sequence(Child(node, name), style));
+ 
+@@ -150,7 +179,7 @@ public static partial class OmmlLatexWriter
+                 var lower = node.Name == M + "limLow";
+                 var basisNodes = Child(node, "e").Elements().Where(e => !IsBreaker(e)).ToArray();
+                 if (basisNodes.Length == 1 && basisNodes[0].Name == M + "groupChr"
+-                    && Property(basisNodes[0], "chr") == (lower ? "⏟" : "⏞"))
++                    && Property(basisNodes[0], "chr") == (lower ? "⏟" : "⏞") && ControlColor(basisNodes[0]) == ControlColor(node))
+                     return GroupCharacter(basisNodes[0], style) + (lower ? "_" : "^") + Argument(node, style.Script, "lim");
+                 return (lower ? @"\underset" : @"\overset") + Argument(node, style.Script, "lim") + Argument(node, style);
+             case "func":
+@@ -213,7 +242,7 @@ public static partial class OmmlLatexWriter
+         var content = Child(node, "e");
+         var (command, target) = SizeSwitch(node, style);
+         if (target.Level == 1 && content.Element(M + "m") is { } matrix && content.Elements().Count() == 2)
+-            return Matrix(matrix, style, "smallmatrix");
++            return Colored(Matrix(matrix, style, "smallmatrix"), ControlColor(matrix), style);
+         return style.Groups.Group(Join(command, Sequence(content, target)));
+     }
  
 diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
 index 0d6b84d..54a000a 100644

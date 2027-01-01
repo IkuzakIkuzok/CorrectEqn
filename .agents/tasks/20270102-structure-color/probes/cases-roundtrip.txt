@@ -37,3 +37,15 @@ a\textcolor{red}{\frac{a}{b}}c
 \textcolor{red}{\mathbf{\frac{a}{b}}}
 \mathbf{\textcolor{red}{\frac{a}{b}}}
 \textcolor{red}{\frac{a}{b}}^{2}
+\textcolor{red}{\begin{smallmatrix}a&b\end{smallmatrix}}
+\color{red}\begin{smallmatrix}a&b\end{smallmatrix}
+a\textcolor{red}{\begin{smallmatrix}a\end{smallmatrix}}b
+\textcolor{red}{\begin{bmatrix}a&b\end{bmatrix}}
+\textcolor{red}{\begin{Bmatrix}a&b\end{Bmatrix}}
+\textcolor{red}{\begin{vmatrix}a&b\end{vmatrix}}
+\textcolor{red}{\begin{Vmatrix}a&b\end{Vmatrix}}
+\textcolor{red}{\begin{cases}a&b\\c&d\end{cases}}
+\left(\color{red}\begin{matrix}a\end{matrix}\right)
+\underbrace{\color{red}x}_{n}
+\textcolor{red}{\underbrace{x}}_{n}
+\begin{pmatrix}\textcolor{red}{a}&b\end{pmatrix}

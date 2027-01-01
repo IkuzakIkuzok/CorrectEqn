@@ -89,7 +89,16 @@ Writing:
    has colour C (the writer colours the function from its name), and an equation array whose alignment markers have
    colour C (the writer puts the switch before the environment).
 6. A zero-size phantom the converter inserts as a breaker (in `\sideset`, `LatexParser.Scripts.cs`, and in long
-   nesting chains, `OmmlNesting.cs`) is still recognized as one when it has a colour.
+   nesting chains, `OmmlNesting.cs`) is still recognized as one when it has a colour. The `\sideset` breaker gets the
+   colour from the converter; a nesting-chain breaker is inserted after colouring (`OmmlConverter.cs`) and gets one
+   only from Word (colouring a whole equation colours every structure, WORD-BEHAVIOR.md).
+7. A spelling that writes two nested structures as one construct is used only when both have the same colour, and the
+   switch before it then colours both: a bracketed matrix environment (`pmatrix`, `bmatrix`, `Bmatrix`, `vmatrix`,
+   `Vmatrix`, `cases`: an `m:d` holding only an `m:m`; the matrix properties are compared without the `m:ctrlPr`),
+   and `\underbrace` / `\overbrace` with a limit (an `m:limLow` / `m:limUpp` around an `m:groupChr`). Otherwise the
+   two are written as the separate structures main writes for them (`\left(…\begin{matrix}…\end{matrix}\right)`,
+   a group character in a group with a script). `smallmatrix`, whose matrix sits in a script-size group, takes the
+   switch of its matrix before `\begin{smallmatrix}`.
 
 The reconversion check then requires the structure colours to match, as it requires every other part to match.
 
@@ -102,6 +111,8 @@ Examples (from `probes/`; the table of section 7 has the rest):
 | A fraction whose bar alone is red (Word: colour applied at the fraction's own character) | `\frac{ab}{c}` (bar black) | refused (`m:ctrlPr`) |
 | `\textcolor{red}{\frac{ab}{c}}` after Word set the fraction's own character to Automatic | `\frac{\color[HTML]{FF0000}ab}{\color[HTML]{FF0000}c}` | the same (the fraction has no colour) |
 | A red `x^{2}` whose base Word set to Automatic | `x^{\color[HTML]{FF0000}2}` | the same (`sSup` draws nothing; its colour is dropped) |
+| `\textcolor{red}{\begin{pmatrix}a&b\end{pmatrix}}` | `\begin{pmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{pmatrix}` (brackets black) | `\color[HTML]{FF0000}\begin{pmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{pmatrix}` |
+| `\left(\color{red}\begin{matrix}a\end{matrix}\right)` | `\left(\color[HTML]{FF0000}\begin{matrix}\color[HTML]{FF0000}a\end{matrix}\right)` | the same (brackets and matrix differ in colour) |
 | `ab:c` coloured red as a whole in Word (the box gets a colour too) | `\color[HTML]{FF0000}ab\color[HTML]{FF0000}:\color[HTML]{FF0000}c` | the same |
 
 Thread safety, ownership: unchanged (static, no state).
@@ -111,10 +122,11 @@ Thread safety, ownership: unchanged (static, no state).
 - `CorrectEqn.Core/Parsing/LatexParser.Color.cs`: the list of coloured structures as one internal member used by
   `ApplyColor` and the writer.
 - `CorrectEqn.Core/Writing/OmmlLatexWriter.cs` (normalization, steps 1–3) and `OmmlLatexWriter.Structures.cs`
-  (steps 4–6). The prototype is `probes/prototype.diff.txt`; it shows one way, not the required code.
+  (steps 4–7). The prototype is `probes/prototype.diff.txt`; it shows one way, not the required code.
 - Tests: a new class `CorrectEqn.Core.Tests/Writing/StructureColorWriterTests.cs` (C1–C3, C5), and the changes of
-  section 4 in `OmmlLatexWriterTests.cs`.
-- Word check: `tools/word-checks/Test-EditorReadBack.ps1`, rows R110–R124 (W1); the synopsis says R1-R124.
+  section 4 in `OmmlLatexWriterTests.cs`. The matrix and group-character spellings of step 7 are in
+  `OmmlLatexWriter.Layout.cs` and `OmmlLatexWriter.Structures.cs`.
+- Word check: `tools/word-checks/Test-EditorReadBack.ps1`, rows R110–R125 (W1); the synopsis says R1-R125.
 - `docs/WORD-BEHAVIOR.md` (Claude): the section "Control colours of structures read back" (added with this spec), and
   in the row "`\textcolor{…}{…}` around a structure or a boxed sign", that structures keep their colour since this task.
 - No user documentation changes: USAGE.md ("Editing an existing equation") already says that equations with parts that
@@ -123,16 +135,18 @@ Thread safety, ownership: unchanged (static, no state).
 Sources (under `probes/`):
 
 - `roundtrip.ps1` with `cases-roundtrip.txt`: convert, write, convert the written text, compare the two `m:oMath`
-  exactly (`result-roundtrip-main.txt`: 30 of 39 change on main; `result-roundtrip-proto.txt`: 38 unchanged, one input
-  does not convert inline in either build).
+  exactly (`result-roundtrip-main.txt`: 40 of 51 change on main; `result-roundtrip-proto.txt`: 50 unchanged, one input
+  does not convert inline in either build; multi-line written texts are on one line with `\n`).
 - `write-all.ps1` writes back every input of `Compare-ConversionOutputs.ps1` (its `inputs.json`) in both modes;
   `write-compare.py` compares two runs (`result-write-compare-prototype.txt`: 8147 cases, 29 differ, 0 newly refused,
   0 newly written; each difference adds a structure's colour switch).
 - `unwritable.ps1`: OMML built from the converter's output with edits that imitate Word (U1–U6;
   `result-unwritable-main.txt`, `result-unwritable-proto.txt`).
 - `word-color.ps1` with `word-cases.txt` (hidden Word, saved and reopened; each `m:oMath` in `word/`) and
-  `word-writeback.ps1`; results in `result-word-prototype.txt`, with the W1 rows run on the prototype
-  (`prototype-rows.txt`, 15 cases, 0 failed).
+  `word-writeback.ps1`; results in `result-word-prototype.txt`, with the W1 rows run on an earlier state of the
+  prototype, before it ignored an argument's `m:ctrlPr` and before step 7 (15 cases, 0 failed; none of these
+  equations has an argument `m:ctrlPr`). `prototype-rows.txt` holds the rows as the final prototype writes them: R122
+  now expects `\begin{pmatrix}`, and R125 (`smallmatrix`) is new; both are to be confirmed by W1.
 
 ## 4. Constraints
 
@@ -158,9 +172,11 @@ Sources (under `probes/`):
   - `OmmlLatexWriterTests.WholeEquationTags(source: "\color{red}{\begin{gathered}a\\b\tag*{A}\end{gathered}}")`:
     expected `\color[HTML]{FF0000}\begin{gather*}` + LF + `  \color[HTML]{FF0000}a\\` + LF +
     `  \color[HTML]{FF0000}b\tag*{A}` + LF + `\end{gather*}`.
-  - The test helper `OmmlLatexWriterTests.Normalize(…, asWord: true)`, which models the form Word stores, keeps an
-    `m:ctrlPr` that has a `w:color` (Word keeps it, WORD-BEHAVIOR.md) and removes the others, instead of removing every
-    `m:ctrlPr`. With this change and main's writer, 3 writer tests fail (`SupportedAndNested(source:
+  - The test helper `OmmlLatexWriterTests.Normalize`, with `asWord` true and false alike (the line
+    `math.Descendants(M + "ctrlPr").Remove();` that both share), keeps an `m:ctrlPr` that has a `w:color` (Word keeps
+    it, WORD-BEHAVIOR.md) and removes the others, instead of removing every `m:ctrlPr`. (`RoundTrip` also writes the
+    `asWord: false` form; keeping the colour only for `asWord: true` fails 21 writer tests against the prototype.)
+    With this change and main's writer, 3 writer tests fail (`SupportedAndNested(source:
     "\textcolor{blue}{\frac{\mathbf{A}}{\hat{x}}}")` and the two rows above), which shows the helper now checks the
     colour.
   - All other tests pass unchanged.
@@ -187,8 +203,9 @@ normalization.
 
 **C1 — round trip of the converter's output (theory, `StructureColorWriterTests`, inline, strict):** each source is
 converted, written with `OmmlLatexWriter.Write`, and the written text converted again; the written text is the second
-column and the two `m:oMath` elements are exactly equal. On main 30 of these rows change on the second conversion
-(`result-roundtrip-main.txt`), so they fail before the change; the other 8 guard cases that already hold.
+column (`\n` stands for a line feed) and the two `m:oMath` elements are exactly equal. On main 40 of these rows change on the
+second conversion (`result-roundtrip-main.txt`), and 3 more are written differently (`\color{red}a\frac{b}{c}d`, `\textcolor{red}{x^{2}}`, `\textcolor{red}{1:\frac{b}{c}}`: main writes no switch before the structure), so 43 rows fail before the change; the other 7 are guard cases that
+already hold.
 
 | Source | Written |
 |---|---|
@@ -203,7 +220,6 @@ column and the two `m:oMath` elements are exactly equal. On main 30 of these row
 | `\textcolor{red}{\left(x\right)}` | `\color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)` |
 | `\textcolor{red}{\left(\textcolor{blue}{x}\right)}` | `\color[HTML]{FF0000}\left(\color[HTML]{0000FF}x\right)` |
 | `\left(\textcolor{red}{x}\right)` | `\left(\color[HTML]{FF0000}x\right)` |
-| `\textcolor{red}{\left(x\middle|y\right)}` | `\color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\middle|\color[HTML]{FF0000}y\right)` |
 | `\textcolor{red}{\sum_{i}x_i}` | `\color[HTML]{FF0000}\sum_{\color[HTML]{FF0000}i}\color[HTML]{FF0000}\color[HTML]{FF0000}x_{\color[HTML]{FF0000}i}` |
 | `\textcolor{red}{\sum_{i}}x_i` | `{\color[HTML]{FF0000}\sum_{\color[HTML]{FF0000}i}}x_{i}` |
 | `\textcolor{red}{\int_0^1 f}` | `\color[HTML]{FF0000}\int_{\color[HTML]{FF0000}0}^{\color[HTML]{FF0000}1}\color[HTML]{FF0000}f` |
@@ -217,7 +233,7 @@ column and the two `m:oMath` elements are exactly equal. On main 30 of these row
 | `\textcolor{red}{\sin x}` | `\color[HTML]{FF0000}\sin\color[HTML]{FF0000}x` |
 | `\textcolor{red}{\lim_{n} a}` | `\color[HTML]{FF0000}\lim_{\color[HTML]{FF0000}n}\color[HTML]{FF0000}a` |
 | `\textcolor{red}{x^{2}}` | `\color[HTML]{FF0000}\color[HTML]{FF0000}x^{\color[HTML]{FF0000}2}` |
-| `\textcolor{red}{\begin{pmatrix}a&b\end{pmatrix}}` | `\color[HTML]{FF0000}\left(\color[HTML]{FF0000}\begin{matrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{matrix}\right)` |
+| `\textcolor{red}{\begin{pmatrix}a&b\end{pmatrix}}` | `\color[HTML]{FF0000}\begin{pmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{pmatrix}` |
 | `\textcolor{red}{\phantom{x}}` | `\color[HTML]{FF0000}\phantom{\color[HTML]{FF0000}x}` |
 | `\textcolor{red}{\underset{a}{b}}` | `\color[HTML]{FF0000}\underset{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}` |
 | `\textcolor{red}{\xrightarrow{f}}` | `\color[HTML]{FF0000}\xrightarrow{\color[HTML]{FF0000}f}` |
@@ -230,6 +246,22 @@ column and the two `m:oMath` elements are exactly equal. On main 30 of these row
 | `\textcolor{red}{\mathbf{\frac{a}{b}}}` | `\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}\mathbf{a}}{\color[HTML]{FF0000}\mathbf{b}}` |
 | `\mathbf{\textcolor{red}{\frac{a}{b}}}` | `\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}\mathbf{a}}{\color[HTML]{FF0000}\mathbf{b}}` |
 | `\textcolor{red}{\frac{a}{b}}^{2}` | `{\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}a}{\color[HTML]{FF0000}b}}^{2}` |
+| `\textcolor{red}{\begin{smallmatrix}a&b\end{smallmatrix}}` | `\color[HTML]{FF0000}\begin{smallmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{smallmatrix}` |
+| `\color{red}\begin{smallmatrix}a&b\end{smallmatrix}` | `\color[HTML]{FF0000}\begin{smallmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{smallmatrix}` |
+| `a\textcolor{red}{\begin{smallmatrix}a\end{smallmatrix}}b` | `a{\color[HTML]{FF0000}\begin{smallmatrix}\color[HTML]{FF0000}a\end{smallmatrix}}b` |
+| `\textcolor{red}{\begin{bmatrix}a&b\end{bmatrix}}` | `\color[HTML]{FF0000}\begin{bmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{bmatrix}` |
+| `\textcolor{red}{\begin{Bmatrix}a&b\end{Bmatrix}}` | `\color[HTML]{FF0000}\begin{Bmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{Bmatrix}` |
+| `\textcolor{red}{\begin{vmatrix}a&b\end{vmatrix}}` | `\color[HTML]{FF0000}\begin{vmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{vmatrix}` |
+| `\textcolor{red}{\begin{Vmatrix}a&b\end{Vmatrix}}` | `\color[HTML]{FF0000}\begin{Vmatrix}\color[HTML]{FF0000}a & \color[HTML]{FF0000}b\end{Vmatrix}` |
+| `\textcolor{red}{\begin{cases}a&b\\c&d\end{cases}}` | `\color[HTML]{FF0000}\begin{cases}\n  \color[HTML]{FF0000}a & \color[HTML]{FF0000}b\\\n  \color[HTML]{FF0000}c & \color[HTML]{FF0000}d\n\end{cases}` |
+| `\left(\color{red}\begin{matrix}a\end{matrix}\right)` | `\left(\color[HTML]{FF0000}\begin{matrix}\color[HTML]{FF0000}a\end{matrix}\right)` |
+| `\underbrace{\color{red}x}_{n}` | `\underbrace{\color[HTML]{FF0000}x}_{n}` |
+| `\textcolor{red}{\underbrace{x}}_{n}` | `{\color[HTML]{FF0000}\underbrace{\color[HTML]{FF0000}x}}_{n}` |
+| `\begin{pmatrix}\textcolor{red}{a}&b\end{pmatrix}` | `\begin{pmatrix}\color[HTML]{FF0000}a & b\end{pmatrix}` |
+
+Rows whose texts contain `|` (kept out of the table so the cell is not split):
+
+- `\textcolor{red}{\left(x\middle|y\right)}` → `\color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\middle|\color[HTML]{FF0000}y\right)`
 
 **C2 — equations saved by Word (theory, display):** the test embeds the `m:oMath` of `probes/word/word-<n>.xml` verbatim
 (as a string parsed with `LoadOptions.PreserveWhitespace`) and writes it in Display mode:
@@ -265,9 +297,9 @@ before the change.
 | C5 | Display `\textcolor{red}{\sideset{_a}{_b}\sum_i} x`: write and convert the written text again | written `{\color[HTML]{FF0000}\underset{\color[HTML]{FF0000}i}{\color[HTML]{FF0000}\sideset{_{\color[HTML]{FF0000}a}^{}}{_{\color[HTML]{FF0000}b}}\sum}}x`; the two `m:oMath` exactly equal | R1 (3.2 step 6) | Automated |
 | C6 | The full Core suite | every other existing test passes unchanged | R4 | Automated |
 | V1 | Claude: `Compare-ConversionOutputs.ps1 -Readers`, main's Core (built outside the repository) against the implementation's, each copied to a scratch folder | `0 differ` | R5 | Automated (Claude) |
-| V2 | Claude: `probes/write-all.ps1` with main's Core and with the implementation's on the `inputs.json` of V1, then `probes/write-compare.py` | output identical to `result-write-compare-prototype.txt` | R4 | Automated (Claude) |
+| V2 | Claude: `probes/write-all.ps1` with main's Core and with the implementation's on the `inputs.json` of V1, then `probes/write-compare.py` | 0 newly refused, 0 newly written; every difference listed in `result-write-compare-prototype.txt` appears with the same texts; any other difference is for an input that only this task's new or changed tests contain (V1 builds `inputs.json` from the working tree's test sources, so the count exceeds 8147), written as that test expects | R4 | Automated (Claude) |
 | V3 | Claude: `probes/roundtrip.ps1`, `probes/unwritable.ps1` and `probes/word-writeback.ps1` (on `probes/word/`) with the implementation's Core | identical to `result-roundtrip-proto.txt`, `result-unwritable-proto.txt` and the prototype part of `result-word-prototype.txt` | R1–R3 | Automated (Claude) |
-| W1 | `Test-EditorReadBack.ps1`, rows R110–R124 exactly as in `probes/prototype-rows.txt` (source and expected text of each) | each row passes (read back, replaced, equation and document unchanged) | R1 | Automated (Claude, Word) |
+| W1 | `Test-EditorReadBack.ps1`, rows R110–R125 exactly as in `probes/prototype-rows.txt` (source and expected text of each) | each row passes (read back, replaced, equation and document unchanged) | R1 | Automated (Claude, Word) |
 
 ## 8. Validation
 

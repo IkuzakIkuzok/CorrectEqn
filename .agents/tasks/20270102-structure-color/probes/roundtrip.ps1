@@ -22,7 +22,7 @@ $lines = foreach ($line in Get-Content -LiteralPath $In -Encoding UTF8) {
         $written = [CorrectEqn.Core.Writing.OmmlLatexWriter]::Write($a, $kind)
         $b = Convert-One $written $kind
         $same = [Xml.Linq.XNode]::DeepEquals($a, $b)
-        "$source`t$(if ($same) { 'unchanged' } else { 'CHANGED' })`t$written`tfirst[$(Get-Controls $a)]`tsecond[$(Get-Controls $b)]"
+        "$source`t$(if ($same) { 'unchanged' } else { 'CHANGED' })`t$($written -replace "`r?`n", "\n")`tfirst[$(Get-Controls $a)]`tsecond[$(Get-Controls $b)]"
     }
     catch { $e = $_.Exception; while ($e.InnerException) { $e = $e.InnerException }; "$source`tERR $($e.Message)" }
 }
