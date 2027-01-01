@@ -46,14 +46,18 @@ No change.
 
 ### 3.2 Behavioural contract
 
-The converter writes `m:box` for five things only (all in `CorrectEqn.Core/Parsing`):
+The converter writes `m:box` only in these places (all in `CorrectEqn.Core/Parsing`):
 
 - the signs Word spaces unlike LaTeX, `!`, `:`, `\triangle` and `\And` (`AlwaysBoxed`, in a sequence and as a bare
   argument);
 - relations and signs next to a corrected relation, and the arrow of `\iff`, `\implies` or `\impliedby` there
   (`SequenceItem.Box`);
-- the size box of a style switch (`\scriptstyle`, `\textstyle`, … in `StyleBox`), with its `m:argPr`;
-- a lone `&` or `#` in an alignment row (`BoxLiteralRowSeparators`).
+- the size boxes of `SizeBox`, each with its `m:argPr` in the box's `m:e`: those of a style scope through `StyleBox`
+  (a style switch such as `\scriptstyle` or `\textstyle`, and `\dfrac`, `\tfrac`, `\cfrac`, `\dbinom`, `\tbinom`,
+  `\sideset`, `smallmatrix` and the style option of `\mathrlap`), and the numerator and denominator boxes of a fraction
+  in a full-size display context (`Fraction`, e.g. the inner fraction of `\frac{1}{\color{red}\frac{1}{x}}`, display);
+- a literal `\&` or `\#` directly in an alignment row (`BoxLiteralRowSeparators`). This pass runs once at the end of
+  the parse, after every `ApplyColor`, so these boxes never had an `m:boxPr`, on main either.
 
 None of these draws characters of its own, so a control colour on it has no visible effect (WORD-BEHAVIOR.md, the
 `m:ctrlPr` row of the colour findings: it colours "the structure's own characters"). The colour code
@@ -64,7 +68,7 @@ structure of the list (`acc`, `bar`, `borderBox`, `d`, `eqArr`, `f`, `func`, `gr
 
 Before this task (main), a box got a colour `m:ctrlPr` when a colour was applied after the box was made:
 `\textcolor{…}{…}` around it (`\textcolor{red}{a:b}`, `a\textcolor{red}{:}b`, `\textcolor{red}{\scriptstyle a}`), or
-a structure or font command holding it in a coloured scope (`\color{red}x^{a:b}`, `\textcolor{red}{\mathbf{a:b}}`).
+a structure or font command holding it in a coloured scope (`\color{red}x^{a:b}`, `\color{red}\mathbf{a:b}`).
 `\color{red}a:b` gave none. After this task none of them has one (`probes/result-pairs-*.txt`).
 
 The writer does not change: it already ignores `m:ctrlPr` (`OmmlLatexWriter` removes it before writing and before its
@@ -107,12 +111,14 @@ Sources (probes under `probes/`):
 - **Design rules** (from DEVELOPMENT.md, "Design rules"):
   - "`CorrectEqn.Core` must not reference Office or VSTO assemblies. All LaTeX knowledge lives in Core". The change
     is in Core.
+  - "Core depends only on the BCL; tests use xUnit only." The new test class uses xUnit and nothing else.
   - "`OmmlLatexWriter` reads equations in the form `WordOpenXML` returns … Check writer changes against equations
     read back from Word, not only against the converter's OMML." The writer does not change; W1 checks the read-back
     from Word.
 - **Existing tests whose expectations change:** from the full Core suite against the prototype (6947 of 6948 passed):
-  `AmsmathAndTests.ConvertsAndWithRelationSpacing(source: "\textcolor{red}{a\And b}")`: the `\And` box loses its
-  `m:boxPr` (the helper `And(red: true)` builds none). All other tests pass unchanged.
+  `AmsmathAndTests.ConvertsAndWithRelationSpacing(source: "\textcolor{red}{a\And b}")`: the expected `\And` box
+  loses its `m:boxPr`. On main the helper `And(red: true)` builds `m:boxPr` > `m:ctrlPr` with a red `w:rPr`; after
+  this task it builds no `m:boxPr`, and `red` still colours the box's three runs. All other tests pass unchanged.
 
 ## 5. Non-goals
 
@@ -160,8 +166,9 @@ written text is:
 | `\textcolor{red}{a\textcolor{blue}{:}b}` | `\color[HTML]{FF0000}a{\color[HTML]{0000FF}:}\color[HTML]{FF0000}b` |
 | `\textcolor{red}{\mathbf{a:b}}` | `\color[HTML]{FF0000}\mathbf{a\;}\mathbf{\color[HTML]{FF0000}:}\color[HTML]{FF0000}\mathbf{\;b}` |
 
-On main every row but the last changes on the second conversion (`result-roundtrip-main.txt`: `CHANGED`), so each
-fails before the change.
+On main every row but the last changes on the second conversion (`result-roundtrip-main.txt`: `CHANGED`), so each of
+them fails before the change. The last row (`\mathbf{a:b}`) is `unchanged` on main too; it guards the case where a
+font command holds the box.
 
 **Other checks:**
 
@@ -170,13 +177,15 @@ fails before the change.
 | C1, C2 | as above | as above | R1, R3 | Automated |
 | C3 | `AmsmathAndTests`, `\textcolor{red}{a\And b}` | the `\And` box has no `m:boxPr`; its three runs and the runs outside it are red | R1 | Automated |
 | C4 | The full Core suite | every other existing test passes unchanged | R2 | Automated |
-| V1 | Claude: `Compare-ConversionOutputs.ps1 -Readers`, main's Core (built outside the repository) against the implementation's, each copied to a scratch folder | `probes/check-compare.py` on the tool's output reports 0 other differences: every differing case differs only by `m:boxPr` elements of an `m:box` that hold only an `m:ctrlPr` colour (main has them, the candidate not) | R2 | Automated (Claude) |
+| V1 | Claude: `Compare-ConversionOutputs.ps1 -Readers`, main's Core (built outside the repository) against the implementation's, each copied to a scratch folder | `probes/check-compare.py` on the tool's output reports 0 other differences: every differing case differs only by `m:boxPr` elements of an `m:box` that hold only an `m:ctrlPr` colour (the script removes such elements on both sides before comparing; that the candidate has none is C1's check) | R2 | Automated (Claude) |
 | V2 | Claude: `probes/color-pairs.ps1` and `probes/roundtrip.ps1` with the implementation's Core | identical to `result-pairs-proto.txt` and `result-roundtrip-proto.txt` | R1, R3 | Automated (Claude) |
 | W1 | `Test-EditorReadBack.ps1`, new rows (inline): R105 `\textcolor{red}{a:b}` → `\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b`; R106 `a\textcolor{red}{:}b` → `a{\color[HTML]{FF0000}:}b`; R107 `\textcolor{red}{a\And b}` → `\color[HTML]{FF0000}a\color[HTML]{FF0000}\And\color[HTML]{FF0000}b`; R108 `\textcolor{red}{\scriptstyle a}` → `\scriptstyle\color[HTML]{FF0000}a`; R109 `\textcolor{red}{x:=y}` → `\color[HTML]{FF0000}x\color[HTML]{FF0000}:=\color[HTML]{FF0000}y` | each row passes (read back, replaced, equation and document unchanged) | R3 | Automated (Claude, Word) |
 
-W1's sources give, with the change, OMML identical to their `\color` spelling (C1), and the `\color` spellings of a
-coloured boxed sign already pass this check on main (R78 `{\color{blue}:}\xleftarrow{x}`, R102
-`\color{red}a\And b`).
+W1's sources give, with the change, OMML identical to their `\color` spelling (C1 for R105 and R107–R109; R106
+`a\textcolor{red}{:}b` gives the OMML of `a{\color{red}:}b`, checked with the prototype, not on main), and the
+`\color` spellings of a coloured boxed sign already pass this check on main (R78 `{\color{blue}:}\xleftarrow{x}`, R102
+`\color{red}a\And b`). No existing row has a coloured run in a size box (R108's form); the rows
+with a style switch or `smallmatrix` (R85, R86) are uncoloured.
 
 ## 8. Validation
 
@@ -206,4 +215,12 @@ and run `Test-TestAutomation.ps1 -Expect Absent`.
 
 ## 9. Open questions
 
-None.
+- Q1 (added by the spec review): DEVELOPMENT.md "Design rules" says "Check OMML output by rendering it in a working
+  Word installation, compared with what Word itself produces for the same construct." This task changes the OMML
+  output, and "nothing visible changes" (section 1, 3.2) rests on the WORD-BEHAVIOR.md `m:ctrlPr` row and on the
+  `\color` spelling already giving the same OMML, not on a render of the changed inputs. Options:
+  A: add a Claude validation step that renders C1's `\textcolor` inputs and the 8 inputs of
+  `result-compare-prototype.txt` with main's and the implementation's Core (`tools/render/Measure-EquationLayout.ps1
+  -Dll`, Word closed) and expects identical PNGs, and copy the rule into 4. Constraints;
+  B: copy the rule into 4. Constraints and state that it is met by C1 (the `\textcolor` output equals the `\color`
+  output main already writes) and by R78/R102, with no render step.
