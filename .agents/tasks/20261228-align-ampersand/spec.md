@@ -177,6 +177,8 @@ alignment (the box looks like a plain `&`), and the render check G1 (section 7) 
 
 **Later note (2027-01-01)**: In the item "`\text{…}` escapes (#38), `\And` (amsmath, waits for this issue), `\dots` (#34).", the `\dots` part was resolved in task 20270101-amsmath-dots (issue #34).
 
+**Later note (2027-01-01)**: In the same item, the `\And` part was resolved in task 20270101-amsmath-and.
+
 ## 6. Implementation freedom
 
 - How the `\&` run is marked and how the final pass finds the rows (an annotation, a set of marked elements, …), as

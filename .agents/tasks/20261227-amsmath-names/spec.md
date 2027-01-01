@@ -158,6 +158,10 @@ unchanged at 17).
 - The spacing of `\liminf` / `\limsup` (issue #35) and the argument of `\operatorname` (issue #36).
 - Writing `\operatornamewithlimits`, the capital accents or `\hdots` in read-back LaTeX.
 
+**Later note (2027-01-01)**: The item "`\And` (held until issue #37, …)" was resolved in task 20270101-amsmath-and.
+
+**Later note (2027-01-01)**: The item "`\DOTSB`, `\DOTSI`, `\DOTSX` (need `\dots` to follow amsmath, issue #34)." was resolved in task 20270101-amsmath-and.
+
 ## 6. Implementation freedom
 
 - How the name text of `\injlim` / `\projlim` is kept (a small table next to `LimitFunctions`, or a switch), and how
