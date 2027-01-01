@@ -1,0 +1,53 @@
+\textcolor{red}{\frac{a}{b}}
+a\textcolor{red}{\frac{a}{b}}c
+\color{red}\frac{a}{b}
+\color{red}a\frac{b}{c}d
+\textcolor{red}{\frac{\textcolor{blue}{a}}{\textcolor{blue}{b}}}
+\textcolor{red}{\sqrt{x}}
+\textcolor{red}{\sqrt{\textcolor{blue}{x}}}
+\textcolor{red}{\sqrt[3]{x}}
+\textcolor{red}{\left(x\right)}
+\textcolor{red}{\left(\textcolor{blue}{x}\right)}
+\left(\textcolor{red}{x}\right)
+\textcolor{red}{\left(x\middle|y\right)}
+\textcolor{red}{\sum_{i}x_i}
+\textcolor{red}{\sum_{i}}x_i
+\textcolor{red}{\int_0^1 f}
+\textcolor{red}{\hat{x}}
+\textcolor{red}{\overline{x}}
+\textcolor{red}{\underbrace{x}_{n}}
+\textcolor{red}{\overbrace{x}}
+\textcolor{red}{\boxed{x}}
+\textcolor{red}{\cancel{x}}
+\textcolor{red}{\binom{n}{k}}
+\textcolor{red}{\sin x}
+\textcolor{red}{\lim_{n} a}
+\textcolor{red}{x^{2}}
+\textcolor{red}{\begin{pmatrix}a&b\end{pmatrix}}
+\textcolor{red}{\phantom{x}}
+\textcolor{red}{\underset{a}{b}}
+\textcolor{red}{\sideset{_a}{_b}\sum x}
+\textcolor{red}{\xrightarrow{f}}
+\textcolor{red}{\frac{\sqrt{a}}{b}}
+\frac{\textcolor{red}{\sqrt{a}}}{b}
+\textcolor{red}{\frac{a}{b}}\frac{c}{d}
+\textcolor{red}{\frac{a}{b}}+\textcolor{blue}{\frac{c}{d}}
+\frac{\color{red}a}{\color{red}b}
+\textcolor{red}{1:\frac{b}{c}}
+\textcolor{red}{\mathbf{\frac{a}{b}}}
+\mathbf{\textcolor{red}{\frac{a}{b}}}
+\textcolor{red}{\frac{a}{b}}^{2}
+\textcolor{red}{\begin{smallmatrix}a&b\end{smallmatrix}}
+\color{red}\begin{smallmatrix}a&b\end{smallmatrix}
+a\textcolor{red}{\begin{smallmatrix}a\end{smallmatrix}}b
+\textcolor{red}{\begin{bmatrix}a&b\end{bmatrix}}
+\textcolor{red}{\begin{Bmatrix}a&b\end{Bmatrix}}
+\textcolor{red}{\begin{vmatrix}a&b\end{vmatrix}}
+\textcolor{red}{\begin{Vmatrix}a&b\end{Vmatrix}}
+\textcolor{red}{\begin{cases}a&b\\c&d\end{cases}}
+\left(\color{red}\begin{matrix}a\end{matrix}\right)
+\underbrace{\color{red}x}_{n}
+\textcolor{red}{\underbrace{x}}_{n}
+\begin{pmatrix}\textcolor{red}{a}&b\end{pmatrix}
+\textcolor{red}{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{\sqrt{x}}}}}}}}}
+\color{red}\hat{\hat{\hat{\hat{\hat{\hat{\hat{\hat{x}}}}}}}}

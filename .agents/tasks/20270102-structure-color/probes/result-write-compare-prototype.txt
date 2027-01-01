@@ -1,0 +1,52 @@
+8147 cases, 17 differ, 0 newly refused, 0 newly written
+Inline	\color{red}\ab(x)y
+  main:      \left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+Display	\color{red}\ab(x)y
+  main:      \left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+Inline	\color{red}\left(x\right)y
+  main:      \left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+Display	\color{red}\left(x\right)y
+  main:      \left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)\color[HTML]{FF0000}y
+Inline	\textcolor{red}{\ab(x)}
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)
+Display	\textcolor{red}{\ab(x)}
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)
+Inline	\textcolor{red}{\left(x\right)}
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)
+Display	\textcolor{red}{\left(x\right)}
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{FF0000}\left(\color[HTML]{FF0000}x\right)
+Inline	\color{blue}\left(\color{red}x\right)
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{0000FF}\left(\color[HTML]{FF0000}x\right)
+Display	\color{blue}\left(\color{red}x\right)
+  main:      \left(\color[HTML]{FF0000}x\right)
+  candidate: \color[HTML]{0000FF}\left(\color[HTML]{FF0000}x\right)
+Inline	\color{red}\textcolor{blue}{\frac{a}{b}}c
+  main:      \frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}\color[HTML]{FF0000}c
+  candidate: \color[HTML]{0000FF}\frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}\color[HTML]{FF0000}c
+Display	\color{red}\textcolor{blue}{\frac{a}{b}}c
+  main:      \frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}\color[HTML]{FF0000}c
+  candidate: \color[HTML]{0000FF}\frac{\color[HTML]{0000FF}a}{\color[HTML]{0000FF}b}\color[HTML]{FF0000}c
+Inline	\frac{1}{\color{red}\frac{1}{x}}
+  main:      \frac{1}{\frac{\color[HTML]{FF0000}1}{\color[HTML]{FF0000}x}}
+  candidate: \frac{1}{\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}1}{\color[HTML]{FF0000}x}}
+Display	\frac{1}{\color{red}\frac{1}{x}}
+  main:      \frac{1}{\frac{\color[HTML]{FF0000}1}{\color[HTML]{FF0000}x}}
+  candidate: \frac{1}{\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}1}{\color[HTML]{FF0000}x}}
+Display	\textcolor{red}{\sideset{_a}{_b}\sum_i} x
+  main:      \underset{\color[HTML]{FF0000}i}{\sideset{_{\color[HTML]{FF0000}a}^{}}{_{\color[HTML]{FF0000}b}}\sum}x
+  candidate: \underset{\color[HTML]{FF0000}i}{\color[HTML]{FF0000}\sideset{_{\color[HTML]{FF0000}a}^{}}{_{\color[HTML]{FF0000}b}}\sum}x
+Inline	\textcolor{blue}{\frac{\mathbf{A}}{\hat{x}}}
+  main:      \frac{\color[HTML]{0000FF}\mathbf{A}}{\hat{\color[HTML]{0000FF}x}}
+  candidate: \color[HTML]{0000FF}\frac{\color[HTML]{0000FF}\mathbf{A}}{\color[HTML]{0000FF}\hat{\color[HTML]{0000FF}x}}
+Display	\textcolor{blue}{\frac{\mathbf{A}}{\hat{x}}}
+  main:      \frac{\color[HTML]{0000FF}\mathbf{A}}{\hat{\color[HTML]{0000FF}x}}
+  candidate: \color[HTML]{0000FF}\frac{\color[HTML]{0000FF}\mathbf{A}}{\color[HTML]{0000FF}\hat{\color[HTML]{0000FF}x}}

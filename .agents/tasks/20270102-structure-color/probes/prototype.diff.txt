@@ -1,0 +1,118 @@
+diff --git a/CorrectEqn.Core.Tests/Writing/OmmlLatexWriterTests.cs b/CorrectEqn.Core.Tests/Writing/OmmlLatexWriterTests.cs
+index 208689b..bbad62d 100644
+--- a/CorrectEqn.Core.Tests/Writing/OmmlLatexWriterTests.cs
++++ b/CorrectEqn.Core.Tests/Writing/OmmlLatexWriterTests.cs
+@@ -40,7 +40,10 @@ public sealed class OmmlLatexWriterTests
+             var text = properties.Parent?.Element(M + "rPr")?.Element(M + "nor") is not null;
+             properties.Elements().Where(e => e.Name != W + "color" && !(text && (e.Name == W + "b" || e.Name == W + "i"))).Remove();
+         }
+-        math.Descendants(M + "ctrlPr").Remove();
++        // Word keeps a structure's control color; only the colors of the characters a structure draws are visible.
++        math.Descendants(M + "ctrlPr").Where(c => c.Element(W + "rPr")?.Element(W + "color") is null
++            || c.Parent?.Parent?.Name.LocalName is not ("acc" or "bar" or "borderBox" or "d" or "f" or "groupChr" or "nary" or "rad")
++            || c.Parent.Name.LocalName != c.Parent.Parent.Name.LocalName + "Pr").Remove();
+         math.Descendants(W + "bookmarkStart").Attributes(W + "id").Remove();
+         math.Descendants(W + "bookmarkEnd").Attributes(W + "id").Remove();
+         foreach (var instruction in math.Descendants(W + "instrText").ToList()) instruction.Name = M + "t";
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
+index 67fdf25..43b428a 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Structures.cs
+@@ -77,6 +77,8 @@ public static partial class OmmlLatexWriter
+             else
+             {
+                 var text = Structure(node, style);
++                // A color switch before the structure also colors its own characters.
++                if (ControlColor(node) is { } control) text = Colored(text, control, style);
+                 // Functions and large operators consume following items. End their scope explicitly.
+                 if (i + 1 < nodes.Length && node.Name.LocalName is "func" or "nary") text = style.Groups.Group(text);
+                 Append(result, text);
+@@ -149,9 +151,12 @@ public static partial class OmmlLatexWriter
+             case "limUpp":
+                 var lower = node.Name == M + "limLow";
+                 var basisNodes = Child(node, "e").Elements().Where(e => !IsBreaker(e)).ToArray();
++                // A color switch before \underbrace{…}_{…} also colors the limit.
+                 if (basisNodes.Length == 1 && basisNodes[0].Name == M + "groupChr"
+-                    && Property(basisNodes[0], "chr") == (lower ? "⏟" : "⏞"))
+-                    return GroupCharacter(basisNodes[0], style) + (lower ? "_" : "^") + Argument(node, style.Script, "lim");
++                    && Property(basisNodes[0], "chr") == (lower ? "⏟" : "⏞")
++                    && (ControlColor(basisNodes[0]) is null || TakesColor(Child(node, "lim"))))
++                    return Colored(GroupCharacter(basisNodes[0], style) + (lower ? "_" : "^") + Argument(node, style.Script, "lim"),
++                        ControlColor(basisNodes[0]), style);
+                 return (lower ? @"\underset" : @"\overset") + Argument(node, style.Script, "lim") + Argument(node, style);
+             case "func":
+                 return Function(node, style);
+@@ -260,7 +265,12 @@ public static partial class OmmlLatexWriter
+     {
+         var corners = left is null ? "" : Scripts(left, style);
+         if (left is not null && corners == "_{}^{}") corners = "_{}";
+-        return @"\sideset" + Braces(corners) + Braces(Scripts(node, style)) + OperatorName(node);
++        var text = @"\sideset" + Braces(corners) + Braces(Scripts(node, style)) + OperatorName(node);
++        // A color switch before \sideset also colors the left corners.
++        if (ControlColor(node) is not { } color) return text;
++        if (left is not null && !TakesColor(left))
++            throw Unsupported(node.Element(M + "naryPr")!.Element(M + "ctrlPr")!);
++        return Colored(text, color, style);
+     }
+ 
+     private static string Operator(XElement node, Style style)
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+index 0d6b84d..4ae49df 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.cs
+@@ -216,7 +216,13 @@ public static partial class OmmlLatexWriter
+             if (node.Name.Namespace != M) throw Unsupported(node);
+             if (node.Name == M + "ctrlPr")
+             {
+-                node.Remove();
++                // Only the color of a structure's own characters is kept. Control properties draw nothing in a
++                // structure without characters of its own, in a box, or at the end of a filled argument (Word).
++                var controlColor = node.Element(W + "rPr")?.Element(W + "color");
++                if (controlColor is null || node.Parent is not { } owner || owner.Parent is not { } structure
++                    || owner.Name.LocalName != structure.Name.LocalName + "Pr" || !DrawsCharacters(structure))
++                    node.Remove();
++                else node.ReplaceNodes(new XElement(W + "rPr", new XElement(controlColor)));
+                 continue;
+             }
+             // Word omits defaults that determine which bar or group command to write.
+@@ -253,6 +259,20 @@ public static partial class OmmlLatexWriter
+                 Val("count", columns.ToString(System.Globalization.CultureInfo.InvariantCulture)), Val("mcJc", "center"))))))
+                 groups.Remove();
+         }
++        // Word omits defaults that the loop above adds back after the control properties.
++        foreach (var control in math.Descendants(M + "ctrlPr").ToList())
++        {
++            var owner = control.Parent!;
++            control.Remove();
++            owner.Add(control);
++        }
++        // A color switch before a structure colors every run and every structure with characters inside it that
++        // has no color of its own, so LaTeX cannot give a structure's characters a color its content does not share.
++        foreach (var control in math.Descendants(M + "ctrlPr"))
++        {
++            var structure = control.Parent!.Parent!;
++            if (!TakesColor(structure)) throw Unsupported(control);
++        }
+         math.Descendants().Where(e => e.Name.LocalName.EndsWith("Pr", StringComparison.Ordinal)
+             && !e.HasAttributes && !e.Nodes().Any() && e.Parent?.Name.LocalName + "Pr" == e.Name.LocalName).Remove();
+         foreach (var run in math.Descendants(M + "r").Where(r => r.Element(M + "rPr")?.Element(M + "scr") is not null).ToList())
+@@ -387,6 +407,19 @@ public static partial class OmmlLatexWriter
+         _ => value,
+     };
+ 
++    // Whether a color switch before the element leaves everything inside it as it is: every run and every structure
++    // with characters of its own has a color already.
++    private static bool TakesColor(XElement element) =>
++        element.Descendants(M + "r").All(r => Color(r) is not null)
++        && !element.Descendants().Any(e => e.Name.Namespace == M && DrawsCharacters(e) && ControlColor(e) is null);
++
++    // Structures with characters of their own, which their control properties color.
++    private static bool DrawsCharacters(XElement node) =>
++        node.Name.LocalName is "acc" or "bar" or "borderBox" or "d" or "f" or "groupChr" or "nary" or "rad";
++
++    private static string? ControlColor(XElement node) => (string?)node.Element(M + (node.Name.LocalName + "Pr"))
++        ?.Element(M + "ctrlPr")?.Element(W + "rPr")?.Element(W + "color")?.Attribute(W + "val");
++
+     private static string? Color(XElement run) => (string?)run.Element(W + "rPr")?.Element(W + "color")?.Attribute(W + "val");
+ 
+     private static string NormalText(XElement run, string value)

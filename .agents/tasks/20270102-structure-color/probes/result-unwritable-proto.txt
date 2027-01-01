@@ -1,0 +1,11 @@
+U1 red frac, black numerator	ERR m:ctrlPr
+U2 red bar only	ERR m:ctrlPr
+U3 arrow, blue label	\xrightarrow{\color[HTML]{0000FF}x}:=b
+U3b arrow, blue label alone	\xrightarrow{\color[HTML]{0000FF}x}
+U4 box control colour	\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b
+U5 red frac, radical sign black	ERR m:ctrlPr
+U6 red script, black base	x^{\color[HTML]{FF0000}2}
+U7 red frac, superscript uncoloured	\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}x^{\color[HTML]{FF0000}2}}{\color[HTML]{FF0000}b}
+U8 red sideset, black left corner	ERR m:ctrlPr
+U9 red underbrace, black radical in the limit	\underset{\sqrt{\color[HTML]{FF0000}n}}{\color[HTML]{FF0000}\underbrace{\color[HTML]{FF0000}x}}
+U10 red sideset, black radical in the left corner	ERR m:ctrlPr

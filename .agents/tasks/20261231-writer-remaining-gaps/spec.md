@@ -352,6 +352,8 @@ Also out of scope:
 
 **Later note (2027-01-01)**: In the item "Word's own limits on an unedited replacement", the boxed-sign part was resolved in task 20270102-color-box-control (issue #95): the converter gives its boxes no `m:ctrlPr`, so an unedited replacement keeps a `\textcolor` around a boxed sign; the structure part remains (issue #96).
 
+**Later note (2027-01-02)**: In the item "Word's own limits on an unedited replacement", the structure part was resolved in task 20270102-structure-color (issue #96): the writer keeps the `m:ctrlPr` colour of a structure that draws characters and writes a `\color` switch before it, so an unedited replacement keeps it; an equation whose such colour LaTeX cannot express is refused.
+
 ## 6. Implementation freedom
 
 - Splitting and naming of private methods and helpers; how A–H are detected, within 3.2.

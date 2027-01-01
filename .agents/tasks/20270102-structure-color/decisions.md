@@ -1,0 +1,3 @@
+- [Codex] Shared the writability check across structures, brace limits and sideset corners to enforce the same color rule.
+- [Codex] Restored retained control properties during normalization after their parent's defaults were restored, keeping `m:ctrlPr` last.
+- [Codex] Reused the existing `Colored` grouping mechanism and grouped tests by round-trip behavior and OMML edit type.

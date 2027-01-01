@@ -1,0 +1,17 @@
+\textcolor{red}{\frac{a}{b}}
+\frac{\color{red}a}{\color{red}b}
+\textcolor{red}{\sqrt{x}}
+\textcolor{red}{\left(x\right)}
+\textcolor{red}{\frac{\textcolor{blue}{a}}{\textcolor{blue}{b}}}
+\textcolor{red}{\sum_{i}x}
+\textcolor{red}{x^{2}}
+\frac{ab}{c}	red
+ab:c	red
+\sqrt{ab}	red
+\left(ab\right)	red
+x^{ab}	red
+\sum_{i}ab	red
+\overline{ab}	red
+\frac{ab}{c}	red-ab
+\textcolor{red}{\frac{ab}{c}}	auto-ab
+\textcolor{red}{\sqrt{ab}}	auto-ab
