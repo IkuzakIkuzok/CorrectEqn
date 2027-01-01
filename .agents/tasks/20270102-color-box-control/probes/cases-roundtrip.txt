@@ -1,0 +1,25 @@
+\textcolor{red}{a:b}
+\color{red}a:b
+a\textcolor{red}{:}b
+\textcolor{red}{x:=y}
+\textcolor{red}{n!}
+\textcolor{red}{\scriptstyle a}
+\textcolor{red}{a\scriptstyle b}
+\scriptstyle\textcolor{red}{a}
+\textcolor{red}{\frac{a}{b}}
+a\textcolor{red}{\frac{a}{b}}c
+\textcolor{red}{\frac{\textcolor{blue}{a}}{\textcolor{blue}{b}}}
+\textcolor{red}{\sqrt{\textcolor{blue}{x}}}
+\textcolor{red}{\left(\textcolor{blue}{x}\right)}
+\textcolor{red}{x^{\textcolor{blue}{2}}}
+\textcolor{red}{\textcolor{blue}{a}:\textcolor{blue}{b}}
+\textcolor{red}{a\textcolor{blue}{:}b}
+\textcolor{red}{x^{a:b}}
+\color{red}x^{a:b}
+\textcolor{red}{\begin{aligned}a&:b\end{aligned}}	display
+\color{red}a:b\color{blue}:c
+\textcolor{red}{a\And b}
+\textcolor{red}{a\triangle b}
+\textcolor{red}{1:\xrightarrow{f}b}
+\textcolor{red}{\mathbf{a:b}}
+\textcolor{red}{1:\iff y}
