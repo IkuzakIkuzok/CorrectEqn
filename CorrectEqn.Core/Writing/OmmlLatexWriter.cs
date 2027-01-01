@@ -216,7 +216,18 @@ public static partial class OmmlLatexWriter
             if (node.Name.Namespace != M) throw Unsupported(node);
             if (node.Name == M + "ctrlPr")
             {
+                // Only a structure's own characters have a visible control color. Word also
+                // writes control properties on boxes and at the end of filled arguments.
+                var properties = node.Parent!;
                 node.Remove();
+                if (properties.Parent is { } structure && DrawsCharacters(structure)
+                    && properties.Name == M + (structure.Name.LocalName + "Pr")
+                    && node.Element(W + "rPr")?.Element(W + "color") is { } color)
+                {
+                    // The parent has already had its omitted defaults restored. Keep ctrlPr last.
+                    properties.Add(E("ctrlPr", new XElement(W + "rPr", color)));
+                    if (!TakesColor(structure)) throw Unsupported(node);
+                }
                 continue;
             }
             // Word omits defaults that determine which bar or group command to write.
@@ -387,7 +398,17 @@ public static partial class OmmlLatexWriter
         _ => value,
     };
 
-    private static string? Color(XElement run) => (string?)run.Element(W + "rPr")?.Element(W + "color")?.Attribute(W + "val");
+    private static bool DrawsCharacters(XElement node) => node.Name.Namespace == M
+        && node.Name.LocalName is "acc" or "bar" or "borderBox" or "d" or "f" or "groupChr" or "nary" or "rad";
+
+    // A switch colors every run and every structure with characters that lacks its own color.
+    private static bool TakesColor(XElement element) =>
+        element.Descendants(M + "r").All(run => Color(run) is not null)
+        && element.Descendants().Where(DrawsCharacters).All(node => ControlColor(node) is not null);
+
+    private static string? ControlColor(XElement node) => Color(node.Element(M + (node.Name.LocalName + "Pr"))?.Element(M + "ctrlPr"));
+
+    private static string? Color(XElement? node) => (string?)node?.Element(W + "rPr")?.Element(W + "color")?.Attribute(W + "val");
 
     private static string NormalText(XElement run, string value)
     {

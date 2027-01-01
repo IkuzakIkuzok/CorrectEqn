@@ -76,7 +76,7 @@ public static partial class OmmlLatexWriter
             }
             else
             {
-                var text = Structure(node, style);
+                var text = Colored(Structure(node, style), ControlColor(node), style);
                 // Functions and large operators consume following items. End their scope explicitly.
                 if (i + 1 < nodes.Length && node.Name.LocalName is "func" or "nary") text = style.Groups.Group(text);
                 Append(result, text);
@@ -106,7 +106,12 @@ public static partial class OmmlLatexWriter
                 return basis + Scripts(node, style);
             case "sPre":
                 if (Child(node, "e").Element(M + "nary") is { } nary && IsSideset(nary))
-                    return Sideset(nary, node, style);
+                {
+                    // The operator's switch before \sideset must also cover the left corners.
+                    var control = nary.Element(M + "naryPr")?.Element(M + "ctrlPr");
+                    if (control is not null && !TakesColor(node)) throw Unsupported(control);
+                    return Colored(Sideset(nary, node, style), Color(control), style);
+                }
                 return @"\prescript" + Argument(node, style.Script, "sup") + Argument(node, style.Script, "sub") + Argument(node, style);
             case "f":
                 return Fraction(node, style);
@@ -151,7 +156,13 @@ public static partial class OmmlLatexWriter
                 var basisNodes = Child(node, "e").Elements().Where(e => !IsBreaker(e)).ToArray();
                 if (basisNodes.Length == 1 && basisNodes[0].Name == M + "groupChr"
                     && Property(basisNodes[0], "chr") == (lower ? "⏟" : "⏞"))
-                    return GroupCharacter(basisNodes[0], style) + (lower ? "_" : "^") + Argument(node, style.Script, "lim");
+                {
+                    // Fall back to a separate limit if the brace's switch would recolor it.
+                    var color = ControlColor(basisNodes[0]);
+                    if (color is null || TakesColor(Child(node, "lim")))
+                        return Colored(GroupCharacter(basisNodes[0], style) + (lower ? "_" : "^") + Argument(node, style.Script, "lim"),
+                            color, style);
+                }
                 return (lower ? @"\underset" : @"\overset") + Argument(node, style.Script, "lim") + Argument(node, style);
             case "func":
                 return Function(node, style);

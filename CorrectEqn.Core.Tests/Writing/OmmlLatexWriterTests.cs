@@ -40,7 +40,11 @@ public sealed class OmmlLatexWriterTests
             var text = properties.Parent?.Element(M + "rPr")?.Element(M + "nor") is not null;
             properties.Elements().Where(e => e.Name != W + "color" && !(text && (e.Name == W + "b" || e.Name == W + "i"))).Remove();
         }
-        math.Descendants(M + "ctrlPr").Remove();
+        // Word keeps the color of a structure's own characters.
+        math.Descendants(M + "ctrlPr").Where(c => c.Element(W + "rPr")?.Element(W + "color") is null
+            || c.Parent?.Parent is not { } structure || structure.Name.Namespace != M
+            || structure.Name.LocalName is not ("acc" or "bar" or "borderBox" or "d" or "f" or "groupChr" or "nary" or "rad")
+            || c.Parent.Name != M + (structure.Name.LocalName + "Pr")).Remove();
         math.Descendants(W + "bookmarkStart").Attributes(W + "id").Remove();
         math.Descendants(W + "bookmarkEnd").Attributes(W + "id").Remove();
         foreach (var instruction in math.Descendants(W + "instrText").ToList()) instruction.Name = M + "t";
