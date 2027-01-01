@@ -167,8 +167,8 @@ public sealed class MathClassSpacingTests
         Assert.Contains(paragraph, readme);
         var preceding = readme.Substring(0, readme.IndexOf(paragraph, System.StringComparison.Ordinal)).TrimEnd();
         Assert.EndsWith(file == "docs/LATEX-REFERENCE.md"
-            ? "Other spacing between math items is left to Word, except as described in the next two paragraphs."
-            : "それ以外の数式要素間の空白は、次の2つの段落で説明するものを除いて Word に任せます。", preceding);
+            ? "Other spacing between math items is left to Word, except as described in the next three paragraphs."
+            : "それ以外の数式要素間の空白は、次の3つの段落で説明するものを除いて Word に任せます。", preceding);
     }
 
 }
