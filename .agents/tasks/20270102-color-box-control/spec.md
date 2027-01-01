@@ -26,6 +26,8 @@ Limitations of earlier specs this task resolves (Later notes are added only afte
 Not resolved here: the structure part of the first item (a fraction bar, radical sign or bracket loses its colour on
 an unedited replacement), filed as issue #96.
 
+**Later note (2027-01-02)**: The structure part was resolved in task 20270102-structure-color (issue #96).
+
 ## 2. Requirements
 
 - R1: No `m:box` in the converter's output has an `m:boxPr` because of a colour: `\color`, `\textcolor` and their
@@ -131,6 +133,8 @@ Sources (probes under `probes/`):
 - Removing an `m:boxPr` colour from equations already in documents (they change only when replaced), and any writer
   change.
 - Colouring structures differently in any other way, and any refactoring of the colour code.
+
+**Later note (2027-01-02)**: In the item "Issue #96: …", the control colour of structures that draw characters is kept on an unedited replacement since task 20270102-structure-color (issue #96).
 
 ## 6. Implementation freedom
 
