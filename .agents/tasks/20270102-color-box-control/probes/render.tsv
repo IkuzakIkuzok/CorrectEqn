@@ -1,0 +1,27 @@
+# Render samples for 20270102-color-box-control (V3): rendered with main's Core and with the candidate's
+# (tools/render/Measure-EquationLayout.ps1 -Dll); every pair of PNGs must be identical (compare-png.ps1).
+# T1-T15: the \textcolor inputs of C1; P1: W1's R106; D1-D8: the inputs that differ in V1 (result-compare-prototype.txt).
+T1	Inline	\textcolor{red}{a:b}
+T2	Inline	\textcolor{red}{x:=y}
+T3	Inline	\textcolor{red}{x:-1}
+T4	Inline	\textcolor{red}{a!b}
+T5	Inline	\textcolor{red}{n!}
+T6	Inline	\textcolor{red}{a\triangle b}
+T7	Inline	\textcolor{red}{a\And b}
+T8	Inline	\textcolor{red}{\scriptstyle a}
+T9	Inline	\textcolor{red}{a\scriptstyle b}
+T10	Inline	\textcolor{red}{x^{a:b}}
+T11	Inline	\textcolor{red}{\frac{a:b}{c}}
+T12	Inline	\textcolor{red}{\mathbf{a:b}}
+T13	Display	\textcolor{red}{\begin{aligned}a&:b\end{aligned}}
+T14	Display	\textcolor{red}{\begin{aligned}a\&b&=c\end{aligned}}
+T15	Display	\textcolor{red}{\begin{aligned}a\#b&=c\end{aligned}}
+P1	Inline	a\textcolor{red}{:}b
+D1	Display	\frac{1}{\color{red}\frac{1}{x}}
+D2	Inline	\textcolor{blue}{:=}\textcolor{red}{\xrightarrow{a}}b
+D3	Inline	\textcolor{blue}{:}\xleftarrow{x}
+D4	Inline	\textcolor{blue}{\le \xleftarrow{x}}:\cong
+D5	Inline	\textcolor{red}{\scriptstyle a}b
+D6	Inline	\textcolor{red}{a\And b}
+D7	Inline	a\textcolor{blue}{:}\mathfrak{=}\textcolor{red}{\xrightarrow{x}}\mathfrak{:}b
+D8	Inline	a\textcolor{red}{\And}b

@@ -98,6 +98,7 @@ Sources (probes under `probes/`):
   differ, all from 8 inputs; `check-compare.py` reads the tool's output and finds that each differing case differs
   only by `m:boxPr` elements holding only an `m:ctrlPr` colour (54 of them), with no other difference
   (`result-compare-prototype.txt`).
+- `render.tsv` and `compare-png.ps1`: the samples of V3 and the pixel comparison of their renderings.
 
 ## 4. Constraints
 
@@ -115,6 +116,9 @@ Sources (probes under `probes/`):
   - "`OmmlLatexWriter` reads equations in the form `WordOpenXML` returns … Check writer changes against equations
     read back from Word, not only against the converter's OMML." The writer does not change; W1 checks the read-back
     from Word.
+  - "Check OMML output by rendering it in a working Word installation, compared with what Word itself produces for
+    the same construct." The OMML output changes, so V3 renders the changed inputs with main's and the
+    implementation's Core and expects identical images.
 - **Existing tests whose expectations change:** from the full Core suite against the prototype (6947 of 6948 passed):
   `AmsmathAndTests.ConvertsAndWithRelationSpacing(source: "\textcolor{red}{a\And b}")`: the expected `\And` box
   loses its `m:boxPr`. On main the helper `And(red: true)` builds `m:boxPr` > `m:ctrlPr` with a red `w:rPr`; after
@@ -179,6 +183,7 @@ font command holds the box.
 | C4 | The full Core suite | every other existing test passes unchanged | R2 | Automated |
 | V1 | Claude: `Compare-ConversionOutputs.ps1 -Readers`, main's Core (built outside the repository) against the implementation's, each copied to a scratch folder | `probes/check-compare.py` on the tool's output reports 0 other differences: every differing case differs only by `m:boxPr` elements of an `m:box` that hold only an `m:ctrlPr` colour (the script removes such elements on both sides before comparing; that the candidate has none is C1's check) | R2 | Automated (Claude) |
 | V2 | Claude: `probes/color-pairs.ps1` and `probes/roundtrip.ps1` with the implementation's Core | identical to `result-pairs-proto.txt` and `result-roundtrip-proto.txt` | R1, R3 | Automated (Claude) |
+| V3 | Claude, Word closed: `tools/render/Measure-EquationLayout.ps1 -Samples probes/render.tsv -Dll <Core>` once with main's Core and once with the implementation's (each copied to a scratch folder, separate `-OutDir`), then `probes/compare-png.ps1 -Baseline <main's OutDir> -Candidate <implementation's OutDir>` | every sample of `render.tsv` (C1's `\textcolor` inputs, W1's R106 and the 8 inputs that differ in V1) converts in both runs, and `compare-png.ps1` prints `same` for each and `0 differ` | R2 | Automated (Claude, Word) |
 | W1 | `Test-EditorReadBack.ps1`, new rows (inline): R105 `\textcolor{red}{a:b}` → `\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b`; R106 `a\textcolor{red}{:}b` → `a{\color[HTML]{FF0000}:}b`; R107 `\textcolor{red}{a\And b}` → `\color[HTML]{FF0000}a\color[HTML]{FF0000}\And\color[HTML]{FF0000}b`; R108 `\textcolor{red}{\scriptstyle a}` → `\scriptstyle\color[HTML]{FF0000}a`; R109 `\textcolor{red}{x:=y}` → `\color[HTML]{FF0000}x\color[HTML]{FF0000}:=\color[HTML]{FF0000}y` | each row passes (read back, replaced, equation and document unchanged) | R3 | Automated (Claude, Word) |
 
 W1's sources give, with the change, OMML identical to their `\color` spelling (C1 for R105 and R107–R109; R106
@@ -201,7 +206,7 @@ dotnet test CorrectEqn.Core.Tests/CorrectEqn.Core.Tests.csproj -c Release
 dotnet test CorrectEqn.Update.Tests/CorrectEqn.Update.Tests.csproj -c Release
 ```
 
-Claude then runs V1 and V2 (section 7) with main's Core built outside the repository (`git archive main
+Claude then runs V1, V2 and V3 (section 7) with main's Core built outside the repository (`git archive main
 CorrectEqn.Core Compatibility`) and the implementation's Core, each copied to a scratch folder before it is loaded.
 
 Word checks (Claude, Word closed): build with `-p:EnableTestAutomation=true`, then run
@@ -215,12 +220,4 @@ and run `Test-TestAutomation.ps1 -Expect Absent`.
 
 ## 9. Open questions
 
-- Q1 (added by the spec review): DEVELOPMENT.md "Design rules" says "Check OMML output by rendering it in a working
-  Word installation, compared with what Word itself produces for the same construct." This task changes the OMML
-  output, and "nothing visible changes" (section 1, 3.2) rests on the WORD-BEHAVIOR.md `m:ctrlPr` row and on the
-  `\color` spelling already giving the same OMML, not on a render of the changed inputs. Options:
-  A: add a Claude validation step that renders C1's `\textcolor` inputs and the 8 inputs of
-  `result-compare-prototype.txt` with main's and the implementation's Core (`tools/render/Measure-EquationLayout.ps1
-  -Dll`, Word closed) and expects identical PNGs, and copy the rule into 4. Constraints;
-  B: copy the rule into 4. Constraints and state that it is met by C1 (the `\textcolor` output equals the `\color`
-  output main already writes) and by R78/R102, with no render step.
+None.
