@@ -274,6 +274,8 @@ changed. Results that differ from main (`probes/result-core-readers.txt`, main 6
 
 **Later note (2027-01-01)**: In the item "Issues #34, #44, #62, #86.", issue #34 was resolved in task 20270101-amsmath-dots (issue #34).
 
+**Later note (2027-01-01)**: In the item "Issues #34, #44, #62, #86.", issue #86 was resolved in task 20270101-inline-control-insertion (issue #86).
+
 ## 6. Implementation freedom
 
 > Anything not externally observable belongs here by default. Record each decision as one line in decisions.md.

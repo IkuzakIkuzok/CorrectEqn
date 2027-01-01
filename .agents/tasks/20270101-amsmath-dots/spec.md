@@ -282,6 +282,8 @@ Sources (probes under `probes/`):
   says so.
 - Issue #86 and any other refactoring of the parser or the writer.
 
+**Later note (2027-01-01)**: In the item "Issue #86 and any other refactoring of the parser or the writer.", issue #86 was resolved in task 20270101-inline-control-insertion (issue #86).
+
 ## 6. Implementation freedom
 
 - Where the predicate lives (a static method of the parser, `LatexSymbols`, or a new internal class in
