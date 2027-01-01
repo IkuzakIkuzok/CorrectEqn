@@ -5,4 +5,5 @@ U3b arrow, blue label alone	\xrightarrow{\color[HTML]{0000FF}x}
 U4 box control colour	\color[HTML]{FF0000}a\color[HTML]{FF0000}:\color[HTML]{FF0000}b
 U5 red frac, radical sign black	ERR m:ctrlPr
 U6 red script, black base	x^{\color[HTML]{FF0000}2}
-U7 red frac, superscript uncoloured	ERR m:ctrlPr
+U7 red frac, superscript uncoloured	\color[HTML]{FF0000}\frac{\color[HTML]{FF0000}x^{\color[HTML]{FF0000}2}}{\color[HTML]{FF0000}b}
+U8 red sideset, black left corner	ERR m:ctrlPr

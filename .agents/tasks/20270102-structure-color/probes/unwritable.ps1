@@ -24,3 +24,7 @@ $x = Conv '\textcolor{red}{\frac{\sqrt{a}}{b}}'; @($x.Descendants($m + 'radPr'))
 $x = Conv '\textcolor{red}{x^{2}}'; $c = @(@($x.Descendants($m + 'e'))[0].Descendants($w + 'color')); foreach ($e in $c) { $e.Remove() }; Show 'U6 red script, black base' $x
 # U7: red fraction, inner superscript with no control colour (runs red; the superscript draws nothing).
 $x = Conv '\textcolor{red}{\frac{x^{2}}{b}}'; @($x.Descendants($m + 'sSupPr'))[0].Elements($m + 'ctrlPr').Remove(); Show 'U7 red frac, superscript uncoloured' $x
+# U8: red \sideset whose left corner is set back to automatic colour (the n-ary symbol stays red). \sideset needs display.
+$x = @(([CorrectEqn.Core.OmmlConverter]::Convert((New-Object CorrectEqn.Core.LatexInput('\textcolor{red}{\sideset{_a}{_b}\sum}', [CorrectEqn.Core.MathMode]::Display)))).Descendants($m + 'oMath'))[0]
+$c = @(@($x.Descendants($m + 'sPre'))[0].Element($m + 'sub').Descendants($w + 'color')); foreach ($e in $c) { $e.Remove() }
+try { "U8 red sideset, black left corner`t" + [CorrectEqn.Core.Writing.OmmlLatexWriter]::Write($x, [CorrectEqn.Core.MathMode]::Display) } catch { "U8 red sideset, black left corner`tERR " + $_.Exception.InnerException.Message }
