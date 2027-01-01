@@ -1,0 +1,5 @@
+x+\half	\frac{x+1}{2}
+x+{\half}	x+{\frac{1}{2}}
+a\ov b	\frac{a}{b}
+\half\over 3
+{\half}\over 3	\frac{\frac{1}{2}}{3}

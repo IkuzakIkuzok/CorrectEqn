@@ -1,5 +1,5 @@
 diff --git a/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs b/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
-index 22da3c7..b9969fe 100644
+index 22da3c7..63de185 100644
 --- a/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
 +++ b/CorrectEqn.Core/Parsing/LatexParser.Constructs.cs
 @@ -60,20 +60,27 @@ internal sealed partial class LatexParser
@@ -37,7 +37,7 @@ index 22da3c7..b9969fe 100644
              result = StyleBox(result, scope);
          }
          this.style = savedStyle;
-@@ -81,6 +88,207 @@ internal sealed partial class LatexParser
+@@ -81,6 +88,223 @@ internal sealed partial class LatexParser
          return result;
      }
  
@@ -76,18 +76,34 @@ index 22da3c7..b9969fe 100644
 +        return result;
 +    }
 +
++    // A braced group's text, or one token without braces as TeX reads an undelimited argument; with the position of
++    // its first character.
++    private (string Text, int Position) RawArgument(string command)
++    {
++        var next = Peek();
++        if (next == "{")
++        {
++            var textPosition = this.index + 1;
++            return (RawGroup(command), textPosition);
++        }
++        if (next is "" or "}") throw Error(LatexErrorKind.MissingArgument, detail: command);
++        var start = this.index;
++        Take();
++        recorder?.Raw(start, this.index);
++        return (next, start);
++    }
++
 +    private List<XElement> GeneralizedFraction(string token, int position)
 +    {
 +        var leftPosition = this.index;
 +        var left = DelimiterArgument(token);
 +        var right = DelimiterArgument(token);
 +        if ((left is null) != (right is null)) throw Error(LatexErrorKind.InvalidDelimiter, leftPosition);
-+        Peek();
-+        var thicknessPosition = this.index + 1;
-+        var bar = RuleThickness(RawGroup(token), thicknessPosition, token, position);
-+        Peek();
-+        var stylePosition = this.index + 1;
-+        MathStyle? target = RawGroup(token).Trim() switch
++        var thickness = RawArgument(token);
++        var bar = RuleThickness(thickness.Text, thickness.Position, token, position);
++        var styleArgument = RawArgument(token);
++        var stylePosition = styleArgument.Position;
++        MathStyle? target = styleArgument.Text.Trim() switch
 +        {
 +            "" => null,
 +            "0" => MathStyle.D,
@@ -296,7 +312,7 @@ index 570731a..ca08a8f 100644
              && ((scope.From == MathStyle.D) == (scope.To == MathStyle.D) || this.largeOperators[(int)scope.To] == scope.Operators
                  || fullSizeDisplay && fractionScope)
 diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
-index 005cc7e..f023dd6 100644
+index 005cc7e..d4ccb06 100644
 --- a/CorrectEqn.Core/Parsing/LatexParser.cs
 +++ b/CorrectEqn.Core/Parsing/LatexParser.cs
 @@ -75,7 +75,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?

@@ -1,0 +1,17 @@
+\genfrac{}{}{}1{a}{b}	\genfrac{}{}{}{1}{a}{b}
+\genfrac{}{}{}1{a}{b}	\tfrac{a}{b}	display
+\genfrac(){0pt}1{a}{b}	\tbinom{a}{b}	display
+\genfrac{}{}{0pt}0{a}{b}	\genfrac{}{}{0pt}{0}{a}{b}	display
+\genfrac{}{}{} 2{a}{b}	\genfrac{}{}{}{2}{a}{b}
+\genfrac{}{}{}12{b}	\genfrac{}{}{}{1}{2}{b}	display
+\genfrac{}{}0{}{a}{b}
+\genfrac{}{}x{}{a}{b}
+\genfrac{}{}\relax{}{a}{b}
+\genfrac{}{}{}4{a}{b}
+\genfrac{}{}{}\alpha{a}{b}
+\genfrac{}{}{}
+\genfrac{}{}{}1
+\genfrac{}{}{0pt}{}{a}{b}	a\atop b
+\genfrac{}{}{2pt}{}{a}{b}\over c\over d
+\genfrac{}{}{}{0}{a}{b}\over c\over d
+a\above 1pt b\over c

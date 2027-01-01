@@ -1,0 +1,2 @@
+\genfrac{}{}{}1{a}{b}	find b: b@19	replace->cd: replaced=1 skipped=0 failure=None@0 text=[\genfrac{}{}{}1{a}{cd}]
+\genfrac{}{}{}1{a}{b}	find a: a@16

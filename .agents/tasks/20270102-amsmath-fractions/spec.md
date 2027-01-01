@@ -1,6 +1,6 @@
 # amsmath fractions and roots: `\genfrac`, the infix fraction commands and `\root … \of`
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20270102-amsmath-fractions
 - Branch: agents/amsmath-fractions
 
@@ -107,6 +107,11 @@ Equation numbers: in the whole equation, `\tag`, `\notag`, `\nonumber` and `\lab
 the equation's (`\tag{1}a\over b` is `\tag{1}\frac{a}{b}`; `a\over b\tag{1}` is `\frac{a}{b}\tag{1}`;
 `\label{a}\tag{1}a\over b` is `\label{a}\tag{1}\frac{a}{b}`).
 
+Macros: macros are expanded as text before the equation is read, so a fraction command that a macro brings divides
+the sequence of the expanded text, as in LaTeX. With `\newcommand{\half}{1\over 2}`, `x+\half` is `\frac{x+1}{2}`,
+`x+{\half}` is `x+{\frac{1}{2}}` and `{\half}\over 3` is `\frac{\frac{1}{2}}{3}`; `\half\over 3` holds two commands at
+one level (`MisplacedToken` at the `\over` of the input, 5). With `\newcommand{\ov}{\over}`, `a\ov b` is `\frac{a}{b}`.
+
 Nesting: the items of the numerator and the denominator are at the level of the sequence that holds them (the
 command is not an item with arguments), so `{a\over b}` counts as `{a b}` for the limit of 255 item levels. Word's own
 limit on nested fractions applies as to `\frac`.
@@ -149,12 +154,17 @@ In `\text{…}` the commands are text, as on main (`\text{a \over b}`).
   - Only one empty (`\genfrac{}{)}…`, `\genfrac{(}{}…`): `InvalidDelimiter` at the first of the two arguments (8).
   - A token that is not a delimiter: `InvalidDelimiter` at that token (`\genfrac{x}{y}{}{}{a}{b}` → 9). A braced
     argument holding more than one token: `InvalidDelimiter` at its `{` (`\genfrac{((}{)}{}{}{a}{b}` → 8).
-- **t**: a braced argument read as text. Empty or only spaces: the normal rule. A dimension as in A, with optional
-  spaces around it (`{ 0 pt }`): all-zero digits give no rule; other values: D. Anything else: `MisplacedToken` at
-  the character after the `{` (`{abc}`, `{1mu}`, `{.}` → 13).
-- **s**: a braced argument read as text, with optional spaces: empty gives the current style (as `\frac`); `0` display,
-  `1` text, `2` script and `3` scriptscript style for the whole fraction. Anything else: `MisplacedToken` at the
-  character after the `{` (`{4}` → 15).
+- **t and s** are each a braced argument read as text, or one token without braces, as TeX reads an undelimited
+  argument (spaces before it skipped; the next argument starts right after it: `\genfrac{}{}{}12{b}` is
+  `\genfrac{}{}{}{1}{2}{b}`). Errors in an unbraced t or s are at that token.
+- **t**: Empty or only spaces: the normal rule. A dimension as in A, with optional spaces around it (`{ 0 pt }`):
+  all-zero digits give no rule; other values: D. Anything else: `MisplacedToken` at the character after the `{`
+  (`{abc}`, `{1mu}`, `{.}` → 13). One token is never a dimension (it has no unit): an unbraced t is `MisplacedToken`
+  at that token (`\genfrac{}{}0{}{a}{b}`, `\genfrac{}{}x{}{a}{b}`, `\genfrac{}{}\relax{}{a}{b}` → 12).
+- **s**: with optional spaces: empty gives the current style (as `\frac`); `0` display, `1` text, `2` script and `3`
+  scriptscript style for the whole fraction, braced or not (`\genfrac{}{}{}1{a}{b}` is `\genfrac{}{}{}{1}{a}{b}`).
+  Anything else: `MisplacedToken` at the character after the `{` (`{4}` → 15), or at the unbraced token
+  (`\genfrac{}{}{}4{a}{b}`, `\genfrac{}{}{}\alpha{a}{b}` → 14).
   - Display and text style follow the rules of `\dfrac` and `\tfrac` (exact where they are exact, including the
     display-math exceptions for fractions inside fractions), script and scriptscript style those of `\scriptstyle` and
     `\scriptscriptstyle` before a fraction; where these need approximation, D.
@@ -167,7 +177,7 @@ In `\text{…}` the commands are text, as on main (`\text{a \over b}`).
   delimiters. `\genfrac(){0pt}{}{a}{b}` and `\genfrac{(}{)}{0pt}{}{a}{b}` are `\binom{a}{b}`;
   `\genfrac{(}{)}{}{}{a}{b}` is `\left(\frac{a}{b}\right)`; `\genfrac{}{}{}{}{a}{b}` is `\frac{a}{b}`.
 - A missing argument (the end of the input): `MissingArgument` with detail `\genfrac` at the input's length
-  (`\genfrac` → 8; `\genfrac{}{}{}{}{a}` → 19).
+  (`\genfrac` → 8; `\genfrac{}{}{}` → 14; `\genfrac{}{}{}1` → 15; `\genfrac{}{}{}{}{a}` → 19).
 
 #### C. `\root d\of r`
 
@@ -200,6 +210,12 @@ In `\text{…}` the commands are text, as on main (`\text{a \over b}`).
   `{0}` or `{1}` in a superscript → `StyleSizeOnly`, as `{\scriptstyle\frac{a}{b}}`, `x^{\displaystyle\frac{a}{b}}` and
   `x^{\textstyle\frac{a}{b}}`). Its `Original` is `\genfrac` and its `Replacement` is empty.
 - Both in one `\genfrac` (`\genfrac{}{}{2pt}{0}{a}{b}` inline) give both entries.
+- Order with other errors: in strict conversion a nonzero thickness is reported where it is read, before any error
+  later in the input (`\genfrac{}{}{2pt}{}{a}{b}\over c\over d` → `UnsupportedCommand` `\genfrac` at 0;
+  `a\above 1pt b\over c` → `UnsupportedCommand` `\above` at 1). A style of `\genfrac` that needs approximation is
+  reported at the end of the parse, as for `\displaystyle`, so an error anywhere in the input comes first
+  (`\genfrac{}{}{}{0}{a}{b}\over c\over d` → `MisplacedToken` at 30). Approximate conversion reports the error
+  (`MisplacedToken` at 32, 13 and 30 for these three inputs).
 
 #### E. Read-back (writer)
 
@@ -309,12 +325,12 @@ In `\text{…}` the commands are text, as on main (`\text{a \over b}`).
        or `0pt` (no rule), and the style s is empty or 0 to 3 (display, text, script, scriptscript); `\above` and
        `\abovewithdelims` take the thickness after the command (`a\above 0pt b`)."
      - JA: 「`\over`・`\atop`・`\choose` など分子と分母の間に書くコマンドは、LaTeX と同じく、そのコマンドを含むまとまりを分けます。同じ波括弧、`\left … \right` の区間（`\left`・`\middle`・`\right` の間）、環境のセル、または数式全体のうち、コマンドより前が分子、後が分母になります。`a+b\over c` は `a+b` と `c` の分数です。`a+\frac{b}{c}` にするには `a+{b\over c}` と書きます。一つのまとまりにはこうしたコマンドを一つしか書けません。また、同じまとまりでコマンドより前に `\color` を書くとエラーになります。LaTeX ではその色が分数の線と分母にもつくためです。`\genfrac{l}{r}{t}{s}{a}{b}` の区切り記号 l と r は、両方とも空にするか両方とも指定します（なしは `.`）。線の太さ t は空（通常の線）か `0pt`（線なし）、スタイル s は空か 0〜3（ディスプレイ・テキスト・スクリプト・スクリプトスクリプト）です。`\above` と `\abovewithdelims` は、コマンドの後に太さを書きます（`a\above 0pt b`）。」
-  4. In the paragraph "`\dfrac` / `\dbinom` / `\cfrac` select display style …" / 「`\dfrac` / `\dbinom` / `\cfrac` は分数全体を…」,
-     right after the sentence "They are exact in the matching style; otherwise they follow the same approximation
-     policy." (EN) / 「現在と同じスタイルならそのまま変換でき、それ以外は同じ近似方針に従います。」 (JA), add:
-     - EN: "The style argument of `\genfrac` works in the same way (0 as `\dfrac`, 1 as `\tfrac`; 2 and 3 as
-       `\scriptstyle` and `\scriptscriptstyle` before the fraction)."
-     - JA: 「`\genfrac` のスタイルの引数も同じように働きます（0 は `\dfrac`、1 は `\tfrac`、2 と 3 は分数の前の `\scriptstyle`・`\scriptscriptstyle` と同じです）。」
+  4. A new paragraph right after the paragraph "`\dfrac` / `\dbinom` / `\cfrac` select display style …" /
+     「`\dfrac` / `\dbinom` / `\cfrac` は分数全体を…」:
+     - EN: "The style argument s of `\genfrac{l}{r}{t}{s}{a}{b}` sets the style of the whole fraction: 0 works as
+       `\dfrac`, 1 as `\tfrac`, and 2 and 3 as `\scriptstyle` and `\scriptscriptstyle` before the fraction. It is
+       exact or approximated in the same cases as these commands."
+     - JA: 「`\genfrac{l}{r}{t}{s}{a}{b}` のスタイルの引数 s は分数全体のスタイルを決めます。0 は `\dfrac`、1 は `\tfrac`、2 と 3 は分数の前の `\scriptstyle`・`\scriptscriptstyle` と同じように働きます。そのまま変換できる場合と近似になる場合も、これらのコマンドと同じです。」
   5. Approximate conversion, right after the paragraph "Options of `\sfrac[instance]{a}[separator]{b}` …" / 「`\sfrac[instance]{a}[separator]{b}`、… のオプションは…」, a new paragraph:
      - EN: "A rule thickness other than zero in `\genfrac`, `\above` or `\abovewithdelims` is rejected in strict
        conversion. Word draws a fraction rule in one thickness only, so approximate conversion draws the normal rule
@@ -393,7 +409,8 @@ In `\text{…}` the commands are text, as on main (`\text{a \over b}`).
 
 Expected values come from the prototype (`probes/result-core-proto.txt`, `result-core2-proto.txt`,
 `result-style-proto.txt`, `result-extra-proto.txt`, `result-writer-proto.txt`, `result-find-proto.txt`,
-`result-timing-proto.txt`, `result-suggestions-diff.txt`) and, for main, the matching `result-*-main.txt`. Strict inline
+`result-timing-proto.txt`, `result-suggestions-diff.txt`; for the decisions of section 9: `result-q-proto.txt`,
+`result-macros-proto.txt`, `result-find2-proto.txt`) and, for main, the matching `result-*-main.txt`. Strict inline
 conversion unless stated; "display" marks display math. "A ≡ B": A and B give the same `m:oMath` (`XNode.DeepEquals`)
 in strict conversion and in approximate conversion (where the strict conversion of both fails, in approximate
 conversion only, as stated). Pairs and rows marked † are not in the result files: they come from the spec reviews'
@@ -414,6 +431,7 @@ each pair gave the same `m:oMath` in both modes and each error or approximation 
 | Boundaries † | `a\over -b` ≡ `\frac{a}{-b}`; `a-\over b` ≡ `\frac{a-}{b}`; `a=\over b` ≡ `\frac{a=}{b}`; `a\over =b` ≡ `\frac{a}{=b}`; `x: \over y` ≡ `\frac{x:}{y}`; `12\over 34` ≡ `\frac{12}{34}`; `1.\over 5` ≡ `\frac{1.}{5}`; `a'\over b` ≡ `\frac{a'}{b}`; `a\over^2 b` ≡ `\frac{a}{^2 b}`; `a\,\over b` ≡ `\frac{a\,}{b}`; `\sin\over x` ≡ `\frac{\sin}{x}` (inline and display); `\sin(x)\over y` ≡ `\frac{\sin(x)}{y}`; `a\over\sin(x)` ≡ `\frac{a}{\sin(x)}`; display: `\sum_i\over b` ≡ `\frac{\sum_i}{b}`, `a\over\sum_i b` ≡ `\frac{a}{\sum_i b}` |
 | Style and colour | `{\displaystyle a\over b}` ≡ `{\frac{\displaystyle a}{b}}`; `\scriptstyle a\over b` ≡ `\frac{\scriptstyle a}{b}`; `a\over\scriptstyle b` ≡ `\frac{a}{\scriptstyle b}`; `{a\over\color{red}b c}` ≡ `{\frac{a}{\color{red}bc}}`; `\color{red}{a\over b}` ≡ `\color{red}{\frac{a}{b}}`; `\textcolor{red}{a\over b}` ≡ `\textcolor{red}{\frac{a}{b}}`; `\textcolor{red}{a\atop b}` ≡ `\textcolor{red}{\genfrac{}{}{0pt}{}{a}{b}}`; `\textcolor{red}{n\brack k}` ≡ `\textcolor{red}{\genfrac{[}{]}{0pt}{}{n}{k}}` |
 | Numbers, display | `a\over b\tag{1}` ≡ `\frac{a}{b}\tag{1}`; `\tag{1}a\over b` ≡ `\tag{1}\frac{a}{b}`; `\label{x}a\over b` ≡ `\label{x}\frac{a}{b}`; `a\over b\label{x}` ≡ `\frac{a}{b}\label{x}`; `\label{a}\tag{1}a\over b` ≡ `\label{a}\tag{1}\frac{a}{b}`; `a\over b\notag` ≡ `\frac{a}{b}\notag`; † `a\over b\nonumber` ≡ `\frac{a}{b}\nonumber` |
+| Macros (definitions `\newcommand{\half}{1\over 2}\newcommand{\ov}{\over}`) | `x+\half` ≡ `\frac{x+1}{2}`; `x+{\half}` ≡ `x+{\frac{1}{2}}`; `{\half}\over 3` ≡ `\frac{\frac{1}{2}}{3}`; `a\ov b` ≡ `\frac{a}{b}` |
 | Text | `\text{a \over b}` gives what main gives (read back as `\text{a \textbackslash{}over b}`) |
 
 **C2 — `\genfrac` (theory): each input ≡ the spelling after it:** `\genfrac{}{}{}{}{a}{b}` ≡ `\frac{a}{b}`;
@@ -431,6 +449,10 @@ display `\genfrac{(}{)}{0pt}{1}{a}{b}` ≡ `\tbinom{a}{b}`; `x^{\genfrac{}{}{}{2
 `\dfrac{a}{b}`, `\genfrac{(}{)}{0pt}{0}{a}{b}` ≡ `\dbinom{a}{b}`, `\genfrac{}{}{}{2}{a}{b}` ≡
 `{\scriptstyle\frac{a}{b}}` and `\genfrac{}{}{}{3}{a}{b}` ≡ `{\scriptscriptstyle\frac{a}{b}}` (inline and display),
 `x^{\genfrac{}{}{}{0}{a}{b}}` ≡ `x^{\dfrac{a}{b}}`, `\genfrac{}{}{2pt}{}{a}{b}` ≡ `\frac{a}{b}`.
+Unbraced t and s: `\genfrac{}{}{}1{a}{b}` ≡ `\genfrac{}{}{}{1}{a}{b}` (inline), and ≡ `\tfrac{a}{b}` (display); display
+`\genfrac(){0pt}1{a}{b}` ≡ `\tbinom{a}{b}`; display `\genfrac{}{}{0pt}0{a}{b}` ≡ `\genfrac{}{}{0pt}{0}{a}{b}`; display
+`\genfrac{}{}{}12{b}` ≡ `\genfrac{}{}{}{1}{2}{b}`; in approximate conversion `\genfrac{}{}{} 2{a}{b}` ≡
+`\genfrac{}{}{}{2}{a}{b}`.
 
 **C3 — `\root` (theory): each input ≡ the spelling after it:** `\root 3\of x` and `\root {3}\of x` ≡ `\sqrt[3]{x}`;
 `\root 3\of {x+1}` ≡ `\sqrt[3]{x+1}`; `\root n+1\of x^2` ≡ `\sqrt[n+1]{x}^2`; `\root\of x` ≡ `\sqrt[]{x}`; in
@@ -452,10 +474,21 @@ approximate conversion, `\root \leftroot{2}3\of x` ≡ `\sqrt[\leftroot{2}3]{x}`
 | `\genfrac{x}{y}{}{}{a}{b}` | `InvalidDelimiter` | 9 | empty |
 | `\genfrac{}{}{abc}{}{a}{b}` / `\genfrac{}{}{1mu}{}{a}{b}` / `\genfrac{}{}{.}{}{a}{b}` | `MisplacedToken` | 13 | empty |
 | `\genfrac{}{}{}{4}{a}{b}` | `MisplacedToken` | 15 | empty |
-| `\genfrac` / `\genfrac{}{}{}{}{a}` | `MissingArgument` | 8 / 19 | `\genfrac` |
+| `\genfrac{}{}0{}{a}{b}` / `\genfrac{}{}x{}{a}{b}` / `\genfrac{}{}\relax{}{a}{b}` | `MisplacedToken` | 12 | empty |
+| `\genfrac{}{}{}4{a}{b}` / `\genfrac{}{}{}\alpha{a}{b}` | `MisplacedToken` | 14 | empty |
+| `\genfrac` / `\genfrac{}{}{}` / `\genfrac{}{}{}1` / `\genfrac{}{}{}{}{a}` | `MissingArgument` | 8 / 14 / 15 / 19 | `\genfrac` |
 | `\root 3 x` / `{\root 3} \of x` / `\root 3\of` | `MissingArgument` | 0 / 1 / 10 | `\root` |
 | `a\above 0pt\relax b` | `UnsupportedCommand` | 11 | `\relax` |
 | † `a\of b` (as on main) | `UnsupportedCommand` | 1 | `\of` |
+| Macros as in C1: `\half\over 3` | `MisplacedToken` | 5 | empty |
+
+Inputs with more than one error (3.2 D, order):
+
+| Input | Strict | Approximate |
+|---|---|---|
+| `\genfrac{}{}{2pt}{}{a}{b}\over c\over d` | `UnsupportedCommand` at 0, `\genfrac` | `MisplacedToken` at 32 |
+| `a\above 1pt b\over c` | `UnsupportedCommand` at 1, `\above` | `MisplacedToken` at 13 |
+| `\genfrac{}{}{}{0}{a}{b}\over c\over d` | `MisplacedToken` at 30 | `MisplacedToken` at 30 |
 
 **C5 — approximations (theory):** strict conversion fails with `UnsupportedCommand` (detail, position); approximate
 conversion gives the list (`Original` → `Replacement`, kind), in this order, and the OMML of C1/C2 where named.
@@ -466,7 +499,7 @@ conversion gives the list (`Original` → `Replacement`, kind), in this order, a
 | `a\abovewithdelims() 1pt b` (≡ `\left(\frac{a}{b}\right)`) | `\abovewithdelims`, 1 | `\abovewithdelims…` → `\overwithdelims…` (Replacement) |
 | `\genfrac{}{}{2pt}{}{a}{b}` | `\genfrac`, 0 | `\genfrac{…}{…}{…}{…}{a}{b}` → `\genfrac{…}{…}{}{…}{a}{b}` (Replacement) |
 | `\genfrac{}{}{}{0}{a}{b}`, `\genfrac{(}{)}{0pt}{0}{a}{b}`, `\genfrac{[}{]}{0pt}{0}{a}{b}` | `\genfrac`, 0 | `\genfrac` → empty (StyleNotApplied) |
-| `\genfrac{}{}{}{2}{a}{b}`, `\genfrac{}{}{}{3}{a}{b}` (inline and display) | `\genfrac`, 0 | `\genfrac` → empty (StyleSizeOnly) |
+| `\genfrac{}{}{}{2}{a}{b}`, `\genfrac{}{}{}{3}{a}{b}` (inline and display), `\genfrac{}{}{} 2{a}{b}` | `\genfrac`, 0 | `\genfrac` → empty (StyleSizeOnly) |
 | `x^{\genfrac{}{}{}{0}{a}{b}}`, † `x^{\genfrac{}{}{}{1}{a}{b}}` (≡ `x^{\textstyle\frac{a}{b}}` in approximate conversion) | `\genfrac`, 3 | `\genfrac` → empty (StyleSizeOnly) |
 | `\genfrac{}{}{2pt}{0}{a}{b}` | `\genfrac`, 0 | the thickness entry, then `\genfrac` (StyleNotApplied) |
 | `\genfrac{}{}{2pt}{}{a}{b}\above 1pt c` | `\genfrac`, 0 | the `\genfrac` thickness entry, then the `\above` entry |
@@ -519,6 +552,7 @@ a bar fraction in `[` `]` → `\left[\frac{a}{b}\right]`; an `m:f` of type `lin`
 | `\root3\of x` | `3` | 5 | `n` | `\root n\of x` |
 | `\root {3}\of x` | `3` | 7 | `n+1` | `\root {n+1}\of x` |
 | `\root 3\of x` | `\root 3\of x` | 0 | — | — |
+| `\genfrac{}{}{}1{a}{b}` | `b` / `a` | 19 / 16 | `cd` (for `b`) | `\genfrac{}{}{}1{a}{cd}` |
 | `\frac{a}{b}` | `b` | 9 | `c\over d` | `\frac{a}{c\over d}` |
 
 On main each text above but the last fails with `TextUnreadable` (`result-find-main.txt`).
@@ -543,7 +577,8 @@ On main each text above but the last fails with `TextUnreadable` (`result-find-m
 | C10 | `ReferenceConsistencyTests` and `DocumentLinksTests` with the new text | pass | R7 | Automated |
 | C11 | The full Core suite | every existing test passes unchanged, except the count of C8 (section 4) | R4, R5 | Automated |
 | V1 | Claude: `Compare-ConversionOutputs.ps1 -Readers`, main's Core (built outside the repository) against the implementation's, each copied to a scratch folder | every differing case has an input holding `\genfrac`, `\root` or one of the nine names as a control word (the string literals of the new tests) | R5 | Automated (Claude) |
-| V2 | Claude: `probes/core-equiv.ps1` with the implementation's Core on `cases-core.txt`, `cases-core2.txt`, `cases-style.txt`, `cases-extra.txt`; `find-structure.ps1` on `cases-find.txt`; `writer-omml.ps1`; `timing.ps1`; `suggestions.ps1` | the same output as `result-*-proto.txt` (timings: within the limits of C12) | R1–R6 | Automated (Claude) |
+| V2 | Claude: `probes/core-equiv.ps1` with the implementation's Core on `cases-core.txt`, `cases-core2.txt`, `cases-style.txt`, `cases-extra.txt`, `cases-q.txt`, `cases-macros.txt` (with `-Macros` holding the definitions of
+C1); `find-structure.ps1` on `cases-find.txt` and `cases-find2.txt`; `writer-omml.ps1`; `timing.ps1`; `suggestions.ps1` | the same output as `result-*-proto.txt` (timings: within the limits of C12) | R1–R6 | Automated (Claude) |
 | W1 | `Test-EditorReadBack.ps1`, new rows | see below | R4 | Automated (Claude, Word checks) |
 | W2 | Claude, Word closed, test automation build of the implementation: `probes/fraction-storage.ps1` and `probes/fraction-editing.ps1` run through `Invoke-OnOwnDesktop.ps1` | `result-fraction-storage.txt` and `result-fraction-editing.txt` unchanged (`git diff --exit-code` on the two files, which must be committed before the run: an untracked file shows no diff) | R1, R4 | Automated (Claude) |
 
@@ -592,33 +627,12 @@ Word checks (Claude, Word closed): build with `-p:EnableTestAutomation=true`, th
 
 ## 9. Open questions
 
-Open (added by the spec review):
+None open. Questions of the spec reviews, decided by the human (2027-01-02, all as recommended):
 
-- Which error is reported when an input holds more than one of the errors of A–D is not fixed. The prototype throws a
-  thickness error in strict conversion where it reads it, but defers a `\genfrac` style error to the end of the
-  parse as for `\displaystyle` (strict `\genfrac{}{}{2pt}{}{a}{b}\over c\over d` → `UnsupportedCommand` at 0;
-  strict `\genfrac{}{}{}{0}{a}{b}\over c\over d` → `MisplacedToken` at 30; strict `a\above 1pt b\over c` →
-  `UnsupportedCommand` at 1, approximate → `MisplacedToken` at 13). Options: A: fix the prototype's order in 3.2 D
-  and add these three as C4/C5 rows; B: leave it to the implementation (section 6) and test only single errors.
-  Recommendation (Claude): A, the order the prototype takes from the existing machinery, so that tests fix it.
-- A fraction command in a macro definition is not covered by 3.2 or section 7, though section 1 names preamble macros
-  as a source. Macros are expanded as text before parsing, so the prototype follows TeX: with
-  `\newcommand{\half}{1\over 2}`, `x+\half` → `\frac{x+1}{2}` and `x+{\half}` → `x+\frac{1}{2}`; with
-  `\newcommand{\ov}{\over}`, `a\ov b` → `\frac{a}{b}` (spec review run, 2027-01-02). Options: A: state this in 3.2 A
-  and add these as C1 cases (with the macros); B: leave macros unstated. Recommendation (reviewer): A, so that the
-  text search of 3.2 G cannot be made on the unexpanded input.
-- An unbraced t or s of `\genfrac` is not covered by 3.2 B (which says "a braced argument" and gives
-  `MissingArgument` only at the end of the input). The prototype gives `MissingArgument` `\genfrac` at the unbraced
-  token (`\genfrac{}{}{}1{a}{b}` → 14, `\genfrac{}{}0{}{a}{b}` → 12); TeX reads a single unbraced token there as the
-  argument. Options: A: fix the prototype's error in 3.2 B and add these as C4 rows; B: accept one unbraced token as
-  TeX does (and state the result).
-  Recommendation (Claude): B, as the delimiter arguments of 3.2 B already accept one unbraced token.
-- Item 4 of the reference changes in 3.3 appends a sentence to an existing paragraph, while the rule from DEVELOPMENT.md
-  "User documentation" (section 4) says "Keep one feature per paragraph; start a new paragraph rather than appending
-  to an existing one." Options: A: keep it (the sentence extends the same feature, the style of the fraction
-  commands); B: make it a new paragraph right after that one (its wording then needs to name `\dfrac` / `\tfrac`
-  instead of "in the same way").
-  Recommendation (Claude): B, as the rule asks.
+- Q1, the order when an input holds more than one error: A, the prototype's order is fixed in 3.2 D, with rows in C4.
+- Q2, fraction commands brought by macros: A, stated in 3.2 A, with cases in C1 and C4.
+- Q3, an unbraced t or s of `\genfrac`: B, one token is read as TeX reads it (3.2 B), with cases in C2, C4, C5, C7.
+- Q4, the reference text on the style of `\genfrac`: B, a new paragraph (3.3, item 4).
 
 Decisions the human approved before the spec was written (2027-01-02), recorded here:
 

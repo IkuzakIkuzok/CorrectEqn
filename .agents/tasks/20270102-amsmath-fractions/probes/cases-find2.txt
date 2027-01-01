@@ -1,0 +1,2 @@
+\genfrac{}{}{}1{a}{b}	b	cd
+\genfrac{}{}{}1{a}{b}	a

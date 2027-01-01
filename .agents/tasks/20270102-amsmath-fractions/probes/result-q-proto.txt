@@ -1,0 +1,17 @@
+\genfrac{}{}{}1{a}{b}	S:SAME	W=\frac{a}{b}	A:SAME
+\genfrac{}{}{}1{a}{b}	S:SAME	W=\tfrac{a}{b}	A:SAME
+\genfrac(){0pt}1{a}{b}	S:SAME	W=\tbinom{a}{b}	A:SAME
+\genfrac{}{}{0pt}0{a}{b}	S:SAME	W=\genfrac{}{}{0pt}{}{a}{b}	A:SAME
+\genfrac{}{}{} 2{a}{b}	S:ERR UnsupportedCommand@0 \genfrac	A:approx[\genfrac->(StyleSizeOnly)]	A:SAME
+\genfrac{}{}{}12{b}	S:SAME	W=\tfrac{2}{b}	A:SAME
+\genfrac{}{}0{}{a}{b}	S:ERR MisplacedToken@12 	A:ERR MisplacedToken@12 
+\genfrac{}{}x{}{a}{b}	S:ERR MisplacedToken@12 	A:ERR MisplacedToken@12 
+\genfrac{}{}\relax{}{a}{b}	S:ERR MisplacedToken@12 	A:ERR MisplacedToken@12 
+\genfrac{}{}{}4{a}{b}	S:ERR MisplacedToken@14 	A:ERR MisplacedToken@14 
+\genfrac{}{}{}\alpha{a}{b}	S:ERR MisplacedToken@14 	A:ERR MisplacedToken@14 
+\genfrac{}{}{}	S:ERR MissingArgument@14 \genfrac	A:ERR MissingArgument@14 \genfrac
+\genfrac{}{}{}1	S:ERR MissingArgument@15 \genfrac	A:ERR MissingArgument@15 \genfrac
+\genfrac{}{}{0pt}{}{a}{b}	S:SAME	W=\genfrac{}{}{0pt}{}{a}{b}	A:SAME
+\genfrac{}{}{2pt}{}{a}{b}\over c\over d	S:ERR UnsupportedCommand@0 \genfrac	A:ERR MisplacedToken@32 
+\genfrac{}{}{}{0}{a}{b}\over c\over d	S:ERR MisplacedToken@30 	A:ERR MisplacedToken@30 
+a\above 1pt b\over c	S:ERR UnsupportedCommand@1 \above	A:ERR MisplacedToken@13 

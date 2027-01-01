@@ -1,0 +1,5 @@
+x+\half	S:SAME	W=\frac{x+1}{2}	A:SAME
+x+{\half}	S:SAME	W=x+\frac{1}{2}	A:SAME
+a\ov b	S:SAME	W=\frac{a}{b}	A:SAME
+\half\over 3	S:ERR MisplacedToken@5 	A:ERR MisplacedToken@5 
+{\half}\over 3	S:SAME	W=\frac{\frac{1}{2}}{3}	A:SAME

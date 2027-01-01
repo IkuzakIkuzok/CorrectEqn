@@ -1,15 +1,16 @@
 # Converts each line of a case file with a copied Core (-Dll): input <TAB> equivalent spelling <TAB> mode (inline when
 # empty). Prints, for strict (S) and approximate (A) conversion, SAME/DIFF against the equivalent spelling (XNode.DeepEquals
 # of the m:oMath), the approximation list (Original->Replacement(Kind)), or the error (kind@position detail); W is the
-# writer's read-back of the strict result.
-param([string]$Dll, [string]$In)
+# writer's read-back of the strict result. -Macros: macro definitions (LatexMacros.Parse) used for every case.
+param([string]$Dll, [string]$In, [string]$Macros = '')
 Add-Type -AssemblyName System.Xml.Linq
 Add-Type -Path $Dll
 $m = [Xml.Linq.XNamespace]'http://schemas.openxmlformats.org/officeDocument/2006/math'
+$macroSet = if ($Macros) { [CorrectEqn.Core.Latex.LatexMacros]::Parse($Macros) } else { [CorrectEqn.Core.Latex.LatexMacros]::Empty }
 function Conv([string]$s, $kind, [bool]$approx) {
   $i = [CorrectEqn.Core.LatexInput]::new($s, $kind)
-  if ($approx) { $r = [CorrectEqn.Core.OmmlConverter]::ConvertApproximately($i, [CorrectEqn.Core.Latex.LatexMacros]::Empty); @($r.Paragraph.Descendants($m + 'oMath'))[0], $r.Approximations }
-  else { @(([CorrectEqn.Core.OmmlConverter]::Convert($i, [CorrectEqn.Core.Latex.LatexMacros]::Empty)).Descendants($m + 'oMath'))[0], $null }
+  if ($approx) { $r = [CorrectEqn.Core.OmmlConverter]::ConvertApproximately($i, $macroSet); @($r.Paragraph.Descendants($m + 'oMath'))[0], $r.Approximations }
+  else { @(([CorrectEqn.Core.OmmlConverter]::Convert($i, $macroSet)).Descendants($m + 'oMath'))[0], $null }
 }
 function Err($e) { while ($e.InnerException) { $e = $e.InnerException }; if ($e.Kind) { "ERR $($e.Kind)@$($e.Position) $($e.Detail)" } else { "ERR $($e.GetType().Name) $($e.Message)" } }
 foreach ($line in Get-Content -LiteralPath $In -Encoding UTF8) {
