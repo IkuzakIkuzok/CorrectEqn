@@ -75,6 +75,9 @@
 > Each case must fail if the behavior it covers breaks.
 > Every expected value (text, selection, output, counts) is copied from a run or probe of the current build or of a
 > prototype, and the run is named; never derived from the input keys or from memory.
+> Before the first spec review, stage the spec and its probes and run `sh .githooks/check-local-paths.sh --index`;
+> respell any LaTeX it reports (a letter, a colon and a backslash; `\\` followed by two names) in the spec, the probes
+> and the planned tests, instead of adding an exception.
 > A probe that gives a Word expectation performs the add-in's own operation through its checks (calling the add-in's
 > code or the harness); a probe that drives Word directly shows only Word's behaviour. Before using its result, check
 > each case's place and range (a comment, a whole equation's range) against the add-in's checks and preparation.
