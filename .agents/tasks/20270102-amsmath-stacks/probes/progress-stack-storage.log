@@ -1,0 +1,21 @@
+﻿09:56:52 start
+09:56:55 harness started
+09:56:55 [1] conversion [$x\begin{subarray}{l}ab\\c\end{subarray}$]
+09:56:56 [1] reopening
+09:56:57 [2] conversion [$x\begin{smallmatrix}ab\\c\end{smallmatrix}$]
+09:56:58 [2] reopening
+09:56:58 [3] conversion [$$\sum_{\substack{i<n\\j>0}}a_{ij}$$]
+09:56:59 [3] reopening
+09:57:00 [4] conversion [$$\sum_{\begin{subarray}{l}i<n\\j>0\end{subarray}}a_{ij}$$]
+09:57:00 [4] reopening
+09:57:01 [5] conversion [$\sum_{\substack{i<n\\j>0}}a$]
+09:57:01 [5] reopening
+09:57:02 [6] conversion [$x_{\begin{subarray}{l}ab\\c\end{subarray}}$]
+09:57:02 [6] reopening
+09:57:03 [7] conversion [$\substack{a\\b}$]
+09:57:03 [7] reopening
+09:57:04 [8] conversion [$\textcolor{red}{x\begin{subarray}{l}ab\\c\end{subarray}}$]
+09:57:04 [8] reopening
+09:57:05 [9] conversion [$a\mspace{3mu}b\mspace{18mu}c$]
+09:57:05 [9] reopening
+09:57:06 stopped

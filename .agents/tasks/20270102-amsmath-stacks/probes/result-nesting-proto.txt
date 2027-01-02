@@ -1,0 +1,20 @@
+70 substack	converts
+70 smallmatrix	converts
+70 subarray	converts
+70 unbraced	ERR MissingArgument@22 \substack
+85 substack	ERR NestingLimit@1066 
+85 smallmatrix	ERR NestingLimit@1804 
+85 subarray	ERR NestingLimit@1804 
+85 unbraced	ERR MissingArgument@22 \substack
+130 substack	ERR NestingLimit@1066 
+130 smallmatrix	ERR NestingLimit@1804 
+130 subarray	ERR NestingLimit@1804 
+130 unbraced	ERR MissingArgument@22 \substack
+300 substack	ERR NestingLimit@3302 
+300 smallmatrix	ERR NestingLimit@5588 
+300 subarray	ERR NestingLimit@5588 
+300 unbraced	ERR MissingArgument@22 \substack
+2000 substack	ERR NestingLimit@3302 
+2000 smallmatrix	ERR NestingLimit@5588 
+2000 subarray	ERR NestingLimit@5588 
+2000 unbraced	ERR MissingArgument@22 \substack

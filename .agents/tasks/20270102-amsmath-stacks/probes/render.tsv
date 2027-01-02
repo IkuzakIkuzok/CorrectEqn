@@ -1,0 +1,11 @@
+# Render samples for 20270102-amsmath-stacks, prototype Core. L: subarray{l}; C: the centred stack with the same
+# characters (smallmatrix at text level, \substack in a limit). Compare the alignment of the lines and their size.
+L1	Inline	x\begin{subarray}{l}abc\\d\end{subarray}y
+C1	Inline	x\begin{smallmatrix}abc\\d\end{smallmatrix}y
+L2	Display	x\begin{subarray}{l}abc\\d\end{subarray}y
+C2	Display	x\begin{smallmatrix}abc\\d\end{smallmatrix}y
+L3	Display	\sum_{\begin{subarray}{l}i<n\\j\end{subarray}}a_{ij}
+C3	Display	\sum_{\substack{i<n\\j}}a_{ij}
+L4	Inline	\sum_{\begin{subarray}{l}i<n\\j\end{subarray}}a_{ij}
+C4	Inline	\sum_{\substack{i<n\\j}}a_{ij}
+C5	Display	\prod_{\substack{p\text{ prime}\\p<n}}p

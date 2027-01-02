@@ -1,0 +1,5 @@
+x_{y_{\begin{subarray}{c}a\end{subarray}}}	x_{y_{\begin{smallmatrix}a\end{smallmatrix}}}
+\begin{subarray}{l}\frac ab\\c\end{subarray}		display
+x_{y_{\begin{subarray}{l}a\\b\end{subarray}}}
+x_{y_{\substack{a\\b}}}\mspace{2mu}
+\substack{a\\b}\mspace{2mu}\begin{subarray}{l}\frac ab\end{subarray}		display

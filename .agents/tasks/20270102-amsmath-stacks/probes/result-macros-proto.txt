@@ -1,0 +1,8 @@
+a\thin b	S:SAME	W=a\,b	R=SAME	A:SAME
+a\sp{3mu}b	S:SAME	W=a\,b	R=SAME	A:SAME
+a\sp{2mu}b	S:ERR UnsupportedCommand@1 \mspace	A:approx[\mspace{2mu}->\,(Replacement)]	A:SAME
+a\mspace{\w}b	S:SAME	W=a\,b	R=SAME	A:SAME
+a\sp\w b	S:SAME	W=a\,b	R=SAME	A:SAME
+\sum_{\mylim{i}{j}}a	S:SAME	W=\sum_{\substack{i\\j}}a	R=SAME	A:SAME
+\sum_{\st{i\\j}}a	S:SAME	W=\sum_{\substack{i\\j}}a	R=SAME	A:SAME
+\sum_{\substack{\row}}a	S:SAME	W=\sum_{\substack{i\\j}}a	R=SAME	A:SAME

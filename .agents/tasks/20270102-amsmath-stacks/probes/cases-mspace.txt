@@ -1,0 +1,81 @@
+# mspace against the spacing commands
+a\mspace{3mu}b	a\,b
+a\mspace{4mu}b	a\:b
+a\mspace{5mu}b	a\;b
+a\mspace{9mu}b	a\enspace b
+a\mspace{18mu}b	a\quad b
+a\mspace{36mu}b	a\qquad b
+a\mspace{0mu}b	ab
+a\mspace{-3mu}b	a\!b
+a\mspace{-18mu}b	ab
+a\mspace{2mu}b	a\,b
+a\mspace{1mu}b	ab
+a\mspace{1.5mu}b	ab
+a\mspace{1.6mu}b	a\,b
+a\mspace{6mu}b	a\;b
+a\mspace{7mu}b	a\;b
+a\mspace{8mu}b	a\enspace b
+a\mspace{13.5mu}b	a\enspace b
+a\mspace{27mu}b	a\quad b
+a\mspace{100mu}b	a\qquad b
+a\mspace{3.0mu}b	a\,b
+a\mspace{3,0mu}b	a\,b
+a\mspace{3.mu}b	a\,b
+a\mspace{.5mu}b	ab
+a\mspace{ 3 mu }b	a\,b
+a\mspace{3MU}b	a\,b
+a\mspace{3Mu}b	a\,b
+a\mspace{+3mu}b	a\,b
+a\mspace{- 3mu}b	ab
+a\mspace{--3mu}b
+a\mspace{\thinmuskip}b	a\,b
+a\mspace{\medmuskip}b	a\:b
+a\mspace{\thickmuskip}b	a\;b
+a\mspace{-\thickmuskip}b	ab
+a\mspace{2\thinmuskip}b	a\;b
+a\mspace{6\thinmuskip}b	a\quad b
+a\mspace{1.5\thinmuskip}b	a\:b
+a\mspace{\THINMUSKIP}b
+a\mspace{\muskip0}b
+a\mspace{3mu plus 1mu}b	a\,b
+a\mspace{3mu minus 1mu}b	a\,b
+a\mspace{3mu plus 1mu minus 2mu}b	a\,b
+a\mspace{3mu plus 1fil}b	a\,b
+a\mspace{3mu plus 1fill}b	a\,b
+a\mspace{3mu plus 1filll}b	a\,b
+a\mspace{3mu plus 1fillll}b
+a\mspace{3mu plus 1pt}b
+a\mspace{3mu plus\thinmuskip}b	a\,b
+a\mspace{3muplus1mu}b	a\,b
+a\mspace{3mu PLUS 1mu}b	a\,b
+a\mspace{3mu minus 1mu plus 1mu}b
+a\mspace{3pt}b
+a\mspace{3em}b
+a\mspace{3}b
+a\mspace{mu}b
+a\mspace{}b
+a\mspace{ }b
+a\mspace{3 m u}b
+a\mspace{3mu 4mu}b
+a\mspace{3mu}{}b	a\,{}b
+a\mspace3mub
+a\mspace{3mu
+a\mspace
+\mspace{3mu}	\,
+x_{a\mspace{3mu}b}	x_{a\,b}
+x_{a\mspace{2mu}b}	x_{a\,b}
+\sin\mspace{3mu}x	\sin\,x
+\sin\mspace{-3mu}x	\sin\!x
+\sin\mspace{18mu}x	\sin\quad x
+\sin\mspace{2mu}x	\sin\,x
+\operatorname{a\mspace{3mu}b}	\operatorname{a\,b}
+\operatorname{a\mspace{-3mu}b}	\operatorname{a\!b}
+\text{a\mspace{3mu}b}
+\mathrm{a\mspace{3mu}b}	\mathrm{a\,b}
+\color{red}a\mspace{3mu}b	\color{red}a\,b
+a\mspace{2mu}b\mspace{2mu}c\mspace{7mu}d\mspace{1mu}e	a\,b\,c\;de
+\begin{aligned}a&\mspace{18mu}b\end{aligned}	\begin{aligned}a&\quad b\end{aligned}	display
+a\mspace{3mu}\over b	a\,\over b
+\sqrt[\mspace{3mu}n]{x}	\sqrt[\,n]{x}
+\frac{\mspace{3mu}}{b}	\frac{\,}{b}
+\xrightarrow{\mspace{3mu}}	\xrightarrow{\,}

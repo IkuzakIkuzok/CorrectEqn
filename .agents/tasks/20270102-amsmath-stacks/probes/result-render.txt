@@ -1,0 +1,10 @@
+Render checks (tools/render/Invoke-ConversionRender.ps1, prototype Core, hidden Word 16.0, 2027-01-02), read by eye.
+Every sample was inserted and survived saving and reopening ("missing: none" for each case).
+
+render.tsv (L: subarray{l}, C: the centred stack with the same characters):
+- L1/C1 (inline), L2/C2 (display), x ... y at text level: both draw abc over d at script size, beside x and y at the
+  same height; in L the d starts at the left edge of abc, in C it is centred under abc. The widths and gaps are the same.
+- L3/C3 (display \sum): both stacks are drawn under the sum at the limit's size; L3's lines start at the same left edge
+  (i<n, j), C3's j is centred under i<n.
+- L4/C4 (inline \sum): the stack is the subscript beside the sum, at the same size in both; L4 left-aligned, C4 centred.
+- C5 (display \prod with \text{ prime} in a line): the two lines are drawn under the product, centred, the text upright.

@@ -1,0 +1,481 @@
+diff --git a/CorrectEqn.Core/Latex/LatexSymbols.cs b/CorrectEqn.Core/Latex/LatexSymbols.cs
+index ca2ba8c..caaa9cd 100644
+--- a/CorrectEqn.Core/Latex/LatexSymbols.cs
++++ b/CorrectEqn.Core/Latex/LatexSymbols.cs
+@@ -568,7 +568,7 @@ internal static class LatexSymbols
+ 
+     internal static readonly HashSet<string> Environments = new(StringComparer.Ordinal)
+     {
+-        "array", "smallmatrix", "matrix", "pmatrix", "bmatrix", "Bmatrix", "vmatrix", "Vmatrix",
++        "array", "smallmatrix", "subarray", "matrix", "pmatrix", "bmatrix", "Bmatrix", "vmatrix", "Vmatrix",
+         "cases", "aligned", "gathered", "split",
+         "equation", "equation*", "align", "align*", "gather", "gather*",
+     };
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
+index ea432a3..630694f 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
+@@ -32,6 +32,18 @@ internal sealed partial class LatexParser
+                 _ => throw Error(LatexErrorKind.UnsupportedEnvironment, position, name + "[" + option + "]"),
+             };
+         }
++        // subarray has one column of script-style lines, centred or flush left.
++        var subarrayLeft = false;
++        if (name == "subarray")
++        {
++            var raw = RawGroup(@"\begin");
++            subarrayLeft = raw.Trim() switch
++            {
++                "c" => false,
++                "l" => true,
++                _ => throw Error(LatexErrorKind.UnsupportedEnvironment, position, "subarray{" + raw + "}"),
++            };
++        }
+         ArraySpecification? columns = null;
+         if (name == "array")
+         {
+@@ -44,9 +56,10 @@ internal sealed partial class LatexParser
+         }
+         var savedStyle = this.style;
+         var savedReducedContext = this.reducedContext;
+-        var smallScope = name == "smallmatrix" ? StartStyle(MathStyle.S, @"\begin{smallmatrix}", position) : null;
++        var small = name is "smallmatrix" or "subarray";
++        var smallScope = small ? StartStyle(MathStyle.S, @"\begin{" + name + "}", position) : null;
+         if (smallScope is null) this.fixedStyles++;
+-        var matrix = name is "cases" or "array" || name.EndsWith("matrix", StringComparison.Ordinal);
++        var matrix = name is "cases" or "array" or "subarray" || name.EndsWith("matrix", StringComparison.Ordinal);
+         var equation = name is "equation" or "equation*";
+         var alignment = name is "align" or "align*" or "aligned" or "split";
+         var automatic = name is "equation" or "align" or "gather";
+@@ -68,13 +81,13 @@ internal sealed partial class LatexParser
+             var cells = new List<XElement>();
+             while (true)
+             {
+-                var content = InStyle(matrix ? (name == "smallmatrix" ? MathStyle.S : MathStyle.T) : MathStyle.D,
++                var content = InStyle(matrix ? (small ? MathStyle.S : MathStyle.T) : MathStyle.D,
+                     () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : shared ?? row, alignment, name is "align" or "align*" or "aligned",
+                         allowInfix: true));
+                 if (matrix) cells.Add(E("e", content));
+                 else row.Content.AddRange(content);
+                 if (!matrix || Peek() != "&") break;
+-                if (columns is not null && cells.Count >= columns.Alignments.Count)
++                if (columns is not null && cells.Count >= columns.Alignments.Count || name == "subarray")
+                     throw Error(LatexErrorKind.MisplacedToken);
+                 recorder?.Token(this.index, this.index + 1);
+                 Take();
+@@ -103,10 +116,10 @@ internal sealed partial class LatexParser
+             var width = matrixRows.Max(row => row.Elements(M + "e").Count());
+             foreach (var row in matrixRows)
+                 while (row.Elements(M + "e").Count() < width) row.Add(E("e"));
+-            var result = E("m", matrixRows);
++            var result = E("m", subarrayLeft ? LeftColumn(1) : null, matrixRows);
+             if (smallScope is not null)
+             {
+-                FinishStyle(smallScope, smallMatrix: true);
++                FinishStyle(smallScope, smallMatrix: true, environment: name);
+                 return smallScope.From == MathStyle.SS ? [result] : StyleBox([result], smallScope);
+             }
+             return name switch
+@@ -176,6 +189,60 @@ internal sealed partial class LatexParser
+         this.parserApproximations.Add((position, @"\\"));
+     }
+ 
++    private static XElement LeftColumn(int columns) => E("mPr", E("mcs", E("mc", E("mcPr",
++        Val("count", columns.ToString(System.Globalization.CultureInfo.InvariantCulture)), Val("mcJc", "left")))));
++
++    // \substack{a\\b} is subarray{c}: centred script-style lines.
++    private List<XElement> Substack(string token, int position)
++    {
++        var next = Peek();
++        if (next is "" or "}") throw Error(LatexErrorKind.MissingArgument, detail: token);
++        var start = this.index;
++        int end;
++        var braced = next == "{";
++        if (braced)
++        {
++            Take();
++            start = this.index;
++            end = LatexLexer.RawGroupEnd(this.source, start, this.limit);
++            if (end == this.limit) throw Error(LatexErrorKind.UnbalancedGroup);
++        }
++        else
++        {
++            Take();
++            end = this.index;
++            this.index = start;
++            this.peekedIndex = -1;
++        }
++        var savedStyle = this.style;
++        var savedReducedContext = this.reducedContext;
++        var scope = StartStyle(MathStyle.S, token, position);
++        var savedLimit = this.limit;
++        var rows = new List<XElement>();
++        recorder?.Begin(StructureRecorder.Kind.Body, start);
++        try
++        {
++            SetLimit(end);
++            while (true)
++            {
++                var content = InStyle(MathStyle.S, () => Sequence(() => this.index == this.limit || Peek() == @"\\", allowInfix: true));
++                rows.Add(E("mr", E("e", content)));
++                if (this.index == this.limit || Peek() != @"\\") break;
++                RowBreak();
++                if (Peek() == "") break;
++            }
++        }
++        finally { SetLimit(savedLimit); }
++        recorder?.End(end);
++        this.index = braced ? end + 1 : end;
++        this.peekedIndex = -1;
++        this.style = savedStyle;
++        this.reducedContext = savedReducedContext;
++        var result = E("m", rows);
++        FinishStyle(scope, smallMatrix: true);
++        return scope.From == MathStyle.SS ? [result] : StyleBox([result], scope);
++    }
++
+     private static XElement Cases(List<XElement> rows)
+     {
+         var columns = rows.Max(row => row.Elements(M + "e").Count());
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Functions.cs b/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
+index 348cbcd..99a4331 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Functions.cs
+@@ -95,7 +95,7 @@ internal sealed partial class LatexParser
+     private static readonly HashSet<string> FunctionEndingCommands = new(
+         ("bmod pmod mod pod operatorname operatornamewithlimits sideset overbrace underbrace overset underset stackrel " +
+         "frac dfrac tfrac cfrac sfrac nicefrac binom dbinom tbinom left " +
+-        ", : ; quad qquad thinspace medspace thickspace nobreakspace enspace text textrm mbox textbf textit").Split(' '),
++        ", : ; quad qquad thinspace medspace thickspace nobreakspace enspace mspace text textrm mbox textbf textit").Split(' '),
+         StringComparer.Ordinal);
+ 
+     private bool FunctionEndingItem() => OperandEnd() || ParserClass(Peek()) is MathClass.Bin or MathClass.Rel or MathClass.Punct
+@@ -128,7 +128,7 @@ internal sealed partial class LatexParser
+             var token = Peek();
+             if (token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle") return true;
+             if (token is @"\color" or @"\label" or @"\!" or @"\negthinspace" or @"\negmedspace" or @"\negthickspace"
+-                || StyleCommand(token) == this.style) return false;
++                || token == @"\mspace" && !MuSpaceHasWidth(this.index + token.Length) || StyleCommand(token) == this.style) return false;
+             var kind = CurrentFunctionBracket();
+             if (!first && (FunctionEndingItem() || kind is FunctionBracket.Close or FunctionBracket.SingleBar or FunctionBracket.DoubleBar)) return true;
+             if (first && FunctionEndingItem()) single = true;
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Styles.cs b/CorrectEqn.Core/Parsing/LatexParser.Styles.cs
+index ca08a8f..2c3d115 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.Styles.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.Styles.cs
+@@ -58,7 +58,7 @@ internal sealed partial class LatexParser
+         return scope;
+     }
+ 
+-    private void FinishStyle(StyleScope scope, bool smallMatrix = false, string? replacement = null)
++    private void FinishStyle(StyleScope scope, bool smallMatrix = false, string? replacement = null, string? environment = null)
+     {
+         if (scope.From == scope.To) return;
+         var size = Level(scope.From) - Level(scope.To);
+@@ -75,8 +75,8 @@ internal sealed partial class LatexParser
+             kind = ApproximationKind.OperatorSizeNotApplied;
+         this.styleApproximations.Add((scope.Position,
+             new Approximation(scope.Command, scope.Command, kind == ApproximationKind.Replacement ? replacement! : "", kind),
+-            smallMatrix ? LatexErrorKind.UnsupportedEnvironment : LatexErrorKind.UnsupportedCommand,
+-            smallMatrix ? "smallmatrix" : scope.Command));
++            environment is not null ? LatexErrorKind.UnsupportedEnvironment : LatexErrorKind.UnsupportedCommand,
++            environment ?? scope.Command));
+     }
+ 
+     private static List<XElement> StyleBox(List<XElement> content, StyleScope scope)
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
+index 25940ba..f8eeb56 100644
+--- a/CorrectEqn.Core/Parsing/LatexParser.cs
++++ b/CorrectEqn.Core/Parsing/LatexParser.cs
+@@ -99,6 +99,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+                     @"\mathrlap" => "[\u2026]{x}",
+                     @"\genfrac" => "{\u2026}{\u2026}{\u2026}{\u2026}{a}{b}",
+                     @"\above" or @"\abovewithdelims" => "\u2026",
++                    _ when Command.StartsWith(@"\mspace{", StringComparison.Ordinal) => "",
+                     _ => "{\u2026}" + (Command == @"\textcolor" ? "{x}" : ""),
+                 };
+                 var replacement = Command switch
+@@ -112,6 +113,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+                     @"\textcolor" => "x",
+                     @"\genfrac" => @"\genfrac" + "{\u2026}{\u2026}{}{\u2026}{a}{b}",
+                     @"\above" => @"\over",
++                    _ when Command.StartsWith(@"\mspace{", StringComparison.Ordinal) => this.muSpaceReplacements[Command],
+                     @"\abovewithdelims" => @"\overwithdelims" + "\u2026",
+                     _ => "",
+                 };
+@@ -460,7 +462,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+     private static bool IsNonAtom(string token) => token is
+         @"\," or @"\:" or @"\;" or @"\!" or @"\quad" or @"\qquad" or
+         @"\thinspace" or @"\medspace" or @"\thickspace" or @"\negthinspace" or
+-        @"\negmedspace" or @"\negthickspace" or @"\nobreakspace" or @"\enspace" or @"\ " or "~" or @"\label" or
++        @"\negmedspace" or @"\negthickspace" or @"\nobreakspace" or @"\enspace" or @"\mspace" or @"\ " or "~" or @"\label" or
+         @"\DOTSB" or @"\DOTSI" or @"\DOTSX";
+ 
+     private static bool IsNumberRun(XElement? node) => node?.Name == M + "r" && node.Element(M + "rPr") is null
+@@ -569,6 +571,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+             _ when HasTextArgument(token) => command == "label" ? ReadLabel(token, position) : Text(token),
+             "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token, position),
+             "genfrac" => GeneralizedFraction(token, position),
++            "substack" => Substack(token, position),
++            "mspace" => MuSpace(token, position),
+             "root" => RootOf(token, position),
+             _ when IsInfix(command) => throw Error(LatexErrorKind.MisplacedToken, position),
+             "ensuremath" => Argument(token),
+diff --git a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+index db57f59..80a1845 100644
+--- a/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
++++ b/CorrectEqn.Core/Writing/OmmlLatexWriter.Layout.cs
+@@ -329,6 +329,18 @@ public static partial class OmmlLatexWriter
+         // A matrix inside \scriptstyle or smallmatrix comes from smallmatrix, which adds no size switch there.
+         if (name == "matrix" && style.Switched) name = "smallmatrix";
+         var small = name == "smallmatrix";
++        // Two or more script-style lines in one column in a script come from \substack or subarray; in a size switch, a
++        // column set flush left can come only from subarray.
++        if (name != "cases" && StackColumn(node) is { } stack
++            && (style.Level == 1 && node.Elements(M + "mr").Count() > 1 || small && style.Level == 0 && stack == 'l'))
++        {
++            var lineStyle = style.WithSize(false, false, 1).InSwitch;
++            var stackIndent = stack == 'l' && node.Elements(M + "mr").Count() > 1 ? style.Indent : null;
++            if (stackIndent is not null) lineStyle = lineStyle.Indented;
++            var lines = node.Elements(M + "mr").Select(row => Sequence(Child(row, "e"), lineStyle)).ToArray();
++            if (stack == 'l') return Environment("subarray", "{l}", lines, stackIndent);
++            return @"\substack" + Braces(StackLines(lines));
++        }
+         var options = VerticalPosition(node);
+         var groups = node.Element(M + "mPr")?.Element(M + "mcs");
+         if (name != "cases" && (groups is not null || options.Length != 0))
+@@ -365,6 +377,30 @@ public static partial class OmmlLatexWriter
+             Row(row.Elements(M + "e").Select(cell => Sequence(cell, cellStyle)))), indent);
+     }
+ 
++    // 'c' for one column without properties, 'l' for one column set flush left, otherwise null.
++    private static char? StackColumn(XElement node)
++    {
++        if (node.Elements(M + "mr").Any(row => row.Elements(M + "e").Count() != 1) || VerticalPosition(node).Length != 0) return null;
++        var groups = node.Element(M + "mPr")?.Element(M + "mcs");
++        if (groups is null) return 'c';
++        var columns = groups.Elements(M + "mc").ToArray();
++        return columns.Length == 1 && Property(columns[0], "mcJc") == "left" && Property(columns[0], "count") == "1" ? 'l' : null;
++    }
++
++    // Lines of \substack, protected as in an environment: an option-like start and a final empty line.
++    private static string StackLines(string[] lines)
++    {
++        var result = new StringBuilder();
++        for (var i = 0; i < lines.Length; i++)
++        {
++            if (i > 0) result.Append(@"\\");
++            if (i > 0 && lines[i].Length > 0 && lines[i][0] is '[' or '*') result.Append("{}");
++            result.Append(lines[i]);
++            if (i > 0 && i == lines.Length - 1 && lines[i].Length == 0) result.Append("{}");
++        }
++        return result.ToString();
++    }
++
+     // Alignment markers inside a font or color command carry its properties.
+     private static bool IsAlignmentRun(XElement item) =>
+         item.Name == M + "r" && !IsNormalText(item) && item.Element(M + "t") is { } text && text.Value.Contains('&');
+diff --git a/docs/LATEX-REFERENCE.ja.md b/docs/LATEX-REFERENCE.ja.md
+index cce41ac..bf74ced 100644
+--- a/docs/LATEX-REFERENCE.ja.md
++++ b/docs/LATEX-REFERENCE.ja.md
+@@ -20,7 +20,7 @@
+ | その他の記号 | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`、`\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \tcohm \tcmu \tcperthousand \tcpertenthousand \tccelsius \tccentigrade \tcdegree \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso \hdots` |
+ | AMS symbols | `amssymb` の全記号（「対応していないもの」に挙げたものを除く） |
+ | エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
+-| 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`、バックスラッシュ + スペース |
++| 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace \mspace{…}`、バックスラッシュ + スペース |
+ | 分数 | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom \genfrac`、分子と分母の間に書く `\over \atop \above \overwithdelims \atopwithdelims \abovewithdelims \choose \brace \brack` |
+ | 根号 | `\sqrt{x}`、`\sqrt[n]{x}`、`\root n\of x`（次数の中の `\leftroot`・`\uproot` は近似変換が必要です） |
+ | 囲み | `\boxed{…}` |
+@@ -41,6 +41,7 @@
+ | 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
+ | テキスト | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}`（空白も保持） |
+ | 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array`（`array` は `l c r`、`*{n}{…}`、`[t]`/`[b]`/`[c]`、両端の `@{}`） |
++| 積み重ね | `\substack{…}`、`subarray`（`{c}` または `{l}`） |
+ | 場合分け | `cases`（列は左揃え、括弧は伸びる） |
+ | 複数行 | `align align* gather gather* equation equation*`（別行立てのみ、数式全体として）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
+ | 式番号 | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
+@@ -58,6 +59,8 @@
+ 
+ `\!`、`\negthinspace`、`\negmedspace`、`\negthickspace` は、Word の数式に負の空白がないため無視されます。
+ 
++`\mspace{…}` は幅を mu で指定します（18mu が 1 em）。3mu・4mu・5mu・9mu・18mu・36mu は、それぞれ `\,`・`\:`・`\;`・`\enspace`・`\quad`・`\qquad` の空白になります。`\mspace{\thinmuskip}`・`\mspace{\medmuskip}`・`\mspace{\thickmuskip}` は 3mu・4mu・5mu を表し、`\mspace{6\thinmuskip}`（18mu）のように係数も付けられます。伸び縮みの指定（`plus …`、`minus …`）は、Word が数式を本来の幅で組むため無視されます。幅が 0 以下なら、`\!` と同じく空白になりません。その他の幅には近似変換が必要です。
++
+ ディスプレイスタイルまたはテキストスタイルの `,` と `;` の後には、同じグループ・セル・数式の中で別の数式要素が続く場合に細い空白が入ります（続く数式要素を探すときは、空白コマンド、`\label`、`\color`、`\tag`、スタイル切り替えを飛ばします）。スクリプトスタイルとスクリプトスクリプトスタイルでは空白を入れません。グループ・セル・数式・`\left…\right` の区間・大型演算子の被演算子の末尾にも入れません。`1{,}5` のように空白を入れたくないときは、`{,}` や `{;}` と書いてください。それ以外の数式要素間の空白は、次の3つの段落で説明するものを除いて Word に任せます。
+ 
+ Word では一部の記号の空白が LaTeX と異なるため、アドインで補正します。`:` は LaTeX と同じく関係記号として空白が入り（`f : A \to B`、`x := y`。`\colon` は句読点のコロンのまま）、`!` と `\triangle` は通常の記号として、`\xrightarrow` と `\xleftarrow` は関係記号として空白が入ります。`:` と矢印の前後の空白は空白文字として挿入されます。Word 上で見えるので削除もできます。スクリプトスタイルとスクリプトスクリプトスタイルでは空白を入れません。
+@@ -125,6 +128,8 @@ amsmath がマクロの定義の先頭に置いてマクロの前の点を決め
+ 
+ `\genfrac{l}{r}{t}{s}{a}{b}` のスタイルの引数 s は分数全体のスタイルを決めます。0 は `\dfrac`、1 は `\tfrac`、2 と 3 は分数の前の `\scriptstyle`・`\scriptscriptstyle` と同じように働きます。そのまま変換できる場合と近似になる場合も、これらのコマンドと同じです。
+ 
++`\substack{…}` と `subarray` は、`\sum_{\substack{0<i<m\\0<j<n}}` のような大型演算子の上下の式のために、スクリプトスタイルの行を 1 列に積み重ねます。`\substack` と `\begin{subarray}{c}` は行を中央揃えにし、`\begin{subarray}{l}` は左揃えにします。行は `\\` で区切り、`&` はエラーになります。そのまま変換できる場合と近似になる場合は `smallmatrix` と同じです。
++
+ `array` は `l c r` の列指定、入れ子を含む `*{n}{…}` の繰り返し（最大 255 列）、縦位置 `[t]`/`[b]`/`[c]` に対応します。列間は 1em、両端は 0.5em で、両端の `@{}` はその余白を取り除きます。縦罫線、行頭の `\hline` と `\cline`、列間の `@{}` は通常の変換ではエラーになり、近似変換では削除されます。その他の列型と `@{text}` には対応していません。
+ 
+ `\mathrlap[style]{x}` のオプションには上記 4 個のスタイルコマンドのいずれか（前後の空白可）、または空の指定を使えます。それ以外のオプションは通常の変換ではエラー、近似変換では削除されます。`\mathllap` と `\mathclap` は近似変換が必要で、文字を重ねて表示する効果は失われますが、オプションのスタイル指定は反映されます。
+@@ -174,6 +179,8 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数
+ 複数行に指定があっても `\\[…]` → `\\` を一度だけ一覧に表示します。Word の行間指定は個々の行ではなく配列全体に適用されるためです。
+ 閉じる `]` がないオプションは、どちらの変換でもエラーになります。
+ 
++`\mspace{…}` の幅が 0 より大きく、3mu・4mu・5mu・9mu・18mu・36mu のどれでもない場合、通常の変換ではエラーになります。近似変換ではこれらのうち最も近い空白を使い、0 のほうが近ければ空白を入れず、差が同じなら狭いほうを選びます。一覧には異なる引数ごとに一度ずつ、`\mspace{2mu}` → `\,`、`\mspace{1mu}` → 削除 のように表示します。
++
+ `array` の縦罫線、`\hline`、`\cline`、列間の `@{}` は通常の変換ではエラーになります。近似変換ではこれらを削除し、種類ごとに一度ずつ、最初に現れた順に一覧に表示します。
+ 
+ `multline` と `multline*` は通常の変換ではエラーになります。近似変換では各行を `gather` の行として、すべて中央にそろえます（LaTeX では最初の行が左寄せ、最後の行が右寄せになります）。一覧には `\begin{multline}` → `\begin{gather}`（星付きは `\begin{multline*}` → `\begin{gather*}`）を一度だけ表示します。`multline` の式番号は 1 つで、最後の行に付きます。`\tag`・`\label`・`\notag` はどの行に書いてもかまいません。`\tag` と `\label` はそれぞれ 1 回までです。
+diff --git a/docs/LATEX-REFERENCE.md b/docs/LATEX-REFERENCE.md
+index 5c85a76..62a6d38 100644
+--- a/docs/LATEX-REFERENCE.md
++++ b/docs/LATEX-REFERENCE.md
+@@ -20,7 +20,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
+ | Other symbols | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`; `\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \tcohm \tcmu \tcperthousand \tcpertenthousand \tccelsius \tccentigrade \tcdegree \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso \hdots` |
+ | AMS symbols | All `amssymb` symbols except those listed under "Not supported" |
+ | Escaped characters | `\{ \} \# \% \& \_ \$`, and backslash + vertical bar (= `\Vert`) |
+-| Spacing | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`, and backslash + space |
++| Spacing | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace \mspace{…}`, and backslash + space |
+ | Fractions | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom \genfrac`; between numerator and denominator `\over \atop \above \overwithdelims \atopwithdelims \abovewithdelims \choose \brace \brack` |
+ | Boxes | `\boxed{…}` |
+ | Cancellation | `\cancel{…} \bcancel{…} \xcancel{…}` |
+@@ -41,6 +41,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
+ | Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
+ | Text | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}` (spaces kept) |
+ | Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array` (`l c r`, `*{n}{…}`, `[t]`/`[b]`/`[c]`, `@{}` at the edges) |
++| Stacks | `\substack{…}`, `subarray` (`{c}` or `{l}`) |
+ | Cases | `cases` (left-aligned columns, growing brace) |
+ | Multi-line | `align align* gather gather* equation equation*` (display only, as the whole equation); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
+ | Numbering | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
+@@ -63,6 +64,8 @@ Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Wo
+ 
+ `\!`, `\negthinspace`, `\negmedspace`, and `\negthickspace` are ignored because Word equations have no negative space.
+ 
++`\mspace{…}` takes a width in mu (18mu is 1 em). 3mu, 4mu, 5mu, 9mu, 18mu and 36mu give the spaces of `\,`, `\:`, `\;`, `\enspace`, `\quad` and `\qquad`; `\mspace{\thinmuskip}`, `\mspace{\medmuskip}` and `\mspace{\thickmuskip}` stand for 3mu, 4mu and 5mu, also after a factor, as in `\mspace{6\thinmuskip}` (18mu). Stretch and shrink (`plus …`, `minus …`) are ignored, because Word sets an equation at its natural width. A width of zero or less gives no space, as `\!` does. Other widths need approximate conversion.
++
+ A `,` or `;` in display or text style is followed by a thin space when another math item follows it in the same group, cell, or equation (spacing commands, `\label`, `\color`, `\tag`, and style switches are skipped when looking for it). No space is added in script or scriptscript style, or at the end of a group, cell, equation, `\left…\right` part, or large-operator operand. Write `{,}` or `{;}` to suppress the space, as in `1{,}5`. Other spacing between math items is left to Word, except as described in the next three paragraphs.
+ 
+ Word spaces a few symbols differently from LaTeX, so the add-in corrects them: `:` is spaced as a relation as in LaTeX (`f : A \to B`, `x := y`; `\colon` stays a punctuation colon), `!` and `\triangle` are spaced as ordinary symbols, and `\xrightarrow` / `\xleftarrow` are spaced as relations. The spaces around `:` and the arrows are inserted as space characters, which you can see and delete in Word. No space is added in script or scriptscript style.
+@@ -130,6 +133,8 @@ Approximate conversion applies the available size change and lists whether text
+ 
+ The style argument s of `\genfrac{l}{r}{t}{s}{a}{b}` sets the style of the whole fraction: 0 works as `\dfrac`, 1 as `\tfrac`, and 2 and 3 as `\scriptstyle` and `\scriptscriptstyle` before the fraction. It is exact or approximated in the same cases as these commands.
+ 
++`\substack{…}` and `subarray` stack lines in script style in one column, for the limits of large operators such as `\sum_{\substack{0<i<m\\0<j<n}}`. `\substack` and `\begin{subarray}{c}` centre the lines, and `\begin{subarray}{l}` sets them flush left. Lines are separated by `\\`, and `&` gives an error. They are exact or approximated in the same cases as `smallmatrix`.
++
+ `array` supports `l c r` columns, nested `*{n}{…}` repetition (up to 255 columns), and vertical position `[t]`/`[b]`/`[c]`. Columns have a 1em gap and outer edges have 0.5em padding, removed by edge `@{}`. Vertical rules, row-start `\hline` and `\cline`, and `@{}` between columns are rejected in strict conversion and dropped in approximate conversion. Other column types and `@{text}` are unsupported.
+ 
+ `\mathrlap[style]{x}` accepts any one of the four style commands (surrounding whitespace is allowed), or an empty option. Other options are rejected by strict conversion and dropped by approximate conversion. `\mathllap` and `\mathclap` need approximate conversion, which loses the overlap but keeps a style switch in their option.
+@@ -178,6 +183,8 @@ Row spacing `\\[length]` and `\\*[length]` is rejected in strict conversion. App
+ and lists `\\[…]` → `\\` once, even for multiple rows. Word sets spacing for the whole array rather than individual rows.
+ An option missing its closing `]` remains an error in both modes.
+ 
++`\mspace{…}` with a width above zero other than 3mu, 4mu, 5mu, 9mu, 18mu and 36mu is rejected in strict conversion. Approximate conversion uses the nearest of these spaces, or no space when zero is nearer, taking the narrower at a tie, and lists each different argument once, such as `\mspace{2mu}` → `\,` and `\mspace{1mu}` → removed.
++
+ In `array`, vertical rules, `\hline`, `\cline`, and `@{}` between columns are rejected in strict conversion. Approximate conversion drops them and lists each kind once, in order of first occurrence.
+ 
+ `multline` and `multline*` are rejected in strict conversion. Approximate conversion sets their lines as the rows of `gather`, all centred (LaTeX sets the first line on the left and the last line on the right), and lists `\begin{multline}` → `\begin{gather}` (or `\begin{multline*}` → `\begin{gather*}`) once. `multline` keeps its one number, on the last line. `\tag`, `\label` and `\notag` may be on any line; `\tag` and `\label` at most once.
+diff --git a/docs/WORD-BEHAVIOR.md b/docs/WORD-BEHAVIOR.md
+index c3228d5..6f1848e 100644
+--- a/docs/WORD-BEHAVIOR.md
++++ b/docs/WORD-BEHAVIOR.md
+@@ -1267,3 +1267,21 @@ with `probes/render.tsv`, `render2.tsv` and `render3.tsv`, read by eye (`result-
+ | Rendering: display `\genfrac{}{}{0pt}{1}{a}{b}` (a `noBar` `m:f` whose parts are in `m:box` with `m:argSz` -1) next to display `\tfrac{a}{b}` | The same letter sizes and positions, without the rule | — | 2027-01-02, 20270102-amsmath-fractions |
+ | The editor's read-back and unedited replacement (`Test-EditorReadBack.ps1`, test automation build of the prototype) of `\genfrac{}{}{0pt}{}{a}{b}`, `a\atop b`, `n\brack k`, `\genfrac{.}{.}{0pt}{}{a}{b}`, display `\genfrac{}{}{0pt}{1}{a}{b}`, `\textcolor{red}{a\atop b}`, `\left[\genfrac{}{}{0pt}{}{a}{b}c\right]`, `\root 3\of x`, `a\over b` (`probes/readback-rows.diff.txt`) | The equation and the document are unchanged | — | 2027-01-02, 20270102-amsmath-fractions |
+ | A stack Word builds itself: linear format `a¦b`, `(a¦b)`, `[a¦b]`, `{a¦b}`, `x(a¦b)y`, `[a¦b c]` (U+00A6) put in an equation with `OMaths.Add` and built up with `BuildUp` (`probes/word-typed-stack.ps1`, OMML `result-word-typed-stack-omml.txt`; read back with `writer-typed-stack.ps1`, `result-word-typed-stack-{main,proto}.txt`) | An `m:f` of type `noBar`: bare for `a¦b`; in an `m:d` with default characters for the parentheses, with `[` `]` or `{` `}` for the others | Main reads back only the parenthesised ones (`\binom{a}{b}`) and refuses the others (`m:f`, `m:dPr`); the prototype reads them back as `\genfrac{}{}{0pt}{}{a}{b}`, `\genfrac{[}{]}{0pt}{}{a}{b}`, `\genfrac{\{}{\}}{0pt}{}{a}{b}`, `\left[\genfrac{}{}{0pt}{}{a}{b}c\right]` | 2027-01-02, 20270102-amsmath-fractions |
++
++## One-column stacks in script style (`\substack`, `subarray`)
++
++Checked for amsmath's `\substack` and `subarray` (task 20270102-amsmath-stacks), with a prototype Core that converts
++them as `smallmatrix` with one column, set flush left (`m:mcs` with one `m:mc` of `m:mcJc` `left`) for
++`subarray{l}`, and in an `m:box` with `m:argSz` -1 at text level
++(`.agents/tasks/20270102-amsmath-stacks/probes/prototype.diff.txt`). In hidden Word 16.0 through the conversion
++harness (`probes/stack-storage.ps1`, result `result-stack-storage.txt`; `probes/stack-editing.ps1`, result
++`result-stack-editing.txt`; Selection calls, not keys). Rendering: `tools/render/Invoke-ConversionRender.ps1` with
++`probes/render.tsv`, read by eye (`result-render.txt`).
++
++| Operation or state | What happens | Consequence | Checked |
++|---|---|---|---|
++| A one-column `m:m` set flush left in an `m:box` with `m:argSz` -1 (`x\begin{subarray}{l}ab\\c\end{subarray}`, coloured with `\textcolor`), and in a subscript or a display `\sum`'s limit without a box; `\substack` under `\sum`, display and inline, and alone at text level; `a\mspace{3mu}b\mspace{18mu}c` (9 sources) | Word keeps the structure after insertion, after saving as .docx and after reopening; the flush-left column keeps its `m:mcJc` (the reopened equations read back as `subarray{l}`). The U+2009 run of `\mspace{3mu}` is merged with the letters around it, as for `\,` | — | 2027-01-02, 20270102-amsmath-stacks |
++| Caret movement (`Selection.MoveRight` from the equation's start) in those equations | The caret stops at the same places in `subarray{l}` as in `smallmatrix` with the same characters | — | 2027-01-02, 20270102-amsmath-stacks |
++| `z` typed at each caret position of `x\begin{subarray}{l}a\\b\end{subarray}` (text level) and `x_{\begin{subarray}{l}a\\b\end{subarray}}`; Backspace once or twice after the equation; Delete before it | The same structures as the same edits in `x\begin{smallmatrix}a\\b\end{smallmatrix}` and `x_{\substack{a\\b}}`; the column stays flush left after every edit (each result reads back with `subarray{l}`; a letter typed in the box before or after the stack reads back as `x\scriptstyle z\begin{subarray}{l}…` or `x\scriptstyle\begin{subarray}{l}…\end{subarray}z`) | — | 2027-01-02, 20270102-amsmath-stacks |
++| Rendering: `subarray{l}` next to `smallmatrix` or `\substack` with the same characters, at text level (inline and display) and in a `\sum`'s limit (display and inline) | The same size and gaps; the lines start at one left edge in `subarray{l}` and are centred in the others | An `m:mcJc` `left` column draws `subarray{l}` | 2027-01-02, 20270102-amsmath-stacks |
++| The editor's read-back and unedited replacement (`Test-EditorReadBack.ps1`, test automation build of the prototype) of `\sum_{\substack{i<n\\j>0}}a`, `\sum_{\begin{subarray}{c}i<n\\j>0\end{subarray}}a`, display `\sum_{\begin{subarray}{l}i<n\\j>0\end{subarray}}a`, `x\begin{subarray}{l}ab\\c\end{subarray}`, `x_{\begin{matrix}a\\b\end{matrix}}`, `a\mspace{3mu}b\mspace{18mu}c`, and the existing rows R85 and R86 (`probes/readback-rows.diff.txt`) | The equation and the document are unchanged | — | 2027-01-02, 20270102-amsmath-stacks |
+diff --git a/CorrectEqn.Core/Parsing/LatexParser.Spaces.cs b/CorrectEqn.Core/Parsing/LatexParser.Spaces.cs
+new file mode 100644
+index 0000000..3cc8009
+--- /dev/null
++++ b/CorrectEqn.Core/Parsing/LatexParser.Spaces.cs
+@@ -0,0 +1,76 @@
++using CorrectEqn.Core.Latex;
++using System;
++using System.Collections.Generic;
++using System.Globalization;
++using System.Linq;
++using System.Text.RegularExpressions;
++using System.Xml.Linq;
++using static CorrectEqn.Core.Omml;
++
++namespace CorrectEqn.Core.Parsing;
++
++internal sealed partial class LatexParser
++{
++    // TeX's <muglue>: a mu dimension, or a muskip register with an optional factor, then stretch and shrink, which are ignored.
++    private const string MuNumber = @"(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)";
++    private const string MuRegister = @"\\(?:thinmuskip|medmuskip|thickmuskip)";
++    private static readonly Regex MuGlue = new(
++        @"^\s*(?<sign>[+-]?)\s*(?:(?<factor>" + MuNumber + @")\s*(?:(?i:mu)|(?<unit>" + MuRegister + "))|(?<register>" + MuRegister + @"))"
++        + @"(?:\s*(?i:plus)\s*[+-]?\s*(?:" + MuNumber + @"\s*(?i:mu|fil{1,3})|" + MuNumber + "?\\s*" + MuRegister + "))?"
++        + @"(?:\s*(?i:minus)\s*[+-]?\s*(?:" + MuNumber + @"\s*(?i:mu|fil{1,3})|" + MuNumber + "?\\s*" + MuRegister + @"))?\s*$",
++        RegexOptions.CultureInvariant);
++
++    // The spaces of the spacing commands, in mu, with their spelling and their runs.
++    private static readonly (double Mu, string Spelling, string Text)[] MuSpaces =
++    [
++        (0, "", ""), (3, @"\,", "\u2009"), (4, @"\:", "\u205f"), (5, @"\;", "\u2004"), (9, @"\enspace", "\u2002"),
++        (18, @"\quad", "\u2003"), (36, @"\qquad", "\u2003\u2003"),
++    ];
++
++    private readonly Dictionary<string, string> muSpaceReplacements = new(StringComparer.Ordinal);
++
++    // Whether the \mspace whose argument starts at index gives a space; false for a negative, zero or invalid one.
++    private bool MuSpaceHasWidth(int index)
++    {
++        var start = LatexLexer.SkipTrivia(this.source, index, this.limit);
++        if (start >= this.limit || this.source[start] != '{') return false;
++        var end = LatexLexer.RawGroupEnd(this.source, start + 1, this.limit);
++        return end < this.limit && MuValue(this.source.Substring(start + 1, end - start - 1)) > 0;
++    }
++
++    private List<XElement> MuSpace(string token, int position)
++    {
++        var argument = RawArgument(token);
++        var value = MuValue(argument.Text) ?? throw Error(LatexErrorKind.MisplacedToken, argument.Position);
++        if (value <= 0) return [];
++        var exact = MuSpaces.FirstOrDefault(space => space.Mu == value);
++        if (exact.Text is not null) return exact.Text.Length == 0 ? [] : [Run(exact.Text)];
++        if (approximations is null) throw Error(LatexErrorKind.UnsupportedCommand, position, token);
++        var nearest = MuSpaces.OrderBy(space => Math.Abs(space.Mu - value)).ThenBy(space => space.Mu).First();
++        var command = @"\mspace{" + argument.Text.Trim() + "}";
++        this.muSpaceReplacements[command] = nearest.Spelling;
++        this.parserApproximations.Add((position, command));
++        return nearest.Text.Length == 0 ? [] : [Run(nearest.Text)];
++    }
++
++    private static double? MuValue(string text)
++    {
++        var match = MuGlue.Match(text);
++        if (!match.Success) return null;
++        double value;
++        if (match.Groups["register"].Success) value = Register(match.Groups["register"].Value);
++        else
++        {
++            value = double.Parse(match.Groups["factor"].Value.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture);
++            if (match.Groups["unit"].Success) value *= Register(match.Groups["unit"].Value);
++        }
++        return match.Groups["sign"].Value == "-" ? -value : value;
++    }
++
++    private static double Register(string name) => name switch
++    {
++        @"\thinmuskip" => 3,
++        @"\medmuskip" => 4,
++        _ => 5,
++    };
++}

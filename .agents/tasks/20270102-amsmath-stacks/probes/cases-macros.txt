@@ -1,0 +1,8 @@
+a\thin b	a\,b
+a\sp{3mu}b	a\,b
+a\sp{2mu}b	a\,b
+a\mspace{\w}b	a\,b
+a\sp\w b	a\,b
+\sum_{\mylim{i}{j}}a	\sum_{\substack{i\\j}}a
+\sum_{\st{i\\j}}a	\sum_{\substack{i\\j}}a
+\sum_{\substack{\row}}a	\sum_{\substack{i\\j}}a

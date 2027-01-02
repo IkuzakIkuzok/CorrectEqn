@@ -1,0 +1,97 @@
+\sum_{\substack{i<n\\j>0}}a	S:SAME	W=\sum_{\substack{i<n\\j>0}}a	R=SAME	A:SAME
+\sum_{\substack{i<n\\j>0}}a	S:SAME	W=\sum_{\substack{i<n\\j>0}}a	R=SAME	A:SAME
+\sum_{\begin{subarray}{c}i<n\\j>0\end{subarray}}a	S:SAME	W=\sum_{\substack{i<n\\j>0}}a	R=SAME	A:SAME
+\sum_{\begin{subarray}{l}i<n\\j>0\end{subarray}}a	S:DIFF	W=\sum_{\begin{subarray}{l}\n  i<n\\\n  j>0\n\end{subarray}}a	R=SAME	A:DIFF
+\sum_{\begin{subarray}{ l }i<n\\j>0\end{subarray}}a	S:SAME	W=\sum_{\begin{subarray}{l}\n  i<n\\\n  j>0\n\end{subarray}}a	R=SAME	A:SAME
+\sum\limits_{\substack{i\\j}}a	S:SAME	W=\sum_{\substack{i\\j}}a	R=SAME	A:SAME
+\lim_{\substack{x\to0\\y\to0}}f	S:SAME	W=\lim_{\substack{x\to0\\y\to0}}f	R=SAME	A:SAME
+\prod_{\substack{p\text{ prime}\\p<n}}p	S:SAME	W=\prod_{\substack{p\text{ prime}\\p<n}}p	R=SAME	A:SAME
+x\substack{a\\b}	S:SAME	W=x\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME	A:SAME
+x\substack{a\\b}	S:SAME	W=x\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME	A:SAME
+\substack{a\\b}	S:SAME	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME	A:SAME
+x_{\substack{a\\b}}	S:SAME	W=x_{\substack{a\\b}}	R=SAME	A:SAME
+x_{y_{\substack{a\\b}}}	S:ERR UnsupportedCommand@6 \substack	A:approx[\substack->(StyleNotApplied)]	A:SAME
+x_{\scriptscriptstyle\substack{a\\b}}	S:ERR UnsupportedCommand@21 \substack	A:approx[\substack->(StyleNotApplied)]	A:SAME
+\substack{\frac ab\\c}	S:ERR UnsupportedCommand@0 \substack	A:approx[\substack->(StyleSizeOnly)]	A:SAME
+\sum_{\substack{\frac ab\\c}}	S:SAME	W=\sum_{\substack{\frac{a}{b}\\c}}	R=SAME	A:SAME
+\substack{\sum_i a\\c}	S:ERR UnsupportedCommand@0 \substack	A:approx[\substack->(StyleSizeOnly)]	A:SAME
+x_{\substack{a}}	S:SAME	W=x_{\begin{matrix}a\end{matrix}}	R=SAME	A:SAME
+x_{\substack{a\\b\\}}	S:SAME	W=x_{\substack{a\\b}}	R=SAME	A:SAME
+x_{\substack{a\\b\\\\}}	S:SAME	W=x_{\substack{a\\b\\{}}}	R=SAME	A:SAME
+x_{\substack{}}	S:SAME	W=x_{\begin{matrix}\end{matrix}}	R=SAME	A:SAME
+x_{\substack{\\}}	S:SAME	W=x_{\begin{matrix}\end{matrix}}	R=SAME	A:SAME
+x_{\substack a}	S:SAME	W=x_{\begin{matrix}a\end{matrix}}	R=SAME	A:SAME
+x_\substack{a\\b}	S:SAME	W=x_{\substack{a\\b}}	R=SAME	A:SAME
+x_{\substack\alpha}	S:SAME	W=x_{\begin{matrix}\alpha\end{matrix}}	R=SAME	A:SAME
+x_{\substack}	S:ERR MissingArgument@12 \substack	A:ERR MissingArgument@12 \substack
+x_{\substack{a&b}}	S:ERR MisplacedToken@14 	A:ERR MisplacedToken@14 
+x_{\substack{a\\[2pt]b}}	S:ERR UnsupportedCommand@14 \\[2pt]	A:approx[\\[…]->\\(Replacement)]	A:SAME
+x_{\substack{a\\*b}}	S:SAME	W=x_{\substack{a\\b}}	R=SAME	A:SAME
+x_{\substack{a{b\\c}}}	S:ERR MisplacedToken@16 	A:ERR MisplacedToken@16 
+x_{\substack{a\over b\\c}}	S:SAME	W=x_{\substack{\frac{a}{b}\\c}}	R=SAME	A:SAME
+x_{\substack{a\over b\\c\over d}}	S:SAME	W=x_{\substack{\frac{a}{b}\\\frac{c}{d}}}	R=SAME	A:SAME
+x_{\substack{{a\over b}\\c}}	S:SAME	W=x_{\substack{\frac{a}{b}\\c}}	R=SAME	A:SAME
+a\over\substack{b\\c}	S:SAME	W=\frac{a}{\substack{b\\c}}	R=SAME	A:SAME
+\color{red}\substack{a\\b}	S:SAME	W=\begin{smallmatrix}\n  \color[HTML]{FF0000}a\\\n  \color[HTML]{FF0000}b\n\end{smallmatrix}	R=DIFF	A:SAME
+\textcolor{red}{\substack{a\\b}}	S:SAME	W=\begin{smallmatrix}\n  \color[HTML]{FF0000}a\\\n  \color[HTML]{FF0000}b\n\end{smallmatrix}	R=DIFF	A:SAME
+\substack{\color{red}a\\b}	S:SAME	W=\begin{smallmatrix}\n  \color[HTML]{FF0000}a\\\n  b\n\end{smallmatrix}	R=SAME	A:SAME
+\substack{a\color{red}\\b}	S:SAME	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME	A:SAME
+\mathbf{\substack{a\\b}}	S:SAME	W=\begin{smallmatrix}\n  \mathbf{a}\\\n  \mathbf{b}\n\end{smallmatrix}	R=SAME	A:SAME
+\left(\substack{a\\b}\right)	S:SAME	W=\left(\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}\right)	R=SAME	A:SAME
+\begin{matrix}\substack{a\\b}&c\end{matrix}	S:SAME	W=\begin{matrix}\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix} & c\end{matrix}	R=SAME	A:SAME
+\begin{aligned}x&=\sum_{\substack{i\\j}}a\\y&=b\end{aligned}	S:SAME	W=\begin{align*}\n  x &= \sum_{\substack{i\\j}}a\\\n  y &= b\n\end{align*}	R=SAME	A:SAME
+\substack{a\\b}\tag{1}	S:SAME	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}\tag{1}	R=SAME	A:SAME
+\substack{a\label{x}\\b}	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME
+\substack{a\tag{1}\\b}	S:ERR MisplacedToken@11 	A:ERR MisplacedToken@11 
+\sin\substack{a\\b}	S:SAME	W=\sin\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME	A:SAME
+\substack{a\\b}'	S:SAME	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}'	R=SAME	A:SAME
+\substack{a\\b}^2	S:SAME	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}^{2}	R=SAME	A:SAME
+{\substack{a\\b}}	S:SAME	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME	A:SAME
+\displaystyle\substack{a\\b}	S:SAME	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME	A:SAME
+\scriptstyle\substack{a\\b}	S:SAME	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME	A:SAME
+\substack{\displaystyle a\\b}	S:SAME	W=\begin{smallmatrix}\n  \textstyle a\\\n  b\n\end{smallmatrix}	R=SAME	A:SAME
+\substack{\substack{a\\b}\\c}	S:SAME	W=\begin{smallmatrix}\n  \substack{a\\b}\\\n  c\n\end{smallmatrix}	R=SAME	A:SAME
+\substack{a\end{matrix}}	S:ERR UnbalancedGroup@11 	A:ERR UnbalancedGroup@11 
+\substack{a\right)}	S:ERR UnbalancedGroup@11 	A:ERR UnbalancedGroup@11 
+\substack{a	S:ERR UnbalancedGroup@10 	A:ERR UnbalancedGroup@10 
+\substack{a}}	S:ERR UnbalancedGroup@12 	A:ERR UnbalancedGroup@12 
+x_{\begin{subarray}{c}a\\b\end{subarray}}	S:SAME	W=x_{\substack{a\\b}}	R=SAME	A:SAME
+x_{\begin{subarray}{l}ab\\c\end{subarray}}	W=x_{\begin{subarray}{l}\n  ab\\\n  c\n\end{subarray}}	R=SAME
+x_{\begin{subarray}{r}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray{r}	A:ERR UnsupportedEnvironment@3 subarray{r}
+x_{\begin{subarray}{cc}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray{cc}	A:ERR UnsupportedEnvironment@3 subarray{cc}
+x_{\begin{subarray}{}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray{}	A:ERR UnsupportedEnvironment@3 subarray{}
+x_{\begin{subarray}{@{}l}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray{@{}l}	A:ERR UnsupportedEnvironment@3 subarray{@{}l}
+x_{\begin{subarray}{|l}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray{|l}	A:ERR UnsupportedEnvironment@3 subarray{|l}
+x_{\begin{subarray}a\end{subarray}}	S:ERR MissingArgument@19 \begin	A:ERR MissingArgument@19 \begin
+x_{\begin{subarray}{c}a&b\end{subarray}}	S:ERR MisplacedToken@23 	A:ERR MisplacedToken@23 
+x_{\begin{subarray}{c}\end{subarray}}	S:SAME	W=x_{\begin{matrix}\end{matrix}}	R=SAME	A:SAME
+x_{\begin{subarray}[t]{c}a\end{subarray}}	S:ERR MissingArgument@19 \begin	A:ERR MissingArgument@19 \begin
+x_{\begin{subarray}{c}a\\b\end{smallmatrix}}	S:ERR UnbalancedGroup@43 	A:ERR UnbalancedGroup@43 
+x\begin{subarray}{l}ab\\c\end{subarray}	S:SAME	W=x\begin{subarray}{l}\n  ab\\\n  c\n\end{subarray}	R=SAME	A:SAME
+\begin{subarray}{l}ab\\c\end{subarray}	W=\begin{subarray}{l}\n  ab\\\n  c\n\end{subarray}	R=SAME
+x_{\begin{subarray}{c}a\over b\end{subarray}}	S:SAME	W=x_{\begin{matrix}\frac{a}{b}\end{matrix}}	R=SAME	A:SAME
+\begin{subarray}{c}a\\b\end{subarray}\tag{1}	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}\tag{1}	R=SAME
+\begin{smallmatrix}a\label{x}\\b\end{smallmatrix}	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME
+x_{\begin{subarray}{l}a\end{subarray}}	W=x_{\begin{array}{@{}l@{}}a\end{array}}	R=SAME
+x\begin{subarray}{l}a\end{subarray}	W=x\begin{subarray}{l}a\end{subarray}	R=SAME
+x_{\begin{array}{@{}l@{}}a\\b\end{array}}	W=x_{\begin{subarray}{l}\n  a\\\n  b\n\end{subarray}}	R=SAME
+x_{\begin{matrix}a\\b\end{matrix}}	W=x_{\substack{a\\b}}	R=SAME
+x_{y_{\begin{matrix}a\\b\end{matrix}}}	W=x_{y_{\begin{matrix}\n  a\\\n  b\n\end{matrix}}}	R=SAME
+x_{\begin{array}{@{}l@{}}a\\b\end{array}}	S:SAME	W=x_{\begin{subarray}{l}\n  a\\\n  b\n\end{subarray}}	R=SAME	A:SAME
+x_{\begin{array}{c}a\\b\end{array}}	W=x_{\enspace\substack{a\\b}\enspace}	R=DIFF
+x_{\begin{array}[t]{c}a\\b\end{array}}	W=x_{\enspace\begin{array}[t]{@{}c@{}}\n  a\\\n  b\n\end{array}\enspace}	R=SAME
+x_{\begin{matrix}a&b\\c&d\end{matrix}}	W=x_{\begin{matrix}\n  a & b\\\n  c & d\n\end{matrix}}	R=SAME
+x_{\substack{[a]\\[b]}}	S:ERR UnsupportedCommand@16 \\[b]	A:approx[\\[…]->\\(Replacement)]
+x_{\substack{a\\*}}	W=x_{\begin{matrix}a\end{matrix}}	R=SAME
+x_{\substack{a\\{}}}	W=x_{\substack{a\\{}}}	R=SAME
+x_{\substack{\textstyle a\\b}}	W=x_{\substack{\textstyle a\\b}}	R=SAME
+x_{\substack{a\\\begin{matrix}b\\c\end{matrix}}}	W=x_{\substack{a\\\substack{b\\c}}}	R=SAME
+x_{\substack{a\\\substack{b\\c}}}	W=x_{\substack{a\\\substack{b\\c}}}	R=SAME
+x_{\begin{subarray}{l}a\\\begin{subarray}{l}b\\c\end{subarray}\end{subarray}}	W=x_{\begin{subarray}{l}\n  a\\\n  \begin{subarray}{l}\n    b\\\n    c\n  \end{subarray}\n\end{subarray}}	R=SAME
+x_{\substack{a\\b}}	S:SAME	W=x_{\substack{a\\b}}	R=SAME	A:SAME
+\begin{array}{l}\begin{subarray}{l}a\\b\end{subarray}\end{array}	W=\enspace\begin{array}{@{}l@{}}\begin{subarray}{l}\n  a\\\n  b\n\end{subarray}\end{array}\enspace	R=SAME
+x_{\begin{subarray}{l}a\\\begin{matrix}b&c\\d&e\end{matrix}\end{subarray}}	W=x_{\begin{subarray}{l}\n  a\\\n  \begin{smallmatrix}\n    b & c\\\n    d & e\n  \end{smallmatrix}\n\end{subarray}}	R=SAME
+x_{\begin{subarray}{l}a\\\substack{b\\c}\end{subarray}}	W=x_{\begin{subarray}{l}\n  a\\\n  \substack{b\\c}\n\end{subarray}}	R=SAME
+x_{\substack{a\\\begin{subarray}{l}b\\c\end{subarray}}}	W=x_{\substack{a\\\begin{subarray}{l}\n  b\\\n  c\n\end{subarray}}}	R=SAME
+\begin{smallmatrix}a&\begin{smallmatrix}b\\c\end{smallmatrix}\end{smallmatrix}	W=\begin{smallmatrix}a & \substack{b\\c}\end{smallmatrix}	R=SAME
+\begin{matrix}a&\begin{matrix}b\\c\end{matrix}\end{matrix}	W=\begin{matrix}a & \begin{matrix}\n  b\\\n  c\n\end{matrix}\end{matrix}	R=SAME

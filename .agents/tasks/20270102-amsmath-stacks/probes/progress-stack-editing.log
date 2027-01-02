@@ -1,0 +1,64 @@
+﻿09:29:57 start
+09:30:02 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 0
+09:30:03 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 1
+09:30:03 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 2
+09:30:04 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 3
+09:30:04 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 4
+09:30:05 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 5
+09:30:05 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 6
+09:30:06 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 7
+09:30:06 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 8
+09:30:07 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 9
+09:30:07 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 10
+09:30:08 $x\begin{subarray}{l}a\\b\end{subarray}$ type z at 11
+09:30:08 $x\begin{subarray}{l}a\\b\end{subarray}$ Backspace after
+09:30:09 $x\begin{subarray}{l}a\\b\end{subarray}$ Backspace twice after
+09:30:09 $x\begin{subarray}{l}a\\b\end{subarray}$ Delete before
+09:30:10 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 0
+09:30:11 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 1
+09:30:11 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 2
+09:30:12 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 3
+09:30:12 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 4
+09:30:13 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 5
+09:30:13 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 6
+09:30:14 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 7
+09:30:14 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 8
+09:30:15 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 9
+09:30:15 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 10
+09:30:16 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 11
+09:30:16 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ Backspace after
+09:30:17 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ Backspace twice after
+09:30:17 $x\begin{smallmatrix}a\\b\end{smallmatrix}$ Delete before
+09:30:18 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 0
+09:30:19 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 1
+09:30:19 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 2
+09:30:20 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 3
+09:30:20 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 4
+09:30:21 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 5
+09:30:21 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 6
+09:30:22 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 7
+09:30:22 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 8
+09:30:23 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 9
+09:30:23 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 10
+09:30:24 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 11
+09:30:24 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 12
+09:30:25 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ Backspace after
+09:30:25 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ Backspace twice after
+09:30:26 $x_{\begin{subarray}{l}a\\b\end{subarray}}$ Delete before
+09:30:27 $x_{\substack{a\\b}}$ type z at 0
+09:30:27 $x_{\substack{a\\b}}$ type z at 1
+09:30:28 $x_{\substack{a\\b}}$ type z at 2
+09:30:28 $x_{\substack{a\\b}}$ type z at 3
+09:30:29 $x_{\substack{a\\b}}$ type z at 4
+09:30:29 $x_{\substack{a\\b}}$ type z at 5
+09:30:30 $x_{\substack{a\\b}}$ type z at 6
+09:30:30 $x_{\substack{a\\b}}$ type z at 7
+09:30:31 $x_{\substack{a\\b}}$ type z at 8
+09:30:31 $x_{\substack{a\\b}}$ type z at 9
+09:30:32 $x_{\substack{a\\b}}$ type z at 10
+09:30:32 $x_{\substack{a\\b}}$ type z at 11
+09:30:33 $x_{\substack{a\\b}}$ type z at 12
+09:30:33 $x_{\substack{a\\b}}$ Backspace after
+09:30:34 $x_{\substack{a\\b}}$ Backspace twice after
+09:30:34 $x_{\substack{a\\b}}$ Delete before
+09:30:34 stopped

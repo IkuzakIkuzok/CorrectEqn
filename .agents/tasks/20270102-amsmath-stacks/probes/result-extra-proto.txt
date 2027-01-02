@@ -1,0 +1,5 @@
+x_{y_{\begin{subarray}{c}a\end{subarray}}}	S:ERR UnsupportedEnvironment@6 subarray	A:approx[\begin{subarray}->(StyleNotApplied)]	A:SAME
+\begin{subarray}{l}\frac ab\\c\end{subarray}	S:ERR UnsupportedEnvironment@0 subarray	A:approx[\begin{subarray}->(StyleSizeOnly)]
+x_{y_{\begin{subarray}{l}a\\b\end{subarray}}}	S:ERR UnsupportedEnvironment@6 subarray	A:approx[\begin{subarray}->(StyleNotApplied)]
+x_{y_{\substack{a\\b}}}\mspace{2mu}	S:ERR UnsupportedCommand@23 \mspace	A:approx[\substack->(StyleNotApplied);\mspace{2mu}->\,(Replacement)]
+\substack{a\\b}\mspace{2mu}\begin{subarray}{l}\frac ab\end{subarray}	S:ERR UnsupportedCommand@15 \mspace	A:approx[\mspace{2mu}->\,(Replacement);\begin{subarray}->(StyleSizeOnly)]

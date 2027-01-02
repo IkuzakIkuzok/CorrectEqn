@@ -1,0 +1,22 @@
+\sum_{\substack{i<n\\j>0}}a	j	k
+\sum_{\substack{i<n\\j>0}}a	i<n
+\sum_{\substack{i<n\\j>0}}a	\substack{i<n\\j>0}
+\sum_{\substack{i<n\\j>0}}a	\substack
+\sum_{\substack{i<n\\j>0}}a	n\\j
+\sum_{\substack{i<n\\j>0}}a	a	\substack{a\\b}
+\sum_{\substack{i\\j}}a	i	\frac ab
+\sum_{\substack{i\\j}}a	j	k\over l
+\sum_{\substack{i\\j}}a	j	k\\l
+\sum_{\substack{i\\j}}a	j	k&l
+x_{\begin{subarray}{l}i\\j\end{subarray}}	j	k
+x_{\begin{subarray}{l}i\\j\end{subarray}}	l
+x_{\begin{subarray}{l}i\\j\end{subarray}}	\begin{subarray}{l}i\\j\end{subarray}
+a\mspace{3mu}b	b	c
+a\mspace{3mu}b	3
+a\mspace{3mu}b	mu
+a\mspace{3mu}b	\mspace{3mu}
+a\mspace{3mu}b	\,
+a\,b	\,	\mspace{4mu}
+a\,b	\,	\mspace{2mu}
+a\mspace{3mu}b	a	\mspace{2mu}
+a\mspace{2mu}b	b	c

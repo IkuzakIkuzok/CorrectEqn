@@ -1,0 +1,20 @@
+70 substack	ERR UnsupportedCommand@3 \substack
+70 smallmatrix	converts
+70 subarray	ERR UnsupportedEnvironment@3 subarray
+70 unbraced	ERR UnsupportedCommand@3 \substack
+85 substack	ERR UnsupportedCommand@3 \substack
+85 smallmatrix	ERR NestingLimit@1804 
+85 subarray	ERR UnsupportedEnvironment@3 subarray
+85 unbraced	ERR UnsupportedCommand@3 \substack
+130 substack	ERR UnsupportedCommand@3 \substack
+130 smallmatrix	ERR NestingLimit@1804 
+130 subarray	ERR UnsupportedEnvironment@3 subarray
+130 unbraced	ERR UnsupportedCommand@3 \substack
+300 substack	ERR UnsupportedCommand@3 \substack
+300 smallmatrix	ERR NestingLimit@5588 
+300 subarray	ERR UnsupportedEnvironment@3 subarray
+300 unbraced	ERR UnsupportedCommand@3 \substack
+2000 substack	ERR UnsupportedCommand@3 \substack
+2000 smallmatrix	ERR NestingLimit@5588 
+2000 subarray	ERR UnsupportedEnvironment@3 subarray
+2000 unbraced	ERR UnsupportedCommand@3 \substack

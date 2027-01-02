@@ -1,0 +1,80 @@
+a\mspace{3mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{4mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{5mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{9mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{18mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{36mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{0mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{-3mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{-18mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{2mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{1mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{1.5mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{1.6mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{6mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{7mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{8mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{13.5mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{27mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{100mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3.0mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3,0mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3.mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{.5mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{ 3 mu }b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3MU}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3Mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{+3mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{- 3mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{--3mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{\thinmuskip}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{\medmuskip}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{\thickmuskip}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{-\thickmuskip}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{2\thinmuskip}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{6\thinmuskip}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{1.5\thinmuskip}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{\THINMUSKIP}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{\muskip0}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu plus 1mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu minus 1mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu plus 1mu minus 2mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu plus 1fil}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu plus 1fill}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu plus 1filll}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu plus 1fillll}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu plus 1pt}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu plus\thinmuskip}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3muplus1mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu PLUS 1mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu minus 1mu plus 1mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3pt}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3em}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{ }b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3 m u}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu 4mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu}{}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace3mub	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{3mu	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+\mspace{3mu}	S:ERR UnsupportedCommand@0 \mspace	A:ERR UnsupportedCommand@0 \mspace
+x_{a\mspace{3mu}b}	S:ERR UnsupportedCommand@4 \mspace	A:ERR UnsupportedCommand@4 \mspace
+x_{a\mspace{2mu}b}	S:ERR UnsupportedCommand@4 \mspace	A:ERR UnsupportedCommand@4 \mspace
+\sin\mspace{3mu}x	S:ERR UnsupportedCommand@4 \mspace	A:ERR UnsupportedCommand@4 \mspace
+\sin\mspace{-3mu}x	S:ERR UnsupportedCommand@4 \mspace	A:ERR UnsupportedCommand@4 \mspace
+\sin\mspace{18mu}x	S:ERR UnsupportedCommand@4 \mspace	A:ERR UnsupportedCommand@4 \mspace
+\sin\mspace{2mu}x	S:ERR UnsupportedCommand@4 \mspace	A:ERR UnsupportedCommand@4 \mspace
+\operatorname{a\mspace{3mu}b}	S:ERR UnsupportedCommand@15 \mspace	A:ERR UnsupportedCommand@15 \mspace
+\operatorname{a\mspace{-3mu}b}	S:ERR UnsupportedCommand@15 \mspace	A:ERR UnsupportedCommand@15 \mspace
+\text{a\mspace{3mu}b}	W=\text{a\textbackslash{}mspace\{3mu\}b}	R=SAME
+\mathrm{a\mspace{3mu}b}	S:ERR UnsupportedCommand@9 \mspace	A:ERR UnsupportedCommand@9 \mspace
+\color{red}a\mspace{3mu}b	S:ERR UnsupportedCommand@12 \mspace	A:ERR UnsupportedCommand@12 \mspace
+a\mspace{2mu}b\mspace{2mu}c\mspace{7mu}d\mspace{1mu}e	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+\begin{aligned}a&\mspace{18mu}b\end{aligned}	S:ERR UnsupportedCommand@17 \mspace	A:ERR UnsupportedCommand@17 \mspace
+a\mspace{3mu}\over b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+\sqrt[\mspace{3mu}n]{x}	S:ERR UnsupportedCommand@6 \mspace	A:ERR UnsupportedCommand@6 \mspace
+\frac{\mspace{3mu}}{b}	S:ERR UnsupportedCommand@6 \mspace	A:ERR UnsupportedCommand@6 \mspace
+\xrightarrow{\mspace{3mu}}	S:ERR UnsupportedCommand@13 \mspace	A:ERR UnsupportedCommand@13 \mspace

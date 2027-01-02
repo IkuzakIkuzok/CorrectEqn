@@ -1,0 +1,5 @@
+x_{y_{\begin{subarray}{c}a\end{subarray}}}	S:ERR UnsupportedEnvironment@6 subarray	A:ERR UnsupportedEnvironment@6 subarray
+\begin{subarray}{l}\frac ab\\c\end{subarray}	S:ERR UnsupportedEnvironment@0 subarray	A:ERR UnsupportedEnvironment@0 subarray
+x_{y_{\begin{subarray}{l}a\\b\end{subarray}}}	S:ERR UnsupportedEnvironment@6 subarray	A:ERR UnsupportedEnvironment@6 subarray
+x_{y_{\substack{a\\b}}}\mspace{2mu}	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack
+\substack{a\\b}\mspace{2mu}\begin{subarray}{l}\frac ab\end{subarray}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack

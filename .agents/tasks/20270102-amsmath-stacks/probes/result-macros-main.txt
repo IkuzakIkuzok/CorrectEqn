@@ -1,0 +1,8 @@
+a\thin b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\sp{3mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\sp{2mu}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{\w}b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\sp\w b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+\sum_{\mylim{i}{j}}a	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack
+\sum_{\st{i\\j}}a	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack
+\sum_{\substack{\row}}a	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack

@@ -1,0 +1,97 @@
+\sum_{\substack{i<n\\j>0}}a	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack
+\sum_{\substack{i<n\\j>0}}a	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack
+\sum_{\begin{subarray}{c}i<n\\j>0\end{subarray}}a	S:ERR UnsupportedEnvironment@6 subarray	A:ERR UnsupportedEnvironment@6 subarray
+\sum_{\begin{subarray}{l}i<n\\j>0\end{subarray}}a	S:ERR UnsupportedEnvironment@6 subarray	A:ERR UnsupportedEnvironment@6 subarray
+\sum_{\begin{subarray}{ l }i<n\\j>0\end{subarray}}a	S:ERR UnsupportedEnvironment@6 subarray	A:ERR UnsupportedEnvironment@6 subarray
+\sum\limits_{\substack{i\\j}}a	S:ERR UnsupportedCommand@13 \substack	A:ERR UnsupportedCommand@13 \substack
+\lim_{\substack{x\to0\\y\to0}}f	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack
+\prod_{\substack{p\text{ prime}\\p<n}}p	S:ERR UnsupportedCommand@7 \substack	A:ERR UnsupportedCommand@7 \substack
+x\substack{a\\b}	S:ERR UnsupportedCommand@1 \substack	A:ERR UnsupportedCommand@1 \substack
+x\substack{a\\b}	S:ERR UnsupportedCommand@1 \substack	A:ERR UnsupportedCommand@1 \substack
+\substack{a\\b}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+x_{\substack{a\\b}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{y_{\substack{a\\b}}}	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack
+x_{\scriptscriptstyle\substack{a\\b}}	S:ERR UnsupportedCommand@21 \substack	A:ERR UnsupportedCommand@21 \substack
+\substack{\frac ab\\c}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\sum_{\substack{\frac ab\\c}}	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack
+\substack{\sum_i a\\c}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+x_{\substack{a}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\\b\\}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\\b\\\\}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{\\}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack a}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_\substack{a\\b}	S:ERR UnsupportedCommand@2 \substack	A:ERR UnsupportedCommand@2 \substack
+x_{\substack\alpha}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a&b}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\\[2pt]b}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\\*b}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a{b\\c}}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\over b\\c}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\over b\\c\over d}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{{a\over b}\\c}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+a\over\substack{b\\c}	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack
+\color{red}\substack{a\\b}	S:ERR UnsupportedCommand@11 \substack	A:ERR UnsupportedCommand@11 \substack
+\textcolor{red}{\substack{a\\b}}	S:ERR UnsupportedCommand@16 \substack	A:ERR UnsupportedCommand@16 \substack
+\substack{\color{red}a\\b}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\substack{a\color{red}\\b}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\mathbf{\substack{a\\b}}	S:ERR UnsupportedCommand@8 \substack	A:ERR UnsupportedCommand@8 \substack
+\left(\substack{a\\b}\right)	S:ERR UnsupportedCommand@6 \substack	A:ERR UnsupportedCommand@6 \substack
+\begin{matrix}\substack{a\\b}&c\end{matrix}	S:ERR UnsupportedCommand@14 \substack	A:ERR UnsupportedCommand@14 \substack
+\begin{aligned}x&=\sum_{\substack{i\\j}}a\\y&=b\end{aligned}	S:ERR UnsupportedCommand@24 \substack	A:ERR UnsupportedCommand@24 \substack
+\substack{a\\b}\tag{1}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\substack{a\label{x}\\b}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\substack{a\tag{1}\\b}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\sin\substack{a\\b}	S:ERR UnsupportedCommand@4 \substack	A:ERR UnsupportedCommand@4 \substack
+\substack{a\\b}'	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\substack{a\\b}^2	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+{\substack{a\\b}}	S:ERR UnsupportedCommand@1 \substack	A:ERR UnsupportedCommand@1 \substack
+\displaystyle\substack{a\\b}	S:ERR UnsupportedCommand@13 \substack	A:ERR UnsupportedCommand@13 \substack
+\scriptstyle\substack{a\\b}	S:ERR UnsupportedCommand@12 \substack	A:ERR UnsupportedCommand@12 \substack
+\substack{\displaystyle a\\b}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\substack{\substack{a\\b}\\c}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\substack{a\end{matrix}}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\substack{a\right)}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\substack{a	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+\substack{a}}	S:ERR UnsupportedCommand@0 \substack	A:ERR UnsupportedCommand@0 \substack
+x_{\begin{subarray}{c}a\\b\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}{l}ab\\c\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}{r}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}{cc}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}{}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}{@{}l}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}{|l}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}{c}a&b\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}{c}\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}[t]{c}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}{c}a\\b\end{smallmatrix}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x\begin{subarray}{l}ab\\c\end{subarray}	S:ERR UnsupportedEnvironment@1 subarray	A:ERR UnsupportedEnvironment@1 subarray
+\begin{subarray}{l}ab\\c\end{subarray}	S:ERR UnsupportedEnvironment@0 subarray	A:ERR UnsupportedEnvironment@0 subarray
+x_{\begin{subarray}{c}a\over b\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+\begin{subarray}{c}a\\b\end{subarray}\tag{1}	S:ERR UnsupportedEnvironment@0 subarray	A:ERR UnsupportedEnvironment@0 subarray
+\begin{smallmatrix}a\label{x}\\b\end{smallmatrix}	W=\begin{smallmatrix}\n  a\\\n  b\n\end{smallmatrix}	R=SAME
+x_{\begin{subarray}{l}a\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x\begin{subarray}{l}a\end{subarray}	S:ERR UnsupportedEnvironment@1 subarray	A:ERR UnsupportedEnvironment@1 subarray
+x_{\begin{array}{@{}l@{}}a\\b\end{array}}	W=x_{\begin{array}{@{}l@{}}\n  a\\\n  b\n\end{array}}	R=SAME
+x_{\begin{matrix}a\\b\end{matrix}}	W=x_{\begin{matrix}\n  a\\\n  b\n\end{matrix}}	R=SAME
+x_{y_{\begin{matrix}a\\b\end{matrix}}}	W=x_{y_{\begin{matrix}\n  a\\\n  b\n\end{matrix}}}	R=SAME
+x_{\begin{array}{@{}l@{}}a\\b\end{array}}	S:same-side ERR UnsupportedEnvironment@3 subarray	W=x_{\begin{array}{@{}l@{}}\n  a\\\n  b\n\end{array}}	R=SAME	A:same-side ERR UnsupportedEnvironment@3 subarray
+x_{\begin{array}{c}a\\b\end{array}}	W=x_{\enspace\begin{matrix}\n  a\\\n  b\n\end{matrix}\enspace}	R=DIFF
+x_{\begin{array}[t]{c}a\\b\end{array}}	W=x_{\enspace\begin{array}[t]{@{}c@{}}\n  a\\\n  b\n\end{array}\enspace}	R=SAME
+x_{\begin{matrix}a&b\\c&d\end{matrix}}	W=x_{\begin{matrix}\n  a & b\\\n  c & d\n\end{matrix}}	R=SAME
+x_{\substack{[a]\\[b]}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\\*}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\\{}}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{\textstyle a\\b}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\\\begin{matrix}b\\c\end{matrix}}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\\\substack{b\\c}}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\begin{subarray}{l}a\\\begin{subarray}{l}b\\c\end{subarray}\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\substack{a\\b}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+\begin{array}{l}\begin{subarray}{l}a\\b\end{subarray}\end{array}	S:ERR UnsupportedEnvironment@16 subarray	A:ERR UnsupportedEnvironment@16 subarray
+x_{\begin{subarray}{l}a\\\begin{matrix}b&c\\d&e\end{matrix}\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\begin{subarray}{l}a\\\substack{b\\c}\end{subarray}}	S:ERR UnsupportedEnvironment@3 subarray	A:ERR UnsupportedEnvironment@3 subarray
+x_{\substack{a\\\begin{subarray}{l}b\\c\end{subarray}}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+\begin{smallmatrix}a&\begin{smallmatrix}b\\c\end{smallmatrix}\end{smallmatrix}	W=\begin{smallmatrix}a & \begin{smallmatrix}\n  b\\\n  c\n\end{smallmatrix}\end{smallmatrix}	R=SAME
+\begin{matrix}a&\begin{matrix}b\\c\end{matrix}\end{matrix}	W=\begin{matrix}a & \begin{matrix}\n  b\\\n  c\n\end{matrix}\end{matrix}	R=SAME

@@ -1,0 +1,22 @@
+\sum_{\substack{i<n\\j>0}}a	find j: j@21	replace->k: replaced=1 skipped=0 failure=None@0 text=[\sum_{\substack{i<n\\k>0}}a]
+\sum_{\substack{i<n\\j>0}}a	find i<n: i<n@16
+\sum_{\substack{i<n\\j>0}}a	find \substack{i<n\\j>0}: \substack{i<n\\j>0}@6
+\sum_{\substack{i<n\\j>0}}a	find \substack: FAIL FindUnreadable@9
+\sum_{\substack{i<n\\j>0}}a	find n\\j: n\\j@18
+\sum_{\substack{i<n\\j>0}}a	find a: a@26	replace->\substack{a\\b}: replaced=1 skipped=0 failure=None@0 text=[\sum_{\substack{i<n\\j>0}}\substack{a\\b}]
+\sum_{\substack{i\\j}}a	find i: i@16	replace->\frac ab: replaced=1 skipped=0 failure=None@0 text=[\sum_{\substack{\frac ab\\j}}a]
+\sum_{\substack{i\\j}}a	find j: j@19	replace->k\over l: replaced=1 skipped=0 failure=None@0 text=[\sum_{\substack{i\\k\over l}}a]
+\sum_{\substack{i\\j}}a	find j: j@19	replace->k\\l: replaced=1 skipped=0 failure=None@0 text=[\sum_{\substack{i\\k\\l}}a]
+\sum_{\substack{i\\j}}a	find j: j@19	replace->k&l: replaced=0 skipped=1 failure=None@0 text=[]
+x_{\begin{subarray}{l}i\\j\end{subarray}}	find j: j@25	replace->k: replaced=1 skipped=0 failure=None@0 text=[x_{\begin{subarray}{l}i\\k\end{subarray}}]
+x_{\begin{subarray}{l}i\\j\end{subarray}}	find l: 
+x_{\begin{subarray}{l}i\\j\end{subarray}}	find \begin{subarray}{l}i\\j\end{subarray}: \begin{subarray}{l}i\\j\end{subarray}@3
+a\mspace{3mu}b	find b: b@13	replace->c: replaced=1 skipped=0 failure=None@0 text=[a\mspace{3mu}c]
+a\mspace{3mu}b	find 3: 
+a\mspace{3mu}b	find mu: 
+a\mspace{3mu}b	find \mspace{3mu}: \mspace{3mu}@1
+a\mspace{3mu}b	find \,: 
+a\,b	find \,: \,@1	replace->\mspace{4mu}: replaced=1 skipped=0 failure=None@0 text=[a\mspace{4mu}b]
+a\,b	find \,: \,@1	replace->\mspace{2mu}: replaced=1 skipped=0 failure=None@0 text=[a\mspace{2mu}b]
+a\mspace{3mu}b	find a: a@0	replace->\mspace{2mu}: replaced=1 skipped=0 failure=None@0 text=[\mspace{2mu}\mspace{3mu}b]
+a\mspace{2mu}b	find b: b@13	replace->c: replaced=1 skipped=0 failure=None@0 text=[a\mspace{2mu}c]

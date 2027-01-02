@@ -1,0 +1,22 @@
+\sum_{\substack{i<n\\j>0}}a	find j: FAIL TextUnreadable@6	replace->k: replaced=0 skipped=0 failure=TextUnreadable@6 error=UnsupportedCommand@6 text=[]
+\sum_{\substack{i<n\\j>0}}a	find i<n: FAIL TextUnreadable@6
+\sum_{\substack{i<n\\j>0}}a	find \substack{i<n\\j>0}: FAIL TextUnreadable@6
+\sum_{\substack{i<n\\j>0}}a	find \substack: FAIL TextUnreadable@6
+\sum_{\substack{i<n\\j>0}}a	find n\\j: FAIL TextUnreadable@6
+\sum_{\substack{i<n\\j>0}}a	find a: FAIL TextUnreadable@6	replace->\substack{a\\b}: replaced=0 skipped=0 failure=TextUnreadable@6 error=UnsupportedCommand@6 text=[]
+\sum_{\substack{i\\j}}a	find i: FAIL TextUnreadable@6	replace->\frac ab: replaced=0 skipped=0 failure=TextUnreadable@6 error=UnsupportedCommand@6 text=[]
+\sum_{\substack{i\\j}}a	find j: FAIL TextUnreadable@6	replace->k\over l: replaced=0 skipped=0 failure=TextUnreadable@6 error=UnsupportedCommand@6 text=[]
+\sum_{\substack{i\\j}}a	find j: FAIL TextUnreadable@6	replace->k\\l: replaced=0 skipped=0 failure=TextUnreadable@6 error=UnsupportedCommand@6 text=[]
+\sum_{\substack{i\\j}}a	find j: FAIL TextUnreadable@6	replace->k&l: replaced=0 skipped=0 failure=TextUnreadable@6 error=UnsupportedCommand@6 text=[]
+x_{\begin{subarray}{l}i\\j\end{subarray}}	find j: FAIL TextUnreadable@3	replace->k: replaced=0 skipped=0 failure=TextUnreadable@3 error=UnsupportedEnvironment@3 text=[]
+x_{\begin{subarray}{l}i\\j\end{subarray}}	find l: FAIL TextUnreadable@3
+x_{\begin{subarray}{l}i\\j\end{subarray}}	find \begin{subarray}{l}i\\j\end{subarray}: FAIL TextUnreadable@3
+a\mspace{3mu}b	find b: FAIL TextUnreadable@1	replace->c: replaced=0 skipped=0 failure=TextUnreadable@1 error=UnsupportedCommand@1 text=[]
+a\mspace{3mu}b	find 3: FAIL TextUnreadable@1
+a\mspace{3mu}b	find mu: FAIL TextUnreadable@1
+a\mspace{3mu}b	find \mspace{3mu}: FAIL TextUnreadable@1
+a\mspace{3mu}b	find \,: FAIL TextUnreadable@1
+a\,b	find \,: \,@1	replace->\mspace{4mu}: replaced=0 skipped=0 failure=ReplacementUnreadable@0 error=UnsupportedCommand@0 text=[]
+a\,b	find \,: \,@1	replace->\mspace{2mu}: replaced=0 skipped=0 failure=ReplacementUnreadable@0 error=UnsupportedCommand@0 text=[]
+a\mspace{3mu}b	find a: FAIL TextUnreadable@1	replace->\mspace{2mu}: replaced=0 skipped=0 failure=TextUnreadable@1 error=UnsupportedCommand@1 text=[]
+a\mspace{2mu}b	find b: FAIL TextUnreadable@1	replace->c: replaced=0 skipped=0 failure=TextUnreadable@1 error=UnsupportedCommand@1 text=[]

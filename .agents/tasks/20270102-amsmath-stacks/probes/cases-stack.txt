@@ -1,0 +1,99 @@
+# substack and subarray against smallmatrix
+\sum_{\substack{i<n\\j>0}}a	\sum_{\begin{smallmatrix}i<n\\j>0\end{smallmatrix}}a
+\sum_{\substack{i<n\\j>0}}a	\sum_{\begin{smallmatrix}i<n\\j>0\end{smallmatrix}}a	display
+\sum_{\begin{subarray}{c}i<n\\j>0\end{subarray}}a	\sum_{\substack{i<n\\j>0}}a	display
+\sum_{\begin{subarray}{l}i<n\\j>0\end{subarray}}a	\sum_{\substack{i<n\\j>0}}a	display
+\sum_{\begin{subarray}{ l }i<n\\j>0\end{subarray}}a	\sum_{\begin{subarray}{l}i<n\\j>0\end{subarray}}a	display
+\sum\limits_{\substack{i\\j}}a	\sum\limits_{\begin{smallmatrix}i\\j\end{smallmatrix}}a
+\lim_{\substack{x\to0\\y\to0}}f	\lim_{\begin{smallmatrix}x\to0\\y\to0\end{smallmatrix}}f	display
+\prod_{\substack{p\text{ prime}\\p<n}}p	\prod_{\begin{smallmatrix}p\text{ prime}\\p<n\end{smallmatrix}}p	display
+x\substack{a\\b}	x\begin{smallmatrix}a\\b\end{smallmatrix}
+x\substack{a\\b}	x\begin{smallmatrix}a\\b\end{smallmatrix}	display
+\substack{a\\b}	\begin{smallmatrix}a\\b\end{smallmatrix}	display
+x_{\substack{a\\b}}	x_{\begin{smallmatrix}a\\b\end{smallmatrix}}
+x_{y_{\substack{a\\b}}}	x_{y_{\begin{smallmatrix}a\\b\end{smallmatrix}}}
+x_{\scriptscriptstyle\substack{a\\b}}	x_{\scriptscriptstyle\begin{smallmatrix}a\\b\end{smallmatrix}}
+\substack{\frac ab\\c}	\begin{smallmatrix}\frac ab\\c\end{smallmatrix}	display
+\sum_{\substack{\frac ab\\c}}	\sum_{\begin{smallmatrix}\frac ab\\c\end{smallmatrix}}	display
+\substack{\sum_i a\\c}	\begin{smallmatrix}\sum_i a\\c\end{smallmatrix}	display
+x_{\substack{a}}	x_{\begin{smallmatrix}a\end{smallmatrix}}
+x_{\substack{a\\b\\}}	x_{\substack{a\\b}}
+x_{\substack{a\\b\\\\}}	x_{\begin{smallmatrix}a\\b\\\\\end{smallmatrix}}
+x_{\substack{}}	x_{\begin{smallmatrix}\end{smallmatrix}}
+x_{\substack{\\}}	x_{\begin{smallmatrix}\\\end{smallmatrix}}
+x_{\substack a}	x_{\substack{a}}
+x_\substack{a\\b}	x_{\substack{a\\b}}
+x_{\substack\alpha}	x_{\substack{\alpha}}
+x_{\substack}
+x_{\substack{a&b}}
+x_{\substack{a\\[2pt]b}}	x_{\substack{a\\b}}
+x_{\substack{a\\*b}}	x_{\substack{a\\b}}
+x_{\substack{a{b\\c}}}
+x_{\substack{a\over b\\c}}	x_{\begin{smallmatrix}a\over b\\c\end{smallmatrix}}
+x_{\substack{a\over b\\c\over d}}	x_{\substack{\frac ab\\\frac cd}}
+x_{\substack{{a\over b}\\c}}	x_{\substack{\frac ab\\c}}
+a\over\substack{b\\c}	\frac a{\substack{b\\c}}
+\color{red}\substack{a\\b}	\color{red}\begin{smallmatrix}a\\b\end{smallmatrix}
+\textcolor{red}{\substack{a\\b}}	\textcolor{red}{\begin{smallmatrix}a\\b\end{smallmatrix}}
+\substack{\color{red}a\\b}	\begin{smallmatrix}\color{red}a\\b\end{smallmatrix}
+\substack{a\color{red}\\b}	\begin{smallmatrix}a\color{red}\\b\end{smallmatrix}
+\mathbf{\substack{a\\b}}	\mathbf{\begin{smallmatrix}a\\b\end{smallmatrix}}
+\left(\substack{a\\b}\right)	\left(\begin{smallmatrix}a\\b\end{smallmatrix}\right)
+\begin{matrix}\substack{a\\b}&c\end{matrix}	\begin{matrix}\begin{smallmatrix}a\\b\end{smallmatrix}&c\end{matrix}
+\begin{aligned}x&=\sum_{\substack{i\\j}}a\\y&=b\end{aligned}	\begin{aligned}x&=\sum_{\begin{smallmatrix}i\\j\end{smallmatrix}}a\\y&=b\end{aligned}	display
+\substack{a\\b}\tag{1}	\begin{smallmatrix}a\\b\end{smallmatrix}\tag{1}	display
+\substack{a\label{x}\\b}
+\substack{a\tag{1}\\b}	\tag{1}\begin{smallmatrix}a\\b\end{smallmatrix}	display
+\sin\substack{a\\b}	\sin\begin{smallmatrix}a\\b\end{smallmatrix}
+\substack{a\\b}'	\begin{smallmatrix}a\\b\end{smallmatrix}'
+\substack{a\\b}^2	\begin{smallmatrix}a\\b\end{smallmatrix}^2
+{\substack{a\\b}}	{\begin{smallmatrix}a\\b\end{smallmatrix}}
+\displaystyle\substack{a\\b}	\displaystyle\begin{smallmatrix}a\\b\end{smallmatrix}
+\scriptstyle\substack{a\\b}	\scriptstyle\begin{smallmatrix}a\\b\end{smallmatrix}
+\substack{\displaystyle a\\b}	\begin{smallmatrix}\displaystyle a\\b\end{smallmatrix}
+\substack{\substack{a\\b}\\c}	\begin{smallmatrix}\begin{smallmatrix}a\\b\end{smallmatrix}\\c\end{smallmatrix}
+\substack{a\end{matrix}}
+\substack{a\right)}
+\substack{a
+\substack{a}}
+# subarray
+x_{\begin{subarray}{c}a\\b\end{subarray}}	x_{\substack{a\\b}}
+x_{\begin{subarray}{l}ab\\c\end{subarray}}
+x_{\begin{subarray}{r}a\end{subarray}}
+x_{\begin{subarray}{cc}a\end{subarray}}
+x_{\begin{subarray}{}a\end{subarray}}
+x_{\begin{subarray}{@{}l}a\end{subarray}}
+x_{\begin{subarray}{|l}a\end{subarray}}
+x_{\begin{subarray}a\end{subarray}}
+x_{\begin{subarray}{c}a&b\end{subarray}}
+x_{\begin{subarray}{c}\end{subarray}}	x_{\substack{}}
+x_{\begin{subarray}[t]{c}a\end{subarray}}
+x_{\begin{subarray}{c}a\\b\end{smallmatrix}}
+x\begin{subarray}{l}ab\\c\end{subarray}	x\begin{subarray}{l}ab\\c\end{subarray}	display
+\begin{subarray}{l}ab\\c\end{subarray}		display
+x_{\begin{subarray}{c}a\over b\end{subarray}}	x_{\substack{\frac ab}}
+\begin{subarray}{c}a\\b\end{subarray}\tag{1}		display
+\begin{smallmatrix}a\label{x}\\b\end{smallmatrix}
+x_{\begin{subarray}{l}a\end{subarray}}
+x\begin{subarray}{l}a\end{subarray}
+x_{\begin{array}{@{}l@{}}a\\b\end{array}}
+x_{\begin{matrix}a\\b\end{matrix}}
+x_{y_{\begin{matrix}a\\b\end{matrix}}}
+x_{\begin{array}{@{}l@{}}a\\b\end{array}}	x_{\begin{subarray}{l}a\\b\end{subarray}}
+x_{\begin{array}{c}a\\b\end{array}}
+x_{\begin{array}[t]{c}a\\b\end{array}}
+x_{\begin{matrix}a&b\\c&d\end{matrix}}
+x_{\substack{[a]\\[b]}}
+x_{\substack{a\\*}}
+x_{\substack{a\\{}}}
+x_{\substack{\textstyle a\\b}}
+x_{\substack{a\\\begin{matrix}b\\c\end{matrix}}}
+x_{\substack{a\\\substack{b\\c}}}
+x_{\begin{subarray}{l}a\\\begin{subarray}{l}b\\c\end{subarray}\end{subarray}}
+x_{\substack{a\\b}}	x_{\begin{matrix}a\\b\end{matrix}}
+\begin{array}{l}\begin{subarray}{l}a\\b\end{subarray}\end{array}
+x_{\begin{subarray}{l}a\\\begin{matrix}b&c\\d&e\end{matrix}\end{subarray}}
+x_{\begin{subarray}{l}a\\\substack{b\\c}\end{subarray}}
+x_{\substack{a\\\begin{subarray}{l}b\\c\end{subarray}}}
+\begin{smallmatrix}a&\begin{smallmatrix}b\\c\end{smallmatrix}\end{smallmatrix}
+\begin{matrix}a&\begin{matrix}b\\c\end{matrix}\end{matrix}

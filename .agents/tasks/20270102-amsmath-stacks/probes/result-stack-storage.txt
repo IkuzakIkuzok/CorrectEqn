@@ -1,0 +1,63 @@
+﻿[1] $x\begin{subarray}{l}ab\\c\end{subarray}$
+  paragraph [see <U+D835><U+DC65><U+000D><U+000D><U+D835><U+DC4E><U+D835><U+DC4F><U+000D><U+D835><U+DC50><U+000D><U+000D> here]
+  inserted  [x] box{(m{mr{([ab])} mr{([c])}})}
+  stored    [x] box{(m{mr{([ab])} mr{([c])}})}
+  reopened  [x] box{(m{mr{([ab])} mr{([c])}})}
+  read back [x\begin{subarray}{l}<U+000A>  ab\\<U+000A>  c<U+000A>\end{subarray}]
+  equation range 4-17; MoveRight positions: 4 4 6 7 8 10 12 13 15 16 17 17 18 19 20 21 22
+[2] $x\begin{smallmatrix}ab\\c\end{smallmatrix}$
+  paragraph [see <U+D835><U+DC65><U+000D><U+000D><U+D835><U+DC4E><U+D835><U+DC4F><U+000D><U+D835><U+DC50><U+000D><U+000D> here]
+  inserted  [x] box{(m{mr{([ab])} mr{([c])}})}
+  stored    [x] box{(m{mr{([ab])} mr{([c])}})}
+  reopened  [x] box{(m{mr{([ab])} mr{([c])}})}
+  read back [x\begin{smallmatrix}<U+000A>  ab\\<U+000A>  c<U+000A>\end{smallmatrix}]
+  equation range 4-17; MoveRight positions: 4 4 6 7 8 10 12 13 15 16 17 17 18 19 20 21 22
+[3] $$\sum_{\substack{i<n\\j>0}}a_{ij}$$
+  paragraph [<U+000D><U+000D><U+D835><U+DC56><<U+D835><U+DC5B><U+000D><U+D835><U+DC57>>0<U+000D><U+000D><U+000D><U+D835><U+DC4E><U+000D><U+D835><U+DC56><U+D835><U+DC57>]
+  inserted  nary{sub{m{mr{([i<n])} mr{([j>0])}}} sup{} (sSub{([a]) sub{[ij]}})}
+  stored    nary{sub{m{mr{([i<n])} mr{([j>0])}}} sup{} (sSub{([a]) sub{[ij]}})}
+  reopened  nary{sub{m{mr{([i<n])} mr{([j>0])}}} sup{} (sSub{([a]) sub{[ij]}})}
+  read back [\sum_{\substack{i<n\\j>0}}a_{ij}]
+  equation range 0-25; MoveRight positions: 0 1 2 4 5 7 8 10 11 12 13 15 16 18 19 21 23 24 25
+[4] $$\sum_{\begin{subarray}{l}i<n\\j>0\end{subarray}}a_{ij}$$
+  paragraph [<U+000D><U+000D><U+D835><U+DC56><<U+D835><U+DC5B><U+000D><U+D835><U+DC57>>0<U+000D><U+000D><U+000D><U+D835><U+DC4E><U+000D><U+D835><U+DC56><U+D835><U+DC57>]
+  inserted  nary{sub{m{mr{([i<n])} mr{([j>0])}}} sup{} (sSub{([a]) sub{[ij]}})}
+  stored    nary{sub{m{mr{([i<n])} mr{([j>0])}}} sup{} (sSub{([a]) sub{[ij]}})}
+  reopened  nary{sub{m{mr{([i<n])} mr{([j>0])}}} sup{} (sSub{([a]) sub{[ij]}})}
+  read back [\sum_{\begin{subarray}{l}<U+000A>  i<n\\<U+000A>  j>0<U+000A>\end{subarray}}a_{ij}]
+  equation range 0-25; MoveRight positions: 0 1 2 4 5 7 8 10 11 12 13 15 16 18 19 21 23 24 25
+[5] $\sum_{\substack{i<n\\j>0}}a$
+  paragraph [see <U+000D><U+000D><U+D835><U+DC56><<U+D835><U+DC5B><U+000D><U+D835><U+DC57>>0<U+000D><U+000D><U+D835><U+DC4E><U+000D> here]
+  inserted  nary{sub{m{mr{([i<n])} mr{([j>0])}}} sup{} ([a])}
+  stored    nary{sub{m{mr{([i<n])} mr{([j>0])}}} sup{} ([a])}
+  reopened  nary{sub{m{mr{([i<n])} mr{([j>0])}}} sup{} ([a])}
+  read back [\sum_{\substack{i<n\\j>0}}a]
+  equation range 4-22; MoveRight positions: 4 4 5 6 8 9 11 12 14 15 16 17 19 21 22 22 23 24 25 26 27
+[6] $x_{\begin{subarray}{l}ab\\c\end{subarray}}$
+  paragraph [see <U+000D><U+D835><U+DC65><U+000D><U+000D><U+D835><U+DC4E><U+D835><U+DC4F><U+000D><U+D835><U+DC50><U+000D><U+000D> here]
+  inserted  sSub{([x]) sub{m{mr{([ab])} mr{([c])}}}}
+  stored    sSub{([x]) sub{m{mr{([ab])} mr{([c])}}}}
+  reopened  sSub{([x]) sub{m{mr{([ab])} mr{([c])}}}}
+  read back [x_{\begin{subarray}{l}<U+000A>  ab\\<U+000A>  c<U+000A>\end{subarray}}]
+  equation range 4-18; MoveRight positions: 4 4 5 7 8 9 11 13 14 16 17 18 18 19 20 21 22 23
+[7] $\substack{a\\b}$
+  paragraph [see <U+000D><U+000D><U+D835><U+DC4E><U+000D><U+D835><U+DC4F><U+000D><U+000D> here]
+  inserted  box{(m{mr{([a])} mr{([b])}})}
+  stored    box{(m{mr{([a])} mr{([b])}})}
+  reopened  box{(m{mr{([a])} mr{([b])}})}
+  read back [\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  equation range 4-13; MoveRight positions: 4 4 5 6 8 9 11 12 13 13 14 15 16 17 18
+[8] $\textcolor{red}{x\begin{subarray}{l}ab\\c\end{subarray}}$
+  paragraph [see <U+D835><U+DC65><U+000D><U+000D><U+D835><U+DC4E><U+D835><U+DC4F><U+000D><U+D835><U+DC50><U+000D><U+000D> here]
+  inserted  [x color=FF0000] box{(m{mr{([ab color=FF0000])} mr{([c color=FF0000])}})}
+  stored    [x color=FF0000] box{(m{mr{([ab color=FF0000])} mr{([c color=FF0000])}})}
+  reopened  [x color=FF0000] box{(m{mr{([ab color=FF0000])} mr{([c color=FF0000])}})}
+  read back [\color[HTML]{FF0000}x\begin{subarray}{l}<U+000A>  \color[HTML]{FF0000}ab\\<U+000A>  \color[HTML]{FF0000}c<U+000A>\end{subarray}]
+  equation range 4-17; MoveRight positions: 4 4 6 7 8 10 12 13 15 16 17 17 18 19 20 21 22
+[9] $a\mspace{3mu}b\mspace{18mu}c$
+  paragraph [see <U+D835><U+DC4E><U+2009><U+D835><U+DC4F><U+2003><U+D835><U+DC50> here]
+  inserted  [a<U+2009>b] [<U+2003>] [c]
+  stored    [a<U+2009>b] [<U+2003>] [c]
+  reopened  [a<U+2009>b] [<U+2003>] [c]
+  read back [a\,b\quad c]
+  equation range 4-12; MoveRight positions: 4 4 6 7 9 10 12 12 13 14 15 16 17

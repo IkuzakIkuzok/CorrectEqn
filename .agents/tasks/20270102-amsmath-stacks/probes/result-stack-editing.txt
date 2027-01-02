@@ -1,0 +1,186 @@
+﻿$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 0
+  before: selection 4-4 text [<U+D835><U+DC65>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 5-5 text [<U+D835><U+DC65>]; equation 5-16 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 1
+  before: selection 5-5 text [<U+DC65>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 7-7 text [<U+DC65>]; equation 4-17 [z] [] box{(m{mr{([a])} mr{([b])}})}; read back [z\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 2
+  before: selection 6-6 text [<U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 8-8 text [<U+000D>]; equation 4-17 [xz] box{(m{mr{([a])} mr{([b])}})}; read back [xz\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 3
+  before: selection 7-7 text [<U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 9-9 text [<U+000D>]; equation 4-17 [x] box{([z] m{mr{([a])} mr{([b])}})}; read back [x\scriptstyle z\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 4
+  before: selection 8-8 text [<U+D835><U+DC4E>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 10-10 text [<U+D835><U+DC4E>]; equation 4-17 [x] box{(m{mr{([za])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  za\\<U+000A>  b<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 5
+  before: selection 9-9 text [<U+DC4E>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 11-11 text [<U+DC4E>]; equation 4-17 [x] box{(m{mr{([z] [])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  z\\<U+000A>  b<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 6
+  before: selection 10-10 text [<U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 12-12 text [<U+000D>]; equation 4-17 [x] box{(m{mr{([az])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  az\\<U+000A>  b<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 7
+  before: selection 11-11 text [<U+D835><U+DC4F>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 13-13 text [<U+D835><U+DC4F>]; equation 4-17 [x] box{(m{mr{([a])} mr{([zb])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  zb<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 8
+  before: selection 12-12 text [<U+DC4F>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 14-14 text [<U+DC4F>]; equation 4-17 [x] box{(m{mr{([a])} mr{([z] [])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  z<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 9
+  before: selection 13-13 text [<U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 15-15 text [<U+000D>]; equation 4-17 [x] box{(m{mr{([a])} mr{([bz])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  bz<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 10
+  before: selection 14-14 text [<U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 16-16 text [<U+000D>]; equation 4-17 [x] box{(m{mr{([a])} mr{([b])}} [z])}; read back [x\scriptstyle\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}z]
+$x\begin{subarray}{l}a\\b\end{subarray}$ type z at 11
+  before: selection 15-15 text [ ]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 16-16 text [ ]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ Backspace after
+  before: selection 15-15 text [ ]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 6-15 text [<U+000D><U+000D><U+D835><U+DC4E><U+000D><U+D835><U+DC4F><U+000D><U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+$x\begin{subarray}{l}a\\b\end{subarray}$ Backspace twice after
+  before: selection 15-15 text [ ]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 6-6 text [ ]; equation 4-6 [x]; read back [x]
+$x\begin{subarray}{l}a\\b\end{subarray}$ Delete before
+  before: selection 4-4 text [<U+D835><U+DC65>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+  after:  selection 4-4 text [<U+000D>]; equation 4-13 box{(m{mr{([a])} mr{([b])}})}; read back [\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 0
+  before: selection 4-4 text [<U+D835><U+DC65>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 5-5 text [<U+D835><U+DC65>]; equation 5-16 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 1
+  before: selection 5-5 text [<U+DC65>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 7-7 text [<U+DC65>]; equation 4-17 [z] [] box{(m{mr{([a])} mr{([b])}})}; read back [z\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 2
+  before: selection 6-6 text [<U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 8-8 text [<U+000D>]; equation 4-17 [xz] box{(m{mr{([a])} mr{([b])}})}; read back [xz\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 3
+  before: selection 7-7 text [<U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 9-9 text [<U+000D>]; equation 4-17 [x] box{([z] m{mr{([a])} mr{([b])}})}; read back [x\scriptstyle z\substack{a\\b}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 4
+  before: selection 8-8 text [<U+D835><U+DC4E>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 10-10 text [<U+D835><U+DC4E>]; equation 4-17 [x] box{(m{mr{([za])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  za\\<U+000A>  b<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 5
+  before: selection 9-9 text [<U+DC4E>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 11-11 text [<U+DC4E>]; equation 4-17 [x] box{(m{mr{([z] [])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  z\\<U+000A>  b<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 6
+  before: selection 10-10 text [<U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 12-12 text [<U+000D>]; equation 4-17 [x] box{(m{mr{([az])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  az\\<U+000A>  b<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 7
+  before: selection 11-11 text [<U+D835><U+DC4F>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 13-13 text [<U+D835><U+DC4F>]; equation 4-17 [x] box{(m{mr{([a])} mr{([zb])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  zb<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 8
+  before: selection 12-12 text [<U+DC4F>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 14-14 text [<U+DC4F>]; equation 4-17 [x] box{(m{mr{([a])} mr{([z] [])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  z<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 9
+  before: selection 13-13 text [<U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 15-15 text [<U+000D>]; equation 4-17 [x] box{(m{mr{([a])} mr{([bz])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  bz<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 10
+  before: selection 14-14 text [<U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 16-16 text [<U+000D>]; equation 4-17 [x] box{(m{mr{([a])} mr{([b])}} [z])}; read back [x\scriptstyle\substack{a\\b}z]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ type z at 11
+  before: selection 15-15 text [ ]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 16-16 text [ ]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ Backspace after
+  before: selection 15-15 text [ ]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 6-15 text [<U+000D><U+000D><U+D835><U+DC4E><U+000D><U+D835><U+DC4F><U+000D><U+000D>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ Backspace twice after
+  before: selection 15-15 text [ ]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 6-6 text [ ]; equation 4-6 [x]; read back [x]
+$x\begin{smallmatrix}a\\b\end{smallmatrix}$ Delete before
+  before: selection 4-4 text [<U+D835><U+DC65>]; equation 4-15 [x] box{(m{mr{([a])} mr{([b])}})}; read back [x\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+  after:  selection 4-4 text [<U+000D>]; equation 4-13 box{(m{mr{([a])} mr{([b])}})}; read back [\begin{smallmatrix}<U+000A>  a\\<U+000A>  b<U+000A>\end{smallmatrix}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 0
+  before: selection 4-4 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 5-5 text [<U+000D>]; equation 5-17 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 1
+  before: selection 5-5 text [<U+D835><U+DC65>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 7-7 text [<U+D835><U+DC65>]; equation 4-18 sSub{([zx]) sub{m{mr{([a])} mr{([b])}}}}; read back [{zx}_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 2
+  before: selection 6-6 text [<U+DC65>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 8-8 text [<U+DC65>]; equation 4-18 sSub{([z] []) sub{m{mr{([a])} mr{([b])}}}}; read back [z_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 3
+  before: selection 7-7 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 9-9 text [<U+000D>]; equation 4-18 sSub{([xz]) sub{m{mr{([a])} mr{([b])}}}}; read back [{xz}_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 4
+  before: selection 8-8 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 10-10 text [<U+000D>]; equation 4-18 sSub{([x]) sub{[z] m{mr{([a])} mr{([b])}}}}; read back [x_{z\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 5
+  before: selection 9-9 text [<U+D835><U+DC4E>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 11-11 text [<U+D835><U+DC4E>]; equation 4-18 sSub{([x]) sub{m{mr{([za])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  za\\<U+000A>  b<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 6
+  before: selection 10-10 text [<U+DC4E>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 12-12 text [<U+DC4E>]; equation 4-18 sSub{([x]) sub{m{mr{([z] [])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  z\\<U+000A>  b<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 7
+  before: selection 11-11 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 13-13 text [<U+000D>]; equation 4-18 sSub{([x]) sub{m{mr{([az])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  az\\<U+000A>  b<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 8
+  before: selection 12-12 text [<U+D835><U+DC4F>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 14-14 text [<U+D835><U+DC4F>]; equation 4-18 sSub{([x]) sub{m{mr{([a])} mr{([zb])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  zb<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 9
+  before: selection 13-13 text [<U+DC4F>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 15-15 text [<U+DC4F>]; equation 4-18 sSub{([x]) sub{m{mr{([a])} mr{([z] [])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  z<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 10
+  before: selection 14-14 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 16-16 text [<U+000D>]; equation 4-18 sSub{([x]) sub{m{mr{([a])} mr{([bz])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  bz<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 11
+  before: selection 15-15 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 17-17 text [<U+000D>]; equation 4-18 sSub{([x]) sub{m{mr{([a])} mr{([b])}} [z]}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}z}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ type z at 12
+  before: selection 16-16 text [ ]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 17-17 text [ ]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ Backspace after
+  before: selection 16-16 text [ ]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 4-16 text [<U+000D><U+D835><U+DC65><U+000D><U+000D><U+D835><U+DC4E><U+000D><U+D835><U+DC4F><U+000D><U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ Backspace twice after
+  before: selection 16-16 text [ ]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
+$x_{\begin{subarray}{l}a\\b\end{subarray}}$ Delete before
+  before: selection 4-4 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\begin{subarray}{l}<U+000A>  a\\<U+000A>  b<U+000A>\end{subarray}}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
+$x_{\substack{a\\b}}$ type z at 0
+  before: selection 4-4 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 5-5 text [<U+000D>]; equation 5-17 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+$x_{\substack{a\\b}}$ type z at 1
+  before: selection 5-5 text [<U+D835><U+DC65>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 7-7 text [<U+D835><U+DC65>]; equation 4-18 sSub{([zx]) sub{m{mr{([a])} mr{([b])}}}}; read back [{zx}_{\substack{a\\b}}]
+$x_{\substack{a\\b}}$ type z at 2
+  before: selection 6-6 text [<U+DC65>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 8-8 text [<U+DC65>]; equation 4-18 sSub{([z] []) sub{m{mr{([a])} mr{([b])}}}}; read back [z_{\substack{a\\b}}]
+$x_{\substack{a\\b}}$ type z at 3
+  before: selection 7-7 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 9-9 text [<U+000D>]; equation 4-18 sSub{([xz]) sub{m{mr{([a])} mr{([b])}}}}; read back [{xz}_{\substack{a\\b}}]
+$x_{\substack{a\\b}}$ type z at 4
+  before: selection 8-8 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 10-10 text [<U+000D>]; equation 4-18 sSub{([x]) sub{[z] m{mr{([a])} mr{([b])}}}}; read back [x_{z\substack{a\\b}}]
+$x_{\substack{a\\b}}$ type z at 5
+  before: selection 9-9 text [<U+D835><U+DC4E>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 11-11 text [<U+D835><U+DC4E>]; equation 4-18 sSub{([x]) sub{m{mr{([za])} mr{([b])}}}}; read back [x_{\substack{za\\b}}]
+$x_{\substack{a\\b}}$ type z at 6
+  before: selection 10-10 text [<U+DC4E>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 12-12 text [<U+DC4E>]; equation 4-18 sSub{([x]) sub{m{mr{([z] [])} mr{([b])}}}}; read back [x_{\substack{z\\b}}]
+$x_{\substack{a\\b}}$ type z at 7
+  before: selection 11-11 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 13-13 text [<U+000D>]; equation 4-18 sSub{([x]) sub{m{mr{([az])} mr{([b])}}}}; read back [x_{\substack{az\\b}}]
+$x_{\substack{a\\b}}$ type z at 8
+  before: selection 12-12 text [<U+D835><U+DC4F>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 14-14 text [<U+D835><U+DC4F>]; equation 4-18 sSub{([x]) sub{m{mr{([a])} mr{([zb])}}}}; read back [x_{\substack{a\\zb}}]
+$x_{\substack{a\\b}}$ type z at 9
+  before: selection 13-13 text [<U+DC4F>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 15-15 text [<U+DC4F>]; equation 4-18 sSub{([x]) sub{m{mr{([a])} mr{([z] [])}}}}; read back [x_{\substack{a\\z}}]
+$x_{\substack{a\\b}}$ type z at 10
+  before: selection 14-14 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 16-16 text [<U+000D>]; equation 4-18 sSub{([x]) sub{m{mr{([a])} mr{([bz])}}}}; read back [x_{\substack{a\\bz}}]
+$x_{\substack{a\\b}}$ type z at 11
+  before: selection 15-15 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 17-17 text [<U+000D>]; equation 4-18 sSub{([x]) sub{m{mr{([a])} mr{([b])}} [z]}}; read back [x_{\substack{a\\b}z}]
+$x_{\substack{a\\b}}$ type z at 12
+  before: selection 16-16 text [ ]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 17-17 text [ ]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+$x_{\substack{a\\b}}$ Backspace after
+  before: selection 16-16 text [ ]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 4-16 text [<U+000D><U+D835><U+DC65><U+000D><U+000D><U+D835><U+DC4E><U+000D><U+D835><U+DC4F><U+000D><U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+$x_{\substack{a\\b}}$ Backspace twice after
+  before: selection 16-16 text [ ]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
+$x_{\substack{a\\b}}$ Delete before
+  before: selection 4-4 text [<U+000D>]; equation 4-16 sSub{([x]) sub{m{mr{([a])} mr{([b])}}}}; read back [x_{\substack{a\\b}}]
+  after:  selection 4-4 text [ ]; no equation; paragraph [see  here<U+000D>]
