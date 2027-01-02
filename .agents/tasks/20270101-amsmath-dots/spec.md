@@ -268,6 +268,8 @@ Sources (probes under `probes/`):
   and passed on rerun, unrelated to this change). `tools/compare/Compare-ConversionOutputs.ps1 -Readers`, main
   against the prototype: 5554 inputs, 49986 cases, 0 differ (`result-compare-prototype.txt`).
 
+**Later note (2027-01-02)**: In the item "Existing tests whose expectations change", the intermittent failure of `LatexCompletionTests.ReusesVocabularyForEquivalentMacroDefinitions` was resolved in task 20270102-vocabulary-test-race (issue #99).
+
 ## 5. Non-goals
 
 - `\DOTSB`, `\DOTSI`, `\DOTSX` stay unsupported (`UnsupportedCommand`, as on main) (Q3).

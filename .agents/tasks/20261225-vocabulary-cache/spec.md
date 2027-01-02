@@ -88,6 +88,8 @@ The cache is process-wide. xUnit runs the tests of one class one after another b
 every test that calls `Build` stays in `LatexCompletionTests` (today the only class that calls it), and K1–K3 assert
 only what holds whichever of that class's tests ran before (each sequence starts with its own first `Build` call).
 
+**Later note (2027-01-02)**: Other test classes now call `Build`; `LatexCompletionTests` runs in a non-parallel xUnit collection instead, in task 20270102-vocabulary-test-race (issue #99).
+
 ## 8. Validation
 
 ```sh
