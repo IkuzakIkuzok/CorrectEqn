@@ -1,0 +1,29 @@
+diff --git a/CorrectEqn.Core.Tests/Editor/LatexCompletionTests.cs b/CorrectEqn.Core.Tests/Editor/LatexCompletionTests.cs
+index 9be3c89..f47678c 100644
+--- a/CorrectEqn.Core.Tests/Editor/LatexCompletionTests.cs
++++ b/CorrectEqn.Core.Tests/Editor/LatexCompletionTests.cs
+@@ -8,6 +8,7 @@ using Xunit;
+ 
+ namespace CorrectEqn.Core.Tests.Editor;
+ 
++[Collection(VocabularyCacheCollection.Name)]
+ public sealed class LatexCompletionTests
+ {
+     private static readonly LatexVocabulary vocabulary = LatexVocabulary.Build(LatexMacros.Empty);
+diff --git a/CorrectEqn.Core.Tests/Editor/VocabularyCacheCollection.cs b/CorrectEqn.Core.Tests/Editor/VocabularyCacheCollection.cs
+new file mode 100644
+index 0000000..290d139
+--- /dev/null
++++ b/CorrectEqn.Core.Tests/Editor/VocabularyCacheCollection.cs
+@@ -0,0 +1,11 @@
++using Xunit;
++
++namespace CorrectEqn.Core.Tests.Editor;
++
++// LatexVocabulary.Build keeps one process-wide entry. Tests that assert which instance it returns
++// run in this collection, which xUnit runs alone, after the parallel collections.
++[CollectionDefinition(Name, DisableParallelization = true)]
++public sealed class VocabularyCacheCollection
++{
++    public const string Name = "LatexVocabulary cache";
++}

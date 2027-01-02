@@ -1,0 +1,20 @@
+Probes for 20270102-vocabulary-test-race (issue #99), 2027-01-02, main 204974c.
+
+1. race.ps1 with a copy of main's Release CorrectEqn.Core.dll (-Dll): the K2 sequence of LatexCompletionTests
+   (Build(Parse(@"\newcommand\myop{x}")), then Build of a second Parse of the same text) repeated 200 times,
+   without and with a second thread calling LatexVocabulary.Build(LatexMacros.Empty) in a loop:
+     rounds=200 other=False fails=0 otherCalls=0
+     rounds=200 other=True fails=200 otherCalls=401
+   (fails counts the rounds whose two results were different instances.)
+
+2. The four classes that call Build (LatexCompletionTests, AmsmathNameTests, MathCompTests,
+   StrutAndRootPositionTests), filtered dotnet test, Release, 30 runs on main: 0 failures (the window is too short to
+   hit without help).
+
+3. stress.cs.txt copied into CorrectEqn.Core.Tests/Editor/TempVocabularyStress.cs, then
+   dotnet test ... --filter "FullyQualifiedName~LatexCompletionTests|FullyQualifiedName~TempVocabularyStress":
+   - main: 3 of 3 runs fail ReusesVocabularyForEquivalentMacroDefinitions ([FAIL], 1 failed, 43 passed).
+   - prototype.diff.txt applied: 5 of 5 runs pass (44 passed).
+
+4. Full Core suite with prototype.diff.txt (stress class removed): 7607 of 7607 passed, 36 s, twice
+   (main: 7607 passed, 35 s). dotnet format --verify-no-changes --severity info on the test project: no changes.
