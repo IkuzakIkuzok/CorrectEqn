@@ -1,6 +1,6 @@
 # Run the vocabulary cache tests apart from other test classes (issue #99)
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20270102-vocabulary-test-race
 - Branch: agents/vocabulary-test-race
 
@@ -138,7 +138,9 @@ Claude then runs T1 and T3. No Word checks: nothing the add-in or Word reads cha
 
 ## 9. Open questions
 
-- Q1, a permanent regression test: A (recommended) keeps T1's stress class out of the repository: committed, it would
+None open. The question below was decided by the human (2027-01-02, as recommended):
+
+- Q1, a permanent regression test: A, as the spec is written. A (recommended) keeps T1's stress class out of the repository: committed, it would
   spend 3 s of every run, and without the collection it fails only when the scheduler happens to overlap the classes
   (3 of 3 runs on this machine, not guaranteed elsewhere). B commits it, shorter, as a guard against someone removing
   the attribute. The spec is written for A: B also changes R2 (a new test class), 3.3 (a third file), 4 ("Existing
