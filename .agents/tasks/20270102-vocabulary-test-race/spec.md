@@ -71,7 +71,7 @@ No change. The change is in `CorrectEqn.Core.Tests` only.
 
 - **Compatibility:** test project only; net472; no package added (the attribute is xUnit's).
 - **Do not modify:** `CorrectEqn.Core` (in particular `LatexVocabulary` and its single-entry cache, which task
-  20261225-vocabulary-cache defined: R2/R3 there, and K3 asserts it), the other test classes (`AmsmathNameTests`,
+  20261225-vocabulary-cache defined: R2 there, and K3 asserts it), the other test classes (`AmsmathNameTests`,
   `MathCompTests`, `StrutAndRootPositionTests` keep their `Build` calls), the xUnit runner settings (the test project
   has no `xunit.runner.json` and no assembly-level `CollectionBehavior`; none is added) and the test project file,
   past specs, `docs/`.
@@ -104,7 +104,7 @@ Expected values come from `probes/results.txt` (runs on main 204974c and on main
 |----|-------------------|-----------------|-------------|--------------|
 | T1 | `probes/stress.cs.txt` copied to `CorrectEqn.Core.Tests/Editor/TempVocabularyStress.cs` (a test of its own class that calls `LatexVocabulary.Build(LatexMacros.Empty)` for 3 s), then the T1 commands below; the file deleted afterwards | every run: 44 passed, 0 failed (main: 3 of 3 runs fail `ReusesVocabularyForEquivalentMacroDefinitions`) | R1 | Automated (Claude; the stress file is never committed) |
 | T2 | The full Core suite | all tests pass, the same count as main (7607) | R2 | Automated |
-| T3 | After the implementation is committed on the branch: `git diff --name-only main -- . ":(exclude).agents"`, then `git diff main -- CorrectEqn.Core.Tests/Editor/LatexCompletionTests.cs` | the first lists exactly `CorrectEqn.Core.Tests/Editor/LatexCompletionTests.cs` and `CorrectEqn.Core.Tests/Editor/VocabularyCacheCollection.cs`; the second adds only the `[Collection(VocabularyCacheCollection.Name)]` line | R2 | Automated (Claude) |
+| T3 | After the implementation is committed on the branch: `git diff --name-only main -- . ":(exclude).agents"`, then `git diff main -- CorrectEqn.Core.Tests/Editor/LatexCompletionTests.cs`, then `git show HEAD:CorrectEqn.Core.Tests/Editor/VocabularyCacheCollection.cs` | the first lists exactly `CorrectEqn.Core.Tests/Editor/LatexCompletionTests.cs` and `CorrectEqn.Core.Tests/Editor/VocabularyCacheCollection.cs`; the second adds only the `[Collection(VocabularyCacheCollection.Name)]` line, on `LatexCompletionTests`; the third declares, in namespace `CorrectEqn.Core.Tests.Editor`, the public sealed class `VocabularyCacheCollection` with `[CollectionDefinition(Name, DisableParallelization = true)]`, `public const string Name = "LatexVocabulary cache";` and the comment of 3.2 | R1, R2 | Automated (Claude) |
 
 T1 commands (the Release build of the test project once, then the test run five times):
 
