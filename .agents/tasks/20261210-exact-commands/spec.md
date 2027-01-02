@@ -165,6 +165,8 @@ except runs with `m:nor` (text runs, left unchanged) and runs already decided by
 
 **Later note (2027-01-02)**: In the item "`\genfrac`, `\substack`, `\sideset`, `\hspace`, `\kern`, `\mkern`.", `\genfrac` was resolved in task 20270102-amsmath-fractions.
 
+**Later note (2027-01-02)**: In the item "`\genfrac`, `\substack`, `\sideset`, `\hspace`, `\kern`, `\mkern`.", `\substack` was resolved in task 20270102-amsmath-stacks.
+
 ## 6. Implementation freedom
 
 - Helper names and split; whether aliases are implemented by rewriting or by calling helpers; test structure.

@@ -89,6 +89,8 @@ No change.
 
 **Later note (2027-01-02)**: In the item "Constructed commands: …", `\genfrac` was resolved in task 20270102-amsmath-fractions.
 
+**Later note (2027-01-02)**: In the item "Constructed commands: …", `\substack` was resolved in task 20270102-amsmath-stacks.
+
 ## 6. Implementation freedom
 
 - Order within sections; test structure; how the test data is embedded (a copy of `symbols.md`, independent of the

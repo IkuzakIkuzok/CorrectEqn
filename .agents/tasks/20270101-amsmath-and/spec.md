@@ -305,6 +305,8 @@ Sources (probes under `probes/`):
 
 **Later note (2027-01-02)**: In the item "Other amsmath commands (`\genfrac`, `\over`, `\substack`, …)", `\genfrac` and `\over` were resolved in task 20270102-amsmath-fractions.
 
+**Later note (2027-01-02)**: In the item "Other amsmath commands (`\genfrac`, `\over`, `\substack`, …)", `\substack` was resolved in task 20270102-amsmath-stacks.
+
 ## 6. Implementation freedom
 
 - How `\And` enters the relation correction (a flag on `SequenceItem`, a class lookup, as in the prototype or

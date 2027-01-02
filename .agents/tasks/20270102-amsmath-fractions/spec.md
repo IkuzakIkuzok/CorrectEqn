@@ -396,6 +396,8 @@ In `\text{…}` the commands are text, as on main (`\text{a \over b}`).
 - `\of` on its own, `\above` and the others in text (`\text{…}`) or in the math of an equation number.
 - Refactoring the sequence reader or the fraction code beyond what the change needs.
 
+**Later note (2027-01-02)**: The item "`\substack`, `subarray`, `\mspace` (the rest of task 2 of the amsmath sweep)." was resolved in task 20270102-amsmath-stacks.
+
 ## 6. Implementation freedom
 
 > Anything not externally observable belongs here by default. Record each decision as one line in decisions.md.
