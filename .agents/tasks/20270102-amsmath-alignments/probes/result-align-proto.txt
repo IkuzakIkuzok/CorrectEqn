@@ -62,3 +62,11 @@ x+\begin{alignedat}{2}a&=b&c&=d\\e&=f\end{alignedat}	W=x+\begin{alignedat}{2}\n 
 \begin{flalign*}a&=b\end{flalign*}	S:ERR UnsupportedEnvironment@0 flalign*	A:ERR MisplacedToken@0 
 \begin{flalign*}a&=b\end{flalign*}x	S:ERR UnsupportedEnvironment@0 flalign*	A:ERR DisplayEnvironmentNotAlone@34 
 \begin{xalignat}{2}a&=b\end{xalignat}	S:ERR MisplacedToken@0 	A:ERR MisplacedToken@0 
+\begin{alignat}{2}a&=b&c&=d\end{align}	S:ERR UnsupportedEnvironment@0 alignat	A:ERR UnbalancedGroup@38 
+\begin{alignat}{2}a&=b&c&=d\end{alignat}x	S:ERR UnsupportedEnvironment@0 alignat	A:ERR DisplayEnvironmentNotAlone@40 
+\begin{alignat}{2}a&=b&c&=d\notag\\e&=f\end{alignat}	S:ERR UnsupportedEnvironment@0 alignat	A:approx[\begin{alignat}{…}->\begin{align}(Replacement)]	A:SAME
+\begin{alignat*}{999}a&=b\end{alignat*}	S:SAME	W=\begin{align*}\n  a &= b\n\end{align*}	R=SAME	A:SAME
+\begin{alignedat}{2}a&=b&c&=d\tag{1}\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:approx[\begin{alignedat}{…}->\begin{aligned}(Replacement)]	A:SAME
+\begin{alignedat}{2}a&=b\tag{1}\\c&=d&e&=f\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:approx[\begin{alignedat}{…}->\begin{aligned}(Replacement)]	A:SAME
+\begin{alignedat}{2}a&=b&c&=d\notag\end{alignedat}	W=\begin{alignat*}{2}\n  a &= b & c &= d\n\end{alignat*}	R=SAME
+\begin{equation}\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\end{equation}	W=\begin{equation}\n  \begin{alignedat}{2}a &= b & c &= d\end{alignedat}\n\end{equation}	R=SAME

@@ -52,3 +52,5 @@ a\raisetag{1ex}b	ab
 \cfrac[		display
 \cfrac[x]{a}{b}		
 \begin{align*}a&=b\label{eq:x}\end{align*}		display
+\begin{matrix}a&\color{red}\hdotsfor{1}\end{matrix}		
+\begin{matrix}a&\hdotsfor{02}\\b&\hdotsfor{2}\end{matrix}		

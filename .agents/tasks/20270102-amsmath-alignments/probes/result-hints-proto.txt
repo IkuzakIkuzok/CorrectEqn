@@ -49,3 +49,5 @@ a\raisetag{1ex}b	S:ERR UnsupportedCommand@1 \raisetag	A:approx[\raisetag{…}->(
 \cfrac[	S:ERR UnclosedOptionalArgument@6 \cfrac	A:ERR UnclosedOptionalArgument@6 \cfrac
 \cfrac[x]{a}{b}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
 \begin{align*}a&=b\label{eq:x}\end{align*}	W=\begin{align*}\n  a &= b\n\end{align*}	R=SAME
+\begin{matrix}a&\color{red}\hdotsfor{1}\end{matrix}	S:ERR UnsupportedCommand@27 \hdotsfor	A:ERR MisplacedToken@27 
+\begin{matrix}a&\hdotsfor{02}\\b&\hdotsfor{2}\end{matrix}	S:ERR UnsupportedCommand@16 \hdotsfor	A:approx[\hdotsfor{02}->\ldots & \ldots(Replacement);\hdotsfor{2}->\ldots & \ldots(Replacement)]

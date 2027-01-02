@@ -90,7 +90,7 @@ index ee06bbc..aefcbcd 100644
          var binomial = command is "binom" or "dbinom" or "tbinom";
          return FractionParts(token, position, target, !binomial, binomial ? ("(", ")") : null,
 diff --git a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
-index b05f9c3..3ac59e7 100644
+index b05f9c3..4157d1d 100644
 --- a/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
 +++ b/CorrectEqn.Core/Parsing/LatexParser.Environments.cs
 @@ -14,14 +14,16 @@ internal sealed partial class LatexParser
@@ -180,7 +180,7 @@ index b05f9c3..3ac59e7 100644
 +        this.alignmentCells = savedCells;
 +        this.noTagEnvironment = savedNoTag;
 +        // Word spreads the column pairs of a numbered array across the line, as align does.
-+        if (name is "alignat" or "alignat*" && rows.Any(Numbered) && rows.Any(row => AlignmentMarkers(row.Content) > 1))
++        if (name is "alignat" or "alignat*" or "alignedat" && rows.Any(Numbered) && rows.Any(row => AlignmentMarkers(row.Content) > 1))
 +        {
 +            if (approximations is null) throw Error(LatexErrorKind.UnsupportedEnvironment, position, name);
 +            this.parserApproximations.Add((position, @"\begin{" + name + "}"));
@@ -254,7 +254,7 @@ index ad598ca..c1d3275 100644
              Peek(); // Process any root-position commands before looking for the star.
              this.index = LatexLexer.TagArgumentStart(this.source, this.index, this.limit, out row.TagStar);
 diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
-index afe69ad..c2133c7 100644
+index afe69ad..c1f4eba 100644
 --- a/CorrectEqn.Core/Parsing/LatexParser.cs
 +++ b/CorrectEqn.Core/Parsing/LatexParser.cs
 @@ -44,6 +44,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
@@ -274,25 +274,26 @@ index afe69ad..c2133c7 100644
 -                    @"\hline" or @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" or @"\begin{multline}" or @"\begin{multline*}" => "",
 +                    @"\hline" or @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" or @"\begin{multline}" or @"\begin{multline*}"
 +                        or @"\begin{flalign}" or @"\begin{flalign*}" => "",
-+                    @"\begin{alignat}" or @"\begin{alignat*}" or @"\begin{xxalignat}" => "{\u2026}",
++                    @"\begin{alignat}" or @"\begin{alignat*}" or @"\begin{alignedat}" or @"\begin{xxalignat}" => "{\u2026}",
 +                    @"\cfrac" => "[\u2026]{a}{b}",
 +                    _ when Command.StartsWith(@"\hdotsfor{", StringComparison.Ordinal) => "",
                      @"\\" => "[\u2026]",
                      @"\sfrac" => "[\u2026]{a}[\u2026]{b}",
                      @"\nicefrac" => "[\u2026]{a}{b}",
-@@ -107,6 +114,11 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+@@ -107,6 +114,12 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                      @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" => @"\begin{array}{cc}",
                      @"\begin{multline}" => @"\begin{gather}",
                      @"\begin{multline*}" => @"\begin{gather*}",
 +                    @"\begin{flalign}" or @"\begin{alignat}" => @"\begin{align}",
 +                    @"\begin{flalign*}" or @"\begin{alignat*}" or @"\begin{xxalignat}" => @"\begin{align*}",
++                    @"\begin{alignedat}" => @"\begin{aligned}",
 +                    @"\cfrac" => @"\cfrac{a}{b}",
 +                    _ when Command.StartsWith(@"\hdotsfor{", StringComparison.Ordinal) => string.Join(" & ",
 +                        Enumerable.Repeat(@"\ldots", int.Parse(Command.Substring(10, Command.Length - 11), System.Globalization.CultureInfo.InvariantCulture))),
                      @"\\" => Command,
                      @"\sfrac" or @"\nicefrac" => Command + "{a}{b}",
                      @"\overbracket" or @"\underbracket" or @"\mathrlap" => Command + "{x}",
-@@ -298,6 +310,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+@@ -298,6 +311,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
              if (token.Length == 0) throw Error(LatexErrorKind.UnbalancedGroup);
              if (token == "&" && alignment)
              {
@@ -300,7 +301,7 @@ index afe69ad..c2133c7 100644
                  pendingPunctuation = null;
                  CorrectRelations(items, cell % 2 == 1);
                  items.Clear();
-@@ -572,6 +585,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+@@ -572,6 +586,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
              "genfrac" => GeneralizedFraction(token, position),
              "substack" => Substack(token, position),
              "mspace" => MuSpace(token, position),
@@ -378,7 +379,7 @@ index 032729b..f83672d 100644
          var name = aligned ? "align" : "gather";
          return colorSwitch + Environment(automatic ? name : name + "*", "", rows, indent);
 diff --git a/docs/LATEX-REFERENCE.ja.md b/docs/LATEX-REFERENCE.ja.md
-index bf74ced..4933696 100644
+index bf74ced..b9d27d6 100644
 --- a/docs/LATEX-REFERENCE.ja.md
 +++ b/docs/LATEX-REFERENCE.ja.md
 @@ -43,17 +43,19 @@
@@ -399,7 +400,7 @@ index bf74ced..4933696 100644
  `\textcolor` と書体のコマンドは数式要素を生成しません。記号、テキスト、`\,` や `\quad` などの空白、`\mathstrut`、
  2 つ目の環境は数式要素を生成するため、`\tag` がエラーになります。
  
-+`\begin{alignat}{n}`・`\begin{alignat*}{n}`・`\begin{alignedat}{n}` は、`align`・`align*`・`aligned` と同じように行を揃えます。列の組は n 個までで、組の間に空白は入りません。空白が必要なら、`a &= b &\quad c &= d` のように組の先頭に書いてください。n は 1 から 999 までの数で、2n 個より多いセルのある行はエラーになります。`alignedat` には、`aligned` と同じく `{n}` の前に `[t]`・`[b]`・`[c]` を付けられます。Word は式番号のある数式の列の組を行全体に広げるため、式番号があり、2 組以上ある行を含む `alignat` と `alignat*` には近似変換が必要です（[近似変換](#近似変換)を参照）。式番号がない場合と、どの行も 1 組以下の場合は、そのまま変換できます。`\begin{xalignat}{n}` と `\begin{xalignat*}{n}` は、セルの数の制限が同じ `align` と `align*` です。数式を LaTeX に戻したときは、間に空白のない組は `alignat*`（別行立ての数式全体のとき）または `alignedat` に、`\quad` 分の間隔のある組は `align`・`align*`・`aligned` になります。
++`\begin{alignat}{n}`・`\begin{alignat*}{n}`・`\begin{alignedat}{n}` は、`align`・`align*`・`aligned` と同じように行を揃えます。列の組は n 個までで、組の間に空白は入りません。空白が必要なら、`a &= b &\quad c &= d` のように組の先頭に書いてください。n は 1 から 999 までの数で、2n 個より多いセルのある行はエラーになります。`alignedat` には、`aligned` と同じく `{n}` の前に `[t]`・`[b]`・`[c]` を付けられます。Word は式番号のある数式の列の組を行全体に広げるため、2 組以上ある行を含み、式番号がある `alignat`・`alignat*` と、中に `\tag` を書いた `alignedat` には近似変換が必要です（[近似変換](#近似変換)を参照）。式番号がない場合と、どの行も 1 組以下の場合は、そのまま変換できます。`\begin{xalignat}{n}` と `\begin{xalignat*}{n}` は、セルの数の制限が同じ `align` と `align*` です。数式を LaTeX に戻したときは、間に空白のない組は `alignat*`（別行立ての数式全体のとき）または `alignedat` に、`\quad` 分の間隔のある組は `align`・`align*`・`aligned` になります。
 +
  書体コマンドの入れ子は LaTeX に従い、内側の指定が優先されます。`\boldsymbol` / `\bm` は太字を追加します。
  `\mathit` 内の数字は立体のままで、`\mathnormal` の数字はオールドスタイルにはなりません。Word に該当する数字がないためです。
@@ -419,13 +420,13 @@ index bf74ced..4933696 100644
  
 +`flalign`・`flalign*`・`xxalignat` は通常の変換ではエラーになります。Word では最初の列の組を左端に、最後の組を右端に寄せられないため、近似変換ではそれぞれ `align`・`align*`・`align*` として変換し、一覧には `\begin{flalign}` → `\begin{align}`、`\begin{flalign*}` → `\begin{align*}`、`\begin{xxalignat}{…}` → `\begin{align*}` を一度だけ表示します。LaTeX と同じく、`xxalignat` の中の `\tag` はエラーになります。
 +
-+式番号（`alignat` の番号または `\tag`）があり、2 組以上ある行を含む `alignat` と `alignat*` は、Word が式番号のある数式の列の組を行全体に広げるため、通常の変換ではエラーになります。近似変換ではそれぞれ `align` と `align*` として変換し、一覧には `\begin{alignat}{…}` → `\begin{align}` または `\begin{alignat*}{…}` → `\begin{align*}` を一度だけ表示します。
++式番号（`alignat` の番号または `\tag`）がある `alignat` と `alignat*`、および中に `\tag` を書いた `alignedat` は、2 組以上ある行を含むと、Word が式番号のある数式の列の組を行全体に広げるため、通常の変換ではエラーになります。近似変換ではそれぞれ `align`・`align*`・`aligned` として変換し、一覧には `\begin{alignat}{…}` → `\begin{align}`、`\begin{alignat*}{…}` → `\begin{align*}`、`\begin{alignedat}{…}` → `\begin{aligned}` を一度だけ表示します。
 +
 +`\cfrac[l]{a}{b}` と `\cfrac[r]{a}{b}` は、Word では分子を左端や右端に寄せられないため、通常の変換ではエラーになります。近似変換では `\cfrac` と同じく分子を中央に置き、一覧には `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` を一度だけ表示します。
 +
-+`\hdotsfor{n}` は、Word では複数のセルにまたがる点の並びを描けないため、通常の変換ではエラーになります。近似変換では、行列・`array`・`cases` のセル（`subarray` は除く）にそれだけを書きます。そのセルと続く n − 1 個のセルを `\ldots & … & \ldots` のようにベースライン上の点で埋め、一覧には異なる n ごとに一度ずつ、`\hdotsfor{3}` → `\ldots & \ldots & \ldots` のように表示します。間隔のオプション（`\hdotsfor[1.5]{3}`）は削除します。
++`\hdotsfor{n}` は、Word では複数のセルにまたがる点の並びを描けないため、通常の変換ではエラーになります。近似変換では、行列・`array`・`cases` のセル（`subarray` は除く）にそれだけを書きます。そのセルと続く n − 1 個のセルを `\ldots & … & \ldots` のようにベースライン上の点で埋め、一覧には異なる引数ごとに一度ずつ、`\hdotsfor{3}` → `\ldots & \ldots & \ldots` のように表示します。間隔のオプション（`\hdotsfor[1.5]{3}`）は削除します。
 +
-+`\displaybreak` にはオプション（`\displaybreak[4]`）を付けられ、コマンドと一緒に削除されます。Word は数式をページの途中で分けないためです。
++`\displaybreak` にはオプション（`\displaybreak[4]`）を付けられ、コマンドと一緒に削除されます。
 +
  `\sideset` は amsmath と同じく演算子をディスプレイの大きさで描きます。Word で再現できない位置（インライン数式、テキストスタイルの分数、添字の中）では通常の変換はエラーになります。近似変換では Word の演算子の大きさのまま変換し、`\sideset` を「（演算子の大きさの指定は反映されません）」として一覧に表示します。
  
@@ -447,7 +448,7 @@ index bf74ced..4933696 100644
  - **コマンド**: `\mathop`、および上の表にないコマンド。`\ref`、`\eqref`、`\pageref` は数式の外でのみ使え（ユーザーガイドの[参照とラベル](USAGE.ja.md#参照とラベル)を参照）、数式の中では使えません。
    `\limits` / `\nolimits` を大型演算子・極限型の関数以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。
 diff --git a/docs/LATEX-REFERENCE.md b/docs/LATEX-REFERENCE.md
-index a94d523..91d3eac 100644
+index a94d523..c011401 100644
 --- a/docs/LATEX-REFERENCE.md
 +++ b/docs/LATEX-REFERENCE.md
 @@ -43,22 +43,24 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
@@ -474,7 +475,7 @@ index a94d523..91d3eac 100644
  does a `\textcolor` or font command around the environment; symbols, text, spaces such as `\,` and `\quad`,
  `\mathstrut` and a second environment do, and with them the `\tag` gives an error.
  
-+`\begin{alignat}{n}`, `\begin{alignat*}{n}` and `\begin{alignedat}{n}` align their rows like `align`, `align*` and `aligned`, in at most n column pairs and with no space between the pairs: write the space you want at the start of a pair, as in `a &= b &\quad c &= d`. n is a number from 1 to 999; a row with more than 2n cells gives an error. `alignedat` accepts `[t]`, `[b]` or `[c]` before `{n}`, as `aligned` does. Word spreads the column pairs of an equation with numbers across the line, so `alignat` and `alignat*` with an equation number and a row of more than one pair need approximate conversion (see [Approximate conversion](#approximate-conversion)); without numbers, or with one pair in every row, they are exact. `\begin{xalignat}{n}` and `\begin{xalignat*}{n}` are `align` and `align*` with the same limit on the cells. An equation read back into LaTeX shows pairs without space between them as `alignat*` (the whole display equation) or `alignedat`, and pairs a `\quad` apart as `align`, `align*` or `aligned`.
++`\begin{alignat}{n}`, `\begin{alignat*}{n}` and `\begin{alignedat}{n}` align their rows like `align`, `align*` and `aligned`, in at most n column pairs and with no space between the pairs: write the space you want at the start of a pair, as in `a &= b &\quad c &= d`. n is a number from 1 to 999; a row with more than 2n cells gives an error. `alignedat` accepts `[t]`, `[b]` or `[c]` before `{n}`, as `aligned` does. Word spreads the column pairs of an equation with numbers across the line, so `alignat` and `alignat*` with an equation number, and `alignedat` with a `\tag` inside it, need approximate conversion when a row has more than one pair (see [Approximate conversion](#approximate-conversion)); without numbers, or with one pair in every row, they are exact. `\begin{xalignat}{n}` and `\begin{xalignat*}{n}` are `align` and `align*` with the same limit on the cells. An equation read back into LaTeX shows pairs without space between them as `alignat*` (the whole display equation) or `alignedat`, and pairs a `\quad` apart as `align`, `align*` or `aligned`.
 +
  Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.
  Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.
@@ -494,13 +495,13 @@ index a94d523..91d3eac 100644
  
 +`flalign`, `flalign*` and `xxalignat` are rejected in strict conversion. Word cannot set the first column pair flush left and the last flush right, so approximate conversion sets them as `align`, `align*` and `align*`, and lists `\begin{flalign}` → `\begin{align}`, `\begin{flalign*}` → `\begin{align*}` or `\begin{xxalignat}{…}` → `\begin{align*}` once. As in LaTeX, `\tag` gives an error in `xxalignat`.
 +
-+`alignat` and `alignat*` with an equation number (from `alignat` or `\tag`) and a row of more than one column pair are rejected in strict conversion, because Word spreads the pairs of a numbered equation across the line. Approximate conversion sets them as `align` and `align*` and lists `\begin{alignat}{…}` → `\begin{align}` or `\begin{alignat*}{…}` → `\begin{align*}` once.
++`alignat` and `alignat*` with an equation number (from `alignat` or `\tag`), and `alignedat` with a `\tag` inside it, are rejected in strict conversion when a row has more than one column pair, because Word spreads the pairs of a numbered equation across the line. Approximate conversion sets them as `align`, `align*` and `aligned` and lists `\begin{alignat}{…}` → `\begin{align}`, `\begin{alignat*}{…}` → `\begin{align*}` or `\begin{alignedat}{…}` → `\begin{aligned}` once.
 +
 +`\cfrac[l]{a}{b}` and `\cfrac[r]{a}{b}` are rejected in strict conversion, because Word cannot set a numerator flush left or right. Approximate conversion centres the numerator, as `\cfrac` does, and lists `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` once.
 +
-+`\hdotsfor{n}` is rejected in strict conversion, because Word cannot draw one row of dots across several cells. In approximate conversion it must be alone in a cell of a matrix, `array` or `cases` (not in `subarray`); it fills that cell and the next n − 1 cells with low dots, as `\ldots & … & \ldots`, and lists each different n once, such as `\hdotsfor{3}` → `\ldots & \ldots & \ldots`. Its spacing option (`\hdotsfor[1.5]{3}`) is dropped.
++`\hdotsfor{n}` is rejected in strict conversion, because Word cannot draw one row of dots across several cells. In approximate conversion it must be alone in a cell of a matrix, `array` or `cases` (not in `subarray`); it fills that cell and the next n − 1 cells with low dots, as `\ldots & … & \ldots`, and lists each different argument once, such as `\hdotsfor{3}` → `\ldots & \ldots & \ldots`. Its spacing option (`\hdotsfor[1.5]{3}`) is dropped.
 +
-+`\displaybreak` may carry its option (`\displaybreak[4]`), which is removed with it: Word does not break an equation across pages.
++`\displaybreak` may carry its option (`\displaybreak[4]`), which is removed with it.
 +
  `\sideset` draws its operator at display size, as amsmath does. Where Word cannot (inline math, fractions in text style, scripts), strict conversion rejects it; approximate conversion keeps Word's operator size and lists `\sideset` with "(operator size not applied)".
  

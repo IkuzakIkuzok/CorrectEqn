@@ -123,7 +123,8 @@ results.
   everything else: cells and relations around `&`, `\\` and its options, colours, fonts, nesting and numbering.
   - `\tag`, `\notag`, `\label` and automatic numbers follow `align` and `align*`. `alignat` and `xalignat` number
     every row, as `align` does.
-  - `\tag` in `alignedat` follows `aligned`.
+  - `\tag` in `alignedat` follows `aligned`, except as B says for a `\tag` inside an `alignedat` with more than one
+    pair in a row.
 - There is one difference from `align`. `alignat`, `alignat*` and `alignedat` put no U+2003 run before the even
   `&` markers (the "pair gap" of task 20261214-explicit-spaces). `xalignat` and `xalignat*` keep it.
 
@@ -186,22 +187,34 @@ with the other approximations (kind `Replacement`):
   `LatexInputReader` detects them as undelimited display equations. Strict conversion rejects them first, at the
   `\begin`.
 
-*Numbered `alignat` and `alignat*`.* This applies when at least one row carries a number (an automatic number of
-`alignat`, or `\tag`) and at least one row has more than one `&` marker of its own.
+*Numbered `alignat`, `alignat*` and `alignedat`.* This applies when at least one row carries a number (an automatic
+number of `alignat`, or a `\tag` inside the environment) and at least one row has more than one `&` marker of its own.
+A `\tag` after `\end{alignedat}` does not count: `\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\tag{1}` is exact (the
+inner array is not spread, WORD-BEHAVIOR.md), and so is `alignedat` inside a numbered `equation`.
 
-- Strict conversion gives `UnsupportedEnvironment` at the `\begin` with the detail `alignat` or `alignat*`.
-  - Strict conversion reports this error only after the whole environment is read. An error that stops reading
-    comes first.
+- Strict conversion gives `UnsupportedEnvironment` at the `\begin` with the detail `alignat`, `alignat*` or
+  `alignedat`.
+  - Strict conversion reports this error once the rows are read. An error in the rows comes first, but this error
+    comes before the check of the `\end{…}` name and of text after the environment:
+    `\begin{alignat}{2}a&=b&c&=d\end{align}` and `\begin{alignat}{2}a&=b&c&=d\end{alignat}x` give
+    `UnsupportedEnvironment` at 0 in strict conversion, and `UnbalancedGroup` at 38 and `DisplayEnvironmentNotAlone`
+    at 40 in approximate conversion.
   - The rows with numbers and the rows with several pairs may be different rows:
     `\begin{alignat}{2}a&=b&c&=d\notag\\e&=f\end{alignat}` and
-    `\begin{alignat*}{2}a&=b\tag{1}\\c&=d&e&=f\end{alignat*}` are rejected.
+    `\begin{alignat*}{2}a&=b\tag{1}\\c&=d&e&=f\end{alignat*}` are rejected, and so is display
+    `\begin{alignedat}{2}a&=b\tag{1}\\c&=d&e&=f\end{alignedat}`.
 - Approximate conversion adds the pair gap, the U+2003 run before every even `&` of every row, as `align` does.
-  It lists `\begin{alignat}{…}` → `\begin{align}` or `\begin{alignat*}{…}` → `\begin{align*}` once.
+  It lists `\begin{alignat}{…}` → `\begin{align}`, `\begin{alignat*}{…}` → `\begin{align*}` or
+  `\begin{alignedat}{…}` → `\begin{aligned}` once.
   - The entry's position is the `\begin`, so it is listed in that order with the other approximations.
   - Examples, display:
     - `\begin{alignat}{2}a&=b&c&=d\end{alignat}` ≡ (approximate) `\begin{align}a&=b&c&=d\end{align}`;
-    - `\begin{alignat*}{2}a&=b&c&=d\tag{1}\end{alignat*}` ≡ (approximate) `\begin{align*}a&=b&c&=d\tag{1}\end{align*}`.
-- Without a number, or with one pair in every row, `alignat` and `alignat*` are exact (A).
+    - `\begin{alignat*}{2}a&=b&c&=d\tag{1}\end{alignat*}` ≡ (approximate) `\begin{align*}a&=b&c&=d\tag{1}\end{align*}`;
+    - `\begin{alignedat}{2}a&=b&c&=d\tag{1}\end{alignedat}` ≡ (approximate)
+      `\begin{aligned}a&=b&c&=d\tag{1}\end{aligned}`.
+- Without a number, or with one pair in every row, they are exact (A).
+- So strict conversion writes no numbered `alignat`, `alignat*` or `alignedat` array without the pair gaps, which the
+  writer refuses (E).
 
 **C. `\cfrac` options.**
 
@@ -243,12 +256,17 @@ with the other approximations (kind `Replacement`):
   and `\mathbf{…}` around the matrix, a script, and `smallmatrix` (`probes/result-dots-proto.txt`).
 - It lists `\hdotsfor{n}` → `\ldots & … & \ldots` (n times `\ldots`, joined by ` & `), kind `Replacement`.
   - The entry's `Command` and `Original` are both `\hdotsfor{<n as trimmed>}`.
-  - There is one entry per different n, in order of position:
+  - There is one entry per different trimmed argument text, in order of position
+    (`\begin{matrix}a&\hdotsfor{02}\\b&\hdotsfor{2}\end{matrix}` lists `\hdotsfor{02}` and `\hdotsfor{2}`, both →
+    `\ldots & \ldots`, as `\mspace` lists each different argument):
     `\begin{matrix}a&b\\\hdotsfor{2}\\c&\hdotsfor{1}\\\hdotsfor{3}\end{matrix}` lists `\hdotsfor{2}`, then
     `\hdotsfor{1}`, then `\hdotsfor{3}`.
 - Errors in approximate conversion, all `MisplacedToken` with no detail:
   - text after the argument in the same cell: at that text (`\begin{matrix}\hdotsfor{2}x\end{matrix}`: 26);
-  - text before it in the cell: at the `\hdotsfor` (`\begin{matrix}x\hdotsfor{2}\end{matrix}`: 15);
+  - anything but spaces before it in the cell, text or a command such as `\color{red}`: at the `\hdotsfor`
+    (`\begin{matrix}x\hdotsfor{2}\end{matrix}`: 15; `\begin{matrix}a&\color{red}\hdotsfor{1}\end{matrix}`: 27).
+    Commands that approximate conversion removes through `LatexApproximations.Entries`, such as `\vspace{…}`, do
+    not count (C6);
   - inside a group in the cell: at the `\hdotsfor` (`\begin{matrix}{\hdotsfor{2}}\end{matrix}`: 15);
   - more cells than an `array`'s columns: at the `\hdotsfor` (`\begin{array}{cc}a&\hdotsfor{2}\end{array}`: 19);
   - outside a matrix cell, at the `\hdotsfor`:
@@ -298,14 +316,15 @@ where they stand. Strict conversion gives `UnsupportedCommand` at the command wi
 
   Main refuses both. `split` with one pair per row reads back as on main (`align*`).
 
-*How a gapless array reads back.* n is the largest number of markers in a row, divided by 2, plus 1. That is the
-number of pairs the widest row needs.
+*How a gapless array reads back.* n is the largest number of markers in a row, divided by 2 and rounded down, plus 1
+(5 markers give 3, as in L13). That is the number of pairs the widest row needs.
 
 - Inline, or not the whole display equation: `\begin{alignedat}{n}…\end{alignedat}`, with the `[t]`/`[b]` option of
   `m:baseJc` as `aligned` has it. It is written as `aligned` is, on one line or one line per row, and coloured or
   styled as `aligned`.
 - The whole display equation, not numbered: `\begin{alignat*}{n}…\end{alignat*}`, written as `align*` is.
-- Numbered (with `m:maxDist` and numbers, as the converter writes numbered arrays): refused with
+- Numbered, that is with `m:maxDist` 1 (which the converter writes for every numbered array), as main's writer
+  decides it: refused with
   `OmmlNotWritableException`, construct `m:eqArr`. Main refused such OMML with `m:t`. The editor's message quotes the
   construct.
 
@@ -396,7 +415,8 @@ number of pairs the widest row needs.
   - `alignt` → `[align* align alignat]`;
   - `falign` → `[align flalign]`.
 
-  The other suggestions keep their order, and the new names come after them.
+  Four of the eight that had suggestions (`aligna`, `alignt`, `falign`, `lalign`) keep them in their order, and the
+  new names come after them. The other four are the next item.
 - Four environment variants lose their correction to `aligned`, because they now have two candidates:
   - `alignad` and `alignet`: `[aligned]` becomes `[alignat aligned]`;
   - `aligneda` and `alignedt`: `[aligned]` becomes `[aligned alignedat]`.
@@ -430,8 +450,7 @@ number of pairs the widest row needs.
   - `LatexSymbols` and `LatexInputReader.DisplayEnvironments` get the names of F and A/B.
   - `OmmlLatexWriter.EquationArray` writes E.
   - `OmmlLatexWriterTests.Commands()` gives `alignedat` the argument `{1}`, as it gives `array` `{c}`: see section 4.
-- `docs/LATEX-REFERENCE.md` and `docs/LATEX-REFERENCE.ja.md` get the texts of the prototype diff, with one exception:
-  the last sentence of item 6 is left out. The items:
+- `docs/LATEX-REFERENCE.md` and `docs/LATEX-REFERENCE.ja.md` get the texts of the prototype diff. The items:
   1. The table row "Multi-line" / 「複数行」 becomes:
      "| Multi-line | `align align* alignat alignat* gather gather* equation equation* xalignat xalignat*` (display
      only, as the whole equation); `aligned alignedat gathered split` (anywhere). `&` aligns rows as in LaTeX. |" /
@@ -450,12 +469,13 @@ number of pairs the widest row needs.
        want at the start of a pair, as in `a &= b &\quad c &= d`. n is a number from 1 to 999; a row with more than
        2n cells gives an error. `alignedat` accepts `[t]`, `[b]` or `[c]` before `{n}`, as `aligned` does. Word
        spreads the column pairs of an equation with numbers across the line, so `alignat` and `alignat*` with an
-       equation number and a row of more than one pair need approximate conversion (see [Approximate
-       conversion](#approximate-conversion)); without numbers, or with one pair in every row, they are exact.
+       equation number, and `alignedat` with a `\tag` inside it, need approximate conversion when a row has more
+       than one pair (see [Approximate conversion](#approximate-conversion)); without numbers, or with one pair in
+       every row, they are exact.
        `\begin{xalignat}{n}` and `\begin{xalignat*}{n}` are `align` and `align*` with the same limit on the cells.
        An equation read back into LaTeX shows pairs without space between them as `alignat*` (the whole display
        equation) or `alignedat`, and pairs a `\quad` apart as `align`, `align*` or `aligned`."
-     - JA: 「`\begin{alignat}{n}`・`\begin{alignat*}{n}`・`\begin{alignedat}{n}` は、`align`・`align*`・`aligned` と同じように行を揃えます。列の組は n 個までで、組の間に空白は入りません。空白が必要なら、`a &= b &\quad c &= d` のように組の先頭に書いてください。n は 1 から 999 までの数で、2n 個より多いセルのある行はエラーになります。`alignedat` には、`aligned` と同じく `{n}` の前に `[t]`・`[b]`・`[c]` を付けられます。Word は式番号のある数式の列の組を行全体に広げるため、式番号があり、2 組以上ある行を含む `alignat` と `alignat*` には近似変換が必要です（[近似変換](#近似変換)を参照）。式番号がない場合と、どの行も 1 組以下の場合は、そのまま変換できます。`\begin{xalignat}{n}` と `\begin{xalignat*}{n}` は、セルの数の制限が同じ `align` と `align*` です。数式を LaTeX に戻したときは、間に空白のない組は `alignat*`（別行立ての数式全体のとき）または `alignedat` に、`\quad` 分の間隔のある組は `align`・`align*`・`aligned` になります。」
+     - JA: 「`\begin{alignat}{n}`・`\begin{alignat*}{n}`・`\begin{alignedat}{n}` は、`align`・`align*`・`aligned` と同じように行を揃えます。列の組は n 個までで、組の間に空白は入りません。空白が必要なら、`a &= b &\quad c &= d` のように組の先頭に書いてください。n は 1 から 999 までの数で、2n 個より多いセルのある行はエラーになります。`alignedat` には、`aligned` と同じく `{n}` の前に `[t]`・`[b]`・`[c]` を付けられます。Word は式番号のある数式の列の組を行全体に広げるため、2 組以上ある行を含み、式番号がある `alignat`・`alignat*` と、中に `\tag` を書いた `alignedat` には近似変換が必要です（[近似変換](#近似変換)を参照）。式番号がない場合と、どの行も 1 組以下の場合は、そのまま変換できます。`\begin{xalignat}{n}` と `\begin{xalignat*}{n}` は、セルの数の制限が同じ `align` と `align*` です。数式を LaTeX に戻したときは、間に空白のない組は `alignat*`（別行立ての数式全体のとき）または `alignedat` に、`\quad` 分の間隔のある組は `align`・`align*`・`aligned` になります。」
   5. The sentence "`\cfrac`'s alignment option is not supported." / 「`\cfrac` の配置オプションには対応しません。」 is
      replaced by "`\cfrac[c]{a}{b}` is `\cfrac{a}{b}`; the options `l` and `r` need approximate conversion, and other
      options give an error." / 「`\cfrac[c]{a}{b}` は `\cfrac{a}{b}` と同じです。オプション `l` と `r` には近似変換が必要で、その他のオプションはエラーになります。」.
@@ -467,24 +487,25 @@ number of pairs the widest row needs.
          pair flush left and the last flush right, so approximate conversion sets them as `align`, `align*` and
          `align*`, and lists `\begin{flalign}` → `\begin{align}`, `\begin{flalign*}` → `\begin{align*}` or
          `\begin{xxalignat}{…}` → `\begin{align*}` once. As in LaTeX, `\tag` gives an error in `xxalignat`."
-       - "`alignat` and `alignat*` with an equation number (from `alignat` or `\tag`) and a row of more than one
-         column pair are rejected in strict conversion, because Word spreads the pairs of a numbered equation across
-         the line. Approximate conversion sets them as `align` and `align*` and lists `\begin{alignat}{…}` →
-         `\begin{align}` or `\begin{alignat*}{…}` → `\begin{align*}` once."
+       - "`alignat` and `alignat*` with an equation number (from `alignat` or `\tag`), and `alignedat` with a `\tag`
+         inside it, are rejected in strict conversion when a row has more than one column pair, because Word spreads
+         the pairs of a numbered equation across the line. Approximate conversion sets them as `align`, `align*` and
+         `aligned` and lists `\begin{alignat}{…}` → `\begin{align}`, `\begin{alignat*}{…}` → `\begin{align*}` or
+         `\begin{alignedat}{…}` → `\begin{aligned}` once."
        - "`\cfrac[l]{a}{b}` and `\cfrac[r]{a}{b}` are rejected in strict conversion, because Word cannot set a
          numerator flush left or right. Approximate conversion centres the numerator, as `\cfrac` does, and lists
          `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` once."
        - "`\hdotsfor{n}` is rejected in strict conversion, because Word cannot draw one row of dots across several
          cells. In approximate conversion it must be alone in a cell of a matrix, `array` or `cases` (not in
          `subarray`); it fills that cell and the next n − 1 cells with low dots, as `\ldots & … & \ldots`, and lists
-         each different n once, such as `\hdotsfor{3}` → `\ldots & \ldots & \ldots`. Its spacing option
+         each different argument once, such as `\hdotsfor{3}` → `\ldots & \ldots & \ldots`. Its spacing option
          (`\hdotsfor[1.5]{3}`) is dropped."
        - "`\displaybreak` may carry its option (`\displaybreak[4]`), which is removed with it."
      - JA:
        - 「`flalign`・`flalign*`・`xxalignat` は通常の変換ではエラーになります。Word では最初の列の組を左端に、最後の組を右端に寄せられないため、近似変換ではそれぞれ `align`・`align*`・`align*` として変換し、一覧には `\begin{flalign}` → `\begin{align}`、`\begin{flalign*}` → `\begin{align*}`、`\begin{xxalignat}{…}` → `\begin{align*}` を一度だけ表示します。LaTeX と同じく、`xxalignat` の中の `\tag` はエラーになります。」
-       - 「式番号（`alignat` の番号または `\tag`）があり、2 組以上ある行を含む `alignat` と `alignat*` は、Word が式番号のある数式の列の組を行全体に広げるため、通常の変換ではエラーになります。近似変換ではそれぞれ `align` と `align*` として変換し、一覧には `\begin{alignat}{…}` → `\begin{align}` または `\begin{alignat*}{…}` → `\begin{align*}` を一度だけ表示します。」
+       - 「式番号（`alignat` の番号または `\tag`）がある `alignat` と `alignat*`、および中に `\tag` を書いた `alignedat` は、2 組以上ある行を含むと、Word が式番号のある数式の列の組を行全体に広げるため、通常の変換ではエラーになります。近似変換ではそれぞれ `align`・`align*`・`aligned` として変換し、一覧には `\begin{alignat}{…}` → `\begin{align}`、`\begin{alignat*}{…}` → `\begin{align*}`、`\begin{alignedat}{…}` → `\begin{aligned}` を一度だけ表示します。」
        - 「`\cfrac[l]{a}{b}` と `\cfrac[r]{a}{b}` は、Word では分子を左端や右端に寄せられないため、通常の変換ではエラーになります。近似変換では `\cfrac` と同じく分子を中央に置き、一覧には `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` を一度だけ表示します。」
-       - 「`\hdotsfor{n}` は、Word では複数のセルにまたがる点の並びを描けないため、通常の変換ではエラーになります。近似変換では、行列・`array`・`cases` のセル（`subarray` は除く）にそれだけを書きます。そのセルと続く n − 1 個のセルを `\ldots & … & \ldots` のようにベースライン上の点で埋め、一覧には異なる n ごとに一度ずつ、`\hdotsfor{3}` → `\ldots & \ldots & \ldots` のように表示します。間隔のオプション（`\hdotsfor[1.5]{3}`）は削除します。」
+       - 「`\hdotsfor{n}` は、Word では複数のセルにまたがる点の並びを描けないため、通常の変換ではエラーになります。近似変換では、行列・`array`・`cases` のセル（`subarray` は除く）にそれだけを書きます。そのセルと続く n − 1 個のセルを `\ldots & … & \ldots` のようにベースライン上の点で埋め、一覧には異なる引数ごとに一度ずつ、`\hdotsfor{3}` → `\ldots & \ldots & \ldots` のように表示します。間隔のオプション（`\hdotsfor[1.5]{3}`）は削除します。」
        - 「`\displaybreak` にはオプション（`\displaybreak[4]`）を付けられ、コマンドと一緒に削除されます。」
   7. The bullet of approximations that ends with "`\vspace{…}` → removed; `\hfill` → removed" /
      「`\vspace{…}` → 削除; `\hfill` → 削除」 gets, at its end, "; `\displaybreak` → removed; `\raisetag{…}` →
@@ -590,6 +611,8 @@ number of pairs the widest row needs.
 - `\multlinegap`, `\minalignsep`, `\intertext`, `\shortintertext`, `eqnarray`, `\multicolumn`, `\hdotsfor` in
   `subarray` or `\substack`.
 - A column limit for `split`, `aligned` or `align`.
+- `split` with more than one pair in a row and a `\tag`: strict conversion writes a numbered array without the pair
+  gaps, which the writer refuses, as on main (where the refusal names `m:t`; now `m:eqArr`).
 - Changing the message for `DisplayEnvironmentNotAlone` or the other placement errors.
 - Refactoring the environment reader, `Sequence` or the writer's array code beyond what the change needs.
 
@@ -614,6 +637,9 @@ number of pairs the widest row needs.
   3.2 E and the `LatexInputReader` results of C11.
 - The case files are `cases-align.txt`, `cases-hints.txt`, `cases-dots.txt`, `cases-order.txt`, `cases-writer.txt` and
   `cases-find.txt`.
+- The rows added during the spec review (the C3 rows with `\end{align}`, text after `\end{alignat}` and the
+  `alignedat` rows, the C5 rows with `\color{red}` and `\hdotsfor{02}`) are at the end of `cases-align.txt` and
+  `cases-hints.txt`.
 
 **Notation.**
 
@@ -655,6 +681,11 @@ number of pairs the widest row needs.
 | `\begin{alignat}{2}a&=b&c&=d\notag\\e&=f\end{alignat}` | the same | `\begin{alignat}{…}` → `\begin{align}`; ≡ `\begin{align}a&=b&c&=d\notag\\e&=f\end{align}` |
 | `\begin{alignat*}{2}a&=b&c&=d\tag{1}\end{alignat*}` | `UnsupportedEnvironment` at 0, `alignat*` | `\begin{alignat*}{…}` → `\begin{align*}`; ≡ `\begin{align*}a&=b&c&=d\tag{1}\end{align*}` |
 | `\begin{alignat*}{2}a&=b\tag{1}\\c&=d&e&=f\end{alignat*}` | the same | `\begin{alignat*}{…}` → `\begin{align*}` |
+| `\begin{alignat}{2}a&=b&c&=d\end{align}` | `UnsupportedEnvironment` at 0, `alignat` | `UnbalancedGroup` at 38 |
+| `\begin{alignat}{2}a&=b&c&=d\end{alignat}x` | `UnsupportedEnvironment` at 0, `alignat` | `DisplayEnvironmentNotAlone` at 40 |
+| `\begin{alignedat}{2}a&=b&c&=d\tag{1}\end{alignedat}` | `UnsupportedEnvironment` at 0, `alignedat` | `\begin{alignedat}{…}` → `\begin{aligned}`; ≡ `\begin{aligned}a&=b&c&=d\tag{1}\end{aligned}` |
+| `\begin{alignedat}{2}a&=b\tag{1}\\c&=d&e&=f\end{alignedat}` | the same | the same entry; ≡ `\begin{aligned}a&=b\tag{1}\\c&=d&e&=f\end{aligned}` |
+| `\begin{alignedat}{2}a&=b&c&=d\notag\end{alignedat}`; `\begin{equation}\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\end{equation}` | converts; reads back as "`\begin{alignat*}{2}`⏎`  a &= b & c &= d`⏎`\end{alignat*}`" and as "`\begin{equation}`⏎`  \begin{alignedat}{2}a &= b & c &= d\end{alignedat}`⏎`\end{equation}`" | the same |
 | `\begin{xxalignat}{2}a&=b&c&=d\end{xxalignat}` | `UnsupportedEnvironment` at 0, `xxalignat` | `\begin{xxalignat}{…}` → `\begin{align*}`; ≡ `\begin{align*}a&=b&c&=d\end{align*}` |
 | `\begin{xxalignat}{2}a&=b&c&=d\notag\end{xxalignat}` | the same | the same entry |
 | `\begin{xxalignat}{2}a&=b&c&=d\tag{1}\end{xxalignat}` | the same | `MisplacedToken` at 29 |
@@ -694,6 +725,8 @@ number of pairs the widest row needs.
 | `\begin{matrix}\hdotsfor\end{matrix}` | 14 | `MisplacedToken` at 23 |
 | `\begin{matrix}\hdotsfor{2}x\end{matrix}` | 14 | `MisplacedToken` at 26 |
 | `\begin{matrix}x\hdotsfor{2}\end{matrix}` | 15 | `MisplacedToken` at 15 |
+| `\begin{matrix}a&\color{red}\hdotsfor{1}\end{matrix}` | 27 | `MisplacedToken` at 27 |
+| `\begin{matrix}a&\hdotsfor{02}\\b&\hdotsfor{2}\end{matrix}` | 16 | `\hdotsfor{02}` → `\ldots & \ldots`, then `\hdotsfor{2}` → `\ldots & \ldots` |
 | `\begin{matrix}{\hdotsfor{2}}\end{matrix}` | 15 | `MisplacedToken` at 15 |
 | `\begin{array}{cc}a&\hdotsfor{2}\end{array}` | 19 | `MisplacedToken` at 19 |
 | `\begin{subarray}{c}\hdotsfor{1}\end{subarray}` | 19 | `MisplacedToken` at 19 |
@@ -716,7 +749,7 @@ number of pairs the widest row needs.
 | `\shoveleft{x}` (inline) | `UnsupportedCommand` at 0, `\shoveleft` | ≡ `{x}` |
 | `\begin{align}a&=b\displaybreak\\c&=d\raisetag{2pt}\end{align}` | `UnsupportedCommand` at 17 | `\displaybreak`, then `\raisetag{…}` |
 | `\begin{flalign}a&=b\displaybreak\\\cfrac[l]{1}{x}&=d\end{flalign}` | `UnsupportedEnvironment` at 0, `flalign` | `\displaybreak`, `\begin{flalign}`, `\cfrac[…]{a}{b}` in that order |
-| `\begin{matrix}\hdotsfor{2}\\\cfrac[r]{1}{x}&\vspace{1pt}\hdotsfor{1}\end{matrix}` | `UnsupportedCommand` at 14, `\hdotsfor` | `\vspace{…}`, `\hdotsfor{2}`, `\cfrac[…]{a}{b}`, `\hdotsfor{1}` in that order |
+| `\begin{matrix}\hdotsfor{2}\\\cfrac[r]{1}{x}&\vspace{1pt}\hdotsfor{1}\end{matrix}` (inline) | `UnsupportedCommand` at 14, `\hdotsfor` | `\vspace{…}`, `\hdotsfor{2}`, `\cfrac[…]{a}{b}`, `\hdotsfor{1}` in that order |
 
 **C7 — read-back (`OmmlLatexWriter.Write`):**
 
@@ -744,7 +777,7 @@ Every existing writer test passes unchanged.
 | V1 | Claude: `Compare-ConversionOutputs.ps1 -Readers`, main's Core (built outside the repository) against the implementation's, each copied to a scratch folder | every differing case has an input holding a new name, `\cfrac[`, or a string literal of the new tests | R5 | Automated (Claude) |
 | V2 | Claude: `probes/core-equiv.ps1` with the implementation's Core on `cases-align.txt`, `cases-hints.txt`, `cases-dots.txt` and `cases-order.txt`; `writer-omml.ps1` on `cases-writer.txt`; `find-structure.ps1` on `cases-find.txt`; `structure.ps1`; `vocabulary.ps1`; `suggestions.ps1`, with and without `-Environments` | the same output as `result-*-proto.txt` | R1–R5 | Automated (Claude) |
 | W1 | `Test-EditorReadBack.ps1`, new rows | see below | R4 | Automated (Claude, Word checks) |
-| W2 | Claude, with Word closed and a test-automation build of the implementation: `probes/align-storage.ps1` and `probes/align-editing.ps1`, run through `Invoke-OnOwnDesktop.ps1` | `result-align-storage.txt` and `result-align-editing.txt` unchanged: `git diff --exit-code` on the two files, which are committed with this spec | R1, R4 | Automated (Claude) |
+| W2 | Claude, with Word closed and a test-automation build of the implementation: `probes/align-storage.ps1` and `probes/align-editing.ps1`, run through `Invoke-OnOwnDesktop.ps1` | `result-align-storage.txt` and `result-align-editing.txt` unchanged: `git diff --exit-code` on the two files, which are committed with this spec; the runs append to `progress-align-*.log`, which Claude restores afterwards | R1, R4 | Automated (Claude) |
 
 W1 rows are below.
 
@@ -792,10 +825,16 @@ Word checks (Claude, Word closed): build with `-p:EnableTestAutomation=true`, th
 
 ## 9. Open questions
 
-- **Q1: numbered `alignat`/`alignat*` with a row of more than one pair** (3.2 B). Word spreads the pairs of every
-  numbered array across the line: `m:maxDist` is needed for the number at the right margin, and it spreads the pairs
-  (`docs/WORD-BEHAVIOR.md`). LaTeX keeps them touching.
-  - A (the prototype, recommended): strict conversion rejects it, and approximate conversion sets it as `align` and
-    lists `\begin{alignat}{…}` → `\begin{align}`. The user learns that the look differs, as for `flalign`.
-  - B: strict conversion accepts it and sets it as `align` (spread pairs), and the reference says that numbered
-    `alignat` is drawn as `align`. No approximation notice. It reads back as `align`, not as `alignat`.
+- **Q1: numbered arrays whose rows have more than one column pair** (3.2 B): `alignat` and `alignat*` with an
+  equation number, and `alignedat` with a `\tag` inside it (the last was found by the spec review; a `\tag` after
+  `\end{alignedat}` is not affected). Word spreads the pairs of every numbered array across the line: `m:maxDist` is
+  needed for the number at the right margin, and it spreads the pairs (`docs/WORD-BEHAVIOR.md`). LaTeX keeps them
+  touching. Without the pair gaps, the writer cannot read such an array back (3.2 E).
+  - A (the prototype, recommended): strict conversion rejects them, and approximate conversion sets them as `align`,
+    `align*` and `aligned`, listing `\begin{alignat}{…}` → `\begin{align}` and the others. The user learns that the
+    look differs, as for `flalign`, and the result reads back (as `align`, `align*` or `aligned`).
+  - B: strict conversion accepts them, sets them as `align`, `align*` and `aligned` (with the pair gaps, so they read
+    back as those), and the reference says that numbered `alignat` is drawn as `align`. No approximation notice.
+
+The spec review also asked about the `\hdotsfor` entries for `\hdotsfor{02}` and `\hdotsfor{2}`; 3.2 D now states one
+entry per different trimmed argument text, as the prototype and `\mspace` do.

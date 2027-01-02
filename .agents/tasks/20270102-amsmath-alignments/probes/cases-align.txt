@@ -65,3 +65,12 @@ x+\begin{alignedat}{2}a&=b&c&=d\\e&=f\end{alignedat}
 \begin{flalign*}a&=b\end{flalign*}	
 \begin{flalign*}a&=b\end{flalign*}x	 	display
 \begin{xalignat}{2}a&=b\end{xalignat}	
+# added after the first spec review
+\begin{alignat}{2}a&=b&c&=d\end{align}		display
+\begin{alignat}{2}a&=b&c&=d\end{alignat}x		display
+\begin{alignat}{2}a&=b&c&=d\notag\\e&=f\end{alignat}	\begin{align}a&=b&c&=d\notag\\e&=f\end{align}	display
+\begin{alignat*}{999}a&=b\end{alignat*}	\begin{align*}a&=b\end{align*}	display
+\begin{alignedat}{2}a&=b&c&=d\tag{1}\end{alignedat}	\begin{aligned}a&=b&c&=d\tag{1}\end{aligned}	display
+\begin{alignedat}{2}a&=b\tag{1}\\c&=d&e&=f\end{alignedat}	\begin{aligned}a&=b\tag{1}\\c&=d&e&=f\end{aligned}	display
+\begin{alignedat}{2}a&=b&c&=d\notag\end{alignedat}		display
+\begin{equation}\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\end{equation}		display
