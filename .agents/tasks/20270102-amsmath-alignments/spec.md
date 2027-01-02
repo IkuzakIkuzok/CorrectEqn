@@ -1,6 +1,6 @@
 # amsmath alignments: `alignat`, `alignedat`, `xalignat`, `flalign` and the multi-line helpers
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20270102-amsmath-alignments
 - Branch: agents/amsmath-alignments
 
@@ -836,6 +836,8 @@ Word checks (Claude, Word closed): build with `-p:EnableTestAutomation=true`, th
   a folder that no Explorer window shows.
 
 ## 9. Open questions
+
+None open. The question below was decided by the human (2027-01-02): A, as recommended and as 3.2 B states.
 
 - **Q1: numbered arrays whose rows have more than one column pair** (3.2 B): `alignat` and `alignat*` with an
   equation number, and `alignedat` with a `\tag` inside it (the last was found by the spec review; a `\tag` after
