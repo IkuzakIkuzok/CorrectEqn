@@ -36,9 +36,9 @@ Limitations of earlier specs this task resolves (Later notes are added only afte
   other widths are rejected in strict conversion and approximated as 3.2 C says.
 - R3: Style, nesting and row rules follow `smallmatrix` (3.2 A, B); invalid arguments and misplaced tokens are errors
   in both modes.
-- R4: The writer reads back a one-column matrix of two or more lines in a script as `\substack` or `subarray{l}`, and a
-  flush-left one-column matrix in a size box at text level as `subarray{l}` (3.2 D); everything else reads back as on
-  main.
+- R4: The writer reads back a one-column matrix of two or more lines at script level (the first row of the table in
+  3.2 D) as `\substack` or `subarray{l}`, and a flush-left one-column matrix that is the only content of a size box at
+  text level as `subarray{l}` (3.2 D); everything else reads back as on main.
 - R5: Nothing else changes: other commands, errors and their positions, approximations, and the conversion output for
   every input without the new names. The new names become known names: the editor offers them, and the suggestions
   and corrections for unknown names near them change as 3.2 E says.
@@ -113,7 +113,7 @@ the parts and are not required (`3muplus1mu`). Stretch and shrink are ignored.
   uses the nearest of 0, 3, 4, 5, 9, 18 and 36 mu (the narrower at a tie), gives that command's run (none for 0), and
   lists `\mspace{<argument, trimmed>}` → the command (`\,`, `\:`, `\;`, `\enspace`, `\quad`, `\qquad`) or an empty
   replacement (kind `Replacement`, with `Command` and `Original` both `\mspace{<argument, trimmed>}`, so that
-  `\mspace{ 2mu }` and `\mspace{2mu}` are one entry), once per different argument text, in order of position with the
+  `\mspace{ 2mu }` and `\mspace{2mu}` are one entry), once per different trimmed argument text, in order of position with the
   other approximations:
   `a\mspace{2mu}b\mspace{2mu}c\mspace{7mu}d\mspace{1mu}e` lists `\mspace{2mu}` → `\,`, `\mspace{7mu}` → `\;`,
   `\mspace{1mu}` → (empty), ≡ `a\,b\,c\;de` in approximate conversion. Ties: `1.5mu` → none, `1.5\thinmuskip` → `\:`,
@@ -179,9 +179,10 @@ whole equation is read, as today's style errors are; an error that stops reading
 and `subarray` a known environment; `thinmuskip`, `medmuskip` and `thickmuskip` are not commands of their own (alone
 they stay `UnsupportedCommand`). Suggestions for unknown names (`probes/result-suggestions-*.txt`, every variant one
 edit away from `substack`, `mspace` and the three muskip names, and from `subarray` as an environment): 1557 of 4827
-command variants change, each only by gaining `\substack` or `\mspace` (for example `\substak`, `\Substack`,
+command variants change, each by gaining `\substack` or `\mspace` among its suggestions, the other suggestions keeping
+their order (for example `\substak`, `\Substack`,
 `\subtsack`, `\substacks` → `[\substack]`; `\mspce`, `\mspaces`, `\msapce`, `\mpace` → `[\mspace]`; `\hspace`,
-`\space`, `\Mspace` → `[\mspace \vspace]`). Four lose their correction, because the new name makes their
+`\space`, `\Mspace` → `[\mspace \vspace]`). Four of them also lose their correction, because the new name makes their
 candidates two: `\emspace` and `\mnspace` (`[\enspace]`, corrected to `\enspace`, become `[\enspace \mspace]`),
 `\mdspace` and `\mespace` (`[\medspace]`, corrected to `\medspace`, become `[\medspace \mspace]`); no other
 correction changes. 881 of 882 environment variants gain `[subarray]`
@@ -200,7 +201,8 @@ inside `\genfrac`'s raw arguments). Find text `\substack` alone cannot be read (
 - Relationship to existing code: the parser's command switch calls the new handlers for `\substack` and `\mspace`;
   `Environment` reads `subarray` with the `smallmatrix` path (style scope with the environment as its detail);
   `IsNonAtom`, `FunctionEndingCommands` and `FunctionArgument` learn `\mspace`; the approximation list gets the
-  `\mspace{…}` entries; `OmmlLatexWriter.Matrix` (and its size-box path) writes D. `prototype.diff.txt` shows one way.
+  `\mspace{…}` entries; `OmmlLatexWriter.Matrix` (and its size-box path) writes D. `prototype.diff.txt` shows one way
+  (its `docs/WORD-BEHAVIOR.md` part is already committed with this spec and is not applied again).
 - `docs/LATEX-REFERENCE.md` and `docs/LATEX-REFERENCE.ja.md` (texts as in the prototype diff, except "left-aligns
   them" in the English paragraph of item 4, where the diff has "sets them flush left": the reference calls this
   "left-aligned" for `cases`):
@@ -254,8 +256,9 @@ inside `\genfrac`'s raw arguments). Find text `\substack` alone cannot be read (
     backslash doubled (a regular C# string), even in a verbatim string. So `\\` directly followed by a line of two or
     more letters and then a command such as `\end` is reported (the first form of this task's flush-left example, rows
     `a` and `bc`); `ab\\c\end{…}` (a one-letter name, the spelling this spec uses) is not. Write LaTeX in C# as
-    verbatim strings (`@"x_{\substack{a\\b}}"`), keep a space between a colon and a command in test inputs, and
-    respell any new test input that the rule reports. Never add entries to `.githooks/local-path-allowlist`.
+    verbatim strings (`@"x_{\substack{a\\b}}"`), keep a space between a colon and a command in test inputs
+    (and a read-back such as `ab:\,` needs two letters before the colon, as in C3), and respell any new test input
+    that the rule reports. Never add entries to `.githooks/local-path-allowlist`.
   - From DEVELOPMENT.md, "Design rules": "In lookup tables, write characters that cannot be told apart by eye
     (combining marks, look-alikes of other entries or of ASCII) as `\uXXXX` escapes with the Unicode name in a trailing
     comment." This applies to any table of the space characters of the `\mspace` widths (the prototype's holds
@@ -316,7 +319,13 @@ inside `\genfrac`'s raw arguments). Find text `\substack` alone cannot be read (
 Expected values come from the prototype (`probes/result-stack-proto.txt`, `result-mspace-proto.txt`,
 `result-macros-proto.txt`, `result-extra-proto.txt`, `result-find-proto.txt`, `result-suggestions-proto.txt`,
 `result-suggestions-env-proto.txt`) and,
-for main, the matching `result-*-main.txt`. Strict inline conversion unless stated; "display" marks display math.
+for main, the matching `result-*-main.txt`. The inputs of C1–C6 first confirmed during the spec review
+(`\scriptstyle z\substack{a\\b}`, `x_{\substack{a\\{}[b]}}`, `x_{\substack{a\\{}*b}}`, inline
+`\begin{subarray}{l}ab\\c\end{subarray}`, `a\mspace\thinmuskip b`, `\sin\mspace\thinmuskip x`, `a,\mspace{3mu}`,
+`ab: \mspace{3mu}=y`, `a\mspace{ 2mu }b`, `a\mspace{2mu}b\mspace{ 2mu }c`, `a\thinmuskip b`) were then added to
+`cases-stack.txt` and `cases-mspace.txt` and their results; the comparison of the C6 read-backs as
+`OmmlLatexWriterTests.RoundTrip` makes it was run in a scratch copy of the test project during the review
+(2027-01-02). Strict inline conversion unless stated; "display" marks display math.
 "A ≡ B": A and B give the same `m:oMath` (`XNode.DeepEquals`) in strict conversion and in approximate conversion; "A ≡
 B (approximate)": both fail strictly as stated and are equal in approximate conversion.
 
@@ -397,7 +406,7 @@ B (approximate)": both fail strictly as stated and are equal in approximate conv
 | `x_{a\mspace{3mu}b}` | `x_{a\,b}` |
 | `\sin\mspace{3mu}x`; `\sin\mspace{-3mu}x`; `\sin\mspace{18mu}x` | `\sin\,x`; `\sin\!x`; `\sin\quad x` |
 | `a\mspace\thinmuskip b`; `\sin\mspace\thinmuskip x` (an unbraced argument counts as no width in a function argument) | `a\,b`; `\sin{\,x}` |
-| `a,\mspace{3mu}`; `x: \mspace{3mu}=y` (skipped by the punctuation space and the relation correction) | `a,\,`; `x: \,=y` |
+| `a,\mspace{3mu}`; `ab: \mspace{3mu}=y` (skipped by the punctuation space and the relation correction) | `a,\,`; `ab: \,=y` |
 | `\operatorname{a\mspace{3mu}b}`; `\operatorname{a\mspace{-3mu}b}` | `\operatorname{a\,b}`; `\operatorname{a\!b}` |
 | `\mathrm{a\mspace{3mu}b}`; `\color{red}a\mspace{3mu}b` | `\mathrm{a\,b}`; `\color{red}a\,b` |
 | `\begin{aligned}a&\mspace{18mu}b\end{aligned}` (display) | `\begin{aligned}a&\quad b\end{aligned}` |

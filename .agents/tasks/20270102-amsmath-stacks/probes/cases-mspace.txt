@@ -79,3 +79,11 @@ a\mspace{3mu}\over b	a\,\over b
 \sqrt[\mspace{3mu}n]{x}	\sqrt[\,n]{x}
 \frac{\mspace{3mu}}{b}	\frac{\,}{b}
 \xrightarrow{\mspace{3mu}}	\xrightarrow{\,}
+# added after the spec review (2027-01-02)
+a\mspace\thinmuskip b	a\,b
+\sin\mspace\thinmuskip x	\sin{\,x}
+a,\mspace{3mu}	a,\,
+ab: \mspace{3mu}=y	ab: \,=y
+a\mspace{ 2mu }b	a\,b
+a\mspace{2mu}b\mspace{ 2mu }c	a\,b\,c
+a\thinmuskip b

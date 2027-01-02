@@ -78,3 +78,10 @@ a\mspace{3mu}\over b	S:SAME	W=\frac{a\,}{b}	R=SAME	A:SAME
 \sqrt[\mspace{3mu}n]{x}	S:SAME	W=\sqrt[\,n]{x}	R=SAME	A:SAME
 \frac{\mspace{3mu}}{b}	S:SAME	W=\frac{\,}{b}	R=SAME	A:SAME
 \xrightarrow{\mspace{3mu}}	S:SAME	W=\xrightarrow{\,}	R=SAME	A:SAME
+a\mspace\thinmuskip b	S:SAME	W=a\,b	R=SAME	A:SAME
+\sin\mspace\thinmuskip x	S:SAME	W=\sin{\,x}	R=SAME	A:SAME
+a,\mspace{3mu}	S:SAME	W=a,\,	R=SAME	A:SAME
+ab: \mspace{3mu}=y	S:SAME	W=ab:\,=y	R=SAME	A:SAME
+a\mspace{ 2mu }b	S:ERR UnsupportedCommand@1 \mspace	A:approx[\mspace{2mu}->\,(Replacement)]	A:SAME
+a\mspace{2mu}b\mspace{ 2mu }c	S:ERR UnsupportedCommand@1 \mspace	A:approx[\mspace{2mu}->\,(Replacement)]	A:SAME
+a\thinmuskip b	S:ERR UnsupportedCommand@1 \thinmuskip	A:ERR UnsupportedCommand@1 \thinmuskip

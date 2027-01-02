@@ -95,3 +95,7 @@ x_{\begin{subarray}{l}a\\\substack{b\\c}\end{subarray}}	S:ERR UnsupportedEnviron
 x_{\substack{a\\\begin{subarray}{l}b\\c\end{subarray}}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
 \begin{smallmatrix}a&\begin{smallmatrix}b\\c\end{smallmatrix}\end{smallmatrix}	W=\begin{smallmatrix}a & \begin{smallmatrix}\n  b\\\n  c\n\end{smallmatrix}\end{smallmatrix}	R=SAME
 \begin{matrix}a&\begin{matrix}b\\c\end{matrix}\end{matrix}	W=\begin{matrix}a & \begin{matrix}\n  b\\\n  c\n\end{matrix}\end{matrix}	R=SAME
+\scriptstyle z\substack{a\\b}	S:ERR UnsupportedCommand@14 \substack	A:ERR UnsupportedCommand@14 \substack
+x_{\substack{a\\{}[b]}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+x_{\substack{a\\{}*b}}	S:ERR UnsupportedCommand@3 \substack	A:ERR UnsupportedCommand@3 \substack
+\begin{subarray}{l}ab\\c\end{subarray}	S:ERR UnsupportedEnvironment@0 subarray	A:ERR UnsupportedEnvironment@0 subarray

@@ -78,3 +78,10 @@ a\mspace{3mu}\over b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand
 \sqrt[\mspace{3mu}n]{x}	S:ERR UnsupportedCommand@6 \mspace	A:ERR UnsupportedCommand@6 \mspace
 \frac{\mspace{3mu}}{b}	S:ERR UnsupportedCommand@6 \mspace	A:ERR UnsupportedCommand@6 \mspace
 \xrightarrow{\mspace{3mu}}	S:ERR UnsupportedCommand@13 \mspace	A:ERR UnsupportedCommand@13 \mspace
+a\mspace\thinmuskip b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+\sin\mspace\thinmuskip x	S:ERR UnsupportedCommand@4 \mspace	A:ERR UnsupportedCommand@4 \mspace
+a,\mspace{3mu}	S:ERR UnsupportedCommand@2 \mspace	A:ERR UnsupportedCommand@2 \mspace
+ab: \mspace{3mu}=y	S:ERR UnsupportedCommand@4 \mspace	A:ERR UnsupportedCommand@4 \mspace
+a\mspace{ 2mu }b	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\mspace{2mu}b\mspace{ 2mu }c	S:ERR UnsupportedCommand@1 \mspace	A:ERR UnsupportedCommand@1 \mspace
+a\thinmuskip b	S:ERR UnsupportedCommand@1 \thinmuskip	A:ERR UnsupportedCommand@1 \thinmuskip

@@ -97,3 +97,8 @@ x_{\begin{subarray}{l}a\\\substack{b\\c}\end{subarray}}
 x_{\substack{a\\\begin{subarray}{l}b\\c\end{subarray}}}
 \begin{smallmatrix}a&\begin{smallmatrix}b\\c\end{smallmatrix}\end{smallmatrix}
 \begin{matrix}a&\begin{matrix}b\\c\end{matrix}\end{matrix}
+# added after the spec review (2027-01-02)
+\scriptstyle z\substack{a\\b}
+x_{\substack{a\\{}[b]}}
+x_{\substack{a\\{}*b}}
+\begin{subarray}{l}ab\\c\end{subarray}

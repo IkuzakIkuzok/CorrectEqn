@@ -95,3 +95,7 @@ x_{\begin{subarray}{l}a\\\substack{b\\c}\end{subarray}}	W=x_{\begin{subarray}{l}
 x_{\substack{a\\\begin{subarray}{l}b\\c\end{subarray}}}	W=x_{\substack{a\\\begin{subarray}{l}\n  b\\\n  c\n\end{subarray}}}	R=SAME
 \begin{smallmatrix}a&\begin{smallmatrix}b\\c\end{smallmatrix}\end{smallmatrix}	W=\begin{smallmatrix}a & \substack{b\\c}\end{smallmatrix}	R=SAME
 \begin{matrix}a&\begin{matrix}b\\c\end{matrix}\end{matrix}	W=\begin{matrix}a & \begin{matrix}\n  b\\\n  c\n\end{matrix}\end{matrix}	R=SAME
+\scriptstyle z\substack{a\\b}	W=\scriptstyle z\substack{a\\b}	R=SAME
+x_{\substack{a\\{}[b]}}	W=x_{\substack{a\\{}[b]}}	R=SAME
+x_{\substack{a\\{}*b}}	W=x_{\substack{a\\{}*b}}	R=SAME
+\begin{subarray}{l}ab\\c\end{subarray}	W=\begin{subarray}{l}\n  ab\\\n  c\n\end{subarray}	R=SAME
