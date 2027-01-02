@@ -166,6 +166,8 @@ unchanged at 17).
 
 **Later note (2027-01-02)**: In the item "`\root … \of`, `\genfrac`, `\over` and the other infix fractions, …", the part "`\substack`, `subarray`, `\mspace`" was resolved in task 20270102-amsmath-stacks.
 
+**Later note (2027-01-02)**: In the item "`\root … \of`, `\genfrac`, `\over` and the other infix fractions, …", the part "`alignat` and the other environments, `\displaybreak`, `\raisetag`, `\shoveleft` / `\shoveright`, `\cfrac[l]`, `\hdotsfor` (task 3)" was resolved in task 20270102-amsmath-alignments; `flalign`, `flalign*`, `xxalignat`, `\cfrac[l]`/`[r]`, `\hdotsfor`, `\displaybreak`, `\raisetag` and `\shoveleft` / `\shoveright` are accepted through approximate conversion.
+
 ## 6. Implementation freedom
 
 - How the name text of `\injlim` / `\projlim` is kept (a small table next to `LimitFunctions`, or a switch), and how

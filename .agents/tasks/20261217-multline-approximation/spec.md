@@ -100,6 +100,8 @@ fields, labels and the Labels window treat it as any `gather`.
 - `multlined` (mathtools) and `eqnarray`.
 - Left and right alignment of the first and last lines.
 
+**Later note (2027-01-02)**: In the item "`\shoveleft`, `\shoveright` and `\multlinegap` (still rejected as unknown commands).", `\shoveleft` and `\shoveright` were resolved in task 20270102-amsmath-alignments (approximate conversion); `\multlinegap` remains.
+
 ## 6. Implementation freedom
 
 - How the shared numbering row is kept; test placement and helper names.

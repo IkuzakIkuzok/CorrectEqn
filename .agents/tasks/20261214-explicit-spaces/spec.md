@@ -115,6 +115,8 @@ Success: both spaces appear, as `\;` and `\quad` do today.
 - Column gaps in `gather`, `cases`, matrices, `array`, `alignat`, `flalign`.
 - Changes to the rules of 20261214-math-classes (class table, boxes, relation spaces) beyond 3.1's last bullet.
 
+**Later note (2027-01-02)**: In the item "Column gaps in `gather`, `cases`, matrices, `array`, `alignat`, `flalign`.", the part `alignat` was resolved in task 20270102-amsmath-alignments; `flalign` is only approximated, with `align`'s gaps.
+
 ## 6. Implementation freedom
 
 - Where the three runs are produced (symbol table entry or parser), and how `&` is counted.

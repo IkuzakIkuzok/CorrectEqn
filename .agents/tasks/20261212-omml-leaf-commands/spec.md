@@ -208,6 +208,8 @@ After this change:
 - Changing `{}^{14}_{6}C`, `\overbrace` / `\underbrace`, or how other optional arguments are read.
 - Refactoring the parser beyond what the new commands need.
 
+**Later note (2027-01-02)**: In the item "`\cfrac[…]`, `\sideset`, `\wideparen`, …", the part `\cfrac[…]` was resolved in task 20270102-amsmath-alignments: `[c]` converts exactly, `[l]` and `[r]` through approximate conversion.
+
 ## 6. Implementation freedom
 
 - Names and splitting of private methods; whether options are skipped by a shared helper.

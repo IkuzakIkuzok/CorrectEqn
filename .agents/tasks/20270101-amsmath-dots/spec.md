@@ -290,6 +290,8 @@ Sources (probes under `probes/`):
 
 **Later note (2027-01-01)**: In the item "`\dots` in text (`\text{…}`), `\textellipsis`, `\hdotsfor`, `\And`, …", the `\And` part was resolved in task 20270101-amsmath-and.
 
+**Later note (2027-01-02)**: In the item "`\dots` in text (`\text{…}`), `\textellipsis`, `\hdotsfor`, `\And`, …", `\hdotsfor` was resolved in task 20270102-amsmath-alignments (approximate conversion).
+
 ## 6. Implementation freedom
 
 - Where the predicate lives (a static method of the parser, `LatexSymbols`, or a new internal class in
