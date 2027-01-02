@@ -289,6 +289,8 @@ inside `\genfrac`'s raw arguments). Find text `\substack` alone cannot be read (
   passed alone and in the other runs: it races with other test classes over the one cached vocabulary; not part of this
   task.) `Compare-ConversionOutputs.ps1 -Readers`, main against the prototype: 6406 inputs, 57654 cases, 0 differ.
 
+**Later note (2027-01-02)**: In the item "Existing tests whose expectations change", the intermittent failure of `LatexCompletionTests.ReusesVocabularyForEquivalentMacroDefinitions` was resolved in task 20270102-vocabulary-test-race (issue #99).
+
 ## 5. Non-goals
 
 - `\mkern`, `\mskip`, `\hspace`, `\kern` and other spacing primitives; muglue beyond C (registers such as

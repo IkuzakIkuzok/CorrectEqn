@@ -1,0 +1,17 @@
+using CorrectEqn.Core.Editor;
+using CorrectEqn.Core.Latex;
+using System.Diagnostics;
+using Xunit;
+
+namespace CorrectEqn.Core.Tests.Editor;
+
+// TEMPORARY probe for issue #99; not to be committed.
+public sealed class TempVocabularyStress
+{
+    [Fact]
+    public void BuildsEmptyVocabularyRepeatedly()
+    {
+        var watch = Stopwatch.StartNew();
+        while (watch.ElapsedMilliseconds < 3000) LatexVocabulary.Build(LatexMacros.Empty);
+    }
+}

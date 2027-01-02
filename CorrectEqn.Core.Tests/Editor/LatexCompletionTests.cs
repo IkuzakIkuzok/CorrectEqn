@@ -8,6 +8,7 @@ using Xunit;
 
 namespace CorrectEqn.Core.Tests.Editor;
 
+[Collection(VocabularyCacheCollection.Name)]
 public sealed class LatexCompletionTests
 {
     private static readonly LatexVocabulary vocabulary = LatexVocabulary.Build(LatexMacros.Empty);
