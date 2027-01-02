@@ -43,21 +43,23 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array` (`l c r`, `*{n}{…}`, `[t]`/`[b]`/`[c]`, `@{}` at the edges) |
 | Stacks | `\substack{…}`, `subarray` (`{c}` or `{l}`) |
 | Cases | `cases` (left-aligned columns, growing brace) |
-| Multi-line | `align align* gather gather* equation equation*` (display only, as the whole equation); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
+| Multi-line | `align align* alignat alignat* gather gather* equation equation* xalignat xalignat*` (display only, as the whole equation); `aligned alignedat gathered split` (anywhere). `&` aligns rows as in LaTeX. |
 | Numbering | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
 | Math styles | `\displaystyle \textstyle \scriptstyle \scriptscriptstyle` |
 
-`equation`, `equation*`, `align`, `align*`, `gather` and `gather*`, and `multline` and `multline*` in approximate
-conversion, must each be the whole equation: only `\color` can come before the environment, and nothing after it. Write
+`equation`, `equation*`, `align`, `align*`, `alignat`, `alignat*`, `xalignat`, `xalignat*`, `gather` and `gather*`, and
+`multline`, `multline*`, `flalign`, `flalign*` and `xxalignat` in approximate conversion, must each be the whole equation: only `\color` can come before the environment, and nothing after it. Write
 a period or comma that ends the equation inside the environment, before `\end`, as in
 `\begin{equation}x=1.\end{equation}`. Text before or after the environment, a second environment, or an environment
 inside another command such as `\frac` gives an error. How a selection becomes a display equation is described in the
 user guide ([Inline and display equations](USAGE.md#inline-and-display-equations)).
 
-In `aligned`, `gathered` and `split`, `\tag` and `\tag*` work only when the environment is the whole display
+In `aligned`, `alignedat`, `gathered` and `split`, `\tag` and `\tag*` work only when the environment is the whole display
 equation: nothing else in the equation may produce a math item. Braces, `\label` and `\color` produce none, nor
 does a `\textcolor` or font command around the environment; symbols, text, spaces such as `\,` and `\quad`,
 `\mathstrut` and a second environment do, and with them the `\tag` gives an error.
+
+`\begin{alignat}{n}`, `\begin{alignat*}{n}` and `\begin{alignedat}{n}` align their rows like `align`, `align*` and `aligned`, in at most n column pairs and with no space between the pairs: write the space you want at the start of a pair, as in `a &= b &\quad c &= d`. n is a number from 1 to 999; a row with more than 2n cells gives an error. `alignedat` accepts `[t]`, `[b]` or `[c]` before `{n}`, as `aligned` does. Word spreads the column pairs of an equation with numbers across the line, so `alignat` and `alignat*` with an equation number, and `alignedat` with a `\tag` inside it, need approximate conversion when a row has more than one pair (see [Approximate conversion](#approximate-conversion)); without numbers, or with one pair in every row, they are exact. `\begin{xalignat}{n}` and `\begin{xalignat*}{n}` are `align` and `align*` with the same limit on the cells. An equation read back into LaTeX shows pairs without space between them as `alignat*` (the whole display equation) or `alignedat`, and pairs a `\quad` apart as `align`, `align*` or `aligned`.
 
 Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` / `\bm` add bold.
 Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.
@@ -139,7 +141,7 @@ The style argument s of `\genfrac{l}{r}{t}{s}{a}{b}` sets the style of the whole
 
 `\mathrlap[style]{x}` accepts any one of the four style commands (surrounding whitespace is allowed), or an empty option. Other options are rejected by strict conversion and dropped by approximate conversion. `\mathllap` and `\mathclap` need approximate conversion, which loses the overlap but keeps a style switch in their option.
 
-`\cfrac`'s alignment option is not supported.
+`\cfrac[c]{a}{b}` is `\cfrac{a}{b}`; the options `l` and `r` need approximate conversion, and other options give an error.
 ## Macro definitions
 
 These rules apply to the macro file that **Insert → LaTeX → Macros** opens (see [Macros](USAGE.md#macros) in the
@@ -189,12 +191,22 @@ In `array`, vertical rules, `\hline`, `\cline`, and `@{}` between columns are re
 
 `multline` and `multline*` are rejected in strict conversion. Approximate conversion sets their lines as the rows of `gather`, all centred (LaTeX sets the first line on the left and the last line on the right), and lists `\begin{multline}` → `\begin{gather}` (or `\begin{multline*}` → `\begin{gather*}`) once. `multline` keeps its one number, on the last line. `\tag`, `\label` and `\notag` may be on any line; `\tag` and `\label` at most once.
 
+`flalign`, `flalign*` and `xxalignat` are rejected in strict conversion. Word cannot set the first column pair flush left and the last flush right, so approximate conversion sets them as `align`, `align*` and `align*`, and lists `\begin{flalign}` → `\begin{align}`, `\begin{flalign*}` → `\begin{align*}` or `\begin{xxalignat}{…}` → `\begin{align*}` once. As in LaTeX, `\tag` gives an error in `xxalignat`.
+
+`alignat` and `alignat*` with an equation number (from `alignat` or `\tag`), and `alignedat` with a `\tag` inside it, are rejected in strict conversion when a row has more than one column pair, because Word spreads the pairs of a numbered equation across the line. Approximate conversion sets them as `align`, `align*` and `aligned` and lists `\begin{alignat}{…}` → `\begin{align}`, `\begin{alignat*}{…}` → `\begin{align*}` or `\begin{alignedat}{…}` → `\begin{aligned}` once.
+
+`\cfrac[l]{a}{b}` and `\cfrac[r]{a}{b}` are rejected in strict conversion, because Word cannot set a numerator flush left or right. Approximate conversion centres the numerator, as `\cfrac` does, and lists `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` once.
+
+`\hdotsfor{n}` is rejected in strict conversion, because Word cannot draw one row of dots across several cells. In approximate conversion it must be alone in a cell of a matrix, `array` or `cases` (not in `subarray`); it fills that cell and the next n − 1 cells with low dots, as `\ldots & … & \ldots`, and lists each different argument once, such as `\hdotsfor{3}` → `\ldots & \ldots & \ldots`. Its spacing option (`\hdotsfor[1.5]{3}`) is dropped.
+
+`\displaybreak` may carry its option (`\displaybreak[4]`), which is removed with it.
+
 `\sideset` draws its operator at display size, as amsmath does. Where Word cannot (inline math, fractions in text style, scripts), strict conversion rejects it; approximate conversion keeps Word's operator size and lists `\sideset` with "(operator size not applied)".
 
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
 - `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`; `\varinjlim` → `\injlim`; `\varprojlim` → `\projlim`
-- `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\tcdigitoldstyle{x}` → `\mathrm{x}`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\vspace{…}` → removed; `\hfill` → removed
+- `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\tcdigitoldstyle{x}` → `\mathrm{x}`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\vspace{…}` → removed; `\hfill` → removed; `\displaybreak` → removed; `\raisetag{…}` → removed; `\shoveleft{x}` → `x`; `\shoveright{x}` → `x`
 
 `\dots` before `\hfill` or `\vspace{…}`, which approximate conversion leaves out, chooses its dots from the token after that command. Before `\smallint` and `\pmb{…}`, `\dots` chooses its dots as before their replacements `\int` and `\boldsymbol{…}`: `a\dots\smallint b` gives centred dots, where LaTeX gives low dots.
 
@@ -202,7 +214,7 @@ In `array`, vertical rules, `\hline`, `\cline`, and `@{}` between columns are re
 
 These are rejected with an error message (“Unsupported command: …” or “Unsupported environment: …”) unless noted.
 
-- **Environments**: `multline` (offered through approximate conversion), `eqnarray`, and any environment not listed above.
+- **Environments**: `multline`, `flalign`, `flalign*` and `xxalignat` (offered through approximate conversion), `eqnarray`, and any environment not listed above.
 - **Array features**: `\multicolumn`; in the column specification, `@{text}`, `!{…}`, `>{…}`, `<{…}`, and the column
   types `p{…}`, `m{…}`, `b{…}`, `w{…}{…}`. These are errors in both conversion modes.
 - **Commands**: `\mathop`, and any command not listed above. `\ref`, `\eqref` and `\pageref` are supported only outside math

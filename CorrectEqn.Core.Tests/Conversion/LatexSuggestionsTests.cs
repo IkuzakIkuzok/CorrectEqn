@@ -23,6 +23,23 @@ public sealed class LatexSuggestionsTests
         Assert.Equal(position + (text[0] == '$' ? 1 : 0), reading.ErrorPosition);
     }
 
+    [Theory] // C10
+    [InlineData(@"\hdotfor", @"\hdotsfor")]
+    [InlineData(@"\Hdotsfor", @"\hdotsfor")]
+    [InlineData(@"\hdotsfr", @"\hdotsfor")]
+    [InlineData(@"\displaybrak", @"\displaybreak")]
+    [InlineData(@"\raisetg", @"\raisetag")]
+    [InlineData(@"\shovelft", @"\shoveleft")]
+    [InlineData(@"\shoverigt", @"\shoveright")]
+    public void SuggestsApproximateAlignmentCommandsWithoutCorrecting(string command, string suggestion)
+    {
+        var text = "$" + command + "$";
+        var reading = Read(text);
+        AssertDiagnostic(reading, text, command, 0);
+        Assert.Equal([suggestion], reading.Suggestions);
+        Assert.Null(reading.Correction);
+    }
+
     [Theory] // C9
     [InlineData(@"\substak", @"\substack")]
     [InlineData(@"\Substack", @"\substack")]
@@ -131,7 +148,7 @@ public sealed class LatexSuggestionsTests
     [InlineData(@"\foo")]
     [InlineData(@"\alp")]
     [InlineData(@"\xyzzyabcdefghijklmnopq")]
-    [InlineData(@"\cfrac[l]{a}{b}", @"\cfrac", 6)]
+    [InlineData(@"\cfrac[x]{a}{b}", @"\cfrac", 6)]
     public void ReturnsNoSuggestions(string text, string? detail = null, int position = 0)
     {
         var reading = Read(text);

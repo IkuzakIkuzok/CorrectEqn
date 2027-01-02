@@ -563,14 +563,14 @@ internal static class LatexSymbols
 
     internal static readonly HashSet<string> DisplayEnvironments = new(StringComparer.Ordinal)
     {
-        "equation", "equation*", "align", "align*", "gather", "gather*",
+        "equation", "equation*", "align", "align*", "gather", "gather*", "alignat", "alignat*", "xalignat", "xalignat*",
     };
 
     internal static readonly HashSet<string> Environments = new(StringComparer.Ordinal)
     {
         "array", "smallmatrix", "subarray", "matrix", "pmatrix", "bmatrix", "Bmatrix", "vmatrix", "Vmatrix",
-        "cases", "aligned", "gathered", "split",
-        "equation", "equation*", "align", "align*", "gather", "gather*",
+        "cases", "aligned", "gathered", "split", "alignedat",
+        "equation", "equation*", "align", "align*", "gather", "gather*", "alignat", "alignat*", "xalignat", "xalignat*",
     };
 
     internal static readonly HashSet<string> Delimiters = new(StringComparer.Ordinal)

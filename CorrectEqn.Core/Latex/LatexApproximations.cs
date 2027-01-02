@@ -49,5 +49,9 @@ internal static class LatexApproximations
         (new Approximation(@"\mathllap", @"\mathllap{x}", @"x"), @"[2][]{{#1{#2}}}"),
         (new Approximation(@"\vspace", "\\vspace{\u2026}", @""), @"[1]{}"),
         (new Approximation(@"\hfill", @"\hfill", @""), @"{}"),
+        (new Approximation(@"\displaybreak", @"\displaybreak", @""), @"[1][]{}"),
+        (new Approximation(@"\raisetag", "\\raisetag{\u2026}", @""), @"[1]{}"),
+        (new Approximation(@"\shoveleft", @"\shoveleft{x}", @"x"), @"[1]{{#1}}"),
+        (new Approximation(@"\shoveright", @"\shoveright{x}", @"x"), @"[1]{{#1}}"),
     ];
 }

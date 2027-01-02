@@ -10,6 +10,32 @@ public sealed class EquationCorrectionTests
     private static EquationReading Read(string text, bool covers = false) =>
         EquationSource.Read(text, () => covers, LatexMacros.Empty);
 
+    [Theory] // C10
+    [InlineData("Alignat", "alignat")]
+    [InlineData("lignat", "alignat")]
+    [InlineData("flalig", "flalign")]
+    [InlineData("alignats", "alignat*", "alignat")]
+    [InlineData("flalignn", "flalign*", "flalign")]
+    [InlineData("salignat", "xalignat", "alignat")]
+    [InlineData("aligna", "align*", "align", "alignat")]
+    [InlineData("alignt", "align*", "align", "alignat")]
+    [InlineData("falign", "align", "flalign")]
+    [InlineData("lalign", "align", "flalign")]
+    [InlineData("alignad", "alignat", "aligned")]
+    [InlineData("alignet", "alignat", "aligned")]
+    [InlineData("aligneda", "aligned", "alignedat")]
+    [InlineData("alignedt", "aligned", "alignedat")]
+    [InlineData("alignat")]
+    [InlineData("xalignat")]
+    [InlineData("xxalignat")]
+    public void AlignmentCandidatesGiveNoCorrection(string name, params string[] expected)
+    {
+        var reading = Read(@"$\begin{" + name + @"}{c}a\end{" + name + "}$");
+        Assert.Equal(EquationReadingKind.Error, reading.Kind);
+        Assert.Equal(expected, reading.Suggestions);
+        Assert.Null(reading.Correction);
+    }
+
     [Theory] // C9
     [InlineData("Subarray")]
     [InlineData("subarry")]

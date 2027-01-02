@@ -50,7 +50,7 @@ public sealed class ExactCommandTests
 
     [Theory]
     [InlineData(@"\cfrac[l]{1}{x}", @"\cfrac")]
-    [InlineData(@"\cfrac[", @"\cfrac")]
+    [InlineData(@"\cfrac[x]{1}{2}", @"\cfrac")]
     [InlineData(@"\textsf{x}", @"\textsf")]
     [InlineData(@"\texttt{x}", @"\texttt")]
     public void UnsupportedCommandsReportDetail(string source, string detail)

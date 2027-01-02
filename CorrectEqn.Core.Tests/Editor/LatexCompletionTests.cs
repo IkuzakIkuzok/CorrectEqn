@@ -14,14 +14,17 @@ public sealed class LatexCompletionTests
     private static readonly LatexVocabulary vocabulary = LatexVocabulary.Build(LatexMacros.Empty);
     private static readonly string[] environments =
     [
-        "Bmatrix", "Vmatrix", "align", "align*", "aligned", "array", "bmatrix", "cases", "equation", "equation*",
-        "gather", "gather*", "gathered", "matrix", "pmatrix", "smallmatrix", "split", "subarray", "vmatrix",
+        "Bmatrix", "Vmatrix", "align", "align*", "alignat", "alignat*", "aligned", "alignedat", "array", "bmatrix",
+        "cases", "equation", "equation*", "gather", "gather*", "gathered", "matrix", "pmatrix", "smallmatrix",
+        "split", "subarray", "vmatrix", "xalignat", "xalignat*",
     ];
 
     [Fact] // V1, V5
     public void OffersStrictNamesInOrdinalOrder()
     {
         Assert.Equal(640, vocabulary.Commands.Count);
+        foreach (var name in new[] { "hdotsfor", "displaybreak", "raisetag", "shoveleft", "shoveright" })
+            Assert.DoesNotContain(name, vocabulary.Commands);
         Assert.Contains("substack", vocabulary.Commands);
         Assert.Contains("mspace", vocabulary.Commands);
         Assert.DoesNotContain("thinmuskip", vocabulary.Commands);

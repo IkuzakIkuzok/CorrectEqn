@@ -36,7 +36,7 @@ internal sealed partial class LatexParser
         if (this.mode != MathMode.Display || row is null) throw Error(LatexErrorKind.MisplacedToken, position);
         if (token == TagCommand)
         {
-            if (row.Tag is not null) throw Error(LatexErrorKind.MisplacedToken, position);
+            if (row.Tag is not null || row.RejectTag) throw Error(LatexErrorKind.MisplacedToken, position);
             row.TagPosition = position;
             Peek(); // Process any root-position commands before looking for the star.
             this.index = LatexLexer.TagArgumentStart(this.source, this.index, this.limit, out row.TagStar);

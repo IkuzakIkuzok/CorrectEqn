@@ -387,6 +387,22 @@ public static partial class OmmlLatexWriter
     private static bool IsAlignmentRun(XElement item) =>
         item.Name == M + "r" && !IsNormalText(item) && item.Element(M + "t") is { } text && text.Value.Contains('&');
 
+    // Whether every second alignment marker of the row follows an EM SPACE in its run, as align writes it.
+    private static bool PairsPadded(XElement row)
+    {
+        var markers = 0;
+        foreach (var run in row.Elements().Where(IsAlignmentRun))
+        {
+            var value = run.Value;
+            for (var i = 0; i < value.Length; i++)
+            {
+                if (value[i] != '&' || ++markers % 2 == 1) continue;
+                if (i == 0 || value[i - 1] != '\u2003') return false;
+            }
+        }
+        return true;
+    }
+
     private static XElement PartOf(XElement run, string text) =>
         new(M + "r", run.Element(M + "rPr"), run.Element(W + "rPr"), new XElement(M + "t", text));
 
@@ -398,6 +414,9 @@ public static partial class OmmlLatexWriter
         var numbered = Property(node, "maxDist") == "1";
         if (numbered && !display) throw Unsupported(node);
         var source = node.Elements(M + "e").ToArray();
+        // A single unpadded pair makes every gap in the array explicit in the LaTeX.
+        var gapless = source.Any(row => !PairsPadded(row));
+        if (gapless && numbered) throw Unsupported(node);
         // Markers written inside a font or color command: the command goes around the environment.
         var markers = source.Elements(M + "r").Where(IsAlignmentRun).ToList();
         var marker = markers.FirstOrDefault(r => HasFont(r) || Color(r) is not null);
@@ -418,6 +437,7 @@ public static partial class OmmlLatexWriter
         var rowStyle = style.WithSize(true, style.FullSize);
         if (indent is not null) rowStyle = rowStyle.Indented;
         if (marker is not null) rowStyle = rowStyle.InScope(ScopeOf(marker));
+        var pairs = 0;
         var aligned = false;
         var rows = new List<string>();
         foreach (var row in source)
@@ -442,9 +462,7 @@ public static partial class OmmlLatexWriter
                 for (var i = 0; i < value.Length; i++)
                 {
                     if (value[i] != '&') continue;
-                    var gap = cells.Count % 2 == 1;
-                    // An unpadded second marker (split or a literal \&) must remain literal.
-                    if (gap && (i == start || value[i - 1] != '\u2003')) continue;
+                    var gap = !gapless && cells.Count % 2 == 1;
                     var length = i - start - (gap ? 1 : 0);
                     if (length != 0) cell.Add(PartOf(item, value.Substring(start, length)));
                     cells.Add(Sequence(cell, rowStyle));
@@ -454,14 +472,17 @@ public static partial class OmmlLatexWriter
                 if (start < value.Length) cell.Add(PartOf(item, value.Substring(start)));
             }
             aligned |= cells.Count > 0;
+            pairs = Math.Max(pairs, cells.Count / 2 + 1);
             cells.Add(Sequence(cell, rowStyle) + suffix);
             rows.Add(Row(cells));
         }
+        var count = gapless ? Braces(pairs.ToString(System.Globalization.CultureInfo.InvariantCulture)) : "";
         if (!display)
         {
-            var environment = Environment("aligned", options, rows, indent);
+            var environment = gapless ? Environment("alignedat", options + count, rows, indent) : Environment("aligned", options, rows, indent);
             return marker is null ? environment : Colored(WithFont(environment, marker), Color(marker), style);
         }
+        if (gapless) return colorSwitch + Environment("alignat*", count, rows, indent);
         if (automatic && !aligned && rows.Count == 1) return colorSwitch + Environment("equation", "", rows, indent);
         var name = aligned ? "align" : "gather";
         return colorSwitch + Environment(automatic ? name : name + "*", "", rows, indent);

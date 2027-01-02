@@ -43,16 +43,18 @@
 | 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array`（`array` は `l c r`、`*{n}{…}`、`[t]`/`[b]`/`[c]`、両端の `@{}`） |
 | 積み重ね | `\substack{…}`、`subarray`（`{c}` または `{l}`） |
 | 場合分け | `cases`（列は左揃え、括弧は伸びる） |
-| 複数行 | `align align* gather gather* equation equation*`（別行立てのみ、数式全体として）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
+| 複数行 | `align align* alignat alignat* gather gather* equation equation* xalignat xalignat*`（別行立てのみ、数式全体として）、`aligned alignedat gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
 | 式番号 | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
 | 数式スタイル | `\displaystyle \textstyle \scriptstyle \scriptscriptstyle` |
 
-`equation`、`equation*`、`align`、`align*`、`gather`、`gather*` と、近似変換での `multline`、`multline*` は、それぞれ数式全体として書きます。環境の前には `\color` だけを書け、後ろには何も書けません。数式の終わりのピリオドやコンマは、`\begin{equation}x=1.\end{equation}` のように環境の中、`\end` の前に書いてください。環境の前後に文字を書いた場合、環境を 2 つ並べた場合、`\frac` などのコマンドの中に環境を書いた場合はエラーになります。選択範囲が別行立て数式になる条件は、ユーザーガイドの[インライン数式と別行立て数式](USAGE.ja.md#インライン数式と別行立て数式)で説明しています。
+`equation`、`equation*`、`align`、`align*`、`alignat`、`alignat*`、`xalignat`、`xalignat*`、`gather`、`gather*` と、近似変換での `multline`、`multline*`、`flalign`、`flalign*`、`xxalignat` は、それぞれ数式全体として書きます。環境の前には `\color` だけを書け、後ろには何も書けません。数式の終わりのピリオドやコンマは、`\begin{equation}x=1.\end{equation}` のように環境の中、`\end` の前に書いてください。環境の前後に文字を書いた場合、環境を 2 つ並べた場合、`\frac` などのコマンドの中に環境を書いた場合はエラーになります。選択範囲が別行立て数式になる条件は、ユーザーガイドの[インライン数式と別行立て数式](USAGE.ja.md#インライン数式と別行立て数式)で説明しています。
 
-`aligned`・`gathered`・`split` の中の `\tag` と `\tag*` は、その環境が別行立ての数式全体のときだけ使えます。
+`aligned`・`alignedat`・`gathered`・`split` の中の `\tag` と `\tag*` は、その環境が別行立ての数式全体のときだけ使えます。
 数式の中に、環境以外の数式要素を生成するものがあってはいけません。波括弧、`\label`、`\color` や、環境を囲む
 `\textcolor` と書体のコマンドは数式要素を生成しません。記号、テキスト、`\,` や `\quad` などの空白、`\mathstrut`、
 2 つ目の環境は数式要素を生成するため、`\tag` がエラーになります。
+
+`\begin{alignat}{n}`・`\begin{alignat*}{n}`・`\begin{alignedat}{n}` は、`align`・`align*`・`aligned` と同じように行を揃えます。列の組は n 個までで、組の間に空白は入りません。空白が必要なら、`a &= b &\quad c &= d` のように組の先頭に書いてください。n は 1 から 999 までの数で、2n 個より多いセルのある行はエラーになります。`alignedat` には、`aligned` と同じく `{n}` の前に `[t]`・`[b]`・`[c]` を付けられます。Word は式番号のある数式の列の組を行全体に広げるため、2 組以上ある行を含み、式番号がある `alignat`・`alignat*` と、中に `\tag` を書いた `alignedat` には近似変換が必要です（[近似変換](#近似変換)を参照）。式番号がない場合と、どの行も 1 組以下の場合は、そのまま変換できます。`\begin{xalignat}{n}` と `\begin{xalignat*}{n}` は、セルの数の制限が同じ `align` と `align*` です。数式を LaTeX に戻したときは、間に空白のない組は `alignat*`（別行立ての数式全体のとき）または `alignedat` に、`\quad` 分の間隔のある組は `align`・`align*`・`aligned` になります。
 
 書体コマンドの入れ子は LaTeX に従い、内側の指定が優先されます。`\boldsymbol` / `\bm` は太字を追加します。
 `\mathit` 内の数字は立体のままで、`\mathnormal` の数字はオールドスタイルにはなりません。Word に該当する数字がないためです。
@@ -134,7 +136,7 @@ amsmath がマクロの定義の先頭に置いてマクロの前の点を決め
 
 `\mathrlap[style]{x}` のオプションには上記 4 個のスタイルコマンドのいずれか（前後の空白可）、または空の指定を使えます。それ以外のオプションは通常の変換ではエラー、近似変換では削除されます。`\mathllap` と `\mathclap` は近似変換が必要で、文字を重ねて表示する効果は失われますが、オプションのスタイル指定は反映されます。
 
-`\cfrac` の配置オプションには対応しません。
+`\cfrac[c]{a}{b}` は `\cfrac{a}{b}` と同じです。オプション `l` と `r` には近似変換が必要で、その他のオプションはエラーになります。
 
 ## マクロ定義
 
@@ -185,12 +187,22 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 
 `multline` と `multline*` は通常の変換ではエラーになります。近似変換では各行を `gather` の行として、すべて中央にそろえます（LaTeX では最初の行が左寄せ、最後の行が右寄せになります）。一覧には `\begin{multline}` → `\begin{gather}`（星付きは `\begin{multline*}` → `\begin{gather*}`）を一度だけ表示します。`multline` の式番号は 1 つで、最後の行に付きます。`\tag`・`\label`・`\notag` はどの行に書いてもかまいません。`\tag` と `\label` はそれぞれ 1 回までです。
 
+`flalign`・`flalign*`・`xxalignat` は通常の変換ではエラーになります。Word では最初の列の組を左端に、最後の組を右端に寄せられないため、近似変換ではそれぞれ `align`・`align*`・`align*` として変換し、一覧には `\begin{flalign}` → `\begin{align}`、`\begin{flalign*}` → `\begin{align*}`、`\begin{xxalignat}{…}` → `\begin{align*}` を一度だけ表示します。LaTeX と同じく、`xxalignat` の中の `\tag` はエラーになります。
+
+式番号（`alignat` の番号または `\tag`）がある `alignat` と `alignat*`、および中に `\tag` を書いた `alignedat` は、2 組以上ある行を含むと、Word が式番号のある数式の列の組を行全体に広げるため、通常の変換ではエラーになります。近似変換ではそれぞれ `align`・`align*`・`aligned` として変換し、一覧には `\begin{alignat}{…}` → `\begin{align}`、`\begin{alignat*}{…}` → `\begin{align*}`、`\begin{alignedat}{…}` → `\begin{aligned}` を一度だけ表示します。
+
+`\cfrac[l]{a}{b}` と `\cfrac[r]{a}{b}` は、Word では分子を左端や右端に寄せられないため、通常の変換ではエラーになります。近似変換では `\cfrac` と同じく分子を中央に置き、一覧には `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` を一度だけ表示します。
+
+`\hdotsfor{n}` は、Word では複数のセルにまたがる点の並びを描けないため、通常の変換ではエラーになります。近似変換では、行列・`array`・`cases` のセル（`subarray` は除く）にそれだけを書きます。そのセルと続く n − 1 個のセルを `\ldots & … & \ldots` のようにベースライン上の点で埋め、一覧には異なる引数ごとに一度ずつ、`\hdotsfor{3}` → `\ldots & \ldots & \ldots` のように表示します。間隔のオプション（`\hdotsfor[1.5]{3}`）は削除します。
+
+`\displaybreak` にはオプション（`\displaybreak[4]`）を付けられ、コマンドと一緒に削除されます。
+
 `\sideset` は amsmath と同じく演算子をディスプレイの大きさで描きます。Word で再現できない位置（インライン数式、テキストスタイルの分数、添字の中）では通常の変換はエラーになります。近似変換では Word の演算子の大きさのまま変換し、`\sideset` を「（演算子の大きさの指定は反映されません）」として一覧に表示します。
 
 - `\shortmid` → `\mid`; `\shortparallel` → `\parallel`; `\nshortmid` → `\nmid`; `\nshortparallel` → `\nparallel`; `\thicksim` → `\sim`; `\thickapprox` → `\approx`; `\smallsmile` → `\smile`; `\smallfrown` → `\frown`; `\smallsetminus` → `\setminus`; `\varpropto` → `\propto`
 - `\varsubsetneq` → `\subsetneq`; `\varsupsetneq` → `\supsetneq`; `\varsubsetneqq` → `\subsetneqq`; `\varsupsetneqq` → `\supsetneqq`; `\lvertneqq` → `\lneqq`; `\gvertneqq` → `\gneqq`; `\lhd` → `\vartriangleleft`; `\rhd` → `\vartriangleright`; `\unlhd` → `\trianglelefteq`; `\unrhd` → `\trianglerighteq`
 - `\arrowvert` → `\vert`; `\Arrowvert` → `\Vert`; `\bracevert` → `\vert`; `\lgroup` → `(`; `\rgroup` → `)`; `\ldotp` → `.`; `\smallint` → `\int`; `\idotsint` → `\int\cdots\int`; `\varlimsup` → `\limsup`; `\varliminf` → `\liminf`; `\varinjlim` → `\injlim`; `\varprojlim` → `\projlim`
-- `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\tcdigitoldstyle{x}` → `\mathrm{x}`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除
+- `\pmb{x}` → `\boldsymbol{x}`; `\mathpunct{x}` → `x\,`; `\mathord{x}` → `x`; `\mathopen{x}` → `x`; `\mathclose{x}` → `x`; `\tcdigitoldstyle{x}` → `\mathrm{x}`; `\mathclap{x}` → `x`; `\mathllap{x}` → `x`; `\vspace{…}` → 削除; `\hfill` → 削除; `\displaybreak` → 削除; `\raisetag{…}` → 削除; `\shoveleft{x}` → `x`; `\shoveright{x}` → `x`
 
 近似変換で取り除かれる `\hfill`・`\vspace{…}` の前の `\dots` は、そのコマンドの次のトークンで点の種類を決めます。`\smallint`・`\pmb{…}` の前の `\dots` は、置き換え先の `\int`・`\boldsymbol{…}` の前と同じ点になります。たとえば `a\dots\smallint b` は、LaTeX ではベースライン上の点ですが、中央の点になります。
 
@@ -198,7 +210,7 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 
 以下のうち特に断りのないものは、「対応していないコマンドです」または「対応していない環境です」というエラーになります。
 
-- **環境**: `multline`（近似変換で変換できます）、`eqnarray`、および上の表にない環境
+- **環境**: `multline`・`flalign`・`flalign*`・`xxalignat`（近似変換で変換できます）、`eqnarray`、および上の表にない環境
 - **`array` の機能**: `\multicolumn`、列指定の `@{text}`、`!{…}`、`>{…}`、`<{…}`、列型 `p{…}`、`m{…}`、`b{…}`、`w{…}{…}`。どちらの変換でもエラーになります。
 - **コマンド**: `\mathop`、および上の表にないコマンド。`\ref`、`\eqref`、`\pageref` は数式の外でのみ使え（ユーザーガイドの[参照とラベル](USAGE.ja.md#参照とラベル)を参照）、数式の中では使えません。
   `\limits` / `\nolimits` を大型演算子・極限型の関数以外の後ろに書くと、「この位置には書けない記号・コマンドです」というエラーになります。

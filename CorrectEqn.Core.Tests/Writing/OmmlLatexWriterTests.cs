@@ -698,7 +698,7 @@ public sealed class OmmlLatexWriterTests
         foreach (var size in LatexSymbols.AutoBraceSizes) data.Add(@"\ab\" + size + "(a)");
         foreach (var pair in LatexSymbols.AutoBracePairs) data.Add(@"\ab" + pair.Key + " a" + pair.Value);
         foreach (var name in LatexSymbols.Environments.Except(LatexSymbols.DisplayEnvironments))
-            data.Add(@"\begin{" + name + "}" + (name is "array" or "subarray" ? "{c}" : "") + @"a\end{" + name + "}");
+            data.Add(@"\begin{" + name + "}" + (name is "array" or "subarray" ? "{c}" : name == "alignedat" ? "{1}" : "") + @"a\end{" + name + "}");
         return data;
     }
 
@@ -1019,6 +1019,165 @@ public sealed class OmmlLatexWriterTests
         math.Add(new XElement(M + "r", new XElement(M + "t", ".")));
         var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
         Assert.Equal(construct, error.Construct);
+    }
+
+    [Theory] // C7
+    [InlineData(@"\begin{alignat*}{2}a&=b&c&=d\end{alignat*}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat*}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignat*}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & cc &= d\\" + "\n" + @"  aaa &= bbb & c &= ddd" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat*}{2}a&=b\\c&=d\end{alignat*}", MathMode.Display,
+        @"\begin{align*}" + "\n" + @"  a &= b\\" + "\n" + @"  c &= d" + "\n" + @"\end{align*}")]
+    [InlineData(@"\begin{alignat}{1}a&=b\\c&=d\end{alignat}", MathMode.Display,
+        @"\begin{align}" + "\n" + @"  a &= b\\" + "\n" + @"  c &= d" + "\n" + @"\end{align}")]
+    [InlineData(@"\begin{alignat}{2}a&=b&c&=d\notag\end{alignat}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat*}{3}a&=b&c&=d&e&=f\end{alignat*}", MathMode.Display,
+        @"\begin{alignat*}{3}" + "\n" + @"  a &= b & c &= d & e &= f" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat*}{ 2 }a&=b&c&=d\end{alignat*}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat*}{02}a&=b&c&=d\end{alignat*}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat*}{999}a&=b\end{alignat*}", MathMode.Display,
+        @"\begin{align*}" + "\n" + @"  a &= b" + "\n" + @"\end{align*}")]
+    [InlineData(@"\begin{alignat*}{2}[x]&=b\end{alignat*}", MathMode.Display,
+        @"\begin{align*}" + "\n" + @"  [x] &= b" + "\n" + @"\end{align*}")]
+    [InlineData(@"\begin{alignat*}{2}&a=b&&c=d\\&aaa=bbb&&c=ddd\end{alignat*}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  & a=b & & c=d\\" + "\n" + @"  & aaa=bbb & & c=ddd" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat*}{2}a&=b\quad&c&=d\end{alignat*}", MathMode.Display,
+        @"\begin{align*}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{align*}")]
+    [InlineData(@"\begin{alignat*}{2}a&=b&\quad c&=d\end{alignat*}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & \quad c &= d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat*}{2}a&=b&c&\le d\end{alignat*}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & c &\leq d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat*}{1}a\&b&=c\end{alignat*}", MathMode.Display,
+        @"\begin{align*}" + "\n" + @"  a\&b &= c" + "\n" + @"\end{align*}")]
+    [InlineData(@"\color{red}\begin{alignat*}{2}a&=b&c&=d\end{alignat*}", MathMode.Display,
+        @"\color[HTML]{FF0000}\begin{alignat*}{2}" + "\n" + @"  \color[HTML]{FF0000}a & \color[HTML]{FF0000}=b & \color[HTML]{FF0000}c & \color[HTML]{FF0000}=d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat*}{2}a&=b\label{eq:x}&c&=d\end{alignat*}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{alignat}{2}a&=b\label{eq:x}\\c&=d\end{alignat}", MathMode.Display,
+        @"\begin{align}" + "\n" + @"  a &= b\label{eq:x}\\" + "\n" + @"  c &= d" + "\n" + @"\end{align}")]
+    [InlineData(@"\begin{alignat*}{2}a&=\begin{alignedat}{2}x&=y&z&=w\end{alignedat}\end{alignat*}", MathMode.Display,
+        @"\begin{align*}" + "\n" + @"  a &= \begin{alignedat}{2}x &= y & z &= w\end{alignedat}" + "\n" + @"\end{align*}")]
+    [InlineData(@"\begin{alignedat}{2}a&=b&c&=d\end{alignedat}", MathMode.Inline,
+        @"\begin{alignedat}{2}a &= b & c &= d\end{alignedat}")]
+    [InlineData(@"\begin{alignedat}{2}a&=b&c&=d\end{alignedat}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"x+\begin{alignedat}{2}a&=b&c&=d\\e&=f\end{alignedat}", MathMode.Inline,
+        @"x+\begin{alignedat}{2}" + "\n" + @"  a &= b & c &= d\\" + "\n" + @"  e &= f" + "\n" + @"\end{alignedat}")]
+    [InlineData(@"\begin{alignedat}[t]{2}a&=b&c&=d\\e&=f\end{alignedat}", MathMode.Inline,
+        @"\begin{alignedat}[t]{2}" + "\n" + @"  a &= b & c &= d\\" + "\n" + @"  e &= f" + "\n" + @"\end{alignedat}")]
+    [InlineData(@"\begin{alignedat}[b]{2}a&=b\\e&=f\end{alignedat}", MathMode.Inline,
+        @"\begin{aligned}[b]" + "\n" + @"  a &= b\\" + "\n" + @"  e &= f" + "\n" + @"\end{aligned}")]
+    [InlineData(@"\begin{alignedat}[c]{1}a&=b\\e&=f\end{alignedat}", MathMode.Inline,
+        @"\begin{aligned}" + "\n" + @"  a &= b\\" + "\n" + @"  e &= f" + "\n" + @"\end{aligned}")]
+    [InlineData(@"\begin{alignedat}{2}[t]a&=b\end{alignedat}", MathMode.Inline,
+        @"\begin{aligned}{}[t]a &= b\end{aligned}")]
+    [InlineData(@"\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\tag{1}", MathMode.Display,
+        @"\begin{alignedat}{2}a &= b & c &= d\end{alignedat}\tag{1}")]
+    [InlineData(@"\begin{equation}\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\end{equation}", MathMode.Display,
+        @"\begin{equation}" + "\n" + @"  \begin{alignedat}{2}a &= b & c &= d\end{alignedat}" + "\n" + @"\end{equation}")]
+    [InlineData(@"\frac{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}{2}", MathMode.Inline,
+        @"\frac{\begin{alignedat}{2}a &= b & c &= d\end{alignedat}}{2}")]
+    [InlineData(@"\begin{alignedat}{2}a&=b\tag{1}\end{alignedat}", MathMode.Display,
+        @"\begin{align*}" + "\n" + @"  a &= b\tag{1}" + "\n" + @"\end{align*}")]
+    [InlineData(@"\mathbf{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}", MathMode.Inline,
+        @"\mathbf{\begin{alignedat}{2}\mathbf{a} & \mathbf{=b} & \mathbf{c} & \mathbf{=d}\end{alignedat}}")]
+    [InlineData(@"\textcolor{red}{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}", MathMode.Inline,
+        @"\color[HTML]{FF0000}\begin{alignedat}{2}\color[HTML]{FF0000}a & \color[HTML]{FF0000}=b & \color[HTML]{FF0000}c & \color[HTML]{FF0000}=d\end{alignedat}")]
+    [InlineData(@"\begin{xalignat}{2}a&=b&c&=d\end{xalignat}", MathMode.Display,
+        @"\begin{align}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{align}")]
+    [InlineData(@"\begin{xalignat*}{2}a&=b&c&=d\end{xalignat*}", MathMode.Display,
+        @"\begin{align*}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{align*}")]
+    [InlineData(@"\begin{alignedat}{2}a&=b&c&=d\notag\end{alignedat}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{split}a&=b&c&=d\end{split}", MathMode.Display,
+        @"\begin{alignat*}{2}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{alignat*}")]
+    [InlineData(@"\begin{equation}\begin{split}a&=b&c&=d\end{split}\end{equation}", MathMode.Display,
+        @"\begin{equation}" + "\n" + @"  \begin{alignedat}{2}a &= b & c &= d\end{alignedat}" + "\n" + @"\end{equation}")]
+    public void AlignmentRoundTrip(string source, MathMode mode, string expected)
+    {
+        RoundTrip(source, mode, expected);
+        var result = OmmlConverter.ConvertApproximately(new LatexInput(source, mode), LatexMacros.Empty);
+        Assert.Empty(result.Approximations);
+        Assert.Equal(expected, OmmlLatexWriter.Write(Assert.Single(result.Paragraph.Descendants(M + "oMath")), mode));
+    }
+
+    private static void CheckArraySpelling(XElement math, MathMode mode, string expected)
+    {
+        var latex = OmmlLatexWriter.Write(math, mode);
+        Assert.Equal(expected, latex);
+        Assert.Equal(expected, OmmlLatexWriter.Write(Convert(latex, mode), mode));
+    }
+
+    [Theory] // C7
+    [InlineData(MathMode.Inline, @"\begin{alignedat}{2}a & b &= c\end{alignedat}",
+        "a&b&=c")] // L1
+    [InlineData(MathMode.Inline, @"\begin{alignedat}{2}a &= b & c &= d\end{alignedat}",
+        "a&=b&c&=d")] // L2
+    [InlineData(MathMode.Inline, @"\begin{aligned}a &= b & c &= d\end{aligned}",
+        "a&=b\u2003&c&=d")] // L3
+    [InlineData(MathMode.Display, @"\begin{alignat*}{2}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{alignat*}",
+        "a&=b&c&=d")] // L4
+    [InlineData(MathMode.Display, @"\begin{alignat*}{2}" + "\n" + @"  a &= b\quad & c &= d\\" + "\n" + @"  e &= f & g &= h" + "\n" + @"\end{alignat*}",
+        "a&=b\u2003&c&=d", "e&=f&g&=h")] // L5
+    [InlineData(MathMode.Inline, @"\begin{alignedat}{2}a &= b & c\end{alignedat}",
+        "a&=b&c")] // L6
+    [InlineData(MathMode.Inline, @"\begin{aligned}a &= b & c\end{aligned}",
+        "a&=b\u2003&c")] // L7
+    [InlineData(MathMode.Display, @"\begin{align*}" + "\n" + @"  a &= b & c &= d\\" + "\n" + @"  e &= f" + "\n" + @"\end{align*}",
+        "a&=b\u2003&c&=d", "e&=f")] // L8
+    [InlineData(MathMode.Display, @"\begin{alignat*}{2}" + "\n" + @"  a & & b" + "\n" + @"\end{alignat*}",
+        "a&&b")] // L12
+    [InlineData(MathMode.Display, @"\begin{alignat*}{3}" + "\n" + @"  & a & & b & & c" + "\n" + @"\end{alignat*}",
+        "&a&&b&&c")] // L13
+    [InlineData(MathMode.Display, @"\begin{alignat*}{3}" + "\n" + @"  a &= b\quad & c &= d & e &= f" + "\n" + @"\end{alignat*}",
+        "a&=b\u2003&c&=d&e&=f")] // L14
+    [InlineData(MathMode.Display, @"\begin{alignat*}{2}" + "\n" + @"  a &= b & \quad c &= d" + "\n" + @"\end{alignat*}",
+        "a&=b&\u2003c&=d")] // L15
+    public void AlignmentSpacingAppliesToTheWholeArray(MathMode mode, string expected, params string[] rows)
+    {
+        var array = new XElement(M + "eqArr", rows.Select(text => new XElement(M + "e", WordMathRun(text))));
+        CheckArraySpelling(new XElement(M + "oMath", array), mode, expected);
+    }
+
+    [Fact] // L9
+    public void NumberedArrayWithTouchingPairsIsRefused()
+    {
+        var array = new XElement(M + "eqArr",
+            new XElement(M + "eqArrPr", new XElement(M + "maxDist", new XAttribute(M + "val", "1"))),
+            new XElement(M + "e", WordMathRun("a&=b&c&=d#(1)")));
+        var math = new XElement(M + "oMath", array);
+        var error = Assert.Throws<OmmlNotWritableException>(() => OmmlLatexWriter.Write(math, MathMode.Display));
+        Assert.Equal("m:eqArr", error.Construct);
+    }
+
+    [Fact] // L10
+    public void AlignedatKeepsVerticalPosition()
+    {
+        var array = new XElement(M + "eqArr",
+            new XElement(M + "eqArrPr", new XElement(M + "baseJc", new XAttribute(M + "val", "top"))),
+            new XElement(M + "e", WordMathRun("a&=b&c&=d")), new XElement(M + "e", WordMathRun("e&=f")));
+        CheckArraySpelling(new XElement(M + "oMath", array), MathMode.Inline,
+            @"\begin{alignedat}[t]{2}" + "\n" + @"  a &= b & c &= d\\" + "\n" + @"  e &= f" + "\n" + @"\end{alignedat}");
+    }
+
+    [Fact] // L11
+    public void AlignedatAfterText()
+    {
+        var array = new XElement(M + "eqArr", new XElement(M + "e", WordMathRun("a&=b&c&=d")));
+        CheckArraySpelling(new XElement(M + "oMath", WordMathRun("x+"), array), MathMode.Inline,
+            @"x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}");
+    }
+
+    [Theory]
+    [InlineData("&c&=d", MathMode.Display, @"\begin{align*}" + "\n" + @"  a &= b & c &= d" + "\n" + @"\end{align*}")] // L16
+    [InlineData("z&c&=d", MathMode.Inline, @"\begin{alignedat}{2}a &= b\quad z & c &= d\end{alignedat}")] // L17
+    public void AlignmentGapInASeparateRun(string lastRun, MathMode mode, string expected)
+    {
+        var row = new XElement(M + "e", WordMathRun("a&=b"), WordMathRun("\u2003"), WordMathRun(lastRun));
+        CheckArraySpelling(new XElement(M + "oMath", new XElement(M + "eqArr", row)), mode, expected);
     }
 
     [Fact]

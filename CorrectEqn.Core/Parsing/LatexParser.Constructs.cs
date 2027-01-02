@@ -59,7 +59,18 @@ internal sealed partial class LatexParser
 
     private List<XElement> Fraction(string command, string token, int position)
     {
-        if (command == "cfrac" && Peek() == "[") throw Error(LatexErrorKind.UnsupportedCommand, detail: token);
+        if (command == "cfrac" && Peek() == "[")
+        {
+            // Word cannot set the numerator flush left or right.
+            var optionPosition = this.index;
+            var option = RawOptionalArgument(token)!.Trim();
+            if (option != "c")
+            {
+                if (approximations is null || option is not ("l" or "r"))
+                    throw Error(LatexErrorKind.UnsupportedCommand, optionPosition, token);
+                this.parserApproximations.Add((position, token));
+            }
+        }
         MathStyle? target = command is "dfrac" or "dbinom" or "cfrac" ? MathStyle.D : command is "tfrac" or "tbinom" ? MathStyle.T : null;
         var binomial = command is "binom" or "dbinom" or "tbinom";
         return FractionParts(token, position, target, !binomial, binomial ? ("(", ")") : null,

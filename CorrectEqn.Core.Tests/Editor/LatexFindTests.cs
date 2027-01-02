@@ -88,8 +88,49 @@ public sealed class LatexFindTests
     [InlineData("a%c\nb+a b", "ab", 6, 3)]
     [InlineData("aaaa", "aa", 0, 2, 2, 2)]
     [InlineData(@"\%+x", @"\%+x", 0, 4)]
+    [InlineData(@"\begin{matrix}a&\hdotsfor{2}\end{matrix}", "a", 14, 1)]
+    [InlineData(@"\cfrac[l]{1}{x}", "l")]
+    [InlineData(@"a\displaybreak b", "b", 15, 1)]
     public void StructureSearch(string text, string find, params int[] spans) =>
         CheckMatches(text, find, Structure(), spans);
+
+    [Theory] // C8
+    [InlineData(@"x+\begin{alignedat}[t]{2}a&=b&c&=d\end{alignedat}", "d", 33, "e", @"x+\begin{alignedat}[t]{2}a&=b&c&=e\end{alignedat}")]
+    [InlineData(@"\cfrac[l]{1}{x}", "x", 13, "y", @"\cfrac[l]{1}{y}")]
+    public void AlignmentReplacements(string text, string find, int start, string replacement, string expected)
+    {
+        CheckMatches(text, find, Structure(), start, 1);
+        Assert.Equal(expected, Apply(text, LatexFind.ReplaceAll(text, find, replacement, Structure()), 1));
+    }
+
+    [Fact] // C8
+    public void DotsRequireAMatrixCellInThePattern()
+    {
+        var result = LatexFind.Find(@"\begin{matrix}a&\hdotsfor{2}\end{matrix}", @"\hdotsfor{2}", Structure());
+        Assert.Equal(LatexFindFailure.FindUnreadable, result.Failure);
+        Assert.Equal(0, result.FailurePosition);
+        Assert.Empty(result.Matches);
+    }
+
+    [Theory] // C8
+    [InlineData("c", "x")]
+    [InlineData("c", "x&y")]
+    [InlineData("=b", "x")]
+    [InlineData("2", "x")]
+    public void DisplayAlignmentRequiresWholeParagraphs(string find, string replacement)
+    {
+        const string text = @"\begin{alignat*}{2}a&=b&c&=d\end{alignat*}";
+        var result = LatexFind.Find(text, find, Structure());
+        Assert.Equal(LatexFindFailure.TextUnreadable, result.Failure);
+        Assert.Equal(0, result.FailurePosition);
+        Assert.Equal(LatexErrorKind.DisplayRequiresWholeParagraph, result.Error?.Kind);
+        Assert.Empty(result.Matches);
+        var edit = LatexFind.ReplaceAll(text, find, replacement, Structure());
+        Assert.Equal(LatexFindFailure.TextUnreadable, edit.Failure);
+        Assert.Equal(0, edit.FailurePosition);
+        Assert.Equal(LatexErrorKind.DisplayRequiresWholeParagraph, edit.Error?.Kind);
+        AssertNoEdit(edit);
+    }
 
     [Theory] // C10
     [InlineData(@"\sum_{\substack{i<n\\j>0}}a", "i<n", 16, 3)]

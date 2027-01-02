@@ -23,6 +23,9 @@ public sealed class ConversionTests
     [InlineData("a+b", true, "a+b", MathMode.Display)] // A3
     [InlineData("a+b", false, "a+b", MathMode.Inline)]
     [InlineData(@"\begin{align}a&=b\end{align}", true, @"\begin{align}a&=b\end{align}", MathMode.Display)] // A4
+    [InlineData(@"\begin{alignat*}{2}a&=b\end{alignat*}", true, @"\begin{alignat*}{2}a&=b\end{alignat*}", MathMode.Display)]
+    [InlineData(@"\begin{flalign}a&=b\end{flalign}", true, @"\begin{flalign}a&=b\end{flalign}", MathMode.Display)]
+    [InlineData(@"\begin{xxalignat}{1}a&=b\end{xxalignat}", true, @"\begin{xxalignat}{1}a&=b\end{xxalignat}", MathMode.Display)]
     [InlineData(" \n $x$ \n", true, "x", MathMode.Inline)]
     public void ReaderSelectsModeAndBody(string source, bool whole, string body, MathMode mode)
     {
@@ -34,13 +37,17 @@ public sealed class ConversionTests
     [Theory]
     [InlineData("$$a$$", false, LatexErrorKind.DisplayRequiresWholeParagraph)] // A5
     [InlineData(@"\begin{align}a\end{align}", false, LatexErrorKind.DisplayRequiresWholeParagraph)]
+    [InlineData(@"\begin{alignat*}{2}a&=b\end{alignat*}", false, LatexErrorKind.DisplayRequiresWholeParagraph, 0)]
+    [InlineData(@"\begin{flalign}a&=b\end{flalign}", false, LatexErrorKind.DisplayRequiresWholeParagraph, 0)]
+    [InlineData(@"\begin{xxalignat}{1}a&=b\end{xxalignat}", false, LatexErrorKind.DisplayRequiresWholeParagraph, 0)]
     [InlineData("  ", true, LatexErrorKind.Empty)] // A6
     [InlineData("$ $", true, LatexErrorKind.Empty)]
-    public void ReaderRejectsInvalidSelection(string source, bool whole, LatexErrorKind kind)
+    public void ReaderRejectsInvalidSelection(string source, bool whole, LatexErrorKind kind, int? position = null)
     {
         var error = Assert.Throws<LatexConversionException>(() => LatexInputReader.Read(source, whole));
         Assert.Equal(kind, error.Kind);
         Assert.InRange(error.Position, 0, source.Length);
+        if (position.HasValue) Assert.Equal(position.Value, error.Position);
     }
 
     [Fact] // A7

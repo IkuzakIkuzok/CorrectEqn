@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R139).
+Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R145).
 
 .DESCRIPTION
 Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
@@ -255,6 +255,12 @@ $cases = [ordered]@{
     R137 = { Test-ReadBack $doc 'x\begin{subarray}{l}ab\\c\end{subarray}' "x\begin{subarray}{l}`n  ab\\`n  c`n\end{subarray}" }
     R138 = { Test-ReadBack $doc 'x_{\begin{matrix}a\\b\end{matrix}}' 'x_{\substack{a\\b}}' }
     R139 = { Test-ReadBack $doc 'a\mspace{3mu}b\mspace{18mu}c' 'a\,b\quad c' }
+    R140 = { Test-ReadBack $doc '\begin{alignat*}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignat*}' "\begin{alignat*}{2}`n  a &= b & cc &= d\\`n  aaa &= bbb & c &= ddd`n\end{alignat*}" -Display }
+    R141 = { Test-ReadBack $doc 'x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}' 'x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}' }
+    R142 = { Test-ReadBack $doc 'x+\begin{alignedat}[t]{2}a&=b&c&=d\\e&=f\end{alignedat}' "x+\begin{alignedat}[t]{2}`n  a &= b & c &= d\\`n  e &= f`n\end{alignedat}" }
+    R143 = { Test-ReadBack $doc '\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\tag{1}' '\begin{alignedat}{2}a &= b & c &= d\end{alignedat}\tag{1}' -Display }
+    R144 = { Test-ReadBack $doc '\begin{alignat*}{2}a&=b\quad&c&=d\\e&=f&g&=h\end{alignat*}' "\begin{alignat*}{2}`n  a &= b\quad & c &= d\\`n  e &= f & g &= h`n\end{alignat*}" -Display }
+    R145 = { Test-ReadBack $doc '\begin{xalignat}{2}a&=b&c&=d\end{xalignat}' "\begin{align}`n  a &= b & c &= d`n\end{align}" -Display }
 }
 
 # powershell -File passes "-Case R1,R2" as one string.

@@ -47,6 +47,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private sealed class Row
     {
         internal readonly List<XElement> Content = [];
+        internal int? CellLimit;
+        internal List<int>? PairStarts;
+        internal bool RejectTag;
         internal List<XElement>? Tag;
         internal int TagPosition;
         internal int? TagBoxPosition;
@@ -87,12 +90,16 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         {
             var positioned = new List<(int Position, Approximation Entry)>();
             if (this.muSpaceApproximations is not null) positioned.AddRange(this.muSpaceApproximations);
+            if (this.dotsApproximations is not null) positioned.AddRange(this.dotsApproximations);
             foreach (var (Position, Command) in this.parserApproximations.OrderBy(entry => entry.Position))
             {
                 if (approximations.Any(existing => existing.Command == Command)) continue;
                 var suffix = Command switch
                 {
-                    @"\hline" or @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" or @"\begin{multline}" or @"\begin{multline*}" => "",
+                    @"\hline" or @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" or @"\begin{multline}" or @"\begin{multline*}"
+                        or @"\begin{flalign}" or @"\begin{flalign*}" => "",
+                    @"\begin{alignat}" or @"\begin{alignat*}" or @"\begin{alignedat}" or @"\begin{xxalignat}" => "{\u2026}",
+                    @"\cfrac" => "[\u2026]{a}{b}",
                     @"\\" => "[\u2026]",
                     @"\sfrac" => "[\u2026]{a}[\u2026]{b}",
                     @"\nicefrac" => "[\u2026]{a}{b}",
@@ -107,6 +114,10 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                     @"\begin{array}{c|c}" or @"\begin{array}{c@{}c}" => @"\begin{array}{cc}",
                     @"\begin{multline}" => @"\begin{gather}",
                     @"\begin{multline*}" => @"\begin{gather*}",
+                    @"\begin{flalign}" or @"\begin{alignat}" => @"\begin{align}",
+                    @"\begin{flalign*}" or @"\begin{alignat*}" or @"\begin{xxalignat}" => @"\begin{align*}",
+                    @"\begin{alignedat}" => @"\begin{aligned}",
+                    @"\cfrac" => @"\cfrac{a}{b}",
                     @"\\" => Command,
                     @"\sfrac" or @"\nicefrac" => Command + "{a}{b}",
                     @"\overbracket" or @"\underbracket" or @"\mathrlap" => Command + "{x}",
@@ -116,7 +127,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                     @"\abovewithdelims" => @"\overwithdelims" + "\u2026",
                     _ => "",
                 };
-                positioned.Add((Position, new Approximation(Command, Command + suffix, replacement)));
+                // The option entry of \cfrac is its own entry, apart from \cfrac's style entry.
+                var listed = Command == @"\cfrac" ? Command + suffix : Command;
+                positioned.Add((Position, new Approximation(listed, Command + suffix, replacement)));
             }
             positioned.AddRange(this.styleApproximations.Select(entry => (entry.Position, entry.Entry)));
             foreach (var (Position, Entry) in positioned.OrderBy(entry => entry.Position))
@@ -298,6 +311,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             if (token.Length == 0) throw Error(LatexErrorKind.UnbalancedGroup);
             if (token == "&" && alignment)
             {
+                if (row?.CellLimit is int limit && cell + 1 >= limit) throw Error(LatexErrorKind.MisplacedToken);
                 pendingPunctuation = null;
                 CorrectRelations(items, cell % 2 == 1);
                 items.Clear();
@@ -315,7 +329,11 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
                 recorder?.Token(this.index, this.index + token.Length);
                 Take();
                 this.activeColor = entryColor;
-                if (pairGaps && cell % 2 == 0) result.Add(Run("\u2003"));
+                if (cell % 2 == 0)
+                {
+                    if (pairGaps) result.Add(Run("\u2003"));
+                    else if (row?.CellLimit is not null) (row.PairStarts ??= []).Add(result.Count);
+                }
                 result.Add(Run("&"));
                 cellStart = -1;
                 colorPosition = null;
@@ -572,6 +590,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             "genfrac" => GeneralizedFraction(token, position),
             "substack" => Substack(token, position),
             "mspace" => MuSpace(token, position),
+            "hdotsfor" when approximations is not null => throw Error(LatexErrorKind.MisplacedToken, position),
             "root" => RootOf(token, position),
             _ when IsInfix(command) => throw Error(LatexErrorKind.MisplacedToken, position),
             "ensuremath" => Argument(token),

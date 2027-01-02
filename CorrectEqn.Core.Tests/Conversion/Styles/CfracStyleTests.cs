@@ -108,9 +108,47 @@ public sealed class CfracStyleTests
         Entry(Assert.Single(Approximate(source, MathMode.Inline).Approximations), command, "", ApproximationKind.StyleSizeOnly);
     }
 
+    [Theory] // C4
+    [InlineData(@"\cfrac[c]{1}{2+x}")]
+    [InlineData(@"\cfrac[ c ]{1}{2+x}")]
+    [InlineData(@"\cfrac [c]{1}{2+x}")]
+    public void CenteredNumeratorIsExact(string source)
+    {
+        var expected = Convert(@"\cfrac{1}{2+x}");
+        Equal(expected, Convert(source));
+        var result = Approximate(source);
+        Equal(expected, result.Paragraph);
+        Assert.Empty(result.Approximations);
+    }
+
+    [Theory] // C4
+    [InlineData(@"\cfrac[l]{1}{2+x}", 6, MathMode.Display)]
+    [InlineData(@"\cfrac[r]{1}{2+x}", 6, MathMode.Display)]
+    [InlineData(@"\cfrac[l]{1}{2+\cfrac[r]{1}{x}}", 6, MathMode.Display)]
+    [InlineData(@"x+\cfrac[l]{1}{2}", 8, MathMode.Inline)]
+    [InlineData(@"x+\cfrac[l]{1}{2}+\cfrac{1}{3}", 8, MathMode.Inline)]
+    [InlineData(@"x+\cfrac{1}{2}+\cfrac[l]{1}{3}", 21, MathMode.Inline, true)]
+    [InlineData(@"\frac{1}{1+\cfrac[l]{1}{x}}", 17, MathMode.Inline, false, ApproximationKind.StyleSizeOnly)]
+    public void NumeratorAlignmentIsListedSeparatelyFromStyle(string source, int position, MathMode mode,
+        bool styleFirst = false, ApproximationKind style = ApproximationKind.Replacement)
+    {
+        Error(source, @"\cfrac", position, mode);
+        var result = Approximate(source, mode);
+        Equal(Approximate(source.Replace("[l]", "").Replace("[r]", ""), mode).Paragraph, result.Paragraph);
+        Assert.Equal(mode == MathMode.Display ? 1 : 2, result.Approximations.Count);
+        Entry(result.Approximations[styleFirst ? 1 : 0], @"\cfrac" + "[\u2026]{a}{b}", @"\cfrac{a}{b}", ApproximationKind.Replacement);
+        if (mode == MathMode.Inline)
+            Entry(result.Approximations[styleFirst ? 0 : 1], @"\cfrac", style == ApproximationKind.Replacement ? @"\frac" : "", style);
+    }
+
     [Theory] // A14
-    [InlineData(@"\cfrac[l]{1}{x}", LatexErrorKind.UnsupportedCommand)]
-    [InlineData(@"\cfrac[", LatexErrorKind.UnsupportedCommand)]
+    [InlineData(@"\cfrac[x]{1}{x}", LatexErrorKind.UnsupportedCommand)]
+    [InlineData(@"\cfrac[x]{1}{2}", LatexErrorKind.UnsupportedCommand)]
+    [InlineData(@"\cfrac[]{1}{2}", LatexErrorKind.UnsupportedCommand)]
+    [InlineData(@"\cfrac[lr]{1}{2}", LatexErrorKind.UnsupportedCommand)]
+    [InlineData(@"\cfrac[L]{1}{2}", LatexErrorKind.UnsupportedCommand)]
+    [InlineData(@"\cfrac[", LatexErrorKind.UnclosedOptionalArgument)]
+    [InlineData(@"\cfrac[l{1}{2}", LatexErrorKind.UnclosedOptionalArgument)]
     [InlineData(@"\cfrac", LatexErrorKind.MissingArgument)]
     public void InvalidArgumentsKeepTheirErrors(string source, LatexErrorKind kind)
     {
@@ -118,9 +156,11 @@ public sealed class CfracStyleTests
         {
             var error = Assert.Throws<LatexConversionException>(() => Convert(source, mode));
             Assert.Equal(kind, error.Kind);
+            Assert.Equal(6, error.Position);
             Assert.Equal(@"\cfrac", error.Detail);
             error = Assert.Throws<LatexConversionException>(() => Approximate(source, mode));
             Assert.Equal(kind, error.Kind);
+            Assert.Equal(6, error.Position);
             Assert.Equal(@"\cfrac", error.Detail);
         }
     }
