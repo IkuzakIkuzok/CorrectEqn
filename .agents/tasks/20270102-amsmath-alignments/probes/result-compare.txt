@@ -2,21 +2,22 @@
 baseline:  error: UnsupportedCommand at 6: \cfrac
 candidate: <p xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><oMathPara xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><oMath><f><num><r><t xml:space="preserve">a</t></r></num><den><r><t xml:space="preserve">b</t></r></den></f></oMath></oMathPara></p>
 approximations:
-Replacement|\cfrac|\cfrac[…]{a}{b}|\cfrac{a}{b}
+Replacement|\cfrac[…]{a}{b}|\cfrac[…]{a}{b}|\cfrac{a}{b}
 --- \cfrac[l]{a}{b}  [Inline, approximate]
 baseline:  error: UnsupportedCommand at 6: \cfrac
 candidate: <p xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><oMath xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><f><num><r><t xml:space="preserve">a</t></r></num><den><r><t xml:space="preserve">b</t></r></den></f></oMath></p>
 approximations:
-Replacement|\cfrac|\cfrac[…]{a}{b}|\cfrac{a}{b}
+Replacement|\cfrac[…]{a}{b}|\cfrac[…]{a}{b}|\cfrac{a}{b}
+Replacement|\cfrac|\cfrac|\frac
 --- \cfrac[l]{a}{b}  [EquationSource.Read, covers=False]
 baseline:  {"Kind":3,"Body":"\\cfrac[l]{a}{b}","Mode":0,"Paragraph":null,"ApproximateParagraph":null,"Approximations":null,"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{a}{b}","ErrorPosition":6}
-candidate: {"Kind":2,"Body":"\\cfrac[l]{a}{b}","Mode":0,"Paragraph":null,"ApproximateParagraph":"\u003cp xmlns=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003coMath xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"\u003e\u003cf\u003e\u003cnum\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003ea\u003c/t\u003e\u003c/r\u003e\u003c/num\u003e\u003cden\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003eb\u003c/t\u003e\u003c/r\u003e\u003c/den\u003e\u003c/f\u003e\u003c/oMath\u003e\u003c/p\u003e","Approximations":[{"Kind":0,"Command":"\\cfrac","Original":"\\cfrac[…]{a}{b}","Replacement":"\\cfrac{a}{b}"}],"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{a}{b}","ErrorPosition":6}
+candidate: {"Kind":2,"Body":"\\cfrac[l]{a}{b}","Mode":0,"Paragraph":null,"ApproximateParagraph":"\u003cp xmlns=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003coMath xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"\u003e\u003cf\u003e\u003cnum\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003ea\u003c/t\u003e\u003c/r\u003e\u003c/num\u003e\u003cden\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003eb\u003c/t\u003e\u003c/r\u003e\u003c/den\u003e\u003c/f\u003e\u003c/oMath\u003e\u003c/p\u003e","Approximations":[{"Kind":0,"Command":"\\cfrac[…]{a}{b}","Original":"\\cfrac[…]{a}{b}","Replacement":"\\cfrac{a}{b}"},{"Kind":0,"Command":"\\cfrac","Original":"\\cfrac","Replacement":"\\frac"}],"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{a}{b}","ErrorPosition":6}
 --- \cfrac[l]{a}{b}  [LatexFind.Find text, covers=False]
 baseline:  {"Failure":2,"FailurePosition":6,"ErrorKind":1,"Position":6,"Matches":[]}
 candidate: {"Failure":0,"FailurePosition":0,"ErrorKind":null,"Position":null,"Matches":[]}
 --- \cfrac[l]{a}{b}  [EquationSource.Read, covers=True]
 baseline:  {"Kind":3,"Body":"\\cfrac[l]{a}{b}","Mode":1,"Paragraph":null,"ApproximateParagraph":null,"Approximations":null,"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{a}{b}","ErrorPosition":6}
-candidate: {"Kind":2,"Body":"\\cfrac[l]{a}{b}","Mode":1,"Paragraph":null,"ApproximateParagraph":"\u003cp xmlns=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003coMathPara xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"\u003e\u003coMath\u003e\u003cf\u003e\u003cnum\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003ea\u003c/t\u003e\u003c/r\u003e\u003c/num\u003e\u003cden\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003eb\u003c/t\u003e\u003c/r\u003e\u003c/den\u003e\u003c/f\u003e\u003c/oMath\u003e\u003c/oMathPara\u003e\u003c/p\u003e","Approximations":[{"Kind":0,"Command":"\\cfrac","Original":"\\cfrac[…]{a}{b}","Replacement":"\\cfrac{a}{b}"}],"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{a}{b}","ErrorPosition":6}
+candidate: {"Kind":2,"Body":"\\cfrac[l]{a}{b}","Mode":1,"Paragraph":null,"ApproximateParagraph":"\u003cp xmlns=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003coMathPara xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"\u003e\u003coMath\u003e\u003cf\u003e\u003cnum\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003ea\u003c/t\u003e\u003c/r\u003e\u003c/num\u003e\u003cden\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003eb\u003c/t\u003e\u003c/r\u003e\u003c/den\u003e\u003c/f\u003e\u003c/oMath\u003e\u003c/oMathPara\u003e\u003c/p\u003e","Approximations":[{"Kind":0,"Command":"\\cfrac[…]{a}{b}","Original":"\\cfrac[…]{a}{b}","Replacement":"\\cfrac{a}{b}"}],"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{a}{b}","ErrorPosition":6}
 --- \cfrac[l]{a}{b}  [LatexFind.Find text, covers=True]
 baseline:  {"Failure":2,"FailurePosition":6,"ErrorKind":1,"Position":6,"Matches":[]}
 candidate: {"Failure":0,"FailurePosition":0,"ErrorKind":null,"Position":null,"Matches":[]}
@@ -27,21 +28,22 @@ candidate: {"Failure":0,"FailurePosition":0,"ErrorKind":null,"Position":null,"Ma
 baseline:  error: UnsupportedCommand at 6: \cfrac
 candidate: <p xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><oMathPara xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><oMath><f><num><r><t xml:space="preserve">1</t></r></num><den><r><t xml:space="preserve">x</t></r></den></f></oMath></oMathPara></p>
 approximations:
-Replacement|\cfrac|\cfrac[…]{a}{b}|\cfrac{a}{b}
+Replacement|\cfrac[…]{a}{b}|\cfrac[…]{a}{b}|\cfrac{a}{b}
 --- \cfrac[l]{1}{x}  [Inline, approximate]
 baseline:  error: UnsupportedCommand at 6: \cfrac
 candidate: <p xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><oMath xmlns="http://schemas.openxmlformats.org/officeDocument/2006/math"><f><num><r><t xml:space="preserve">1</t></r></num><den><r><t xml:space="preserve">x</t></r></den></f></oMath></p>
 approximations:
-Replacement|\cfrac|\cfrac[…]{a}{b}|\cfrac{a}{b}
+Replacement|\cfrac[…]{a}{b}|\cfrac[…]{a}{b}|\cfrac{a}{b}
+Replacement|\cfrac|\cfrac|\frac
 --- \cfrac[l]{1}{x}  [EquationSource.Read, covers=False]
 baseline:  {"Kind":3,"Body":"\\cfrac[l]{1}{x}","Mode":0,"Paragraph":null,"ApproximateParagraph":null,"Approximations":null,"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{1}{x}","ErrorPosition":6}
-candidate: {"Kind":2,"Body":"\\cfrac[l]{1}{x}","Mode":0,"Paragraph":null,"ApproximateParagraph":"\u003cp xmlns=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003coMath xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"\u003e\u003cf\u003e\u003cnum\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003e1\u003c/t\u003e\u003c/r\u003e\u003c/num\u003e\u003cden\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003ex\u003c/t\u003e\u003c/r\u003e\u003c/den\u003e\u003c/f\u003e\u003c/oMath\u003e\u003c/p\u003e","Approximations":[{"Kind":0,"Command":"\\cfrac","Original":"\\cfrac[…]{a}{b}","Replacement":"\\cfrac{a}{b}"}],"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{1}{x}","ErrorPosition":6}
+candidate: {"Kind":2,"Body":"\\cfrac[l]{1}{x}","Mode":0,"Paragraph":null,"ApproximateParagraph":"\u003cp xmlns=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003coMath xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"\u003e\u003cf\u003e\u003cnum\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003e1\u003c/t\u003e\u003c/r\u003e\u003c/num\u003e\u003cden\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003ex\u003c/t\u003e\u003c/r\u003e\u003c/den\u003e\u003c/f\u003e\u003c/oMath\u003e\u003c/p\u003e","Approximations":[{"Kind":0,"Command":"\\cfrac[…]{a}{b}","Original":"\\cfrac[…]{a}{b}","Replacement":"\\cfrac{a}{b}"},{"Kind":0,"Command":"\\cfrac","Original":"\\cfrac","Replacement":"\\frac"}],"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{1}{x}","ErrorPosition":6}
 --- \cfrac[l]{1}{x}  [LatexFind.Find text, covers=False]
 baseline:  {"Failure":2,"FailurePosition":6,"ErrorKind":1,"Position":6,"Matches":[]}
 candidate: {"Failure":0,"FailurePosition":0,"ErrorKind":null,"Position":null,"Matches":[{"Start":13,"Length":1}]}
 --- \cfrac[l]{1}{x}  [EquationSource.Read, covers=True]
 baseline:  {"Kind":3,"Body":"\\cfrac[l]{1}{x}","Mode":1,"Paragraph":null,"ApproximateParagraph":null,"Approximations":null,"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{1}{x}","ErrorPosition":6}
-candidate: {"Kind":2,"Body":"\\cfrac[l]{1}{x}","Mode":1,"Paragraph":null,"ApproximateParagraph":"\u003cp xmlns=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003coMathPara xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"\u003e\u003coMath\u003e\u003cf\u003e\u003cnum\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003e1\u003c/t\u003e\u003c/r\u003e\u003c/num\u003e\u003cden\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003ex\u003c/t\u003e\u003c/r\u003e\u003c/den\u003e\u003c/f\u003e\u003c/oMath\u003e\u003c/oMathPara\u003e\u003c/p\u003e","Approximations":[{"Kind":0,"Command":"\\cfrac","Original":"\\cfrac[…]{a}{b}","Replacement":"\\cfrac{a}{b}"}],"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{1}{x}","ErrorPosition":6}
+candidate: {"Kind":2,"Body":"\\cfrac[l]{1}{x}","Mode":1,"Paragraph":null,"ApproximateParagraph":"\u003cp xmlns=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\u003e\u003coMathPara xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"\u003e\u003coMath\u003e\u003cf\u003e\u003cnum\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003e1\u003c/t\u003e\u003c/r\u003e\u003c/num\u003e\u003cden\u003e\u003cr\u003e\u003ct xml:space=\"preserve\"\u003ex\u003c/t\u003e\u003c/r\u003e\u003c/den\u003e\u003c/f\u003e\u003c/oMath\u003e\u003c/oMathPara\u003e\u003c/p\u003e","Approximations":[{"Kind":0,"Command":"\\cfrac[…]{a}{b}","Original":"\\cfrac[…]{a}{b}","Replacement":"\\cfrac{a}{b}"}],"ErrorKind":1,"Position":6,"Detail":"\\cfrac","ErrorSource":"\\cfrac[l]{1}{x}","ErrorPosition":6}
 --- \cfrac[l]{1}{x}  [LatexFind.Find text, covers=True]
 baseline:  {"Failure":2,"FailurePosition":6,"ErrorKind":1,"Position":6,"Matches":[]}
 candidate: {"Failure":0,"FailurePosition":0,"ErrorKind":null,"Position":null,"Matches":[{"Start":13,"Length":1}]}
@@ -75,4 +77,4 @@ candidate: {"Failure":2,"FailurePosition":6,"ErrorKind":12,"Position":6,"Matches
 --- \cfrac[  [LatexFind.Find fragment, covers=False]
 baseline:  {"Failure":3,"FailurePosition":6,"ErrorKind":1,"Position":6,"Matches":[]}
 candidate: {"Failure":3,"FailurePosition":6,"ErrorKind":12,"Position":6,"Matches":[]}
-6798 inputs, 61182 cases, 23 differ.
+6797 inputs, 61173 cases, 23 differ.

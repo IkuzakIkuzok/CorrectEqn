@@ -19,7 +19,8 @@ are rejected too. After this task:
 - `xalignat` and `xalignat*` convert exactly, as `align` and `align*`.
 - The constructs Word cannot draw are offered through approximate conversion, with a nearby construct in their place:
   - `flalign`, `flalign*` and `xxalignat`, set as `align` or `align*`;
-  - numbered `alignat` with more than one pair in a row, set as `align`;
+  - numbered `alignat` and `alignat*`, and `alignedat` with a `\tag` inside it, with more than one pair in a row, set
+    as `align`, `align*` and `aligned`;
   - `\cfrac[l]`/`[r]`, set as `\cfrac`;
   - `\hdotsfor`, set as `\ldots` in each cell it spans;
   - `\displaybreak` and `\raisetag`, removed;
@@ -34,7 +35,8 @@ Limitations of earlier specs this task resolves (Later notes are added only afte
 - `20261212-omml-leaf-commands`, §5 (Non-goals), the item "`\cfrac[…]`, `\sideset`, `\wideparen`, `\utilde`, units'
   `\unitfrac`, other xfrac instances.": the part `\cfrac[…]`.
 - `20261214-explicit-spaces`, §5 (Non-goals), the item "Column gaps in `gather`, `cases`, matrices, `array`,
-  `alignat`, `flalign`.": the parts `alignat` and `flalign`.
+  `alignat`, `flalign`.": the part `alignat`. (`flalign` is only approximated, with `align`'s gaps, so its part is
+  not counted as resolved.)
 - `20261217-multline-approximation`, §5 (Non-goals), the item "`\shoveleft`, `\shoveright` and `\multlinegap` (still
   rejected as unknown commands).": the parts `\shoveleft` and `\shoveright`.
 - `20270101-amsmath-dots`, §5 (Non-goals), the item "`\dots` in text (`\text{…}`), `\textellipsis`, `\hdotsfor`,
@@ -45,10 +47,11 @@ Limitations of earlier specs this task resolves (Later notes are added only afte
 ## 2. Requirements
 
 - R1: `alignat`, `alignat*`, `alignedat`, `xalignat` and `xalignat*` take a number of column pairs. They give the OMML
-  of 3.2 A in strict and approximate conversion, and wherever math is read: insertion, paste, the LaTeX editor, and
-  find in structure mode.
-- R2: `flalign`, `flalign*`, `xxalignat`, and numbered `alignat`/`alignat*` with a row of more than one pair are
-  rejected in strict conversion. Approximate conversion sets them as 3.2 B says.
+  of 3.2 A in strict and approximate conversion, except as R2 says, and wherever math is read: insertion, paste, the
+  LaTeX editor, and find in structure mode.
+- R2: `flalign`, `flalign*` and `xxalignat` are rejected in strict conversion, and so are numbered `alignat` and
+  `alignat*`, and `alignedat` with a `\tag` inside it, when a row has more than one pair. Approximate conversion sets
+  them as 3.2 B says.
 - R3: `\cfrac[c]` is `\cfrac`. `\cfrac[l]`, `\cfrac[r]`, `\hdotsfor`, `\displaybreak`, `\raisetag`, `\shoveleft` and
   `\shoveright` are rejected in strict conversion and approximated as 3.2 C and D say. Other `\cfrac` options stay
   errors.
@@ -224,7 +227,12 @@ inner array is not spread, WORD-BEHAVIOR.md), and so is `alignedat` inside a num
   - Strict conversion gives `UnsupportedCommand` at the `[` (position 6 in `\cfrac[l]{1}{2+x}`) with the detail
     `\cfrac`. These are main's position and detail.
   - Approximate conversion reads `\cfrac{a}{b}` and lists `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` once. The entry's
-    position is the `\cfrac`.
+    position is the `\cfrac`. Its `Command` and `Original` are both `\cfrac[…]{a}{b}`, so that it is listed apart from
+    the style entries of `\cfrac` itself (Command `\cfrac`), which stay as on main: inline `x+\cfrac[l]{1}{2}` lists
+    `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` and then `\cfrac` → `\frac` (as inline `x+\cfrac{1}{2}` does on main), and
+    `\frac{1}{1+\cfrac[l]{1}{x}}` lists `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` and then `\cfrac` (StyleSizeOnly).
+    With the prototype's first form (Command `\cfrac` for both), the list would merge the two entries and hide
+    `\cfrac` → `\frac`, also for another, plain `\cfrac` in the equation (found by the second spec review).
   - Examples: `\cfrac[l]{1}{2+\cfrac[r]{1}{x}}` ≡ (approximate) `\cfrac{1}{2+\cfrac{1}{x}}`, listing the one entry;
     inline `x+\cfrac[l]{1}{2}` fails strictly at 8.
 - Any other option gives `UnsupportedCommand` at the `[` with the detail `\cfrac`, in both modes, as on main.
@@ -303,7 +311,9 @@ where they stand. Strict conversion gives `UnsupportedCommand` at the command wi
 *When an array counts as gapless.*
 
 - An `m:eqArr` counts as gapless when any of its rows has an even alignment marker (the second, fourth and so on
-  `&` of the row's math runs, not in normal text) whose character before it, in the same run, is not U+2003.
+  `&` of the row's math runs, not in normal text) whose character before it, in the same run, is not U+2003. A marker
+  that is the first character of its run has no character before it and counts as unpadded; the test runs after the
+  writer's normalization, which merges neighbouring math runs of the same properties (L16, section 4).
 - When an `m:eqArr` is gapless, every `&` of the array's math runs is a marker. No U+2003 is removed: a U+2003 run
   or character in a cell reads back as `\quad`, as anywhere else.
 - Main has a special case for such arrays: an even `&` without U+2003 before it is kept as a literal `&`. Main
@@ -597,8 +607,8 @@ where they stand. Strict conversion gives `UnsupportedCommand` at the command wi
   its data generator, `Commands()`, writes every non-display environment without arguments. All other tests pass
   unchanged.
 
-  `Compare-ConversionOutputs.ps1 -Readers`, main against the prototype, gives 6798 inputs, 61182 cases and 23 that
-  differ. All of them have the inputs `\cfrac[`, `\cfrac[l]{1}{x}` or `\cfrac[l]{a}{b}` (`probes/result-compare.txt`).
+  `Compare-ConversionOutputs.ps1 -Readers`, main against the prototype's Core (the inputs read from main's tests),
+  gives 6797 inputs, 61173 cases and 23 that differ. All of them have the inputs `\cfrac[`, `\cfrac[l]{1}{x}` or `\cfrac[l]{a}{b}` (`probes/result-compare.txt`).
 
 ## 5. Non-goals
 
@@ -703,7 +713,9 @@ where they stand. Strict conversion gives `UnsupportedCommand` at the command wi
 | `\cfrac[c]{1}{2+x}`; `\cfrac[ c ]{1}{2+x}`; `\cfrac [c]{1}{2+x}` | ≡ `\cfrac{1}{2+x}` | the same |
 | `\cfrac[l]{1}{2+x}`; `\cfrac[r]{1}{2+x}` | `UnsupportedCommand` at 6, `\cfrac` | `\cfrac[…]{a}{b}` → `\cfrac{a}{b}`; ≡ `\cfrac{1}{2+x}` |
 | `\cfrac[l]{1}{2+\cfrac[r]{1}{x}}` | `UnsupportedCommand` at 6, `\cfrac` | one entry `\cfrac[…]{a}{b}` → `\cfrac{a}{b}`; ≡ `\cfrac{1}{2+\cfrac{1}{x}}` |
-| `x+\cfrac[l]{1}{2}` (inline) | `UnsupportedCommand` at 8, `\cfrac` | `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` |
+| `x+\cfrac[l]{1}{2}` (inline); `x+\cfrac[l]{1}{2}+\cfrac{1}{3}` (inline) | `UnsupportedCommand` at 8, `\cfrac` | `\cfrac[…]{a}{b}` → `\cfrac{a}{b}`, then `\cfrac` → `\frac` |
+| `x+\cfrac{1}{2}+\cfrac[l]{1}{3}` (inline) | `UnsupportedCommand` at 21, `\cfrac` | `\cfrac` → `\frac`, then `\cfrac[…]{a}{b}` → `\cfrac{a}{b}` |
+| `\frac{1}{1+\cfrac[l]{1}{x}}` (inline) | `UnsupportedCommand` at 17, `\cfrac` | `\cfrac[…]{a}{b}` → `\cfrac{a}{b}`, then `\cfrac` (StyleSizeOnly) |
 | `\cfrac[x]{1}{2}`; `[]`; `[lr]`; `[L]` | `UnsupportedCommand` at 6, `\cfrac` | the same error |
 | `\cfrac[l{1}{2}`; `\cfrac[` (inline and display) | `UnclosedOptionalArgument` at 6, `\cfrac` | the same error |
 
@@ -749,7 +761,7 @@ where they stand. Strict conversion gives `UnsupportedCommand` at the command wi
 | `\shoveleft{x}` (inline) | `UnsupportedCommand` at 0, `\shoveleft` | ≡ `{x}` |
 | `\begin{align}a&=b\displaybreak\\c&=d\raisetag{2pt}\end{align}` | `UnsupportedCommand` at 17 | `\displaybreak`, then `\raisetag{…}` |
 | `\begin{flalign}a&=b\displaybreak\\\cfrac[l]{1}{x}&=d\end{flalign}` | `UnsupportedEnvironment` at 0, `flalign` | `\displaybreak`, `\begin{flalign}`, `\cfrac[…]{a}{b}` in that order |
-| `\begin{matrix}\hdotsfor{2}\\\cfrac[r]{1}{x}&\vspace{1pt}\hdotsfor{1}\end{matrix}` (inline) | `UnsupportedCommand` at 14, `\hdotsfor` | `\vspace{…}`, `\hdotsfor{2}`, `\cfrac[…]{a}{b}`, `\hdotsfor{1}` in that order |
+| `\begin{matrix}\hdotsfor{2}\\\cfrac[r]{1}{x}&\vspace{1pt}\hdotsfor{1}\end{matrix}` (inline) | `UnsupportedCommand` at 14, `\hdotsfor` | `\vspace{…}`, `\hdotsfor{2}`, `\cfrac[…]{a}{b}`, `\cfrac` → `\frac`, `\hdotsfor{1}` in that order |
 
 **C7 — read-back (`OmmlLatexWriter.Write`):**
 
@@ -836,5 +848,10 @@ Word checks (Claude, Word closed): build with `-p:EnableTestAutomation=true`, th
   - B: strict conversion accepts them, sets them as `align`, `align*` and `aligned` (with the pair gaps, so they read
     back as those), and the reference says that numbered `alignat` is drawn as `align`. No approximation notice.
 
-The spec review also asked about the `\hdotsfor` entries for `\hdotsfor{02}` and `\hdotsfor{2}`; 3.2 D now states one
-entry per different trimmed argument text, as the prototype and `\mspace` do.
+Settled during the spec reviews (no question left for them):
+
+- the `\hdotsfor` entries for `\hdotsfor{02}` and `\hdotsfor{2}`: one entry per different trimmed argument text, as
+  the prototype and `\mspace` do (3.2 D);
+- the list for `\cfrac[l]`/`[r]` where `\cfrac` itself is approximated: both entries, with the option entry's own
+  `Command` (3.2 C), so that no entry hides another;
+- the `flalign` part of the `20261214-explicit-spaces` limitation: not counted as resolved (section 1).

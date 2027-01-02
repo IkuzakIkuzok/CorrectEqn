@@ -54,3 +54,9 @@ a\raisetag{1ex}b	ab
 \begin{align*}a&=b\label{eq:x}\end{align*}		display
 \begin{matrix}a&\color{red}\hdotsfor{1}\end{matrix}		
 \begin{matrix}a&\hdotsfor{02}\\b&\hdotsfor{2}\end{matrix}		
+# added after the second spec review (the list for \cfrac options where \cfrac is approximated)
+x+\cfrac{1}{2}		
+x+\cfrac[l]{1}{2}		
+x+\cfrac[l]{1}{2}+\cfrac{1}{3}		
+\frac{1}{1+\cfrac[l]{1}{x}}		
+x+\cfrac{1}{2}+\cfrac[l]{1}{3}		

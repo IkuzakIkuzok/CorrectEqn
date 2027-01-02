@@ -254,7 +254,7 @@ index ad598ca..c1d3275 100644
              Peek(); // Process any root-position commands before looking for the star.
              this.index = LatexLexer.TagArgumentStart(this.source, this.index, this.limit, out row.TagStar);
 diff --git a/CorrectEqn.Core/Parsing/LatexParser.cs b/CorrectEqn.Core/Parsing/LatexParser.cs
-index afe69ad..c1f4eba 100644
+index afe69ad..d83fdf7 100644
 --- a/CorrectEqn.Core/Parsing/LatexParser.cs
 +++ b/CorrectEqn.Core/Parsing/LatexParser.cs
 @@ -44,6 +44,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
@@ -293,7 +293,18 @@ index afe69ad..c1f4eba 100644
                      @"\\" => Command,
                      @"\sfrac" or @"\nicefrac" => Command + "{a}{b}",
                      @"\overbracket" or @"\underbracket" or @"\mathrlap" => Command + "{x}",
-@@ -298,6 +311,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+@@ -116,7 +129,9 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+                     @"\abovewithdelims" => @"\overwithdelims" + "\u2026",
+                     _ => "",
+                 };
+-                positioned.Add((Position, new Approximation(Command, Command + suffix, replacement)));
++                // The option entry of \cfrac is its own entry, apart from \cfrac's style entry.
++                var listed = Command == @"\cfrac" ? Command + suffix : Command;
++                positioned.Add((Position, new Approximation(listed, Command + suffix, replacement)));
+             }
+             positioned.AddRange(this.styleApproximations.Select(entry => (entry.Position, entry.Entry)));
+             foreach (var (Position, Entry) in positioned.OrderBy(entry => entry.Position))
+@@ -298,6 +313,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
              if (token.Length == 0) throw Error(LatexErrorKind.UnbalancedGroup);
              if (token == "&" && alignment)
              {
@@ -301,7 +312,7 @@ index afe69ad..c1f4eba 100644
                  pendingPunctuation = null;
                  CorrectRelations(items, cell % 2 == 1);
                  items.Clear();
-@@ -572,6 +586,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
+@@ -572,6 +588,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
              "genfrac" => GeneralizedFraction(token, position),
              "substack" => Substack(token, position),
              "mspace" => MuSpace(token, position),
