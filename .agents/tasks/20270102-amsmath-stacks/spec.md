@@ -1,6 +1,6 @@
 # amsmath stacks and spaces: `\substack`, `subarray` and `\mspace`
 
-- Status: Draft  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
+- Status: Approved  <!-- Draft → Approved (Claude updates this once the human gives the go-ahead) -->
 - Task ID: 20270102-amsmath-stacks
 - Branch: agents/amsmath-stacks
 
@@ -530,7 +530,9 @@ Word checks (Claude, Word closed): build with `-p:EnableTestAutomation=true`, th
 
 ## 9. Open questions
 
-- Q1, read-back of stacks in scripts (3.2 D): A (the prototype, recommended) writes a one-column matrix of two or more
+None open. The question below was decided by the human (2027-01-02, as recommended):
+
+- Q1, read-back of stacks in scripts (3.2 D): A, as 3.2 D states. A (the prototype, recommended) writes a one-column matrix of two or more
   lines in a script as `\substack` or `subarray{l}`, which is what LaTeX needs for script-size lines and what is
   usually typed; `x_{\begin{matrix}a\\b\end{matrix}}` then reads back as `x_{\substack{a\\b}}` (R138), and a
   two-line one-column `smallmatrix` inside a `smallmatrix` as `\substack`. B keeps main's read-back there
