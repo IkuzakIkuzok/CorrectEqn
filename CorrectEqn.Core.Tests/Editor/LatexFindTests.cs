@@ -91,6 +91,50 @@ public sealed class LatexFindTests
     public void StructureSearch(string text, string find, params int[] spans) =>
         CheckMatches(text, find, Structure(), spans);
 
+    [Theory] // C10
+    [InlineData(@"\sum_{\substack{i<n\\j>0}}a", "i<n", 16, 3)]
+    [InlineData(@"\sum_{\substack{i<n\\j>0}}a", @"\substack{i<n\\j>0}", 6, 19)]
+    [InlineData(@"\sum_{\substack{i<n\\j>0}}a", @"n\\j", 18, 4)]
+    [InlineData(@"x_{\begin{subarray}{l}i\\j\end{subarray}}", "l")]
+    [InlineData(@"x_{\begin{subarray}{l}i\\j\end{subarray}}", @"\begin{subarray}{l}i\\j\end{subarray}", 3, 37)]
+    [InlineData(@"a\mspace{3mu}b", "3")]
+    [InlineData(@"a\mspace{3mu}b", "mu")]
+    [InlineData(@"a\mspace{3mu}b", @"\mspace{3mu}", 1, 12)]
+    [InlineData(@"a\mspace{3mu}b", @"\,")]
+    public void StackAndSpaceMatches(string text, string find, params int[] spans) =>
+        CheckMatches(text, find, Structure(), spans);
+
+    [Theory] // C10
+    [InlineData(@"\sum_{\substack{i<n\\j>0}}a", "j", 21, "k", @"\sum_{\substack{i<n\\k>0}}a")]
+    [InlineData(@"\sum_{\substack{i<n\\j>0}}a", "a", 26, @"\substack{a\\b}", @"\sum_{\substack{i<n\\j>0}}\substack{a\\b}")]
+    [InlineData(@"\sum_{\substack{i\\j}}a", "i", 16, @"\frac ab", @"\sum_{\substack{\frac ab\\j}}a")]
+    [InlineData(@"\sum_{\substack{i\\j}}a", "j", 19, @"k\over l", @"\sum_{\substack{i\\k\over l}}a")]
+    [InlineData(@"\sum_{\substack{i\\j}}a", "j", 19, @"k\\l", @"\sum_{\substack{i\\k\\l}}a")]
+    [InlineData(@"\sum_{\substack{i\\j}}a", "j", 19, "k&l")]
+    [InlineData(@"x_{\begin{subarray}{l}i\\j\end{subarray}}", "j", 25, "k", @"x_{\begin{subarray}{l}i\\k\end{subarray}}")]
+    [InlineData(@"a\mspace{3mu}b", "b", 13, "c", @"a\mspace{3mu}c")]
+    [InlineData(@"a\,b", @"\,", 1, @"\mspace{4mu}", @"a\mspace{4mu}b")]
+    [InlineData(@"a\,b", @"\,", 1, @"\mspace{2mu}", @"a\mspace{2mu}b")]
+    [InlineData(@"a\mspace{3mu}b", "a", 0, @"\mspace{2mu}", @"\mspace{2mu}\mspace{3mu}b")]
+    [InlineData(@"a\mspace{2mu}b", "b", 13, "c", @"a\mspace{2mu}c")]
+    public void StackAndSpaceReplacements(string text, string find, int start, string replacement, string? expected = null)
+    {
+        var options = Structure();
+        CheckMatches(text, find, options, start, find.Length);
+        var result = LatexFind.ReplaceAll(text, find, replacement, options);
+        if (expected is null) Assert.Equal(text, Apply(text, result, 0, 1));
+        else Assert.Equal(expected, Apply(text, result, 1));
+    }
+
+    [Fact] // C10
+    public void SubstackFindRequiresAnArgument()
+    {
+        var result = LatexFind.Find(@"\sum_{\substack{i<n\\j>0}}a", @"\substack", Structure());
+        Assert.Equal(LatexFindFailure.FindUnreadable, result.Failure);
+        Assert.Equal(9, result.FailurePosition);
+        Assert.Empty(result.Matches);
+    }
+
     [Theory] // C7
     [InlineData(@"a\over b", "b", 7, "c", @"a\over c")]
     [InlineData(@"a\over b", @"a\over b", 0)]

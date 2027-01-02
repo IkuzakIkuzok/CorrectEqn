@@ -32,6 +32,18 @@ internal sealed partial class LatexParser
                 _ => throw Error(LatexErrorKind.UnsupportedEnvironment, position, name + "[" + option + "]"),
             };
         }
+        // subarray has one column of script-style lines, centred or flush left.
+        var subarrayLeft = false;
+        if (name == "subarray")
+        {
+            var raw = RawGroup(@"\begin");
+            subarrayLeft = raw.Trim() switch
+            {
+                "c" => false,
+                "l" => true,
+                _ => throw Error(LatexErrorKind.UnsupportedEnvironment, position, "subarray{" + raw + "}"),
+            };
+        }
         ArraySpecification? columns = null;
         if (name == "array")
         {
@@ -44,9 +56,10 @@ internal sealed partial class LatexParser
         }
         var savedStyle = this.style;
         var savedReducedContext = this.reducedContext;
-        var smallScope = name == "smallmatrix" ? StartStyle(MathStyle.S, @"\begin{smallmatrix}", position) : null;
+        var small = name is "smallmatrix" or "subarray";
+        var smallScope = small ? StartStyle(MathStyle.S, @"\begin{" + name + "}", position) : null;
         if (smallScope is null) this.fixedStyles++;
-        var matrix = name is "cases" or "array" || name.EndsWith("matrix", StringComparison.Ordinal);
+        var matrix = name is "cases" or "array" or "subarray" || name.EndsWith("matrix", StringComparison.Ordinal);
         var equation = name is "equation" or "equation*";
         var alignment = name is "align" or "align*" or "aligned" or "split";
         var automatic = name is "equation" or "align" or "gather";
@@ -68,13 +81,13 @@ internal sealed partial class LatexParser
             var cells = new List<XElement>();
             while (true)
             {
-                var content = InStyle(matrix ? (name == "smallmatrix" ? MathStyle.S : MathStyle.T) : MathStyle.D,
+                var content = InStyle(matrix ? (small ? MathStyle.S : MathStyle.T) : MathStyle.D,
                     () => Sequence(() => EnvironmentEntryEnd(equation, matrix), matrix ? null : shared ?? row, alignment, name is "align" or "align*" or "aligned",
                         allowInfix: true));
                 if (matrix) cells.Add(E("e", content));
                 else row.Content.AddRange(content);
                 if (!matrix || Peek() != "&") break;
-                if (columns is not null && cells.Count >= columns.Alignments.Count)
+                if (name == "subarray" || columns is not null && cells.Count >= columns.Alignments.Count)
                     throw Error(LatexErrorKind.MisplacedToken);
                 recorder?.Token(this.index, this.index + 1);
                 Take();
@@ -103,12 +116,8 @@ internal sealed partial class LatexParser
             var width = matrixRows.Max(row => row.Elements(M + "e").Count());
             foreach (var row in matrixRows)
                 while (row.Elements(M + "e").Count() < width) row.Add(E("e"));
-            var result = E("m", matrixRows);
-            if (smallScope is not null)
-            {
-                FinishStyle(smallScope, smallMatrix: true);
-                return smallScope.From == MathStyle.SS ? [result] : StyleBox([result], smallScope);
-            }
+            var result = E("m", subarrayLeft ? LeftColumn(1) : null, matrixRows);
+            if (smallScope is not null) return SmallMatrix(result, smallScope, name);
             return name switch
             {
                 "pmatrix" => [Delimiter("(", ")", result)],
@@ -176,6 +185,49 @@ internal sealed partial class LatexParser
         this.parserApproximations.Add((position, @"\\"));
     }
 
+    // Read a braced stack like a math group, so braces in comments cannot end it. For a single
+    // token, limit the reader so a command cannot take arguments from outside the stack.
+    private List<XElement> Substack(string token, int position)
+    {
+        var next = Peek();
+        if (next is "" or "}") throw Error(LatexErrorKind.MissingArgument, detail: token);
+        var braced = next == "{";
+        var savedLimit = this.limit;
+        if (braced) Take();
+        else SetLimit(this.index + next.Length);
+        var start = this.index;
+        var scope = StartStyle(MathStyle.S, token, position);
+        var rows = new List<XElement>();
+        recorder?.Begin(StructureRecorder.Kind.Body, start);
+        try
+        {
+            while (true)
+            {
+                var line = Sequence(() => Peek() is "" or "}" or @"\\", allowInfix: true);
+                rows.Add(E("mr", E("e", line)));
+                if (Peek() != @"\\") break;
+                RowBreak();
+                if (Peek() is "" or "}") break;
+            }
+            if (braced && Peek() != "}") throw Error(LatexErrorKind.UnbalancedGroup, start);
+            recorder?.End(this.index);
+            if (braced) Take();
+        }
+        finally { if (!braced) SetLimit(savedLimit); }
+        this.style = scope.From;
+        this.reducedContext = scope.ReducedContext;
+        return SmallMatrix(E("m", rows), scope);
+    }
+
+    private List<XElement> SmallMatrix(XElement matrix, StyleScope scope, string? environment = null)
+    {
+        FinishStyle(scope, smallMatrix: true, environment: environment);
+        return scope.From == MathStyle.SS ? [matrix] : StyleBox([matrix], scope);
+    }
+
+    private static XElement LeftColumn(int columns) => E("mPr", E("mcs", E("mc", E("mcPr",
+        Val("count", columns.ToString(System.Globalization.CultureInfo.InvariantCulture)), Val("mcJc", "left")))));
+
     private static XElement Cases(List<XElement> rows)
     {
         var columns = rows.Max(row => row.Elements(M + "e").Count());
@@ -184,9 +236,7 @@ internal sealed partial class LatexParser
             var missing = columns - row.Elements(M + "e").Count();
             for (var i = 0; i < missing; i++) row.Add(E("e"));
         }
-        var properties = E("mPr", E("mcs", E("mc", E("mcPr", Val("count", columns.ToString(System.Globalization.CultureInfo.InvariantCulture)),
-            Val("mcJc", "left")))));
-        return Delimiter("{", "", E("m", properties, rows));
+        return Delimiter("{", "", E("m", LeftColumn(columns), rows));
     }
 
     private bool EnvironmentEntryEnd(bool equation, bool matrix)

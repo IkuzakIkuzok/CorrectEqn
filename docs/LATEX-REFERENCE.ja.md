@@ -20,7 +20,7 @@
 | その他の記号 | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`、`\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \tcohm \tcmu \tcperthousand \tcpertenthousand \tccelsius \tccentigrade \tcdegree \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso \hdots` |
 | AMS symbols | `amssymb` の全記号（「対応していないもの」に挙げたものを除く） |
 | エスケープした文字 | `\{ \} \# \% \& \_ \$`、バックスラッシュ + 縦棒（= `\Vert`） |
-| 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`、バックスラッシュ + スペース |
+| 空白 | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace \mspace{…}`、バックスラッシュ + スペース |
 | 分数 | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom \genfrac`、分子と分母の間に書く `\over \atop \above \overwithdelims \atopwithdelims \abovewithdelims \choose \brace \brack` |
 | 根号 | `\sqrt{x}`、`\sqrt[n]{x}`、`\root n\of x`（次数の中の `\leftroot`・`\uproot` は近似変換が必要です） |
 | 囲み | `\boxed{…}` |
@@ -41,6 +41,7 @@
 | 書体 | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
 | テキスト | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}`（空白も保持） |
 | 行列 | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array`（`array` は `l c r`、`*{n}{…}`、`[t]`/`[b]`/`[c]`、両端の `@{}`） |
+| 積み重ね | `\substack{…}`、`subarray`（`{c}` または `{l}`） |
 | 場合分け | `cases`（列は左揃え、括弧は伸びる） |
 | 複数行 | `align align* gather gather* equation equation*`（別行立てのみ、数式全体として）、`aligned gathered split`（どこでも）。`&` で LaTeX と同じように位置を揃えます。 |
 | 式番号 | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
@@ -57,6 +58,8 @@
 `\mathit` 内の数字は立体のままで、`\mathnormal` の数字はオールドスタイルにはなりません。Word に該当する数字がないためです。
 
 `\!`、`\negthinspace`、`\negmedspace`、`\negthickspace` は、Word の数式に負の空白がないため無視されます。
+
+`\mspace{…}` は幅を mu で指定します（18mu が 1 em）。3mu・4mu・5mu・9mu・18mu・36mu は、それぞれ `\,`・`\:`・`\;`・`\enspace`・`\quad`・`\qquad` の空白になります。`\mspace{\thinmuskip}`・`\mspace{\medmuskip}`・`\mspace{\thickmuskip}` は 3mu・4mu・5mu を表し、`\mspace{6\thinmuskip}`（18mu）のように係数も付けられます。伸び縮みの指定（`plus …`、`minus …`）は、Word が数式を本来の幅で組むため無視されます。幅が 0 以下なら、`\!` と同じく空白になりません。その他の幅には近似変換が必要です。
 
 ディスプレイスタイルまたはテキストスタイルの `,` と `;` の後には、同じグループ・セル・数式の中で別の数式要素が続く場合に細い空白が入ります（続く数式要素を探すときは、空白コマンド、`\label`、`\color`、`\tag`、スタイル切り替えを飛ばします）。スクリプトスタイルとスクリプトスクリプトスタイルでは空白を入れません。グループ・セル・数式・`\left…\right` の区間・大型演算子の被演算子の末尾にも入れません。`1{,}5` のように空白を入れたくないときは、`{,}` や `{;}` と書いてください。それ以外の数式要素間の空白は、次の3つの段落で説明するものを除いて Word に任せます。
 
@@ -125,6 +128,8 @@ amsmath がマクロの定義の先頭に置いてマクロの前の点を決め
 
 `\genfrac{l}{r}{t}{s}{a}{b}` のスタイルの引数 s は分数全体のスタイルを決めます。0 は `\dfrac`、1 は `\tfrac`、2 と 3 は分数の前の `\scriptstyle`・`\scriptscriptstyle` と同じように働きます。そのまま変換できる場合と近似になる場合も、これらのコマンドと同じです。
 
+`\substack{…}` と `subarray` は、`\sum_{\substack{0<i<m\\0<j<n}}` のような大型演算子の上下の式のために、スクリプトスタイルの行を 1 列に積み重ねます。`\substack` と `\begin{subarray}{c}` は行を中央揃えにし、`\begin{subarray}{l}` は左揃えにします。行は `\\` で区切り、`&` はエラーになります。そのまま変換できる場合と近似になる場合は `smallmatrix` と同じです。
+
 `array` は `l c r` の列指定、入れ子を含む `*{n}{…}` の繰り返し（最大 255 列）、縦位置 `[t]`/`[b]`/`[c]` に対応します。列間は 1em、両端は 0.5em で、両端の `@{}` はその余白を取り除きます。縦罫線、行頭の `\hline` と `\cline`、列間の `@{}` は通常の変換ではエラーになり、近似変換では削除されます。その他の列型と `@{text}` には対応していません。
 
 `\mathrlap[style]{x}` のオプションには上記 4 個のスタイルコマンドのいずれか（前後の空白可）、または空の指定を使えます。それ以外のオプションは通常の変換ではエラー、近似変換では削除されます。`\mathllap` と `\mathclap` は近似変換が必要で、文字を重ねて表示する効果は失われますが、オプションのスタイル指定は反映されます。
@@ -173,6 +178,8 @@ LaTeX と同様に、`[n][default]` で n 個の引数のうち最初の引数�
 行間指定 `\\[length]` と `\\*[length]` は通常の変換ではエラーになります。近似変換では行間指定を削除し、
 複数行に指定があっても `\\[…]` → `\\` を一度だけ一覧に表示します。Word の行間指定は個々の行ではなく配列全体に適用されるためです。
 閉じる `]` がないオプションは、どちらの変換でもエラーになります。
+
+`\mspace{…}` の幅が 0 より大きく、3mu・4mu・5mu・9mu・18mu・36mu のどれでもない場合、通常の変換ではエラーになります。近似変換ではこれらのうち最も近い空白を使い、0 のほうが近ければ空白を入れず、差が同じなら狭いほうを選びます。一覧には異なる引数ごとに一度ずつ、`\mspace{2mu}` → `\,`、`\mspace{1mu}` → 削除 のように表示します。
 
 `array` の縦罫線、`\hline`、`\cline`、列間の `@{}` は通常の変換ではエラーになります。近似変換ではこれらを削除し、種類ごとに一度ずつ、最初に現れた順に一覧に表示します。
 

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R133).
+Checks that the LaTeX editor reads and replaces equations unchanged in hidden Word (R1-R139).
 
 .DESCRIPTION
 Creates every equation through InsertFromEditor with empty macros. Compares the equation and document
@@ -249,6 +249,12 @@ $cases = [ordered]@{
     R131 = { Test-ReadBack $doc '\left[\genfrac{}{}{0pt}{}{a}{b}c\right]' }
     R132 = { Test-ReadBack $doc '\root 3\of x' '\sqrt[3]{x}' }
     R133 = { Test-ReadBack $doc 'a\over b' '\frac{a}{b}' }
+    R134 = { Test-ReadBack $doc '\sum_{\substack{i<n\\j>0}}a' }
+    R135 = { Test-ReadBack $doc '\sum_{\begin{subarray}{c}i<n\\j>0\end{subarray}}a' '\sum_{\substack{i<n\\j>0}}a' }
+    R136 = { Test-ReadBack $doc '\sum_{\begin{subarray}{l}i<n\\j>0\end{subarray}}a' "\sum_{\begin{subarray}{l}`n  i<n\\`n  j>0`n\end{subarray}}a" -Display }
+    R137 = { Test-ReadBack $doc 'x\begin{subarray}{l}ab\\c\end{subarray}' "x\begin{subarray}{l}`n  ab\\`n  c`n\end{subarray}" }
+    R138 = { Test-ReadBack $doc 'x_{\begin{matrix}a\\b\end{matrix}}' 'x_{\substack{a\\b}}' }
+    R139 = { Test-ReadBack $doc 'a\mspace{3mu}b\mspace{18mu}c' 'a\,b\quad c' }
 }
 
 # powershell -File passes "-Case R1,R2" as one string.

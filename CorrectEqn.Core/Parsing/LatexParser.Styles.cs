@@ -58,7 +58,7 @@ internal sealed partial class LatexParser
         return scope;
     }
 
-    private void FinishStyle(StyleScope scope, bool smallMatrix = false, string? replacement = null)
+    private void FinishStyle(StyleScope scope, bool smallMatrix = false, string? replacement = null, string? environment = null)
     {
         if (scope.From == scope.To) return;
         var size = Level(scope.From) - Level(scope.To);
@@ -75,8 +75,8 @@ internal sealed partial class LatexParser
             kind = ApproximationKind.OperatorSizeNotApplied;
         this.styleApproximations.Add((scope.Position,
             new Approximation(scope.Command, scope.Command, kind == ApproximationKind.Replacement ? replacement! : "", kind),
-            smallMatrix ? LatexErrorKind.UnsupportedEnvironment : LatexErrorKind.UnsupportedCommand,
-            smallMatrix ? "smallmatrix" : scope.Command));
+            environment is not null ? LatexErrorKind.UnsupportedEnvironment : LatexErrorKind.UnsupportedCommand,
+            environment ?? scope.Command));
     }
 
     private static List<XElement> StyleBox(List<XElement> content, StyleScope scope)

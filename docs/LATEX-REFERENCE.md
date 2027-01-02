@@ -20,7 +20,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Other symbols | `\infty \partial \nabla \forall \exists \emptyset \varnothing \hbar \ell \Re \Im \aleph \angle \prime \dots \ldots \cdots \vdots \ddots`; `\clubsuit \diamondsuit \heartsuit \spadesuit \flat \natural \sharp \wp \surd \triangle \imath \jmath \mathdollar \mathparagraph \mathsection \mathsterling \mathellipsis \tcohm \tcmu \tcperthousand \tcpertenthousand \tccelsius \tccentigrade \tcdegree \cdotp \colon \dotsb \dotsi \dotsm \dotsc \dotso \hdots` |
 | AMS symbols | All `amssymb` symbols except those listed under "Not supported" |
 | Escaped characters | `\{ \} \# \% \& \_ \$`, and backslash + vertical bar (= `\Vert`) |
-| Spacing | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace`, and backslash + space |
+| Spacing | `\, \: \; \! \quad \qquad ~ \thinspace \medspace \thickspace \negthinspace \negmedspace \negthickspace \nobreakspace \enspace \mspace{…}`, and backslash + space |
 | Fractions | `\frac \dfrac \tfrac \cfrac \sfrac \nicefrac \binom \dbinom \tbinom \genfrac`; between numerator and denominator `\over \atop \above \overwithdelims \atopwithdelims \abovewithdelims \choose \brace \brack` |
 | Boxes | `\boxed{…}` |
 | Cancellation | `\cancel{…} \bcancel{…} \xcancel{…}` |
@@ -41,6 +41,7 @@ package. Other characters (e.g. `α`, `→`, Japanese text) are passed through a
 | Fonts | `\mathrm \mathit \mathbf \mathsf \mathtt \mathbb \mathcal \mathfrak \boldsymbol \bm \mathnormal` |
 | Text | `\text{…} \textrm{…} \mbox{…} \textbf{…} \textit{…}` (spaces kept) |
 | Matrices | `matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix array` (`l c r`, `*{n}{…}`, `[t]`/`[b]`/`[c]`, `@{}` at the edges) |
+| Stacks | `\substack{…}`, `subarray` (`{c}` or `{l}`) |
 | Cases | `cases` (left-aligned columns, growing brace) |
 | Multi-line | `align align* gather gather* equation equation*` (display only, as the whole equation); `aligned gathered split` (anywhere). `&` aligns rows as in LaTeX. |
 | Numbering | `\tag{…} \tag*{…} \notag \nonumber \label{…}` |
@@ -62,6 +63,8 @@ Nested font commands follow LaTeX: the inner command wins, while `\boldsymbol` /
 Digits in `\mathit` stay upright, and `\mathnormal` digits are not old-style: Word has no such digits.
 
 `\!`, `\negthinspace`, `\negmedspace`, and `\negthickspace` are ignored because Word equations have no negative space.
+
+`\mspace{…}` takes a width in mu (18mu is 1 em). 3mu, 4mu, 5mu, 9mu, 18mu and 36mu give the spaces of `\,`, `\:`, `\;`, `\enspace`, `\quad` and `\qquad`; `\mspace{\thinmuskip}`, `\mspace{\medmuskip}` and `\mspace{\thickmuskip}` stand for 3mu, 4mu and 5mu, also after a factor, as in `\mspace{6\thinmuskip}` (18mu). Stretch and shrink (`plus …`, `minus …`) are ignored, because Word sets an equation at its natural width. A width of zero or less gives no space, as `\!` does. Other widths need approximate conversion.
 
 A `,` or `;` in display or text style is followed by a thin space when another math item follows it in the same group, cell, or equation (spacing commands, `\label`, `\color`, `\tag`, and style switches are skipped when looking for it). No space is added in script or scriptscript style, or at the end of a group, cell, equation, `\left…\right` part, or large-operator operand. Write `{,}` or `{;}` to suppress the space, as in `1{,}5`. Other spacing between math items is left to Word, except as described in the next three paragraphs.
 
@@ -130,6 +133,8 @@ Approximate conversion applies the available size change and lists whether text 
 
 The style argument s of `\genfrac{l}{r}{t}{s}{a}{b}` sets the style of the whole fraction: 0 works as `\dfrac`, 1 as `\tfrac`, and 2 and 3 as `\scriptstyle` and `\scriptscriptstyle` before the fraction. It is exact or approximated in the same cases as these commands.
 
+`\substack{…}` and `subarray` stack lines in script style in one column, for the limits of large operators such as `\sum_{\substack{0<i<m\\0<j<n}}`. `\substack` and `\begin{subarray}{c}` centre the lines, and `\begin{subarray}{l}` left-aligns them. Lines are separated by `\\`, and `&` gives an error. They are exact or approximated in the same cases as `smallmatrix`.
+
 `array` supports `l c r` columns, nested `*{n}{…}` repetition (up to 255 columns), and vertical position `[t]`/`[b]`/`[c]`. Columns have a 1em gap and outer edges have 0.5em padding, removed by edge `@{}`. Vertical rules, row-start `\hline` and `\cline`, and `@{}` between columns are rejected in strict conversion and dropped in approximate conversion. Other column types and `@{text}` are unsupported.
 
 `\mathrlap[style]{x}` accepts any one of the four style commands (surrounding whitespace is allowed), or an empty option. Other options are rejected by strict conversion and dropped by approximate conversion. `\mathllap` and `\mathclap` need approximate conversion, which loses the overlap but keeps a style switch in their option.
@@ -177,6 +182,8 @@ A rule thickness other than zero in `\genfrac`, `\above` or `\abovewithdelims` i
 Row spacing `\\[length]` and `\\*[length]` is rejected in strict conversion. Approximate conversion drops the spacing
 and lists `\\[…]` → `\\` once, even for multiple rows. Word sets spacing for the whole array rather than individual rows.
 An option missing its closing `]` remains an error in both modes.
+
+`\mspace{…}` with a width above zero other than 3mu, 4mu, 5mu, 9mu, 18mu and 36mu is rejected in strict conversion. Approximate conversion uses the nearest of these spaces, or no space when zero is nearer, taking the narrower at a tie, and lists each different argument once, such as `\mspace{2mu}` → `\,` and `\mspace{1mu}` → removed.
 
 In `array`, vertical rules, `\hline`, `\cline`, and `@{}` between columns are rejected in strict conversion. Approximate conversion drops them and lists each kind once, in order of first occurrence.
 

@@ -23,6 +23,31 @@ public sealed class LatexSuggestionsTests
         Assert.Equal(position + (text[0] == '$' ? 1 : 0), reading.ErrorPosition);
     }
 
+    [Theory] // C9
+    [InlineData(@"\substak", @"\substack")]
+    [InlineData(@"\Substack", @"\substack")]
+    [InlineData(@"\subtsack", @"\substack")]
+    [InlineData(@"\substacks", @"\substack")]
+    [InlineData(@"\mspce", @"\mspace")]
+    [InlineData(@"\mspaces", @"\mspace")]
+    [InlineData(@"\msapce", @"\mspace")]
+    [InlineData(@"\mpace", @"\mspace")]
+    [InlineData(@"\hspace", @"\mspace", @"\vspace")]
+    [InlineData(@"\space", @"\mspace", @"\vspace")]
+    [InlineData(@"\Mspace", @"\mspace", @"\vspace")]
+    [InlineData(@"\emspace", @"\enspace", @"\mspace")]
+    [InlineData(@"\mnspace", @"\enspace", @"\mspace")]
+    [InlineData(@"\mdspace", @"\medspace", @"\mspace")]
+    [InlineData(@"\mespace", @"\medspace", @"\mspace")]
+    public void StackAndSpaceSuggestions(string command, params string[] expected)
+    {
+        var text = "$" + command + "$";
+        var reading = Read(text);
+        AssertDiagnostic(reading, text, command, 0);
+        Assert.Equal(expected, reading.Suggestions);
+        Assert.Null(reading.Correction);
+    }
+
     [Theory] // S1–S9, S12–S14
     [InlineData(@"\alhpa", @"\alhpa", 0, @"\alpha")]
     [InlineData(@"\fracc{a}{b}", @"\fracc", 0, @"\frac")]

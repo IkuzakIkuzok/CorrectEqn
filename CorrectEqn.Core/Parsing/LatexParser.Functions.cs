@@ -95,7 +95,7 @@ internal sealed partial class LatexParser
     private static readonly HashSet<string> FunctionEndingCommands = new(
         ("bmod pmod mod pod operatorname operatornamewithlimits sideset overbrace underbrace overset underset stackrel " +
         "frac dfrac tfrac cfrac sfrac nicefrac binom dbinom tbinom left " +
-        ", : ; quad qquad thinspace medspace thickspace nobreakspace enspace text textrm mbox textbf textit").Split(' '),
+        ", : ; quad qquad thinspace medspace thickspace nobreakspace enspace mspace text textrm mbox textbf textit").Split(' '),
         StringComparer.Ordinal);
 
     private bool FunctionEndingItem() => OperandEnd() || ParserClass(Peek()) is MathClass.Bin or MathClass.Rel or MathClass.Punct
@@ -128,6 +128,7 @@ internal sealed partial class LatexParser
             var token = Peek();
             if (token is "" or "}" or "&" or @"\\" or @"\end" or @"\right" or @"\middle") return true;
             if (token is @"\color" or @"\label" or @"\!" or @"\negthinspace" or @"\negmedspace" or @"\negthickspace"
+                || token == @"\mspace" && !MuSpaceHasWidth(this.index + token.Length)
                 || StyleCommand(token) == this.style) return false;
             var kind = CurrentFunctionBracket();
             if (!first && (FunctionEndingItem() || kind is FunctionBracket.Close or FunctionBracket.SingleBar or FunctionBracket.DoubleBar)) return true;

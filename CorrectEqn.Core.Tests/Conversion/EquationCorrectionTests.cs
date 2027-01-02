@@ -11,6 +11,18 @@ public sealed class EquationCorrectionTests
         EquationSource.Read(text, () => covers, LatexMacros.Empty);
 
     [Theory] // C9
+    [InlineData("Subarray")]
+    [InlineData("subarry")]
+    [InlineData("suarray")]
+    [InlineData("subarrays")]
+    public void CorrectsSubarrayAtBothEnds(string name)
+    {
+        var reading = Read(@"$\begin{" + name + @"}{c}a\end{" + name + "}$");
+        Assert.Equal(["subarray"], reading.Suggestions);
+        Assert.Equal(@"$\begin{subarray}{c}a\end{subarray}$", reading.Correction?.Text);
+    }
+
+    [Theory] // C9
     [InlineData(@"$\ovver$", @"$\over$")]
     [InlineData(@"$\Over$", @"$\over$")]
     [InlineData(@"$\atpo$", @"$\atop$")]

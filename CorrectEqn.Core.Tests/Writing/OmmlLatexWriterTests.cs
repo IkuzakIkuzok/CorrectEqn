@@ -640,6 +640,51 @@ public sealed class OmmlLatexWriterTests
         Assert.True(XNode.DeepEquals(Normalize(math), Normalize(Convert(latex, MathMode.Inline))), latex);
     }
 
+    [Theory] // C6
+    [InlineData(@"\sum_{\substack{i<n\\j>0}}a", @"\sum_{\substack{i<n\\j>0}}a")]
+    [InlineData(@"\sum_{\substack{i<n\\j>0}}a", @"\sum_{\substack{i<n\\j>0}}a", MathMode.Display)]
+    [InlineData(@"\sum_{\begin{subarray}{c}i<n\\j>0\end{subarray}}a", @"\sum_{\substack{i<n\\j>0}}a")]
+    [InlineData(@"\sum_{\begin{subarray}{l}i<n\\j>0\end{subarray}}a", @"\sum_{\begin{subarray}{l}" + "\n" + @"  i<n\\" + "\n" + @"  j>0" + "\n" + @"\end{subarray}}a", MathMode.Display)]
+    [InlineData(@"x\substack{a\\b}", @"x\begin{smallmatrix}" + "\n" + @"  a\\" + "\n" + @"  b" + "\n" + @"\end{smallmatrix}")]
+    [InlineData(@"x_{\substack{a}}", @"x_{\begin{matrix}a\end{matrix}}")]
+    [InlineData(@"x_{\substack{a\\b\\\\}}", @"x_{\substack{a\\b\\{}}}")]
+    [InlineData(@"x_{\begin{subarray}{l}ab\\c\end{subarray}}", @"x_{\begin{subarray}{l}" + "\n" + @"  ab\\" + "\n" + @"  c" + "\n" + @"\end{subarray}}")]
+    [InlineData(@"x\begin{subarray}{l}ab\\c\end{subarray}", @"x\begin{subarray}{l}" + "\n" + @"  ab\\" + "\n" + @"  c" + "\n" + @"\end{subarray}")]
+    [InlineData(@"x_{\begin{subarray}{l}a\end{subarray}}", @"x_{\begin{array}{@{}l@{}}a\end{array}}")]
+    [InlineData(@"x\begin{subarray}{l}a\end{subarray}", @"x\begin{subarray}{l}a\end{subarray}")]
+    [InlineData(@"x_{\begin{array}{@{}l@{}}a\\b\end{array}}", @"x_{\begin{subarray}{l}" + "\n" + @"  a\\" + "\n" + @"  b" + "\n" + @"\end{subarray}}")]
+    [InlineData(@"x_{\begin{matrix}a\\b\end{matrix}}", @"x_{\substack{a\\b}}")]
+    [InlineData(@"x_{y_{\begin{matrix}a\\b\end{matrix}}}", @"x_{y_{\begin{matrix}" + "\n" + @"  a\\" + "\n" + @"  b" + "\n" + @"\end{matrix}}}")]
+    [InlineData(@"x_{\begin{array}{c}a\\b\end{array}}", @"x_{\enspace\substack{a\\b}\enspace}")]
+    [InlineData(@"x_{\begin{array}[t]{c}a\\b\end{array}}", @"x_{\enspace\begin{array}[t]{@{}c@{}}" + "\n" + @"  a\\" + "\n" + @"  b" + "\n" + @"\end{array}\enspace}")]
+    [InlineData(@"x_{\begin{matrix}a&b\\c&d\end{matrix}}", @"x_{\begin{matrix}" + "\n" + @"  a & b\\" + "\n" + @"  c & d" + "\n" + @"\end{matrix}}")]
+    [InlineData(@"x_{\substack{a\\*}}", @"x_{\begin{matrix}a\end{matrix}}")]
+    [InlineData(@"x_{\substack{a\\{}}}", @"x_{\substack{a\\{}}}")]
+    [InlineData(@"x_{\substack{\textstyle a\\b}}", @"x_{\substack{\textstyle a\\b}}")]
+    [InlineData(@"x_{\substack{a\\\begin{matrix}b\\c\end{matrix}}}", @"x_{\substack{a\\\substack{b\\c}}}")]
+    [InlineData(@"x_{\begin{subarray}{l}a\\\begin{subarray}{l}b\\c\end{subarray}\end{subarray}}",
+        @"x_{\begin{subarray}{l}" + "\n" + @"  a\\" + "\n" + @"  \begin{subarray}{l}" + "\n" + @"    b\\" + "\n" + @"    c" + "\n" + @"  \end{subarray}" + "\n" + @"\end{subarray}}")]
+    [InlineData(@"\begin{array}{l}\begin{subarray}{l}a\\b\end{subarray}\end{array}",
+        @"\enspace\begin{array}{@{}l@{}}\begin{subarray}{l}" + "\n" + @"  a\\" + "\n" + @"  b" + "\n" + @"\end{subarray}\end{array}\enspace")]
+    [InlineData(@"x_{\begin{subarray}{l}a\\\begin{matrix}b&c\\d&e\end{matrix}\end{subarray}}",
+        @"x_{\begin{subarray}{l}" + "\n" + @"  a\\" + "\n" + @"  \begin{smallmatrix}" + "\n" + @"    b & c\\" + "\n" + @"    d & e" + "\n" + @"  \end{smallmatrix}" + "\n" + @"\end{subarray}}")]
+    [InlineData(@"x_{\begin{subarray}{l}a\\\substack{b\\c}\end{subarray}}",
+        @"x_{\begin{subarray}{l}" + "\n" + @"  a\\" + "\n" + @"  \substack{b\\c}" + "\n" + @"\end{subarray}}")]
+    [InlineData(@"x_{\substack{a\\\begin{subarray}{l}b\\c\end{subarray}}}",
+        @"x_{\substack{a\\\begin{subarray}{l}" + "\n" + @"  b\\" + "\n" + @"  c" + "\n" + @"\end{subarray}}}")]
+    [InlineData(@"\begin{smallmatrix}a&\begin{smallmatrix}b\\c\end{smallmatrix}\end{smallmatrix}",
+        @"\begin{smallmatrix}a & \substack{b\\c}\end{smallmatrix}")]
+    [InlineData(@"\begin{matrix}a&\begin{matrix}b\\c\end{matrix}\end{matrix}",
+        @"\begin{matrix}a & \begin{matrix}" + "\n" + @"  b\\" + "\n" + @"  c" + "\n" + @"\end{matrix}\end{matrix}")]
+    [InlineData(@"\scriptstyle z\substack{a\\b}", @"\scriptstyle z\substack{a\\b}")]
+    [InlineData(@"x_{\substack{a\\{}[b]}}", @"x_{\substack{a\\{}[b]}}")]
+    [InlineData(@"x_{\substack{a\\{}*b}}", @"x_{\substack{a\\{}*b}}")]
+    [InlineData(@"\begin{subarray}{l}ab\\c\end{subarray}", @"\begin{subarray}{l}" + "\n" + @"  ab\\" + "\n" + @"  c" + "\n" + @"\end{subarray}")]
+    [InlineData(@"x_{\begin{pmatrix}a\\b\end{pmatrix}}", @"x_{\begin{pmatrix}" + "\n" + @"  a\\" + "\n" + @"  b" + "\n" + @"\end{pmatrix}}")]
+    [InlineData(@"a\mspace{3mu}b\mspace{18mu}c", @"a\,b\quad c")]
+    public void StackReadBack(string source, string expected, MathMode mode = MathMode.Inline) =>
+        RoundTrip(source, mode, expected);
+
     public static TheoryData<string> Commands()
     {
         var data = new TheoryData<string>();
@@ -653,7 +698,7 @@ public sealed class OmmlLatexWriterTests
         foreach (var size in LatexSymbols.AutoBraceSizes) data.Add(@"\ab\" + size + "(a)");
         foreach (var pair in LatexSymbols.AutoBracePairs) data.Add(@"\ab" + pair.Key + " a" + pair.Value);
         foreach (var name in LatexSymbols.Environments.Except(LatexSymbols.DisplayEnvironments))
-            data.Add(@"\begin{" + name + "}" + (name == "array" ? "{c}" : "") + @"a\end{" + name + "}");
+            data.Add(@"\begin{" + name + "}" + (name is "array" or "subarray" ? "{c}" : "") + @"a\end{" + name + "}");
         return data;
     }
 

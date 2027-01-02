@@ -14,13 +14,18 @@ public sealed class LatexCompletionTests
     private static readonly string[] environments =
     [
         "Bmatrix", "Vmatrix", "align", "align*", "aligned", "array", "bmatrix", "cases", "equation", "equation*",
-        "gather", "gather*", "gathered", "matrix", "pmatrix", "smallmatrix", "split", "vmatrix",
+        "gather", "gather*", "gathered", "matrix", "pmatrix", "smallmatrix", "split", "subarray", "vmatrix",
     ];
 
     [Fact] // V1, V5
     public void OffersStrictNamesInOrdinalOrder()
     {
-        Assert.Equal(638, vocabulary.Commands.Count);
+        Assert.Equal(640, vocabulary.Commands.Count);
+        Assert.Contains("substack", vocabulary.Commands);
+        Assert.Contains("mspace", vocabulary.Commands);
+        Assert.DoesNotContain("thinmuskip", vocabulary.Commands);
+        Assert.DoesNotContain("medmuskip", vocabulary.Commands);
+        Assert.DoesNotContain("thickmuskip", vocabulary.Commands);
         foreach (var name in new[] { "above", "abovewithdelims", "atop", "atopwithdelims", "brace", "brack", "choose", "genfrac", "over", "overwithdelims", "root" })
             Assert.Contains(name, vocabulary.Commands);
         Assert.DoesNotContain("of", vocabulary.Commands);

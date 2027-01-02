@@ -86,6 +86,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
         if (approximations is not null)
         {
             var positioned = new List<(int Position, Approximation Entry)>();
+            if (this.muSpaceApproximations is not null) positioned.AddRange(this.muSpaceApproximations);
             foreach (var (Position, Command) in this.parserApproximations.OrderBy(entry => entry.Position))
             {
                 if (approximations.Any(existing => existing.Command == Command)) continue;
@@ -460,7 +461,7 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
     private static bool IsNonAtom(string token) => token is
         @"\," or @"\:" or @"\;" or @"\!" or @"\quad" or @"\qquad" or
         @"\thinspace" or @"\medspace" or @"\thickspace" or @"\negthinspace" or
-        @"\negmedspace" or @"\negthickspace" or @"\nobreakspace" or @"\enspace" or @"\ " or "~" or @"\label" or
+        @"\negmedspace" or @"\negthickspace" or @"\nobreakspace" or @"\enspace" or @"\mspace" or @"\ " or "~" or @"\label" or
         @"\DOTSB" or @"\DOTSI" or @"\DOTSX";
 
     private static bool IsNumberRun(XElement? node) => node?.Name == M + "r" && node.Element(M + "rPr") is null
@@ -569,6 +570,8 @@ internal sealed partial class LatexParser(LatexInput input, List<Approximation>?
             _ when HasTextArgument(token) => command == "label" ? ReadLabel(token, position) : Text(token),
             "frac" or "dfrac" or "tfrac" or "binom" or "dbinom" or "tbinom" or "cfrac" => Fraction(command, token, position),
             "genfrac" => GeneralizedFraction(token, position),
+            "substack" => Substack(token, position),
+            "mspace" => MuSpace(token, position),
             "root" => RootOf(token, position),
             _ when IsInfix(command) => throw Error(LatexErrorKind.MisplacedToken, position),
             "ensuremath" => Argument(token),

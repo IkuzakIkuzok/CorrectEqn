@@ -305,7 +305,8 @@ public static partial class OmmlLatexWriter
     private static string Environment(string name, string options, IEnumerable<string> rows, string? indent)
     {
         var lines = rows.ToArray();
-        var result = new StringBuilder(@"\begin" + Braces(name) + options);
+        var substack = name == "substack";
+        var result = new StringBuilder(substack ? @"\substack{" : @"\begin" + Braces(name) + options);
         for (var i = 0; i < lines.Length; i++)
         {
             if (i > 0) result.Append(@"\\");
@@ -317,21 +318,33 @@ public static partial class OmmlLatexWriter
             var afterBreak = i > 0 && row.Length > 0 && row[0] is '[' or '*';
             if (option || afterBreak) result.Append("{}");
             result.Append(row);
-            if (i == lines.Length - 1 && indent is not null && (row.Length == 0 || row.EndsWith(@"\ ", StringComparison.Ordinal)))
+            if (i == lines.Length - 1 && (substack && row.Length == 0
+                || indent is not null && (row.Length == 0 || row.EndsWith(@"\ ", StringComparison.Ordinal))))
                 result.Append("{}");
         }
+        if (substack) return result.Append('}').ToString();
         if (indent is not null) result.Append(EditorIndent.NewLine).Append(indent);
         return result + @"\end" + Braces(name);
     }
 
     private static string Matrix(XElement node, Style style, string name = "matrix")
     {
-        // A matrix inside \scriptstyle or smallmatrix comes from smallmatrix, which adds no size switch there.
+        // A matrix inside a script-style switch or stack needs no further size switch.
         if (name == "matrix" && style.Switched) name = "smallmatrix";
         var small = name == "smallmatrix";
         var options = VerticalPosition(node);
         var groups = node.Element(M + "mPr")?.Element(M + "mcs");
-        if (name != "cases" && (groups is not null || options.Length != 0))
+        var rows = node.Elements(M + "mr").ToArray();
+        // Only a plain matrix can be a stack. Keep delimiter environments and cases intact.
+        if (name is "matrix" or "smallmatrix" && Property(node, "baseJc") is null
+            && (style.Level == 1 && rows.Length > 1 || small && style.Level == 0 && groups is not null)
+            && rows.All(row => row.Elements(M + "e").Count() == 1) && (groups is null || SingleLeftColumn(groups)))
+        {
+            name = groups is null ? "substack" : "subarray";
+            options = groups is null ? "" : "{l}";
+            small = true;
+        }
+        else if (name != "cases" && (groups is not null || options.Length != 0))
         {
             name = "array";
             // Padding, if present, is already written as EN SPACE runs on the outside.
@@ -356,13 +369,18 @@ public static partial class OmmlLatexWriter
             }
             options += Braces(spec.Append("@{}").ToString());
         }
-        var rows = node.Elements(M + "mr").ToArray();
-        var indent = rows.Length > 1 ? style.Indent : null;
+        var indent = rows.Length > 1 && name != "substack" ? style.Indent : null;
         var cellStyle = small ? style.WithSize(false, false, Math.Max(1, style.Level)).InSwitch
             : style.WithSize(false, style.FullSize);
         if (indent is not null) cellStyle = cellStyle.Indented;
         return Environment(name, options, rows.Select(row =>
             Row(row.Elements(M + "e").Select(cell => Sequence(cell, cellStyle)))), indent);
+    }
+
+    private static bool SingleLeftColumn(XElement groups)
+    {
+        var columns = groups.Elements(M + "mc").ToArray();
+        return columns.Length == 1 && Property(columns[0], "count") == "1" && Property(columns[0], "mcJc") == "left";
     }
 
     // Alignment markers inside a font or color command carry its properties.
