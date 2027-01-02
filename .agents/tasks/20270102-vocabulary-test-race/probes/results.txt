@@ -18,3 +18,11 @@ Probes for 20270102-vocabulary-test-race (issue #99), 2027-01-02, main 204974c.
 
 4. Full Core suite with prototype.diff.txt (stress class removed): 7607 of 7607 passed, 36 s, twice
    (main: 7607 passed, 35 s). dotnet format --verify-no-changes --severity info on the test project: no changes.
+
+5. Run order (after the first spec review). order.cs.txt copied into CorrectEqn.Core.Tests/Editor/TempOrderProbe.cs
+   with prototype.diff.txt applied: two classes of their own (A, B: 2 s each) and one class in
+   VocabularyCacheCollection (S: 0.5 s) log their start and end times; dotnet test filtered to the three, twice:
+     19:37:01.150 A start / 01.154 B start / 03.152 A end / 03.167 B end / 03.173 S start / 03.680 S end
+     19:37:12.972 B start / 12.975 A start / 14.981 A end / 14.981 B end / 15.011 S start / 15.525 S end
+   A and B overlap; S starts after both have ended, in both runs.
+   (The log path in order.cs.txt is written as the temp folder here; the runs used a scratch folder.)

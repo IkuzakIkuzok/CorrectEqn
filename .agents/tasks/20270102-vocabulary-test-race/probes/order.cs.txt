@@ -1,0 +1,28 @@
+using System;
+using System.IO;
+using System.Threading;
+using Xunit;
+
+namespace CorrectEqn.Core.Tests.Editor;
+
+// TEMPORARY probe for issue #99; not to be committed.
+public sealed class TempParallelA
+{
+    [Fact]
+    public void Runs() { Log("A start"); Thread.Sleep(2000); Log("A end"); }
+    private static readonly object gate = new();
+    internal static void Log(string what) { lock (gate) File.AppendAllText(Path.Combine(Path.GetTempPath(), "order.log"), DateTime.Now.ToString("HH:mm:ss.fff") + " " + what + Environment.NewLine); }
+}
+
+public sealed class TempParallelB
+{
+    [Fact]
+    public void Runs() { TempParallelA.Log("B start"); Thread.Sleep(2000); TempParallelA.Log("B end"); }
+}
+
+[Collection(VocabularyCacheCollection.Name)]
+public sealed class TempSerial
+{
+    [Fact]
+    public void Runs() { TempParallelA.Log("S start"); Thread.Sleep(500); TempParallelA.Log("S end"); }
+}
