@@ -1,0 +1,6 @@
+- [Codex] Stored cell limits and tag restrictions on each row (keeps nested environments independent).
+- [Codex] Recorded pair boundaries during parsing and inserted required gaps after numbering was known (avoids counting literal ampersands).
+- [Codex] Shared invariant column-count validation between alignment environments and `\hdotsfor` (keeps numeric rules consistent).
+- [Codex] Recorded `\hdotsfor` approximations with their parsed arguments (preserves distinct spellings without reparsing).
+- [Codex] Detected gapless arrays across normalized rows before writing (preserves explicit spacing throughout the array).
+- [Codex] Added `AmsmathAlignmentTests` and extended existing specialized test classes (keeps related coverage together).
