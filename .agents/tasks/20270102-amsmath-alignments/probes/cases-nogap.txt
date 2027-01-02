@@ -1,0 +1,5 @@
+\begin{align*}a&=b&c&=d\end{align*}	display
+\begin{align}a&=b&c&=d\\e&=f&g&=h\end{align}	display
+\begin{aligned}a&=b&c&=d\end{aligned}	display
+x+\begin{aligned}a&=b&c&=d\end{aligned}	display
+\begin{align*}a&=b&c&=d&e&=f\end{align*}	display

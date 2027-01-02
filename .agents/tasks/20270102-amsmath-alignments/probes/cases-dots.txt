@@ -1,0 +1,8 @@
+\color{red}\begin{matrix}a&\hdotsfor{1}\end{matrix}	\color{red}\begin{matrix}a&\ldots\end{matrix}	
+\textcolor{red}{\begin{matrix}a&\hdotsfor{2}\end{matrix}}	\textcolor{red}{\begin{matrix}a&\ldots&\ldots\end{matrix}}	
+\mathbf{\begin{matrix}a&\hdotsfor{1}\end{matrix}}	\mathbf{\begin{matrix}a&\ldots\end{matrix}}	
+\begin{matrix}\color{red}a&\hdotsfor{1}\end{matrix}	\begin{matrix}\color{red}a&\ldots\end{matrix}	
+x_{\begin{matrix}a&\hdotsfor{1}\end{matrix}}	x_{\begin{matrix}a&\ldots\end{matrix}}	
+\begin{matrix}a&b\\\hdotsfor{2}\end{matrix}	\begin{matrix}a&b\\\ldots&\ldots\end{matrix}	display
+\begin{vmatrix}a&b\\\hdotsfor{2}\\\end{vmatrix}	\begin{vmatrix}a&b\\\ldots&\ldots\\\end{vmatrix}	
+\begin{matrix}\hdotsfor{2}\\a\end{matrix}	\begin{matrix}\ldots&\ldots\\a\end{matrix}	

@@ -1,0 +1,22 @@
+% LaTeX reference for 20270102-amsmath-alignments (pdflatex, TeX Live 2024; read by eye next to the Word renders).
+\documentclass{article}
+\usepackage{amsmath}
+\begin{document}
+A1 align*:
+\begin{align*}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{align*}
+A2 alignat*\{2\}:
+\begin{alignat*}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignat*}
+A3 alignat\{2\} numbered:
+\begin{alignat}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignat}
+A4 flalign*:
+\begin{flalign*}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{flalign*}
+A5 flalign numbered:
+\begin{flalign}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{flalign}
+A6 xalignat\{2\}:
+\begin{xalignat}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{xalignat}
+H1 hdotsfor:
+\[\begin{pmatrix}a_{11}&a_{12}&a_{13}\\\hdotsfor{3}\\a_{31}&a_{32}&a_{33}\end{pmatrix}\quad
+\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&\hdotsfor{2}\\a_{31}&a_{32}&a_{33}\end{pmatrix}\]
+C1 cfrac l, c, r:
+\[\cfrac[l]{1}{x+\cfrac{1}{y}}\quad\cfrac{1}{x+\cfrac{1}{y}}\quad\cfrac[r]{1}{x+\cfrac{1}{y}}\]
+\end{document}

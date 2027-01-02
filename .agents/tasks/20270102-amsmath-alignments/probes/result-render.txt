@@ -1,0 +1,34 @@
+Render checks for 20270102-amsmath-alignments (hidden Word 16.0, 2027-01-02), read by eye. Every sample was inserted
+and survived saving and reopening ("missing: none" for each case).
+
+render-pairs.tsv (probes/render-transformed.ps1 with main's Core c9a1c05; "nogap" removes the U+2003 runs align puts
+before every second "&", "maxdist" adds m:maxDist 1 without a number):
+- A1 (align*, gaps): the pairs a \quad apart: "a = b    cc = d" / "aaa = bbb    c = ddd".
+- A2 (nogap), A13 (nogap, \quad at the start of the third cell), A14 (inline aligned, nogap): the pairs touch, as in
+  LaTeX's alignat* (latex-reference.tex, A2): "=b" is padded to the width of "=bbb", then "cc" / "c" right-aligned in
+  the next column. A13 looks as A2 with the \quad added before "cc", and "c" right-aligned under "cc".
+- A3 (align, numbered, gaps) and A4 (the same, nogap): the same picture: the pairs spread across the line, the numbers
+  at the right margin.
+- A5 (align*, maxdist) and A6 (nogap, maxdist): spread as A3, without numbers.
+- A7 (one pair, maxdist), A8 (gather*, maxdist): centred, as without maxDist.
+- A9 (nogap, number on the second row only): spread as A4.
+- A10 (one row, three pairs, nogap): "a = bcc = de = f", the pairs touch.
+- A11 (three pairs, nogap, maxdist): the pairs at equal distances across the line, with the same space at both edges,
+  as LaTeX spreads align (latex-reference.tex, A1).
+- A12 (three pairs, gaps): "a = b    cc = d    e = f".
+- A15 (align*, "&a=b&&cc=d", gaps) and A16 (nogap): A15 two left-aligned columns a \quad apart; A16 the second column
+  right after the widest first entry ("aaa = bbbc = ddd"), as LaTeX's alignat* with the same source.
+- A17 (align, "&a=b&&cc=d", numbered): spread.
+
+render.tsv (probes/render-transformed.ps1 with the prototype Core, no transforms):
+- HB1 (\hdotsfor as low dots in every spanned cell): a row of "…" under each column, in the whole row and in the two
+  last cells; HA1 (low dots in the first cell only): "…" in the first spanned cell and the other cells empty.
+  LaTeX (latex-reference.tex, H1) draws one dotted line across the spanned cells; HB1 is closer to it.
+- HB2 (the same in smallmatrix, inline): script-size "…" under each column.
+- P1 (alignat*{2}, display): as A2. P2 (alignedat[t]{2} inline after "x+"): the first row on the text baseline, the
+  pairs touching. P3 (alignedat{2} with \tag{1}): the pairs touch, the number at the right margin. P4 (alignat*{2},
+  "&a=b&&cc=d"): as A16. P5 (alignat{1}, numbered): as align with one pair.
+
+latex-reference.tex (pdflatex): A2 alignat* and A3 numbered alignat keep the pairs touching (A3 with the numbers at the
+right margin); A4/A5 flalign set the first pair flush left and the last flush right; A6 xalignat is drawn as align;
+C1 \cfrac[l] and [r] put the numerator 1 at the left or right end of the rule.

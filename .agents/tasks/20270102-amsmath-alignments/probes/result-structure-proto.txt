@@ -1,0 +1,20 @@
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*} (Display) => <oMath><eqArr><e><r><t xml:space="preserve">a</t></r><r><t xml:space="preserve">&amp;</t></r><r><t xml:space="preserve">=</t></r><r><t xml:space="preserve">b</t></r><r><t xml:space="preserve">&amp;</t></r><r><t xml:space="preserve">c</t></r><r><t xml:space="preserve">&amp;</t></r><r><t xml:space="preserve">=</t></r><r><t xml:space="preserve">d</t></r></e></eqArr></oMath>
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat} (Inline) => <oMath><eqArr><e><r><t xml:space="preserve">a</t></r><r><t xml:space="preserve">&amp;</t></r><r><t xml:space="preserve">=</t></r><r><t xml:space="preserve">b</t></r><r><t xml:space="preserve">&amp;</t></r><r><t xml:space="preserve">c</t></r><r><t xml:space="preserve">&amp;</t></r><r><t xml:space="preserve">=</t></r><r><t xml:space="preserve">d</t></r></e></eqArr></oMath>
+\begin{xalignat*}{2}a&=b&c&=d\end{xalignat*} (Display) => <oMath><eqArr><e><r><t xml:space="preserve">a</t></r><r><t xml:space="preserve">&amp;</t></r><r><t xml:space="preserve">=</t></r><r><t xml:space="preserve">b</t></r><r><t xml:space="preserve"> </t></r><r><t xml:space="preserve">&amp;</t></r><r><t xml:space="preserve">c</t></r><r><t xml:space="preserve">&amp;</t></r><r><t xml:space="preserve">=</t></r><r><t xml:space="preserve">d</t></r></e></eqArr></oMath>
+alignat* and alignedat eqArr equal: True
+\begin{split}a&=b&c&=d\end{split} (Display) => \begin{alignat*}{2}
+  a &= b & c &= d
+\end{alignat*}
+\begin{equation}\begin{split}a&=b&c&=d\end{split}\end{equation} (Display) => \begin{equation}
+  \begin{alignedat}{2}a &= b & c &= d\end{alignedat}
+\end{equation}
+\begin{split}a&=b\\c&=d\end{split} (Display) => \begin{align*}
+  a &= b\\
+  c &= d
+\end{align*}
+Read \begin{alignat*}{2}a&=b\end{alignat*} covers=True => Display [\begin{alignat*}{2}a&=b\end{alignat*}]
+Read \begin{alignat*}{2}a&=b\end{alignat*} covers=False => ERR DisplayRequiresWholeParagraph@0 
+Read \begin{flalign}a&=b\end{flalign} covers=True => Display [\begin{flalign}a&=b\end{flalign}]
+Read \begin{flalign}a&=b\end{flalign} covers=False => ERR DisplayRequiresWholeParagraph@0 
+Read \begin{xxalignat}{1}a&=b\end{xxalignat} covers=True => Display [\begin{xxalignat}{1}a&=b\end{xxalignat}]
+Read \begin{xxalignat}{1}a&=b\end{xxalignat} covers=False => ERR DisplayRequiresWholeParagraph@0 

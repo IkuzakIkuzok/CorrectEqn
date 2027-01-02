@@ -1,0 +1,13 @@
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	c	x
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	=b
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	2
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	c	x&y
+x+\begin{alignedat}[t]{2}a&=b&c&=d\end{alignedat}	d	e
+\begin{matrix}a&\hdotsfor{2}\end{matrix}	a
+\begin{matrix}a&\hdotsfor{2}\end{matrix}	\hdotsfor{2}
+\cfrac[l]{1}{x}	x	y
+\cfrac[l]{1}{x}	l
+a\displaybreak b	b
+\begin{align*}a&=b&c&=d\end{align*}	c	x
+$$\begin{alignat*}{2}a&=b&c&=d\end{alignat*}$$	c	x
+$$\begin{align*}a&=b&c&=d\end{align*}$$	c	x

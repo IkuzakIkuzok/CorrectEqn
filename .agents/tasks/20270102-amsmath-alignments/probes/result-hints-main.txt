@@ -1,0 +1,51 @@
+\cfrac[c]{1}{2+x}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[ c ]{1}{2+x}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac [c]{1}{2+x}	S:ERR UnsupportedCommand@7 \cfrac	A:ERR UnsupportedCommand@7 \cfrac
+\cfrac[l]{1}{2+x}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[r]{1}{2+x}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[l]{1}{2+\cfrac[r]{1}{x}}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[x]{1}{2}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[]{1}{2}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[lr]{1}{2}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[L]{1}{2}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[l{1}{2}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+x+\cfrac[l]{1}{2}	S:ERR UnsupportedCommand@8 \cfrac	A:ERR UnsupportedCommand@8 \cfrac
+\begin{matrix}a&b&c\\d&\hdotsfor{2}\end{matrix}	S:ERR UnsupportedCommand@23 \hdotsfor	A:ERR UnsupportedCommand@23 \hdotsfor
+\begin{pmatrix}a&b&c\\\hdotsfor{3}\\d&e&f\end{pmatrix}	S:ERR UnsupportedCommand@22 \hdotsfor	A:ERR UnsupportedCommand@22 \hdotsfor
+\begin{matrix}\hdotsfor{2}&c\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}\hdotsfor[2]{2}&c\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}\hdotsfor[1.5]{2}\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}\hdotsfor[x]{2}\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}\hdotsfor{0}\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}\hdotsfor{x}\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}\hdotsfor 2\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}\hdotsfor{ 2 }\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}\hdotsfor\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}\hdotsfor{2}x\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}x\hdotsfor{2}\end{matrix}	S:ERR UnsupportedCommand@15 \hdotsfor	A:ERR UnsupportedCommand@15 \hdotsfor
+\begin{matrix} \hdotsfor{2} \end{matrix}	S:ERR UnsupportedCommand@15 \hdotsfor	A:ERR UnsupportedCommand@15 \hdotsfor
+\begin{array}{cc}a&\hdotsfor{2}\end{array}	S:ERR UnsupportedCommand@19 \hdotsfor	A:ERR UnsupportedCommand@19 \hdotsfor
+\begin{array}{ccc}a&\hdotsfor{2}\end{array}	S:ERR UnsupportedCommand@20 \hdotsfor	A:ERR UnsupportedCommand@20 \hdotsfor
+\begin{smallmatrix}a&\hdotsfor{2}\end{smallmatrix}	S:ERR UnsupportedCommand@21 \hdotsfor	A:ERR UnsupportedCommand@21 \hdotsfor
+\begin{cases}a&\hdotsfor{1}\end{cases}	S:ERR UnsupportedCommand@15 \hdotsfor	A:ERR UnsupportedCommand@15 \hdotsfor
+\begin{subarray}{c}\hdotsfor{1}\end{subarray}	S:ERR UnsupportedCommand@19 \hdotsfor	A:ERR UnsupportedCommand@19 \hdotsfor
+x_{\substack{\hdotsfor{1}}}	S:ERR UnsupportedCommand@13 \hdotsfor	A:ERR UnsupportedCommand@13 \hdotsfor
+\hdotsfor{2}	S:ERR UnsupportedCommand@0 \hdotsfor	A:ERR UnsupportedCommand@0 \hdotsfor
+\begin{aligned}a&\hdotsfor{2}\end{aligned}	S:ERR UnsupportedCommand@17 \hdotsfor	A:ERR UnsupportedCommand@17 \hdotsfor
+\begin{matrix}a&b\\\hdotsfor{2}\\c&\hdotsfor{1}\\\hdotsfor{3}\end{matrix}	S:ERR UnsupportedCommand@19 \hdotsfor	A:ERR UnsupportedCommand@19 \hdotsfor
+\begin{matrix}{\hdotsfor{2}}\end{matrix}	S:ERR UnsupportedCommand@15 \hdotsfor	A:ERR UnsupportedCommand@15 \hdotsfor
+\begin{align}a&=b\displaybreak\\c&=d\end{align}	S:ERR UnsupportedCommand@17 \displaybreak	A:ERR UnsupportedCommand@17 \displaybreak
+\begin{align}a&=b\displaybreak[2]\\c&=d\end{align}	S:ERR UnsupportedCommand@17 \displaybreak	A:ERR UnsupportedCommand@17 \displaybreak
+\begin{align}a&=b\displaybreak[9]\\c&=d\end{align}	S:ERR UnsupportedCommand@17 \displaybreak	A:ERR UnsupportedCommand@17 \displaybreak
+\begin{equation}a=b\displaybreak\end{equation}	S:ERR UnsupportedCommand@19 \displaybreak	A:ERR UnsupportedCommand@19 \displaybreak
+a\displaybreak b	S:ERR UnsupportedCommand@1 \displaybreak	A:ERR UnsupportedCommand@1 \displaybreak
+\begin{align}a&=b\tag{1}\raisetag{2pt}\\c&=d\end{align}	S:ERR UnsupportedCommand@24 \raisetag	A:ERR UnsupportedCommand@24 \raisetag
+a\raisetag{1ex}b	S:ERR UnsupportedCommand@1 \raisetag	A:ERR UnsupportedCommand@1 \raisetag
+\begin{multline}a\\\shoveleft{b}\\c\end{multline}	S:ERR UnsupportedEnvironment@0 multline	A:ERR UnsupportedCommand@19 \shoveleft
+\begin{multline*}a\\\shoveright{b+c}\\c\end{multline*}	S:ERR UnsupportedEnvironment@0 multline*	A:ERR UnsupportedCommand@20 \shoveright
+\shoveleft{x}	S:ERR UnsupportedCommand@0 \shoveleft	A:ERR UnsupportedCommand@0 \shoveleft
+\begin{align}a&=b\displaybreak\\c&=d\raisetag{2pt}\end{align}	S:ERR UnsupportedCommand@17 \displaybreak	A:ERR UnsupportedCommand@17 \displaybreak
+\cfrac[	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[x]{a}{b}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\begin{align*}a&=b\label{eq:x}\end{align*}	W=\begin{align*}\n  a &= b\n\end{align*}	R=SAME

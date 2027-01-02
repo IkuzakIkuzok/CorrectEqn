@@ -1,0 +1,18 @@
+# Render samples for 20270102-amsmath-alignments (main Core + transforms). Compare the spacing between column pairs.
+A1	Display	-	\begin{align*}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{align*}
+A2	Display	nogap	\begin{align*}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{align*}
+A3	Display	-	\begin{align}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{align}
+A4	Display	nogap	\begin{align}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{align}
+A5	Display	maxdist	\begin{align*}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{align*}
+A6	Display	nogap,maxdist	\begin{align*}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{align*}
+A7	Display	maxdist	\begin{align*}a&=b\\aaa&=bbb\end{align*}
+A8	Display	maxdist	\begin{gather*}a=b\\aaa=bbb\end{gather*}
+A9	Display	nogap	\begin{align}a&=b&cc&=d\notag\\aaa&=bbb&c&=ddd\end{align}
+A10	Display	nogap	\begin{align*}a&=b&cc&=d&e&=f\end{align*}
+A11	Display	nogap,maxdist	\begin{align*}a&=b&cc&=d&e&=f\end{align*}
+A12	Display	-	\begin{align*}a&=b&cc&=d&e&=f\end{align*}
+A13	Display	nogap	\begin{align*}a&=b&\quad cc&=d\\aaa&=bbb&c&=ddd\end{align*}
+A14	Inline	nogap	\begin{aligned}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{aligned}
+A15	Display	-	\begin{align*}&a=b&&cc=d\\&aaa=bbb&&c=ddd\end{align*}
+A16	Display	nogap	\begin{align*}&a=b&&cc=d\\&aaa=bbb&&c=ddd\end{align*}
+A17	Display	-	\begin{align}&a=b&&cc=d\\&aaa=bbb&&c=ddd\end{align}

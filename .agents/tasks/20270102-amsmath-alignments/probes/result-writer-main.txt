@@ -1,0 +1,17 @@
+L1	ERR OmmlNotWritableException m:t
+L2	ERR OmmlNotWritableException m:t
+L3	\begin{aligned}a &= b & c &= d\end{aligned}	again: same
+L4	ERR OmmlNotWritableException m:t
+L5	ERR OmmlNotWritableException m:t
+L6	ERR OmmlNotWritableException m:t
+L7	\begin{aligned}a &= b & c\end{aligned}	again: same
+L8	\begin{align*}\n  a &= b & c &= d\\\n  e &= f\n\end{align*}	again: same
+L9	ERR OmmlNotWritableException m:t
+L10	ERR OmmlNotWritableException m:t
+L11	ERR OmmlNotWritableException m:t
+L12	ERR OmmlNotWritableException m:t
+L13	ERR OmmlNotWritableException m:t
+L14	ERR OmmlNotWritableException m:t
+L15	ERR OmmlNotWritableException m:t
+L16	\begin{align*}\n  a &= b & c &= d\n\end{align*}	again: same
+L17	ERR OmmlNotWritableException m:t

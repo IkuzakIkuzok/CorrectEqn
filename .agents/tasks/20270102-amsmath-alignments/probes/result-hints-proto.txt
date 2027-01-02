@@ -1,0 +1,51 @@
+\cfrac[c]{1}{2+x}	S:SAME	W=\frac{1}{2+x}	R=SAME	A:SAME
+\cfrac[ c ]{1}{2+x}	S:SAME	W=\frac{1}{2+x}	R=SAME	A:SAME
+\cfrac [c]{1}{2+x}	S:SAME	W=\frac{1}{2+x}	R=SAME	A:SAME
+\cfrac[l]{1}{2+x}	S:ERR UnsupportedCommand@6 \cfrac	A:approx[\cfrac[…]{a}{b}->\cfrac{a}{b}(Replacement)]	A:SAME
+\cfrac[r]{1}{2+x}	S:ERR UnsupportedCommand@6 \cfrac	A:approx[\cfrac[…]{a}{b}->\cfrac{a}{b}(Replacement)]	A:SAME
+\cfrac[l]{1}{2+\cfrac[r]{1}{x}}	S:ERR UnsupportedCommand@6 \cfrac	A:approx[\cfrac[…]{a}{b}->\cfrac{a}{b}(Replacement)]	A:SAME
+\cfrac[x]{1}{2}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[]{1}{2}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[lr]{1}{2}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[L]{1}{2}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\cfrac[l{1}{2}	S:ERR UnclosedOptionalArgument@6 \cfrac	A:ERR UnclosedOptionalArgument@6 \cfrac
+x+\cfrac[l]{1}{2}	S:ERR UnsupportedCommand@8 \cfrac	A:approx[\cfrac[…]{a}{b}->\cfrac{a}{b}(Replacement)]
+\begin{matrix}a&b&c\\d&\hdotsfor{2}\end{matrix}	S:ERR UnsupportedCommand@23 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{pmatrix}a&b&c\\\hdotsfor{3}\\d&e&f\end{pmatrix}	S:ERR UnsupportedCommand@22 \hdotsfor	A:approx[\hdotsfor{3}->\ldots & \ldots & \ldots(Replacement)]	A:SAME
+\begin{matrix}\hdotsfor{2}&c\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{matrix}\hdotsfor[2]{2}&c\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{matrix}\hdotsfor[1.5]{2}\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{matrix}\hdotsfor[x]{2}\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR MisplacedToken@24 
+\begin{matrix}\hdotsfor{0}\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR MisplacedToken@24 
+\begin{matrix}\hdotsfor{x}\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR MisplacedToken@24 
+\begin{matrix}\hdotsfor 2\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{matrix}\hdotsfor{ 2 }\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{matrix}\hdotsfor\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR MisplacedToken@23 
+\begin{matrix}\hdotsfor{2}x\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR MisplacedToken@26 
+\begin{matrix}x\hdotsfor{2}\end{matrix}	S:ERR UnsupportedCommand@15 \hdotsfor	A:ERR MisplacedToken@15 
+\begin{matrix} \hdotsfor{2} \end{matrix}	S:ERR UnsupportedCommand@15 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{array}{cc}a&\hdotsfor{2}\end{array}	S:ERR UnsupportedCommand@19 \hdotsfor	A:ERR MisplacedToken@19 
+\begin{array}{ccc}a&\hdotsfor{2}\end{array}	S:ERR UnsupportedCommand@20 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{smallmatrix}a&\hdotsfor{2}\end{smallmatrix}	S:ERR UnsupportedCommand@21 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{cases}a&\hdotsfor{1}\end{cases}	S:ERR UnsupportedCommand@15 \hdotsfor	A:approx[\hdotsfor{1}->\ldots(Replacement)]	A:SAME
+\begin{subarray}{c}\hdotsfor{1}\end{subarray}	S:ERR UnsupportedCommand@19 \hdotsfor	A:ERR MisplacedToken@19 
+x_{\substack{\hdotsfor{1}}}	S:ERR UnsupportedCommand@13 \hdotsfor	A:ERR MisplacedToken@13 
+\hdotsfor{2}	S:ERR UnsupportedCommand@0 \hdotsfor	A:ERR MisplacedToken@0 
+\begin{aligned}a&\hdotsfor{2}\end{aligned}	S:ERR UnsupportedCommand@17 \hdotsfor	A:ERR MisplacedToken@17 
+\begin{matrix}a&b\\\hdotsfor{2}\\c&\hdotsfor{1}\\\hdotsfor{3}\end{matrix}	S:ERR UnsupportedCommand@19 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement);\hdotsfor{1}->\ldots(Replacement);\hdotsfor{3}->\ldots & \ldots & \ldots(Replacement)]
+\begin{matrix}{\hdotsfor{2}}\end{matrix}	S:ERR UnsupportedCommand@15 \hdotsfor	A:ERR MisplacedToken@15 
+\begin{align}a&=b\displaybreak\\c&=d\end{align}	S:ERR UnsupportedCommand@17 \displaybreak	A:approx[\displaybreak->(Replacement)]	A:SAME
+\begin{align}a&=b\displaybreak[2]\\c&=d\end{align}	S:ERR UnsupportedCommand@17 \displaybreak	A:approx[\displaybreak->(Replacement)]	A:SAME
+\begin{align}a&=b\displaybreak[9]\\c&=d\end{align}	S:ERR UnsupportedCommand@17 \displaybreak	A:approx[\displaybreak->(Replacement)]	A:SAME
+\begin{equation}a=b\displaybreak\end{equation}	S:ERR UnsupportedCommand@19 \displaybreak	A:approx[\displaybreak->(Replacement)]	A:SAME
+a\displaybreak b	S:ERR UnsupportedCommand@1 \displaybreak	A:approx[\displaybreak->(Replacement)]	A:SAME
+\begin{align}a&=b\tag{1}\raisetag{2pt}\\c&=d\end{align}	S:ERR UnsupportedCommand@24 \raisetag	A:approx[\raisetag{…}->(Replacement)]	A:SAME
+a\raisetag{1ex}b	S:ERR UnsupportedCommand@1 \raisetag	A:approx[\raisetag{…}->(Replacement)]	A:SAME
+\begin{multline}a\\\shoveleft{b}\\c\end{multline}	S:ERR UnsupportedEnvironment@0 multline	A:approx[\shoveleft{x}->x(Replacement);\begin{multline}->\begin{gather}(Replacement)]	A:SAME
+\begin{multline*}a\\\shoveright{b+c}\\c\end{multline*}	S:ERR UnsupportedEnvironment@0 multline*	A:approx[\shoveright{x}->x(Replacement);\begin{multline*}->\begin{gather*}(Replacement)]	A:SAME
+\shoveleft{x}	S:ERR UnsupportedCommand@0 \shoveleft	A:approx[\shoveleft{x}->x(Replacement)]	A:SAME
+\begin{align}a&=b\displaybreak\\c&=d\raisetag{2pt}\end{align}	S:ERR UnsupportedCommand@17 \displaybreak	A:approx[\displaybreak->(Replacement);\raisetag{…}->(Replacement)]
+\cfrac[	S:ERR UnclosedOptionalArgument@6 \cfrac	A:ERR UnclosedOptionalArgument@6 \cfrac
+\cfrac[	S:ERR UnclosedOptionalArgument@6 \cfrac	A:ERR UnclosedOptionalArgument@6 \cfrac
+\cfrac[x]{a}{b}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\begin{align*}a&=b\label{eq:x}\end{align*}	W=\begin{align*}\n  a &= b\n\end{align*}	R=SAME

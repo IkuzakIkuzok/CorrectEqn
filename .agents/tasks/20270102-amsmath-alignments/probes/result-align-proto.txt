@@ -1,0 +1,64 @@
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	W=\begin{alignat*}{2}\n  a &= b & c &= d\n\end{alignat*}	R=SAME
+\begin{alignat*}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignat*}	W=\begin{alignat*}{2}\n  a &= b & cc &= d\\\n  aaa &= bbb & c &= ddd\n\end{alignat*}	R=SAME
+\begin{alignat*}{2}a&=b\\c&=d\end{alignat*}	S:SAME	W=\begin{align*}\n  a &= b\\\n  c &= d\n\end{align*}	R=SAME	A:SAME
+\begin{alignat}{1}a&=b\\c&=d\end{alignat}	S:SAME	W=\begin{align}\n  a &= b\\\n  c &= d\n\end{align}	R=SAME	A:SAME
+\begin{alignat}{2}a&=b&c&=d\end{alignat}	S:ERR UnsupportedEnvironment@0 alignat	A:approx[\begin{alignat}{…}->\begin{align}(Replacement)]	A:SAME
+\begin{alignat}{2}a&=b&c&=d\notag\end{alignat}	S:SAME	W=\begin{alignat*}{2}\n  a &= b & c &= d\n\end{alignat*}	R=SAME	A:SAME
+\begin{alignat}{2}a&=b&c&=d\notag\\e&=f\end{alignat}	S:ERR UnsupportedEnvironment@0 alignat	A:approx[\begin{alignat}{…}->\begin{align}(Replacement)]
+\begin{alignat*}{2}a&=b&c&=d\tag{1}\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:approx[\begin{alignat*}{…}->\begin{align*}(Replacement)]	A:SAME
+\begin{alignat*}{2}a&=b\tag{1}\\c&=d&e&=f\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:approx[\begin{alignat*}{…}->\begin{align*}(Replacement)]
+\begin{alignat*}{2}a&=b&c&=d&e&=f\end{alignat*}	S:ERR MisplacedToken@28 	A:ERR MisplacedToken@28 
+\begin{alignat*}{3}a&=b&c&=d&e&=f\end{alignat*}	W=\begin{alignat*}{3}\n  a &= b & c &= d & e &= f\n\end{alignat*}	R=SAME
+\begin{alignat*}{ 2 }a&=b&c&=d\end{alignat*}	S:SAME	W=\begin{alignat*}{2}\n  a &= b & c &= d\n\end{alignat*}	R=SAME	A:SAME
+\begin{alignat*}{02}a&=b&c&=d\end{alignat*}	S:SAME	W=\begin{alignat*}{2}\n  a &= b & c &= d\n\end{alignat*}	R=SAME	A:SAME
+\begin{alignat*}{0}a\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*{0}	A:ERR UnsupportedEnvironment@0 alignat*{0}
+\begin{alignat*}{x}a\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*{x}	A:ERR UnsupportedEnvironment@0 alignat*{x}
+\begin{alignat*}{}a\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*{}	A:ERR UnsupportedEnvironment@0 alignat*{}
+\begin{alignat*}{1000}a\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*{1000}	A:ERR UnsupportedEnvironment@0 alignat*{1000}
+\begin{alignat*}{999}a&=b\end{alignat*}	W=\begin{align*}\n  a &= b\n\end{align*}	R=SAME
+\begin{alignat*}2a&=b\end{alignat*}	S:ERR MissingArgument@16 \begin	A:ERR MissingArgument@16 \begin
+\begin{alignat*}[t]{2}a&=b\end{alignat*}	S:ERR MissingArgument@16 \begin	A:ERR MissingArgument@16 \begin
+\begin{alignat*}{2}[x]&=b\end{alignat*}	W=\begin{align*}\n  [x] &= b\n\end{align*}	R=SAME
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	S:ERR MisplacedToken@0 	A:ERR MisplacedToken@0 
+x\begin{alignat*}{2}a&=b\end{alignat*}	S:ERR DisplayEnvironmentNotAlone@1 	A:ERR DisplayEnvironmentNotAlone@1 
+\begin{alignat*}{2}a&=b\end{alignat*}x	S:ERR DisplayEnvironmentNotAlone@37 	A:ERR DisplayEnvironmentNotAlone@37 
+\begin{alignat*}{2}&a=b&&c=d\\&aaa=bbb&&c=ddd\end{alignat*}	W=\begin{alignat*}{2}\n  & a=b & & c=d\\\n  & aaa=bbb & & c=ddd\n\end{alignat*}	R=SAME
+\begin{alignat*}{2}a&=b\quad&c&=d\end{alignat*}	S:SAME	W=\begin{align*}\n  a &= b & c &= d\n\end{align*}	R=SAME	A:SAME
+\begin{alignat*}{2}a&=b&\quad c&=d\end{alignat*}	W=\begin{alignat*}{2}\n  a &= b & \quad c &= d\n\end{alignat*}	R=SAME
+\begin{alignat*}{2}a&=b&c&\le d\end{alignat*}	W=\begin{alignat*}{2}\n  a &= b & c &\leq d\n\end{alignat*}	R=SAME
+\begin{alignat*}{1}a\&b&=c\end{alignat*}	W=\begin{align*}\n  a\&b &= c\n\end{align*}	R=SAME
+\color{red}\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	W=\color[HTML]{FF0000}\begin{alignat*}{2}\n  \color[HTML]{FF0000}a & \color[HTML]{FF0000}=b & \color[HTML]{FF0000}c & \color[HTML]{FF0000}=d\n\end{alignat*}	R=SAME
+\begin{alignat*}{2}a&=b\label{eq:x}&c&=d\end{alignat*}	W=\begin{alignat*}{2}\n  a &= b & c &= d\n\end{alignat*}	R=SAME
+\begin{alignat}{2}a&=b\label{eq:x}\\c&=d\end{alignat}	W=\begin{align}\n  a &= b\label{eq:x}\\\n  c &= d\n\end{align}	R=SAME
+\begin{alignat*}{2}a&=\begin{alignedat}{2}x&=y&z&=w\end{alignedat}\end{alignat*}	W=\begin{align*}\n  a &= \begin{alignedat}{2}x &= y & z &= w\end{alignedat}\n\end{align*}	R=SAME
+\begin{alignat*}{2}a&=b\\\displaybreak c&=d\end{alignat*}	S:ERR UnsupportedCommand@25 \displaybreak	A:approx[\displaybreak->(Replacement)]
+\begin{alignat*}{2}a&=b\end{alignat}	S:ERR UnbalancedGroup@36 	A:ERR UnbalancedGroup@36 
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}	W=\begin{alignedat}{2}a &= b & c &= d\end{alignedat}	R=SAME
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}	W=\begin{alignat*}{2}\n  a &= b & c &= d\n\end{alignat*}	R=SAME
+x+\begin{alignedat}{2}a&=b&c&=d\\e&=f\end{alignedat}	W=x+\begin{alignedat}{2}\n  a &= b & c &= d\\\n  e &= f\n\end{alignedat}	R=SAME
+\begin{alignedat}[t]{2}a&=b&c&=d\\e&=f\end{alignedat}	W=\begin{alignedat}[t]{2}\n  a &= b & c &= d\\\n  e &= f\n\end{alignedat}	R=SAME
+\begin{alignedat}[b]{2}a&=b\\e&=f\end{alignedat}	S:SAME	W=\begin{aligned}[b]\n  a &= b\\\n  e &= f\n\end{aligned}	R=SAME	A:SAME
+\begin{alignedat}[c]{1}a&=b\\e&=f\end{alignedat}	S:SAME	W=\begin{aligned}\n  a &= b\\\n  e &= f\n\end{aligned}	R=SAME	A:SAME
+\begin{alignedat}[x]{1}a&=b\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat[x]	A:ERR UnsupportedEnvironment@0 alignedat[x]
+\begin{alignedat}{2}[t]a&=b\end{alignedat}	W=\begin{aligned}{}[t]a &= b\end{aligned}	R=SAME
+\begin{alignedat}{1}a&=b&c&=d\end{alignedat}	S:ERR MisplacedToken@24 	A:ERR MisplacedToken@24 
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\tag{1}	W=\begin{alignedat}{2}a &= b & c &= d\end{alignedat}\tag{1}	R=SAME
+\begin{equation}\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\end{equation}	W=\begin{equation}\n  \begin{alignedat}{2}a &= b & c &= d\end{alignedat}\n\end{equation}	R=SAME
+\frac{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}{2}	W=\frac{\begin{alignedat}{2}a &= b & c &= d\end{alignedat}}{2}	R=SAME
+\begin{alignedat}{2}a&=b\tag{1}\end{alignedat}	W=\begin{align*}\n  a &= b\tag{1}\n\end{align*}	R=SAME
+\begin{alignedat}{2}a&=b\\\displaybreak c&=d\end{alignedat}	S:ERR UnsupportedCommand@26 \displaybreak	A:approx[\displaybreak->(Replacement)]
+\mathbf{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}	W=\mathbf{\begin{alignedat}{2}\mathbf{a} & \mathbf{=b} & \mathbf{c} & \mathbf{=d}\end{alignedat}}	R=SAME
+\textcolor{red}{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}	W=\color[HTML]{FF0000}\begin{alignedat}{2}\color[HTML]{FF0000}a & \color[HTML]{FF0000}=b & \color[HTML]{FF0000}c & \color[HTML]{FF0000}=d\end{alignedat}	R=SAME
+\begin{xalignat}{2}a&=b&c&=d\end{xalignat}	S:SAME	W=\begin{align}\n  a &= b & c &= d\n\end{align}	R=SAME	A:SAME
+\begin{xalignat*}{2}a&=b&c&=d\end{xalignat*}	S:SAME	W=\begin{align*}\n  a &= b & c &= d\n\end{align*}	R=SAME	A:SAME
+\begin{xalignat*}{1}a&=b&c&=d\end{xalignat*}	S:ERR MisplacedToken@24 	A:ERR MisplacedToken@24 
+\begin{xxalignat}{2}a&=b&c&=d\end{xxalignat}	S:ERR UnsupportedEnvironment@0 xxalignat	A:approx[\begin{xxalignat}{…}->\begin{align*}(Replacement)]	A:SAME
+\begin{xxalignat}{2}a&=b&c&=d\tag{1}\end{xxalignat}	S:ERR UnsupportedEnvironment@0 xxalignat	A:ERR MisplacedToken@29 
+\begin{xxalignat}{2}a&=b&c&=d\notag\end{xxalignat}	S:ERR UnsupportedEnvironment@0 xxalignat	A:approx[\begin{xxalignat}{…}->\begin{align*}(Replacement)]
+\begin{xxalignat}{1}a&=b&c&=d\end{xxalignat}	S:ERR UnsupportedEnvironment@0 xxalignat	A:ERR MisplacedToken@24 
+\begin{flalign}a&=b&c&=d\end{flalign}	S:ERR UnsupportedEnvironment@0 flalign	A:approx[\begin{flalign}->\begin{align}(Replacement)]	A:SAME
+\begin{flalign*}a&=b&c&=d\end{flalign*}	S:ERR UnsupportedEnvironment@0 flalign*	A:approx[\begin{flalign*}->\begin{align*}(Replacement)]	A:SAME
+\begin{flalign}a&=b\\c&=d\notag\end{flalign}	S:ERR UnsupportedEnvironment@0 flalign	A:approx[\begin{flalign}->\begin{align}(Replacement)]	A:SAME
+\begin{flalign*}a&=b\end{flalign*}	S:ERR UnsupportedEnvironment@0 flalign*	A:ERR MisplacedToken@0 
+\begin{flalign*}a&=b\end{flalign*}x	S:ERR UnsupportedEnvironment@0 flalign*	A:ERR DisplayEnvironmentNotAlone@34 
+\begin{xalignat}{2}a&=b\end{xalignat}	S:ERR MisplacedToken@0 	A:ERR MisplacedToken@0 

@@ -1,0 +1,67 @@
+# alignat family (source <TAB> spelling compared with (SAME/DIFF) <TAB> display or empty for inline)
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}		display
+\begin{alignat*}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignat*}		display
+\begin{alignat*}{2}a&=b\\c&=d\end{alignat*}	\begin{align*}a&=b\\c&=d\end{align*}	display
+\begin{alignat}{1}a&=b\\c&=d\end{alignat}	\begin{align}a&=b\\c&=d\end{align}	display
+\begin{alignat}{2}a&=b&c&=d\end{alignat}	\begin{align}a&=b&c&=d\end{align}	display
+\begin{alignat}{2}a&=b&c&=d\notag\end{alignat}	\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	display
+\begin{alignat}{2}a&=b&c&=d\notag\\e&=f\end{alignat}		display
+\begin{alignat*}{2}a&=b&c&=d\tag{1}\end{alignat*}	\begin{align*}a&=b&c&=d\tag{1}\end{align*}	display
+\begin{alignat*}{2}a&=b\tag{1}\\c&=d&e&=f\end{alignat*}		display
+\begin{alignat*}{2}a&=b&c&=d&e&=f\end{alignat*}		display
+\begin{alignat*}{3}a&=b&c&=d&e&=f\end{alignat*}		display
+\begin{alignat*}{ 2 }a&=b&c&=d\end{alignat*}	\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	display
+\begin{alignat*}{02}a&=b&c&=d\end{alignat*}	\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	display
+\begin{alignat*}{0}a\end{alignat*}		display
+\begin{alignat*}{x}a\end{alignat*}		display
+\begin{alignat*}{}a\end{alignat*}		display
+\begin{alignat*}{1000}a\end{alignat*}		display
+\begin{alignat*}{999}a&=b\end{alignat*}		display
+\begin{alignat*}2a&=b\end{alignat*}		display
+\begin{alignat*}[t]{2}a&=b\end{alignat*}		display
+\begin{alignat*}{2}[x]&=b\end{alignat*}		display
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	
+x\begin{alignat*}{2}a&=b\end{alignat*}		display
+\begin{alignat*}{2}a&=b\end{alignat*}x		display
+\begin{alignat*}{2}&a=b&&c=d\\&aaa=bbb&&c=ddd\end{alignat*}		display
+\begin{alignat*}{2}a&=b\quad&c&=d\end{alignat*}	\begin{align*}a&=b&c&=d\end{align*}	display
+\begin{alignat*}{2}a&=b&\quad c&=d\end{alignat*}		display
+\begin{alignat*}{2}a&=b&c&\le d\end{alignat*}		display
+\begin{alignat*}{1}a\&b&=c\end{alignat*}		display
+\color{red}\begin{alignat*}{2}a&=b&c&=d\end{alignat*}		display
+\begin{alignat*}{2}a&=b\label{eq:x}&c&=d\end{alignat*}		display
+\begin{alignat}{2}a&=b\label{eq:x}\\c&=d\end{alignat}		display
+\begin{alignat*}{2}a&=\begin{alignedat}{2}x&=y&z&=w\end{alignedat}\end{alignat*}		display
+\begin{alignat*}{2}a&=b\\\displaybreak c&=d\end{alignat*}		display
+\begin{alignat*}{2}a&=b\end{alignat}		display
+# alignedat
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}		
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}		display
+x+\begin{alignedat}{2}a&=b&c&=d\\e&=f\end{alignedat}		
+\begin{alignedat}[t]{2}a&=b&c&=d\\e&=f\end{alignedat}		
+\begin{alignedat}[b]{2}a&=b\\e&=f\end{alignedat}	\begin{aligned}[b]a&=b\\e&=f\end{aligned}	
+\begin{alignedat}[c]{1}a&=b\\e&=f\end{alignedat}	\begin{aligned}a&=b\\e&=f\end{aligned}	
+\begin{alignedat}[x]{1}a&=b\end{alignedat}		
+\begin{alignedat}{2}[t]a&=b\end{alignedat}		
+\begin{alignedat}{1}a&=b&c&=d\end{alignedat}		
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\tag{1}		display
+\begin{equation}\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\end{equation}		display
+\frac{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}{2}		
+\begin{alignedat}{2}a&=b\tag{1}\end{alignedat}		display
+\begin{alignedat}{2}a&=b\\\displaybreak c&=d\end{alignedat}		display
+\mathbf{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}		
+\textcolor{red}{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}		
+# xalignat, xxalignat, flalign
+\begin{xalignat}{2}a&=b&c&=d\end{xalignat}	\begin{align}a&=b&c&=d\end{align}	display
+\begin{xalignat*}{2}a&=b&c&=d\end{xalignat*}	\begin{align*}a&=b&c&=d\end{align*}	display
+\begin{xalignat*}{1}a&=b&c&=d\end{xalignat*}		display
+\begin{xxalignat}{2}a&=b&c&=d\end{xxalignat}	\begin{align*}a&=b&c&=d\end{align*}	display
+\begin{xxalignat}{2}a&=b&c&=d\tag{1}\end{xxalignat}		display
+\begin{xxalignat}{2}a&=b&c&=d\notag\end{xxalignat}		display
+\begin{xxalignat}{1}a&=b&c&=d\end{xxalignat}		display
+\begin{flalign}a&=b&c&=d\end{flalign}	\begin{align}a&=b&c&=d\end{align}	display
+\begin{flalign*}a&=b&c&=d\end{flalign*}	\begin{align*}a&=b&c&=d\end{align*}	display
+\begin{flalign}a&=b\\c&=d\notag\end{flalign}	\begin{align}a&=b\\c&=d\notag\end{align}	display
+\begin{flalign*}a&=b\end{flalign*}	
+\begin{flalign*}a&=b\end{flalign*}x	 	display
+\begin{xalignat}{2}a&=b\end{xalignat}	

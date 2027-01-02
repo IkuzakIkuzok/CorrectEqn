@@ -1,0 +1,63 @@
+﻿[1] $$\begin{alignat*}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignat*}$$
+  paragraph [<U+000D><U+D835><U+DC4E>&=<U+D835><U+DC4F>&<U+D835><U+DC50><U+D835><U+DC50>&=<U+D835><U+DC51><U+000D><U+D835><U+DC4E><U+D835><U+DC4E><U+D835><U+DC4E>&=<U+D835><U+DC4F><U+D835><U+DC4F><U+D835><U+DC4F>&<U+D835><U+DC50>&=<U+D835><U+DC51><U+D835><U+DC51><U+D835><U+DC51>]
+  inserted  eqArr{([a&=b&cc&=d]) ([aaa&=bbb&c&=ddd])}
+  stored    eqArr{([a&=b&cc&=d]) ([aaa&=bbb&c&=ddd])}
+  reopened  eqArr{([a&=b&cc&=d]) ([aaa&=bbb&c&=ddd])}
+  read back [\begin{alignat*}{2}<U+000A>  a &= b & cc &= d\\<U+000A>  aaa &= bbb & c &= ddd<U+000A>\end{alignat*}]
+  equation range 0-43; MoveRight positions: 0 1 3 4 5 7 8 10 12 13 14 16 17 19 21 23 24 25 27 29 31 32 34 35 36 38 40 42 43
+[2] $$\begin{align*}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{align*}$$
+  paragraph [<U+000D><U+D835><U+DC4E>&=<U+D835><U+DC4F><U+2003>&<U+D835><U+DC50><U+D835><U+DC50>&=<U+D835><U+DC51><U+000D><U+D835><U+DC4E><U+D835><U+DC4E><U+D835><U+DC4E>&=<U+D835><U+DC4F><U+D835><U+DC4F><U+D835><U+DC4F><U+2003>&<U+D835><U+DC50>&=<U+D835><U+DC51><U+D835><U+DC51><U+D835><U+DC51>]
+  inserted  eqArr{([a&=b] [<U+2003>] [&cc&=d]) ([aaa&=bbb] [<U+2003>] [&c&=ddd])}
+  stored    eqArr{([a&=b] [<U+2003>] [&cc&=d]) ([aaa&=bbb] [<U+2003>] [&c&=ddd])}
+  reopened  eqArr{([a&=b] [<U+2003>] [&cc&=d]) ([aaa&=bbb] [<U+2003>] [&c&=ddd])}
+  read back [\begin{align*}<U+000A>  a &= b & cc &= d\\<U+000A>  aaa &= bbb & c &= ddd<U+000A>\end{align*}]
+  equation range 0-45; MoveRight positions: 0 1 3 4 5 7 8 9 11 13 14 15 17 18 20 22 24 25 26 28 30 32 33 34 36 37 38 40 42 44 45
+[3] $x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$
+  paragraph [see <U+D835><U+DC65>+<U+000D><U+D835><U+DC4E>&=<U+D835><U+DC4F>&<U+D835><U+DC50>&=<U+D835><U+DC51><U+000D> here]
+  inserted  [x+] eqArr{([a&=b&c&=d])}
+  stored    [x+] eqArr{([a&=b&c&=d])}
+  reopened  [x+] eqArr{([a&=b&c&=d])}
+  read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  equation range 4-22; MoveRight positions: 4 4 6 7 8 10 11 12 14 15 17 18 19 21 22 22 23 24 25 26 27
+[4] $x+\begin{alignedat}[t]{2}a&=b&c&=d\\e&=f\end{alignedat}$
+  paragraph [see <U+D835><U+DC65>+<U+000D><U+D835><U+DC4E>&=<U+D835><U+DC4F>&<U+D835><U+DC50>&=<U+D835><U+DC51><U+000D><U+D835><U+DC52>&=<U+D835><U+DC53><U+000D> here]
+  inserted  [x+] eqArr{([a&=b&c&=d]) ([e&=f])}
+  stored    [x+] eqArr{([a&=b&c&=d]) ([e&=f])}
+  reopened  [x+] eqArr{([a&=b&c&=d]) ([e&=f])}
+  read back [x+\begin{alignedat}[t]{2}<U+000A>  a &= b & c &= d\\<U+000A>  e &= f<U+000A>\end{alignedat}]
+  equation range 4-29; MoveRight positions: 4 4 6 7 8 10 11 12 14 15 17 18 19 21 22 24 25 26 28 29 29 30 31 32 33 34
+[5] $$\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\tag{1}$$
+  paragraph [<U+000D><U+000D><U+D835><U+DC4E>&=<U+D835><U+DC4F>&<U+D835><U+DC50>&=<U+D835><U+DC51><U+000D>#(1)]
+  inserted  eqArr{(eqArr{([a&=b&c&=d])} [#(] [1] [)])}
+  stored    eqArr{(eqArr{([a&=b&c&=d])} [#(] [1] [)])}
+  reopened  eqArr{(eqArr{([a&=b&c&=d])} [#(] [1] [)])}
+  read back [\begin{alignedat}{2}a &= b & c &= d\end{alignedat}\tag{1}]
+  equation range 0-21; MoveRight positions: 0 1 2 4 5 6 8 9 11 12 13 15 16 17 18 19 20 21
+[6] $$\begin{alignat*}{2}a&=b\quad&c&=d\\e&=f&g&=h\end{alignat*}$$
+  paragraph [<U+000D><U+D835><U+DC4E>&=<U+D835><U+DC4F><U+2003>&<U+D835><U+DC50>&=<U+D835><U+DC51><U+000D><U+D835><U+DC52>&=<U+D835><U+DC53>&<U+D835><U+DC54>&=<U+210E>]
+  inserted  eqArr{([a&=b] [<U+2003>] [&c&=d]) ([e&=f&g&=h])}
+  stored    eqArr{([a&=b] [<U+2003>] [&c&=d]) ([e&=f&g&=h])}
+  reopened  eqArr{([a&=b] [<U+2003>] [&c&=d]) ([e&=f&g&=h])}
+  read back [\begin{alignat*}{2}<U+000A>  a &= b\quad & c &= d\\<U+000A>  e &= f & g &= h<U+000A>\end{alignat*}]
+  equation range 0-29; MoveRight positions: 0 1 3 4 5 7 8 9 11 12 13 15 16 18 19 20 22 23 25 26 27 28 29
+[7] $$\begin{alignat*}{2}&a=b&&c=d\end{alignat*}$$
+  paragraph [<U+000D>&<U+D835><U+DC4E>=<U+D835><U+DC4F>&&<U+D835><U+DC50>=<U+D835><U+DC51>]
+  inserted  eqArr{([&a=b&&c=d])}
+  stored    eqArr{([&a=b&&c=d])}
+  reopened  eqArr{([&a=b&&c=d])}
+  read back [\begin{alignat*}{2}<U+000A>  & a=b & & c=d<U+000A>\end{alignat*}]
+  equation range 0-15; MoveRight positions: 0 1 2 4 5 7 8 9 11 12 14 15
+[8] $$\begin{alignat}{1}a&=b\\c&=d\end{alignat}$$
+  paragraph [<U+000D><U+D835><U+DC4E>&=<U+D835><U+DC4F>#(1)<U+000D><U+D835><U+DC50>&=<U+D835><U+DC51>#(2)]
+  inserted  eqArr{([a&=b#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [1 sty=p] [ sty=p] [)]) ([c&=d#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [2 sty=p] [ sty=p] [)])}
+  stored    eqArr{([a&=b#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [1 sty=p] [ sty=p] [)]) ([c&=d#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [2 sty=p] [ sty=p] [)])}
+  reopened  eqArr{([a&=b#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [1 sty=p] [ sty=p] [)]) ([c&=d#(] [ sty=p] [ SEQ Equation \* ARABIC  sty=p] [ sty=p] [2 sty=p] [ sty=p] [)])}
+  read back [\begin{align}<U+000A>  a &= b\\<U+000A>  c &= d<U+000A>\end{align}]
+  equation range 0-77; MoveRight positions: 0 1 3 4 5 7 8 9 37 38 39 41 42 43 45 46 47 75 76 77
+[9] $$\textcolor{red}{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}$$
+  paragraph [<U+000D><U+D835><U+DC4E>&=<U+D835><U+DC4F>&<U+D835><U+DC50>&=<U+D835><U+DC51>]
+  inserted  eqArr{([a&=b&c&=d color=FF0000])}
+  stored    eqArr{([a&=b&c&=d color=FF0000])}
+  reopened  eqArr{([a&=b&c&=d color=FF0000])}
+  read back [\color[HTML]{FF0000}\begin{alignat*}{2}<U+000A>  \color[HTML]{FF0000}a & \color[HTML]{FF0000}=b & \color[HTML]{FF0000}c & \color[HTML]{FF0000}=d<U+000A>\end{alignat*}]
+  equation range 0-15; MoveRight positions: 0 1 3 4 5 7 8 10 11 12 14 15

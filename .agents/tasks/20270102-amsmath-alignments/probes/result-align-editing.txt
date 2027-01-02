@@ -1,0 +1,135 @@
+﻿$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 0
+  before: selection 4-4 text [<U+D835><U+DC65>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 5-5 text [<U+D835><U+DC65>]; equation 5-23 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 1
+  before: selection 5-5 text [<U+DC65>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 7-7 text [<U+DC65>]; equation 4-24 [z] [+] eqArr{([a&=b&c&=d])}; read back [z+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 2
+  before: selection 6-6 text [+]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 8-8 text [+]; equation 4-24 [xz+] eqArr{([a&=b&c&=d])}; read back [xz+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 3
+  before: selection 7-7 text [<U+000D>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 9-9 text [<U+000D>]; equation 4-24 [x+z] eqArr{([a&=b&c&=d])}; read back [x+z\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 4
+  before: selection 8-8 text [<U+D835><U+DC4E>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 10-10 text [<U+D835><U+DC4E>]; equation 4-24 [x+] eqArr{([za&=b&c&=d])}; read back [x+\begin{alignedat}{2}za &= b & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 5
+  before: selection 9-9 text [<U+DC4E>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 11-11 text [<U+DC4E>]; equation 4-24 [x+] eqArr{([z] [&=b&c&=d])}; read back [x+\begin{alignedat}{2}z &= b & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 6
+  before: selection 10-10 text [&]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 12-12 text [&]; equation 4-24 [x+] eqArr{([az&=b&c&=d])}; read back [x+\begin{alignedat}{2}az &= b & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 7
+  before: selection 11-11 text [=]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 13-13 text [=]; equation 4-24 [x+] eqArr{([a&z=b&c&=d])}; read back [x+\begin{alignedat}{2}a & z=b & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 8
+  before: selection 12-12 text [<U+D835><U+DC4F>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 14-14 text [<U+D835><U+DC4F>]; equation 4-24 [x+] eqArr{([a&=zb&c&=d])}; read back [x+\begin{alignedat}{2}a &= zb & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 9
+  before: selection 13-13 text [<U+DC4F>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 15-15 text [<U+DC4F>]; equation 4-24 [x+] eqArr{([a&=] [z] [&c&=d])}; read back [x+\begin{alignedat}{2}a &= z & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 10
+  before: selection 14-14 text [&]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 16-16 text [&]; equation 4-24 [x+] eqArr{([a&=bz&c&=d])}; read back [x+\begin{alignedat}{2}a &= bz & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 11
+  before: selection 15-15 text [<U+D835><U+DC50>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 17-17 text [<U+D835><U+DC50>]; equation 4-24 [x+] eqArr{([a&=b&zc&=d])}; read back [x+\begin{alignedat}{2}a &= b & zc &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 12
+  before: selection 16-16 text [<U+DC50>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 18-18 text [<U+DC50>]; equation 4-24 [x+] eqArr{([a&=b&] [z] [&=d])}; read back [x+\begin{alignedat}{2}a &= b & z &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 13
+  before: selection 17-17 text [&]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 19-19 text [&]; equation 4-24 [x+] eqArr{([a&=b&cz&=d])}; read back [x+\begin{alignedat}{2}a &= b & cz &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 14
+  before: selection 18-18 text [=]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 20-20 text [=]; equation 4-24 [x+] eqArr{([a&=b&c&z=d])}; read back [x+\begin{alignedat}{2}a &= b & c & z=d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 15
+  before: selection 19-19 text [<U+D835><U+DC51>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 21-21 text [<U+D835><U+DC51>]; equation 4-24 [x+] eqArr{([a&=b&c&=zd])}; read back [x+\begin{alignedat}{2}a &= b & c &= zd\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 16
+  before: selection 20-20 text [<U+DC51>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 22-22 text [<U+DC51>]; equation 4-24 [x+] eqArr{([a&=b&c&=] [z] [])}; read back [x+\begin{alignedat}{2}a &= b & c &= z\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 17
+  before: selection 21-21 text [<U+000D>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 23-23 text [<U+000D>]; equation 4-24 [x+] eqArr{([a&=b&c&=dz])}; read back [x+\begin{alignedat}{2}a &= b & c &= dz\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ type z at 18
+  before: selection 22-22 text [ ]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 23-23 text [ ]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ Backspace after
+  before: selection 22-22 text [ ]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 7-22 text [<U+000D><U+D835><U+DC4E>&=<U+D835><U+DC4F>&<U+D835><U+DC50>&=<U+D835><U+DC51><U+000D>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ Backspace twice after
+  before: selection 22-22 text [ ]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 7-7 text [ ]; equation 4-7 [x+]; read back [x+]
+$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$ Delete before
+  before: selection 4-4 text [<U+D835><U+DC65>]; equation 4-22 [x+] eqArr{([a&=b&c&=d])}; read back [x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+  after:  selection 4-4 text [+]; equation 4-20 [+] eqArr{([a&=b&c&=d])}; read back [+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 0
+  before: selection 4-4 text [<U+D835><U+DC65>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 5-5 text [<U+D835><U+DC65>]; equation 5-24 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 1
+  before: selection 5-5 text [<U+DC65>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 7-7 text [<U+DC65>]; equation 4-25 [z] [+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [z+\begin{aligned}a &= b & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 2
+  before: selection 6-6 text [+]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 8-8 text [+]; equation 4-25 [xz+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [xz+\begin{aligned}a &= b & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 3
+  before: selection 7-7 text [<U+000D>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 9-9 text [<U+000D>]; equation 4-25 [x+z] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+z\begin{aligned}a &= b & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 4
+  before: selection 8-8 text [<U+D835><U+DC4E>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 10-10 text [<U+D835><U+DC4E>]; equation 4-25 [x+] eqArr{([za&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}za &= b & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 5
+  before: selection 9-9 text [<U+DC4E>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 11-11 text [<U+DC4E>]; equation 4-25 [x+] eqArr{([z] [&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}z &= b & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 6
+  before: selection 10-10 text [&]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 12-12 text [&]; equation 4-25 [x+] eqArr{([az&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}az &= b & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 7
+  before: selection 11-11 text [=]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 13-13 text [=]; equation 4-25 [x+] eqArr{([a&z=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a & z=b & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 8
+  before: selection 12-12 text [<U+D835><U+DC4F>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 14-14 text [<U+D835><U+DC4F>]; equation 4-25 [x+] eqArr{([a&=zb] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= zb & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 9
+  before: selection 13-13 text [<U+DC4F>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 15-15 text [<U+DC4F>]; equation 4-25 [x+] eqArr{([a&=] [z] [] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= z & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 10
+  before: selection 14-14 text [<U+2003>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 16-16 text [<U+2003>]; equation 4-25 [x+] eqArr{([a&=bz] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= bz & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 11
+  before: selection 15-15 text [&]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 17-17 text [&]; equation 4-25 [x+] eqArr{([a&=b] [<U+2003>] [z&c&=d])}; read back [x+\begin{alignedat}{2}a &= b\quad z & c &= d\end{alignedat}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 12
+  before: selection 16-16 text [<U+D835><U+DC50>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 18-18 text [<U+D835><U+DC50>]; equation 4-25 [x+] eqArr{([a&=b] [<U+2003>] [&zc&=d])}; read back [x+\begin{aligned}a &= b & zc &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 13
+  before: selection 17-17 text [<U+DC50>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 19-19 text [<U+DC50>]; equation 4-25 [x+] eqArr{([a&=b] [<U+2003>] [&] [z] [&=d])}; read back [x+\begin{aligned}a &= b & z &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 14
+  before: selection 18-18 text [&]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 20-20 text [&]; equation 4-25 [x+] eqArr{([a&=b] [<U+2003>] [&cz&=d])}; read back [x+\begin{aligned}a &= b & cz &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 15
+  before: selection 19-19 text [=]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 21-21 text [=]; equation 4-25 [x+] eqArr{([a&=b] [<U+2003>] [&c&z=d])}; read back [x+\begin{aligned}a &= b & c & z=d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 16
+  before: selection 20-20 text [<U+D835><U+DC51>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 22-22 text [<U+D835><U+DC51>]; equation 4-25 [x+] eqArr{([a&=b] [<U+2003>] [&c&=zd])}; read back [x+\begin{aligned}a &= b & c &= zd\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 17
+  before: selection 21-21 text [<U+DC51>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 23-23 text [<U+DC51>]; equation 4-25 [x+] eqArr{([a&=b] [<U+2003>] [&c&=] [z] [])}; read back [x+\begin{aligned}a &= b & c &= z\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 18
+  before: selection 22-22 text [<U+000D>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 24-24 text [<U+000D>]; equation 4-25 [x+] eqArr{([a&=b] [<U+2003>] [&c&=dz])}; read back [x+\begin{aligned}a &= b & c &= dz\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ type z at 19
+  before: selection 23-23 text [ ]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 24-24 text [ ]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ Backspace after
+  before: selection 23-23 text [ ]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 7-23 text [<U+000D><U+D835><U+DC4E>&=<U+D835><U+DC4F><U+2003>&<U+D835><U+DC50>&=<U+D835><U+DC51><U+000D>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ Backspace twice after
+  before: selection 23-23 text [ ]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 7-7 text [ ]; equation 4-7 [x+]; read back [x+]
+$x+\begin{aligned}a&=b&c&=d\end{aligned}$ Delete before
+  before: selection 4-4 text [<U+D835><U+DC65>]; equation 4-23 [x+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [x+\begin{aligned}a &= b & c &= d\end{aligned}]
+  after:  selection 4-4 text [+]; equation 4-21 [+] eqArr{([a&=b] [<U+2003>] [&c&=d])}; read back [+\begin{aligned}a &= b & c &= d\end{aligned}]

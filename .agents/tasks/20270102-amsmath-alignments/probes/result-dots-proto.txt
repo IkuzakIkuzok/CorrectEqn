@@ -1,0 +1,8 @@
+\color{red}\begin{matrix}a&\hdotsfor{1}\end{matrix}	S:ERR UnsupportedCommand@27 \hdotsfor	A:approx[\hdotsfor{1}->\ldots(Replacement)]	A:SAME
+\textcolor{red}{\begin{matrix}a&\hdotsfor{2}\end{matrix}}	S:ERR UnsupportedCommand@32 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\mathbf{\begin{matrix}a&\hdotsfor{1}\end{matrix}}	S:ERR UnsupportedCommand@24 \hdotsfor	A:approx[\hdotsfor{1}->\ldots(Replacement)]	A:SAME
+\begin{matrix}\color{red}a&\hdotsfor{1}\end{matrix}	S:ERR UnsupportedCommand@27 \hdotsfor	A:approx[\hdotsfor{1}->\ldots(Replacement)]	A:SAME
+x_{\begin{matrix}a&\hdotsfor{1}\end{matrix}}	S:ERR UnsupportedCommand@19 \hdotsfor	A:approx[\hdotsfor{1}->\ldots(Replacement)]	A:SAME
+\begin{matrix}a&b\\\hdotsfor{2}\end{matrix}	S:ERR UnsupportedCommand@19 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{vmatrix}a&b\\\hdotsfor{2}\\\end{vmatrix}	S:ERR UnsupportedCommand@20 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME
+\begin{matrix}\hdotsfor{2}\\a\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:approx[\hdotsfor{2}->\ldots & \ldots(Replacement)]	A:SAME

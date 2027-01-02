@@ -1,0 +1,64 @@
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}a&=b\\c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat}{1}a&=b\\c&=d\end{alignat}	S:ERR UnsupportedEnvironment@0 alignat	A:ERR UnsupportedEnvironment@0 alignat
+\begin{alignat}{2}a&=b&c&=d\end{alignat}	S:ERR UnsupportedEnvironment@0 alignat	A:ERR UnsupportedEnvironment@0 alignat
+\begin{alignat}{2}a&=b&c&=d\notag\end{alignat}	S:ERR UnsupportedEnvironment@0 alignat	A:ERR UnsupportedEnvironment@0 alignat
+\begin{alignat}{2}a&=b&c&=d\notag\\e&=f\end{alignat}	S:ERR UnsupportedEnvironment@0 alignat	A:ERR UnsupportedEnvironment@0 alignat
+\begin{alignat*}{2}a&=b&c&=d\tag{1}\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}a&=b\tag{1}\\c&=d&e&=f\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}a&=b&c&=d&e&=f\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{3}a&=b&c&=d&e&=f\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{ 2 }a&=b&c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{02}a&=b&c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{0}a\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{x}a\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{}a\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{1000}a\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{999}a&=b\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}2a&=b\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}[t]{2}a&=b\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}[x]&=b\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+x\begin{alignat*}{2}a&=b\end{alignat*}	S:ERR UnsupportedEnvironment@1 alignat*	A:ERR UnsupportedEnvironment@1 alignat*
+\begin{alignat*}{2}a&=b\end{alignat*}x	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}&a=b&&c=d\\&aaa=bbb&&c=ddd\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}a&=b\quad&c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}a&=b&\quad c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}a&=b&c&\le d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{1}a\&b&=c\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\color{red}\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@11 alignat*	A:ERR UnsupportedEnvironment@11 alignat*
+\begin{alignat*}{2}a&=b\label{eq:x}&c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat}{2}a&=b\label{eq:x}\\c&=d\end{alignat}	S:ERR UnsupportedEnvironment@0 alignat	A:ERR UnsupportedEnvironment@0 alignat
+\begin{alignat*}{2}a&=\begin{alignedat}{2}x&=y&z&=w\end{alignedat}\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}a&=b\\\displaybreak c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignat*}{2}a&=b\end{alignat}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+x+\begin{alignedat}{2}a&=b&c&=d\\e&=f\end{alignedat}	S:ERR UnsupportedEnvironment@2 alignedat	A:ERR UnsupportedEnvironment@2 alignedat
+\begin{alignedat}[t]{2}a&=b&c&=d\\e&=f\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\begin{alignedat}[b]{2}a&=b\\e&=f\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\begin{alignedat}[c]{1}a&=b\\e&=f\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\begin{alignedat}[x]{1}a&=b\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\begin{alignedat}{2}[t]a&=b\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\begin{alignedat}{1}a&=b&c&=d\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\tag{1}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\begin{equation}\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\end{equation}	S:ERR UnsupportedEnvironment@16 alignedat	A:ERR UnsupportedEnvironment@16 alignedat
+\frac{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}{2}	S:ERR UnsupportedEnvironment@6 alignedat	A:ERR UnsupportedEnvironment@6 alignedat
+\begin{alignedat}{2}a&=b\tag{1}\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\begin{alignedat}{2}a&=b\\\displaybreak c&=d\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\mathbf{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}	S:ERR UnsupportedEnvironment@8 alignedat	A:ERR UnsupportedEnvironment@8 alignedat
+\textcolor{red}{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}	S:ERR UnsupportedEnvironment@16 alignedat	A:ERR UnsupportedEnvironment@16 alignedat
+\begin{xalignat}{2}a&=b&c&=d\end{xalignat}	S:ERR UnsupportedEnvironment@0 xalignat	A:ERR UnsupportedEnvironment@0 xalignat
+\begin{xalignat*}{2}a&=b&c&=d\end{xalignat*}	S:ERR UnsupportedEnvironment@0 xalignat*	A:ERR UnsupportedEnvironment@0 xalignat*
+\begin{xalignat*}{1}a&=b&c&=d\end{xalignat*}	S:ERR UnsupportedEnvironment@0 xalignat*	A:ERR UnsupportedEnvironment@0 xalignat*
+\begin{xxalignat}{2}a&=b&c&=d\end{xxalignat}	S:ERR UnsupportedEnvironment@0 xxalignat	A:ERR UnsupportedEnvironment@0 xxalignat
+\begin{xxalignat}{2}a&=b&c&=d\tag{1}\end{xxalignat}	S:ERR UnsupportedEnvironment@0 xxalignat	A:ERR UnsupportedEnvironment@0 xxalignat
+\begin{xxalignat}{2}a&=b&c&=d\notag\end{xxalignat}	S:ERR UnsupportedEnvironment@0 xxalignat	A:ERR UnsupportedEnvironment@0 xxalignat
+\begin{xxalignat}{1}a&=b&c&=d\end{xxalignat}	S:ERR UnsupportedEnvironment@0 xxalignat	A:ERR UnsupportedEnvironment@0 xxalignat
+\begin{flalign}a&=b&c&=d\end{flalign}	S:ERR UnsupportedEnvironment@0 flalign	A:ERR UnsupportedEnvironment@0 flalign
+\begin{flalign*}a&=b&c&=d\end{flalign*}	S:ERR UnsupportedEnvironment@0 flalign*	A:ERR UnsupportedEnvironment@0 flalign*
+\begin{flalign}a&=b\\c&=d\notag\end{flalign}	S:ERR UnsupportedEnvironment@0 flalign	A:ERR UnsupportedEnvironment@0 flalign
+\begin{flalign*}a&=b\end{flalign*}	S:ERR UnsupportedEnvironment@0 flalign*	A:ERR UnsupportedEnvironment@0 flalign*
+\begin{flalign*}a&=b\end{flalign*}x	S:ERR UnsupportedEnvironment@0 flalign*	A:ERR UnsupportedEnvironment@0 flalign*
+\begin{xalignat}{2}a&=b\end{xalignat}	S:ERR UnsupportedEnvironment@0 xalignat	A:ERR UnsupportedEnvironment@0 xalignat

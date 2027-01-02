@@ -1,0 +1,32 @@
+\begin{split}a&=b&c&=d\end{split}	S:same-side ERR LatexConversionException Empty at 1: 	W=ERR OmmlNotWritableException m:t	A:same-side ERR LatexConversionException Empty at 1: 
+\begin{aligned}a&=b&c&=d\end{aligned}	S:same-side ERR LatexConversionException Empty at 1: 	W=\begin{align*}\n  a &= b & c &= d\n\end{align*}	R=SAME	A:same-side ERR LatexConversionException Empty at 1: 
+\begin{align*}a&=b&c&=d\end{align*}	S:same-side ERR LatexConversionException Empty at 1: 	W=\begin{align*}\n  a &= b & c &= d\n\end{align*}	R=SAME	A:same-side ERR LatexConversionException Empty at 1: 
+\begin{alignat}{2}a&=b&c&=d\end{alignat}	S:ERR UnsupportedEnvironment@0 alignat	A:ERR UnsupportedEnvironment@0 alignat
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	S:ERR UnsupportedEnvironment@0 alignat*	A:ERR UnsupportedEnvironment@0 alignat*
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}	S:ERR UnsupportedEnvironment@0 alignedat	A:ERR UnsupportedEnvironment@0 alignedat
+\begin{flalign}a&=b&c&=d\end{flalign}	S:ERR UnsupportedEnvironment@0 flalign	A:ERR UnsupportedEnvironment@0 flalign
+\begin{xalignat}{2}a&=b&c&=d\end{xalignat}	S:ERR UnsupportedEnvironment@0 xalignat	A:ERR UnsupportedEnvironment@0 xalignat
+\begin{align}a&=b\displaybreak\\c&=d\end{align}	S:ERR UnsupportedCommand@17 \displaybreak	A:ERR UnsupportedCommand@17 \displaybreak
+\begin{align}a&=b\tag{1}\raisetag{2pt}\\c&=d\end{align}	S:ERR UnsupportedCommand@24 \raisetag	A:ERR UnsupportedCommand@24 \raisetag
+\begin{multline}a\\\shoveleft{b}\\c\end{multline}	S:ERR UnsupportedEnvironment@0 multline	A:ERR UnsupportedCommand@19 \shoveleft
+\cfrac[l]{1}{2+x}	S:ERR UnsupportedCommand@6 \cfrac	A:ERR UnsupportedCommand@6 \cfrac
+\begin{matrix}a&b&c\\d&\hdotsfor{2}\end{matrix}	S:ERR UnsupportedCommand@23 \hdotsfor	A:ERR UnsupportedCommand@23 \hdotsfor
+\dddot{x}	W=\dddot{x}	R=SAME
+\ddddot{x}	W=\ddddot{x}	R=SAME
+\overleftrightarrow{x}	W=\overleftrightarrow{x}	R=SAME
+\underleftarrow{x}	W=\underleftarrow{x}	R=SAME
+\underrightarrow{x}	W=\underrightarrow{x}	R=SAME
+\underleftrightarrow{x}	W=\underleftrightarrow{x}	R=SAME
+\iiiint x	W=\iiiint x	R=SAME
+\smash[t]{x}	W=\smash[t]{x}	R=SAME
+\lvert x\rvert	W=|x|	R=SAME
+\nobreakdash	S:ERR UnsupportedCommand@0 \nobreakdash	A:ERR UnsupportedCommand@0 \nobreakdash
+\intertext{a}	S:ERR UnsupportedCommand@0 \intertext	A:ERR UnsupportedCommand@0 \intertext
+\tbinom ab	W=\binom{a}{b}	R=SAME
+\xleftrightarrow{a}	S:ERR UnsupportedCommand@0 \xleftrightarrow	A:ERR UnsupportedCommand@0 \xleftrightarrow
+\boxed{a}	W=\boxed{a}	R=SAME
+\varDelta	W=\varDelta	R=SAME
+\medspace	W=\:	R=SAME
+\Big(	W=(	R=SAME
+\bmod	W=\:\mathrm{mod}\:	R=SAME
+\eqref{a}	S:ERR UnsupportedCommand@0 \eqref	A:ERR UnsupportedCommand@0 \eqref

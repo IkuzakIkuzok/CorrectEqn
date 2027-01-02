@@ -1,0 +1,18 @@
+# Legacy and gapless arrays
+L1	Inline	<m:eqArr><m:e><m:r><m:t>a&amp;b&amp;=c</m:t></m:r></m:e></m:eqArr>
+L2	Inline	<m:eqArr><m:e><m:r><m:t>a&amp;=b&amp;c&amp;=d</m:t></m:r></m:e></m:eqArr>
+L3	Inline	<m:eqArr><m:e><m:r><m:t>a&amp;=b&#x2003;&amp;c&amp;=d</m:t></m:r></m:e></m:eqArr>
+L4	Display	<m:eqArr><m:e><m:r><m:t>a&amp;=b&amp;c&amp;=d</m:t></m:r></m:e></m:eqArr>
+L5	Display	<m:eqArr><m:e><m:r><m:t>a&amp;=b&#x2003;&amp;c&amp;=d</m:t></m:r></m:e><m:e><m:r><m:t>e&amp;=f&amp;g&amp;=h</m:t></m:r></m:e></m:eqArr>
+L6	Inline	<m:eqArr><m:e><m:r><m:t>a&amp;=b&amp;c</m:t></m:r></m:e></m:eqArr>
+L7	Inline	<m:eqArr><m:e><m:r><m:t>a&amp;=b&#x2003;&amp;c</m:t></m:r></m:e></m:eqArr>
+L8	Display	<m:eqArr><m:e><m:r><m:t>a&amp;=b&#x2003;&amp;c&amp;=d</m:t></m:r></m:e><m:e><m:r><m:t>e&amp;=f</m:t></m:r></m:e></m:eqArr>
+L9	Display	<m:eqArr><m:eqArrPr><m:maxDist m:val="1"/></m:eqArrPr><m:e><m:r><m:t>a&amp;=b&amp;c&amp;=d#(1)</m:t></m:r></m:e></m:eqArr>
+L10	Inline	<m:eqArr><m:eqArrPr><m:baseJc m:val="top"/></m:eqArrPr><m:e><m:r><m:t>a&amp;=b&amp;c&amp;=d</m:t></m:r></m:e><m:e><m:r><m:t>e&amp;=f</m:t></m:r></m:e></m:eqArr>
+L11	Inline	<m:r><m:t>x+</m:t></m:r><m:eqArr><m:e><m:r><m:t>a&amp;=b&amp;c&amp;=d</m:t></m:r></m:e></m:eqArr>
+L12	Display	<m:eqArr><m:e><m:r><m:t>a&amp;&amp;b</m:t></m:r></m:e></m:eqArr>
+L13	Display	<m:eqArr><m:e><m:r><m:t>&amp;a&amp;&amp;b&amp;&amp;c</m:t></m:r></m:e></m:eqArr>
+L14	Display	<m:eqArr><m:e><m:r><m:t>a&amp;=b&#x2003;&amp;c&amp;=d&amp;e&amp;=f</m:t></m:r></m:e></m:eqArr>
+L15	Display	<m:eqArr><m:e><m:r><m:t>a&amp;=b&amp;&#x2003;c&amp;=d</m:t></m:r></m:e></m:eqArr>
+L16	Display	<m:eqArr><m:e><m:r><m:t>a&amp;=b</m:t></m:r><m:r><m:t>&#x2003;</m:t></m:r><m:r><m:t>&amp;c&amp;=d</m:t></m:r></m:e></m:eqArr>
+L17	Inline	<m:eqArr><m:e><m:r><m:t>a&amp;=b</m:t></m:r><m:r><m:t>&#x2003;</m:t></m:r><m:r><m:t>z&amp;c&amp;=d</m:t></m:r></m:e></m:eqArr>

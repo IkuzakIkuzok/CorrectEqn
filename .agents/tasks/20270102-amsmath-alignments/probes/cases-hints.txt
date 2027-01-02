@@ -1,0 +1,54 @@
+# cfrac option
+\cfrac[c]{1}{2+x}	\cfrac{1}{2+x}	display
+\cfrac[ c ]{1}{2+x}	\cfrac{1}{2+x}	display
+\cfrac [c]{1}{2+x}	\cfrac{1}{2+x}	display
+\cfrac[l]{1}{2+x}	\cfrac{1}{2+x}	display
+\cfrac[r]{1}{2+x}	\cfrac{1}{2+x}	display
+\cfrac[l]{1}{2+\cfrac[r]{1}{x}}	\cfrac{1}{2+\cfrac{1}{x}}	display
+\cfrac[x]{1}{2}		display
+\cfrac[]{1}{2}		display
+\cfrac[lr]{1}{2}		display
+\cfrac[L]{1}{2}		display
+\cfrac[l{1}{2}		display
+x+\cfrac[l]{1}{2}		
+# hdotsfor
+\begin{matrix}a&b&c\\d&\hdotsfor{2}\end{matrix}	\begin{matrix}a&b&c\\d&\ldots&\ldots\end{matrix}	display
+\begin{pmatrix}a&b&c\\\hdotsfor{3}\\d&e&f\end{pmatrix}	\begin{pmatrix}a&b&c\\\ldots&\ldots&\ldots\\d&e&f\end{pmatrix}	display
+\begin{matrix}\hdotsfor{2}&c\end{matrix}	\begin{matrix}\ldots&\ldots&c\end{matrix}	
+\begin{matrix}\hdotsfor[2]{2}&c\end{matrix}	\begin{matrix}\ldots&\ldots&c\end{matrix}	
+\begin{matrix}\hdotsfor[1.5]{2}\end{matrix}	\begin{matrix}\ldots&\ldots\end{matrix}	
+\begin{matrix}\hdotsfor[x]{2}\end{matrix}		
+\begin{matrix}\hdotsfor{0}\end{matrix}		
+\begin{matrix}\hdotsfor{x}\end{matrix}		
+\begin{matrix}\hdotsfor 2\end{matrix}	\begin{matrix}\ldots&\ldots\end{matrix}	
+\begin{matrix}\hdotsfor{ 2 }\end{matrix}	\begin{matrix}\ldots&\ldots\end{matrix}	
+\begin{matrix}\hdotsfor\end{matrix}		
+\begin{matrix}\hdotsfor{2}x\end{matrix}		
+\begin{matrix}x\hdotsfor{2}\end{matrix}		
+\begin{matrix} \hdotsfor{2} \end{matrix}	\begin{matrix}\ldots&\ldots\end{matrix}	
+\begin{array}{cc}a&\hdotsfor{2}\end{array}		
+\begin{array}{ccc}a&\hdotsfor{2}\end{array}	\begin{array}{ccc}a&\ldots&\ldots\end{array}	
+\begin{smallmatrix}a&\hdotsfor{2}\end{smallmatrix}	\begin{smallmatrix}a&\ldots&\ldots\end{smallmatrix}	
+\begin{cases}a&\hdotsfor{1}\end{cases}	\begin{cases}a&\ldots\end{cases}	
+\begin{subarray}{c}\hdotsfor{1}\end{subarray}		
+x_{\substack{\hdotsfor{1}}}		
+\hdotsfor{2}		
+\begin{aligned}a&\hdotsfor{2}\end{aligned}		
+\begin{matrix}a&b\\\hdotsfor{2}\\c&\hdotsfor{1}\\\hdotsfor{3}\end{matrix}		
+\begin{matrix}{\hdotsfor{2}}\end{matrix}		
+# display hints
+\begin{align}a&=b\displaybreak\\c&=d\end{align}	\begin{align}a&=b\\c&=d\end{align}	display
+\begin{align}a&=b\displaybreak[2]\\c&=d\end{align}	\begin{align}a&=b\\c&=d\end{align}	display
+\begin{align}a&=b\displaybreak[9]\\c&=d\end{align}	\begin{align}a&=b\\c&=d\end{align}	display
+\begin{equation}a=b\displaybreak\end{equation}	\begin{equation}a=b\end{equation}	display
+a\displaybreak b	ab	
+\begin{align}a&=b\tag{1}\raisetag{2pt}\\c&=d\end{align}	\begin{align}a&=b\tag{1}\\c&=d\end{align}	display
+a\raisetag{1ex}b	ab	
+\begin{multline}a\\\shoveleft{b}\\c\end{multline}	\begin{multline}a\\{b}\\c\end{multline}	display
+\begin{multline*}a\\\shoveright{b+c}\\c\end{multline*}	\begin{multline*}a\\{b+c}\\c\end{multline*}	display
+\shoveleft{x}	{x}	
+\begin{align}a&=b\displaybreak\\c&=d\raisetag{2pt}\end{align}		display
+\cfrac[		
+\cfrac[		display
+\cfrac[x]{a}{b}		
+\begin{align*}a&=b\label{eq:x}\end{align*}		display

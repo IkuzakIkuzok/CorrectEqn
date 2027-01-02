@@ -1,0 +1,17 @@
+L1	\begin{alignedat}{2}a & b &= c\end{alignedat}	again: same
+L2	\begin{alignedat}{2}a &= b & c &= d\end{alignedat}	again: same
+L3	\begin{aligned}a &= b & c &= d\end{aligned}	again: same
+L4	\begin{alignat*}{2}\n  a &= b & c &= d\n\end{alignat*}	again: same
+L5	\begin{alignat*}{2}\n  a &= b\quad & c &= d\\\n  e &= f & g &= h\n\end{alignat*}	again: same
+L6	\begin{alignedat}{2}a &= b & c\end{alignedat}	again: same
+L7	\begin{aligned}a &= b & c\end{aligned}	again: same
+L8	\begin{align*}\n  a &= b & c &= d\\\n  e &= f\n\end{align*}	again: same
+L9	ERR OmmlNotWritableException m:eqArr
+L10	\begin{alignedat}[t]{2}\n  a &= b & c &= d\\\n  e &= f\n\end{alignedat}	again: same
+L11	x+\begin{alignedat}{2}a &= b & c &= d\end{alignedat}	again: same
+L12	\begin{alignat*}{2}\n  a & & b\n\end{alignat*}	again: same
+L13	\begin{alignat*}{3}\n  & a & & b & & c\n\end{alignat*}	again: same
+L14	\begin{alignat*}{3}\n  a &= b\quad & c &= d & e &= f\n\end{alignat*}	again: same
+L15	\begin{alignat*}{2}\n  a &= b & \quad c &= d\n\end{alignat*}	again: same
+L16	\begin{align*}\n  a &= b & c &= d\n\end{align*}	again: same
+L17	\begin{alignedat}{2}a &= b\quad z & c &= d\end{alignedat}	again: same

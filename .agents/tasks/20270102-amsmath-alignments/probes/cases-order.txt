@@ -1,0 +1,4 @@
+\begin{multline}a\\\vspace{1pt}b\end{multline}		display
+\begin{flalign}a&=b\displaybreak\\\cfrac[l]{1}{x}&=d\end{flalign}		display
+\begin{matrix}\hdotsfor{2}\\\cfrac[r]{1}{x}&\vspace{1pt}\hdotsfor{1}\end{matrix}		
+\begin{matrix}\hdotsfor{2}\\\cfrac[r]{1}{x}&\hdotsfor{1}\end{matrix}		

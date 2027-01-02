@@ -1,0 +1,21 @@
+﻿20:16:37 start
+20:16:41 harness started
+20:16:42 [1] conversion [$$\begin{alignat*}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignat*}$$]
+20:16:43 [1] reopening
+20:16:44 [2] conversion [$$\begin{align*}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{align*}$$]
+20:16:44 [2] reopening
+20:16:45 [3] conversion [$x+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}$]
+20:16:45 [3] reopening
+20:16:45 [4] conversion [$x+\begin{alignedat}[t]{2}a&=b&c&=d\\e&=f\end{alignedat}$]
+20:16:46 [4] reopening
+20:16:46 [5] conversion [$$\begin{alignedat}{2}a&=b&c&=d\end{alignedat}\tag{1}$$]
+20:16:46 [5] reopening
+20:16:47 [6] conversion [$$\begin{alignat*}{2}a&=b\quad&c&=d\\e&=f&g&=h\end{alignat*}$$]
+20:16:47 [6] reopening
+20:16:48 [7] conversion [$$\begin{alignat*}{2}&a=b&&c=d\end{alignat*}$$]
+20:16:48 [7] reopening
+20:16:48 [8] conversion [$$\begin{alignat}{1}a&=b\\c&=d\end{alignat}$$]
+20:16:49 [8] reopening
+20:16:49 [9] conversion [$$\textcolor{red}{\begin{alignedat}{2}a&=b&c&=d\end{alignedat}}$$]
+20:16:50 [9] reopening
+20:16:50 stopped

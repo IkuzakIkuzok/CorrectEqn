@@ -1,0 +1,8 @@
+\color{red}\begin{matrix}a&\hdotsfor{1}\end{matrix}	S:ERR UnsupportedCommand@27 \hdotsfor	A:ERR UnsupportedCommand@27 \hdotsfor
+\textcolor{red}{\begin{matrix}a&\hdotsfor{2}\end{matrix}}	S:ERR UnsupportedCommand@32 \hdotsfor	A:ERR UnsupportedCommand@32 \hdotsfor
+\mathbf{\begin{matrix}a&\hdotsfor{1}\end{matrix}}	S:ERR UnsupportedCommand@24 \hdotsfor	A:ERR UnsupportedCommand@24 \hdotsfor
+\begin{matrix}\color{red}a&\hdotsfor{1}\end{matrix}	S:ERR UnsupportedCommand@27 \hdotsfor	A:ERR UnsupportedCommand@27 \hdotsfor
+x_{\begin{matrix}a&\hdotsfor{1}\end{matrix}}	S:ERR UnsupportedCommand@19 \hdotsfor	A:ERR UnsupportedCommand@19 \hdotsfor
+\begin{matrix}a&b\\\hdotsfor{2}\end{matrix}	S:ERR UnsupportedCommand@19 \hdotsfor	A:ERR UnsupportedCommand@19 \hdotsfor
+\begin{vmatrix}a&b\\\hdotsfor{2}\\\end{vmatrix}	S:ERR UnsupportedCommand@20 \hdotsfor	A:ERR UnsupportedCommand@20 \hdotsfor
+\begin{matrix}\hdotsfor{2}\\a\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor

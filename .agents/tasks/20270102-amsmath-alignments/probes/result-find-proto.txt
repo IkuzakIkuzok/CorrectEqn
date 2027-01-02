@@ -1,0 +1,13 @@
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	find c: FAIL TextUnreadable@0	replace->x: replaced=0 skipped=0 failure=TextUnreadable@0 error=DisplayRequiresWholeParagraph@0 text=[]
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	find =b: FAIL TextUnreadable@0
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	find 2: FAIL TextUnreadable@0
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	find c: FAIL TextUnreadable@0	replace->x&y: replaced=0 skipped=0 failure=TextUnreadable@0 error=DisplayRequiresWholeParagraph@0 text=[]
+x+\begin{alignedat}[t]{2}a&=b&c&=d\end{alignedat}	find d: d@33	replace->e: replaced=1 skipped=0 failure=None@0 text=[x+\begin{alignedat}[t]{2}a&=b&c&=e\end{alignedat}]
+\begin{matrix}a&\hdotsfor{2}\end{matrix}	find a: a@14
+\begin{matrix}a&\hdotsfor{2}\end{matrix}	find \hdotsfor{2}: FAIL FindUnreadable@0
+\cfrac[l]{1}{x}	find x: x@13	replace->y: replaced=1 skipped=0 failure=None@0 text=[\cfrac[l]{1}{y}]
+\cfrac[l]{1}{x}	find l: 
+a\displaybreak b	find b: b@15
+\begin{align*}a&=b&c&=d\end{align*}	find c: FAIL TextUnreadable@0	replace->x: replaced=0 skipped=0 failure=TextUnreadable@0 error=DisplayRequiresWholeParagraph@0 text=[]
+$$\begin{alignat*}{2}a&=b&c&=d\end{alignat*}$$	find c: FAIL TextUnreadable@2	replace->x: replaced=0 skipped=0 failure=TextUnreadable@2 error=DisplayRequiresWholeParagraph@2 text=[]
+$$\begin{align*}a&=b&c&=d\end{align*}$$	find c: FAIL TextUnreadable@2	replace->x: replaced=0 skipped=0 failure=TextUnreadable@2 error=DisplayRequiresWholeParagraph@2 text=[]

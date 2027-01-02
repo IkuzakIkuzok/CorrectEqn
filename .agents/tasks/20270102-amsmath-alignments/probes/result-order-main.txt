@@ -1,0 +1,4 @@
+\begin{multline}a\\\vspace{1pt}b\end{multline}	S:ERR UnsupportedEnvironment@0 multline	A:approx[\vspace{…}->(Replacement);\begin{multline}->\begin{gather}(Replacement)]
+\begin{flalign}a&=b\displaybreak\\\cfrac[l]{1}{x}&=d\end{flalign}	S:ERR UnsupportedEnvironment@0 flalign	A:ERR UnsupportedEnvironment@0 flalign
+\begin{matrix}\hdotsfor{2}\\\cfrac[r]{1}{x}&\vspace{1pt}\hdotsfor{1}\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor
+\begin{matrix}\hdotsfor{2}\\\cfrac[r]{1}{x}&\hdotsfor{1}\end{matrix}	S:ERR UnsupportedCommand@14 \hdotsfor	A:ERR UnsupportedCommand@14 \hdotsfor

@@ -1,0 +1,9 @@
+# Render samples for 20270102-amsmath-alignments (prototype Core). H: \hdotsfor approximations (B: low dots in every spanned cell, A: in the first cell only). P: prototype alignat/alignedat output.
+HB1	Display	-	\begin{pmatrix}a_{11}&a_{12}&a_{13}\\\ldots&\ldots&\ldots\\a_{31}&a_{32}&a_{33}\end{pmatrix}\quad\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&\ldots&\ldots\\a_{31}&a_{32}&a_{33}\end{pmatrix}
+HA1	Display	-	\begin{pmatrix}a_{11}&a_{12}&a_{13}\\\ldots&&\\a_{31}&a_{32}&a_{33}\end{pmatrix}\quad\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&\ldots&\\a_{31}&a_{32}&a_{33}\end{pmatrix}
+HB2	Inline	-	\begin{smallmatrix}a&b&c\\\ldots&\ldots&\ldots\end{smallmatrix}
+P1	Display	-	\begin{alignat*}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignat*}
+P2	Inline	-	x+\begin{alignedat}[t]{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignedat}
+P3	Display	-	\begin{alignedat}{2}a&=b&cc&=d\\aaa&=bbb&c&=ddd\end{alignedat}\tag{1}
+P4	Display	-	\begin{alignat*}{2}&a=b&&cc=d\\&aaa=bbb&&c=ddd\end{alignat*}
+P5	Display	-	\begin{alignat}{1}a&=b\\aaa&=bbb\end{alignat}

@@ -1,0 +1,15 @@
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*} (Display) => ERR UnsupportedEnvironment@0 alignat*
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat} (Inline) => ERR UnsupportedEnvironment@0 alignedat
+\begin{xalignat*}{2}a&=b&c&=d\end{xalignat*} (Display) => ERR UnsupportedEnvironment@0 xalignat*
+\begin{split}a&=b&c&=d\end{split} (Display) => ERR OmmlNotWritableException m:t
+\begin{equation}\begin{split}a&=b&c&=d\end{split}\end{equation} (Display) => ERR OmmlNotWritableException m:t
+\begin{split}a&=b\\c&=d\end{split} (Display) => \begin{align*}
+  a &= b\\
+  c &= d
+\end{align*}
+Read \begin{alignat*}{2}a&=b\end{alignat*} covers=True => Display [\begin{alignat*}{2}a&=b\end{alignat*}]
+Read \begin{alignat*}{2}a&=b\end{alignat*} covers=False => Inline [\begin{alignat*}{2}a&=b\end{alignat*}]
+Read \begin{flalign}a&=b\end{flalign} covers=True => Display [\begin{flalign}a&=b\end{flalign}]
+Read \begin{flalign}a&=b\end{flalign} covers=False => Inline [\begin{flalign}a&=b\end{flalign}]
+Read \begin{xxalignat}{1}a&=b\end{xxalignat} covers=True => Display [\begin{xxalignat}{1}a&=b\end{xxalignat}]
+Read \begin{xxalignat}{1}a&=b\end{xxalignat} covers=False => Inline [\begin{xxalignat}{1}a&=b\end{xxalignat}]

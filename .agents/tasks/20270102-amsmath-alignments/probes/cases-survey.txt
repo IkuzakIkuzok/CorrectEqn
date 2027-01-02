@@ -1,0 +1,32 @@
+\begin{split}a&=b&c&=d\end{split}	 	display
+\begin{aligned}a&=b&c&=d\end{aligned}	 	display
+\begin{align*}a&=b&c&=d\end{align*}	 	display
+\begin{alignat}{2}a&=b&c&=d\end{alignat}	 	display
+\begin{alignat*}{2}a&=b&c&=d\end{alignat*}	 	display
+\begin{alignedat}{2}a&=b&c&=d\end{alignedat}	 	display
+\begin{flalign}a&=b&c&=d\end{flalign}	 	display
+\begin{xalignat}{2}a&=b&c&=d\end{xalignat}	 	display
+\begin{align}a&=b\displaybreak\\c&=d\end{align}	 	display
+\begin{align}a&=b\tag{1}\raisetag{2pt}\\c&=d\end{align}	 	display
+\begin{multline}a\\\shoveleft{b}\\c\end{multline}	 	display
+\cfrac[l]{1}{2+x}	 	display
+\begin{matrix}a&b&c\\d&\hdotsfor{2}\end{matrix}	 	display
+\dddot{x}
+\ddddot{x}
+\overleftrightarrow{x}
+\underleftarrow{x}
+\underrightarrow{x}
+\underleftrightarrow{x}
+\iiiint x
+\smash[t]{x}
+\lvert x\rvert
+\nobreakdash
+\intertext{a}
+\tbinom ab
+\xleftrightarrow{a}
+\boxed{a}
+\varDelta
+\medspace
+\Big(
+\bmod
+\eqref{a}
