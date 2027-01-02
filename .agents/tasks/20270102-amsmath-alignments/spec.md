@@ -626,6 +626,8 @@ where they stand. Strict conversion gives `UnsupportedCommand` at the command wi
 - Changing the message for `DisplayEnvironmentNotAlone` or the other placement errors.
 - Refactoring the environment reader, `Sequence` or the writer's array code beyond what the change needs.
 
+**Later note (2027-01-02)**: The item "`split` with more than one pair in a row and a `\tag`: …" was checked after the merge of task 20270102-amsmath-alignments and does not hold: the number goes on an outer numbered array and the `split` rows on an inner array without `m:maxDist`, so the writer reads them back as `alignedat{n}` with `\tag` (or inside `equation`, `align` and `gather`) and nothing is refused.
+
 ## 6. Implementation freedom
 
 > Anything not externally observable belongs here by default. Record each decision as one line in decisions.md.
